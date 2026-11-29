@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_dailypick_20261129",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261129_20261129",
       "topic": "pn-ailanren-20261129",
       "queueState": "done",
@@ -120,11 +140,13 @@
       "id": "cs_dailypick_20261129",
       "topic": "dailypick",
       "date": "20261129",
-      "status": "invalid",
-      "errors": [
-        "fb：文案未包含當日日期 2026/11/29",
-        "ig：文案未包含當日日期 2026/11/29",
-        "threads：文案未包含當日日期 2026/11/29"
+      "status": "created",
+      "auto": false,
+      "title": "極光日報・每日來一股｜日月光投控 3711 12 面向健檢 2026/11/29",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
       ]
     },
     {
@@ -180,5 +202,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-29T13:46:38.082Z"
+  "generatedAt": "2026-11-29T14:41:47.287Z"
 }
