@@ -24,20 +24,20 @@
     {
       "id": "cs_noon_20261129",
       "topic": "noon",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122112810651524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgUA7HAES0Z/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgUA8TckTNQ",
         "error": null
       }
     }
@@ -70,5 +70,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-29T04:51:55.567Z"
+  "generatedAt": "2026-11-29T04:59:04.181Z"
 }
