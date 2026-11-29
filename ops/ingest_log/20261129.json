@@ -104,20 +104,20 @@
     {
       "id": "cs_pn-caijing-20260926_20261129",
       "topic": "pn-caijing-20260926",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122112923163524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgVKWtjlJV-/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgVKXMWFGlE",
         "error": null
       }
     },
@@ -235,5 +235,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-29T15:03:58.888Z"
+  "generatedAt": "2026-11-29T15:38:38.149Z"
 }
