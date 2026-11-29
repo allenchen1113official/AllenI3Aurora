@@ -16,6 +16,8 @@
      沒有金鑰：只轉錄並保存逐字稿，加上金鑰後下一輪自動補做筆記
   5. 後台「Podcast 重點筆記 → 手動新增」指定的單集（Firestore aurora_podnotes/manual）每輪優先處理：
      rss＝常聽節目依發布日期／標題關鍵字從 RSS 找、apple＝Apple Podcasts 單集連結（iTunes lookup）、audio＝直接給音檔網址；
+     audio 也接受「單集網頁」網址（如 Firstory／SoundOn 的單集頁）：常聽節目先到 RSS 以網址對出該集（音檔、實際發布日期），
+     對不到再從網頁原始碼找音檔；貼 Apple Podcasts 單集連結則自動改走 iTunes lookup；
      不看 36 小時時間窗、不受「啟用節目」限制；解析結果寫 aurora_podnotes/manual_status 供後台顯示
 用法（workflow 內）：
   python3 scripts/podnotes/pipeline.py --content-dir _content [--episode <代碼>] [--force] [--dry-run]
@@ -74,6 +76,16 @@ def fetch(url, timeout=60):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml, */*"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
+
+
+_FEED_ITEMS = {}
+
+
+def feed_items(url):
+    """同一輪同一個 RSS 只抓一次（財經一路發的 RSS 約 17 MB）"""
+    if url not in _FEED_ITEMS:
+        _FEED_ITEMS[url] = Y.parse_rss(fetch(url))
+    return _FEED_ITEMS[url]
 
 
 def plan(shows, states, now, only=None, force=False, max_age_h=36):
@@ -161,7 +173,7 @@ def resolve_rss(req, feeds):
     show = next((f for f in feeds if f.get("code") == req["code"] and f.get("feed")), None)
     if not show:
         raise ValueError(f"feeds.json 沒有節目代碼「{req['code']}」的 RSS")
-    return ep_from_item(show, match_item(Y.parse_rss(fetch(show["feed"])), req["date"], req["keyword"]))
+    return ep_from_item(show, match_item(feed_items(show["feed"]), req["date"], req["keyword"]))
 
 
 def _norm_feed(u):
@@ -194,9 +206,50 @@ def resolve_apple(req, feeds):
                                "description": re.sub(r"<[^>]+>", " ", str(hit.get("description") or "")), "guid": str(hit.get("episodeGuid") or "")})
 
 
+NO_AUDIO_HOST_RE = re.compile(r"^https://(?:open\.spotify\.com|(?:www\.|m\.|music\.)?youtube\.com|youtu\.be)/", re.I)
+AUDIO_EXT_RE = re.compile(r"\.(?:mp3|m4a|aac|ogg|oga|opus|wav|flac|mp4)(?:$|[?#])", re.I)
+
+
+def _url_key(u):
+    return re.sub(r"^https?://(?:www\.)?", "", str(u or "").split("#")[0].split("?")[0].strip().lower()).rstrip("/")
+
+
+def find_feed_item(items, url):
+    """貼上的網址（音檔直連或單集網頁）→ RSS 裡的那一集；對不到回 None。
+    比對：音檔網址相同、單集連結相同，或單集連結最後一段（集數代號，≥12 字）出現在貼上的網址裡"""
+    key = _url_key(url)
+    if not key:
+        return None
+    for it in items:
+        if key in (_url_key(it.get("audio_url")), _url_key(it.get("link"))):
+            return it
+    for it in items:
+        seg = _url_key(it.get("link")).rsplit("/", 1)[-1]
+        if len(seg) >= 12 and seg in key.split("/"):
+            return it
+    return None
+
+
+def title_key(t):
+    return re.sub(r"[\W_]+", "", str(t or "").lower())
+
+
+def find_feed_item_by_title(items, title):
+    """集數標題 → RSS 裡的那一集（標題互相包含、且只對到一集）；否則 None"""
+    want = title_key(title)
+    if len(want) < 6:
+        return None
+    hits = [it for it in items if want in title_key(it["title"]) or (len(title_key(it["title"])) >= 6 and title_key(it["title"]) in want)]
+    return hits[0] if len({h["audio_url"] for h in hits}) == 1 else None
+
+
 def resolve_audio(req, feeds):
-    if not req["audioUrl"].startswith("https://"):
+    url = req["audioUrl"]
+    if not url.startswith("https://"):
         raise ValueError("音檔網址須為 https://")
+    m = APPLE_RE.match(url)
+    if m and m.group(3):                                 # 貼的是 Apple Podcasts 單集連結 → 走 iTunes lookup
+        return resolve_apple(dict(req, link=url), feeds)
     if not req["title"]:
         raise ValueError("缺集數標題")
     if not CODE_RE.match(req["code"]):
@@ -209,7 +262,20 @@ def resolve_audio(req, feeds):
     show = dict(known) if known else {"show": req["show"] or req["code"], "code": req["code"]}
     if req["lang"] in ("zh", "en") and not known:
         show["lang"] = req["lang"]
-    return ep_from_item(show, {"title": req["title"], "link": req["link"], "audio_url": req["audioUrl"], "pub": pub})
+    if known and known.get("feed") and not AUDIO_EXT_RE.search(url):
+        # 常聽節目貼的不是音檔直連（多半是單集網頁）：到 RSS 對出該集，用它的音檔與實際發布日期
+        try:
+            items = feed_items(known["feed"])
+            hit = find_feed_item(items, url) or find_feed_item_by_title(items, req["title"])
+        except Exception as e:                           # noqa: BLE001  RSS 讀不到就照填的資料做，下載時再從網頁找音檔
+            hit = None
+            log(f"  （{req['code']} RSS 讀取失敗，照填寫的資料處理：{str(e)[:120]}）")
+        if hit:
+            return ep_from_item(show, dict(hit, title=req["title"], link=hit.get("link") or url))
+    if NO_AUDIO_HOST_RE.match(url):
+        raise ValueError("Spotify／YouTube 的網址抓不到音檔，請改貼 Apple Podcasts 單集連結、音檔直連，或用「常聽節目挑一集」填發布日期／標題關鍵字")
+    return ep_from_item(show, {"title": req["title"], "link": req["link"] or ("" if AUDIO_EXT_RE.search(url) else url),
+                               "audio_url": url, "pub": pub})
 
 
 RESOLVERS = {"rss": resolve_rss, "apple": resolve_apple, "audio": resolve_audio}
@@ -237,8 +303,23 @@ def plan_manual(requests, status, states, feeds, taken, now_iso):
     for req in requests:
         rid, s = req["rid"], (status or {}).get(req["rid"]) or {}
         retry = req["retry"] != str(s.get("retry") or "")           # 後台按了「重試」
-        if s.get("state") == "resolved" and isinstance(s.get("ep"), dict) and s["ep"].get("id"):
-            ep = dict(s["ep"])
+        cached = dict(s["ep"]) if s.get("state") == "resolved" and isinstance(s.get("ep"), dict) and s["ep"].get("id") else None
+        replaces = str(s.get("replaces") or "")
+        if cached and req["kind"] == "audio" and (states.get(cached["id"]) or {}).get("stage") in (None, "failed") \
+                and not (states.get(cached["id"]) or {}).get("transcript"):
+            # 還沒轉錄成功的「音檔網址」請求：重新解析一次（貼成單集網頁時，改用 RSS 對出的音檔與實際發布日期）
+            try:
+                ep = resolve_audio(req, feeds)
+                if ep["audio_url"] != cached.get("audio_url") or ep["published"] != cached.get("published"):
+                    ep["id"] = unique_id(ep, states, taken)
+                    if ep["id"] != cached["id"]:
+                        replaces = cached["id"]          # main() 會清掉舊集數ID 的失敗紀錄
+                else:
+                    ep = cached
+            except Exception:                            # noqa: BLE001  重新解析失敗就沿用上一輪的結果
+                ep = cached
+        elif cached:
+            ep = cached
         else:
             tries = 0 if retry else int(s.get("attempts") or 0)
             if s.get("state") == "failed" and tries >= MANUAL_RESOLVE_ATTEMPTS:
@@ -253,6 +334,8 @@ def plan_manual(requests, status, states, feeds, taken, now_iso):
                 continue
         new[rid] = {"state": "resolved", "episodeId": ep["id"], "show": ep["show"], "title": ep["title"][:200],
                     "published": ep["published"], "ep": ep, "retry": req["retry"], "at": s.get("at") or now_iso}
+        if replaces and replaces != ep["id"]:
+            new[rid]["replaces"] = replaces
         st = states.get(ep["id"]) or {}
         stage = st.get("stage")
         ready = stage == "transcribed" and st.get("transcript")
@@ -316,9 +399,11 @@ def funasr(wav, work, dur):
 
 
 def download(url, dest, max_mb=600):
+    """→ (位元組數, Content-Type)"""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     n = 0
     with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as f:
+        ctype = str(r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
         while True:
             b = r.read(1 << 20)
             if not b:
@@ -327,6 +412,65 @@ def download(url, dest, max_mb=600):
             if n > max_mb * 1024 * 1024:
                 raise RuntimeError(f"音檔超過 {max_mb} MB")
             f.write(b)
+    return n, ctype
+
+
+def looks_like_page(path, ctype=""):
+    """下載回來的是網頁／文字而不是音檔？（看 Content-Type 與檔頭）"""
+    if ctype.startswith(("audio/", "video/")) or ctype == "application/octet-stream":
+        return False
+    with open(path, "rb") as f:
+        head = f.read(2048).lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    if head.startswith((b"<!doctype", b"<html", b"<?xml", b"<head", b"<rss", b"{", b"[")) or b"<html" in head:
+        return True
+    textual = ctype.startswith("text/") or ctype in ("application/json", "application/xhtml+xml", "application/xml")
+    return textual and b"\x00" not in head and not head.startswith(b"id3")      # Content-Type 亂標但內容是二進位 → 仍當音檔
+
+
+PAGE_AUDIO_RES = (
+    re.compile(r"""<meta[^>]+(?:property|name)=["'](?:og:audio(?::secure_url|:url)?|twitter:player:stream)["'][^>]*content=["']([^"']+)""", re.I),
+    re.compile(r"""<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:og:audio(?::secure_url|:url)?|twitter:player:stream)["']""", re.I),
+    re.compile(r"""<(?:audio|source)[^>]+src=["']([^"']+)""", re.I),
+    re.compile(r"""<enclosure[^>]+url=["']([^"']+)""", re.I),
+    re.compile(r"""(https?:(?:\\?/){2}[^"'\s<>\\]+(?:\\?/[^"'\s<>\\]+)*\.(?:mp3|m4a|aac|ogg|opus|wav)(?:\?[^"'\s<>\\]*)?)""", re.I),
+)
+
+
+def audio_from_page(html, base=""):
+    """單集網頁原始碼 → 音檔網址（og:audio／<audio>／<enclosure>／頁面內嵌資料裡的 .mp3 等）；找不到回 ''"""
+    from html import unescape
+    from urllib.parse import urljoin
+    for rx in PAGE_AUDIO_RES:
+        for m in rx.finditer(html):
+            u = unescape(m.group(1)).replace("\\/", "/").replace("\\u0026", "&").strip()
+            u = urljoin(base, u) if base else u
+            if u.startswith("https://") or u.startswith("http://"):
+                return u.replace("http://", "https://", 1)
+    return ""
+
+
+def fetch_audio(ep, media, feeds=None):
+    """下載音檔 → 位元組數。網址給的其實是網頁（單集頁）時：從網頁找音檔，再不行用標題到該節目 RSS 找"""
+    url = ep["audio_url"]
+    n, ctype = download(url, media)
+    if looks_like_page(media, ctype):
+        page = media.read_bytes()[:3_000_000].decode("utf-8", "replace")
+        real = audio_from_page(page, url)
+        if not real or real == url:
+            try:
+                show = next((f for f in feeds or [] if f.get("code") == ep.get("code") and f.get("feed")), None)
+                hit = find_feed_item_by_title(feed_items(show["feed"]), ep.get("title")) if show else None
+                real = hit["audio_url"] if hit else ""
+            except Exception:                            # noqa: BLE001
+                real = ""
+        if not real or real == url:
+            raise RuntimeError("這個網址是網頁、不是音檔，也找不到頁面裡的音檔連結。請改貼音檔直連（mp3／m4a）、Apple Podcasts 單集連結，"
+                               "或用「常聽節目挑一集」填發布日期／標題關鍵字")
+        log("  網址是單集網頁，改用頁面／RSS 裡的音檔")
+        n, ctype = download(real, media)
+        if looks_like_page(media, ctype):
+            raise RuntimeError("從單集網頁找到的音檔連結下載回來仍不是音檔。請改貼音檔直連或 Apple Podcasts 單集連結")
+        ep["audio_src"] = real
     if n < 10240:
         raise RuntimeError(f"音檔太小（{n} bytes）")
     return n
@@ -367,10 +511,10 @@ def whisper(wav, lang):
     return segs, f"faster-whisper {name}" + ("，OpenCC s2twp" if lang == "zh" else "")
 
 
-def transcribe(ep, work):
+def transcribe(ep, work, feeds=None):
     """→ (逐字稿 markdown, 秒數, 語言, 轉錄器)"""
     media = work / "media.bin"
-    mb = download(ep["audio_url"], media) / 1048576
+    mb = fetch_audio(ep, media, feeds) / 1048576
     wav = work / "audio.wav"
     sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(media), "-vn", "-ac", "1", "-ar", "16000", str(wav)], timeout=1800)
     media.unlink(missing_ok=True)
@@ -563,6 +707,12 @@ def main():
             taken = {ep["id"]: ep["audio_url"] for ep, _ in auto}
             manual, status = plan_manual(reqs, (ms.to_dict() or {}).get("items") if ms.exists else {}, states, all_feeds(), taken,
                                          datetime.now(timezone.utc).isoformat(timespec="seconds"))
+            for it in status.values():                # 重新解析後換了集數ID：清掉舊 ID 沒有逐字稿的失敗紀錄
+                old = it.pop("replaces", "")
+                if old and (states.get(old) or {}).get("stage") == "failed" and not (states.get(old) or {}).get("transcript"):
+                    db.collection(COLL).document(old).delete()
+                    states.pop(old, None)
+                    log(f"手動新增：集數改為 {it.get('episodeId')}，移除舊的失敗紀錄 {old}")
             sref.set({"items": status, "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds")})
             ids = {ep["id"] for ep, _ in manual}
             auto = [j for j in auto if j[0]["id"] not in ids]
@@ -578,7 +728,7 @@ def main():
         work = Path(tempfile.mkdtemp(prefix="pn-"))
         try:
             if action == "transcribe":
-                md, dur, lang, engine = transcribe(ep, work)
+                md, dur, lang, engine = transcribe(ep, work, all_feeds())
                 st = {"id": ep["id"], "code": ep["code"], "show": ep["show"], "title": ep["title"], "published": ep["published"],
                       "durationSec": dur, "language": lang, "transcriber": engine, "url": ep.get("url") or "",
                       "audioUrl": ep["audio_url"], "description": (ep.get("description") or "")[:2000],

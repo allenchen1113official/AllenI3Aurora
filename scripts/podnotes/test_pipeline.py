@@ -145,9 +145,86 @@ class ManualTest(unittest.TestCase):
         for bad, why in ((dict(a, audioUrl="http://cdn/x.mp3"), "https"), (dict(a, title=""), "標題"), (dict(a, code="Bad Code"), "節目代碼"), (dict(a, published="11/20"), "日期")):
             self.assertIn(why, self.plan([req(**bad)])[1]["abc123"]["error"])
 
+    def test_episode_page_url_of_known_show_resolves_via_rss(self):
+        """2026-11-29：音檔網址貼成單集網頁 → ffmpeg Invalid data。常聽節目改由 RSS 對出音檔與實際發布日期"""
+        P._FEED_ITEMS.clear()
+        a = dict(kind="audio", code="yutinghao", title="自訂標題", audioUrl="https://ex.com/a?utm=1", published="2026-11-29")
+        jobs, new = self.plan([req(**a)])
+        ep = new["abc123"]["ep"]
+        self.assertEqual((jobs, ep["audio_url"], ep["published"], ep["title"], ep["url"]),
+                         ([("yutinghao-20261124", "transcribe")], "https://cdn/a.mp3", "2026-11-24", "自訂標題", "https://ex.com/a"))
+        jobs, new = self.plan([req(**dict(a, audioUrl="https://open.spotify.com/episode/xyz", title="b YESTERDAY"))])   # 網址對不到 → 標題
+        self.assertEqual((jobs, new["abc123"]["ep"]["audio_url"]), ([("yutinghao-20261123", "transcribe")], "https://cdn/b.mp3"))
+        _, new = self.plan([req(**dict(a, audioUrl="https://open.spotify.com/episode/xyz", title="對不到的標題哦哦"))])
+        self.assertIn("Spotify", new["abc123"]["error"])
+        jobs, new = self.plan([req(**dict(a, code="myshow", audioUrl="https://host/ep/1"))])            # 非常聽節目：照填的資料，下載時再從網頁找
+        self.assertEqual((jobs, new["abc123"]["ep"]["url"]), ([("myshow-20261129", "transcribe")], "https://host/ep/1"))
+        link = "https://podcasts.apple.com/us/podcast/ep88-ai-agents/id1500000001?i=1000700000001"     # Apple 單集連結貼在音檔網址欄
+        self.assertEqual(self.plan([req(**dict(a, audioUrl=link))])[0], [("ap1500000001-20261128", "transcribe")])
+
+    def test_failed_page_url_request_is_reresolved_and_old_failure_replaced(self):
+        P._FEED_ITEMS.clear()
+        r = req(kind="audio", code="yutinghao", title="自訂標題", audioUrl="https://ex.com/a", published="2026-11-29")
+        old = {"id": "yutinghao-20261129", "code": "yutinghao", "show": "游庭皓的財經皓角", "title": "自訂標題", "audio_url": "https://ex.com/a",
+               "published": "2026-11-29", "url": "", "lang": "zh"}
+        status = {"abc123": {"state": "resolved", "episodeId": old["id"], "ep": old, "retry": ""}}
+        jobs, new = self.plan([r], status=status, states={old["id"]: {"stage": "failed", "attempts": 1}})
+        self.assertEqual((jobs, new["abc123"]["replaces"], new["abc123"]["ep"]["audio_url"]),
+                         ([("yutinghao-20261124", "transcribe")], "yutinghao-20261129", "https://cdn/a.mp3"))
+        done = {"abc123": dict(status["abc123"])}                                                      # 已轉錄的不重新解析
+        jobs, new = self.plan([r], status=done, states={old["id"]: {"stage": "transcribed", "transcript": "x"}})
+        self.assertEqual((jobs, "replaces" in new["abc123"]), ([("yutinghao-20261129", "note")], False))
+
     def test_removed_requests_are_pruned_from_status(self):
         _, new = self.plan([req()], status={"gone99": {"state": "resolved"}})
         self.assertEqual(list(new), ["abc123"])
+
+
+class DownloadTest(unittest.TestCase):
+    """音檔網址其實是網頁時：從網頁／RSS 找出真正的音檔"""
+    PAGE = ('<!DOCTYPE html><html><head><title>x</title></head><body><script>self.__next_f.push([1,"{\\"audio\\":'
+            '\\"https://file.cdn.firstory.me/Record/u1/abc.mp3\\",\\"t\\":1}"])</script></body></html>').encode()
+    MP3 = b"ID3\x04" + b"\x00" * 20000
+
+    def run_fetch(self, table, ep, feeds=None):
+        calls = []
+        def fake(url, dest, max_mb=600):
+            calls.append(url)
+            body, ctype = table[url]
+            Path(dest).write_bytes(body)
+            return len(body), ctype
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(P, "download", fake), \
+                mock.patch.object(P, "fetch", lambda url, timeout=60: RSS):
+            return P.fetch_audio(ep, Path(d) / "media.bin", feeds), calls
+
+    def test_real_audio_passes_through(self):
+        n, calls = self.run_fetch({"https://cdn/a.mp3": (self.MP3, "audio/mpeg")}, {"audio_url": "https://cdn/a.mp3"})
+        self.assertEqual((n, calls), (len(self.MP3), ["https://cdn/a.mp3"]))
+        n, _ = self.run_fetch({"https://cdn/a": (self.MP3, "text/plain")}, {"audio_url": "https://cdn/a"})   # Content-Type 亂標但檔頭是音檔
+        self.assertEqual(n, len(self.MP3))
+
+    def test_episode_page_falls_back_to_embedded_audio(self):
+        ep = {"audio_url": "https://open.firstory.fm/story/s1", "code": "x", "title": "t"}
+        n, calls = self.run_fetch({ep["audio_url"]: (self.PAGE, "text/html"),
+                                   "https://file.cdn.firstory.me/Record/u1/abc.mp3": (self.MP3, "audio/mpeg")}, ep)
+        self.assertEqual((n, calls[1], ep["audio_src"]), (len(self.MP3), "https://file.cdn.firstory.me/Record/u1/abc.mp3", calls[1]))
+
+    def test_page_without_audio_uses_rss_title_or_explains(self):
+        P._FEED_ITEMS.clear()
+        html = (b"<html><body>no audio here</body></html>" + b" " * 20000, "text/html")
+        ep = {"audio_url": "https://open.spotify.com/episode/x", "code": "yutinghao", "title": "A today"}
+        n, calls = self.run_fetch({ep["audio_url"]: html, "https://cdn/a.mp3": (self.MP3, "audio/mpeg")}, ep, [SHOW])
+        self.assertEqual(calls[1], "https://cdn/a.mp3")
+        with self.assertRaisesRegex(RuntimeError, "是網頁、不是音檔"):
+            self.run_fetch({"https://h/p": html}, {"audio_url": "https://h/p", "code": "none", "title": "zzzzzzzz"}, [SHOW])
+        with self.assertRaisesRegex(RuntimeError, "太小"):
+            self.run_fetch({"https://cdn/s.mp3": (b"ID3" + b"0" * 100, "audio/mpeg")}, {"audio_url": "https://cdn/s.mp3"})
+
+    def test_audio_from_page_variants(self):
+        self.assertEqual(P.audio_from_page('<meta property="og:audio" content="https://c/x.m4a?a=1&amp;b=2">'), "https://c/x.m4a?a=1&b=2")
+        self.assertEqual(P.audio_from_page('<audio controls src="/media/e1.mp3"></audio>', "https://h.com/ep/1"), "https://h.com/media/e1.mp3")
+        self.assertEqual(P.audio_from_page('{"url":"https:\\/\\/c.io\\/a\\/b.mp3?x=1"}'), "https://c.io/a/b.mp3?x=1")
+        self.assertEqual(P.audio_from_page("<html>nothing</html>"), "")
 
 
 class NoteTest(unittest.TestCase):

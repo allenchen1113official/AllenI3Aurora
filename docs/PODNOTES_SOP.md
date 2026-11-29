@@ -29,13 +29,14 @@ Allen 的決定：只做後台勾選的節目（先開 游庭皓的財經皓角�
 |---|---|---|
 | 常聽節目挑一集 | 選節目 →「載入最近集數」點「加入」；瀏覽器讀不到該節目 RSS（跨網域）時改填發布日期（台北）／標題關鍵字 | 點選的集數直接帶音檔網址；日期／關鍵字由管線到該節目 RSS 找（同日多集取最新） |
 | Apple Podcasts 連結 | 對該集「⋯ → 分享 → 拷貝連結」（網址含 `?i=`） | iTunes lookup 查節目名稱、標題、音檔（最近 200 集內）；RSS 與 feeds.json 相同就沿用該節目代碼與語言設定，否則代碼 `ap<節目ID>` |
-| 音檔網址 | 節目（或自訂名稱＋代碼）、集數標題、發布日期、https 音檔直連 | 直接下載 |
+| 音檔網址 | 節目（或自訂名稱＋代碼）、集數標題、發布日期、https 音檔直連**或單集網頁網址** | 音檔直連：直接下載。單集網頁（如 `open.firstory.fm/story/…`）：常聽節目先到 RSS 以網址（對不到再用標題）找出該集，改用 RSS 的音檔與**實際發布日期**；其他節目下載時從網頁原始碼找音檔（og:audio／`<audio>`／內嵌的 .mp3）。貼 Apple Podcasts 單集連結自動改走 iTunes lookup；Spotify／YouTube 只有常聽節目能靠標題對到 RSS |
 
 - 資料：Firestore `aurora_podnotes/manual` `{items:[{rid, kind: rss|apple|audio, code, show, lang, date, keyword, link, audioUrl, title, published, addedAt, retry}], updatedAt}`（管理者寫、最多 30 筆，規則 r17）。管線每輪**優先**處理，解析結果回寫 `aurora_podnotes/manual_status`（`{items:{<rid>:{state: resolved|failed, episodeId, show, title, ep, error, attempts, retry}}}`，前端不可寫）；轉錄與筆記階段照舊記在 `aurora_podcast_transcripts/<集數ID>`。
 - 集數 ID 仍是 `<代碼>-<YYYYMMDD>`；同節目同一天已有**另一集**時用 `<代碼>-2-<YYYYMMDD>`（-3…），同一個音檔視為同一集、不重做。
 - 找不到集數自動再試到第 3 輪，之後等後台按「重試」；已完成的按「重做」會重新轉錄並重寫筆記（`retry` 時間戳改變即視為重試）。從清單移除只是不再追蹤，已做好的筆記不受影響。
 - 「儲存並立即處理」另寫一筆 `aurora_ops_requests`（`podnotes.yml` dispatch），排程監控代理幾分鐘內啟動管線；「只儲存」則等下一輪排程。手動以節目代碼執行 workflow（`episode` 參數）時不處理手動新增清單。
-- 測試：`test_pipeline.py` 的 `ManualTest`、`podnotes.test.mjs`「手動新增」。
+- **2026-11-29 修正**：音檔網址欄貼成單集網頁時，管線把網頁當音檔下載 → `ffmpeg … Invalid data found when processing input`。現在下載後先看 Content-Type 與檔頭，是網頁就照上表找真正的音檔，找不到會在處理進度寫明原因；還沒轉錄成功的「音檔網址」請求每輪重新解析一次，集數ID 因發布日期更正而改變時，舊 ID 的失敗紀錄會自動清掉。
+- 測試：`test_pipeline.py` 的 `ManualTest`、`DownloadTest`、`podnotes.test.mjs`「手動新增」。
 
 ## 設定
 
