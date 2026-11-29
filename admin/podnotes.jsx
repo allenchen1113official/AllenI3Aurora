@@ -1,12 +1,15 @@
 /* =====================================================================
    Podcast 重點筆記（後台導覽「Podcast 重點筆記」、admin/#podnotes）
    常聽 Podcast 每集：GitHub Actions 下載音檔 → FunASR 逐字稿 → Claude API 摘要、康乃爾筆記、三平台文案 → 莫蘭迪藍圖卡 → PilotOne 審核。
-   三分頁：
+   四分頁：
      筆記    已完成的集數（同源 data/podnotes.json）：重點、康乃爾筆記、社群圖卡、PilotOne 草稿連結；
              點開可讀逐字稿（Firestore aurora_podcast_transcripts，管理者唯讀；不在前台公開）
      處理進度 雲端管線（.github/workflows/podnotes.yml）每集的階段：已轉錄／筆記完成／失敗（aurora_podcast_transcripts 的 stage）
      啟用節目 勾選要做逐字稿＋筆記＋送審的節目（aurora_podnotes/shows；雲端管線每次執行時讀取），
              節目清單與 RSS 來自網站 scripts/podcast/feeds.json；後台沒設定的節目看 feeds.json 的 notes 欄位
+     手動新增 指定「單一集」做筆記（aurora_podnotes/manual，最多 30 筆；雲端管線每輪優先處理、不看 36 小時時間窗、
+             不受啟用節目限制）：從常聽節目 RSS 挑一集（或用發布日期／標題關鍵字）、貼 Apple Podcasts 單集連結、或直接給音檔網址；
+             管線把解析結果回寫 aurora_podnotes/manual_status；儲存後可寫 aurora_ops_requests 請監控代理立即觸發 podnotes.yml
    需於 admin.jsx 之後載入（共用 db、errText）。掛 window.PodNotesPanel。
    ===================================================================== */
 (function () {
@@ -77,6 +80,294 @@ function ShowsTab() {
       <div style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 14, flexWrap: "wrap" }}>
         <button className="ad-btn primary" onClick={save} disabled={busy || !dirty}>{busy ? "儲存中…" : "儲存啟用設定"}</button>
         {msg ? <span style={{ color: msg.includes("失敗") ? "var(--danger)" : "var(--success)", fontSize: 13 }}>{msg}</span> : null}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- 手動新增一集 ---------------- */
+const MANUAL_DOC = () => db.collection("aurora_podnotes").doc("manual");
+const MANUAL_STATUS_DOC = () => db.collection("aurora_podnotes").doc("manual_status");
+const MANUAL_MAX = 30;
+const CODE_RE = /^[a-z0-9][a-z0-9-]{1,30}$/;
+const APPLE_EP_RE = /^https:\/\/podcasts\.apple\.com\/(?:[a-z]{2}\/)?podcast\/(?:[^/?#]+\/)?id\d+\?(?:[^#]*&)?i=\d+/i;
+const REQ_FIELDS = ["rid", "kind", "code", "show", "lang", "date", "keyword", "link", "audioUrl", "title", "published", "addedAt", "retry"];
+const tpeToday = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+const tpeDate = (ms) => new Date(ms + 8 * 3600e3).toISOString().slice(0, 10);
+const newRid = () => { let r = ""; while (r.length < 10) r += Math.random().toString(36).slice(2); return r.slice(0, 10); };
+/* 只留有值的欄位（規則與管線都只認這些欄位） */
+const cleanReq = (x) => { const o = {}; REQ_FIELDS.forEach((k) => { const v = String(x[k] == null ? "" : x[k]).trim().slice(0, 600); if (v) o[k] = v; }); return o; };
+const reqKey = (x) => (x.kind === "apple" ? "L|" + x.link : x.kind === "audio" ? "A|" + x.audioUrl : `R|${x.code}|${x.date || ""}|${(x.keyword || "").toLowerCase()}`);
+/* 瀏覽器端解析節目 RSS（供「挑一集」用；讀不到就改用日期／關鍵字，由雲端管線去找） */
+function parseFeed(xml) {
+  const doc = new DOMParser().parseFromString(xml, "text/xml");
+  if (doc.getElementsByTagName("parsererror").length) throw new Error("RSS 格式無法解析");
+  const txt = (it, tag) => { const n = it.getElementsByTagName(tag)[0]; return n ? (n.textContent || "").trim() : ""; };
+  const out = [];
+  Array.from(doc.getElementsByTagName("item")).forEach((it) => {
+    const enc = it.getElementsByTagName("enclosure")[0];
+    const audio = enc ? enc.getAttribute("url") || "" : "";
+    const ms = Date.parse(txt(it, "pubDate"));
+    if (!/^https?:\/\//.test(audio) || !isFinite(ms)) return;
+    out.push({ title: txt(it, "title"), link: txt(it, "link"), audioUrl: audio.replace(/^http:\/\//, "https://"), ms, published: tpeDate(ms), duration: txt(it, "itunes:duration") });
+  });
+  return out.sort((a, b) => b.ms - a.ms);
+}
+const M_ST = {
+  unsaved: ["未儲存", "var(--illumination)"], waiting: ["等待雲端管線處理", "var(--text-2)"], notfound: ["找不到集數", "var(--danger)"],
+  queued: ["已找到・待轉錄", "var(--intelligence)"], transcribed: ["已轉錄・待寫筆記", "var(--intelligence)"],
+  noted: ["筆記完成・已送審", "var(--success)"], failed: ["失敗", "var(--danger)"],
+};
+
+function ManualTab() {
+  const [feeds, setFeeds] = useState(null);
+  const [items, setItems] = useState(null);
+  const [saved, setSaved] = useState("[]");
+  const [status, setStatus] = useState({});
+  const [stages, setStages] = useState({});
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState(null);                 // {ok, text}
+  const [mode, setMode] = useState("rss");
+  const [f, setF] = useState({ code: "", date: "", keyword: "", link: "", show: "", newCode: "", title: "", audioUrl: "", published: tpeToday(), lang: "zh" });
+  const [eps, setEps] = useState(null);                 // 該節目 RSS 的最近集數｜{error}｜"loading"
+  const set = (p) => setF((x) => ({ ...x, ...p }));
+  const say = (text, ok) => setMsg(text ? { text, ok: !!ok } : null);
+
+  const loadStatus = useCallback(async () => {
+    try {
+      const s = await MANUAL_STATUS_DOC().get();
+      const st = (s.exists && s.data().items) || {};
+      setStatus(st);
+      const ids = Array.from(new Set(Object.values(st).map((x) => x && x.episodeId).filter((id) => POD_ID.test(id || ""))));
+      const docs = await Promise.all(ids.map((id) => db.collection(TR_COLL).doc(id).get().then((d) => [id, d.exists ? d.data() : null]).catch(() => [id, null])));
+      setStages(Object.fromEntries(docs.map(([id, d]) => [id, d ? { stage: d.stage || "", error: d.error || "", attempts: d.attempts || 0, headline: d.headline || "" } : null])));
+    } catch (e) { say("讀取處理狀態失敗：" + errText(e)); }
+  }, []);
+  const load = useCallback(async () => {
+    try {
+      const r = await fetch(BASE + "scripts/podcast/feeds.json", { cache: "no-store" });
+      const l = ((await r.json()).shows || []).filter((s) => s.code);
+      setFeeds(l);
+      setF((x) => (x.code ? x : { ...x, code: (l.find((s) => s.feed) || {}).code || "" }));
+    } catch (e) { say("讀取節目清單失敗：" + e.message); setFeeds([]); }
+    try {
+      const d = await MANUAL_DOC().get();
+      const l = (d.exists && Array.isArray(d.data().items) ? d.data().items : []).filter((x) => x && x.rid && x.kind).map(cleanReq);
+      setItems(l); setSaved(JSON.stringify(l));
+    } catch (e) { say("讀取手動新增清單失敗：" + errText(e)); setItems([]); }
+    await loadStatus();
+  }, [loadStatus]);
+  useEffect(() => { load(); }, [load]);
+  useEffect(() => { setEps(null); }, [f.code, mode]);
+
+  if (!feeds || items == null) return <div style={{ color: "var(--text-3)", padding: 20 }}>載入中…</div>;
+  const withFeed = feeds.filter((s) => s.feed);
+  const rssShow = withFeed.find((s) => s.code === f.code) || withFeed[0] || null;   // 「常聽節目挑一集」只列有 RSS 的節目
+  const showOf = (code) => feeds.find((s) => s.code === code);
+  const dirty = JSON.stringify(items) !== saved;
+  const savedRids = new Set(JSON.parse(saved).map((x) => x.rid));
+
+  const push = (req) => {
+    const r = cleanReq({ ...req, rid: newRid(), addedAt: new Date().toISOString() });
+    if (items.some((x) => reqKey(x) === reqKey(r))) { say("這一集已在清單中"); return false; }
+    if (items.length >= MANUAL_MAX) { say(`清單最多 ${MANUAL_MAX} 筆，請先「清掉已完成」`); return false; }
+    setItems((l) => [...l, r]);
+    say("已加入，按「儲存並立即處理」後生效", true);
+    return true;
+  };
+  const loadEps = async () => {
+    const s = rssShow;
+    if (!s) return;
+    setEps("loading");
+    try {
+      const r = await fetch(s.feed, { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const l = parseFeed(await r.text()).slice(0, 40);
+      setEps(l.length ? l : { error: "RSS 裡沒有可下載音檔的集數" });
+    } catch (e) { setEps({ error: "瀏覽器讀不到這個節目的 RSS（" + (e.message || "跨網域限制") + "）。請改用下方「發布日期／標題關鍵字」，雲端管線會代為尋找。" }); }
+  };
+  const addEp = (e) => { const s = rssShow; push({ kind: "audio", code: s.code, show: s.show, lang: s.lang || "", title: e.title, audioUrl: e.audioUrl, published: e.published, link: /^https:\/\//.test(e.link) ? e.link : "" }); };
+  const addRss = () => {
+    const s = rssShow;
+    if (!s) return say("請先選節目");
+    if (!f.date && !f.keyword.trim()) return say("請填發布日期或標題關鍵字（至少一項）");
+    if (push({ kind: "rss", code: s.code, show: s.show, date: f.date, keyword: f.keyword })) set({ keyword: "" });
+  };
+  const addApple = () => {
+    const link = f.link.trim();
+    if (!APPLE_EP_RE.test(link)) return say("請貼 Apple Podcasts 的「單集」連結（網址含 ?i=…）：在 Apple Podcasts 對該集按 ⋯ → 分享 → 拷貝連結");
+    if (push({ kind: "apple", link, lang: f.lang })) set({ link: "" });
+  };
+  const addAudio = () => {
+    const known = f.code !== "__new" ? showOf(f.code) : null;
+    const code = known ? known.code : f.newCode.trim().toLowerCase();
+    const show = known ? known.show : f.show.trim();
+    if (!show) return say("請填節目名稱");
+    if (!CODE_RE.test(code)) return say("節目代碼須為英數小寫 2～31 字（可含 -），例：myshow");
+    if (!known && feeds.some((s) => s.code === code)) return say(`代碼「${code}」已是常聽節目，請直接在「節目」選它`);
+    if (!f.title.trim()) return say("請填集數標題");
+    if (!/^https:\/\/\S+$/.test(f.audioUrl.trim())) return say("音檔網址須為 https:// 開頭的直接下載連結（mp3／m4a）");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f.published)) return say("請選發布日期");
+    if (push({ kind: "audio", code, show, lang: known ? known.lang || "" : f.lang, title: f.title, audioUrl: f.audioUrl, published: f.published })) set({ title: "", audioUrl: "" });
+  };
+
+  const stateOf = (x) => {
+    if (!savedRids.has(x.rid)) return { k: "unsaved" };
+    const s = status[x.rid];
+    if (!s || (x.retry || "") !== (s.retry || "")) return { k: "waiting", s };
+    if (s.state === "failed") return { k: "notfound", s, error: `（第 ${s.attempts || 1} 次）${s.error || ""}${(s.attempts || 1) >= 3 ? "；已停止自動重試" : "；下一輪自動再找"}` };
+    const d = stages[s.episodeId];
+    if (!d) return { k: "queued", s };
+    if (d.stage === "failed") return { k: "failed", s, error: `（第 ${d.attempts || 1} 次）${d.error || ""}` };
+    return { k: d.stage === "noted" ? "noted" : d.stage === "transcribed" ? "transcribed" : "queued", s, d, error: d.stage === "transcribed" && d.error ? "寫筆記失敗，下一輪再試：" + d.error : "" };
+  };
+  const doneCount = items.filter((x) => stateOf(x).k === "noted").length;
+  const save = async (runNow) => {
+    setBusy(true); say("");
+    try {
+      const at = new Date().toISOString();
+      await MANUAL_DOC().set({ items: items.map(cleanReq), updatedAt: at });
+      setSaved(JSON.stringify(items));
+      let text = "已儲存 ✓ 雲端管線下一輪（台北 10:17／13:47／20:17／22:47）會優先處理。";
+      if (runNow) {
+        try {
+          await db.collection("aurora_ops_requests").add({
+            workflow: "podnotes.yml", action: "dispatch", inputs: {}, note: "後台手動新增 Podcast 集數", state: "queued", mode: "queue",
+            requestedBy: (typeof auth !== "undefined" && auth && auth.currentUser && auth.currentUser.email) || "", requestedAt: at,
+          });
+          text = "已儲存並送出處理請求 ✓ 排程監控代理幾分鐘內會啟動雲端管線；一集約需 10～20 分鐘，完成後進 PilotOne 審核。可按「重新整理狀態」查看。";
+        } catch (e) { text = "已儲存 ✓ 但送出立即處理請求失敗（" + errText(e) + "），會等下一輪排程處理。"; }
+      }
+      say(text, true);
+    } catch (e) { say("儲存失敗：" + errText(e)); }
+    setBusy(false);
+  };
+
+  const seg = (id, label) => <button key={id} className={"ad-btn" + (mode === id ? " primary" : " ghost")} style={{ padding: "7px 12px", fontSize: 13 }} onClick={() => { setMode(id); say(""); }}>{label}</button>;
+  const fld = { display: "flex", flexDirection: "column", gap: 4, flex: "1 1 180px", minWidth: 0 };
+  const lbl = { color: "var(--text-3)", fontSize: 12 };
+  const row = { display: "flex", gap: 10, flexWrap: "wrap", alignItems: "flex-end" };
+  const langSel = <label style={{ ...fld, flex: "0 1 120px" }}><span style={lbl}>語言</span>
+    <select className="ad-in" value={f.lang} onChange={(e) => set({ lang: e.target.value })}><option value="zh">中文</option><option value="en">英文</option></select></label>;
+
+  return (
+    <div>
+      <div style={{ color: "var(--text-4)", fontSize: 12.5, lineHeight: 1.7, marginBottom: 12 }}>
+        指定<b style={{ color: "var(--text-1)" }}>單一集</b>做逐字稿＋康乃爾筆記＋三平台文案與圖卡，送 PilotOne 審核。不受「啟用節目」與 36 小時時間窗限制，可補做舊集或沒在常聽清單的節目；
+        同一集做過不會重複處理。
+      </div>
+
+      <div style={box}>
+        <div style={{ display: "flex", gap: 6, marginBottom: 12, flexWrap: "wrap" }}>{seg("rss", "常聽節目挑一集")}{seg("apple", "Apple Podcasts 連結")}{seg("audio", "音檔網址")}</div>
+
+        {mode === "rss" ? (
+          <div>
+            <div style={row}>
+              <label style={fld}><span style={lbl}>節目</span>
+                <select className="ad-in" data-testid="pn-show" value={rssShow ? rssShow.code : ""} onChange={(e) => set({ code: e.target.value })}>
+                  {withFeed.map((s) => <option key={s.code} value={s.code}>{s.show}</option>)}
+                </select></label>
+              <button className="ad-btn ghost" onClick={loadEps} disabled={eps === "loading" || !rssShow}>{eps === "loading" ? "讀取中…" : "載入最近集數"}</button>
+            </div>
+            {eps && eps.error ? <div style={{ color: "var(--illumination)", fontSize: 12.5, marginTop: 8 }}>{eps.error}</div> : null}
+            {Array.isArray(eps) ? (
+              <div style={{ marginTop: 10, maxHeight: 320, overflow: "auto", border: "1px solid var(--border)", borderRadius: "var(--radius-md)" }}>
+                {eps.map((e, i) => {
+                  const has = items.some((x) => x.audioUrl === e.audioUrl);
+                  return (
+                    <div key={i} style={{ display: "flex", gap: 10, alignItems: "center", padding: "8px 12px", borderTop: i ? "1px solid var(--border)" : "none" }}>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ color: "var(--text-1)", fontSize: 13.5, fontWeight: 700 }}>{e.title}</div>
+                        <div style={{ color: "var(--text-4)", fontSize: 11.5, fontFamily: "var(--font-mono)" }}>{e.published}{e.duration ? " · " + e.duration : ""}</div>
+                      </div>
+                      <button className="ad-btn ghost" style={{ padding: "5px 12px", fontSize: 12.5, flex: "none" }} disabled={has} onClick={() => addEp(e)}>{has ? "已加入" : "加入"}</button>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : null}
+            <div style={{ ...lbl, margin: "14px 0 6px" }}>或用發布日期／標題關鍵字指定（至少填一項；同日多集取最新、可再加關鍵字區分）</div>
+            <div style={row}>
+              <label style={{ ...fld, flex: "0 1 170px" }}><span style={lbl}>發布日期（台北）</span>
+                <input className="ad-in" type="date" data-testid="pn-date" max={tpeToday()} value={f.date} onChange={(e) => set({ date: e.target.value })} /></label>
+              <label style={fld}><span style={lbl}>標題關鍵字（選填）</span>
+                <input className="ad-in" data-testid="pn-keyword" placeholder="例：EP612、輝達" value={f.keyword} onChange={(e) => set({ keyword: e.target.value })} /></label>
+              <button className="ad-btn primary" data-testid="pn-add-rss" onClick={addRss}>加入清單</button>
+            </div>
+          </div>
+        ) : mode === "apple" ? (
+          <div>
+            <div style={row}>
+              <label style={{ ...fld, flex: "1 1 320px" }}><span style={lbl}>Apple Podcasts 單集連結（任何節目皆可）</span>
+                <input className="ad-in" data-testid="pn-link" inputMode="url" placeholder="https://podcasts.apple.com/tw/podcast/…/id123456789?i=1000…" value={f.link} onChange={(e) => set({ link: e.target.value })} /></label>
+              {langSel}
+              <button className="ad-btn primary" data-testid="pn-add-apple" onClick={addApple}>加入清單</button>
+            </div>
+            <div style={{ ...lbl, marginTop: 8 }}>在 Apple Podcasts 對該集按「⋯ → 分享 → 拷貝連結」。節目名稱、標題、音檔由雲端管線自動查出；常聽清單裡的節目會沿用它的語言設定。</div>
+          </div>
+        ) : (
+          <div style={{ display: "grid", gap: 10 }}>
+            <div style={row}>
+              <label style={fld}><span style={lbl}>節目</span>
+                <select className="ad-in" value={f.code} onChange={(e) => set({ code: e.target.value })}>
+                  {feeds.map((s) => <option key={s.code} value={s.code}>{s.show}</option>)}
+                  <option value="__new">其他節目（自行輸入）</option>
+                </select></label>
+              {f.code === "__new" ? <label style={fld}><span style={lbl}>節目名稱</span><input className="ad-in" value={f.show} onChange={(e) => set({ show: e.target.value })} /></label> : null}
+              {f.code === "__new" ? <label style={{ ...fld, flex: "0 1 150px" }}><span style={lbl}>節目代碼（英數小寫）</span><input className="ad-in" placeholder="myshow" value={f.newCode} onChange={(e) => set({ newCode: e.target.value })} /></label> : null}
+              {f.code === "__new" ? langSel : null}
+            </div>
+            <div style={row}>
+              <label style={{ ...fld, flex: "2 1 240px" }}><span style={lbl}>集數標題</span><input className="ad-in" data-testid="pn-title" value={f.title} onChange={(e) => set({ title: e.target.value })} /></label>
+              <label style={{ ...fld, flex: "0 1 170px" }}><span style={lbl}>發布日期（台北）</span><input className="ad-in" type="date" max={tpeToday()} value={f.published} onChange={(e) => set({ published: e.target.value })} /></label>
+            </div>
+            <div style={row}>
+              <label style={{ ...fld, flex: "1 1 320px" }}><span style={lbl}>音檔網址（https 直接下載，mp3／m4a，上限 600 MB）</span>
+                <input className="ad-in" data-testid="pn-audio" inputMode="url" placeholder="https://…/episode.mp3" value={f.audioUrl} onChange={(e) => set({ audioUrl: e.target.value })} /></label>
+              <button className="ad-btn primary" data-testid="pn-add-audio" onClick={addAudio}>加入清單</button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {msg ? <div data-testid="pn-msg" style={{ color: msg.ok ? "var(--success)" : "var(--danger)", fontSize: 13, margin: "0 0 12px", lineHeight: 1.6 }}>{msg.text}</div> : null}
+
+      <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 10, flexWrap: "wrap" }}>
+        <b style={{ color: "var(--text-1)" }}>手動新增清單</b>
+        <span style={{ color: "var(--text-4)", fontSize: 12 }}>{items.length}／{MANUAL_MAX}</span>
+        <div style={{ flex: 1 }} />
+        <button className="ad-btn ghost" style={{ padding: "6px 12px", fontSize: 12.5 }} onClick={loadStatus}>重新整理狀態</button>
+        {doneCount ? <button className="ad-btn ghost" style={{ padding: "6px 12px", fontSize: 12.5 }} onClick={() => setItems((l) => l.filter((x) => stateOf(x).k !== "noted"))}>清掉已完成（{doneCount}）</button> : null}
+      </div>
+      {items.length === 0 ? <div style={{ color: "var(--text-3)", padding: 12 }}>清單是空的。用上面的表單加入要做筆記的集數。</div> : (
+        <div style={{ display: "grid", gap: 8 }}>
+          {items.map((x) => {
+            const st = stateOf(x), s = st.s || {}, [label, color] = M_ST[st.k];
+            const title = s.title || x.title || (x.kind === "apple" ? "Apple Podcasts 單集（待查詢）" : [x.date, x.keyword ? `標題含「${x.keyword}」` : ""].filter(Boolean).join("・") + " 的集數");
+            const sub = [s.episodeId || "", s.published || x.published || "", x.kind === "rss" ? "RSS 搜尋" : x.kind === "apple" ? "Apple 連結" : "音檔網址"].filter(Boolean).join(" · ");
+            return (
+              <div key={x.rid} data-testid="pn-item" style={{ ...box, marginBottom: 0, padding: "12px 16px" }}>
+                <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                  <span style={{ ...chip(false), color }}>{label}</span>
+                  <span style={chip(true)}>{s.show || x.show || "節目待查詢"}</span>
+                  <div style={{ flex: 1 }} />
+                  {["notfound", "failed", "noted"].includes(st.k) ? <button className="ad-btn ghost" style={{ padding: "4px 10px", fontSize: 12 }} title={st.k === "noted" ? "重新轉錄並重寫筆記" : "再試一次"}
+                    onClick={() => setItems((l) => l.map((y) => (y.rid === x.rid ? { ...y, retry: new Date().toISOString() } : y)))}>{st.k === "noted" ? "重做" : "重試"}</button> : null}
+                  <button className="ad-btn ghost" style={{ padding: "4px 10px", fontSize: 12 }} onClick={() => setItems((l) => l.filter((y) => y.rid !== x.rid))}>移除</button>
+                </div>
+                <div style={{ color: "var(--text-1)", fontWeight: 700, marginTop: 6, overflowWrap: "anywhere" }}>{title}</div>
+                <div style={{ color: "var(--text-4)", fontSize: 11.5, fontFamily: "var(--font-mono)", marginTop: 2, overflowWrap: "anywhere" }}>{sub}</div>
+                {st.d && st.d.headline ? <div style={{ color: "var(--text-2)", fontSize: 13, marginTop: 4 }}>{st.d.headline}</div> : null}
+                {st.error ? <div style={{ color: "var(--danger)", fontSize: 12, marginTop: 4, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{st.error}</div> : null}
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <div style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 14, flexWrap: "wrap" }}>
+        <button className="ad-btn primary" data-testid="pn-save-run" onClick={() => save(true)} disabled={busy || !dirty}>{busy ? "儲存中…" : "儲存並立即處理"}</button>
+        <button className="ad-btn ghost" data-testid="pn-save" onClick={() => save(false)} disabled={busy || !dirty}>只儲存（等下一輪排程）</button>
+        {dirty ? <span style={{ color: "var(--illumination)", fontSize: 12.5 }}>有未儲存的變更</span> : null}
       </div>
     </div>
   );
@@ -205,7 +496,7 @@ function NotesTab() {
           {shows.map((s) => <button key={s} className="ad-btn ghost" style={{ padding: "6px 12px", fontSize: 12.5, ...(show === s ? { background: "var(--brand-soft)", color: "var(--text-1)" } : {}) }} onClick={() => setShow(s)}>{s}</button>)}
         </div>
       ) : null}
-      {list.length === 0 ? <div style={{ color: "var(--text-3)", padding: 12 }}>還沒有完成的筆記。雲端管線每天台北 10:17／13:47／20:17／22:47 處理啟用節目的最新一集，完成後會出現在這裡。</div> : (
+      {list.length === 0 ? <div style={{ color: "var(--text-3)", padding: 12 }}>還沒有完成的筆記。要指定某一集請到「手動新增」。雲端管線每天台北 10:17／13:47／20:17／22:47 處理啟用節目的最新一集，完成後會出現在這裡。</div> : (
         <div style={{ display: "grid", gap: 10 }}>
           {list.map((x) => (
             <button key={x.id} onClick={() => setSel(x)} style={{ ...box, marginBottom: 0, textAlign: "left", cursor: "pointer", display: "flex", gap: 14, alignItems: "center" }}>
@@ -233,8 +524,8 @@ function PodNotesPanel() {
     <div>
       <h2 style={{ fontFamily: "var(--font-display)", color: "var(--text-1)", fontSize: 22, margin: "0 0 4px" }}>Podcast 重點筆記</h2>
       <div style={{ color: "var(--text-3)", fontSize: 12.5, marginBottom: 14 }}>常聽節目逐字稿 → 康乃爾筆記 → FB／IG／Threads 文案與莫蘭迪藍圖卡 → PilotOne 審核發布。SOP：docs/PODNOTES_SOP.md</div>
-      <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>{t("notes", "筆記與逐字稿")}{t("progress", "處理進度")}{t("shows", "啟用節目")}</div>
-      {tab === "notes" ? <NotesTab /> : tab === "progress" ? <ProgressTab /> : <ShowsTab />}
+      <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>{t("notes", "筆記與逐字稿")}{t("manual", "手動新增")}{t("progress", "處理進度")}{t("shows", "啟用節目")}</div>
+      {tab === "notes" ? <NotesTab /> : tab === "manual" ? <ManualTab /> : tab === "progress" ? <ProgressTab /> : <ShowsTab />}
     </div>
   );
 }

@@ -42,3 +42,27 @@ test("前台資料不含逐字稿；Mac mini 引擎預設不掃 Podcast（避免
   for (const s of feeds) assert.match(s.code, /^[a-z0-9][a-z0-9-]{1,30}$/, s.show);
   assert.deepEqual(feeds.filter((s) => s.notes).map((s) => s.code).sort(), ["ailanren", "yutinghao", "zhaohua"]);
 });
+
+test("手動新增：規則只開放 shows／manual 兩份文件、後台與管線欄位一致、監控代理可觸發 podnotes.yml", async () => {
+  const rules = readFileSync("firebase/firestore.rules", "utf8");
+  assert.match(rules, /allow write: if isOwner\(\) && \(doc == 'shows' \|\| doc == 'manual'\)\s+&& request\.resource\.data\.keys\(\)\.hasOnly\(\['items', 'updatedAt'\]\)\s+&& request\.resource\.data\.items is list && request\.resource\.data\.items\.size\(\) <= 30;/);
+  assert.doesNotMatch(rules, /doc == 'manual_status'/, "manual_status 只能由管線（Admin SDK）寫");
+  const jsx = readFileSync("admin/podnotes.jsx", "utf8");
+  const py = readFileSync("scripts/podnotes/pipeline.py", "utf8");
+  assert.match(jsx, /MANUAL_DOC\(\)\.set\(\{ items: items\.map\(cleanReq\), updatedAt: at \}\)/);
+  assert.match(jsx, /const MANUAL_MAX = 30;/);
+  assert.match(py, /MANUAL_MAX = 30\n/);
+  const ui = JSON.parse(jsx.match(/const REQ_FIELDS = (\[[^\]]+\]);/)[1]);
+  const pipe = py.match(/REQ_KEYS = \(([^)]+)\)/)[1].split(",").map((x) => x.trim().replace(/"/g, ""));
+  assert.deepEqual(ui.filter((k) => k !== "addedAt").sort(), [...pipe].sort(), "後台寫入欄位須與管線讀取欄位一致");
+  assert.match(py, /MANUAL_DOC = \("aurora_podnotes", "manual"\)/);
+  assert.match(py, /MANUAL_STATUS_DOC = \("aurora_podnotes", "manual_status"\)/);
+  // 「儲存並立即處理」寫 aurora_ops_requests：workflow 須在監控代理的可觸發清單，欄位須在規則白名單內
+  const { policyFor } = await import("../monitor/registry.mjs");
+  assert.equal(policyFor("podnotes.yml").dispatch, true);
+  const req = jsx.match(/collection\("aurora_ops_requests"\)\.add\(\{([\s\S]*?)\}\);/)[1];
+  assert.match(req, /workflow: "podnotes\.yml", action: "dispatch", inputs: \{\}/);
+  assert.match(req, /state: "queued", mode: "queue"/);
+  const white = rules.match(/function opsReqFields\(\) \{\s+return \[([\s\S]*?)\];/)[1];
+  for (const k of req.match(/\b([a-zA-Z]+):/g).map((x) => x.slice(0, -1)).filter((k) => !["typeof"].includes(k))) assert.ok(white.includes(`'${k}'`), `aurora_ops_requests 欄位 ${k} 不在規則白名單`);
+});

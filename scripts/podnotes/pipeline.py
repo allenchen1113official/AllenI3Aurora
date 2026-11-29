@@ -14,6 +14,9 @@
      → 送審包寫到 content 分支工作目錄 content/pn-<集數ID>/<YYYYMMDD>/（social-publish 匯入 PilotOne 草稿）
      → 圖卡 assets/podnotes/、索引 data/podnotes.json（前台；不含逐字稿）→ Firestore 套用校正、stage＝noted
      沒有金鑰：只轉錄並保存逐字稿，加上金鑰後下一輪自動補做筆記
+  5. 後台「Podcast 重點筆記 → 手動新增」指定的單集（Firestore aurora_podnotes/manual）每輪優先處理：
+     rss＝常聽節目依發布日期／標題關鍵字從 RSS 找、apple＝Apple Podcasts 單集連結（iTunes lookup）、audio＝直接給音檔網址；
+     不看 36 小時時間窗、不受「啟用節目」限制；解析結果寫 aurora_podnotes/manual_status 供後台顯示
 用法（workflow 內）：
   python3 scripts/podnotes/pipeline.py --content-dir _content [--episode <代碼>] [--force] [--dry-run]
 環境變數：FIREBASE_SERVICE_ACCOUNT（必要）、ANTHROPIC_API_KEY（選用）、PODNOTES_MODEL（預設 claude-sonnet-5-5）
@@ -32,6 +35,13 @@ import make_package as MP      # noqa: E402  build_copy、validate
 TPE = timezone(timedelta(hours=8))
 COLL = "aurora_podcast_transcripts"
 SHOWS_DOC = ("aurora_podnotes", "shows")
+MANUAL_DOC = ("aurora_podnotes", "manual")                 # 後台手動新增的單集（管理者寫）
+MANUAL_STATUS_DOC = ("aurora_podnotes", "manual_status")   # 管線回寫的解析結果（僅 Admin SDK 寫）
+MANUAL_MAX = 30
+MANUAL_RESOLVE_ATTEMPTS = 3                                # 找不到集數時自動再試幾輪（之後等後台按「重試」）
+CODE_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,30}$")
+RID_RE = re.compile(r"^[a-z0-9]{6,24}$")
+APPLE_RE = re.compile(r"^https://podcasts\.apple\.com/(?:([a-z]{2})/)?podcast/(?:[^/?#]+/)?id(\d+)(?:\?(?:[^#]*&)?i=(\d+))?", re.I)
 FEEDS = REPO / "scripts" / "podcast" / "feeds.json"
 DATA = REPO / "data" / "podnotes.json"
 CARDS = REPO / "assets" / "podnotes"
@@ -96,6 +106,169 @@ def plan(shows, states, now, only=None, force=False, max_age_h=36):
             else:
                 out.append((ep, "transcribe"))
     return out
+
+
+# ───────────────────────── 手動新增的單集 ─────────────────────────
+REQ_KEYS = ("rid", "kind", "code", "show", "lang", "date", "keyword", "link", "audioUrl", "title", "published", "retry")
+
+
+def all_feeds():
+    return json.loads(FEEDS.read_text(encoding="utf-8")).get("shows") or []
+
+
+def clean_requests(doc):
+    """aurora_podnotes/manual → 合法的請求（最多 MANUAL_MAX 筆；欄位一律轉字串）"""
+    out, seen = [], set()
+    for it in (doc or {}).get("items") or []:
+        if not isinstance(it, dict):
+            continue
+        r = {k: str(it.get(k) or "").strip()[:600] for k in REQ_KEYS}
+        if not RID_RE.match(r["rid"]) or r["rid"] in seen or r["kind"] not in ("rss", "apple", "audio"):
+            continue
+        seen.add(r["rid"])
+        out.append(r)
+    return out[:MANUAL_MAX]
+
+
+def guess_lang(text):
+    return "zh" if re.search(r"[一-鿿]", text or "") else "en"
+
+
+def ep_from_item(show, it):
+    """RSS／iTunes 的一集 → 管線用的集數 dict（欄位同 ytnotes.pick_episodes）"""
+    link = it.get("link") or ""
+    return {"id": f"{show['code']}-{Y.tpe_ymd(it['pub'])}", "code": show["code"], "show": show.get("show") or show["code"],
+            "title": it["title"], "url": link if link.startswith("http") else (show.get("page") or ""),
+            "audio_url": it["audio_url"], "published": it["pub"].astimezone(TPE).strftime("%Y-%m-%d"),
+            "pub_iso": it["pub"].astimezone(TPE).isoformat(timespec="seconds"), "duration_sec": int(it.get("duration_sec") or 0),
+            "lang": show.get("lang") or guess_lang(it["title"]), "asr": show.get("asr") or "",
+            "description": (it.get("description") or "")[:2000], "guid": it.get("guid") or ""}
+
+
+def match_item(items, date, keyword):
+    """RSS 集數（新到舊）裡找：台北發布日期＝date、標題含 keyword；多筆取最新"""
+    ymd, kw = re.sub(r"\D", "", date or ""), (keyword or "").lower()
+    if not ymd and not kw:
+        raise ValueError("請指定發布日期或標題關鍵字")
+    for it in items:
+        if (not ymd or Y.tpe_ymd(it["pub"]) == ymd) and (not kw or kw in it["title"].lower()):
+            return it
+    what = "、".join(x for x in (f"{date} 發布" if ymd else "", f"標題含「{keyword}」" if kw else "") if x)
+    raise ValueError(f"RSS 最近 {len(items)} 集裡找不到{what}的集數")
+
+
+def resolve_rss(req, feeds):
+    show = next((f for f in feeds if f.get("code") == req["code"] and f.get("feed")), None)
+    if not show:
+        raise ValueError(f"feeds.json 沒有節目代碼「{req['code']}」的 RSS")
+    return ep_from_item(show, match_item(Y.parse_rss(fetch(show["feed"])), req["date"], req["keyword"]))
+
+
+def _norm_feed(u):
+    return re.sub(r"^https?://", "", str(u or "").strip().lower()).rstrip("/")
+
+
+def resolve_apple(req, feeds):
+    m = APPLE_RE.match(req["link"])
+    if not m or not m.group(3):
+        raise ValueError("不是 Apple Podcasts 單集連結（網址需含 ?i=…；請在 Apple Podcasts 對「單集」按分享→拷貝連結）")
+    cc, pid, tid = (m.group(1) or "tw").lower(), m.group(2), m.group(3)
+    d = json.loads(fetch(f"https://itunes.apple.com/lookup?id={pid}&entity=podcastEpisode&limit=200&country={cc}").decode("utf-8"))
+    res = [r for r in d.get("results") or [] if isinstance(r, dict)]
+    hit = next((r for r in res if str(r.get("trackId")) == tid and str(r.get("episodeUrl") or "").startswith("http")), None)
+    if not hit:
+        raise ValueError("Apple Podcasts 查不到這一集（只能查到該節目最近 200 集，或這集沒有公開音檔）")
+    col = next((r for r in res if r.get("feedUrl")), {})
+    name = str(hit.get("collectionName") or col.get("collectionName") or "").strip()
+    show = next((f for f in feeds if f.get("code") and f.get("feed") and _norm_feed(f["feed"]) == _norm_feed(col.get("feedUrl"))), None) \
+        or next((f for f in feeds if f.get("code") and name and (f.get("show", "") in name or name in f.get("show", ""))), None) \
+        or {"show": name or f"Apple Podcasts {pid}", "code": f"ap{pid}", "lang": req["lang"] if req["lang"] in ("zh", "en") else ""}
+    try:
+        pub = datetime.fromisoformat(str(hit.get("releaseDate") or "").replace("Z", "+00:00"))
+    except ValueError:
+        raise ValueError("Apple Podcasts 回傳的發布時間無法解析")
+    if pub.tzinfo is None:
+        pub = pub.replace(tzinfo=timezone.utc)
+    return ep_from_item(show, {"title": str(hit.get("trackName") or "").strip(), "link": str(hit.get("trackViewUrl") or req["link"]),
+                               "audio_url": hit["episodeUrl"], "pub": pub, "duration_sec": int((hit.get("trackTimeMillis") or 0) / 1000),
+                               "description": re.sub(r"<[^>]+>", " ", str(hit.get("description") or "")), "guid": str(hit.get("episodeGuid") or "")})
+
+
+def resolve_audio(req, feeds):
+    if not req["audioUrl"].startswith("https://"):
+        raise ValueError("音檔網址須為 https://")
+    if not req["title"]:
+        raise ValueError("缺集數標題")
+    if not CODE_RE.match(req["code"]):
+        raise ValueError("節目代碼須為英數小寫（2～31 字，可含 -）")
+    try:
+        pub = datetime.strptime(req["published"], "%Y-%m-%d").replace(hour=12, tzinfo=TPE)
+    except ValueError:
+        raise ValueError("發布日期格式須為 YYYY-MM-DD")
+    known = next((f for f in feeds if f.get("code") == req["code"]), None)
+    show = dict(known) if known else {"show": req["show"] or req["code"], "code": req["code"]}
+    if req["lang"] in ("zh", "en") and not known:
+        show["lang"] = req["lang"]
+    return ep_from_item(show, {"title": req["title"], "link": req["link"], "audio_url": req["audioUrl"], "pub": pub})
+
+
+RESOLVERS = {"rss": resolve_rss, "apple": resolve_apple, "audio": resolve_audio}
+
+
+def unique_id(ep, states, taken):
+    """同節目同一天已有「另一集」時改用 <代碼>-2-<日期>、-3…（集數ID 仍符合 pn-<代碼>-<YYYYMMDD> 規則）"""
+    ymd = ep["id"][-8:]
+    for n in range(1, 10):
+        eid = ep["id"] if n == 1 else f"{ep['code']}-{n}-{ymd}"
+        st = states.get(eid)
+        if not Y.POD_ID.match(eid):
+            break
+        if st is None and eid not in taken:
+            return eid
+        if (st or {}).get("audioUrl") == ep["audio_url"] or taken.get(eid) == ep["audio_url"]:
+            return eid                                   # 同一個音檔＝同一集（已做過或本輪已排入）
+    raise ValueError("同節目同一天的集數太多，無法編號")
+
+
+def plan_manual(requests, status, states, feeds, taken, now_iso):
+    """後台手動新增 → ([(ep, 動作)], 新的 manual_status items)。
+    status：上一輪的 {rid: {...}}；taken：{本輪已排入的集數ID: 音檔網址}（自動選集先填入，避免同一集做兩次）"""
+    jobs, new = [], {}
+    for req in requests:
+        rid, s = req["rid"], (status or {}).get(req["rid"]) or {}
+        retry = req["retry"] != str(s.get("retry") or "")           # 後台按了「重試」
+        if s.get("state") == "resolved" and isinstance(s.get("ep"), dict) and s["ep"].get("id"):
+            ep = dict(s["ep"])
+        else:
+            tries = 0 if retry else int(s.get("attempts") or 0)
+            if s.get("state") == "failed" and tries >= MANUAL_RESOLVE_ATTEMPTS:
+                new[rid] = s
+                continue
+            try:
+                ep = RESOLVERS[req["kind"]](req, feeds)
+                ep["id"] = unique_id(ep, states, taken)
+            except Exception as e:                       # noqa: BLE001  找不到集數：記錄原因，下一輪再試
+                new[rid] = {"state": "failed", "error": str(e)[:300], "attempts": tries + 1, "retry": req["retry"], "at": now_iso}
+                log(f"✗ 手動新增 {rid}（{req['kind']}）：{e}")
+                continue
+        new[rid] = {"state": "resolved", "episodeId": ep["id"], "show": ep["show"], "title": ep["title"][:200],
+                    "published": ep["published"], "ep": ep, "retry": req["retry"], "at": s.get("at") or now_iso}
+        st = states.get(ep["id"]) or {}
+        stage = st.get("stage")
+        ready = stage == "transcribed" and st.get("transcript")
+        if ep["id"] in taken and not retry:
+            continue
+        if retry:
+            action = "note" if ready else "transcribe"
+        elif stage == "noted" or (stage == "failed" and int(st.get("attempts") or 0) >= MAX_ATTEMPTS):
+            continue
+        else:
+            action = "note" if ready else "transcribe"
+        if ep["id"] in taken:                            # 重試且自動選集本輪也排了同一集：以重試的動作為準
+            jobs[:] = [j for j in jobs if j[0]["id"] != ep["id"]]
+        taken[ep["id"]] = ep["audio_url"]
+        jobs.append((ep, action))
+    return jobs, new
 
 
 # ───────────────────────── 轉錄 ─────────────────────────
@@ -380,7 +553,21 @@ def main():
             continue
         todo.append(show)
     states = {d.id: d.to_dict() for d in db.collection(COLL).where("stage", "in", ["transcribed", "noted", "failed"]).limit(500).stream()}
-    jobs = plan(todo, states, now, only=a.episode or None, force=a.force)[: a.max]
+    auto = plan(todo, states, now, only=a.episode or None, force=a.force)
+    manual = []
+    if not a.episode:                                # 手動指定節目代碼的執行不處理後台「手動新增」
+        mref, sref = (db.collection(c).document(d) for c, d in (MANUAL_DOC, MANUAL_STATUS_DOC))
+        md, ms = mref.get(), sref.get()
+        reqs = clean_requests(md.to_dict() if md.exists else None)
+        if reqs or ms.exists:
+            taken = {ep["id"]: ep["audio_url"] for ep, _ in auto}
+            manual, status = plan_manual(reqs, (ms.to_dict() or {}).get("items") if ms.exists else {}, states, all_feeds(), taken,
+                                         datetime.now(timezone.utc).isoformat(timespec="seconds"))
+            sref.set({"items": status, "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+            ids = {ep["id"] for ep, _ in manual}
+            auto = [j for j in auto if j[0]["id"] not in ids]
+            log(f"後台手動新增 {len(reqs)} 筆：本輪處理 {len(manual)} 集")
+    jobs = (manual + auto)[: a.max]                  # 手動新增的優先
     if not jobs:
         log("沒有要處理的集數"); return
     done = {"transcribed": 0, "noted": 0, "failed": 0}
