@@ -44,39 +44,39 @@
     {
       "id": "cs_stockradar_20261129",
       "topic": "stockradar",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122112901599524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgU7GulEdpI/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgU7H35EUIU",
         "error": null
       }
     },
     {
       "id": "cs_pn-ailanren-20261129_20261129",
       "topic": "pn-ailanren-20261129",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122112902169524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -84,20 +84,20 @@
     {
       "id": "cs_pn-gooaye-20261128_20261129",
       "topic": "pn-gooaye-20261128",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122112901491524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgU7Ey5EV8w/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgU7FaPkT3u",
         "error": null
       }
     }
@@ -169,5 +169,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-29T09:25:47.767Z"
+  "generatedAt": "2026-11-29T13:25:49.132Z"
 }
