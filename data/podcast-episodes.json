@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28T11:18:49.832Z",
+ "updatedAt": "2026-11-29T07:55:20.903Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP495 – AI 寫程式越強，瓶頸越是你？Flask 作者：先別急著蓋軟體工廠｜Armin Ronacher AI Engineer Code Summit 2026 演講重點",
-   "date": "2026.11.28",
-   "duration": "10m",
+   "title": "EP496 – prompt 改到第十版還是不穩？史丹佛 CS329Z 教你最佳化 AI Agent（GEPA、GRPO）",
+   "date": "2026.11.29",
+   "duration": "17m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/94997f97-a6f1-42af-9c28-1e3d2e84c5d6",
-   "summary": "AI 寫程式越來越強，開一個新專案只要十分鐘，可是兩個禮拜後，那個專案常常已經沒人在顧。Flask 作者、Earendil 共同創辦人兼技術長 Armin Ronacher 在 AI Engineer Code Summit 2026 的演講，用他自己一整年的使用數據說明：agent 變強之後，真正的瓶頸是人的注意力和判斷力。\n這一集整理他的演講重點：\n・先把工坊蓋好，再來蓋軟體工廠：強力工具該放大的是野心和品質，不是數量",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/a4244cef-a961-46ed-9d0d-71ebdbf48c96",
+   "summary": "你的 agent 一直在同一種地方出錯，prompt 改到第十版還是不穩？史丹佛 CS329Z〈Engineering AI Agents〉第九堂（主講：史丹佛 NLP 博士生、DSPy 核心貢獻者 Michael Ryan）講怎麼讓 AI Agent 自動變好：什麼時候調 prompt、什麼時候調模型權重。這一集整理這堂課。",
    "status": "published",
    "source": "rss"
   },
