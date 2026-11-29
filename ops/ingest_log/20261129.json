@@ -64,20 +64,20 @@
     {
       "id": "cs_dailypick_20261129",
       "topic": "dailypick",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122112913995524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgVFklaFMfj/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgVFmHGlOTI",
         "error": null
       }
     },
@@ -98,6 +98,26 @@
       "th": {
         "state": "published",
         "url": "https://www.threads.com/@allenchen1113.official/post/DgU7Y_qFKte",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-caijing-20260926_20261129",
+      "topic": "pn-caijing-20260926",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
         "error": null
       }
     },
@@ -176,6 +196,19 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20260926_20261129",
+      "topic": "pn-caijing-20260926",
+      "date": "20261129",
+      "status": "created",
+      "auto": false,
+      "title": "華爾街最偉大投機者李佛摩：4次歸零後留下的 7 條操作心法",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-gooaye-20261128_20261129",
       "topic": "pn-gooaye-20261128",
       "date": "20261129",
@@ -202,5 +235,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-29T14:41:47.287Z"
+  "generatedAt": "2026-11-29T15:03:58.888Z"
 }
