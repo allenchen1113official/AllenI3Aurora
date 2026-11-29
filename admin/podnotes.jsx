@@ -90,6 +90,7 @@ const MANUAL_DOC = () => db.collection("aurora_podnotes").doc("manual");
 const MANUAL_STATUS_DOC = () => db.collection("aurora_podnotes").doc("manual_status");
 const MANUAL_MAX = 30;
 const CODE_RE = /^[a-z0-9][a-z0-9-]{1,30}$/;
+const NO_AUDIO_HOST_RE = /^https:\/\/(?:open\.spotify\.com|(?:www\.|m\.|music\.)?youtube\.com|youtu\.be)\//i;
 const APPLE_EP_RE = /^https:\/\/podcasts\.apple\.com\/(?:[a-z]{2}\/)?podcast\/(?:[^/?#]+\/)?id\d+\?(?:[^#]*&)?i=\d+/i;
 const REQ_FIELDS = ["rid", "kind", "code", "show", "lang", "date", "keyword", "link", "audioUrl", "title", "published", "addedAt", "retry"];
 const tpeToday = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
@@ -206,7 +207,10 @@ function ManualTab() {
     if (!CODE_RE.test(code)) return say("節目代碼須為英數小寫 2～31 字（可含 -），例：myshow");
     if (!known && feeds.some((s) => s.code === code)) return say(`代碼「${code}」已是常聽節目，請直接在「節目」選它`);
     if (!f.title.trim()) return say("請填集數標題");
-    if (!/^https:\/\/\S+$/.test(f.audioUrl.trim())) return say("音檔網址須為 https:// 開頭的直接下載連結（mp3／m4a）");
+    const url = f.audioUrl.trim();
+    if (APPLE_EP_RE.test(url)) { if (push({ kind: "apple", link: url, lang: f.lang })) set({ title: "", audioUrl: "" }); return; }   // 貼的是 Apple 單集連結
+    if (!/^https:\/\/\S+$/.test(url)) return say("網址須為 https:// 開頭：音檔直連（mp3／m4a）或該集的單集網頁");
+    if (NO_AUDIO_HOST_RE.test(url) && !(known && known.feed)) return say("Spotify／YouTube 的網址抓不到音檔：請改貼 Apple Podcasts 單集連結或音檔直連");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(f.published)) return say("請選發布日期");
     if (push({ kind: "audio", code, show, lang: known ? known.lang || "" : f.lang, title: f.title, audioUrl: f.audioUrl, published: f.published })) set({ title: "", audioUrl: "" });
   };
@@ -322,8 +326,8 @@ function ManualTab() {
               <label style={{ ...fld, flex: "0 1 170px" }}><span style={lbl}>發布日期（台北）</span><input className="ad-in" type="date" max={tpeToday()} value={f.published} onChange={(e) => set({ published: e.target.value })} /></label>
             </div>
             <div style={row}>
-              <label style={{ ...fld, flex: "1 1 320px" }}><span style={lbl}>音檔網址（https 直接下載，mp3／m4a，上限 600 MB）</span>
-                <input className="ad-in" data-testid="pn-audio" inputMode="url" placeholder="https://…/episode.mp3" value={f.audioUrl} onChange={(e) => set({ audioUrl: e.target.value })} /></label>
+              <label style={{ ...fld, flex: "1 1 320px" }}><span style={lbl}>音檔網址（mp3／m4a 直連，上限 600 MB）或單集網頁網址（常聽節目會自動到 RSS 對出該集與實際發布日期）</span>
+                <input className="ad-in" data-testid="pn-audio" inputMode="url" placeholder="https://…/episode.mp3 或 https://open.firstory.fm/story/…" value={f.audioUrl} onChange={(e) => set({ audioUrl: e.target.value })} /></label>
               <button className="ad-btn primary" data-testid="pn-add-audio" onClick={addAudio}>加入清單</button>
             </div>
           </div>
