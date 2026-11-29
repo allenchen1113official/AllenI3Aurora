@@ -1,0 +1,31 @@
+prompt 改到第十版還不穩？史丹佛課教你 5 步判斷調 prompt 或調權重
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜今日關注動態｜常聽 Podcast 重點筆記 2026/11/29（週日）
+
+🎧 節目來源：AI懶人報〈EP496 – prompt 改到第十版還是不穩？史丹佛 CS329Z 教你最佳化 AI Agent（GEPA、GRPO）〉（2026-11-29・17 分）
+
+你的 AI agent 是不是這樣：這週修好的錯，下週又在別的輸入上冒出來？prompt 都改到第十版了，還是不穩？😵
+
+史丹佛 CS329Z（AI Agent 工程課）第九堂，由 DSPy 核心貢獻者 Michael Ryan 主講。我在 AI懶人報 EP496 把它整理成一套決策順序，想做 AI Agent 最佳化的人可以照著走：
+
+1️⃣ 先問值不值得做：要有系統、資料、評分三樣東西，最常缺的就是「評分」。說不出怎樣算對，最佳化就沒有方向。
+
+2️⃣ 先改 prompt：可以留下自己做對的範例、讓模型根據分數改寫指令，或像 GEPA 那樣讀完整的執行過程、寫檢討再修 prompt。
+
+3️⃣ prompt 不夠才動權重：SFT 照老師示範學，GRPO 同一題多做幾次、跟平均比，on-policy distillation 則是學生自己做、老師逐步打分。
+
+4️⃣ 兩條路怎麼選：只能用 API、常常要重跑、試一次很貴，就先調 prompt；小模型改 prompt 沒反應、prompt 越塞越長，就考慮調權重。
+
+5️⃣ agent 也能自己當最佳化器，但評分這一關，還是得你自己顧。
+
+你的 agent 目前卡在哪一步？是缺評分，還是 prompt 已經改不動了？留言跟我聊聊 👇
+
+非投資建議
+
+💡 一句話總結：最佳化誰都能做，先備好評分，再依成本與限制選調 prompt 或權重。
+
+📝 康乃爾筆記全文：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261129#pn-ailanren-20261129
+🎧 收聽原節目：https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/a4244cef-a961-46ed-9d0d-71ebdbf48c96
+
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AIAgent #Prompt工程 #DSPy #GEPA #GRPO #史丹佛 #LLM #CS329Z

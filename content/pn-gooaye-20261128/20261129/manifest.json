@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-gooaye-20261128",
+  "date": "2026-11-29",
+  "title": "股災怎麼活下來？5個風控重點：現金水位、不開槓桿、看懂CDS訊號",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=gooaye-20261128#pn-gooaye-20261128",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_gooaye-20261128_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_gooaye-20261128_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_gooaye-20261128_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-11-29T17:19:32+08:00"
+}

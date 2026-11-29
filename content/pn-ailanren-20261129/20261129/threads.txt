@@ -1,0 +1,14 @@
+prompt 改到第十版還不穩？史丹佛課教你 5 步判斷調 prompt 或調權重
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/11/29
+🎧 節目來源：AI懶人報〈EP496 – prompt 改到第十版還是不穩？史丹佛 …〉
+
+最有感的一句：最佳化誰都能做，真正要自己顧的是「評分」。
+
+看完史丹佛 CS329Z 這堂 agent 最佳化課，我才發現很多人 prompt 改到第十版還不穩，不是字沒寫好，而是根本沒定義「怎樣算對」。沒有一組標準測試，每次只是憑感覺改，修了這裡、壞了那裡。
+
+有了評分，換新模型時也不用從頭手改，重跑一次最佳化就好。
+
+你的 agent 有一組自己的測試題嗎？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261129#pn-ailanren-20261129
+#Podcast重點筆記
