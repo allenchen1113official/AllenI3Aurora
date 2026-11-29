@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-caijing-20260926",
+  "date": "2026-11-29",
+  "title": "華爾街最偉大投機者李佛摩：4次歸零後留下的 7 條操作心法",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=caijing-20260926#pn-caijing-20260926",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_caijing-20260926_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_caijing-20260926_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_caijing-20260926_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-11-29T22:56:52+08:00"
+}
