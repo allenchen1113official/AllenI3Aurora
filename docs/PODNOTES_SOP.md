@@ -19,7 +19,23 @@ Allen 的決定：只做後台勾選的節目（先開 游庭皓的財經皓角�
 ## 前台與後台
 
 - 前台：`aurora-data.js` 讀 `data/podnotes.json` 成 `AURORA.podNotes`（source `notes`），同節目同日優先於後台／內建與 RSS 節目說明；首頁只放最新 1 則，`podcast.html` 列各節目最新一集＋歷期重點筆記；`podcast.html?pn=<集數ID>#pn-<集數ID>` 直接展開該集圖卡（社群文案用這個連結）。
-- 後台 `admin/#podnotes`：筆記與逐字稿（可搜尋、複製）／處理進度／啟用節目。
+- 後台 `admin/#podnotes`：筆記與逐字稿（可搜尋、複製）／手動新增／處理進度／啟用節目。
+
+## 手動新增一集（後台 `admin/#podnotes` →「手動新增」，2026-11-29）
+
+指定**單一集**做筆記：不受「啟用節目」與 36 小時時間窗限制，可補做舊集、同一天的第二集，或不在常聽清單的節目。三種方式：
+
+| 方式 | 怎麼填 | 管線怎麼找 |
+|---|---|---|
+| 常聽節目挑一集 | 選節目 →「載入最近集數」點「加入」；瀏覽器讀不到該節目 RSS（跨網域）時改填發布日期（台北）／標題關鍵字 | 點選的集數直接帶音檔網址；日期／關鍵字由管線到該節目 RSS 找（同日多集取最新） |
+| Apple Podcasts 連結 | 對該集「⋯ → 分享 → 拷貝連結」（網址含 `?i=`） | iTunes lookup 查節目名稱、標題、音檔（最近 200 集內）；RSS 與 feeds.json 相同就沿用該節目代碼與語言設定，否則代碼 `ap<節目ID>` |
+| 音檔網址 | 節目（或自訂名稱＋代碼）、集數標題、發布日期、https 音檔直連 | 直接下載 |
+
+- 資料：Firestore `aurora_podnotes/manual` `{items:[{rid, kind: rss|apple|audio, code, show, lang, date, keyword, link, audioUrl, title, published, addedAt, retry}], updatedAt}`（管理者寫、最多 30 筆，規則 r17）。管線每輪**優先**處理，解析結果回寫 `aurora_podnotes/manual_status`（`{items:{<rid>:{state: resolved|failed, episodeId, show, title, ep, error, attempts, retry}}}`，前端不可寫）；轉錄與筆記階段照舊記在 `aurora_podcast_transcripts/<集數ID>`。
+- 集數 ID 仍是 `<代碼>-<YYYYMMDD>`；同節目同一天已有**另一集**時用 `<代碼>-2-<YYYYMMDD>`（-3…），同一個音檔視為同一集、不重做。
+- 找不到集數自動再試到第 3 輪，之後等後台按「重試」；已完成的按「重做」會重新轉錄並重寫筆記（`retry` 時間戳改變即視為重試）。從清單移除只是不再追蹤，已做好的筆記不受影響。
+- 「儲存並立即處理」另寫一筆 `aurora_ops_requests`（`podnotes.yml` dispatch），排程監控代理幾分鐘內啟動管線；「只儲存」則等下一輪排程。手動以節目代碼執行 workflow（`episode` 參數）時不處理手動新增清單。
+- 測試：`test_pipeline.py` 的 `ManualTest`、`podnotes.test.mjs`「手動新增」。
 
 ## 設定
 

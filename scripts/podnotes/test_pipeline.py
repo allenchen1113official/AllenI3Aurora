@@ -43,6 +43,113 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(sorted(codes), ["ailanren", "gooaye", "yutinghao"])
 
 
+ITUNES = json.dumps({"resultCount": 3, "results": [
+    {"wrapperType": "track", "kind": "podcast", "collectionId": 1500000001, "collectionName": "Some Other Show", "feedUrl": "https://other/feed.xml"},
+    {"wrapperType": "podcastEpisode", "kind": "podcast-episode", "trackId": 1000700000001, "trackName": "EP88 AI agents", "collectionName": "Some Other Show",
+     "releaseDate": "2026-11-27T17:30:00Z", "episodeUrl": "https://cdn/ep88.mp3", "trackTimeMillis": 1800000,
+     "trackViewUrl": "https://podcasts.apple.com/us/podcast/ep88/id1500000001?i=1000700000001", "description": "<p>hi</p>", "episodeGuid": "g88"},
+    {"wrapperType": "podcastEpisode", "trackId": 1000700000002, "trackName": "EP87", "releaseDate": "2026-11-20T17:30:00Z", "episodeUrl": "https://cdn/ep87.mp3"},
+]}).encode("utf-8")
+FEEDS = [SHOW, {"show": "沒有RSS", "code": "norss", "feed": ""}]
+REQ = {"rid": "abc123", "kind": "rss", "code": "yutinghao", "date": "2026-11-23", "keyword": "", "retry": ""}
+
+
+def req(**kw):
+    return P.clean_requests({"items": [dict(REQ, **kw)]})[0]
+
+
+class ManualTest(unittest.TestCase):
+    """後台「手動新增」：aurora_podnotes/manual → 解析成集數、與自動選集不重複、狀態回寫"""
+
+    def plan(self, reqs, status=None, states=None, taken=None):
+        with mock.patch.object(P, "fetch", lambda url, timeout=60: ITUNES if "itunes.apple.com" in url else RSS):
+            jobs, new = P.plan_manual(reqs, status or {}, states or {}, FEEDS, taken if taken is not None else {}, "T")
+        return [(e["id"], act) for e, act in jobs], new
+
+    def test_clean_requests_drops_invalid(self):
+        out = P.clean_requests({"items": [REQ, dict(REQ), dict(REQ, rid="x"), dict(REQ, rid="zzzzzz", kind="evil"), "str", dict(REQ, rid="okokok", date=20261123)]})
+        self.assertEqual([r["rid"] for r in out], ["abc123", "okokok"])            # 重複 rid、太短、未知 kind 都丟掉
+        self.assertEqual(out[1]["date"], "20261123")
+
+    def test_rss_by_date_ignores_time_window_and_enabled_setting(self):
+        jobs, new = self.plan([req()])                                             # 昨天那集：自動選集不會補做，手動可以
+        self.assertEqual(jobs, [("yutinghao-20261123", "transcribe")])
+        st = new["abc123"]
+        self.assertEqual((st["state"], st["episodeId"], st["title"], st["ep"]["audio_url"]), ("resolved", "yutinghao-20261123", "B yesterday", "https://cdn/b.mp3"))
+        json.dumps(new)                                                            # 可直接寫進 Firestore
+
+    def test_rss_by_keyword_and_not_found(self):
+        self.assertEqual(self.plan([req(date="", keyword="a TODAY")])[0], [("yutinghao-20261124", "transcribe")])
+        jobs, new = self.plan([req(date="2026-11-01")])
+        self.assertEqual(jobs, [])
+        self.assertEqual((new["abc123"]["state"], new["abc123"]["attempts"]), ("failed", 1))
+        self.assertIn("找不到", new["abc123"]["error"])
+        self.assertIn("沒有節目代碼", self.plan([req(code="norss")])[1]["abc123"]["error"])
+        self.assertIn("請指定", self.plan([req(date="")])[1]["abc123"]["error"])
+
+    def test_resolve_failure_stops_after_attempts_until_retry(self):
+        r = req(date="2026-11-01")
+        stuck = {"abc123": {"state": "failed", "attempts": P.MANUAL_RESOLVE_ATTEMPTS, "error": "x", "retry": ""}}
+        with mock.patch.object(P, "fetch", side_effect=AssertionError("不該再抓 RSS")):
+            jobs, new = P.plan_manual([r], stuck, {}, FEEDS, {}, "T")
+        self.assertEqual((jobs, new), ([], stuck))
+        jobs, new = self.plan([req(date="2026-11-23", retry="2026-11-29T00:00:00Z")], stuck)   # 後台改日期並按重試
+        self.assertEqual(jobs, [("yutinghao-20261123", "transcribe")])
+        self.assertEqual(new["abc123"]["retry"], "2026-11-29T00:00:00Z")
+
+    def test_stage_decides_action_and_resolved_ep_is_reused(self):
+        _, new = self.plan([req()])
+        for states, want in (({"yutinghao-20261123": {"stage": "noted", "audioUrl": "https://cdn/b.mp3"}}, []),
+                             ({"yutinghao-20261123": {"stage": "transcribed", "transcript": "x"}}, [("yutinghao-20261123", "note")]),
+                             ({"yutinghao-20261123": {"stage": "failed", "attempts": 2}}, []),
+                             ({"yutinghao-20261123": {"stage": "failed", "attempts": 1}}, [("yutinghao-20261123", "transcribe")])):
+            with mock.patch.object(P, "fetch", side_effect=AssertionError("已解析過不該再抓")):
+                jobs, _ = P.plan_manual([req()], new, states, FEEDS, {}, "T")
+            self.assertEqual([(e["id"], a) for e, a in jobs], want)
+        with mock.patch.object(P, "fetch", side_effect=AssertionError):                 # 重試：已完成的也重做
+            jobs, n2 = P.plan_manual([req(retry="r1")], new, {"yutinghao-20261123": {"stage": "noted"}}, FEEDS, {}, "T")
+        self.assertEqual([(e["id"], a) for e, a in jobs], [("yutinghao-20261123", "transcribe")])
+        self.assertEqual(n2["abc123"]["retry"], "r1")
+
+    def test_same_day_other_episode_gets_suffix_and_same_audio_dedupes(self):
+        other = {"yutinghao-20261123": {"stage": "noted", "audioUrl": "https://cdn/another.mp3"}}
+        jobs, new = self.plan([req()], states=other)
+        self.assertEqual(jobs, [("yutinghao-2-20261123", "transcribe")])
+        self.assertRegex("pn-" + new["abc123"]["episodeId"], r"^pn-([a-z0-9][a-z0-9-]{1,30}-\d{8})$")   # ingest-core 的主題家族規則
+        jobs, _ = self.plan([req(date="2026-11-24")], taken={"yutinghao-20261124": "https://cdn/a.mp3"})   # 自動選集本輪已排同一集
+        self.assertEqual(jobs, [])
+        jobs, _ = self.plan([req(), req(rid="second1")])                               # 兩筆請求指到同一集
+        self.assertEqual(jobs, [("yutinghao-20261123", "transcribe")])
+
+    def test_apple_link(self):
+        link = "https://podcasts.apple.com/us/podcast/ep88-ai-agents/id1500000001?i=1000700000001"
+        jobs, new = self.plan([req(kind="apple", link=link, code="")])
+        self.assertEqual(jobs, [("ap1500000001-20261128", "transcribe")])               # 17:30Z＝台北隔天 01:30
+        ep = new["abc123"]["ep"]
+        self.assertEqual((ep["show"], ep["title"], ep["audio_url"], ep["duration_sec"], ep["lang"], ep["description"].strip()),
+                         ("Some Other Show", "EP88 AI agents", "https://cdn/ep88.mp3", 1800, "en", "hi"))
+        self.assertIn("單集連結", self.plan([req(kind="apple", link="https://podcasts.apple.com/tw/podcast/x/id1500000001")])[1]["abc123"]["error"])
+        self.assertIn("查不到", self.plan([req(kind="apple", link=link.replace("0001?i=1000700000001", "0001?i=999"))])[1]["abc123"]["error"])
+        known = [dict(SHOW, feed="https://OTHER/feed.xml/")]                           # RSS 與 feeds.json 相同 → 沿用該節目代碼與設定
+        with mock.patch.object(P, "fetch", lambda url, timeout=60: ITUNES):
+            jobs, _ = P.plan_manual([req(kind="apple", link=link)], {}, {}, known, {}, "T")
+        self.assertEqual(jobs[0][0]["id"], "yutinghao-20261128")
+
+    def test_direct_audio(self):
+        a = dict(kind="audio", code="myshow", show="我的節目", title="第 1 集", audioUrl="https://cdn/x.mp3", published="2026-11-20", lang="zh")
+        jobs, new = self.plan([req(**a)])
+        self.assertEqual(jobs, [("myshow-20261120", "transcribe")])
+        self.assertEqual((new["abc123"]["ep"]["show"], new["abc123"]["ep"]["lang"]), ("我的節目", "zh"))
+        jobs, new = self.plan([req(**dict(a, code="yutinghao"))])                      # 常聽節目：節目名稱與語言取自 feeds.json
+        self.assertEqual(new["abc123"]["ep"]["show"], "游庭皓的財經皓角")
+        for bad, why in ((dict(a, audioUrl="http://cdn/x.mp3"), "https"), (dict(a, title=""), "標題"), (dict(a, code="Bad Code"), "節目代碼"), (dict(a, published="11/20"), "日期")):
+            self.assertIn(why, self.plan([req(**bad)])[1]["abc123"]["error"])
+
+    def test_removed_requests_are_pruned_from_status(self):
+        _, new = self.plan([req()], status={"gone99": {"state": "resolved"}})
+        self.assertEqual(list(new), ["abc123"])
+
+
 class NoteTest(unittest.TestCase):
     def test_parse_json_tolerates_fences(self):
         self.assertEqual(P.parse_json('```json\n{"a": 1}\n```'), {"a": 1})

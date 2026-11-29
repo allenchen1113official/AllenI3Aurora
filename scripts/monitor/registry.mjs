@@ -33,6 +33,7 @@ export const WORKFLOWS = {
   "social-publish.yml":         { label: "PilotOne 社群發文",     category: "社群",     dispatch: true,  autoRetry: false, catchUp: true, inputs: DRY_RUN },
   "social-insights.yml":        { label: "社群成效同步",          category: "社群",     dispatch: true,  autoRetry: true, catchUp: true,  inputs: DRY_RUN },
   "youtube-sync.yml":           { label: "YouTube 頻道同步",      category: "資料同步", dispatch: true,  autoRetry: true, catchUp: true,  inputs: DRY_RUN },
+  "podnotes.yml":               { label: "常聽 Podcast 重點筆記", category: "社群",     dispatch: true,  autoRetry: false },   // 後台「手動新增」儲存後請代理立即觸發
   "dailypick-queue.yml":        { label: "每日來一股 分析順序",   category: "資料同步", dispatch: true,  autoRetry: true, catchUp: true },
   "subscriber-mail.yml":        { label: "訂閱確認／歡迎信",      category: "電子報",   dispatch: true,  autoRetry: false, catchUp: true, inputs: DRY_RUN },
   "newsletter-send.yml":        { label: "寄送本期電子報",        category: "電子報",   dispatch: false, autoRetry: false,
