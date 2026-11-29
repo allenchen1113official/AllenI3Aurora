@@ -60,6 +60,46 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_pn-ailanren-20261129_20261129",
+      "topic": "pn-ailanren-20261129",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-gooaye-20261128_20261129",
+      "topic": "pn-gooaye-20261128",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -90,6 +130,32 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261129_20261129",
+      "topic": "pn-ailanren-20261129",
+      "date": "20261129",
+      "status": "created",
+      "auto": false,
+      "title": "prompt 改到第十版還不穩？史丹佛課教你 5 步判斷調 prompt 或調權重",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-gooaye-20261128_20261129",
+      "topic": "pn-gooaye-20261128",
+      "date": "20261129",
+      "status": "created",
+      "auto": false,
+      "title": "股災怎麼活下來？5個風控重點：現金水位、不開槓桿、看懂CDS訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_stockradar_20261129",
       "topic": "stockradar",
       "date": "20261129",
@@ -103,5 +169,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-29T05:56:31.386Z"
+  "generatedAt": "2026-11-29T09:25:47.767Z"
 }
