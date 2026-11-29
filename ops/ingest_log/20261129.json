@@ -20,6 +20,26 @@
         "url": "https://www.threads.com/@allenchen1113.official/post/DgTrsbAiS_3",
         "error": null
       }
+    },
+    {
+      "id": "cs_noon_20261129",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -35,7 +55,20 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_noon_20261129",
+      "topic": "noon",
+      "date": "20261129",
+      "status": "created",
+      "auto": false,
+      "title": "13 則午間必讀：美股大漲 1.6%、黃仁勳回任，為什麼 AI 與無人車訊號同時加速？給科技人的週日快讀",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-11-29T01:51:22.311Z"
+  "generatedAt": "2026-11-29T03:51:49.557Z"
 }
