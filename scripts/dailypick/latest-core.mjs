@@ -1,0 +1,200 @@
+/* =====================================================================
+   極光日報・每日來一股 — 前台「分析成果」純邏輯（無 IO，供測試）。
+
+   資料來源（皆為本 repo 內的公開資料，不讀 StockAdvisor 私人 repo）：
+   - data/dailypick/history.json：每次分析完追加的一筆摘要（分數、燈號、判讀）。
+   - content 分支 content/dailypick/<YYYYMMDD>/：PilotOne 送審包（manifest.json、
+     fb.txt 文案、圖卡 PNG；ingest 後另有 _publish/*.jpg）。
+
+   產出 data/dailypick/latest.json：
+     { latest: {…最新一檔的完整成果}, history: [{…歷期摘要＋封面圖}], updatedAt }
+   送審包還沒到（分析剛完成、Drive 橋接未跑）時，latest 只有 history.json 的摘要，
+   面向分數／重點／圖卡留空，下一輪更新補上。
+   ===================================================================== */
+
+export const SITE_URL = "https://allenchen1113official.github.io/AllenI3Aurora/";
+export const PAGE_URL = SITE_URL + "dailypick.html";
+export const CONTENT_ROOT = "content/dailypick";
+export const SUMMARY_MAX = 125;   // 與 update-focus.mjs 的社群摘要上限一致
+
+const WEEK = ["日", "一", "二", "三", "四", "五", "六"];
+export const ymdOf = (date) => String(date || "").replace(/\D/g, "").slice(0, 8);          // 2026-11-27 → 20261127
+export const dotDate = (date) => { const y = ymdOf(date); return y.length === 8 ? `${y.slice(0, 4)}.${y.slice(4, 6)}.${y.slice(6, 8)}` : ""; };
+/* M/D（週X）——以日期字面計算星期（與時區無關）。 */
+export function mdWeek(date) {
+  const y = ymdOf(date);
+  if (y.length !== 8) return "";
+  const d = new Date(Date.UTC(+y.slice(0, 4), +y.slice(4, 6) - 1, +y.slice(6, 8)));
+  return `${+y.slice(4, 6)}/${+y.slice(6, 8)}（週${WEEK[d.getUTCDay()]}）`;
+}
+
+const num = (s) => { const n = Number(String(s == null ? "" : s).replace(/,/g, "")); return Number.isFinite(n) ? n : null; };
+const f1 = (n) => (typeof n === "number" && Number.isFinite(n) ? n.toFixed(1) : String(n == null ? "" : n));   // 分數一律 1 位小數（36 → 36.0）
+const clean = (s) => String(s || "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
+const CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩";
+
+/* 解析 FB 文案（StockAdvisor daily_pick/copywriter.py 產出的固定版型）。
+   每一段各自容錯：解析不到的欄位留 null／空陣列，不丟例外。 */
+export function parseFbCaption(text) {
+  const lines = String(text || "").split(/\r?\n/).map((l) => l.trim());
+  const out = { headline: "", close: null, chgPct: "", strongest: null, weakest: null, sections: [], dims: [], levels: null, indicators: "", basis: "" };
+  out.headline = clean(lines.find((l) => l) || "");
+
+  for (const l of lines) {
+    let m;
+    if (!out.basis && (m = l.match(/資料基準[:：]\s*(.+?)收盤/))) out.basis = clean(m[1]);
+    if (out.close == null && (m = l.match(/收\s*([\d,]+(?:\.\d+)?)\s*元[（(]\s*([+\-−]?\d+(?:\.\d+)?%)\s*[）)]/))) { out.close = num(m[1]); out.chgPct = m[2].replace("−", "-"); }
+    if (!out.strongest && (m = l.match(/最強[:：]\s*(.+?)\s*(\d+(?:\.\d+)?)\s*分[；;，,]\s*最弱[:：]\s*(.+?)\s*(\d+(?:\.\d+)?)\s*分/))) {
+      out.strongest = { name: clean(m[1]), score: num(m[2]) };
+      out.weakest = { name: clean(m[3]), score: num(m[4]) };
+    }
+    if ((m = l.match(/D(\d{2})\s*([^：:]+)[：:]\s*(\d+(?:\.\d+)?)\s*分/))) {
+      const code = "D" + m[1];
+      if (!out.dims.some((d) => d.code === code)) out.dims.push({ code, name: clean(m[2]), score: num(m[3]) });
+    }
+    if (!out.levels && /合理價/.test(l) && /停損/.test(l)) {
+      const pick = (re) => { const x = l.match(re); return x ? num(x[1]) : null; };
+      const zone = l.match(/買進區\s*([\d,]+(?:\.\d+)?)\s*[～~\-–]\s*([\d,]+(?:\.\d+)?)/);
+      out.levels = {
+        fair: pick(/合理價\s*([\d,]+(?:\.\d+)?)/),
+        entryLow: zone ? num(zone[1]) : null, entryHigh: zone ? num(zone[2]) : null,
+        stop: pick(/停損\s*([\d,]+(?:\.\d+)?)/),
+        tp1: pick(/停利一\s*([\d,]+(?:\.\d+)?)/),
+        target: pick(/目標價?\s*([\d,]+(?:\.\d+)?)/),
+      };
+    }
+    if (!out.indicators && /項指標/.test(l) && /資料完整度/.test(l)) out.indicators = clean(l.replace(/^[^共\d]*/, ""));
+  }
+
+  // ①～⑤ 分段重點：段名行以圈號開頭，其後「・」開頭的行為該段條列，遇空行或下一段結束。
+  let cur = null;
+  for (const l of lines) {
+    if (l && CIRCLED.includes(l[0])) {
+      const m = l.slice(1).trim().match(/^(.+?)(?:[（(]\s*(\d+(?:\.\d+)?)\s*分\s*[）)])?$/);
+      cur = { title: clean(m ? m[1] : l.slice(1)), score: m && m[2] ? num(m[2]) : null, points: [] };
+      out.sections.push(cur);
+    } else if (cur && /^[・•·]/.test(l)) {
+      cur.points.push(clean(l.replace(/^[・•·]\s*/, "")));
+    } else if (cur && l) {
+      cur = null;
+    }
+  }
+  return out;
+}
+
+/* 燈號 → 前台色彩語意（CSS class）。 */
+export function lightTone(light) {
+  const s = String(light || "");
+  if (/綠/.test(s)) return "green";
+  if (/黃/.test(s)) return "yellow";
+  if (/橘|橙/.test(s)) return "orange";
+  if (/紅/.test(s)) return "red";
+  return "gray";
+}
+
+/* 由 content 分支檔案清單挑出某日送審包的圖卡網址（優先 ingest 轉好的 _publish/*.jpg，
+   沒有才用原始 PNG）。順序依 manifest 的 fb.images；無 manifest 時依檔名排序（FB 總覽在前）。 */
+export function pickCards({ ymd, tree, manifest, repo, ref = "content" }) {
+  const dir = `${CONTENT_ROOT}/${ymd}/`;
+  const have = new Set((tree || []).filter((p) => p.startsWith(dir)).map((p) => p.slice(dir.length)));
+  let names = [];
+  try { names = (manifest && manifest.platforms && manifest.platforms.fb && manifest.platforms.fb.images) || []; } catch { names = []; }
+  if (!Array.isArray(names) || !names.length) {
+    names = [...have].filter((n) => !n.includes("/") && /\.(png|jpe?g)$/i.test(n))
+      .sort((a, b) => (/_FB_/.test(b) - /_FB_/.test(a)) || a.localeCompare(b));
+  }
+  const url = (rel) => `https://raw.githubusercontent.com/${repo}/${ref}/${dir}${rel.split("/").map(encodeURIComponent).join("/")}`;
+  const cards = [];
+  for (const n of names) {
+    const jpg = "_publish/" + String(n).replace(/\.(png|jpe?g)$/i, ".jpg");
+    const rel = have.has(jpg) ? jpg : (have.has(n) ? n : "");
+    if (!rel) continue;
+    const kind = /_FB_/.test(n) ? "fb" : "ig";
+    const m = String(n).match(/_IG_(\d)_([^_]+)_/);
+    const label = kind === "fb" ? "總覽（FB 版）" : (m ? (m[2] === "總覽" ? "總覽" : m[2].replace("-", "～") + " 逐項指標") : "圖卡");
+    cards.push({ kind, label, url: url(rel) });
+  }
+  return cards;
+}
+
+/* 組出 data/dailypick/latest.json。
+   history：history.json 陣列；tree：content 分支 content/dailypick/ 下的檔案路徑；
+   readText(path)：讀 content 分支檔案內容（讀不到回傳空字串）。 */
+export function buildLatest({ history, tree = [], readText = () => "", repo = "allenchen1113official/AllenI3Aurora", ref = "content", now = new Date() }) {
+  const rows = (Array.isArray(history) ? history : []).filter((r) => r && r.code && ymdOf(r.date).length === 8)
+    .slice().sort((a, b) => (ymdOf(a.date) < ymdOf(b.date) ? 1 : ymdOf(a.date) > ymdOf(b.date) ? -1 : 0));
+  if (!rows.length) return null;
+
+  const pkg = (r) => {
+    const ymd = ymdOf(r.date);
+    let manifest = null;
+    try { const t = readText(`${CONTENT_ROOT}/${ymd}/manifest.json`); manifest = t ? JSON.parse(t) : null; } catch { manifest = null; }
+    // 送審包必須是同一檔（避免補產出時日期資料夾與分析紀錄對不上）。
+    const cards = pickCards({ ymd, tree, manifest, repo, ref }).filter((c) => decodeURIComponent(c.url).includes(`/${r.code}_`));
+    return { ymd, cards };
+  };
+  const base = (r) => ({
+    date: String(r.date), dateLabel: dotDate(r.date), basis: mdWeek(r.date),
+    code: String(r.code), name: String(r.name || ""), market: String(r.market || ""), industry: String(r.industry || ""),
+    score: num(r.score), light: String(r.light || ""), rating: String(r.rating || ""), tone: lightTone(r.light),
+    quality: num(r.quality), timing: num(r.timing), risk: num(r.risk),
+    coverage: num(r.coverage), action: String(r.action || ""),
+  });
+
+  const top = rows[0];
+  const p = pkg(top);
+  let cap = parseFbCaption("");
+  if (p.cards.length) { try { cap = parseFbCaption(readText(`${CONTENT_ROOT}/${p.ymd}/fb.txt`)); } catch { /* 留空 */ } }
+  const latest = Object.assign(base(top), {
+    headline: cap.headline, close: cap.close, chgPct: cap.chgPct,
+    strongest: cap.strongest, weakest: cap.weakest,
+    dims: cap.dims, sections: cap.sections, levels: cap.levels, indicators: cap.indicators,
+    cards: p.cards,
+  });
+  latest.summary = summaryOf(latest);
+  latest.hashtags = `#${latest.name} #${latest.code} #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報`;
+
+  const hist = rows.map((r) => { const b = base(r); const c = pkg(r).cards; return Object.assign(b, { cover: (c.find((x) => x.kind === "fb") || c[0] || {}).url || "" }); });
+  return { latest, history: hist, count: hist.length, page: PAGE_URL, updatedAt: now.toISOString() };
+}
+
+/* 社群分享／首頁卡片用的摘要（約 125 字元內；數字全部取自分析結果，不重算）。 */
+export function summaryOf(l) {
+  const head = `${l.name}（${l.code}）12 面向健檢：綜合 ${f1(l.score)} 分、${l.light}・${l.rating}，模型判讀「${l.action}」`;
+  const trio = (l.quality != null && l.timing != null && l.risk != null) ? `品質 ${f1(l.quality)}／時機 ${f1(l.timing)}／安全 ${f1(l.risk)}` : "";
+  const edge = (l.strongest && l.weakest) ? `最強 ${l.strongest.name} ${f1(l.strongest.score)} 分、最弱 ${l.weakest.name} ${f1(l.weakest.score)} 分` : "";
+  const tail = `資料基準 ${l.basis}收盤，非投資建議`;
+  // 超過 125 字元時依序捨去次要段落（三項子分數 → 最強最弱），不截斷數字。
+  for (const parts of [[head, trio, edge, tail], [head, edge, tail], [head, tail]]) {
+    const out = parts.filter(Boolean).join("；") + "。";
+    if (out.length <= SUMMARY_MAX) return out;
+  }
+  return [head, tail].join("；") + "。";
+}
+
+/* 首頁「今日關注動態」卡片（data/focus.json 的一則）。today：台北今日 YYYYMMDD。 */
+export function focusItem(data, today) {
+  const l = data && data.latest;
+  if (!l || !l.code || l.score == null) return null;
+  const isToday = ymdOf(l.date) === String(today || "");
+  return {
+    tag: "個股", tone: "intelligence", icon: "wallet",
+    title: `每日來一股｜${l.name} ${l.code}`,
+    desc: `綜合 ${f1(l.score)} 分・${l.light}${l.rating}・${l.action}`,
+    summary: l.summary || summaryOf(l),
+    meta: `${l.dateLabel} · 12 面向健檢${isToday ? "" : "（最新）"}`,
+    link: PAGE_URL,
+  };
+}
+
+/* 把每日來一股卡片放進 focus items：排在「選股」之後、無選股則在「日報」之前、再無則最後。
+   已存在同 tag 者先移除（冪等）。 */
+export function insertFocus(items, item) {
+  const list = (Array.isArray(items) ? items : []).filter((x) => x && x.tag !== "個股");
+  if (!item) return list;
+  let at = list.findIndex((x) => x.tag === "選股");
+  if (at >= 0) at += 1;
+  else { at = list.findIndex((x) => x.tag === "日報"); if (at < 0) at = list.length; }
+  list.splice(at, 0, item);
+  return list;
+}

@@ -29,3 +29,22 @@
 {"date":"2026-11-23","code":"2609","name":"陽明","market":"TWSE","industry":"航運業","score":69.8,"light":"黃燈","rating":"中性","folder":"daily_pick/20261123"}
 ```
 `folder` 為 StockAdvisor repo（私人）內的產出資料夾，後台「報告 ↗」連到 GitHub。
+
+## 前台分析成果（首頁「今日關注動態」＋ `dailypick.html`）
+| 元件 | 位置 | 說明 |
+|---|---|---|
+| 成果資料 | `data/dailypick/latest.json` | `latest`（最新一檔：分數、燈號、12 面向、分析重點、參考價位、圖卡）＋`history`（歷期摘要＋封面圖）；自動產生，勿手改 |
+| 更新程式 | `scripts/dailypick/update-latest.mjs`（純邏輯 `latest-core.mjs`） | 測試 `node --test scripts/dailypick/latest.test.mjs` |
+| 排程 | `focus-update.yml` | 每 3 小時；`data/dailypick/history.json` 推送即觸發 |
+| 前台頁 | `dailypick.html` | 首頁「今日關注動態」第 4 則「每日來一股｜名稱 代號」連到此頁 |
+
+資料來源都在本 repo：`data/dailypick/history.json`（分數、燈號、判讀）＋ `content` 分支的 PilotOne 送審包 `content/dailypick/<YYYYMMDD>/`（`fb.txt`、圖卡）。不讀 StockAdvisor 私人 repo。
+
+時間軸（台北）：17:41 分析 → 推 `history.json` → 首頁卡片幾分鐘內換成當日個股（此時只有分數／燈號）→ 送審包經 Drive 橋接進 `content` 分支後，下一輪 `focus-update`（最慢 3 小時；可在後台「排程監控」手動重跑「更新今日關注動態」）補上 12 面向、分析重點與圖卡。
+
+注意：
+- 圖卡網址指向 `content` 分支（`raw.githubusercontent.com/.../content/content/dailypick/...`），送審包被刪除時圖卡會失效。
+- 送審包資料夾內的圖檔代號必須與當日分析紀錄相同，否則不採用（避免補產出放錯日期）。
+- 12 面向、分段重點、參考價位由 `fb.txt` 解析；StockAdvisor `daily_pick/copywriter.py` 改版型時要同步調整 `latest-core.mjs` 的 `parseFbCaption` 並補測試。
+- 網站在送審前就會顯示分析成果（與熱力圖、選股雷達相同），不受 PilotOne 審核狀態影響。
+

@@ -16,6 +16,9 @@ on:
     paths:
       - ".github/workflows/focus-update.yml"
       - "scripts/update-focus.mjs"
+      - "scripts/dailypick/update-latest.mjs"
+      - "scripts/dailypick/latest-core.mjs"
+      - "data/dailypick/history.json"   # 每日來一股分析完追加紀錄 → 首頁卡片立即更新
       - "scripts/update-issues.mjs"
       - "scripts/ytnotes/update-ytnotes.mjs"
       - "scripts/podcast/update-feeds.mjs"
@@ -41,6 +44,10 @@ jobs:
           node-version: 20
       - name: 安裝相依套件
         run: npm install --no-save googleapis
+      - name: 更新每日來一股分析成果 data/dailypick/latest.json（分析紀錄＋content 分支送審包）
+        run: |
+          git fetch --depth 1 origin content:refs/remotes/origin/content || echo "content 分支讀不到，只用分析紀錄摘要"
+          node scripts/dailypick/update-latest.mjs
       - name: 讀取 Drive 並更新 data/focus.json
         env:
           GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
@@ -57,11 +64,11 @@ jobs:
         run: node scripts/podcast/update-feeds.mjs
       - name: 有變動才提交
         run: |
-          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json assets/ytnotes)" ]]; then
+          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json assets/ytnotes)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A assets/ytnotes 2>/dev/null || true
-            git add data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json
+            git add data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json
             git commit -m "chore(newsletter): 自動更新今日關注動態與本期報報 [skip ci]"
             git pull --rebase --autostash origin main || true
             git push

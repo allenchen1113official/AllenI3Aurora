@@ -13,6 +13,7 @@
      AllenI3Aurora/finance/heatmap/YYYYMMDD/      台股熱力圖
      AllenI3Aurora/finance/stockradar/YYYYMMDD/   選股雷達
      AllenI3Aurora/newsletter/day/YYYYMMDD/       每日日報
+   另有第五則「每日來一股」：讀同源 data/dailypick/latest.json（不經 Drive）。
    若當日資料夾尚未產生，該來源退回「最近一個日期資料夾」，並於說明標註
    實際日期；全部皆無則保留現有 data/focus.json（不覆蓋）。
 
@@ -22,6 +23,7 @@
    ===================================================================== */
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { focusItem as dailypickFocusItem, insertFocus } from "./dailypick/latest-core.mjs";
 
 const OUT = "data/focus.json";
 const SA = process.env.GDRIVE_SERVICE_ACCOUNT;
@@ -598,10 +600,19 @@ async function main() {
 
   if (!items.length) keepExisting("所有來源皆無可用資料夾");
 
-  const result = { items, asOf: ymdDisplay(today), updatedAt: new Date().toISOString() };
+  // 極光日報・每日來一股：分析成果不在 Drive 日期資料夾，改讀同源 data/dailypick/latest.json
+  // （scripts/dailypick/update-latest.mjs 由分析紀錄＋content 分支送審包產出），
+  // 卡片排在「選股」之後，連到前台 dailypick.html。讀不到就不加，不影響其他來源。
+  let finalItems = items;
+  try {
+    const dp = JSON.parse(readFileSync("data/dailypick/latest.json", "utf8"));
+    finalItems = insertFocus(items, dailypickFocusItem(dp, today));
+  } catch (e) { console.error("每日來一股卡片（data/dailypick/latest.json）讀取失敗（略過）：", e.message); }
+
+  const result = { items: finalItems, asOf: ymdDisplay(today), updatedAt: new Date().toISOString() };
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, JSON.stringify(result, null, 2) + "\n");
-  console.log("已寫入", OUT, "→", items.length, "則關注動態");
+  console.log("已寫入", OUT, "→", finalItems.length, "則關注動態");
 }
 
 main().catch((e) => {
