@@ -1,6 +1,114 @@
 {
- "updatedAt": "2026-11-28T10:49:39+00:00",
+ "updatedAt": "2026-11-29T09:19:32+00:00",
  "items": [
+  {
+   "id": "ailanren-20261129",
+   "code": "ailanren",
+   "show": "AI懶人報",
+   "title": "EP496 – prompt 改到第十版還是不穩？史丹佛 CS329Z 教你最佳化 AI Agent（GEPA、GRPO）",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/a4244cef-a961-46ed-9d0d-71ebdbf48c96",
+   "published": "2026-11-29",
+   "date": "2026.11.29",
+   "duration": "17 分",
+   "category": "科技",
+   "headline": "prompt 改到第十版還不穩？史丹佛課教你 5 步判斷調 prompt 或調權重",
+   "language": "zh",
+   "summary": [
+    "要做最佳化得有系統、資料、評分三樣東西，最常缺的是評分",
+    "先改 prompt：挑範例、挑指令，或用 GEPA 讓模型讀自己的錯誤",
+    "prompt 不夠才動權重：SFT、GRPO、on-policy distillation 各有取捨",
+    "只能用 API、常重跑、試一次很貴選 prompt；小模型沒反應、prompt 太長選權重",
+    "agent 也能當最佳化器，但評分這一關仍要自己顧"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "值不值得最佳化",
+      "note": "需有系統、資料、評分三樣；最常缺評分。模型變強後，仍要靠 eval 補上「最後一哩」的要求。"
+     },
+     {
+      "cue": "改 prompt 三招",
+      "note": "自己做題留下做對的範例；OPRO 用指令加分數讓模型寫新句；MIPROv2 範例與指令一起挑。"
+     },
+     {
+      "cue": "GEPA 怎麼運作",
+      "note": "讀完整執行過程、寫檢討再改 prompt；每題表現最好的版本都保留，並能拼接各版本最好的步驟。"
+     },
+     {
+      "cue": "動權重三法",
+      "note": "SFT 照老師示範抄；GRPO 同題多做、跟組內平均比；on-policy distillation 學生做、老師逐字回饋。"
+     },
+     {
+      "cue": "兩條路怎麼選",
+      "note": "只能用 API、常重跑、試一次很貴選 prompt；小模型沒反應、要換便宜模型、規則塞太長選權重。"
+     },
+     {
+      "cue": "agent 當最佳化器",
+      "note": "Darwin Gödel Machine 改自己的程式碼；autoresearch 一晚跑上百次實驗。評分仍要人來顧。"
+     }
+    ],
+    "summary": "最佳化誰都能做，先備好評分，再依成本與限制選調 prompt 或權重。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/ailanren-20261129_FB.png",
+    "ig": "assets/podnotes/ailanren-20261129_IG.png"
+   },
+   "added": "20261129"
+  },
+  {
+   "id": "gooaye-20261128",
+   "code": "gooaye",
+   "show": "股癌 Gooaye",
+   "title": "EP718 | 🦝",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/dd46aac0-dc98-49c4-b467-7799fb9abce6",
+   "published": "2026-11-28",
+   "date": "2026.11.28",
+   "duration": "51 分",
+   "category": "理財",
+   "headline": "股災怎麼活下來？5個風控重點：現金水位、不開槓桿、看懂CDS訊號",
+   "language": "zh",
+   "summary": [
+    "跑步讓心跳變慢、心態變穩，股災時也比較不容易被情緒牽著走。",
+    "這波修正多數人處理得不錯，但要記取教訓，別讓同一個錯誤再發生。",
+    "中國端訂單與預測下修、資金成本偏高、CDS 上升，是目前要盯的警訊。",
+    "現階段原則：不開槓桿、保留現金、先想好各種劇本，見招拆招。",
+    "不要用單一事件判斷對錯，也別崇拜任何人，把家人、生活與健康顧好。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "跑步與心態",
+      "note": "跑半馬前聊體能進步、靜止心跳降到五十幾；心跳變慢後，面對股災和生活瑣事都更放鬆。"
+     },
+     {
+      "cue": "這波修正的觀察",
+      "note": "身邊朋友大多處理得不錯，沒有大規模爆倉；重點是每次下跌都要學到東西，避免重蹈覆轍。"
+     },
+     {
+      "cue": "產業與資金警訊",
+      "note": "美系 CSP 訂單暫時沒變，中國端因 BIS 新規與資金成本出現訂單、預測下修；債券價格、CDS 同步示警。"
+     },
+     {
+      "cue": "擁擠題材風險",
+      "note": "衛星等題材人氣升溫，籌碼多為高槓桿；共識越高，下跌時可能越痛，要留意目標價喊得過高。"
+     },
+     {
+      "cue": "現階段做法",
+      "note": "不用槓桿、保留現金，並預想債券、指數期貨避險等劇本；偏好看估值，也把公司買庫藏股當作加分的篩選條件。"
+     },
+     {
+      "cue": "聽眾問答心法",
+      "note": "別用單一事件論對錯、別崇拜偶像；房貸是便宜的資金來源；買錯東西的隱藏成本最貴。"
+     }
+    ],
+    "summary": "先活下來再談進攻：控制槓桿、保留流動性、盯警訊，並別被單一事件和偶像左右。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/gooaye-20261128_FB.png",
+    "ig": "assets/podnotes/gooaye-20261128_IG.png"
+   },
+   "added": "20261129"
+  },
   {
    "id": "caijing-20261128",
    "code": "caijing",
