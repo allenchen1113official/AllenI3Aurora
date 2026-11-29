@@ -1003,8 +1003,11 @@ const HUB_OPS = {
     async run(r) {
       if (hubBusy(r)) return "排程中的內容請先取消排程";
       if (hubAnyPublished(r)) return "已發布的內容保留紀錄與成效，請改用封存";
-      await db.collection(SOC_COLL).doc(r.id).delete();
-      return "";
+      const ref = db.collection(SOC_COLL).doc(r.id);
+      await ref.delete();
+      // 向伺服器確認真的刪掉了（離線或寫入被擋時不要回報成功）
+      const after = await ref.get({ source: "server" });
+      return after.exists ? "刪除未生效（伺服器上仍在），請重新整理後再試" : "";
     },
   },
 };
@@ -1026,7 +1029,9 @@ function HubLibrary({ list, openPost, query, setQuery, reload }) {
   const [when, setWhen] = useState("");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState(null); // { ok, lines }
+  const [askDel, setAskDel] = useState(false); // 刪除的頁內二次確認
   useEffect(() => { setPage(0); setSelected(new Set()); }, [f, pf, cat, query]);
+  useEffect(() => { setAskDel(false); }, [selected]);
   const who = (auth && auth.currentUser && auth.currentUser.email) || "";
   const q = query.trim().toLowerCase();
   const matched = list.filter((r) => (pf === "all" || hubPlatforms(r).some((p) => p.id === pf)) && (cat === "all" || (r.hub && r.hub.category) === cat)
@@ -1041,7 +1046,9 @@ function HubLibrary({ list, openPost, query, setQuery, reload }) {
 
   const runBatch = async (op) => {
     const def = HUB_OPS[op];
-    if (op === "remove" && !window.confirm(`確定刪除選取的 ${picked.length} 筆內容？刪除後無法復原（已發布的會自動略過）。`)) return;
+    // 刪除改用頁內二次確認：手機 App 內建瀏覽器／主畫面捷徑常不顯示 window.confirm（直接回傳 false），按了會沒反應
+    if (op === "remove" && !askDel) { setAskDel(true); setNote(null); return; }
+    setAskDel(false);
     if (op === "approve" && !window.confirm(`核准選取的 ${picked.length} 筆並交給排程器？${when ? "全部排在 " + when.replace("T", " ") + "（台北）" : "沿用各篇原本的排程時間"}。`)) return;
     setBusy(true); setNote(null);
     const iso = tpInputToIso(when);
@@ -1097,7 +1104,13 @@ function HubLibrary({ list, openPost, query, setQuery, reload }) {
           {f === "archived"
             ? <button className="ad-btn ghost" disabled={busy || who !== OWNER_EMAIL} onClick={() => runBatch("unarchive")}>取消封存</button>
             : <button className="ad-btn ghost" disabled={busy || who !== OWNER_EMAIL} onClick={() => runBatch("archive")}>封存</button>}
-          <button className="ad-btn danger" disabled={busy || who !== OWNER_EMAIL} onClick={() => runBatch("remove")}>刪除</button>
+          {askDel ? (
+            <span role="alertdialog" aria-label="確認刪除" style={{ display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+              <span style={{ fontSize: 13, color: "var(--danger, #E5484D)", fontWeight: 700 }}>刪除 {picked.length} 筆後無法復原（已發布的會略過）</span>
+              <button className="ad-btn danger" disabled={busy} onClick={() => runBatch("remove")}>確認刪除</button>
+              <button className="ad-btn ghost" disabled={busy} onClick={() => setAskDel(false)}>取消</button>
+            </span>
+          ) : <button className="ad-btn danger" disabled={busy || who !== OWNER_EMAIL} onClick={() => runBatch("remove")}>{busy ? "處理中…" : "刪除"}</button>}
           <span style={{ flex: 1 }} />
           <button className="ad-btn ghost" onClick={() => setSelected(new Set())}>清除選取</button>
         </div>

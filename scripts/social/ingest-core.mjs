@@ -180,8 +180,16 @@ export function buildPost(m, folder, channels, { urlOf, rawOf = () => "", auto, 
 
 /* 既有文件的處理方式：create／update／skip（附原因） */
 const UNTOUCHED = ["draft", "failed", undefined, null, ""];
-export function planIngest(existing, m) {
-  if (!existing) return { action: "create" };
+/* prior＝ops/ingest_log 裡這個 id 上一次的匯入結果：文件不在、但同一份素材（producedAt 相同）先前已匯入過，
+   代表管理者在後台刪除了它——不重建，否則今天／昨天的貼文刪除後下一輪（約 6 分鐘）又會冒出來。
+   素材重產（producedAt 改變）才會重新匯入。 */
+export const DELETED_REASON = "後台已刪除，不重建（素材重產後才會重新匯入）";
+export function planIngest(existing, m, prior) {
+  if (!existing) {
+    const seen = prior && ["created", "updated"].includes(prior.status) || (prior && prior.status === "skipped" && prior.reason === DELETED_REASON);
+    if (seen && prior.producedAt && m && m.producedAt && prior.producedAt === m.producedAt) return { action: "skip", reason: DELETED_REASON };
+    return { action: "create" };
+  }
   const src = existing.source || {};
   if (src.type !== "claude-schedule") return { action: "skip", reason: "同 id 文件不是 Claude 排程素材，不覆蓋" };
   if (src.producedAt && m.producedAt && src.producedAt === m.producedAt) return { action: "skip", reason: "素材未變更" };

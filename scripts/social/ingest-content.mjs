@@ -24,7 +24,7 @@ import { readFileSync, existsSync, readdirSync, mkdirSync, writeFileSync, statSy
 import { join, basename, extname } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
-import { taipeiDays, validateManifest, isAutoPublish, buildPost, planIngest, postSummary, docIdOf, KNOWN_TOPICS, DEFAULT_AUTO_TOPICS, topicInfo } from "./ingest-core.mjs";
+import { taipeiDays, validateManifest, isAutoPublish, buildPost, planIngest, DELETED_REASON, postSummary, docIdOf, KNOWN_TOPICS, DEFAULT_AUTO_TOPICS, topicInfo } from "./ingest-core.mjs";
 
 const COLL = "aurora_social_posts";
 const env = (n) => (process.env[n] || "").trim();
@@ -76,6 +76,13 @@ async function main() {
   }
   console.log(`素材匯入：今天／昨天共 ${found.length} 份 manifest${dryRun ? "（DRY-RUN）" : ""}`);
 
+  /* 上一輪的匯入紀錄（判斷「後台刪除的貼文不重建」用） */
+  const priorById = new Map();
+  for (const d of days) {
+    const lp = join(dir, "ops", "ingest_log", `${d.ymd}.json`);
+    try { if (existsSync(lp)) for (const r of JSON.parse(readFileSync(lp, "utf8")).lastIngest || []) priorById.set(r.id, r); } catch (e) { /* 紀錄壞掉就當沒有 */ }
+  }
+
   const results = [];
   const toWrite = [];
   const outDir = dryRun ? mkdtempSync(join(tmpdir(), "ingest-")) : null;
@@ -92,10 +99,10 @@ async function main() {
       continue;
     }
     const existing = col ? await col.doc(id).get().then((s) => (s.exists ? s.data() : null)) : null;
-    const plan = planIngest(existing, m);
+    const plan = planIngest(existing, m, priorById.get(id));
     if (plan.action === "skip") {
       console.log(`${tag} 略過：${plan.reason}`);
-      results.push({ id, topic: f.topic, date: f.ymd, status: "skipped", reason: plan.reason });
+      results.push({ id, topic: f.topic, date: f.ymd, status: "skipped", reason: plan.reason, ...(plan.reason === DELETED_REASON ? { producedAt: m.producedAt } : {}) });
       continue;
     }
     // 轉 JPEG：同一張圖跨平台只轉一次
@@ -140,7 +147,7 @@ async function main() {
       await col.doc(w.id).set(doc, { merge: w.plan.action === "update" });
       console.log(`${tag} 已${w.plan.action === "create" ? "建立" : "更新"} ${w.id}：${how}`);
     }
-    results.push({ id: w.id, topic: w.f.topic, date: w.f.ymd, status: w.plan.action === "create" ? "created" : "updated", auto: w.autoOk,
+    results.push({ id: w.id, topic: w.f.topic, date: w.f.ymd, status: w.plan.action === "create" ? "created" : "updated", auto: w.autoOk, producedAt: w.m.producedAt || null,
       title: String(w.m.title || "").trim(), channels: Object.keys(w.v.channels) });
   }
 
@@ -148,17 +155,23 @@ async function main() {
   if (!dryRun && col) {
     for (const d of days) {
       const posts = [];
+      const liveProduced = new Map(); // 現存貼文的素材版本：補進紀錄，之後被刪除才認得出來（含本功能上線前建立的貼文）
       // 固定主題＋本輪在 content/ 找到的主題家族（如 stock-6274）
       const topics = [...new Set([...Object.keys(KNOWN_TOPICS), ...found.map((x) => x.topic).filter((t) => !KNOWN_TOPICS[t] && topicInfo(t))])];
       for (const topic of topics) {
         const s = await col.doc(docIdOf(topic, d.ymd)).get();
-        if (s.exists) posts.push(postSummary(s.id, s.data()));
+        if (s.exists) { posts.push(postSummary(s.id, s.data())); liveProduced.set(s.id, { topic, producedAt: (s.data().source || {}).producedAt || null }); }
       }
       const logPath = join(dir, "ops", "ingest_log", `${d.ymd}.json`);
       const prev = existsSync(logPath) ? JSON.parse(readFileSync(logPath, "utf8")) : null;
       // 每個貼文 id 保留最近一次「有意義」的匯入結果（素材未變更的略過不覆蓋，避免每輪都產生 commit）
       const byId = new Map(((prev && prev.lastIngest) || []).map((r) => [r.id, r]));
       for (const r of results.filter((x) => x.date === d.ymd && !(x.status === "skipped" && x.reason === "素材未變更"))) byId.set(r.id, r);
+      for (const [id, x] of liveProduced) {
+        const r = byId.get(id);
+        if (!x.producedAt || (r && r.producedAt === x.producedAt)) continue;
+        byId.set(id, r ? { ...r, producedAt: x.producedAt } : { id, topic: x.topic, date: d.ymd, status: "created", producedAt: x.producedAt });
+      }
       const lastIngest = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
       if (!posts.length && !lastIngest.length) continue;
       const body = { date: d.dash, posts, lastIngest };

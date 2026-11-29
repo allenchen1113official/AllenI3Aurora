@@ -1,7 +1,7 @@
 /* Claude 排程素材匯入：node --test scripts/social/ingest.test.mjs */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { taipeiDays, validateManifest, isAutoPublish, buildPost, planIngest, postSummary, docIdOf, topicInfo } from "./ingest-core.mjs";
+import { DELETED_REASON, taipeiDays, validateManifest, isAutoPublish, buildPost, planIngest, postSummary, docIdOf, topicInfo } from "./ingest-core.mjs";
 import { nextQueueState, planPost } from "./core.mjs";
 
 const folder = { topic: "txf-flash", ymd: "20261116" };
@@ -216,4 +216,18 @@ test("Podcast：音檔直接放 content 分支 → raw 網址；缺音檔、格�
   assert.ok(v.errors.some((e) => /不是 MP3/.test(e)));
   v = validateManifest({ ...base, platforms: { podcast: {} } }, f, fileSet({ "podcast.txt": "notes" }));
   assert.ok(v.errors.some((e) => /缺少 audio/.test(e)));
+});
+
+test("planIngest：後台刪除的貼文不重建；素材重產才重新匯入", () => {
+  const m = { producedAt: "2026-11-27T22:40:00+08:00" };
+  const created = { status: "created", producedAt: m.producedAt };
+  assert.deepEqual(planIngest(null, m, created), { action: "skip", reason: DELETED_REASON });
+  assert.equal(planIngest(null, m, { status: "updated", producedAt: m.producedAt }).action, "skip");
+  // 略過紀錄蓋掉 created 之後，下一輪仍不重建
+  assert.equal(planIngest(null, m, { status: "skipped", reason: DELETED_REASON, producedAt: m.producedAt }).action, "skip");
+  // 素材重產、沒有先前紀錄、舊紀錄沒有 producedAt、先前不合格 → 照常建立
+  assert.equal(planIngest(null, { producedAt: "2026-11-27T23:10:00+08:00" }, created).action, "create");
+  assert.equal(planIngest(null, m, undefined).action, "create");
+  assert.equal(planIngest(null, m, { status: "created" }).action, "create");
+  assert.equal(planIngest(null, m, { status: "invalid", producedAt: m.producedAt }).action, "create");
 });
