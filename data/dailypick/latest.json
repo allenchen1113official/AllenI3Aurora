@@ -1,0 +1,274 @@
+{
+  "latest": {
+    "date": "2026-11-27",
+    "dateLabel": "2026.11.27",
+    "basis": "11/27（週五）",
+    "code": "2308",
+    "name": "台達電",
+    "market": "TWSE",
+    "industry": "電子零組件業",
+    "score": 57.5,
+    "light": "黃燈",
+    "rating": "中性",
+    "tone": "yellow",
+    "quality": 68.5,
+    "timing": 50.7,
+    "risk": 36,
+    "coverage": 0.922,
+    "action": "觀察",
+    "headline": "台達電2308健檢57.5分：產業面最強、資金與市場面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+    "close": 1125,
+    "chgPct": "+0.45%",
+    "strongest": {
+      "name": "產業面",
+      "score": 75.6
+    },
+    "weakest": {
+      "name": "資金與市場面",
+      "score": 31.1
+    },
+    "dims": [
+      {
+        "code": "D01",
+        "name": "基本面",
+        "score": 65.9
+      },
+      {
+        "code": "D02",
+        "name": "籌碼面",
+        "score": 47.3
+      },
+      {
+        "code": "D03",
+        "name": "技術面",
+        "score": 51.1
+      },
+      {
+        "code": "D04",
+        "name": "產業面",
+        "score": 75.6
+      },
+      {
+        "code": "D05",
+        "name": "消息面",
+        "score": 66
+      },
+      {
+        "code": "D06",
+        "name": "估值面",
+        "score": 56.8
+      },
+      {
+        "code": "D07",
+        "name": "資金與市場面",
+        "score": 31.1
+      },
+      {
+        "code": "D08",
+        "name": "風險面",
+        "score": 37.2
+      },
+      {
+        "code": "D09",
+        "name": "公司治理面",
+        "score": 73.6
+      },
+      {
+        "code": "D10",
+        "name": "成長動能面",
+        "score": 64.1
+      },
+      {
+        "code": "D11",
+        "name": "總體經濟與政策面",
+        "score": 59.7
+      },
+      {
+        "code": "D12",
+        "name": "交易策略與投資適配面",
+        "score": 73
+      }
+    ],
+    "sections": [
+      {
+        "title": "基本面",
+        "score": 65.9,
+        "points": [
+          "10月營收 746.66 億元，年增 30.11%、月增 14.17%",
+          "單季 EPS 9.04 元（去年同季 7.16 元）、累計 26.64 元",
+          "單季毛利率 34.08%（上季 35.64%、去年同季 34.87%）"
+        ]
+      },
+      {
+        "title": "籌碼面",
+        "score": 47.3,
+        "points": [
+          "近 5 日外資 -7,337 張、投信 +3,156 張、自營商 -784 張",
+          "千張大戶 73.03% → 72.63%；融資 10,817 → 9,493 張（20 日 -12.2%）"
+        ]
+      },
+      {
+        "title": "技術面",
+        "score": 51.1,
+        "points": [
+          "月線 1137.5、季線 1551.25；空頭排列；RSI 42.48",
+          "個股 -15.7%／大盤 -13.1%"
+        ]
+      },
+      {
+        "title": "估值面",
+        "score": 56.8,
+        "points": [
+          "本益比 33.78 倍、淨值比 9.18 倍、殖利率 1.03%",
+          "合理價 1,903.0＝本益比法 1,966.0（近四季 EPS 33.31 × 一年本益比中位數 59.0）×70% ＋ 淨值比法 1,756.1（每股淨值 × 一年淨值比中位數 14.33）×30%"
+        ]
+      },
+      {
+        "title": "市場與風險",
+        "score": null,
+        "points": [
+          "資金與市場面 31.1 分：加權指數 39,308；MA20 40,861、MA60 45,136；20 日 -13.1%",
+          "風險面 37.2 分（越高越安全）：近一年最大回撤 -64.29%"
+        ]
+      }
+    ],
+    "levels": {
+      "fair": 1900,
+      "entryLow": 993,
+      "entryHigh": 1125,
+      "stop": 856,
+      "tp1": 1660,
+      "target": 2140
+    },
+    "indicators": "共 113 項指標：官方資料重算 64 項、AI 依公開資訊評估 35 項（圖卡標 ◇）、資料未取得 14 項（不當 0 分）。資料完整度 92%。",
+    "cards": [
+      {
+        "kind": "fb",
+        "label": "總覽（FB 版）",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261127/_publish/2308_FB_1200x630_20261127.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "總覽",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261127/_publish/2308_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261127.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D01～D04 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261127/_publish/2308_IG_2_D01-D04_1080x1350_20261127.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D05～D08 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261127/_publish/2308_IG_3_D05-D08_1080x1350_20261127.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D09～D12 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261127/_publish/2308_IG_4_D09-D12_1080x1350_20261127.jpg"
+      }
+    ],
+    "summary": "台達電（2308）12 面向健檢：綜合 57.5 分、黃燈・中性，模型判讀「觀察」；品質 68.5／時機 50.7／安全 36.0；最強 產業面 75.6 分、最弱 資金與市場面 31.1 分；資料基準 11/27（週五）收盤，非投資建議。",
+    "hashtags": "#台達電 #2308 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+  },
+  "history": [
+    {
+      "date": "2026-11-27",
+      "dateLabel": "2026.11.27",
+      "basis": "11/27（週五）",
+      "code": "2308",
+      "name": "台達電",
+      "market": "TWSE",
+      "industry": "電子零組件業",
+      "score": 57.5,
+      "light": "黃燈",
+      "rating": "中性",
+      "tone": "yellow",
+      "quality": 68.5,
+      "timing": 50.7,
+      "risk": 36,
+      "coverage": 0.922,
+      "action": "觀察",
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261127/_publish/2308_FB_1200x630_20261127.jpg"
+    },
+    {
+      "date": "2026-11-26",
+      "dateLabel": "2026.11.26",
+      "basis": "11/26（週四）",
+      "code": "2317",
+      "name": "鴻海",
+      "market": "TWSE",
+      "industry": "其他電子業",
+      "score": 62.6,
+      "light": "黃燈",
+      "rating": "中性",
+      "tone": "yellow",
+      "quality": 65.4,
+      "timing": 57.9,
+      "risk": 57,
+      "coverage": 0.919,
+      "action": "觀察",
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261126/_publish/2317_FB_1200x630_20261126.jpg"
+    },
+    {
+      "date": "2026-11-25",
+      "dateLabel": "2026.11.25",
+      "basis": "11/25（週三）",
+      "code": "2454",
+      "name": "聯發科",
+      "market": "TWSE",
+      "industry": "半導體業",
+      "score": 51.9,
+      "light": "橘燈",
+      "rating": "偏弱",
+      "tone": "orange",
+      "quality": 65.3,
+      "timing": 40.8,
+      "risk": 39.3,
+      "coverage": 0.903,
+      "action": "暫避",
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261125/_publish/2454_FB_1200x630_20261125.jpg"
+    },
+    {
+      "date": "2026-11-24",
+      "dateLabel": "2026.11.24",
+      "basis": "11/24（週二）",
+      "code": "2330",
+      "name": "台積電",
+      "market": "TWSE",
+      "industry": "半導體業",
+      "score": 69.9,
+      "light": "黃燈",
+      "rating": "中性",
+      "tone": "yellow",
+      "quality": 84.4,
+      "timing": 53.8,
+      "risk": 64.5,
+      "coverage": 0.937,
+      "action": "觀察",
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261124/_publish/2330_FB_1200x630_20261124.jpg"
+    },
+    {
+      "date": "2026-11-23",
+      "dateLabel": "2026.11.23",
+      "basis": "11/23（週一）",
+      "code": "2609",
+      "name": "陽明",
+      "market": "TWSE",
+      "industry": "航運業",
+      "score": 69.8,
+      "light": "黃燈",
+      "rating": "中性",
+      "tone": "yellow",
+      "quality": 77.9,
+      "timing": 60.9,
+      "risk": 69.9,
+      "coverage": 0.922,
+      "action": "觀察",
+      "cover": ""
+    }
+  ],
+  "count": 5,
+  "page": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html",
+  "updatedAt": "2026-11-29T13:30:19.364Z"
+}

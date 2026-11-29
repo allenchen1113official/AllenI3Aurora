@@ -1,0 +1,155 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, writeFileSync, readFileSync, mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { parseFbCaption, buildLatest, focusItem, insertFocus, pickCards, lightTone, mdWeek, summaryOf, PAGE_URL } from "./latest-core.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+
+const FB = `台達電2308健檢57.5分：產業面最強、資金與市場面最弱｜下一步怎麼看？
+
+📊 極光日報・每日來一股｜資料基準：2026/11/27（週五）收盤
+台達電（2308）收 1,125.0 元（+0.45%），綜合評分 57.5／100，黃燈・中性；模型判讀：觀察。
+
+為什麼值得看？
+・公司品質 68.5 分、投資時機 50.7 分、投資安全 36.0 分
+・最強：產業面 75.6 分；最弱：資金與市場面 31.1 分
+
+① 基本面（65.9 分）
+・10月營收 746.66 億元，年增 30.11%、月增 14.17%
+・單季 EPS 9.04 元（去年同季 7.16 元）、累計 26.64 元
+
+② 籌碼面（47.3 分）
+・近 5 日外資 -7,337 張、投信 +3,156 張、自營商 -784 張
+
+⑤ 市場與風險
+・資金與市場面 31.1 分：加權指數 39,308
+
+📋 12 面向分數
+🟡 D01 基本面：65.9 分
+🟠 D02 籌碼面：47.3 分
+🔴 D07 資金與市場面：31.1 分
+🟢 D12 交易策略與投資適配面：73.0 分
+
+🔑 模型參考價位（非下單指令）
+合理價 1900.0｜參考買進區 993.0～1125.0｜停損 856.0｜停利一 1660.0｜目標價 2140.0
+
+ℹ️ 共 113 項指標：官方資料重算 64 項、AI 依公開資訊評估 35 項（圖卡標 ◇）、資料未取得 14 項（不當 0 分）。資料完整度 92%。
+
+📎 資料來源
+・證交所 個股日成交資訊：https://www.twse.com.tw/zh/trading/historical/stock-day.html
+`;
+
+const HIST = [
+  { date: "2026-11-26", code: "2317", name: "鴻海", market: "TWSE", industry: "其他電子業", score: 62.6, light: "黃燈", rating: "中性", quality: 65.4, timing: 57.9, risk: 57.0, coverage: 0.919, action: "觀察" },
+  { date: "2026-11-27", code: "2308", name: "台達電", market: "TWSE", industry: "電子零組件業", score: 57.5, light: "黃燈", rating: "中性", quality: 68.5, timing: 50.7, risk: 36.0, coverage: 0.922, action: "觀察" },
+  { date: "2026-11-25", code: "2454", name: "聯發科", market: "TWSE", industry: "半導體業", score: 51.9, light: "橘燈", rating: "偏弱", quality: 65.3, timing: 40.8, risk: 39.3, coverage: 0.903, action: "暫避" },
+];
+const IMGS = ["2308_FB_1200x630_20261127.png", "2308_IG_1_總覽_1080x1350_20261127.png", "2308_IG_2_D01-D04_1080x1350_20261127.png"];
+const MANIFEST = JSON.stringify({ topic: "dailypick", platforms: { fb: { caption: "fb.txt", images: IMGS } } });
+const D = "content/dailypick/20261127/";
+const TREE = [D + "manifest.json", D + "fb.txt", ...IMGS.map((n) => D + n), ...IMGS.slice(0, 2).map((n) => D + "_publish/" + n.replace(".png", ".jpg")),
+  "content/dailypick/20261126/manifest.json", "content/dailypick/20261126/2317_FB_1200x630_20261126.png"];
+const FILES = { [D + "manifest.json"]: MANIFEST, [D + "fb.txt"]: FB };
+const readText = (p) => FILES[p] || "";
+
+test("parseFbCaption：收盤、最強最弱、面向、分段、參考價位", () => {
+  const c = parseFbCaption(FB);
+  assert.equal(c.close, 1125); assert.equal(c.chgPct, "+0.45%");
+  assert.deepEqual(c.strongest, { name: "產業面", score: 75.6 });
+  assert.deepEqual(c.weakest, { name: "資金與市場面", score: 31.1 });
+  assert.deepEqual(c.dims.map((d) => d.code), ["D01", "D02", "D07", "D12"]);
+  assert.equal(c.dims[3].name, "交易策略與投資適配面"); assert.equal(c.dims[3].score, 73);
+  assert.equal(c.sections.length, 3);
+  assert.deepEqual(c.sections[0], { title: "基本面", score: 65.9, points: ["10月營收 746.66 億元，年增 30.11%、月增 14.17%", "單季 EPS 9.04 元（去年同季 7.16 元）、累計 26.64 元"] });
+  assert.equal(c.sections[2].title, "市場與風險"); assert.equal(c.sections[2].score, null);
+  assert.deepEqual(c.levels, { fair: 1900, entryLow: 993, entryHigh: 1125, stop: 856, tp1: 1660, target: 2140 });
+  assert.match(c.indicators, /^共 113 項指標/);
+  // 資料來源的「・」行不可混進分段重點
+  assert.ok(!c.sections.some((s) => s.points.some((p) => /證交所 個股日成交/.test(p))));
+});
+
+test("parseFbCaption：空字串與跌幅不丟例外", () => {
+  const e = parseFbCaption("");
+  assert.equal(e.close, null); assert.deepEqual(e.dims, []); assert.equal(e.levels, null);
+  assert.equal(parseFbCaption("聯發科（2454）收 980.0 元（-1.25%），綜合").chgPct, "-1.25%");
+});
+
+test("pickCards：優先 _publish JPG、沒有才用 PNG，中文檔名需編碼", () => {
+  const cards = pickCards({ ymd: "20261127", tree: TREE, manifest: JSON.parse(MANIFEST), repo: "o/r" });
+  assert.equal(cards.length, 3);
+  assert.equal(cards[0].kind, "fb");
+  assert.equal(cards[0].url, "https://raw.githubusercontent.com/o/r/content/content/dailypick/20261127/_publish/2308_FB_1200x630_20261127.jpg");
+  assert.ok(cards[1].url.includes("%E7%B8%BD%E8%A6%BD") && cards[1].url.endsWith(".jpg"));
+  assert.ok(cards[2].url.endsWith("2308_IG_2_D01-D04_1080x1350_20261127.png"));   // 尚未轉檔 → 原 PNG
+  assert.equal(cards[2].label, "D01～D04 逐項指標");
+  // 無 manifest：依檔名、FB 在前
+  assert.equal(pickCards({ ymd: "20261126", tree: TREE, manifest: null, repo: "o/r" })[0].kind, "fb");
+});
+
+test("buildLatest：取日期最新一檔、帶入送審包、歷期依日期新到舊", () => {
+  const d = buildLatest({ history: HIST, tree: TREE, readText, repo: "o/r", now: new Date("2026-11-29T00:00:00Z") });
+  assert.equal(d.latest.code, "2308"); assert.equal(d.latest.dateLabel, "2026.11.27"); assert.equal(d.latest.basis, "11/27（週五）");
+  assert.equal(d.latest.tone, "yellow"); assert.equal(d.latest.cards.length, 3); assert.equal(d.latest.dims.length, 4);
+  assert.deepEqual(d.history.map((h) => h.code), ["2308", "2317", "2454"]);
+  assert.ok(d.history[0].cover.includes("_FB_")); assert.ok(d.history[1].cover.includes("2317_FB")); assert.equal(d.history[2].cover, "");
+  assert.equal(d.history[2].tone, "orange");
+  assert.match(d.latest.summary, /綜合 57\.5 分、黃燈・中性，模型判讀「觀察」/);
+  assert.match(d.latest.summary, /安全 36\.0/);          // 分數固定 1 位小數
+  assert.match(d.latest.summary, /非投資建議/);
+  assert.equal(buildLatest({ history: [], tree: [], readText }), null);
+});
+
+test("buildLatest：送審包未到或不是同一檔 → 只有摘要、不帶別檔的圖卡", () => {
+  const d = buildLatest({ history: HIST, tree: [], readText: () => "", repo: "o/r" });
+  assert.equal(d.latest.code, "2308"); assert.deepEqual(d.latest.cards, []); assert.deepEqual(d.latest.dims, []); assert.equal(d.latest.levels, null);
+  assert.equal(focusItem(d, "20261127").desc, "綜合 57.5 分・黃燈中性・觀察");
+  // 同日資料夾放的是別檔（補產出放錯日期）→ 不採用
+  const wrong = [{ ...HIST[1], code: "9999", name: "別檔" }];
+  const w = buildLatest({ history: wrong, tree: TREE, readText, repo: "o/r" });
+  assert.deepEqual(w.latest.cards, []); assert.deepEqual(w.latest.dims, []);
+});
+
+test("focusItem／insertFocus：卡片內容、位置與冪等", () => {
+  const d = buildLatest({ history: HIST, tree: TREE, readText, repo: "o/r" });
+  const it = focusItem(d, "20261129");
+  assert.equal(it.title, "每日來一股｜台達電 2308"); assert.equal(it.meta, "2026.11.27 · 12 面向健檢（最新）"); assert.equal(it.link, PAGE_URL);
+  assert.equal(focusItem(d, "20261127").meta, "2026.11.27 · 12 面向健檢");
+  assert.equal(focusItem(null, "20261127"), null);
+  const base = [{ tag: "盤前" }, { tag: "理財" }, { tag: "選股" }, { tag: "日報" }];
+  const once = insertFocus(base, it);
+  assert.deepEqual(once.map((x) => x.tag), ["盤前", "理財", "選股", "個股", "日報"]);
+  assert.deepEqual(insertFocus(once, it), once);                                             // 重跑不重複
+  assert.deepEqual(insertFocus([{ tag: "盤前" }, { tag: "日報" }], it).map((x) => x.tag), ["盤前", "個股", "日報"]);
+  assert.deepEqual(insertFocus([{ tag: "盤前" }], it).map((x) => x.tag), ["盤前", "個股"]);
+  assert.deepEqual(insertFocus(once, null).map((x) => x.tag), ["盤前", "理財", "選股", "日報"]);
+});
+
+test("小工具：燈號色、星期、摘要長度", () => {
+  assert.equal(lightTone("綠燈"), "green"); assert.equal(lightTone("紅燈"), "red"); assert.equal(lightTone(""), "gray");
+  assert.equal(mdWeek("2026-11-29"), "11/29（週日）"); assert.equal(mdWeek("x"), "");
+  const d = buildLatest({ history: HIST, tree: TREE, readText, repo: "o/r" });
+  assert.ok(summaryOf(d.latest).length <= 125, "摘要需在 125 字元內：" + summaryOf(d.latest).length);
+  const long = { ...d.latest, name: "名稱很長的控股公司", strongest: { name: "交易策略與投資適配面", score: 73 }, weakest: { name: "總體經濟與政策面", score: 31.1 } };
+  assert.ok(summaryOf(long).length <= 125); assert.match(summaryOf(long), /非投資建議。$/);
+});
+
+test("update-latest.mjs：實跑（無 content 分支）寫 latest.json 並同步 focus.json", () => {
+  const dir = mkdtempSync(join(tmpdir(), "dp-latest-"));
+  mkdirSync(join(dir, "data/dailypick"), { recursive: true });
+  execFileSync("git", ["init", "-q"], { cwd: dir });
+  writeFileSync(join(dir, "data/dailypick/history.json"), JSON.stringify(HIST));
+  writeFileSync(join(dir, "data/focus.json"), JSON.stringify({ items: [{ tag: "選股", title: "x" }, { tag: "日報", title: "y" }], asOf: "2026.11.29" }));
+  const run = () => execFileSync("node", [join(HERE, "update-latest.mjs"), "--today", "20261129"], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  run();
+  const out = JSON.parse(readFileSync(join(dir, "data/dailypick/latest.json"), "utf8"));
+  assert.equal(out.latest.code, "2308"); assert.equal(out.count, 3);
+  const focus = JSON.parse(readFileSync(join(dir, "data/focus.json"), "utf8"));
+  assert.deepEqual(focus.items.map((x) => x.tag), ["選股", "個股", "日報"]);
+  const before = readFileSync(join(dir, "data/dailypick/latest.json"), "utf8");
+  assert.match(run(), /無變動/);                                                              // 內容相同不重寫
+  assert.equal(readFileSync(join(dir, "data/dailypick/latest.json"), "utf8"), before);
+});
