@@ -40,6 +40,26 @@
         "url": "https://www.threads.com/@allenchen1113.official/post/DgUA8TckTNQ",
         "error": null
       }
+    },
+    {
+      "id": "cs_stockradar_20261129",
+      "topic": "stockradar",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -68,7 +88,20 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_stockradar_20261129",
+      "topic": "stockradar",
+      "date": "20261129",
+      "status": "created",
+      "auto": false,
+      "title": "今日關注動態｜台股選股雷達 2026/11/27（週五）更新版",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-11-29T04:59:04.181Z"
+  "generatedAt": "2026-11-29T05:56:31.386Z"
 }
