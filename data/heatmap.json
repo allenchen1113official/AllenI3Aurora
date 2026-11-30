@@ -1,6 +1,6 @@
 {
-  "date": "2026.11.27",
-  "dateLabel": "2026.11.27（最新）",
+  "date": "2026.11.30",
+  "dateLabel": "2026.11.30",
   "asOf": "2026.11.30",
   "taiex": {
     "name": "加權指數 TAIEX",
@@ -16,20 +16,20 @@
     "changePct": "-1.27%",
     "up": false
   },
-  "summary": "加權指數收39,308.08點、漲156點(+0.40%)，權值股台積電+1.63%撐盤；金融股走弱，國泰金、華南金、開發金、第一金等回檔，群光(+9.78%)、緯穎(+6.37%)、啟碁(+4.15%)表現亮眼，創意(-5.57%)、友達(-3.…",
+  "summary": "加權指數暴衝 1,811 點、收 41,119.55（+4.61%），成交約 9,970 億元，美股費半大漲帶動 AI、半導體、PCB、記憶體全面噴發。，權值股台積電 +4.59% 收 2,280 元、聯發科 +8.56%；防禦股統一 -0.39%…",
   "hashtags": "#台股 #台股熱力圖 #市值熱力圖 #上市 #上櫃 #台積電 #台光電 #群聯 #AI伺服器 #記憶體 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "listed": {
     "title": "上市 · TWSE",
     "subtitle": "市值前 100 大代表股",
     "local": "assets/heatmap/twse-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1pofwmh0jhbwAxkgsvsODbWaFx5O_gPT7&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1X3e9-n6-AAqhXsK_ZIHeae4vYC0K5LUs&sz=w1600"
   },
   "otc": {
     "title": "上櫃 · TPEx",
     "subtitle": "市值前 50 大代表股",
     "local": "assets/heatmap/tpex-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1LZOKLD7hmKGGBZe_k1MfKs5pgosAl3Xv&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1NFYVDprgq6m0WlhfSdXtcmDvLkC-Tz6y&sz=w1600"
   },
   "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。加權指數為證交所 2026/08/14 收盤資料（45,811.01、-0.46%），櫃買指數收 400.95（-1.27%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20260814）當日產出，資料僅供參考，不構成投資建議。",
-  "updatedAt": "2026-11-30T09:51:57.609Z"
+  "updatedAt": "2026-11-30T12:53:44.132Z"
 }
