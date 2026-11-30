@@ -18,7 +18,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { runDigestAuto, digestSlotAt } from "./core.mjs";
+import { runDigestAuto, digestSlotAt, maskEmails } from "./core.mjs";
 import { env, createFirestoreStore, createSmtpMailer } from "./adapters.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -52,4 +52,4 @@ async function main() {
   });
 }
 
-main().catch((e) => { console.log(`::warning::今日關注動態自動寄送異常：${e.message}`); });
+main().catch((e) => { console.log(`::warning::今日關注動態自動寄送異常：${maskEmails(e.message)}`); });

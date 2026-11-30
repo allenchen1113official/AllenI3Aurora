@@ -12,7 +12,7 @@
      MAIL_DRY_RUN=1            只列出不寄送
    缺設定時以 ::warning 略過本輪，不讓排程變紅燈（比照 social）。
    ===================================================================== */
-import { migrateLegacy, runTransactional } from "./core.mjs";
+import { migrateLegacy, runTransactional, maskedLog, maskEmails } from "./core.mjs";
 import { env, createFirestoreStore, createSmtpMailer } from "./adapters.mjs";
 
 async function main() {
@@ -35,9 +35,9 @@ async function main() {
     if (!dryRun) await store.setMeta({ legacyMigratedAt: nowIso, legacyMigration: migration });
   }
 
-  const r = await runTransactional({ store, mailer, dryRun, log: console.log });
+  const r = await runTransactional({ store, mailer, dryRun, log: maskedLog(console.log)   /* 公開 repo：日誌不可出現讀者 Email */ });
   console.log(`完成：寄出 ${r.sent}、略過 ${r.skipped}、失敗 ${r.failed}${dryRun ? "（dry-run）" : ""}`);
   if (!dryRun) await store.setMeta({ lastRunAt: nowIso, lastRun: r, runner: `gha-${process.env.GITHUB_RUN_ID || "local"}` });
 }
 
-main().catch((e) => { console.error("寄送流程異常：", e); process.exit(1); });
+main().catch((e) => { console.error("寄送流程異常：", maskEmails((e && (e.stack || e.message)) || e)); process.exit(1); });
