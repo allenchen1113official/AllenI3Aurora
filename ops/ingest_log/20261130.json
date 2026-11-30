@@ -80,6 +80,26 @@
         "url": "https://www.threads.com/@allenchen1113.official/post/DgWkSZ9kT9J",
         "error": null
       }
+    },
+    {
+      "id": "cs_heatmap_20261130",
+      "topic": "heatmap",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -91,6 +111,20 @@
       "auto": false,
       "producedAt": "2026-11-30T08:08:47+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/11/30（週一）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_heatmap_20261130",
+      "topic": "heatmap",
+      "date": "20261130",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-11-30T19:57:06+08:00",
+      "title": "今日關注動態｜台股熱力圖．上市／上櫃 2026/11/30（週一）",
       "channels": [
         "fb",
         "ig",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-30T09:51:55.542Z"
+  "generatedAt": "2026-11-30T11:59:21.612Z"
 }
