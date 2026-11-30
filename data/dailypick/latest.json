@@ -192,6 +192,25 @@
       "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261127/_publish/2308_FB_1200x630_20261127.jpg"
     },
     {
+      "date": "2026-11-27",
+      "dateLabel": "2026.11.27",
+      "basis": "11/27（週五）",
+      "code": "2881",
+      "name": "富邦金",
+      "market": "TWSE",
+      "industry": "金融保險業",
+      "score": 61.5,
+      "light": "黃燈",
+      "rating": "中性",
+      "tone": "yellow",
+      "quality": 62,
+      "timing": 52,
+      "risk": 71,
+      "coverage": 0.854,
+      "action": "觀察",
+      "cover": ""
+    },
+    {
       "date": "2026-11-26",
       "dateLabel": "2026.11.26",
       "basis": "11/26（週四）",
@@ -268,7 +287,7 @@
       "cover": ""
     }
   ],
-  "count": 5,
+  "count": 6,
   "page": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html",
-  "updatedAt": "2026-11-29T13:30:19.364Z"
+  "updatedAt": "2026-11-30T09:44:48.651Z"
 }
