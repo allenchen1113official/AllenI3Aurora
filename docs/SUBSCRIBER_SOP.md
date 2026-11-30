@@ -201,14 +201,29 @@ Repo → Settings → Secrets and variables → Actions：
 | `aurora` | 艾倫極光日報 | `daily.html` |
 | `pick` | 每日來一股 | `dailypick.html` |
 
-寄送：Actions → **寄送本期電子報** → `kind` 選 **今日關注動態**（`no` 不用填）→ `scripts/mail/send-digest.mjs`。
-內容取自 `data/focus.json`（與首頁「今日關注動態」同一份），每位讀者只收到自己勾選的主題；
-沒勾到本輪任何主題的人不寄。同樣先 `dry_run`（log 會列每個人會收到哪些主題）→ `test_to`（五項全帶）→ 正式。
+**自動寄送（2026-12-01 起，一天兩輪，台北時間）**：`social-publish.yml` 常駐輪詢每 2 分鐘呼叫 `scripts/mail/digest-auto.mjs`
+（不放 GitHub cron——本 repo 的 cron 實測會延遲數小時）。時程在 `core.mjs` 的 `DIGEST_SLOTS`：
+
+| 輪次 | 開始 | 等待 | 補寄期限 | 通常帶到的主題 |
+|---|---|---|---|---|
+| 早上 `am` | 08:20 | 平日等**當天的台股盤前速報**上線，最晚等到 08:50，逾時先寄其他主題 | 11:00 | 當天盤前速報＋前一交易日的熱力圖、選股雷達、每日來一股＋前一天的極光日報 |
+| 晚上 `pm` | 21:15 | 不等 | 23:30 | 當天的熱力圖、每日來一股、極光日報 |
+
+- 內容取自 main 上最新的 `data/focus.json`（與首頁「今日關注動態」同一份），每位讀者只收到自己勾選的主題；沒勾到本輪任何主題的人不寄。
+- 每輪結果記在 `aurora_subscribers_meta/runner.digestAuto.{am,pm}`（`date`／`done`／`tries`／`note`）：寄完不再寄；有寄送失敗時最多試 3 次；
+  常駐輪詢中斷後恢復，仍在補寄期限內會補寄，過了就併入下一輪。
+- **停用**：Repo → Settings → Secrets and variables → Actions → Variables 新增 `DIGEST_AUTO` = `off`（下一次輪詢即生效）。
+- 自動寄送的日誌會遮蔽讀者 Email（公開 repo）。改時間只要改 `DIGEST_SLOTS`，並同步 `mail.test.mjs`。
+- 程式改版後，要等常駐輪詢下一次自我接力（最久約 5.5 小時）才會載入新版。
+- 熱力圖若晚於 21:15 才上線（實測 19:51～20:53），會併入隔天早上那封。
+
+手動寄送：Actions → **寄送本期電子報** → `kind` 選 **今日關注動態**（`no` 不用填）→ `scripts/mail/send-digest.mjs`。
+規則與自動寄送相同；先 `dry_run`（log 會列每個人會收到哪些主題）→ `test_to`（五項全帶）→ 正式。
 
 - **只寄新的**：每個主題記「上次寄到哪一天」（`aurora_subscribers_meta/runner.digestLastSent`），只帶比它新的內容。
   選股雷達 23:00 才產出，隔天那封會帶到；週末沒有新盤後資料的主題自動略過；全部沒更新時整輪不寄。
-- **不重複**：寄送紀錄 `aurora_campaigns/今日關注-<台北 YYYYMMDD>` 連同當輪內容一起記下，同一天重跑只續寄沒寄到的人。
-  一天要寄兩輪（例如早上與收盤後）目前不支援，同日第二次執行只會續寄第一輪的內容。
+- **不重複**：寄送紀錄 `aurora_campaigns/今日關注-<台北 YYYYMMDD>-am|-pm`（手動寄送沒有後綴）連同當輪內容一起記下，
+  同一輪重跑只續寄沒寄到的人；早上寄過的內容晚上不會再帶。
 - 後台手編的「日報」期別（`kind` 選日報）仍寄給所有訂日報的人，不看主題勾選。
 - 新增／改名主題時，四處的 key 要一致：`subscriber-data.js`、`scripts/mail/template.mjs`、`admin/admin.jsx`（`SUB_DAILY_DEFS`）、
   `firebase/firestore.rules`（`dailyShape`）；`rules-shape.test.mjs` 會比對。
@@ -231,4 +246,4 @@ Repo → Settings → Secrets and variables → Actions：
    注意開啟「強制執行」前必須先讓所有觸及 Firestore 的頁面都帶權杖並觀察一週，否則連前台讀取都會被拒。
 3. **無開信／點擊追蹤**：刻意不做，隱私權政策也明寫「不放追蹤像素」。
 4. **確認信最長 10 分鐘延遲**：要即時只能上 Cloud Functions（Blaze）。
-5. **本期寄送需手動觸發**：刻意設計。累積幾期經驗再決定要不要自動化。
+5. **本期寄送需手動觸發**：刻意設計（週報／月報／特刊／手編日報）。日報 · 今日關注動態自 2026-12-01 起自動寄送。

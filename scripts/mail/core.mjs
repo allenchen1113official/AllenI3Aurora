@@ -242,7 +242,9 @@ export async function runIssue({
    ---------------------------------------------------------------------
    每個主題記「上次寄到哪一天」（aurora_subscribers_meta/runner.digestLastSent），
    只寄比它新的內容：選股雷達 23:00 才產出，隔天早上那封會帶到，不會漏也不會重複。
-   同一天重跑沿用 aurora_campaigns/今日關注-<YYYYMMDD> 記下的那批內容續寄。 */
+   同一輪重跑沿用 aurora_campaigns/今日關注-<YYYYMMDD>[-am|-pm] 記下的那批內容續寄。
+   自動寄送一天兩輪（DIGEST_SLOTS：台北 08:20、21:15），由 social-publish.yml 常駐輪詢每 2 分鐘呼叫
+   digest-auto.mjs → digestDecision() 判斷；手動觸發（newsletter-send.yml）不帶 slot。 */
 export const DIGEST_KIND = "今日關注";
 
 /** focus.json 的卡片 → [{ k, label, title, summary, link, date }]；認不出主題或日期的略過。 */
@@ -271,7 +273,7 @@ export function digestItemsFor(rec, items) {
 }
 
 export async function runDigest({
-  store, mailer, focus, date, testTo = "", dryRun = false,
+  store, mailer, focus, date, slot = "", testTo = "", dryRun = false,
   now = () => new Date().toISOString(), sleep = async () => {}, maxPerRun = MAX_PER_RUN, log = () => {},
 }) {
   if (!/^\d{8}$/.test(String(date || ""))) return { error: "未指定台北日期（YYYYMMDD）" };
@@ -290,7 +292,7 @@ export async function runDigest({
     return { test: true };
   }
 
-  const campaignId = `${DIGEST_KIND}-${date}`;
+  const campaignId = `${DIGEST_KIND}-${date}${slot ? "-" + slot : ""}`;
   const camp = (await store.getCampaign(campaignId)) || null;
   const meta = (await store.getMeta()) || {};
   const lastSent = meta.digestLastSent || {};
@@ -332,4 +334,88 @@ export async function runDigest({
   }
   const remain = queue.length - batch.length;
   return { done: remain === 0, sent: sentNow.length, failed: failures.length, remain, targets: targets.length };
+}
+
+/* ---------- 自動寄送時程（台北時間；純邏輯） ----------
+   at／until／deadline 為當日第幾分鐘。until 是補寄期限：常駐輪詢中斷後恢復，仍在期限內就補寄。
+   waitFor：平日要等該主題當天的內容上線才寄（盤前速報 06:30 產出、實測 06:53～07:58 上到網站），
+   等到 deadline 仍未到就先寄其他主題——休市日沒有盤前速報，也是走這條路。 */
+export const DIGEST_SLOTS = [
+  { k: "am", label: "早上", at: 8 * 60 + 20, until: 11 * 60, waitFor: "prebrief", deadline: 8 * 60 + 50 },
+  { k: "pm", label: "晚上", at: 21 * 60 + 15, until: 23 * 60 + 30 },
+];
+export const DIGEST_MAX_TRIES = 3;
+
+export function taipeiParts(nowMs) {
+  const d = new Date(nowMs + 8 * 3600 * 1000);
+  const p = (n) => String(n).padStart(2, "0");
+  const y = d.getUTCFullYear(), m = p(d.getUTCMonth() + 1), day = p(d.getUTCDate());
+  return { date: `${y}${m}${day}`, dotted: `${y}.${m}.${day}`, minutes: d.getUTCHours() * 60 + d.getUTCMinutes(), dow: d.getUTCDay() };
+}
+
+/** 現在落在哪一輪的寄送時段；不在任何時段回傳 null（呼叫端可直接結束，不必碰 Firestore）。 */
+export function digestSlotAt(nowMs) {
+  const t = taipeiParts(nowMs);
+  return DIGEST_SLOTS.find((s) => t.minutes >= s.at && t.minutes < s.until) || null;
+}
+
+/**
+ * 這一刻該不該寄。auto＝aurora_subscribers_meta/runner.digestAuto：{ am: { date, done, tries }, pm: {...} }
+ * 回傳 action：idle（不在時段）／done（本輪已完成或已試滿次數）／wait（等盤前速報）／send。
+ */
+export function digestDecision({ nowMs, focus, auto }) {
+  const slot = digestSlotAt(nowMs);
+  if (!slot) return { action: "idle" };
+  const t = taipeiParts(nowMs);
+  const st = (auto || {})[slot.k] || {};
+  const base = { slot: slot.k, label: slot.label, date: t.date, tries: st.date === t.date ? Number(st.tries || 0) : 0 };
+  if (st.date === t.date && (st.done || Number(st.tries || 0) >= DIGEST_MAX_TRIES)) return { ...base, action: "done" };
+  if (slot.waitFor && t.dow >= 1 && t.dow <= 5 && t.minutes < slot.deadline) {
+    const item = focusItems(focus).find((i) => i.k === slot.waitFor);
+    if (!item || item.date !== t.dotted) {
+      const name = DAILY_TOPICS.find((x) => x.k === slot.waitFor).label;
+      return { ...base, action: "wait", reason: `等「${name}」${t.dotted} 上線（最晚等到 ${Math.floor(slot.deadline / 60)}:${String(slot.deadline % 60).padStart(2, "0")}）` };
+    }
+  }
+  return { ...base, action: "send" };
+}
+
+/**
+ * 自動寄送一次輪詢（digest-auto.mjs 的全部決策；store／mailer／loadFocus 皆注入，可測）。
+ * 每輪結果記在 meta.digestAuto[slot] = { date, done, tries, at, note }。
+ * 名單超過單輪上限（remain > 0、無失敗）是正常續寄，不算一次失敗嘗試。
+ */
+export async function runDigestAuto({
+  store, mailer, loadFocus, nowMs = Date.now(), dryRun = false, mailReady = true,
+  now = () => new Date().toISOString(), sleep = async () => {}, maxPerRun = MAX_PER_RUN, log = () => {},
+}) {
+  if (!digestSlotAt(nowMs)) return { action: "idle" };          // 不在寄送時段：不碰 Firestore
+  // 這支在公開 repo 的 Actions 裡無人看管地跑：日誌不可出現讀者 Email
+  const rawLog = log;
+  log = (m) => rawLog(String(m).replace(/([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*@([A-Za-z0-9.-]+)/g, "$1***@$2"));
+  const auto = ((await store.getMeta()) || {}).digestAuto || {};
+  const focus = await loadFocus();
+  const d = digestDecision({ nowMs, focus, auto });
+  if (d.action !== "send") { if (d.action === "wait") log(`今日關注動態（${d.label}）：${d.reason}`); return d; }
+
+  const record = async (done, note, countTry = true) => {
+    if (dryRun) return;
+    await store.setMeta({ digestAuto: { ...auto, [d.slot]: { date: d.date, done, tries: d.tries + (countTry ? 1 : 0), at: now(), note: String(note).slice(0, 200) } } });
+  };
+  if (!mailReady && !dryRun) {
+    log(`::warning::今日關注動態（${d.label}）未寄：未設定寄信 Secrets`);
+    await record(false, "未設定寄信 Secrets");
+    return { ...d, action: "failed" };
+  }
+  log(`今日關注動態（${d.label}，${d.date}）自動寄送開始${dryRun ? "（dry-run）" : ""}，第 ${d.tries + 1} 次`);
+  let r;
+  try { r = await runDigest({ store, mailer, focus, date: d.date, slot: d.slot, dryRun, now, sleep, maxPerRun, log }); }
+  catch (e) { r = { error: String(e.message || e) }; }
+  if (r.error) { log(`::warning::今日關注動態（${d.label}）未寄：${r.error}`); await record(false, r.error); return { ...d, action: "failed", result: r }; }
+  if (r.empty) { log(`今日關注動態（${d.label}）：各主題都沒有新內容，本輪不寄`); await record(true, "無新內容"); return { ...d, action: "sent", result: r }; }
+  const done = r.done && !r.failed;
+  log(`今日關注動態（${d.label}）：寄出 ${r.sent}、失敗 ${r.failed || 0}、尚餘 ${r.remain}${done ? "，本輪完成" : "，下一次輪詢續寄"}`);
+  if (r.failed) log(`::warning::今日關注動態（${d.label}）有 ${r.failed} 封寄送失敗`);
+  await record(done, `寄出 ${r.sent}、失敗 ${r.failed || 0}、尚餘 ${r.remain}`, !!r.failed);
+  return { ...d, action: "sent", result: r };
 }
