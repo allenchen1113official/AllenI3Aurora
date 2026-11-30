@@ -183,7 +183,7 @@ Repo → Settings → Secrets and variables → Actions：
 | `kind` | 日報→訂日報者、週報→訂週報者、月報→訂月報者、**特刊→全體已確認者** |
 | `no` | 留空＝該期別最新一期「已發布」者 |
 | `test_to` | 填了就**只寄這一封**給你，不動寄送紀錄。**正式前務必先試寄**，並在實際會用的信箱（含 Outlook）看版面 |
-| `dry_run` | 只列收件人，完全不寄 |
+| `dry_run` | 只列收件人（Email 遮蔽成 `a***@example.com`，repo 公開、日誌任何人可看），完全不寄。要看完整名單請到後台 → 訂閱用戶 |
 
 順序：`dry_run` → `test_to` → 正式。每期對應 `aurora_campaigns/{期別}-{期號}` 記已寄 Email：
 **中途失敗直接重跑**不會有人收到兩份；超過 200 人時每輪 200 封，log 提示尚餘人數，再跑一次續寄。
@@ -213,7 +213,7 @@ Repo → Settings → Secrets and variables → Actions：
 - 每輪結果記在 `aurora_subscribers_meta/runner.digestAuto.{am,pm}`（`date`／`done`／`tries`／`note`）：寄完不再寄；有寄送失敗時最多試 3 次；
   常駐輪詢中斷後恢復，仍在補寄期限內會補寄，過了就併入下一輪。
 - **停用**：Repo → Settings → Secrets and variables → Actions → Variables 新增 `DIGEST_AUTO` = `off`（下一次輪詢即生效）。
-- 自動寄送的日誌會遮蔽讀者 Email（公開 repo）。改時間只要改 `DIGEST_SLOTS`，並同步 `mail.test.mjs`。
+- 所有寄信程式（確認信、本期電子報、今日關注動態的手動與自動寄送）的日誌都會遮蔽讀者 Email（`core.mjs` 的 `maskedLog`）；失敗明細的完整地址只在後台「寄送紀錄」看得到。改時間只要改 `DIGEST_SLOTS`，並同步 `mail.test.mjs`。
 - 程式改版後，要等常駐輪詢下一次自我接力（最久約 5.5 小時）才會載入新版。
 - 熱力圖若晚於 21:15 才上線（實測 19:51～20:53），會併入隔天早上那封。
 

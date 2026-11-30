@@ -11,7 +11,7 @@
      NL_TEST_TO   只寄給這個地址（試寄，不寫寄送紀錄）
      MAIL_DRY_RUN=1  只列出收件人，不寄送
    ===================================================================== */
-import { runIssue } from "./core.mjs";
+import { runIssue, maskedLog, maskEmails } from "./core.mjs";
 import { env, createFirestoreStore, createSmtpMailer } from "./adapters.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -29,13 +29,13 @@ async function main() {
   const mailer = createSmtpMailer();
   const r = await runIssue({
     store, mailer, kind, no: env("NL_NO") || "", testTo: (env("NL_TEST_TO") || "").toLowerCase(),
-    dryRun, sleep, log: console.log,
+    dryRun, sleep, log: maskedLog(console.log)   /* 公開 repo：日誌不可出現讀者 Email */,
   });
-  if (r.error) { console.log("::error::" + r.error); process.exit(1); }
+  if (r.error) { console.log("::error::" + maskEmails(r.error)); process.exit(1); }
   if (r.test) return;
   if (r.done && r.sent === 0 && r.remain === 0) { console.log("本期已全部寄送完成。"); return; }
   console.log(`本輪寄出 ${r.sent}、失敗 ${r.failed || 0}${r.remain > 0 ? `，尚餘 ${r.remain} 人（請再執行一次續寄）` : "，本期完成"}${dryRun ? "（dry-run）" : ""}`);
   if (r.remain > 0) console.log(`::notice::尚餘 ${r.remain} 人未寄，再 Run workflow 一次即可續寄（不會重複）。`);
 }
 
-main().catch((e) => { console.error("寄送流程異常：", e); process.exit(1); });
+main().catch((e) => { console.error("寄送流程異常：", maskEmails((e && (e.stack || e.message)) || e)); process.exit(1); });

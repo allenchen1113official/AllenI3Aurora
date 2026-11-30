@@ -29,6 +29,11 @@ export const SEND_INTERVAL_MS = 400;
 
 export const KIND_CADENCE = { "日報": "day", "週報": "week", "月報": "month" }; // 特刊 → 全體
 
+/* 日誌遮蔽：repo 是公開的，Actions 日誌任何人都能看——讀者 Email 一律遮成 a***@example.com。
+   三支 worker 與自動寄送都把 log 包一層 maskedLog；失敗明細的完整地址只寫進 Firestore（管理者唯讀）。 */
+export const maskEmails = (s) => String(s).replace(/([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*@([A-Za-z0-9.-]+)/g, "$1***@$2");
+export const maskedLog = (log) => (...a) => log(...a.map((x) => (typeof x === "string" ? maskEmails(x) : x)));
+
 export const normalizeCadence = (c) => {
   const o = c || {};
   return { day: !!o.day, week: !!o.week, month: !!o.month };
@@ -391,8 +396,7 @@ export async function runDigestAuto({
 }) {
   if (!digestSlotAt(nowMs)) return { action: "idle" };          // 不在寄送時段：不碰 Firestore
   // 這支在公開 repo 的 Actions 裡無人看管地跑：日誌不可出現讀者 Email
-  const rawLog = log;
-  log = (m) => rawLog(String(m).replace(/([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*@([A-Za-z0-9.-]+)/g, "$1***@$2"));
+  log = maskedLog(log);
   const auto = ((await store.getMeta()) || {}).digestAuto || {};
   const focus = await loadFocus();
   const d = digestDecision({ nowMs, focus, auto });

@@ -13,7 +13,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { runDigest } from "./core.mjs";
+import { runDigest, maskedLog, maskEmails } from "./core.mjs";
 import { env, createFirestoreStore, createSmtpMailer } from "./adapters.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -34,9 +34,9 @@ async function main() {
   const mailer = createSmtpMailer();
   const r = await runDigest({
     store, mailer, focus, date: taipeiDate(), testTo: (env("NL_TEST_TO") || "").toLowerCase(),
-    dryRun, sleep, log: console.log,
+    dryRun, sleep, log: maskedLog(console.log)   /* 公開 repo：日誌不可出現讀者 Email */,
   });
-  if (r.error) { console.log("::error::" + r.error); process.exit(1); }
+  if (r.error) { console.log("::error::" + maskEmails(r.error)); process.exit(1); }
   if (r.test) return;
   if (r.empty) { console.log("::notice::各主題都沒有比上次寄送更新的內容，本輪不寄。"); return; }
   if (r.done && r.sent === 0 && r.remain === 0) { console.log("本輪今日關注動態已全部寄送完成。"); return; }
@@ -44,4 +44,4 @@ async function main() {
   if (r.remain > 0) console.log(`::notice::尚餘 ${r.remain} 人未寄，再 Run workflow 一次即可續寄（不會重複）。`);
 }
 
-main().catch((e) => { console.error("寄送流程異常：", e); process.exit(1); });
+main().catch((e) => { console.error("寄送流程異常：", maskEmails((e && (e.stack || e.message)) || e)); process.exit(1); });

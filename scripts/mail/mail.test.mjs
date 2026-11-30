@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {
   migrateLegacy, runTransactional, runIssue, selectIssue, targetsFor, RESEND_COOLDOWN_MS,
   runDigest, focusItems, digestItemsFor, normalizeDaily, DAILY_TOPICS,
-  digestDecision, digestSlotAt, taipeiParts, DIGEST_SLOTS, runDigestAuto,
+  digestDecision, digestSlotAt, taipeiParts, DIGEST_SLOTS, runDigestAuto, maskEmails, maskedLog,
 } from "./core.mjs";
 import { shell, confirmMail, welcomeMail, issueMail, digestMail, cadenceLabel, renderText, bgFallback, C } from "./template.mjs";
 
@@ -508,4 +508,32 @@ test("自動寄送的日誌不含讀者 Email（公開 repo 的 Actions 日誌�
   const all = lines.join("\n");
   assert.match(all, /t\*\*\*@x\.io/);
   assert.doesNotMatch(all, /(all|two|radar)@x\.io/);
+});
+
+test("手動寄送的三支 worker：dry-run、失敗、試寄的日誌都不含完整 Email", async () => {
+  assert.equal(maskEmails("→ reader.name+tag@mail.example.com 「主旨」"), "→ r***@mail.example.com 「主旨」");
+  assert.equal(maskEmails("沒有地址的句子 12/1 08:20"), "沒有地址的句子 12/1 08:20");
+  const lines = []; const log = maskedLog((m) => lines.push(m));
+  await runIssue({ store: issueFixture(), mailer: makeMailer(), kind: "週報", nowMs: () => T0, dryRun: true, log });
+  await runIssue({ store: issueFixture(), mailer: makeMailer({ failFor: ["week@x.io"] }), kind: "週報", nowMs: () => T0, log });
+  await runIssue({ store: issueFixture(), mailer: makeMailer(), kind: "週報", nowMs: () => T0, testTo: "me@x.io", log });
+  await runDigest({ store: makeStore(DSUBS()), mailer: makeMailer(), focus: FRESH, date: "20261201", dryRun: true, log });
+  await runTransactional({ store: makeStore({ tokN: { email: "new@example.com", status: "pending", mailState: "need_confirm", cadence: { week: true } } }),
+    mailer: makeMailer({ failFor: ["new@example.com"] }), nowMs: () => T0, log });
+  await runTransactional({ store: makeStore({ tokN: { email: "new@example.com", status: "pending", mailState: "need_confirm", cadence: { week: true } } }),
+    mailer: makeMailer(), nowMs: () => T0, dryRun: true, log });
+  const all = lines.join("\n");
+  assert.ok(lines.length >= 8, "應有日誌輸出");
+  assert.match(all, /w\*\*\*@x\.io/); assert.match(all, /n\*\*\*@example\.com/);
+  assert.doesNotMatch(all, /[A-Za-z0-9._%+-]{2,}@(x\.io|example\.com)/);
+});
+
+test("每支寄信 worker 都把 log 包上遮蔽，例外訊息也遮蔽", async () => {
+  const { readFileSync } = await import("node:fs");
+  for (const f of ["send-issue.mjs", "send-digest.mjs", "send-transactional.mjs"]) {
+    const src = readFileSync(new URL("./" + f, import.meta.url), "utf8");
+    assert.match(src, /log: maskedLog\(console\.log\)/, f + " 的 log 未遮蔽");
+    assert.doesNotMatch(src, /log: console\.log/, f);
+    assert.match(src, /寄送流程異常：", maskEmails\(/, f + " 的例外訊息未遮蔽");
+  }
 });
