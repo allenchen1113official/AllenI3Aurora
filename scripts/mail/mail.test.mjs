@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   migrateLegacy, runTransactional, runIssue, selectIssue, targetsFor, RESEND_COOLDOWN_MS,
   runDigest, focusItems, digestItemsFor, normalizeDaily, DAILY_TOPICS,
+  digestDecision, digestSlotAt, taipeiParts, DIGEST_SLOTS, runDigestAuto,
 } from "./core.mjs";
 import { shell, confirmMail, welcomeMail, issueMail, digestMail, cadenceLabel, renderText, bgFallback, C } from "./template.mjs";
 
@@ -396,4 +397,115 @@ test("確認信／歡迎信寫出日報勾選的主題；摘要信不含未跳�
   const m = digestMail([{ k: "pick", label: "每日來一股", title: "<b>x</b>", summary: "a & b", link: SITE_URL + "dailypick.html", date: "2026.11.30" }], "t", "20261130");
   assert.doesNotMatch(m.html, /<b>x<\/b>/); assert.match(m.html, /a &amp; b/);
   assert.doesNotMatch(m.html, /rgba\(|var\(--/);
+});
+
+/* ===================== 自動寄送時程（台北 08:20／21:15） ===================== */
+const tp = (s) => Date.parse(s + "+08:00");   // 以台北時間寫測試時刻
+const FRESH = focusFixture({ prebrief: "2026.12.01" });   // 12/1（週二）盤前速報已上線
+const STALE = focusFixture();                              // 盤前速報還停在 11/30
+
+test("台北日期與分鐘換算：UTC 還在前一天時也要算成台北當天", () => {
+  const t = taipeiParts(Date.parse("2026-11-30T17:30:00Z"));   // 台北 12/1 01:30
+  assert.deepEqual(t, { date: "20261201", dotted: "2026.12.01", minutes: 90, dow: 2 });
+});
+
+test("兩輪時段：08:20 與 21:15；時段外不寄", () => {
+  assert.deepEqual(DIGEST_SLOTS.map((s) => [s.k, s.at]), [["am", 500], ["pm", 1275]]);
+  assert.equal(digestSlotAt(tp("2026-12-01T08:19:59")), null);
+  assert.equal(digestSlotAt(tp("2026-12-01T08:20:00")).k, "am");
+  assert.equal(digestSlotAt(tp("2026-12-01T10:59:00")).k, "am");
+  assert.equal(digestSlotAt(tp("2026-12-01T11:00:00")), null);
+  assert.equal(digestSlotAt(tp("2026-12-01T21:14:00")), null);
+  assert.equal(digestSlotAt(tp("2026-12-01T21:15:00")).k, "pm");
+  assert.equal(digestSlotAt(tp("2026-12-01T23:30:00")), null);
+  assert.equal(digestDecision({ nowMs: tp("2026-12-01T15:00:00"), focus: FRESH, auto: {} }).action, "idle");
+});
+
+test("早上那輪：平日等當天盤前速報，到了就寄；08:50 還沒到就先寄其他主題", () => {
+  assert.equal(digestDecision({ nowMs: tp("2026-12-01T08:20:00"), focus: FRESH, auto: {} }).action, "send");
+  const w = digestDecision({ nowMs: tp("2026-12-01T08:30:00"), focus: STALE, auto: {} });
+  assert.equal(w.action, "wait"); assert.match(w.reason, /台股盤前速報.*8:50/);
+  assert.equal(digestDecision({ nowMs: tp("2026-12-01T08:49:00"), focus: STALE, auto: {} }).action, "wait");
+  assert.equal(digestDecision({ nowMs: tp("2026-12-01T08:50:00"), focus: STALE, auto: {} }).action, "send");
+});
+
+test("週末沒有盤前速報，不等；晚上那輪也不等", () => {
+  assert.equal(digestDecision({ nowMs: tp("2026-12-05T08:20:00"), focus: STALE, auto: {} }).action, "send");   // 週六
+  assert.equal(digestDecision({ nowMs: tp("2026-12-06T08:20:00"), focus: STALE, auto: {} }).action, "send");   // 週日
+  const d = digestDecision({ nowMs: tp("2026-12-01T21:15:00"), focus: STALE, auto: {} });
+  assert.equal(d.action, "send"); assert.equal(d.slot, "pm"); assert.equal(d.date, "20261201");
+});
+
+test("同一輪寄完不再寄；失敗最多試 3 次；隔天與另一輪各自獨立", () => {
+  const at = tp("2026-12-01T08:30:00");
+  assert.equal(digestDecision({ nowMs: at, focus: FRESH, auto: { am: { date: "20261201", done: true, tries: 1 } } }).action, "done");
+  assert.equal(digestDecision({ nowMs: at, focus: FRESH, auto: { am: { date: "20261201", done: false, tries: 2 } } }).action, "send");
+  assert.equal(digestDecision({ nowMs: at, focus: FRESH, auto: { am: { date: "20261201", done: false, tries: 3 } } }).action, "done");
+  assert.equal(digestDecision({ nowMs: at, focus: FRESH, auto: { am: { date: "20261130", done: true, tries: 1 } } }).action, "send");
+  assert.equal(digestDecision({ nowMs: tp("2026-12-01T21:20:00"), focus: FRESH, auto: { am: { date: "20261201", done: true } } }).action, "send");
+});
+
+test("一天兩輪：早上寄過的內容晚上不重複，晚上只帶收盤後更新的主題", async () => {
+  const store = makeStore(DSUBS()); const mailer = makeMailer();
+  const am = await runDigest({ store, mailer, focus: FRESH, date: "20261201", slot: "am" });
+  assert.equal(am.sent, 3); assert.ok(store.campaigns["今日關注-20261201-am"].finishedAt);
+  const n = mailer.sent.length;
+  const evening = focusFixture({ prebrief: "2026.12.01", heatmap: "2026.12.01", pick: "2026.12.01" });
+  const pm = await runDigest({ store, mailer, focus: evening, date: "20261201", slot: "pm" });
+  assert.equal(pm.sent, 2);                                  // all（全收）、two（有勾每日來一股）；radar 沒勾到
+  const last = Object.fromEntries(mailer.sent.slice(n).map((m) => [m.to, m.text]));
+  assert.match(last["all@x.io"], /熱力圖摘要/); assert.match(last["all@x.io"], /健檢摘要/);
+  assert.doesNotMatch(last["all@x.io"], /盤前摘要|雷達摘要|日報摘要/);
+  assert.match(last["two@x.io"], /健檢摘要/); assert.doesNotMatch(last["two@x.io"], /熱力圖摘要|盤前摘要/);
+  assert.equal(store.campaigns["今日關注-20261201-pm"].sentCount, 2);
+  const again = await runDigest({ store, mailer, focus: evening, date: "20261201", slot: "pm" });
+  assert.equal(again.sent, 0); assert.equal(mailer.sent.length, n + 2);
+});
+
+test("自動寄送輪詢：時段外不碰資料；等盤前速報；到了寄一次，之後的輪詢不再寄", async () => {
+  const store = makeStore(DSUBS()); const mailer = makeMailer();
+  let reads = 0; store.getMeta = async function () { reads++; return this.meta; };
+  let focus = STALE; const loadFocus = async () => focus;
+  const poll = (t) => runDigestAuto({ store, mailer, loadFocus, nowMs: tp(t) });
+  assert.equal((await poll("2026-12-01T07:00:00")).action, "idle"); assert.equal(reads, 0);
+  assert.equal((await poll("2026-12-01T08:20:00")).action, "wait"); assert.equal(mailer.sent.length, 0);
+  focus = FRESH;
+  const r = await poll("2026-12-01T08:22:00");
+  assert.equal(r.action, "sent"); assert.equal(mailer.sent.length, 3);
+  assert.equal(store.meta.digestAuto.am.done, true); assert.equal(store.meta.digestAuto.am.date, "20261201");
+  assert.equal(store.meta.digestLastSent.prebrief, "2026.12.01");   // 兩種進度並存，互不覆蓋
+  assert.equal((await poll("2026-12-01T08:24:00")).action, "done"); assert.equal(mailer.sent.length, 3);
+  // 盤前速報遲到：08:50 先寄其他主題，之後上線的盤前速報留到下一輪
+  const s2 = makeStore(DSUBS()); const m2 = makeMailer();
+  await runDigestAuto({ store: s2, mailer: m2, loadFocus: async () => focusFixture({ prebrief: "2026.11.28" }), nowMs: tp("2026-12-01T08:50:00") });
+  assert.equal(m2.sent.length, 3);
+});
+
+test("自動寄送輪詢：寄送失敗最多試 3 次就停；名單分批續寄不算失敗；dry-run 不留紀錄", async () => {
+  const store = makeStore(DSUBS()); const mailer = makeMailer({ failFor: ["two@x.io"] });
+  const poll = (t, extra = {}) => runDigestAuto({ store, mailer, loadFocus: async () => FRESH, nowMs: tp(t), ...extra });
+  await poll("2026-12-01T08:20:00"); await poll("2026-12-01T08:22:00"); await poll("2026-12-01T08:24:00");
+  assert.equal(store.meta.digestAuto.am.tries, 3); assert.equal(store.meta.digestAuto.am.done, false);
+  assert.equal((await poll("2026-12-01T08:26:00")).action, "done");
+  assert.equal(mailer.sent.length, 2);                               // 成功的兩人各只收到一封
+  const s2 = makeStore(DSUBS()); const m2 = makeMailer();
+  const p2 = (t) => runDigestAuto({ store: s2, mailer: m2, loadFocus: async () => FRESH, nowMs: tp(t), maxPerRun: 2 });
+  await p2("2026-12-01T21:15:00"); assert.equal(s2.meta.digestAuto.pm.done, false); assert.equal(s2.meta.digestAuto.pm.tries, 0);
+  await p2("2026-12-01T21:17:00"); assert.equal(s2.meta.digestAuto.pm.done, true); assert.equal(m2.sent.length, 3);
+  const s3 = makeStore(DSUBS()); const m3 = makeMailer();
+  await runDigestAuto({ store: s3, mailer: m3, loadFocus: async () => FRESH, nowMs: tp("2026-12-01T08:20:00"), dryRun: true });
+  assert.equal(m3.sent.length, 0); assert.deepEqual(s3.meta, {}); assert.equal(Object.keys(s3.campaigns).length, 0);
+  const s4 = makeStore(DSUBS()); const m4 = makeMailer();
+  const r4 = await runDigestAuto({ store: s4, mailer: m4, loadFocus: async () => FRESH, nowMs: tp("2026-12-01T08:20:00"), mailReady: false });
+  assert.equal(r4.action, "failed"); assert.equal(m4.sent.length, 0); assert.equal(s4.meta.digestAuto.am.tries, 1);
+});
+
+test("自動寄送的日誌不含讀者 Email（公開 repo 的 Actions 日誌）", async () => {
+  const lines = [];
+  const store = makeStore(DSUBS()); const mailer = makeMailer({ failFor: ["two@x.io"] });
+  await runDigestAuto({ store, mailer, loadFocus: async () => FRESH, nowMs: tp("2026-12-01T08:20:00"), log: (m) => lines.push(m) });
+  await runDigestAuto({ store: makeStore(DSUBS()), mailer: makeMailer(), loadFocus: async () => FRESH, nowMs: tp("2026-12-01T08:20:00"), dryRun: true, log: (m) => lines.push(m) });
+  const all = lines.join("\n");
+  assert.match(all, /t\*\*\*@x\.io/);
+  assert.doesNotMatch(all, /(all|two|radar)@x\.io/);
 });

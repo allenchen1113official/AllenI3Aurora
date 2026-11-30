@@ -7,6 +7,9 @@ name: 社群自動發文（Facebook／Instagram／Threads／YouTube／Podcast）
 #   - 每 6 分鐘跑一次 Drive 橋接＋素材匯入＋審核通知（送審包進 PilotOne 草稿）
 #   - 每 2 分鐘同步一次常看 YouTube 轉錄進度（Drive notes/youtube/_engine/progress.json → Firestore aurora_ops/ytnotes_progress，
 #     PilotOne 中控台「YouTube 轉錄」面板；scripts/ytnotes/sync-progress.mjs，失敗不影響發文）
+#   - 每 2 分鐘檢查一次「日報 · 今日關注動態」自動寄送（scripts/mail/digest-auto.mjs，2026-12-01）：台北 08:20
+#     （平日等當天盤前速報上線，最晚 08:50）與 21:15 各寄一輪，每位讀者只收自己勾選的主題；不在時段內立即結束。
+#     Repo Variable DIGEST_AUTO=off 可停用。失敗不影響發文。見 docs/SUBSCRIBER_SOP.md 第四節。
 #   - 跑滿約 5.5 小時後以 workflow_dispatch 自我接力（GITHUB_TOKEN 觸發 workflow_dispatch 是 GitHub 允許的例外），
 #     concurrency 讓新的一輪排隊到這一輪結束後立即接手，全天不中斷；下列 cron 與監控代理補跑只是保險。
 #   - push 觸發與 dry_run 只跑單輪（不常駐）。
@@ -95,7 +98,7 @@ jobs:
           node-version: 20
       - name: 行為測試
         run: |
-          node --test scripts/social/publish.test.mjs scripts/social/youtube.test.mjs scripts/social/podcast.test.mjs scripts/social/ingest.test.mjs scripts/social/bridge.test.mjs scripts/podcast/show-feed.test.mjs scripts/ytnotes/progress.test.mjs
+          node --test scripts/mail/mail.test.mjs scripts/social/publish.test.mjs scripts/social/youtube.test.mjs scripts/social/podcast.test.mjs scripts/social/ingest.test.mjs scripts/social/bridge.test.mjs scripts/podcast/show-feed.test.mjs scripts/ytnotes/progress.test.mjs
           python3 -m unittest scripts/ytnotes/test_progress.py scripts/ytnotes/test_channels.py scripts/ytnotes/test_podcast.py
       - name: 安裝 firebase-admin、sharp、googleapis、nodemailer
         run: npm install --no-save --no-audit --no-fund firebase-admin@13 sharp@0.34 googleapis@144 nodemailer@6
@@ -118,6 +121,8 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_REPLY_TO: ${{ secrets.MAIL_REPLY_TO }}
+          DIGEST_AUTO: ${{ vars.DIGEST_AUTO }}
           PILOTONE_NOTIFY_EMAIL: ${{ secrets.PILOTONE_NOTIFY_EMAIL }}
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
@@ -175,6 +180,11 @@ jobs:
             else echo "::warning::podcast.xml 更新失敗（$(tpe)），下一輪再試"; fi
           }
 
+          # 日報 · 今日關注動態自動寄送（台北 08:20／21:15；不在時段內立即結束，dry_run 只列收件人）
+          digest_once() {
+            node scripts/mail/digest-auto.mjs || echo "::warning::今日關注動態自動寄送失敗（$(tpe)），下一輪再試"
+          }
+
           publish_fail=0
           publish_once() {
             if node scripts/social/publish-social-posts.mjs; then publish_fail=0
@@ -184,7 +194,7 @@ jobs:
 
           if [[ "$SOCIAL_LOOP" != "1" ]]; then
             echo "單輪模式（$(tpe)）"
-            ingest_once; publish_once; feed_once force; progress_once
+            ingest_once; publish_once; feed_once force; progress_once; digest_once
             exit $(( publish_fail > 0 ? 1 : 0 ))
           fi
 
@@ -198,6 +208,7 @@ jobs:
             fi
             echo "::group::發文 $(tpe)"; publish_once; echo "::endgroup::"
             echo "::group::轉錄進度 $(tpe)"; progress_once; echo "::endgroup::"
+            digest_once
             (( $(date +%s) - start >= LOOP_SECONDS )) && break
             sleep "$PUBLISH_EVERY"
           done
