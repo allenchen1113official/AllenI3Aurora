@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-01",
+  "posts": [
+    {
+      "id": "cs_tsm-prebrief_20261201",
+      "topic": "tsm-prebrief",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_tsm-prebrief_20261201",
+      "topic": "tsm-prebrief",
+      "date": "20261201",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-01T06:56:00+08:00",
+      "title": "今日關注動態｜台股盤前速報 2026/12/01（週二）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-11-30T23:01:41.783Z"
+}
