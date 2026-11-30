@@ -8,13 +8,13 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: "期別（特刊＝寄給全體已確認讀者）"
+        description: "期別（特刊＝寄給全體已確認讀者；今日關注動態＝日報訂閱者依各自勾選的主題）"
         type: choice
         required: true
         default: "週報"
-        options: ["日報", "週報", "月報", "特刊"]
+        options: ["日報", "週報", "月報", "特刊", "今日關注動態"]
       no:
-        description: "期號（留空＝該期別最新一期「已發布」者）"
+        description: "期號（留空＝該期別最新一期「已發布」者；今日關注動態不用填）"
         type: string
         required: false
       test_to:
@@ -44,7 +44,12 @@ jobs:
       - name: 安裝相依套件
         run: npm install --no-save firebase-admin nodemailer
       - name: 寄送
-        run: node scripts/mail/send-issue.mjs
+        run: |
+          if [ "$NL_KIND" = "今日關注動態" ]; then
+            node scripts/mail/send-digest.mjs
+          else
+            node scripts/mail/send-issue.mjs
+          fi
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}

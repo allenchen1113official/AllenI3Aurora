@@ -51,9 +51,29 @@ export function esc(s) {
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-export function cadenceLabel(c) {
+/* 日報＝今日關注動態，讀者可逐項選擇（key 與 subscriber-data.js、firestore.rules 一致）。
+   page 用來把 data/focus.json 的卡片對應到主題。 */
+export const DAILY_TOPICS = [
+  { k: "prebrief", label: "台股盤前速報", page: "prebrief.html" },
+  { k: "heatmap", label: "台股熱力圖 · 上市／上櫃", page: "heatmap.html" },
+  { k: "radar", label: "台股選股雷達", page: "stockradar.html" },
+  { k: "aurora", label: "艾倫極光日報", page: "daily.html" },
+  { k: "pick", label: "每日來一股", page: "dailypick.html" },
+];
+/** 舊訂閱沒有 daily 欄位 → 五項全收。 */
+export function normalizeDaily(d) {
+  const legacy = !d || typeof d !== "object";
+  return Object.fromEntries(DAILY_TOPICS.map((t) => [t.k, legacy ? true : !!d[t.k]]));
+}
+export function dailyLabel(d) {
+  const n = normalizeDaily(d);
+  const on = DAILY_TOPICS.filter((t) => n[t.k]);
+  return on.length === DAILY_TOPICS.length ? "全部主題" : on.map((t) => t.label).join("、");
+}
+
+export function cadenceLabel(c, daily) {
   const o = c || {}, out = [];
-  if (o.day) out.push("日報");
+  if (o.day) out.push(`日報（${dailyLabel(daily)}）`);
   if (o.week) out.push("週報");
   if (o.month) out.push("月報");
   return out.length ? out.join("、") : "（未選擇）";
@@ -121,14 +141,14 @@ export function confirmMail(rec) {
       lead: "謝謝你願意讓艾倫報報進到你的信箱。<br>為了確認這個地址真的是你的，請點下面的按鈕完成啟用。",
       ctaText: "確認訂閱",
       ctaUrl: url,
-      body: `你選擇的節奏：<strong style="color:${C.text1};">${esc(cadenceLabel(rec.cadence))}</strong>（之後隨時可以調整）。<br>如果這不是你本人的操作，忽略這封信即可，我們不會再寄信給你。`,
+      body: `你選擇的節奏：<strong style="color:${C.text1};">${esc(cadenceLabel(rec.cadence, rec.daily))}</strong>（之後隨時可以調整）。<br>如果這不是你本人的操作，忽略這封信即可，我們不會再寄信給你。`,
       footerNote: "這封信寄給 " + rec.email,
       manage: null,
     }),
     text: [
       "還差一步，訂閱就完成了。", "",
       "請點擊以下連結，啟用你的艾倫報報訂閱：", url, "",
-      "你選擇的節奏：" + cadenceLabel(rec.cadence),
+      "你選擇的節奏：" + cadenceLabel(rec.cadence, rec.daily),
       "如果這不是你本人的操作，忽略這封信即可。", "",
       "艾倫報報 " + SITE,
     ].join("\n"),
@@ -145,7 +165,7 @@ export function welcomeMail(rec) {
       lead: "我是 Allen。艾倫報報是我把每天散落的觀察——理財、工作、研究與生活——收斂成值得你花時間閱讀的東西。",
       ctaText: "看看最新一期",
       ctaUrl: SITE,
-      body: `你目前訂閱的節奏是 <strong style="color:${C.text1};">${esc(cadenceLabel(rec.cadence))}</strong>。<br>
+      body: `你目前訂閱的節奏是 <strong style="color:${C.text1};">${esc(cadenceLabel(rec.cadence, rec.daily))}</strong>。<br>
 覺得太多或太少？隨時到<a href="${esc(mg)}" style="color:${C.insight};">偏好中心</a>調整，或一鍵退訂，我不會介意。<br><br>
 最後一件事：這封信可以直接回覆。讀者的回信是我寫下去最大的動力。`,
       footerNote: "這封信寄給 " + rec.email,
@@ -154,7 +174,7 @@ export function welcomeMail(rec) {
     text: [
       "訂閱已啟用，歡迎你。", "",
       "我是 Allen。艾倫報報把每天散落的觀察——理財、工作、研究與生活——收斂成值得你花時間閱讀的東西。", "",
-      "你目前訂閱的節奏：" + cadenceLabel(rec.cadence),
+      "你目前訂閱的節奏：" + cadenceLabel(rec.cadence, rec.daily),
       "調整節奏或退訂：" + mg, "",
       "這封信可以直接回覆，讀者的回信是我寫下去最大的動力。", "",
       "艾倫報報 " + SITE,
@@ -309,5 +329,37 @@ export function issueMail(issue, blocks, token) {
       manage: mg,
     }),
     text: renderText(issue, blocks, mg),
+  };
+}
+
+/* ---------- 日報：今日關注動態摘要 ----------
+   items 為 core.mjs focusItems() 的結果，且已依這位讀者勾選的主題篩過。 */
+export function digestMail(items, token, date) {
+  const mg = manageUrl(token);
+  const md = `${Number(date.slice(4, 6))}/${Number(date.slice(6, 8))}`;
+  const names = items.map((i) => i.label);
+  const subject = `今日關注動態 ${md}｜${names.slice(0, 2).join("、")}${names.length > 2 ? ` 等 ${names.length} 則` : ""}`;
+  const body = items.map((i) => `
+<div style="margin:0 0 18px;padding:16px 18px;background-color:${C.wash};border:1px solid ${C.line};border-radius:14px;">
+  <div style="font-family:'Courier New',monospace;font-size:12px;color:${C.text4};letter-spacing:.04em;">${esc(i.label)} · ${esc(i.date)}</div>
+  <div style="margin-top:6px;font-family:${FONT};font-weight:800;font-size:17px;line-height:1.4;color:${C.text1};">${esc(i.title)}</div>
+  ${i.summary ? `<div style="margin-top:8px;font-size:14px;line-height:1.75;color:${C.text2};">${esc(i.summary)}</div>` : ""}
+  <div style="margin-top:12px;"><a href="${esc(i.link)}" style="color:${C.insight};font-family:${FONT};font-weight:800;font-size:14px;text-decoration:none;">閱讀全文 →</a></div>
+</div>`).join("") +
+    `<div style="font-size:12.5px;line-height:1.7;color:${C.text4};">理財相關內容為公開資料彙整與個人觀察，非投資建議。想增減日報主題，到<a href="${esc(mg)}" style="color:${C.link};">偏好中心</a>勾選即可。</div>`;
+  const text = [`今日關注動態 ${md}`, ""];
+  for (const i of items) text.push(`【${i.label}】${i.title}（${i.date}）`, i.summary || "", i.link, "");
+  text.push("理財相關內容為公開資料彙整與個人觀察，非投資建議。", "調整日報主題或退訂：" + mg, "", "艾倫報報 " + SITE);
+  return {
+    subject,
+    html: shell({
+      preheader: names.join("、"),
+      heading: `今日關注動態 ${md}`,
+      lead: `依你勾選的日報主題，這裡是 ${items.length} 則最新內容。`,
+      body,
+      footerNote: "本信為日報 · 今日關注動態。",
+      manage: mg,
+    }),
+    text: text.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n"),
   };
 }

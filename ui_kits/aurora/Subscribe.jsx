@@ -9,7 +9,39 @@
   const { Card, Badge, Button, Input, Switch, AuroraText, Avatar, Callout } = NS;
   const SUB = window.AURORA_SUB || {};
 
-  function Cadence({ icon, title, desc, when, tone, on, onToggle }) {
+  const DAILY_TOPICS = SUB.DAILY_TOPICS || [];
+  const ALL_DAILY = () => { const o = {}; DAILY_TOPICS.forEach((t) => { o[t.k] = true; }); return o; };
+
+  /* 日報主題：勾選要收的今日關注動態 */
+  function DailyTopics({ value, onChange }) {
+    const count = DAILY_TOPICS.filter((t) => value[t.k]).length;
+    return (
+      <div role="group" aria-label="日報主題" style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid var(--border-subtle)" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 8 }}>
+          <span style={{ color: "var(--text-2)", fontSize: 13, fontWeight: 700 }}>想收哪些主題？<span style={{ color: "var(--text-4)", fontWeight: 400, marginLeft: 6 }}>已選 {count}／{DAILY_TOPICS.length}</span></span>
+          <button type="button" onClick={() => { const all = count === DAILY_TOPICS.length; const o = {}; DAILY_TOPICS.forEach((t) => { o[t.k] = !all; }); onChange(o); }}
+            style={{ background: "none", border: 0, padding: 0, cursor: "pointer", color: "var(--insight)", fontSize: 12.5, fontWeight: 700 }}>
+            {count === DAILY_TOPICS.length ? "全部取消" : "全選"}
+          </button>
+        </div>
+        <div style={{ display: "grid", gap: 6 }}>
+          {DAILY_TOPICS.map((t) => (
+            <label key={t.k} style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "9px 12px", borderRadius: 10, cursor: "pointer",
+              border: "1px solid " + (value[t.k] ? "var(--border-aurora)" : "var(--border-subtle)"), background: value[t.k] ? "var(--illumination-soft)" : "transparent" }}>
+              <input type="checkbox" checked={!!value[t.k]} onChange={(e) => onChange({ ...value, [t.k]: e.target.checked })}
+                style={{ width: 17, height: 17, marginTop: 2, flex: "none", accentColor: "var(--illumination)", cursor: "pointer" }} />
+              <span style={{ minWidth: 0 }}>
+                <span style={{ display: "block", color: "var(--text-1)", fontSize: 14, fontWeight: 700 }}>{t.label}</span>
+                <span style={{ display: "block", color: "var(--text-3)", fontSize: 12.5, lineHeight: 1.5, marginTop: 1 }}>{t.desc}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  function Cadence({ icon, title, desc, when, tone, on, onToggle, children }) {
     const I = window.Icons; const I2 = I[icon];
     return (
       <Card padding="var(--space-5)" style={{ borderColor: on ? "var(--border-aurora)" : "var(--border)", boxShadow: on ? "var(--glow-brand)" : "var(--shadow-card)" }}>
@@ -22,6 +54,7 @@
             </div>
             <p style={{ color: "var(--text-3)", fontSize: 13.5, margin: "5px 0 10px", lineHeight: 1.5 }}>{desc}</p>
             <Badge tone={tone} dot>{when}</Badge>
+            {children}
           </div>
         </div>
       </Card>
@@ -31,6 +64,7 @@
   function Subscribe() {
     const I = window.Icons;
     const [state, setState] = React.useState({ day: false, week: true, month: true });
+    const [daily, setDaily] = React.useState(ALL_DAILY);
     const [email, setEmail] = React.useState("");
     const [consent, setConsent] = React.useState(true);
     const [trap, setTrap] = React.useState("");        // honeypot：真人不會填
@@ -41,23 +75,26 @@
     React.useEffect(() => { setKnown(SUB.savedToken ? SUB.savedToken() : ""); }, []);
 
     const anyCadence = state.day || state.week || state.month;
+    const anyDaily = DAILY_TOPICS.some((t) => daily[t.k]);
     const emailOk = SUB.validEmail ? SUB.validEmail(email) : /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
 
     const subscribe = async () => {
       setErr("");
       if (!emailOk) { setErr("請輸入有效的 Email 地址。"); return; }
       if (!anyCadence) { setErr("請至少選擇一種閱讀節奏（日報／週報／月報）。"); return; }
+      if (state.day && !anyDaily) { setErr("日報請至少勾選一個主題，或關掉日報。"); return; }
       if (!consent) { setErr("請勾選同意接收電子報，才能完成訂閱。"); return; }
       if (!SUB.configured) { setErr("訂閱服務尚未設定完成，請稍後再試。"); return; }
       if (trap) { setDone({ email: SUB.normalizeEmail(email) }); return; } // 機器人：假成功，不寫入
       setBusy(true);
       try {
-        const rec = await SUB.subscribe({ email, cadence: state, source: "web" });
+        const rec = await SUB.subscribe({ email, cadence: state, daily, source: "web" });
         setDone({ email: rec.email }); setKnown(rec.token); setEmail("");
       } catch (e) {
         const code = (e && e.message) || "";
         setErr(code === "EMAIL_INVALID" ? "請輸入有效的 Email 地址。"
           : code === "CADENCE_EMPTY" ? "請至少選擇一種閱讀節奏。"
+          : code === "DAILY_EMPTY" ? "日報請至少勾選一個主題，或關掉日報。"
           : "訂閱暫時失敗，請稍後再試。若持續發生，歡迎直接來信告訴我。");
         console.warn("[aurora] subscribe failed:", e);
       } finally { setBusy(false); }
@@ -90,8 +127,11 @@
           {/* Cadence choices */}
           <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 900, fontSize: "var(--text-2xl)", color: "var(--text-1)", textAlign: "center", margin: "0 0 var(--space-6)" }}>選擇你的節奏</h2>
           <div style={{ display: "grid", gap: "var(--space-4)", marginBottom: "var(--space-8)" }}>
-            <Cadence icon="sparkle" tone="illumination" title="日報 · 早晨速報" when="每日 07:00" on={state.day} onToggle={(v) => setState({ ...state, day: v })}
-              desc="三則你今天該知道的事——市場、科技、生活，兩分鐘讀完。" />
+            <Cadence icon="sparkle" tone="illumination" title="日報 · 今日關注動態" when="每日 · 主題自選" on={state.day}
+              onToggle={(v) => { setState({ ...state, day: v }); setErr(""); if (v && !anyDaily) setDaily(ALL_DAILY()); }}
+              desc="盤前速報、熱力圖、選股雷達、極光日報、每日來一股——只收你勾選的主題。">
+              {state.day ? <DailyTopics value={daily} onChange={(v) => { setDaily(v); setErr(""); }} /> : null}
+            </Cadence>
             <Cadence icon="paper" tone="insight" title="週報 · 深度彙整" when="每週一 09:00" on={state.week} onToggle={(v) => setState({ ...state, week: v })}
               desc="一週脈絡的收斂：關注動態、籌碼洞察、閱讀與啟發。旗艦內容。" />
             <Cadence icon="rings" tone="intelligence" title="月報 · 沉澱回顧" when="每月 1 號" on={state.month} onToggle={(v) => setState({ ...state, month: v })}

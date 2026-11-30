@@ -71,7 +71,8 @@
 
 ① 案例 1 資料：
 ```json
-{ "email": "test@example.com", "status": "pending", "cadence": { "day": false, "week": true, "month": true },
+{ "email": "test@example.com", "status": "pending", "cadence": { "day": true, "week": true, "month": true },
+  "daily": { "prebrief": true, "heatmap": false, "radar": false, "aurora": true, "pick": true },
   "mailState": "need_confirm", "consent": true, "source": "web", "locale": "zh-Hant",
   "createdAt": "2026-10-23T00:00:00.000Z", "updatedAt": "2026-10-23T00:00:00.000Z" }
 ```
@@ -161,6 +162,8 @@ Repo → Settings → Secrets and variables → Actions：
 
 - **後台 → 訂閱用戶**：統計（含待確認／各節奏收件人數）、搜尋、篩選、調整節奏、退訂／復訂、
   **重寄確認信**（pending 者）、**複製管理連結**（讀者弄丟信時給他）、手動新增（視為已確認）、匯出 CSV。
+- **日報主題**：有訂日報的讀者，列上多一排「日報主題」（盤前速報／熱力圖／選股雷達／極光日報／每日來一股），
+  可代為增減；CSV 有 `day_prebrief`…`day_pick` 五欄。舊訂閱沒有 `daily` 欄位，一律視為五項全收。
 - **退訂 vs 刪除**：預設用「退訂」。刪除會抹掉同意／撤回軌跡；只有當事人要求刪除資料時才刪。
 - **寄送失敗**：列上顯示 `寄送失敗 N 次：錯誤`，連續 3 次後停手；修好設定再按「重寄確認信」。
 - **讀者弄丟所有信**：請他在首頁重新訂閱一次，worker 會偵測到同 Email 已確認、改寄「已在名單」通知附管理連結。
@@ -185,6 +188,30 @@ Repo → Settings → Secrets and variables → Actions：
 順序：`dry_run` → `test_to` → 正式。每期對應 `aurora_campaigns/{期別}-{期號}` 記已寄 Email：
 **中途失敗直接重跑**不會有人收到兩份；超過 200 人時每輪 200 封，log 提示尚餘人數，再跑一次續寄。
 後台「寄送紀錄」頁可看進度條與失敗明細。
+
+### 日報 · 今日關注動態（讀者自選主題）
+
+訂閱頁與偏好中心開啟「日報」時，讀者可勾選要收的主題，存在 `aurora_subscribers.daily`：
+
+| key | 主題 | 對應頁面 |
+|---|---|---|
+| `prebrief` | 台股盤前速報 | `prebrief.html` |
+| `heatmap` | 台股熱力圖 · 上市／上櫃 | `heatmap.html` |
+| `radar` | 台股選股雷達 | `stockradar.html` |
+| `aurora` | 艾倫極光日報 | `daily.html` |
+| `pick` | 每日來一股 | `dailypick.html` |
+
+寄送：Actions → **寄送本期電子報** → `kind` 選 **今日關注動態**（`no` 不用填）→ `scripts/mail/send-digest.mjs`。
+內容取自 `data/focus.json`（與首頁「今日關注動態」同一份），每位讀者只收到自己勾選的主題；
+沒勾到本輪任何主題的人不寄。同樣先 `dry_run`（log 會列每個人會收到哪些主題）→ `test_to`（五項全帶）→ 正式。
+
+- **只寄新的**：每個主題記「上次寄到哪一天」（`aurora_subscribers_meta/runner.digestLastSent`），只帶比它新的內容。
+  選股雷達 23:00 才產出，隔天那封會帶到；週末沒有新盤後資料的主題自動略過；全部沒更新時整輪不寄。
+- **不重複**：寄送紀錄 `aurora_campaigns/今日關注-<台北 YYYYMMDD>` 連同當輪內容一起記下，同一天重跑只續寄沒寄到的人。
+  一天要寄兩輪（例如早上與收盤後）目前不支援，同日第二次執行只會續寄第一輪的內容。
+- 後台手編的「日報」期別（`kind` 選日報）仍寄給所有訂日報的人，不看主題勾選。
+- 新增／改名主題時，四處的 key 要一致：`subscriber-data.js`、`scripts/mail/template.mjs`、`admin/admin.jsx`（`SUB_DAILY_DEFS`）、
+  `firebase/firestore.rules`（`dailyShape`）；`rules-shape.test.mjs` 會比對。
 
 ---
 

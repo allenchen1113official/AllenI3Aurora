@@ -64,6 +64,19 @@ test("後台手動新增的 payload 全在白名單內", () => {
   for (const k of keys) assert.ok(WHITELIST.has(k), `後台新增欄位 ${k} 不在白名單`);
 });
 
+test("日報主題：前台、信件版型與規則的主題 key 一致，create／自助 update 都驗 daily 形狀", () => {
+  const ruleKeys = [...rules.match(/function dailyShape\(m\)[\s\S]*?hasOnly\(\[([^\]]+)\]/)[1].matchAll(/'([a-z]+)'/g)].map((x) => x[1]);
+  const clientKeys = [...clientJs.match(/API\.DAILY_TOPICS = \[([\s\S]*?)\];/)[1].matchAll(/k: "([a-z]+)"/g)].map((x) => x[1]);
+  const tpl = readFileSync(join(ROOT, "scripts/mail/template.mjs"), "utf8");
+  const tplKeys = [...tpl.match(/export const DAILY_TOPICS = \[([\s\S]*?)\];/)[1].matchAll(/k: "([a-z]+)"/g)].map((x) => x[1]);
+  const adminKeys = [...adminJsx.match(/const SUB_DAILY_DEFS = \[([\s\S]*?)\];/)[1].matchAll(/k: "([a-z]+)"/g)].map((x) => x[1]);
+  assert.equal(ruleKeys.length, 5);
+  assert.deepEqual(clientKeys, ruleKeys); assert.deepEqual(tplKeys, ruleKeys); assert.deepEqual(adminKeys, ruleKeys);
+  assert.ok(WHITELIST.has("daily"));
+  assert.equal((rules.match(/dailyShape\(d\.get\('daily', \{\}\)\)/g) || []).length, 2, "newSubscriber 與 selfService 都要驗 daily");
+  assert.match(clientJs, /mailState: "need_confirm",\s*daily: daily/);
+});
+
 test("前台 token 長度符合 create 的 token.size() >= 24", () => {
   // 16 bytes → 32 hex
   assert.match(clientJs, /new Uint8Array\(16\)/);
