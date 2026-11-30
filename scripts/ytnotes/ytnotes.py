@@ -31,6 +31,14 @@ FunASR 虛擬環境（中文，見 funasr_run.py）。安裝見 install.sh。
   產出：PODROOT/_inbox/<節目代碼>-<YYYYMMDD>/（meta.json、draft.md、status.json，格式同 YouTube）；
   PODROOT 預設為 ROOT 的兄弟資料夾 notes/podcast。音檔只放 ~/.ytnotes/tmp，用完即刪。
 
+狀態檔（2026-11-26 起）：放本機 ~/.ytnotes/state/，不放雲端硬碟
+  last_scan.txt、seen.json、videos.remote.json、channels.remote.tsv、queue.txt（佇列正本）、queue.drive.txt、
+  pod_queue.json、pod_seen.json、podcast_shows.cache.json、last_podscan.txt、removals.applied.json。
+  原因：雲端硬碟的檔案被系統清成「僅雲端」後，讀取會回 Errno 11（Resource deadlock avoided），整輪 run 就中斷。
+  第一次使用時若 _engine 內的舊檔讀得到會自動搬一份過來；讀不到就從空白開始（頻道重建基準、不灌舊片）。
+  _engine/queue.txt 仍保留為「投遞口＋鏡像」：在那裡加一行或刪一行，下一輪 run 讀得到時會併入本機正本；
+  讀不到就先用本機正本，不中斷。config.json、channels.tsv、failed.txt、run.log、progress.json 仍在雲端硬碟，讀寫失敗只略過。
+
 進度檔：ROOT/_engine/progress.json（PilotOne 中控台「YouTube 轉錄」面板的資料來源）
   每次 run 開始／結束、每支影片換階段時，以及轉錄等長時間步驟每 60 秒（心跳）覆寫一次；
   social-publish.yml 每 2 分鐘以 scripts/ytnotes/sync-progress.mjs 讀入 Firestore aurora_ops/ytnotes_progress。
@@ -52,6 +60,8 @@ CFG = {
     "whisper_model": "mlx-community/whisper-large-v3-turbo",
     "funasr_python": str(HOME / "funasr-venv" / "bin" / "python"),
     "cookies_from_browser": "",      # 例如 "chrome"：YouTube 要求登入驗證時才設
+    # PilotOne「YouTube 轉錄 → 影片清單」按刪除的影片（Firestore aurora_ytnotes/removals，公開讀）；設 "" 停用
+    "removals_url": "https://firestore.googleapis.com/v1/projects/alleni3aurora/databases/(default)/documents/aurora_ytnotes/removals",
     "scan_hour": 6,                  # 台北幾點後開始當天的頻道掃描
     "scan_latest": 5,                # 每個頻道看最新幾支
     "batch_max": 20,                 # 每次 run 最多處理幾支
@@ -60,8 +70,6 @@ CFG = {
     "channels_url": "https://firestore.googleapis.com/v1/projects/alleni3aurora/databases/(default)/documents/aurora_ytnotes/channels",
     # 後台「YouTube 頻道 → 筆記影片」指定要做筆記的單支影片（Firestore aurora_ytnotes/videos，公開讀）；設 "" 停用
     "videos_url": "https://firestore.googleapis.com/v1/projects/alleni3aurora/databases/(default)/documents/aurora_ytnotes/videos",
-    # PilotOne「YouTube 轉錄 → 影片清單」按刪除的影片（Firestore aurora_ytnotes/removals，公開讀）；設 "" 停用
-    "removals_url": "https://firestore.googleapis.com/v1/projects/alleni3aurora/databases/(default)/documents/aurora_ytnotes/removals",
     # 常聽 Podcast 重點筆記：2026-11-24 起改由 GitHub Actions（podnotes.yml）在雲端處理，Mac mini 預設不掃 Podcast。
     # 要改回本機處理才填網站 feeds.json：https://allenchen1113official.github.io/AllenI3Aurora/scripts/podcast/feeds.json
     "podcast_feeds_url": "",
@@ -86,9 +94,49 @@ def log(*a):
 
 def load_cfg():
     p = ENGINE / "config.json"
-    if p.exists():
-        CFG.update(json.loads(p.read_text(encoding="utf-8")))
+    try:
+        if p.exists():
+            CFG.update(json.loads(p.read_text(encoding="utf-8")))
+    except (OSError, ValueError) as e:       # 雲端硬碟暫時讀不到 → 用預設值，不中斷
+        print("讀取 config.json 失敗，改用預設值：", e, flush=True)
     return CFG
+
+# ───────────────────────── 本機狀態檔 ─────────────────────────
+def state_dir():
+    """~/.ytnotes/state（每次呼叫才算，測試可換 HOME）"""
+    d = HOME / "state"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+def state_file(name):
+    """本機狀態檔路徑。本機還沒有、而 _engine 內的舊檔讀得到 → 搬一份過來；讀不到就從空白開始。"""
+    p = state_dir() / name
+    if not p.exists():
+        old = ENGINE / name
+        try:
+            if old.exists():
+                _atomic_write(p, old.read_bytes())
+        except OSError as e:
+            print(f"舊狀態檔 {name} 讀不到（{e}），從空白開始", flush=True)
+    return p
+
+def _atomic_write(path, data):
+    """先寫暫存檔再改名：不必開啟（也就不必下載）原檔，雲端硬碟上的「僅雲端」檔也覆寫得了"""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp")
+    if isinstance(data, str):
+        tmp.write_text(data, encoding="utf-8")
+    else:
+        tmp.write_bytes(data)
+    os.replace(tmp, path)
+
+def _append_failed(line):
+    try:
+        with open(ENGINE / "failed.txt", "a", encoding="utf-8") as f:
+            f.write(line)
+    except OSError as e:
+        print("寫入 failed.txt 失敗：", e, line.strip(), flush=True)
 
 def which(name, extra=()):
     for d in [*extra, "/opt/homebrew/bin", "/usr/local/bin", str(Path.home() / ".local/bin")]:
@@ -159,12 +207,15 @@ def _item(d, state_override=None):
     """收件匣資料夾 → 進度項目（只取顯示用欄位，不含逐字稿）"""
     st, meta = _read_json(d / "status.json"), _read_json(d / "meta.json")
     state = state_override or st.get("state") or "unknown"
+    tzh = str(_read_json(d / "note.json").get("title_zh") or "").strip()      # 英文影片：Claude 校正後寫的繁體中文譯名
     is_pod = bool(re.match(r"^[a-z0-9][a-z0-9-]{1,30}-\d{8}$", d.name))     # 常聽 Podcast 集數（<節目代碼>-<YYYYMMDD>）
     it = {"id": d.name, "url": meta.get("url") or meta.get("audio_url") or ("" if is_pod else f"https://www.youtube.com/watch?v={d.name}"),
-          "title": meta.get("title") or "", "author": meta.get("author") or "", "state": state,
+          "title": tzh or meta.get("title") or "", "author": meta.get("author") or "", "state": state,
           "at": st.get("at") or meta.get("drafted_at") or "", "durationSec": int(meta.get("duration_sec") or 0),
           "draftSeconds": int(meta.get("draft_seconds") or 0), "lang": meta.get("language") or "",
           "transcriber": meta.get("transcriber") or ""}
+    if tzh and tzh != (meta.get("title") or ""):
+        it["titleOriginal"] = meta.get("title") or ""
     if st.get("error"):
         it["error"] = str(st["error"])[-300:]
     if st.get("package"):
@@ -207,8 +258,8 @@ def build_progress(now=None, done_days=14, done_max=20, log_lines=12):
             cutoff = now - timedelta(days=done_days)
             done = []
             for d in done_dir.iterdir():
-                if not d.is_dir() or d.name in seen:
-                    continue
+                if not d.is_dir() or d.name in seen or d.name.startswith(("_", ".")):
+                    continue                    # _tmp_* 之類的暫存資料夾不是影片（曾被列成「已送審」且連結失效）
                 it = _item(d, "done")
                 try:
                     t = datetime.fromisoformat(it["at"]) if it["at"] else datetime.fromtimestamp(d.stat().st_mtime, TPE)
@@ -232,16 +283,23 @@ def build_progress(now=None, done_days=14, done_max=20, log_lines=12):
                     items.append(_item(d, "done")); seen.add(d.name)
     failures = []
     fp = ENGINE / "failed.txt"
-    if fp.exists():
+    try:
+        flines = fp.read_text(encoding="utf-8", errors="ignore").splitlines()[-30:] if fp.exists() else []
+    except OSError:
+        flines = []
+    if flines:
         cutoff = (now - timedelta(days=7)).strftime("%Y-%m-%d %H:%M")
-        for line in fp.read_text(encoding="utf-8", errors="ignore").splitlines()[-30:]:
+        for line in flines:
             cols = line.split("\t")
             if len(cols) >= 2 and cols[0] >= cutoff:
                 failures.append({"at": cols[0], "url": cols[1], "id": video_key(cols[1]), "error": (cols[2] if len(cols) > 2 else "")[:300]})
     logs = []
     lp = ENGINE / "run.log"
-    if lp.exists():
-        logs = [l[:300] for l in lp.read_text(encoding="utf-8", errors="ignore").splitlines()[-log_lines:]]
+    try:
+        if lp.exists():
+            logs = [l[:300] for l in lp.read_text(encoding="utf-8", errors="ignore").splitlines()[-log_lines:]]
+    except OSError:
+        pass
     return {
         "version": 1, "updatedAt": _iso(now), "host": os.uname().nodename if hasattr(os, "uname") else "",
         "engine": {**RUN, "batchMax": CFG.get("batch_max"), "intervalSec": 900},
@@ -294,17 +352,46 @@ def clear_stage():
     write_progress()
 
 # ───────────────────────── 佇列 ─────────────────────────
-QUEUE = lambda: ENGINE / "queue.txt"
-SEEN = lambda: ENGINE / "seen.json"
+QUEUE = lambda: ENGINE / "queue.txt"                 # 雲端硬碟：投遞口＋鏡像（正本在本機 state/queue.txt）
+SEEN = lambda: state_file("seen.json")
+
+def _qlines(p):
+    return [l.strip() for l in Path(p).read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+
+def _qtext(items):
+    return "".join(f"{u}\n" for u in items)
 
 def read_queue():
-    p = QUEUE()
-    if not p.exists():
-        return []
-    return [l.strip() for l in p.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+    """佇列正本在本機。雲端硬碟的 queue.txt 讀得到時做三方合併：
+    那邊新增的行（上次鏡像沒有）→ 併入；那邊刪掉的行（上次鏡像有）→ 一起移除；讀不到 → 直接用本機正本。"""
+    lp, mp = state_dir() / "queue.txt", state_dir() / "queue.drive.txt"
+    local = _qlines(lp) if lp.exists() else []
+    mirror = _qlines(mp) if mp.exists() else []
+    try:
+        drive = _qlines(QUEUE()) if QUEUE().exists() else []
+    except OSError:
+        return local
+    merged = [u for u in local if not (u in mirror and u not in drive)]
+    merged += [u for u in drive if u not in mirror and u not in merged]
+    if merged != local or not lp.exists():
+        _atomic_write(lp, _qtext(merged))
+    if drive != merged:
+        try:
+            _atomic_write(QUEUE(), _qtext(merged)); drive = merged
+        except OSError:
+            pass
+    if drive != mirror or not mp.exists():
+        _atomic_write(mp, _qtext(drive))
+    return merged
 
 def write_queue(items):
-    QUEUE().write_text("".join(f"{u}\n" for u in items), encoding="utf-8")
+    items = list(items)
+    _atomic_write(state_dir() / "queue.txt", _qtext(items))
+    try:
+        _atomic_write(QUEUE(), _qtext(items))
+        _atomic_write(state_dir() / "queue.drive.txt", _qtext(items))
+    except OSError as e:                     # 鏡像寫不進去：下次讀得到雲端硬碟時會補上
+        print("佇列鏡像寫入雲端硬碟失敗：", e, flush=True)
 
 def video_key(url):
     m = re.search(r"(?:v=|youtu\.be/|shorts/|live/|embed/)([A-Za-z0-9_-]{11})", url)
@@ -326,7 +413,7 @@ def cmd_add(urls):
     write_progress()
 
 # ───────────────────────── 後台指定影片 ─────────────────────────
-VIDEOS_STATE = lambda: ENGINE / "videos.remote.json"   # {影片ID: {"url", "at", "queued": 是否由本同步排入}}
+VIDEOS_STATE = lambda: state_file("videos.remote.json")   # {影片ID: {"url", "at", "queued": 是否由本同步排入}}
 
 def parse_remote_videos(doc):
     """aurora_ytnotes/videos 文件（REST JSON）→ [{id,url,retry}]（依後台順序、同一支不重複、無法辨識的略過）
@@ -389,10 +476,10 @@ def sync_remote_videos():
         write_queue(q)
         log(f"後台筆記影片：排入 {len(added)} 支、撤回 {len(removed)} 支，佇列共 {len(q)} 支")
     if st != state:
-        VIDEOS_STATE().write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+        _atomic_write(VIDEOS_STATE(), json.dumps(st, ensure_ascii=False, indent=1))
 
 # ───────────────────────── 後台刪除影片 ─────────────────────────
-REMOVALS_STATE = lambda: ENGINE / "removals.applied.json"   # {ID: 已套用的那次刪除時間 at}
+REMOVALS_STATE = lambda: state_file("removals.applied.json")   # {ID: 已套用的那次刪除時間 at}
 REMOVAL_ID = re.compile(r"^[A-Za-z0-9_-]{5,40}$")
 REMOVAL_KEEP = ("_done", "_removed", "_engine", "_inbox")
 
@@ -462,7 +549,7 @@ def sync_remote_removals():
     if done:
         log(f"後台刪除影片：{len(done)} 支已從佇列／收件匣移除（資料夾搬到 _inbox/_removed/）：", " ".join(done))
     if st != state:
-        REMOVALS_STATE().write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+        _atomic_write(REMOVALS_STATE(), json.dumps(st, ensure_ascii=False, indent=1))
 
 # ───────────────────────── 頻道掃描 ─────────────────────────
 def channel_key(url):
@@ -528,7 +615,7 @@ def merge_channels(remote, local):
 def fetch_remote_channels():
     """讀後台清單；成功時寫快取 channels.remote.tsv，失敗時改讀快取。回傳 (清單, 來源說明)"""
     url = CFG.get("channels_url") or ""
-    cache = ENGINE / "channels.remote.tsv"
+    cache = state_file("channels.remote.tsv")
     if not url:
         return [], "未設定"
     try:
@@ -548,7 +635,11 @@ def fetch_remote_channels():
 
 def read_channels():
     p = ROOT / "channels.tsv"
-    local = parse_tsv_channels(p.read_text(encoding="utf-8")) if p.exists() else []
+    try:
+        local = parse_tsv_channels(p.read_text(encoding="utf-8")) if p.exists() else []
+    except OSError as e:                      # 雲端硬碟暫時讀不到 → 本輪只用後台清單
+        log("讀取 channels.tsv 失敗，本輪只用後台清單：", e)
+        local = []
     remote, src = fetch_remote_channels()
     merged = merge_channels(remote, local)
     log(f"常看頻道：{src} {len(remote)} 個＋channels.tsv {len(local)} 個 → 啟用 {sum(1 for c in merged if c['enabled'])} 個")
@@ -557,7 +648,7 @@ def read_channels():
 def cmd_scan():
     if RUN["state"] == "running":
         set_stage("scan", title="掃描常看頻道")
-    seen = json.loads(SEEN().read_text(encoding="utf-8")) if SEEN().exists() else {}
+    seen = _read_json(SEEN())
     q = read_queue()
     new = 0
     for ch in read_channels():
@@ -586,8 +677,8 @@ def cmd_scan():
         seen[url] = sorted(known)[-200:] if len(known) > 200 else sorted(known)
         log(f"頻道 {ch['name'] or url}：{'建立基準' if first_time else '新片'} {len(entries) if first_time else ''}".strip())
     write_queue(q)
-    SEEN().write_text(json.dumps(seen, ensure_ascii=False, indent=1), encoding="utf-8")
-    (ENGINE / "last_scan.txt").write_text(now_tpe().strftime("%Y%m%d"), encoding="utf-8")
+    _atomic_write(SEEN(), json.dumps(seen, ensure_ascii=False, indent=1))
+    _atomic_write(state_file("last_scan.txt"), now_tpe().strftime("%Y%m%d"))
     log(f"頻道掃描完成：排入 {new} 支新片")
     if CUR.get("stage") == "scan":
         clear_stage()
@@ -694,7 +785,7 @@ def draft(url, force=False):
         raise RuntimeError(f"無法辨識的網址：{url}")
     out = INBOX / key
     st = out / "status.json"
-    if st.exists() and not force and json.loads(st.read_text(encoding="utf-8")).get("state") in ("drafted", "done"):
+    if not force and _read_json(st).get("state") in ("drafted", "done"):
         log("已有草稿，略過：", key); return out
     if (INBOX / "_done" / key).exists() and not force:
         log("已完成過，略過：", key); return out
@@ -733,7 +824,7 @@ def draft(url, force=False):
             for i in range(n):
                 t = max(0.5, dur * (i + 0.5) / n)
                 sh([FFMPEG(), "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(media), "-frames:v", "1", "-vf", "scale=480:-2", str(fr / f"frame_{i + 1}.jpg")], check=False)
-        transcribe(wav, work, out, meta, dur, info=info, url=url)
+        lang = transcribe(wav, work, out, meta, dur, info=info, url=url)
         set_stage("write")
         meta["draft_seconds"] = int(time.time() - t_start)
         (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -753,8 +844,8 @@ def draft(url, force=False):
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
-PODQ = lambda: ENGINE / "pod_queue.json"          # [{id, code, show, title, url, audio_url, published, pub_iso, duration_sec, lang, description}]
-PODSEEN = lambda: ENGINE / "pod_seen.json"        # {集數ID: {"state": "queued"|"failed", "attempts": n, "at": …}}
+PODQ = lambda: state_file("pod_queue.json")          # [{id, code, show, title, url, audio_url, published, pub_iso, duration_sec, lang, description}]
+PODSEEN = lambda: state_file("pod_seen.json")        # {集數ID: {"state": "queued"|"failed", "attempts": n, "at": …}}
 POD_ID = re.compile(r"^[a-z0-9][a-z0-9-]{1,30}-\d{8}$")
 ITUNES = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 UA = "Mozilla/5.0 (Macintosh) AllenI3Aurora-podnotes/1.0"
@@ -827,7 +918,7 @@ def merge_shows(feeds, remote):
 
 def read_podcast_shows():
     """讀網站 feeds.json 與後台啟用設定；成功時寫快取，網路失敗時改用快取（不因斷線漏掃）"""
-    cache = ENGINE / "podcast_shows.cache.json"
+    cache = state_file("podcast_shows.cache.json")
     try:
         feeds = json.loads(_get(CFG["podcast_feeds_url"], accept="application/json").decode("utf-8")).get("shows") or []
         remote, src = {}, "feeds.json"
@@ -894,7 +985,7 @@ def pod_done_ids():
 def cmd_podscan(force=False):
     if not CFG.get("podcast_feeds_url"):
         return 0
-    stamp = ENGINE / "last_podscan.txt"
+    stamp = state_file("last_podscan.txt")
     if not force and stamp.exists():
         try:
             if time.time() - float(stamp.read_text().strip()) < int(CFG["podcast_scan_min"]) * 60:
@@ -1001,8 +1092,7 @@ def _run_podcast_batch(budget):
         except Exception as e:                # noqa: BLE001
             prev = seen.get(ep["id"]) or {}
             seen[ep["id"]] = {"state": "failed", "attempts": int(prev.get("attempts") or 0) + 1, "at": _iso(), "error": str(e)[:300]}
-            with open(ENGINE / "failed.txt", "a", encoding="utf-8") as f:
-                f.write(f"{now_tpe():%Y-%m-%d %H:%M}\tpodcast:{ep['id']} {ep.get('audio_url','')}\t{str(e)[:300]}\n")
+            _append_failed(f"{now_tpe():%Y-%m-%d %H:%M}\tpodcast:{ep['id']} {ep.get('audio_url','')}\t{str(e)[:300]}\n")
             if seen[ep["id"]]["attempts"] < 2:            # 失敗的收件匣資料夾移除，下次掃描可再排一次
                 shutil.rmtree(podinbox() / ep["id"], ignore_errors=True)
         PODSEEN().write_text(json.dumps(dict(list(seen.items())[-400:]), ensure_ascii=False, indent=1), encoding="utf-8")
@@ -1045,11 +1135,15 @@ def cmd_run():
         write_progress(force=True)
 
 def _run_batch():
-    last = (ENGINE / "last_scan.txt").read_text().strip() if (ENGINE / "last_scan.txt").exists() else ""
+    ls = state_file("last_scan.txt")
+    last = ls.read_text().strip() if ls.exists() else ""
     if now_tpe().hour >= int(CFG["scan_hour"]) and last != now_tpe().strftime("%Y%m%d"):
         cmd_scan()
     sync_remote_videos()
-    sync_remote_removals()
+    try:
+        sync_remote_removals()
+    except Exception as e:          # noqa: BLE001 — 刪除清單出錯不可中斷轉錄
+        log("套用後台刪除清單失敗，本輪略過：", e)
     write_progress()
     q = read_queue()
     done = 0
@@ -1058,9 +1152,7 @@ def _run_batch():
         try:
             draft(url)
         except Exception as e:
-            fails = ENGINE / "failed.txt"
-            with open(fails, "a", encoding="utf-8") as f:
-                f.write(f"{now_tpe():%Y-%m-%d %H:%M}\t{url}\t{str(e)[:300]}\n")   # 403 等失敗：記錄後跳過
+            _append_failed(f"{now_tpe():%Y-%m-%d %H:%M}\t{url}\t{str(e)[:300]}\n")   # 403 等失敗：記錄後跳過
         q = read_queue()
         if q and q[0] == url:
             q = q[1:]

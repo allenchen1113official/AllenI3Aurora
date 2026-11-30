@@ -59,7 +59,8 @@ class VideoListTests(unittest.TestCase):
             (root / "_inbox" / "_done" / C).mkdir(parents=True)
             (root / "_inbox" / B).mkdir()
             (root / "_inbox" / B / "status.json").write_text('{"state": "failed"}')
-            with mock.patch.object(Y, "ENGINE", root), mock.patch.object(Y, "INBOX", root / "_inbox"), mock.patch.object(Y, "log"):
+            with mock.patch.object(Y, "ENGINE", root), mock.patch.object(Y, "INBOX", root / "_inbox"), \
+                    mock.patch.object(Y, "HOME", root / "home"), mock.patch.object(Y, "log"):
                 body = json.dumps(fs_doc([{"url": W(A)}, {"url": W(B)}, {"url": W(C)}])).encode()
                 with mock.patch.object(Y.urllib.request, "urlopen", return_value=R(body)):
                     Y.sync_remote_videos()
