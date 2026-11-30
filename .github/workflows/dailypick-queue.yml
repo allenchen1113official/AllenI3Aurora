@@ -31,6 +31,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 一律取 main 最新（連續兩次推送時，排隊的第二次要接在第一次的結果之後，不用觸發當下的舊 commit）
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -44,10 +46,14 @@ jobs:
           if [[ -n "$(git status --porcelain data/dailypick)" ]]; then
             git add data/dailypick/queue.json data/dailypick/queue.csv
             git commit -q -m "chore(dailypick): 更新個股分析順序清單 [skip ci]"
+            # 清單是整份重產的檔案：rebase 衝突時以本次產出為準（-X theirs＝正在重放的本次 commit）。
+            ok=""
             for i in 1 2 3; do
-              git pull -q --rebase --autostash origin main && git push -q && break
+              if git pull -q --rebase --autostash -X theirs origin main && git push -q; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
               echo "push 失敗，第 $i 次重試"; sleep 10
             done
+            if [[ -z "$ok" ]]; then echo "::error::分析順序清單推送失敗（3 次重試皆未成功）"; exit 1; fi
           else
             echo "清單無變化"
           fi

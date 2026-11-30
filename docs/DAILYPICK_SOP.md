@@ -48,3 +48,13 @@
 - 12 面向、分段重點、參考價位由 `fb.txt` 解析；StockAdvisor `daily_pick/copywriter.py` 改版型時要同步調整 `latest-core.mjs` 的 `parseFbCaption` 並補測試。
 - 網站在送審前就會顯示分析成果（與熱力圖、選股雷達相同），不受 PilotOne 審核狀態影響。
 
+
+## 同一基準日多檔與連續推送（2026-11-30 修正）
+
+- 假日加跑或補推時，多檔的 `date`（資料基準日）會相同、`folder`（`daily_pick/<YYYYMMDD>`，產出當天）不同。
+  「最新一檔」的判定順序：資料基準日 → `folder` 日期 → `history.json` 中較後面的一筆；
+  送審包（content 分支 `content/dailypick/<YYYYMMDD>/`）一律依 `folder` 日期找，沒有 `folder` 才退回基準日。
+- `history.json` 短時間連推兩次時，`dailypick-queue.yml` 與 `focus-update.yml` 會各排兩次：
+  兩個 workflow 都改為 checkout `main` 最新，推送時 rebase 衝突以本次產出為準（`-X theirs`），
+  三次重試都失敗會讓該次執行標為失敗（不再靜默成功）。
+- 後台仍顯示「待分析」時：到「排程監控」重新執行「每日來一股 · 分析順序清單」與「更新今日關注動態」。

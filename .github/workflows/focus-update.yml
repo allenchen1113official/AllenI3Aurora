@@ -39,6 +39,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 一律取 main 最新（連續推送時排隊的下一次要接在前一次的結果之後）
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -70,8 +72,14 @@ jobs:
             git add -A assets/ytnotes 2>/dev/null || true
             git add data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json
             git commit -m "chore(newsletter): 自動更新今日關注動態與本期報報 [skip ci]"
-            git pull --rebase --autostash origin main || true
-            git push
+            # 這些都是整份重產的檔案：rebase 衝突時以本次產出為準（-X theirs＝正在重放的本次 commit）。
+            ok=""
+            for i in 1 2 3; do
+              if git pull --rebase --autostash -X theirs origin main && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              echo "push 失敗，第 $i 次重試"; sleep 10
+            done
+            if [[ -z "$ok" ]]; then echo "::error::今日關注動態推送失敗（3 次重試皆未成功）"; exit 1; fi
           else
             echo "今日關注動態與本期報報無變動，略過提交。"
           fi

@@ -117,16 +117,27 @@ export function pickCards({ ymd, tree, manifest, repo, ref = "content" }) {
   return cards;
 }
 
+/* 送審包資料夾日期：以分析紀錄的 folder（daily_pick/<YYYYMMDD>，＝產出當天）為準，
+   沒有才退回資料基準日。週末或補跑時兩者不同（例：基準 11/27、資料夾 20261129）。 */
+export function pkgYmd(r) {
+  const m = String((r && r.folder) || "").match(/(\d{8})\/?$/);
+  return m ? m[1] : ymdOf(r && r.date);
+}
+
 /* 組出 data/dailypick/latest.json。
    history：history.json 陣列；tree：content 分支 content/dailypick/ 下的檔案路徑；
    readText(path)：讀 content 分支檔案內容（讀不到回傳空字串）。 */
 export function buildLatest({ history, tree = [], readText = () => "", repo = "allenchen1113official/AllenI3Aurora", ref = "content", now = new Date() }) {
-  const rows = (Array.isArray(history) ? history : []).filter((r) => r && r.code && ymdOf(r.date).length === 8)
-    .slice().sort((a, b) => (ymdOf(a.date) < ymdOf(b.date) ? 1 : ymdOf(a.date) > ymdOf(b.date) ? -1 : 0));
+  // 新到舊：先比資料基準日，同日再比產出資料夾日期（補跑／假日加跑時同一基準日會有多檔），
+  // 仍相同則以 history.json 中較後面（較晚追加）的一筆為新。
+  const rows = (Array.isArray(history) ? history : []).map((r, i) => ({ r, i }))
+    .filter(({ r }) => r && r.code && ymdOf(r.date).length === 8)
+    .sort((a, b) => (ymdOf(b.r.date).localeCompare(ymdOf(a.r.date))) || pkgYmd(b.r).localeCompare(pkgYmd(a.r)) || (b.i - a.i))
+    .map(({ r }) => r);
   if (!rows.length) return null;
 
   const pkg = (r) => {
-    const ymd = ymdOf(r.date);
+    const ymd = pkgYmd(r);
     let manifest = null;
     try { const t = readText(`${CONTENT_ROOT}/${ymd}/manifest.json`); manifest = t ? JSON.parse(t) : null; } catch { manifest = null; }
     // 送審包必須是同一檔（避免補產出時日期資料夾與分析紀錄對不上）。
