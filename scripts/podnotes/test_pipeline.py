@@ -180,6 +180,38 @@ class ManualTest(unittest.TestCase):
         self.assertEqual(list(new), ["abc123"])
 
 
+class DownloadRetryTest(unittest.TestCase):
+    """音檔主機暫時性錯誤（如 SoundCloud HTTP 500）：同一輪重試，重試完丟 TransientError"""
+
+    def run_dl(self, outcomes):
+        import urllib.error
+        seq, waits = list(outcomes), []
+        def once(url, dest, max_mb):
+            o = seq.pop(0)
+            if isinstance(o, int):
+                raise urllib.error.HTTPError(url, o, "err", {}, None)
+            if isinstance(o, Exception):
+                raise o
+            return o
+        with mock.patch.object(P, "_download_once", once):
+            return P.download("https://cdn/a.mp3", "x", sleep=waits.append), waits
+
+    def test_retries_5xx_then_succeeds(self):
+        out, waits = self.run_dl([500, 503, (123, "audio/mpeg")])
+        self.assertEqual((out, waits), ((123, "audio/mpeg"), [5, 20]))
+
+    def test_gives_up_as_transient(self):
+        with self.assertRaisesRegex(P.TransientError, "暫時性錯誤"):
+            self.run_dl([500, 502, TimeoutError("t"), 500])
+
+    def test_permanent_errors_not_retried(self):
+        import urllib.error
+        with self.assertRaises(urllib.error.HTTPError):
+            self.run_dl([404, (1, "audio/mpeg")])
+        with self.assertRaisesRegex(RuntimeError, "超過"):
+            self.run_dl([RuntimeError("音檔超過 600 MB")])
+
+
 class DownloadTest(unittest.TestCase):
     """音檔網址其實是網頁時：從網頁／RSS 找出真正的音檔"""
     PAGE = ('<!DOCTYPE html><html><head><title>x</title></head><body><script>self.__next_f.push([1,"{\\"audio\\":'

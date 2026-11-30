@@ -398,8 +398,20 @@ def funasr(wav, work, dur):
     return segs, ""
 
 
-def download(url, dest, max_mb=600):
-    """→ (位元組數, Content-Type)"""
+class TransientError(RuntimeError):
+    """對方伺服器暫時性錯誤（5xx／429／連線中斷／逾時）：同一輪已重試過，下一輪再試、不計入失敗次數上限"""
+
+
+RETRY_WAITS = (5, 20, 60)                            # 音檔下載遇暫時性錯誤時的等待秒數（共試 4 次）
+
+
+def is_transient(e):
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code in (408, 425, 429) or e.code >= 500
+    return isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError, OSError)) and not isinstance(e, RuntimeError)
+
+
+def _download_once(url, dest, max_mb):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     n = 0
     with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as f:
@@ -413,6 +425,20 @@ def download(url, dest, max_mb=600):
                 raise RuntimeError(f"音檔超過 {max_mb} MB")
             f.write(b)
     return n, ctype
+
+
+def download(url, dest, max_mb=600, waits=RETRY_WAITS, sleep=time.sleep):
+    """→ (位元組數, Content-Type)。5xx／429／連線中斷／逾時會等一下重試；重試完仍失敗丟 TransientError"""
+    for i in range(len(waits) + 1):
+        try:
+            return _download_once(url, dest, max_mb)
+        except Exception as e:                       # noqa: BLE001
+            if not is_transient(e):
+                raise
+            if i >= len(waits):
+                raise TransientError(f"音檔主機暫時性錯誤（已重試 {len(waits)} 次）：{e}。下一輪排程會自動再試") from e
+            log(f"  下載失敗（{e}），{waits[i]} 秒後重試（第 {i + 1}/{len(waits)} 次）")
+            sleep(waits[i])
 
 
 def looks_like_page(path, ctype=""):
@@ -755,6 +781,8 @@ def main():
             msg = str(e)[:500]
             log(f"  ✗ {ep['id']} 失敗：{msg}")
             prev = int(st.get("attempts") or 0) + 1
+            if isinstance(e, TransientError):           # 對方主機暫時性錯誤：不讓它用掉失敗次數上限，下一輪一定再試
+                prev = min(prev, MAX_ATTEMPTS - 1)
             if st.get("stage") == "transcribed" and st.get("transcript"):
                 ref.update({"attempts": prev, "error": msg})          # 已有逐字稿：保留 transcribed，下輪再試筆記
                 if prev >= MAX_ATTEMPTS + 1:
