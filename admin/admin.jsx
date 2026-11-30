@@ -1101,14 +1101,27 @@ function subNewToken() {
   return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/* 日報主題（今日關注動態）；key 與 subscriber-data.js／firestore.rules 一致。舊文件沒有 daily 欄位＝全收。 */
+const SUB_DAILY_DEFS = [
+  { k: "prebrief", label: "盤前速報" }, { k: "heatmap", label: "熱力圖" }, { k: "radar", label: "選股雷達" },
+  { k: "aurora", label: "極光日報" }, { k: "pick", label: "每日來一股" },
+];
+const subDaily = (r) => {
+  const d = r && r.daily, legacy = !d || typeof d !== "object", o = {};
+  SUB_DAILY_DEFS.forEach((t) => { o[t.k] = legacy ? true : !!d[t.k]; });
+  return o;
+};
+
 function subToCsv(rows) {
-  const head = ["email", "status", "day", "week", "month", "source", "createdAt", "confirmedAt", "unsubscribedAt", "mailState", "note", "token"];
+  const head = ["email", "status", "day", ...SUB_DAILY_DEFS.map((t) => "day_" + t.k), "week", "month", "source", "createdAt", "confirmedAt", "unsubscribedAt", "mailState", "note", "token"];
   const esc = (v) => {
     const s = v == null ? "" : String(v);
     return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   };
   const lines = rows.map((r) => [
-    r.email, r.status, !!(r.cadence && r.cadence.day), !!(r.cadence && r.cadence.week),
+    r.email, r.status, !!(r.cadence && r.cadence.day),
+    ...SUB_DAILY_DEFS.map((t) => !!(r.cadence && r.cadence.day) && subDaily(r)[t.k]),
+    !!(r.cadence && r.cadence.week),
     !!(r.cadence && r.cadence.month), r.source || "", r.createdAt || "", r.confirmedAt || "", r.unsubscribedAt || "", r.mailState || "", r.note || "", r.id,
   ].map(esc).join(","));
   return head.join(",") + "\n" + lines.join("\n") + "\n";
@@ -1135,6 +1148,12 @@ function SubscriberRow({ row, onChanged, onError }) {
     c[k] = !c[k];
     if (!c.day && !c.week && !c.month) { onError("至少需保留一種節奏；若要停止寄送，請改用「退訂」。"); return; }
     patch({ cadence: c });
+  };
+  const toggleDaily = (k) => {
+    const d = subDaily(row);
+    d[k] = !d[k];
+    if (!SUB_DAILY_DEFS.some((t) => d[t.k])) { onError("日報至少需保留一個主題；若不收日報，請取消「日報」節奏。"); return; }
+    patch({ daily: d });
   };
   const del = async () => {
     if (!window.confirm(`確定永久刪除訂閱者「${row.email}」？（退訂建議改用「退訂」保留紀錄）`)) return;
@@ -1195,6 +1214,24 @@ function SubscriberRow({ row, onChanged, onError }) {
           <button className="ad-btn danger" style={{ padding: "7px 10px" }} disabled={busy} onClick={del}>刪除</button>
         </div>
       </div>
+      {row.cadence && row.cadence.day ? (
+        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginTop: 10 }}>
+          <span style={{ color: "var(--text-4)", fontSize: 11.5 }}>日報主題</span>
+          {SUB_DAILY_DEFS.map((t) => {
+            const on = subDaily(row)[t.k];
+            return (
+              <button key={t.k} className="ad-btn ghost" disabled={busy || !active} onClick={() => toggleDaily(t.k)}
+                title={(on ? "取消" : "加入") + t.label}
+                style={{ padding: "3px 9px", fontSize: 11.5,
+                  borderColor: on ? "var(--border-aurora)" : "var(--border)",
+                  background: on ? "var(--brand-soft)" : "transparent",
+                  color: on ? "var(--text-1)" : "var(--text-4)" }}>
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
       <div style={{ marginTop: 10 }}>
         <input className="ad-in" style={{ padding: "7px 10px", fontSize: 12.5 }} placeholder="備註（僅後台可見，離開欄位即儲存）"
           value={note} onChange={(e) => setNote(e.target.value)} onBlur={saveNote}
@@ -1258,6 +1295,7 @@ function SubscribersPanel() {
       // 後台手動新增視為已確認（例如讀者來信要求加入），不走確認信；仍記 consent 與來源以留軌跡。
       await db.collection("aurora_subscribers").doc(subNewToken()).set({
         email: key, cadence: { day: !!newCad.day, week: !!newCad.week, month: !!newCad.month },
+        daily: subDaily(null),
         status: "confirmed", mailState: "idle", consent: true, source: "admin", locale: "zh-Hant",
         createdAt: now, updatedAt: now, confirmedAt: now,
       });

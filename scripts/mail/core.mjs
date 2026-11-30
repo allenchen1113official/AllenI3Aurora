@@ -8,6 +8,7 @@
      token 為 32 字元亂數 doc id，同時是讀者的自助憑證（信中連結 ?t=token）。
      status     pending | confirmed | unsubscribed | duplicate
      cadence    { day, week, month } 布林
+     daily      { prebrief, heatmap, radar, aurora, pick } 布林 — 日報（今日關注動態）要收的主題；無此欄位＝全收
      mailState  need_confirm | need_welcome | idle | failed   ← 單欄位查詢佇列
      consent, source, createdAt, updatedAt, confirmedAt, unsubscribedAt,
      confirmSentAt, welcomeSentAt, retries, lastError, note
@@ -16,7 +17,9 @@
    migrateLegacy() 會把它們搬成 token 文件並視為已確認（讀者當時已在表單同意）。
    ===================================================================== */
 
-import { confirmMail, welcomeMail, duplicateMail, issueMail, manageUrl } from "./template.mjs";
+import { confirmMail, welcomeMail, duplicateMail, issueMail, digestMail, manageUrl, DAILY_TOPICS, normalizeDaily } from "./template.mjs";
+
+export { DAILY_TOPICS, normalizeDaily };
 
 export const RESEND_COOLDOWN_MS = 10 * 60 * 1000;
 export const MAX_RETRIES = 3;
@@ -229,6 +232,103 @@ export async function runIssue({
       updatedAt: now(),
       finishedAt: sentTo.length >= targets.length ? now() : null,
     });
+  }
+  const remain = queue.length - batch.length;
+  return { done: remain === 0, sent: sentNow.length, failed: failures.length, remain, targets: targets.length };
+}
+
+/* ---------------------------------------------------------------------
+   日報：今日關注動態摘要（data/focus.json → 依讀者勾選的主題各寄一封）
+   ---------------------------------------------------------------------
+   每個主題記「上次寄到哪一天」（aurora_subscribers_meta/runner.digestLastSent），
+   只寄比它新的內容：選股雷達 23:00 才產出，隔天早上那封會帶到，不會漏也不會重複。
+   同一天重跑沿用 aurora_campaigns/今日關注-<YYYYMMDD> 記下的那批內容續寄。 */
+export const DIGEST_KIND = "今日關注";
+
+/** focus.json 的卡片 → [{ k, label, title, summary, link, date }]；認不出主題或日期的略過。 */
+export function focusItems(focus) {
+  const out = [];
+  for (const it of (focus && focus.items) || []) {
+    const link = String((it && it.link) || "");
+    const topic = DAILY_TOPICS.find((t) => link.split(/[?#]/)[0].endsWith("/" + t.page));
+    const m = String((it && it.meta) || "").match(/^(\d{4})\.(\d{2})\.(\d{2})/);
+    if (!topic || !m || out.some((o) => o.k === topic.k)) continue;
+    // 多數卡片的 title 就是主題名稱；這時改用 desc 當標題，信裡才不會同一個名稱連寫兩次
+    const title = String(it.title || "");
+    out.push({
+      k: topic.k, label: topic.label, title: title && title !== topic.label ? title : String(it.desc || topic.label),
+      summary: String(it.summary || it.desc || ""), link, date: `${m[1]}.${m[2]}.${m[3]}`,
+    });
+  }
+  return DAILY_TOPICS.map((t) => out.find((o) => o.k === t.k)).filter(Boolean);
+}
+
+/** 這位讀者在這批內容裡要收的項目（需訂日報）。 */
+export function digestItemsFor(rec, items) {
+  if (!rec || rec.status !== "confirmed" || !rec.email || !normalizeCadence(rec.cadence).day) return [];
+  const want = normalizeDaily(rec.daily);
+  return items.filter((i) => want[i.k]);
+}
+
+export async function runDigest({
+  store, mailer, focus, date, testTo = "", dryRun = false,
+  now = () => new Date().toISOString(), sleep = async () => {}, maxPerRun = MAX_PER_RUN, log = () => {},
+}) {
+  if (!/^\d{8}$/.test(String(date || ""))) return { error: "未指定台北日期（YYYYMMDD）" };
+  const all = focusItems(focus);
+  if (!all.length) return { error: "data/focus.json 沒有可辨識的今日關注動態" };
+
+  const send = async (to, token, items) => {
+    const mail = digestMail(items, token, date);
+    if (dryRun) { log(`  [dry-run] → ${to}　「${mail.subject}」（${items.map((i) => i.label).join("、")}）`); return; }
+    await mailer.send({ to, subject: mail.subject, html: mail.html, text: mail.text, headers: unsubHeaders(token) });
+  };
+
+  if (testTo) {
+    await send(testTo, "TEST-TOKEN", all);
+    log(`試寄完成 → ${testTo}（五項主題全帶，未寫入寄送紀錄）`);
+    return { test: true };
+  }
+
+  const campaignId = `${DIGEST_KIND}-${date}`;
+  const camp = (await store.getCampaign(campaignId)) || null;
+  const meta = (await store.getMeta()) || {};
+  const lastSent = meta.digestLastSent || {};
+  const items = camp && Array.isArray(camp.items) && camp.items.length
+    ? camp.items
+    : all.filter((i) => i.date > String(lastSent[i.k] || ""));
+  log(`本輪內容：${items.length ? items.map((i) => `${i.label}（${i.date}）`).join("、") : "無新內容"}`);
+  if (!items.length) return { done: true, sent: 0, remain: 0, targets: 0, empty: true };
+
+  const targets = (await store.listByField("status", "confirmed"))
+    .map((r) => ({ r, own: digestItemsFor(r, items) })).filter((x) => x.own.length);
+  const already = new Set((camp && camp.sentTo) || []);
+  const queue = targets.filter((x) => !already.has(x.r.email));
+  log(`訂閱日報且有勾選到本輪主題：${targets.length} 人；已寄過 ${already.size} 人；本輪待寄 ${queue.length} 人`);
+
+  const batch = queue.slice(0, maxPerRun);
+  const sentNow = [], failures = [];
+  for (const { r, own } of batch) {
+    try { await send(r.email, r.token, own); sentNow.push(r.email); }
+    catch (e) { failures.push({ email: r.email, error: String(e.message || e).slice(0, 200) }); log(`  ✗ ${r.email}：${e.message}`); }
+    await sleep(SEND_INTERVAL_MS);
+  }
+
+  if (!dryRun) {
+    const sentTo = [...already, ...sentNow];
+    await store.setCampaign(campaignId, {
+      campaignId, kind: DIGEST_KIND, no: date, title: items.map((i) => i.label).join("、"), date,
+      cadenceKey: "day", items,
+      sentTo, sentCount: sentTo.length, targetCount: targets.length,
+      failures: failures.slice(0, 50),
+      startedAt: (camp && camp.startedAt) || now(),
+      updatedAt: now(),
+      finishedAt: sentTo.length >= targets.length ? now() : null,
+    });
+    // 這批內容已定案（寫進 campaign），之後的日期不再重複帶到
+    const next = { ...lastSent };
+    for (const i of items) if (i.date > String(next[i.k] || "")) next[i.k] = i.date;
+    await store.setMeta({ digestLastSent: next });
   }
   const remain = queue.length - batch.length;
   return { done: remain === 0, sent: sentNow.length, failed: failures.length, remain, targets: targets.length };

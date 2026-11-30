@@ -42,9 +42,33 @@
     c = c || {};
     return { day: !!c.day, week: !!c.week, month: !!c.month };
   };
-  API.cadenceLabel = function (c) {
+  /* 日報＝今日關注動態，可逐項選擇要收哪些主題（key 與 scripts/mail/template.mjs、firestore.rules 一致）。
+     舊訂閱沒有 daily 欄位 → 視為五項全收。 */
+  API.DAILY_TOPICS = [
+    { k: "prebrief", label: "台股盤前速報", desc: "開盤前的美股、夜盤與法人動向重點。" },
+    { k: "heatmap", label: "台股熱力圖 · 上市／上櫃", desc: "收盤後的大型股市值熱力圖與盤勢摘要。" },
+    { k: "radar", label: "台股選股雷達", desc: "技術面與基本面訊號的每日排行。" },
+    { k: "aurora", label: "艾倫極光日報", desc: "科技、旅行、攝影與音樂的每日精選速報。" },
+    { k: "pick", label: "每日來一股", desc: "每個交易日一檔個股的 12 面向健檢。" },
+  ];
+  API.normalizeDaily = function (d) {
+    var out = {}, legacy = !d || typeof d !== "object";
+    API.DAILY_TOPICS.forEach(function (t) { out[t.k] = legacy ? true : !!d[t.k]; });
+    return out;
+  };
+  API.anyDaily = function (d) {
+    var n = API.normalizeDaily(d);
+    return API.DAILY_TOPICS.some(function (t) { return n[t.k]; });
+  };
+  API.dailyLabel = function (d) {
+    var n = API.normalizeDaily(d);
+    var on = API.DAILY_TOPICS.filter(function (t) { return n[t.k]; });
+    if (on.length === API.DAILY_TOPICS.length) return "全部主題";
+    return on.map(function (t) { return t.label; }).join("、");
+  };
+  API.cadenceLabel = function (c, daily) {
     var n = API.normalizeCadence(c), out = [];
-    if (n.day) out.push("日報");
+    if (n.day) out.push("日報（" + API.dailyLabel(daily) + "）");
     if (n.week) out.push("週報");
     if (n.month) out.push("月報");
     return out.length ? out.join(" · ") : "（未選擇）";
@@ -85,15 +109,17 @@
     if (!API.validEmail(email)) throw new Error("EMAIL_INVALID");
     var cadence = API.normalizeCadence(opts.cadence);
     if (!cadence.day && !cadence.week && !cadence.month) throw new Error("CADENCE_EMPTY");
+    var daily = API.normalizeDaily(opts.daily);
+    if (cadence.day && !API.anyDaily(daily)) throw new Error("DAILY_EMPTY");
     var token = API.newToken();
     var ts = nowIso();
     await docRef(token).set({
       email: email, status: "pending", cadence: cadence, mailState: "need_confirm",
-      consent: true, source: String(opts.source || "web").slice(0, 40), locale: "zh-Hant",
+      daily: daily, consent: true, source: String(opts.source || "web").slice(0, 40), locale: "zh-Hant",
       createdAt: ts, updatedAt: ts,
     });
     API.rememberToken(token);
-    return { token: token, email: email, cadence: cadence };
+    return { token: token, email: email, cadence: cadence, daily: daily };
   };
 
   API.get = async function (token) {
@@ -117,13 +143,15 @@
     return await API.get(token);
   };
 
-  /** 調整節奏；全關等同退訂。 */
-  API.updateCadence = async function (token, cadence) {
+  /** 調整節奏與日報主題；全關等同退訂。日報主題全關＝不收日報。 */
+  API.updateCadence = async function (token, cadence, daily) {
     var cur = await API.get(token);
     if (!cur) throw new Error("NOT_FOUND");
     var n = API.normalizeCadence(cadence);
+    var d = API.normalizeDaily(daily || cur.daily);
+    if (n.day && !API.anyDaily(d)) n.day = false;
     if (!n.day && !n.week && !n.month) return await API.unsubscribe(token);
-    await docRef(token).update({ cadence: n, updatedAt: nowIso() });
+    await docRef(token).update({ cadence: n, daily: d, updatedAt: nowIso() });
     return await API.get(token);
   };
 

@@ -3,8 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   migrateLegacy, runTransactional, runIssue, selectIssue, targetsFor, RESEND_COOLDOWN_MS,
+  runDigest, focusItems, digestItemsFor, normalizeDaily, DAILY_TOPICS,
 } from "./core.mjs";
-import { shell, confirmMail, issueMail, renderText, bgFallback, C } from "./template.mjs";
+import { shell, confirmMail, welcomeMail, issueMail, digestMail, cadenceLabel, renderText, bgFallback, C } from "./template.mjs";
 
 /* ---------- 假 store / mailer ---------- */
 function makeStore(subs = {}, issues = [], campaigns = {}) {
@@ -20,6 +21,9 @@ function makeStore(subs = {}, issues = [], campaigns = {}) {
     async listIssuesByKind(kind) { return issues.filter((i) => i.kind === kind); },
     async getCampaign(id) { return campaigns[id] || null; },
     async setCampaign(id, d) { campaigns[id] = { ...(campaigns[id] || {}), ...d }; },
+    meta: {},
+    async getMeta() { return this.meta; },
+    async setMeta(p) { this.meta = { ...this.meta, ...p }; },
   };
 }
 function makeMailer({ failFor = [] } = {}) {
@@ -300,4 +304,96 @@ test("YouTube 區塊：縮圖連到影片＋實色按鈕；無效網址略過；
   assert.ok(!/rgba\(/.test(m.html));
   assert.ok(m.text.includes("▶ EP01 <冰島>：https://www.youtube.com/watch?v=dQw4w9WgXcQ"));
   assert.equal((m.html.match(/<table/g) || []).length, (m.html.match(/<\/table>/g) || []).length);
+});
+
+/* ===================== 日報主題（今日關注動態） ===================== */
+const SITE_URL = "https://allenchen1113official.github.io/AllenI3Aurora/";
+const focusFixture = (dates = {}) => ({ items: [
+  { title: "台股盤前速報", summary: "盤前摘要", meta: `${dates.prebrief || "2026.11.30"} · 盤前速報`, link: SITE_URL + "prebrief.html" },
+  { title: "台股熱力圖 · 上市／上櫃", summary: "熱力圖摘要", meta: `${dates.heatmap || "2026.11.30"} · 市值熱力圖`, link: SITE_URL + "heatmap.html" },
+  { title: "台股選股雷達", summary: "雷達摘要", meta: `${dates.radar || "2026.11.27"} · 訊號雷達（最新）`, link: SITE_URL + "stockradar.html" },
+  { title: "每日來一股｜日月光投控 3711", summary: "健檢摘要", meta: `${dates.pick || "2026.11.27"} · 12 面向健檢（最新）`, link: SITE_URL + "dailypick.html" },
+  { title: "艾倫極光日報", summary: "日報摘要", meta: `${dates.aurora || "2026.11.30"} · 每日速報`, link: SITE_URL + "daily.html" },
+  { title: "不認得的卡片", meta: "2026.11.30", link: SITE_URL + "other.html" },
+] });
+const DSUBS = () => ({
+  all:    { email: "all@x.io",    status: "confirmed", cadence: { day: true } },                                  // 舊訂閱：沒有 daily ＝全收
+  two:    { email: "two@x.io",    status: "confirmed", cadence: { day: true, week: true }, daily: { prebrief: true, pick: true } },
+  radar:  { email: "radar@x.io",  status: "confirmed", cadence: { day: true }, daily: { radar: true } },
+  week:   { email: "week@x.io",   status: "confirmed", cadence: { week: true }, daily: { prebrief: true } },      // 沒訂日報
+  pend:   { email: "pend@x.io",   status: "pending",   cadence: { day: true } },
+});
+
+test("日報主題五項齊全，且舊訂閱（無 daily）視為全收", () => {
+  assert.deepEqual(DAILY_TOPICS.map((t) => t.label), ["台股盤前速報", "台股熱力圖 · 上市／上櫃", "台股選股雷達", "艾倫極光日報", "每日來一股"]);
+  assert.ok(Object.values(normalizeDaily(undefined)).every(Boolean));
+  assert.deepEqual(normalizeDaily({ radar: true }), { prebrief: false, heatmap: false, radar: true, aurora: false, pick: false });
+});
+
+test("focus.json 依連結對應到主題，依固定順序，不認得的卡片略過", () => {
+  const items = focusItems(focusFixture());
+  assert.deepEqual(items.map((i) => i.k), ["prebrief", "heatmap", "radar", "aurora", "pick"]);
+  assert.equal(items[2].date, "2026.11.27");
+});
+
+test("讀者只收到自己勾選的主題；沒訂日報或未確認者不收", () => {
+  const items = focusItems(focusFixture()); const s = DSUBS();
+  assert.deepEqual(digestItemsFor(s.two, items).map((i) => i.k), ["prebrief", "pick"]);
+  assert.equal(digestItemsFor(s.all, items).length, 5);
+  assert.equal(digestItemsFor(s.week, items).length, 0);
+  assert.equal(digestItemsFor(s.pend, items).length, 0);
+});
+
+test("今日關注動態：各人內容不同、帶各自退訂連結、寫入寄送紀錄與各主題進度", async () => {
+  const store = makeStore(DSUBS()); const mailer = makeMailer();
+  const r = await runDigest({ store, mailer, focus: focusFixture(), date: "20261130" });
+  assert.equal(r.sent, 3); assert.equal(r.done, true);
+  const by = Object.fromEntries(mailer.sent.map((m) => [m.to, m]));
+  assert.deepEqual(Object.keys(by).sort(), ["all@x.io", "radar@x.io", "two@x.io"]);
+  assert.match(by["two@x.io"].html, /台股盤前速報/); assert.match(by["two@x.io"].html, /每日來一股/);
+  assert.doesNotMatch(by["two@x.io"].html, /熱力圖摘要|雷達摘要|日報摘要/);
+  assert.match(by["radar@x.io"].text, /雷達摘要/); assert.doesNotMatch(by["radar@x.io"].text, /盤前摘要/);
+  assert.ok(by["two@x.io"].headers["List-Unsubscribe"].includes("t=two"));
+  assert.match(by["all@x.io"].subject, /^今日關注動態 11\/30｜/);
+  const camp = store.campaigns["今日關注-20261130"];
+  assert.equal(camp.sentCount, 3); assert.equal(camp.targetCount, 3); assert.ok(camp.finishedAt);
+  assert.equal(store.meta.digestLastSent.radar, "2026.11.27");
+});
+
+test("今日關注動態：同日重跑不重複；隔天只帶有更新的主題，沒勾到的人不寄", async () => {
+  const store = makeStore(DSUBS()); const mailer = makeMailer();
+  await runDigest({ store, mailer, focus: focusFixture(), date: "20261130" });
+  const n = mailer.sent.length;
+  const again = await runDigest({ store, mailer, focus: focusFixture({ prebrief: "2026.12.01" }), date: "20261130" });
+  assert.equal(mailer.sent.length, n); assert.equal(again.sent, 0);   // 同日沿用已定案的那批內容
+  const next = await runDigest({ store, mailer, focus: focusFixture({ prebrief: "2026.12.01" }), date: "20261201" });
+  assert.equal(next.sent, 2);                                          // all、two 有勾盤前速報；radar 沒有
+  const last = mailer.sent.slice(n);
+  assert.ok(last.every((m) => /盤前摘要/.test(m.text) && !/雷達摘要|健檢摘要/.test(m.text)));
+  const none = await runDigest({ store, mailer, focus: focusFixture({ prebrief: "2026.12.01" }), date: "20261202" });
+  assert.equal(none.empty, true); assert.equal(mailer.sent.length, n + 2);
+});
+
+test("今日關注動態：dry-run 與試寄都不寫寄送紀錄；分批續寄不重複", async () => {
+  const store = makeStore(DSUBS()); const mailer = makeMailer();
+  await runDigest({ store, mailer, focus: focusFixture(), date: "20261130", dryRun: true });
+  await runDigest({ store, mailer, focus: focusFixture(), date: "20261130", testTo: "me@x.io" });
+  assert.equal(Object.keys(store.campaigns).length, 0); assert.deepEqual(store.meta, {});
+  assert.equal(mailer.sent.length, 1); assert.equal(mailer.sent[0].to, "me@x.io");
+  const a = await runDigest({ store, mailer, focus: focusFixture(), date: "20261130", maxPerRun: 2 });
+  assert.equal(a.sent, 2); assert.equal(a.remain, 1);
+  const b = await runDigest({ store, mailer, focus: focusFixture(), date: "20261130", maxPerRun: 2 });
+  assert.equal(b.sent, 1); assert.equal(b.done, true);
+  assert.equal(new Set(mailer.sent.slice(1).map((m) => m.to)).size, 3);
+});
+
+test("確認信／歡迎信寫出日報勾選的主題；摘要信不含未跳脫內容", () => {
+  const rec = { token: "t", email: "a@x.io", cadence: { day: true, week: true }, daily: { prebrief: true, pick: true } };
+  assert.equal(cadenceLabel(rec.cadence, rec.daily), "日報（台股盤前速報、每日來一股）、週報");
+  assert.equal(cadenceLabel({ day: true }, undefined), "日報（全部主題）");
+  assert.match(confirmMail(rec).html, /日報（台股盤前速報、每日來一股）/);
+  assert.match(welcomeMail(rec).text, /日報（台股盤前速報、每日來一股）/);
+  const m = digestMail([{ k: "pick", label: "每日來一股", title: "<b>x</b>", summary: "a & b", link: SITE_URL + "dailypick.html", date: "2026.11.30" }], "t", "20261130");
+  assert.doesNotMatch(m.html, /<b>x<\/b>/); assert.match(m.html, /a &amp; b/);
+  assert.doesNotMatch(m.html, /rgba\(|var\(--/);
 });

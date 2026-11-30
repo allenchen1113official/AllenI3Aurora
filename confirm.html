@@ -57,7 +57,7 @@
   API.confirm(token).then(function (rec) {
     API.rememberToken(token);
     render("✅", "insight", "訂閱已啟用 🎉",
-      '<span class="sc-mail">' + rec.email + '</span><br>之後將依你選擇的節奏（' + API.cadenceLabel(rec.cadence) + '）送達信箱。歡迎信馬上就到。',
+      '<span class="sc-mail">' + rec.email + '</span><br>之後將依你選擇的節奏（' + API.cadenceLabel(rec.cadence, rec.daily) + '）送達信箱。歡迎信馬上就到。',
       '<a class="sc-btn" href="/AllenI3Aurora/">前往艾倫報報</a><br>' +
       '<a class="sc-link" href="' + API.manageUrl(token) + '">管理我的訂閱設定</a><br>' +
       '<a class="sc-link" href="/AllenI3Aurora/privacy.html">個人資料告知暨隱私權政策</a>');

@@ -44,6 +44,12 @@
   .mg-note a { color: var(--text-3); }
   .mg-toast { color: var(--insight); font-size: 13px; font-weight: 600; }
   .mg-err { color: var(--danger); font-size: 13px; font-weight: 600; }
+  .mg-topics { margin: 12px 0 0; padding: 0 0 14px; border-bottom: 1px solid var(--border-subtle); display: grid; gap: 6px; }
+  .mg-topics-h { color: var(--text-2); font-size: 12.5px; font-weight: 700; }
+  .mg-topic { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border: 1px solid var(--border-subtle); border-radius: 10px; cursor: pointer; }
+  .mg-topic input { width: 17px; height: 17px; margin-top: 2px; flex: none; accent-color: var(--illumination); cursor: pointer; }
+  .mg-topic b { display: block; color: var(--text-1); font-size: 13.5px; }
+  .mg-topic span span { display: block; color: var(--text-3); font-size: 12.5px; line-height: 1.5; }
   .mg-tag { display: inline-block; padding: 3px 10px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; }
 </style>
 </head>
@@ -60,7 +66,7 @@
   if (!token && API.savedToken) token = API.savedToken();
 
   var CADENCES = [
-    { k: "day",   name: "日報 · 早晨速報", desc: "三則你今天該知道的事，兩分鐘讀完。每日 07:00。" },
+    { k: "day",   name: "日報 · 今日關注動態", desc: "盤前速報、熱力圖、選股雷達、極光日報、每日來一股，只收你勾選的主題。" },
     { k: "week",  name: "週報 · 深度彙整", desc: "一週脈絡的收斂，旗艦內容。每週一 09:00。" },
     { k: "month", name: "月報 · 沉澱回顧", desc: "成長回顧與下月計畫，附年輪新刻度。每月 1 號。" },
   ];
@@ -72,7 +78,15 @@
     "為了保護 Email，偏好中心只能透過信件裡的連結進入。請打開任何一封艾倫報報，點最下方的「管理訂閱」。弄丟了所有信？在首頁重新訂閱一次，我們會把管理連結寄給你。",
     '<a class="mg-btn" href="/AllenI3Aurora/">回到首頁</a>');
 
-  var rec = null, draft = { day: false, week: false, month: false };
+  var TOPICS = API.DAILY_TOPICS || [];
+  var rec = null, draft = { day: false, week: false, month: false }, topics = {};
+  function topicsHtml() {
+    if (!draft.day) return "";
+    return '<div class="mg-topics"><div class="mg-topics-h">日報想收哪些主題？</div>' + TOPICS.map(function (t) {
+      return '<label class="mg-topic"><input type="checkbox" data-t="' + t.k + '"' + (topics[t.k] ? " checked" : "") + '>' +
+        '<span><b>' + t.label + '</b><span>' + t.desc + '</span></span></label>';
+    }).join("") + '</div>';
+  }
   function statusTag(s) {
     var map = { confirmed: ["已訂閱", "insight"], pending: ["待確認", "warning"], unsubscribed: ["已退訂", ""], duplicate: ["重複訂閱", "warning"] };
     var m = map[s] || ["未知", ""];
@@ -91,7 +105,8 @@
           '<div class="mg-acts"><button class="mg-btn primary" id="mg-resub">重新訂閱</button><a class="mg-btn" href="/AllenI3Aurora/">回到首頁</a></div>'
         : '<div class="mg-card">' + CADENCES.map(function (c) {
             return '<div class="mg-row"><div style="flex:1;min-width:0;"><div class="mg-name">' + c.name + '</div><div class="mg-desc">' + c.desc + '</div></div>' +
-              '<div class="mg-sw" role="switch" data-k="' + c.k + '" aria-checked="' + (draft[c.k] ? "true" : "false") + '"></div></div>';
+              '<div class="mg-sw" role="switch" data-k="' + c.k + '" aria-checked="' + (draft[c.k] ? "true" : "false") + '"></div></div>' +
+              (c.k === "day" ? topicsHtml() : "");
           }).join("") + '</div>' +
           '<div class="mg-acts"><button class="mg-btn primary" id="mg-save">儲存變更</button><button class="mg-btn danger" id="mg-unsub">全部退訂</button>' +
           (msg ? '<span class="' + (isErr ? "mg-err" : "mg-toast") + '">' + msg + '</span>' : "") + '</div>') +
@@ -102,16 +117,24 @@
     Array.prototype.forEach.call(root.querySelectorAll(".mg-sw"), function (sw) {
       sw.addEventListener("click", function () {
         var k = sw.getAttribute("data-k"); draft[k] = !draft[k];
+        if (k === "day") {            // 開關日報時要顯示／收起主題清單；重新開啟且全空時預設全選
+          if (draft.day && !API.anyDaily(topics)) topics = API.normalizeDaily(null);
+          return render("", false);
+        }
         sw.setAttribute("aria-checked", draft[k] ? "true" : "false");
       });
     });
+    Array.prototype.forEach.call(root.querySelectorAll(".mg-topic input"), function (cb) {
+      cb.addEventListener("change", function () { topics[cb.getAttribute("data-t")] = cb.checked; });
+    });
     var save = document.getElementById("mg-save");
     if (save) save.addEventListener("click", function () {
+      if (draft.day && !API.anyDaily(topics)) { render("日報請至少勾選一個主題，或關掉日報。", true); return; }
       save.disabled = true;
       var none = !draft.day && !draft.week && !draft.month;
       if (none && !window.confirm("三個節奏都關掉等同退訂，確定嗎？")) { save.disabled = false; return; }
-      API.updateCadence(token, draft).then(function (r) {
-        rec = r; draft = API.normalizeCadence(r.cadence); render(none ? "已為你退訂。" : "已儲存 ✓", false);
+      API.updateCadence(token, draft, topics).then(function (r) {
+        rec = r; draft = API.normalizeCadence(r.cadence); topics = API.normalizeDaily(r.daily); render(none ? "已為你退訂。" : "已儲存 ✓", false);
       }).catch(function (e) { save.disabled = false; render("儲存失敗，請稍後再試。", true); console.warn(e); });
     });
     var unsub = document.getElementById("mg-unsub");
@@ -124,14 +147,14 @@
     var resub = document.getElementById("mg-resub");
     if (resub) resub.addEventListener("click", function () {
       resub.disabled = true;
-      API.resubscribe(token, rec.cadence).then(function (r) { rec = r; draft = API.normalizeCadence(r.cadence); render("歡迎回來 ✓", false); })
+      API.resubscribe(token, rec.cadence).then(function (r) { rec = r; draft = API.normalizeCadence(r.cadence); topics = API.normalizeDaily(r.daily); render("歡迎回來 ✓", false); })
         .catch(function (e) { resub.disabled = false; console.warn(e); });
     });
   }
 
   API.get(token).then(function (r) {
     if (!r) return simple("找不到這筆訂閱", "連結可能已失效，或該筆訂閱已被移除。你可以重新訂閱一次。", '<a class="mg-btn primary" href="/AllenI3Aurora/">重新訂閱</a>');
-    rec = r; draft = API.normalizeCadence(r.cadence); API.rememberToken(token); render("", false);
+    rec = r; draft = API.normalizeCadence(r.cadence); topics = API.normalizeDaily(r.daily); API.rememberToken(token); render("", false);
   }).catch(function (e) { console.warn("[aurora] manage load failed:", e); simple("暫時無法載入", "系統忙碌中，請稍後重新整理。"); });
 })();
 </script>
