@@ -93,7 +93,7 @@ export function latestHistory(history = []) {
   for (const h of Array.isArray(history) ? history : history.items || []) {
     const code = String(h.code || "").trim();
     if (!COMMON.test(code) || !/^\d{4}-\d{2}-\d{2}$/.test(h.date || "")) continue;
-    if (!m.has(code) || m.get(code).date < h.date) m.set(code, h);
+    if (!m.has(code) || m.get(code).date <= h.date) m.set(code, h);   // 同日重跑以後面（較晚追加）的一筆為準
   }
   return m;
 }

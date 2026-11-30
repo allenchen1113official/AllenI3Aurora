@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { parseFbCaption, buildLatest, focusItem, insertFocus, pickCards, lightTone, mdWeek, summaryOf, PAGE_URL } from "./latest-core.mjs";
+import { pkgYmd, parseFbCaption, buildLatest, focusItem, insertFocus, pickCards, lightTone, mdWeek, summaryOf, PAGE_URL } from "./latest-core.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -152,4 +152,27 @@ test("update-latest.mjs：實跑（無 content 分支）寫 latest.json 並同�
   const before = readFileSync(join(dir, "data/dailypick/latest.json"), "utf8");
   assert.match(run(), /無變動/);                                                              // 內容相同不重寫
   assert.equal(readFileSync(join(dir, "data/dailypick/latest.json"), "utf8"), before);
+});
+
+test("同一基準日多檔（假日加跑／補推）：最新＝產出資料夾最晚的一檔，圖卡依 folder 找送審包", () => {
+  const hist = [
+    { date: "2026-11-27", code: "2308", name: "台達電", score: 57.5, light: "黃燈", rating: "中性", action: "觀察", folder: "daily_pick/20261127" },
+    { date: "2026-11-27", code: "2881", name: "富邦金", score: 61.5, light: "黃燈", rating: "中性", action: "觀察", folder: "daily_pick/20261128" },
+    { date: "2026-11-27", code: "3711", name: "日月光投控", score: 60.5, light: "黃燈", rating: "中性", action: "觀察", folder: "daily_pick/20261129" },
+  ];
+  const d29 = "content/dailypick/20261129/", d28 = "content/dailypick/20261128/";
+  const tree = [...TREE, d29 + "fb.txt", d29 + "3711_FB_1200x630_20261129.png", d29 + "_publish/3711_FB_1200x630_20261129.jpg", d28 + "2881_FB_1200x630_20261128.png"];
+  const files = { ...FILES, [d29 + "fb.txt"]: FB.replace(/台達電/g, "日月光投控").replace(/2308/g, "3711") };
+  const out = buildLatest({ history: hist, tree, readText: (p) => files[p] || "" });
+  assert.equal(out.latest.code, "3711");
+  assert.equal(out.latest.date, "2026-11-27");          // 資料基準日不變
+  assert.match(out.latest.cards[0].url, /20261129\/_publish\/3711_FB_1200x630_20261129\.jpg$/);
+  assert.equal(out.latest.dims.length > 0, true);
+  assert.deepEqual(out.history.map((r) => r.code), ["3711", "2881", "2308"]);
+  assert.match(out.history[1].cover, /20261128\/2881_FB/);
+  assert.match(out.history[2].cover, /20261127\/_publish\/2308_FB/);
+  assert.equal(pkgYmd({ date: "2026-11-27" }), "20261127");   // 沒有 folder 退回基準日
+  // 沒有 folder、同日兩筆 → 後追加者為新
+  const o2 = buildLatest({ history: [{ date: "2026-11-27", code: "1111", score: 1 }, { date: "2026-11-27", code: "2222", score: 2 }] });
+  assert.equal(o2.latest.code, "2222");
 });

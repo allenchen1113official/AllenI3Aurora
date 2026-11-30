@@ -89,7 +89,7 @@ function DailyPickPanel() {
   }, [items, flt, mkt, kw, draft.pin]);
   useEffect(() => { setPage(0); }, [flt, mkt, kw]);
   const c = (q && q.counts) || {};
-  const done = useMemo(() => items.filter((x) => x.status === "done").sort((a, b) => (b.analyzedAt || "").localeCompare(a.analyzedAt || "")), [items]);
+  const done = useMemo(() => items.filter((x) => x.status === "done").sort((a, b) => (b.analyzedAt || "").localeCompare(a.analyzedAt || "") || (b.folder || "").localeCompare(a.folder || "")), [items]);   // 同一基準日多檔時依產出資料夾日期
   const fresh = useMemo(() => items.filter((x) => x.isNew).sort((a, b) => (b.addedAt || "").localeCompare(a.addedAt || "") || a.rank - b.rank), [items]);
   // 預覽：套用尚未重排的指定順序後的下一檔
   const nextPreview = useMemo(() => {
