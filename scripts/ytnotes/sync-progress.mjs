@@ -67,6 +67,7 @@ export function slimProgress(raw, { driveModified = "", syncedAt = new Date().to
     counts,
     failures: (Array.isArray(p.failures) ? p.failures : []).slice(-10).map((f) => ({ at: str(f && f.at, 20), id: vid(f && f.id), url: https(f && f.url), error: str(f && f.error, 300) })),
     log: (Array.isArray(p.log) ? p.log : []).slice(-12).map((l) => str(l, 300)),
+    removalsAt: when(p.removalsAt), // 後台「刪除」已套用到哪一筆（面板據此判斷哪些還在等 Mac mini 清除）
   };
 }
 

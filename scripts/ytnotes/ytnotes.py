@@ -60,6 +60,8 @@ CFG = {
     "channels_url": "https://firestore.googleapis.com/v1/projects/alleni3aurora/databases/(default)/documents/aurora_ytnotes/channels",
     # 後台「YouTube 頻道 → 筆記影片」指定要做筆記的單支影片（Firestore aurora_ytnotes/videos，公開讀）；設 "" 停用
     "videos_url": "https://firestore.googleapis.com/v1/projects/alleni3aurora/databases/(default)/documents/aurora_ytnotes/videos",
+    # PilotOne「YouTube 轉錄 → 影片清單」按刪除的影片（Firestore aurora_ytnotes/removals，公開讀）；設 "" 停用
+    "removals_url": "https://firestore.googleapis.com/v1/projects/alleni3aurora/databases/(default)/documents/aurora_ytnotes/removals",
     # 常聽 Podcast 重點筆記：2026-11-24 起改由 GitHub Actions（podnotes.yml）在雲端處理，Mac mini 預設不掃 Podcast。
     # 要改回本機處理才填網站 feeds.json：https://allenchen1113official.github.io/AllenI3Aurora/scripts/podcast/feeds.json
     "podcast_feeds_url": "",
@@ -196,7 +198,7 @@ def build_progress(now=None, done_days=14, done_max=20, log_lines=12):
             it.pop("error", None)
             items.append(it); seen.add(k)
     if INBOX.exists():
-        live = [d for d in INBOX.iterdir() if d.is_dir() and d.name not in ("_done",) and not d.name.startswith(".")]
+        live = [d for d in INBOX.iterdir() if d.is_dir() and d.name not in ("_done", "_removed") and not d.name.startswith(".")]
         for d in sorted(live, key=lambda x: x.name):
             if d.name not in seen and (d / "status.json").exists():
                 items.append(_item(d)); seen.add(d.name)
@@ -244,6 +246,7 @@ def build_progress(now=None, done_days=14, done_max=20, log_lines=12):
         "version": 1, "updatedAt": _iso(now), "host": os.uname().nodename if hasattr(os, "uname") else "",
         "engine": {**RUN, "batchMax": CFG.get("batch_max"), "intervalSec": 900},
         "current": cur, "queue": queue, "items": items[:80], "failures": failures[-10:], "log": logs,
+        "removalsAt": max([str(v) for v in _read_json(REMOVALS_STATE()).values()] or [""]),   # 後台刪除已套用到哪一筆（面板據此判斷「等待清除」）
     }
 
 def _lock_busy():
@@ -387,6 +390,79 @@ def sync_remote_videos():
         log(f"後台筆記影片：排入 {len(added)} 支、撤回 {len(removed)} 支，佇列共 {len(q)} 支")
     if st != state:
         VIDEOS_STATE().write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+
+# ───────────────────────── 後台刪除影片 ─────────────────────────
+REMOVALS_STATE = lambda: ENGINE / "removals.applied.json"   # {ID: 已套用的那次刪除時間 at}
+REMOVAL_ID = re.compile(r"^[A-Za-z0-9_-]{5,40}$")
+REMOVAL_KEEP = ("_done", "_removed", "_engine", "_inbox")
+
+def parse_remote_removals(doc):
+    """aurora_ytnotes/removals 文件（REST JSON）→ [{id, at}]（同一 ID 取最後一筆；不合法的 ID 略過）
+    ID 只接受英數、底線、連字號（不含 / 與 .），所以不可能指到收件匣以外的路徑"""
+    items = _fs_value({"mapValue": {"fields": (doc or {}).get("fields") or {}}}).get("items") or []
+    out = {}
+    for it in items:
+        k = str(it.get("id") or "") if isinstance(it, dict) else ""
+        if REMOVAL_ID.match(k) and k not in REMOVAL_KEEP:
+            out[k] = {"id": k, "at": str(it.get("at") or "")}
+    return list(out.values())
+
+def apply_removals(remote, state, busy_id=None):
+    """把後台按刪除的影片從佇列與收件匣移除 → (新紀錄, 這次處理的ID)
+    - 佇列裡同一支影片的網址全部拿掉
+    - 收件匣資料夾（_inbox/<ID>、_inbox/_done/<ID>，Podcast 收件匣同理）搬到 _removed/（不直接刪除，誤刪可搬回）
+    - 同一次刪除（at 相同）只套用一次：之後在後台重新加入同一支影片不會又被刪掉
+    - 正在處理中的那一支、或搬移失敗的，本輪不記錄，下一輪再試"""
+    st = {r["id"]: state[r["id"]] for r in remote if r["id"] in state}     # 後台已清掉的舊紀錄一併丟棄
+    todo = [r for r in remote if state.get(r["id"]) != r["at"] and r["id"] != busy_id]
+    if not todo:
+        return st, []
+    ids = {r["id"] for r in todo}
+    q = read_queue()
+    q2 = [u for u in q if video_key(u) not in ids]
+    if q2 != q:
+        write_queue(q2)
+    done = []
+    for r in todo:
+        k, ok = r["id"], True
+        for base in (INBOX, podinbox()):
+            for src in (base / k, base / "_done" / k):
+                if not src.is_dir():
+                    continue
+                try:
+                    dest = base / "_removed" / k
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    n = 1
+                    while dest.exists():              # 同一支先前刪過：加流水號，不覆蓋
+                        n += 1; dest = base / "_removed" / f"{k}.{n}"
+                    shutil.move(str(src), str(dest))
+                except OSError as e:
+                    ok = False
+                    log("刪除影片搬移失敗，下一輪再試：", k, e)
+        if ok:
+            st[k] = r["at"]; done.append(k)
+    return st, done
+
+def sync_remote_removals():
+    """每次 run 開頭（併入後台筆記影片之後）：讀後台「刪除」清單並套用。讀取失敗就維持現狀。"""
+    url = CFG.get("removals_url") or ""
+    if not url:
+        return
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "application/json"}), timeout=20) as r:
+            remote = parse_remote_removals(json.loads(r.read().decode("utf-8")))
+    except urllib.error.HTTPError as e:
+        if e.code != 404:                     # 404＝後台還沒刪過任何影片
+            log("讀取後台刪除清單失敗，本輪略過：", e)
+        return
+    except Exception as e:
+        log("讀取後台刪除清單失敗，本輪略過：", e); return
+    state = _read_json(REMOVALS_STATE())
+    st, done = apply_removals(remote, state, busy_id=CUR.get("id"))
+    if done:
+        log(f"後台刪除影片：{len(done)} 支已從佇列／收件匣移除（資料夾搬到 _inbox/_removed/）：", " ".join(done))
+    if st != state:
+        REMOVALS_STATE().write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
 # ───────────────────────── 頻道掃描 ─────────────────────────
 def channel_key(url):
@@ -973,6 +1049,7 @@ def _run_batch():
     if now_tpe().hour >= int(CFG["scan_hour"]) and last != now_tpe().strftime("%Y%m%d"):
         cmd_scan()
     sync_remote_videos()
+    sync_remote_removals()
     write_progress()
     q = read_queue()
     done = 0
@@ -1017,7 +1094,7 @@ def main():
     if a[0] == "add": cmd_add(a[1:])
     elif a[0] == "run": cmd_run()
     elif a[0] == "scan": cmd_scan()
-    elif a[0] == "videos": sync_remote_videos(); cmd_status()
+    elif a[0] == "videos": sync_remote_videos(); sync_remote_removals(); cmd_status()
     elif a[0] == "draft": [draft(u, force="--force" in a) for u in a[1:] if not u.startswith("--")]
     elif a[0] == "status": cmd_status()
     elif a[0] == "podscan": cmd_podscan(force=True); print(json.dumps(read_podq(), ensure_ascii=False, indent=1))

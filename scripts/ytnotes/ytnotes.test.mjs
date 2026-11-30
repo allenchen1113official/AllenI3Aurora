@@ -48,7 +48,7 @@ test("筆記影片：規則只多開 videos 一份文件（上限 100）、後�
   const py = readFileSync(join(ROOT, "scripts/ytnotes/ytnotes.py"), "utf8");
   const block = rules.match(/match \/aurora_ytnotes\/\{doc\} \{([\s\S]*?)\n    \}/)[1];
   const writes = block.split("allow write:").slice(1);
-  assert.equal(writes.length, 2, "只有 channels 與 videos 兩條寫入規則");
+  assert.equal(writes.length, 3, "只有 channels、videos、removals 三條寫入規則");
   const v = writes.find((w) => /doc == 'videos'/.test(w));
   assert.match(v, /isOwner\(\) && doc == 'videos'/);
   assert.deepEqual([...v.match(/hasOnly\(\[([^\]]+)\]\)/)[1].matchAll(/'(\w+)'/g)].map((m) => m[1]).sort(), ["items", "updatedAt"]);
@@ -60,6 +60,25 @@ test("筆記影片：規則只多開 videos 一份文件（上限 100）、後�
   assert.match(panel, /\(\?:v=\|youtu\\\.be\\\/\|shorts\\\/\|live\\\/\|embed\\\/\)\(\[A-Za-z0-9_-\]\{11\}\)/);
   assert.match(py, /\(\?:v=\|youtu\\\.be\/\|shorts\/\|live\/\|embed\/\)\(\[A-Za-z0-9_-\]\{11\}\)/);
   assert.match(py, /def _run_batch\(\):[\s\S]*?sync_remote_videos\(\)[\s\S]*?q = read_queue\(\)/);
+});
+
+test("影片清單刪除：規則只開 removals（上限 200）、面板寫入欄位與引擎讀取網址、ID 規則一致", () => {
+  const rules = readFileSync(join(ROOT, "firebase/firestore.rules"), "utf8");
+  const hub = readFileSync(join(ROOT, "admin/content-hub.jsx"), "utf8");
+  const py = readFileSync(join(ROOT, "scripts/ytnotes/ytnotes.py"), "utf8");
+  const sync = readFileSync(join(ROOT, "scripts/ytnotes/sync-progress.mjs"), "utf8");
+  const block = rules.match(/match \/aurora_ytnotes\/\{doc\} \{([\s\S]*?)\n    \}/)[1];
+  const r = block.split("allow write:").slice(1).find((w) => /doc == 'removals'/.test(w));
+  assert.match(r, /isOwner\(\) && doc == 'removals'/);
+  assert.deepEqual([...r.match(/hasOnly\(\[([^\]]+)\]\)/)[1].matchAll(/'(\w+)'/g)].map((m) => m[1]).sort(), ["items", "updatedAt"]);
+  assert.equal(Number(r.match(/items\.size\(\) <= (\d+)/)[1]), Number(hub.match(/YTP_RM_MAX = (\d+)/)[1]));
+  assert.match(hub, /const YTP_RM_DOC = "aurora_ytnotes\/removals"/);
+  assert.match(hub, /db\.doc\(YTP_RM_DOC\)\.set\(\{ items: ytpMergeRm\(prev, ids, at\), updatedAt: at \}\)/);
+  assert.match(py, /"removals_url": "https:\/\/firestore\.googleapis\.com\/v1\/projects\/alleni3aurora\/databases\/\(default\)\/documents\/aurora_ytnotes\/removals"/);
+  // ID 規則：面板、引擎、進度同步三處相同（不含 / 與 .，不可能指到收件匣以外）
+  for (const src of [hub, py, sync]) assert.ok(src.includes("^[A-Za-z0-9_-]{5,40}$"));
+  assert.match(py, /def _run_batch\(\):[\s\S]*?sync_remote_videos\(\)\s+sync_remote_removals\(\)[\s\S]*?q = read_queue\(\)/);
+  assert.match(sync, /removalsAt: when\(p\.removalsAt\)/);
 });
 
 /* ---------- 社群圖卡：送審包圖卡 → assets/ytnotes/ → cards 欄位 ---------- */
