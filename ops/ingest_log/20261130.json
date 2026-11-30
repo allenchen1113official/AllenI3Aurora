@@ -102,6 +102,46 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261130_20261130",
+      "topic": "pn-caijing-20261130",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-yutinghao-20261130_20261130",
+      "topic": "pn-yutinghao-20261130",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-zhaohua-20261130_20261130",
       "topic": "pn-zhaohua-20261130",
       "queueState": "draft",
@@ -166,6 +206,34 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261130_20261130",
+      "topic": "pn-caijing-20261130",
+      "date": "20261130",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-11-30T20:22:31+08:00",
+      "title": "本週台股2大關鍵：週五非農與12/10 FOMC怎麼看？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-yutinghao-20261130_20261130",
+      "topic": "pn-yutinghao-20261130",
+      "date": "20261130",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-11-30T20:28:30+08:00",
+      "title": "VIX單週崩30%、台韓國家隊護盤：3個訊號看低點浮現了嗎",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-zhaohua-20261130_20261130",
       "topic": "pn-zhaohua-20261130",
       "date": "20261130",
@@ -208,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-30T12:06:07.220Z"
+  "generatedAt": "2026-11-30T12:33:03.365Z"
 }
