@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-30T14:35:33.897Z",
-  "date": "2026.11.30",
+  "updatedAt": "2026-11-30T23:28:57.930Z",
+  "date": "2026.12.01",
   "channel": {
     "id": "UCLQxI5QCojPHFPYpIzr41tQ",
     "title": "allenchen1113.official",
@@ -64,6 +64,12 @@
     },
     {
       "date": "2026-11-30",
+      "subscribers": 0,
+      "views": 0,
+      "videos": 0
+    },
+    {
+      "date": "2026-12-01",
       "subscribers": 0,
       "views": 0,
       "videos": 0
