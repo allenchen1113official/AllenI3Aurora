@@ -4,20 +4,20 @@
     {
       "id": "cs_tsm-prebrief_20261130",
       "topic": "tsm-prebrief",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122112993087524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgWEas_mJmH/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgWEbeMmHCD",
         "error": null
       }
     }
@@ -38,5 +38,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-29T22:59:05.588Z"
+  "generatedAt": "2026-11-30T00:06:05.390Z"
 }
