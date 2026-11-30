@@ -104,7 +104,7 @@
     {
       "id": "cs_stockradar_20261130",
       "topic": "stockradar",
-      "queueState": "rejected",
+      "queueState": "draft",
       "fb": {
         "state": "draft",
         "url": null,
@@ -144,40 +144,40 @@
     {
       "id": "cs_pn-yutinghao-20261130_20261130",
       "topic": "pn-yutinghao-20261130",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113228293524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgXu7kYoCC4/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgXu8lqoNjp",
         "error": null
       }
     },
     {
       "id": "cs_pn-zhaohua-20261130_20261130",
       "topic": "pn-zhaohua-20261130",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113228413524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgXu9odoK1Q/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgXu-EkoAux",
         "error": null
       }
     }
@@ -273,7 +273,7 @@
       "date": "20261130",
       "status": "created",
       "auto": false,
-      "producedAt": "2026-11-30T23:05:47+08:00",
+      "producedAt": "2026-11-30T23:55:00+08:00",
       "title": "今日關注動態｜台股選股雷達 2026/11/30（週一）",
       "channels": [
         "fb",
@@ -310,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-30T15:31:40.396Z"
+  "generatedAt": "2026-11-30T15:39:19.186Z"
 }
