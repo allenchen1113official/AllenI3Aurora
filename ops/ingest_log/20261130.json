@@ -24,15 +24,15 @@
     {
       "id": "cs_daily_20261130",
       "topic": "daily",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122113000749524851",
         "error": null
       },
       "ig": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgWK1sZEecB/",
         "error": null
       },
       "th": {
@@ -72,5 +72,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-30T00:59:50.397Z"
+  "generatedAt": "2026-11-30T01:06:34.971Z"
 }
