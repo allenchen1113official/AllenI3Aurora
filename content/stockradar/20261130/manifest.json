@@ -2,7 +2,7 @@
   "version": 1,
   "topic": "stockradar",
   "date": "2026-11-30",
-  "title": "今日關注動態｜台股選股雷達 2026/11/30（週一）",
+  "title": "今日關注動態｜台股選股雷達 2026/11/30（週一）更新版",
   "autoPublish": false,
   "verified": true,
   "platforms": {
@@ -25,6 +25,6 @@
       ]
     }
   },
-  "producedBy": "trig_018cCAAwpSA8wce1uVfd3PH2",
-  "producedAt": "2026-11-30T23:05:47+08:00"
+  "producedBy": "manual-resubmit-20261130-v2",
+  "producedAt": "2026-11-30T23:55:00+08:00"
 }
