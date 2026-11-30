@@ -48,7 +48,7 @@ class ChannelTests(unittest.TestCase):
 
     def test_fetch_and_cache_fallback(self):
         with tempfile.TemporaryDirectory() as d:
-            with mock.patch.object(Y, "ENGINE", Path(d)), mock.patch.object(Y, "log"):
+            with mock.patch.object(Y, "ENGINE", Path(d)), mock.patch.object(Y, "HOME", Path(d) / "home"), mock.patch.object(Y, "log"):
                 class R:
                     def __init__(self, b): self.b = b
                     def read(self): return self.b
@@ -58,7 +58,7 @@ class ChannelTests(unittest.TestCase):
                 with mock.patch.object(Y.urllib.request, "urlopen", return_value=R(body)):
                     items, src = Y.fetch_remote_channels()
                 self.assertEqual((len(items), src), (1, "後台"))
-                self.assertTrue((Path(d) / "channels.remote.tsv").exists())
+                self.assertTrue((Path(d) / "home" / "state" / "channels.remote.tsv").exists())   # 快取放本機狀態資料夾
                 with mock.patch.object(Y.urllib.request, "urlopen", side_effect=OSError("offline")):
                     items, src = Y.fetch_remote_channels()
                 self.assertEqual((items[0]["name"], src), ("A", "後台快取"))

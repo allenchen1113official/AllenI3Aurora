@@ -77,7 +77,7 @@ test("影片清單刪除：規則只開 removals（上限 200）、面板寫入�
   assert.match(py, /"removals_url": "https:\/\/firestore\.googleapis\.com\/v1\/projects\/alleni3aurora\/databases\/\(default\)\/documents\/aurora_ytnotes\/removals"/);
   // ID 規則：面板、引擎、進度同步三處相同（不含 / 與 .，不可能指到收件匣以外）
   for (const src of [hub, py, sync]) assert.ok(src.includes("^[A-Za-z0-9_-]{5,40}$"));
-  assert.match(py, /def _run_batch\(\):[\s\S]*?sync_remote_videos\(\)\s+sync_remote_removals\(\)[\s\S]*?q = read_queue\(\)/);
+  assert.match(py, /def _run_batch\(\):[\s\S]*?sync_remote_videos\(\)[\s\S]{0,40}?sync_remote_removals\(\)[\s\S]*?q = read_queue\(\)/);
   assert.match(sync, /removalsAt: when\(p\.removalsAt\)/);
 });
 

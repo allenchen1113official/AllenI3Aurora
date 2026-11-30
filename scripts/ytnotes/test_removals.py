@@ -22,6 +22,7 @@ def mk(root, rel, state):
 class RemovalTests(unittest.TestCase):
     def env(self, root):
         return [mock.patch.object(Y, "ENGINE", root / "_engine"), mock.patch.object(Y, "INBOX", root / "_inbox"),
+                mock.patch.object(Y, "HOME", root / "home"),
                 mock.patch.object(Y, "podinbox", lambda: root / "pod" / "_inbox"), mock.patch.object(Y, "log")]
 
     def test_parse(self):
@@ -49,6 +50,8 @@ class RemovalTests(unittest.TestCase):
                 self.assertTrue((root / "_inbox" / C).is_dir())
                 ids = [x["id"] for x in Y.build_progress()["items"]]
                 self.assertEqual(ids, [C])                                               # 面板不再列出、_removed 不會被當成影片
+                (root / "_inbox" / "_done" / "_tmp_incoming_run2").mkdir(parents=True)   # 已送審區的暫存資料夾不是影片
+                self.assertEqual([x["id"] for x in Y.build_progress()["items"]], [C])
                 # 同一次刪除不重複套用：後台重新加入 A 之後不會又被拿掉
                 Y.write_queue([W(A)]); mk(root, f"_inbox/{A}", "drafted")
                 st2, done2 = Y.apply_removals(remote, st)
