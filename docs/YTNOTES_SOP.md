@@ -59,6 +59,15 @@ bash "$HOME/Library/CloudStorage/GoogleDrive-allenchen1113.official@gmail.com/�
 - 從清單移除並儲存：還在排隊、尚未開始的會從佇列撤回（只撤回後台排入的；頻道掃描或 `add` 排的不動）。已在轉錄或已有草稿的不受影響。
 - 「重試」：寫入新的 `retry` 時間，下一次 run 看到值改變且沒有完成的草稿就再排一次。
 - 讀取失敗（斷線）時本輪不排入也不撤回。後台指定的影片不受 180 分鐘長度限制。
+
+**刪除影片（2026-11-30）**：PilotOne 中控台「YouTube 轉錄 → 影片清單」每列有「刪除」，也可勾選多支批次刪除（轉錄中的那一支要等它完成）；失敗的影片另有「重試」（寫進「筆記影片」清單並更新 `retry`）。刪除寫 Firestore `aurora_ytnotes/removals`（`{items:[{id,at}], updatedAt}`；規則：公開讀、僅管理者寫、最多 200 筆，超過 30 天的舊紀錄自動清掉），並把該影片從「筆記影片」清單拿掉。`ytnotes.py` 每次 run 開頭 `sync_remote_removals()`：
+
+- 佇列 `queue.txt` 裡同一支影片的網址全部拿掉；收件匣資料夾（`_inbox/<ID>`、`_inbox/_done/<ID>`，Podcast 收件匣同理）搬到 `_inbox/_removed/`（不直接刪除，誤刪把資料夾搬回原位即可；確定不要再自行清空 `_removed/`）。
+- 同一次刪除只套用一次（紀錄 `_engine/removals.applied.json`），之後在後台重新加入同一支影片不會又被刪掉。
+- 進度檔回報 `removalsAt`；面板把「已按刪除、引擎還沒套用」的影片先隱藏並列在「等待清除」，這段期間可按「↩」復原。
+- 只影響轉錄清單與收件匣：已寫好的筆記、`index.json`、送審包與 PilotOne 貼文不會動（貼文請到內容庫刪除）。
+- 清單出現不是影片的項目（例如收件匣裡殘留的暫存資料夾 `_tmp_incoming_run3`）也用同一個按鈕刪除。
+- 讀取失敗時本輪不動作；`config.json` 的 `removals_url` 設 `""` 可停用。測試 `python3 -m unittest scripts/ytnotes/test_removals.py`。
 - 清單上每支影片的狀態（等待讀取／排隊中／轉錄中／草稿完成／已送審／失敗）取自 `aurora_ops/ytnotes_progress`，與 PilotOne「YouTube 轉錄」面板同一份資料；超過 2 天且進度面板已無紀錄者顯示「無進度紀錄・可能已完成」。
 - 要馬上讀取可在 Mac mini 執行 `python3 ytnotes.py videos`。
 

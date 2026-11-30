@@ -1294,6 +1294,27 @@ function ytpPost(list, id) {
   return (list || []).filter((r) => String(r.id).startsWith(pre)).sort((a, b) => String(b.id).localeCompare(String(a.id)))[0] || null;
 }
 
+/* 影片清單刪除：寫 aurora_ytnotes/removals（{items:[{id,at}], updatedAt}，管理者寫、公開讀、最多 200 筆）。
+   Mac mini 的 ytnotes.py 每次 run 開頭讀取：從佇列拿掉、收件匣資料夾搬到 _inbox/_removed/，並在進度檔回報 removalsAt。
+   還沒被引擎套用的（at 晚於 removalsAt）畫面先隱藏並標「等待清除」，可復原。 */
+const YTP_RM_DOC = "aurora_ytnotes/removals", YTP_VIDEOS_DOC = "aurora_ytnotes/videos";
+const YTP_RM_MAX = 200, YTP_RM_KEEP_DAYS = 30;
+const ytpRmOk = (id) => /^[A-Za-z0-9_-]{5,40}$/.test(String(id || ""));
+const ytpIsYt = (id) => /^[A-Za-z0-9_-]{11}$/.test(String(id || "")) && !String(id).startsWith("_");
+/* 還在等引擎套用的刪除：{id: at} */
+function ytpPendingRm(rm, p) {
+  const applied = Date.parse((p && p.removalsAt) || "") || 0, out = {};
+  ((rm && rm.items) || []).forEach((r) => { if (r && ytpRmOk(r.id) && Date.parse(r.at || "") > applied) out[r.id] = r.at; });
+  return out;
+}
+/* 新的刪除清單：同一支只留最新一筆、超過 30 天的舊紀錄清掉、最多 200 筆（留最新） */
+function ytpMergeRm(prev, ids, atIso) {
+  const cut = Date.parse(atIso) - YTP_RM_KEEP_DAYS * DAY, drop = new Set(ids);
+  const keep = (prev || []).filter((r) => r && ytpRmOk(r.id) && !drop.has(r.id) && Date.parse(r.at || "") >= cut).map((r) => ({ id: r.id, at: r.at }));
+  return keep.concat(ids.filter(ytpRmOk).map((id) => ({ id, at: atIso }))).slice(-YTP_RM_MAX);
+}
+const ytpVideoKey = (url) => { const m = String(url || "").match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/); return m ? m[1] : ""; };
+
 function YtpTag({ st, text }) {
   const m = YTP_ST[st] || YTP_ST.queued;
   return <span style={{ padding: "2px 10px", borderRadius: "var(--radius-pill)", fontSize: 11.5, fontWeight: 800, whiteSpace: "nowrap", background: m.bg, color: m.color, border: "1px solid var(--border)" }}>{text || m.label}</span>;
@@ -1355,6 +1376,14 @@ function HubYtProgressCard({ go }) {
 function HubYtProgress({ list }) {
   const { p, err, now } = useYtProgress();
   const [filter, setFilter] = useState("all");
+  const [rm, setRm] = useState(null);            // aurora_ytnotes/removals
+  const [sel, setSel] = useState(() => new Set());
+  const [ask, setAsk] = useState(null);          // 等待二次確認的 ID 陣列
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState(null);          // {ok, text}
+  useEffect(() => db.doc(YTP_RM_DOC).onSnapshot((d) => setRm(d.exists ? d.data() : {}), () => setRm({})), []);
+  const who = (auth && auth.currentUser && auth.currentUser.email) || "";
+  const canEdit = who === OWNER_EMAIL;
   if (err) return <div style={{ color: "var(--danger)", fontSize: 13 }}>{err}</div>;
   if (p === undefined) return <div style={{ color: "var(--text-3)" }}>載入中…</div>;
   const h = ytpHealth(p, now);
@@ -1364,9 +1393,67 @@ function HubYtProgress({ list }) {
       <div style={muted}>{h.tip}資料來源：Drive notes/youtube/_engine/progress.json → {YTP_DOC}（每 2 分鐘同步）。</div>
     </section>
   );
-  const items = p.items || [], c = p.counts || {}, cur = p.current && p.current.id ? p.current : null;
+  const all = p.items || [], cur = p.current && p.current.id ? p.current : null;
+  const pend = ytpPendingRm(rm, p), pendIds = Object.keys(pend);
+  const items = all.filter((x) => !pend[x.id]);   // 已按刪除、等 Mac mini 清除的先不列
+  const c = {}; items.forEach((x) => { c[x.state] = (c[x.state] || 0) + 1; });
   const rows = filter === "all" ? items : items.filter((x) => x.state === filter);
   const next = ytpNextNote(now), e = p.engine || {};
+  const titleOf = (id) => { const x = all.find((y) => y.id === id); return (x && x.title) || id; };
+  const canDel = (x) => x.state !== "processing" && ytpRmOk(x.id);
+  const picked = rows.filter((x) => sel.has(x.id) && canDel(x)).map((x) => x.id);
+  const pickable = rows.filter(canDel);
+  const toggle = (id) => setSel((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  const toggleAll = () => setSel(picked.length === pickable.length ? new Set() : new Set(pickable.map((x) => x.id)));
+
+  /* 刪除：寫入刪除清單，並從後台「筆記影片」清單一併拿掉（避免之後按重試又排回來） */
+  const remove = async (ids) => {
+    setBusy(true); setMsg(null);
+    try {
+      const at = new Date().toISOString();
+      const cur0 = await db.doc(YTP_RM_DOC).get();
+      const prev = cur0.exists && Array.isArray(cur0.data().items) ? cur0.data().items : [];
+      await db.doc(YTP_RM_DOC).set({ items: ytpMergeRm(prev, ids, at), updatedAt: at });
+      let warn = "";
+      try {
+        const v = await db.doc(YTP_VIDEOS_DOC).get();
+        const vl = v.exists && Array.isArray(v.data().items) ? v.data().items : [], drop = new Set(ids);
+        const left = vl.filter((x) => !drop.has(ytpVideoKey(x && x.url)));
+        if (left.length !== vl.length) await db.doc(YTP_VIDEOS_DOC).set({ items: left, updatedAt: at });
+      } catch (ex) { warn = "（後台「筆記影片」清單未能同步移除：" + errText(ex) + "）"; }
+      setSel(new Set()); setAsk(null);
+      setMsg({ ok: true, text: `已刪除 ${ids.length} 支，Mac mini 下次執行（最慢約 15 分鐘）會從佇列與收件匣清除。${warn}` });
+    } catch (ex) { setMsg({ ok: false, text: "刪除失敗：" + errText(ex) }); }
+    setBusy(false);
+  };
+  /* 復原：引擎還沒套用前，把該筆從刪除清單拿掉即可 */
+  const undo = async (ids) => {
+    setBusy(true); setMsg(null);
+    try {
+      const at = new Date().toISOString(), drop = new Set(ids);
+      const cur0 = await db.doc(YTP_RM_DOC).get();
+      const prev = cur0.exists && Array.isArray(cur0.data().items) ? cur0.data().items : [];
+      await db.doc(YTP_RM_DOC).set({ items: prev.filter((r) => r && !drop.has(r.id)), updatedAt: at });
+      setMsg({ ok: true, text: `已復原 ${ids.length} 支（若先前在「筆記影片」清單，需到該分頁重新加入）。` });
+    } catch (ex) { setMsg({ ok: false, text: "復原失敗：" + errText(ex) }); }
+    setBusy(false);
+  };
+  /* 失敗的影片重試：寫進後台「筆記影片」清單並更新 retry，Mac mini 下次執行重新排入 */
+  const retry = async (x) => {
+    setBusy(true); setMsg(null);
+    try {
+      const at = new Date().toISOString();
+      const v = await db.doc(YTP_VIDEOS_DOC).get();
+      const vl = v.exists && Array.isArray(v.data().items) ? v.data().items.slice() : [];
+      const i = vl.findIndex((y) => ytpVideoKey(y && y.url) === x.id);
+      if (i >= 0) vl[i] = Object.assign({}, vl[i], { retry: at });
+      else if (vl.length >= 100) throw new Error("「筆記影片」清單已滿 100 支，請先到該分頁清掉已送審的影片");
+      else vl.push({ url: "https://www.youtube.com/watch?v=" + x.id, note: "", addedAt: at, retry: at });
+      await db.doc(YTP_VIDEOS_DOC).set({ items: vl, updatedAt: at });
+      setMsg({ ok: true, text: `已要求重試「${x.title || x.id}」，Mac mini 下次執行（最慢約 15 分鐘）重新排入。` });
+    } catch (ex) { setMsg({ ok: false, text: "重試失敗：" + errText(ex) }); }
+    setBusy(false);
+  };
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <section aria-label="轉錄概況" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 14 }}>
@@ -1401,11 +1488,43 @@ function HubYtProgress({ list }) {
             {["processing", "queued", "drafted", "done", "failed"].map((k) => c[k] ? <Pill key={k} on={filter === k} onClick={() => setFilter(k)}>{YTP_ST[k].label} {c[k]}</Pill> : null)}
           </div>
         </div>
+        {msg ? <div role="status" style={{ fontSize: 13, color: msg.ok ? "var(--success)" : "var(--danger)" }}>{msg.text}</div> : null}
+        {pendIds.length ? (
+          <div style={{ ...card, padding: "10px 14px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, fontSize: 13, color: "var(--text-2)" }}>
+            <strong style={{ color: "var(--text-1)" }}>等待清除 {pendIds.length} 支</strong>
+            <span style={muted}>Mac mini 下次執行時移除（最慢約 15 分鐘）；在那之前可復原：</span>
+            {pendIds.map((id) => <button key={id} className="ad-btn ghost" style={{ padding: "3px 10px", fontSize: 12 }} disabled={busy || !canEdit} onClick={() => undo([id])} title={"復原 " + id}>↩ {String(titleOf(id)).slice(0, 24)}</button>)}
+          </div>
+        ) : null}
+        {picked.length || ask ? (
+          <div role="toolbar" aria-label="批次操作" style={{ ...card, padding: "10px 14px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, borderColor: "var(--border-aurora)" }}>
+            {ask ? (
+              <span role="alertdialog" aria-label="確認刪除" style={{ display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+                <span style={{ fontSize: 13, color: "var(--danger, #E5484D)", fontWeight: 700 }}>
+                  確定刪除{ask.length === 1 ? `「${String(titleOf(ask[0])).slice(0, 40)}」` : ` ${ask.length} 支影片`}？會從轉錄佇列與 Mac mini 收件匣移除；已產出的筆記與 PilotOne 貼文不受影響。
+                </span>
+                <button className="ad-btn danger" disabled={busy} onClick={() => remove(ask)}>{busy ? "處理中…" : "確認刪除"}</button>
+                <button className="ad-btn ghost" disabled={busy} onClick={() => setAsk(null)}>取消</button>
+              </span>
+            ) : (
+              <>
+                <strong style={{ fontSize: 13.5, color: "var(--text-1)" }}>已選 {picked.length} 支</strong>
+                <button className="ad-btn danger" disabled={busy || !canEdit} onClick={() => setAsk(picked)}>刪除</button>
+                <span style={{ flex: 1 }} />
+                <button className="ad-btn ghost" onClick={() => setSel(new Set())}>清除選取</button>
+              </>
+            )}
+          </div>
+        ) : null}
+        {!canEdit ? <div style={muted}>目前登入非管理者帳號（{OWNER_EMAIL}），僅能檢視。</div> : null}
         {rows.length === 0 ? <div style={{ ...muted, padding: "12px 0" }}>沒有符合的影片。佇列在 Drive notes/youtube/_engine/queue.txt（一行一個網址）。</div> : (
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead><tr style={{ textAlign: "left", color: "var(--text-3)" }}>
-                {["狀態", "影片", "片長", "時間", "PilotOne"].map((t) => <th key={t} scope="col" style={{ padding: "8px 10px", borderBottom: "1px solid var(--border)", fontWeight: 600, whiteSpace: "nowrap" }}>{t}</th>)}
+                <th scope="col" style={{ padding: "8px 6px 8px 10px", borderBottom: "1px solid var(--border)", width: 28 }}>
+                  <input type="checkbox" aria-label="全選可刪除的影片" disabled={!pickable.length || !canEdit} checked={pickable.length > 0 && picked.length === pickable.length} onChange={toggleAll} />
+                </th>
+                {["狀態", "影片", "片長", "時間", "PilotOne", "操作"].map((t) => <th key={t} scope="col" style={{ padding: "8px 10px", borderBottom: "1px solid var(--border)", fontWeight: 600, whiteSpace: "nowrap" }}>{t}</th>)}
               </tr></thead>
               <tbody>{rows.map((x) => {
                 const post = ytpPost(list, x.id), pst = post ? hubStatus(post) : null;
@@ -1413,6 +1532,9 @@ function HubYtProgress({ list }) {
                   : x.state === "failed" ? String(x.error || "").slice(-120) : x.state === "done" && !post ? "等 Drive 橋接（約 10～20 分鐘）" : "";
                 return (
                   <tr key={x.id} style={{ borderBottom: "1px solid var(--border)" }}>
+                    <td style={{ padding: "9px 6px 9px 10px" }}>
+                      <input type="checkbox" aria-label={"選取 " + (x.title || x.id)} disabled={!canDel(x) || !canEdit} checked={sel.has(x.id) && canDel(x)} onChange={() => toggle(x.id)} />
+                    </td>
                     <td style={{ padding: "9px 10px", whiteSpace: "nowrap" }}><YtpTag st={x.state} /></td>
                     <td style={{ padding: "9px 10px", minWidth: 220 }}>
                       <a href={x.url} target="_blank" rel="noopener" style={{ color: "var(--text-1)", fontWeight: 600 }}>{x.title || x.id}</a>
@@ -1421,6 +1543,13 @@ function HubYtProgress({ list }) {
                     <td style={{ padding: "9px 10px", fontFamily: "var(--font-mono)", whiteSpace: "nowrap" }}>{ytpDur(x.durationSec)}{x.draftSeconds ? <div style={{ fontSize: 11.5, color: "var(--text-3)" }}>轉 {ytpDur(x.draftSeconds)}</div> : null}</td>
                     <td style={{ padding: "9px 10px", whiteSpace: "nowrap", color: "var(--text-3)" }}>{x.at ? tpMdHm(x.at) : "—"}</td>
                     <td style={{ padding: "9px 10px", whiteSpace: "nowrap" }}>{post ? <StTag st={pst} /> : <span style={muted}>—</span>}</td>
+                    <td style={{ padding: "9px 10px", whiteSpace: "nowrap" }}>
+                      <span style={{ display: "inline-flex", gap: 6 }}>
+                        {x.state === "failed" && ytpIsYt(x.id) ? <button className="ad-btn ghost" style={{ padding: "3px 10px", fontSize: 12 }} disabled={busy || !canEdit} onClick={() => retry(x)}>重試</button> : null}
+                        <button className="ad-btn danger" style={{ padding: "3px 10px", fontSize: 12 }} disabled={busy || !canEdit || !canDel(x)}
+                          title={x.state === "processing" ? "轉錄中，完成後才能刪除" : "從轉錄佇列與收件匣移除"} onClick={() => setAsk([x.id])}>刪除</button>
+                      </span>
+                    </td>
                   </tr>
                 );
               })}</tbody>
