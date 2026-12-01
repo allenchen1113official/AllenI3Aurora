@@ -9,7 +9,7 @@
 | 來源 | Drive `AllenI3Aurora/newsletter/day/<YYYYMMDD>/艾倫極光日報_<YYYYMMDD>.md`（週日～週五；少於 3 天不出週報） |
 | 內容 | 最重要 3 則新聞（只能選日報出現過的，附來源網址）＋「中年大叔艾倫」2 則啟發心得＋1 個行動方案 |
 | 產出 | Drive `newsletter/week/<YYYYMMDD>/`：`艾倫極光週報_<YYYYMMDD>.md`、`SocialPost_AuroraWeekly_<日期>.md`（三平台文案＋來源網址）、`weekly.json`；`pilotone/`：`fb.txt`／`ig.txt`／`threads.txt`、5 張圖卡、`manifest.json` |
-| 圖卡 | 莫蘭迪茶褐。IG 輪播 4 張 1080×1350（Cover／News／Insights／Action）；FB 1200×630＋News／Insights／Action；Threads 只放 Cover |
+| 圖卡 | 莫蘭迪亮橙。IG 輪播 4 張 1080×1350（Cover／News／Insights／Action）；FB 1200×630＋News／Insights／Action；Threads 只放 Cover |
 | PilotOne | 主題代碼 `weekly`（`ingest-core.mjs` 的 `KNOWN_TOPICS`、`drive-bridge-core.mjs` 的 `DRIVE_PATHS` → `newsletter/week`），貼文 id `cs_weekly_<YYYYMMDD>`，`autoPublish` 固定 false，一律人工核准 |
 
 ## 引擎 `scripts/weekly/make_weekly.py`
