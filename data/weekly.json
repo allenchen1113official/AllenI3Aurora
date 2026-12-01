@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T17:21:18.340Z",
+  "updatedAt": "2026-12-01T18:09:25.427Z",
   "count": 1,
   "latest": {
     "no": 1,
@@ -75,13 +75,13 @@
       "#AllenI3Aurora"
     ],
     "cards": [
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Cover_2026-11-28.png",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_News_2026-11-28.png",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Insight1_2026-11-28.png",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Insight2_2026-11-28.png",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Action_2026-11-28.png"
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_Cover_2026-11-28.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_News_2026-11-28.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_Insight1_2026-11-28.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_Insight2_2026-11-28.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_Action_2026-11-28.jpg"
     ],
-    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_FB_2026-11-28.png",
+    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_FB_2026-11-28.jpg",
     "folder": "20261202"
   },
   "history": [
@@ -159,13 +159,13 @@
         "#AllenI3Aurora"
       ],
       "cards": [
-        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Cover_2026-11-28.png",
-        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_News_2026-11-28.png",
-        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Insight1_2026-11-28.png",
-        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Insight2_2026-11-28.png",
-        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Action_2026-11-28.png"
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_Cover_2026-11-28.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_News_2026-11-28.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_Insight1_2026-11-28.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_Insight2_2026-11-28.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_Action_2026-11-28.jpg"
       ],
-      "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_FB_2026-11-28.png",
+      "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_FB_2026-11-28.jpg",
       "folder": "20261202"
     }
   ],
@@ -177,7 +177,7 @@
       "tone": "insight",
       "title": "艾倫極光週報 第 1 週｜一週內暴跌 17.5% 又狂飆 3,310 點：台股投資人該記住的 2 件事",
       "subtitle": "本週主題：理財・11/22–11/27 日報精選",
-      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_FB_2026-11-28.png",
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_FB_2026-11-28.jpg",
       "author": "Allen Chen 主編",
       "readMinutes": 4,
       "items": 3,
