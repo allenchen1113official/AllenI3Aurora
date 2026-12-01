@@ -60,6 +60,7 @@ function App() {
   const [open, setOpen] = React.useState(false);
   const go = (id) => { setScreen(id); setOpen(false); };
   const issueSub = () => {
+    if (!wantIssue) return "日報 · 週報 · 月報"; // 總覽頁（日報分頁列出每日發布的所有日報），不顯示單一期別
     const list = (window.KIT && window.KIT.issues) || [];
     let it = wantIssue ? list.find((i) => String(i.no) === String(wantIssue)) : null;
     if (!it) it = list.find((i) => Array.isArray(i.blocks) && i.blocks.length) || list[0];

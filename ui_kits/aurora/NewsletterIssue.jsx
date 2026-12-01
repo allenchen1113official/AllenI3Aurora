@@ -347,6 +347,91 @@
     return data;
   }
 
+  /* ---------- 本期報報 · 日報：每日發布的所有日報 ----------
+     日報＝今日關注動態（台股盤前速報／熱力圖／選股雷達／每日來一股／艾倫極光日報）。
+     讀同源 data/focus.json（focus-update.yml 每次有新內容即重寫），所以任何一則日報
+     發布後這裡就跟著更新，不必另外維護。
+     dailyDigest 為純函式，測試 scripts/issue-daily.test.mjs 直接取這一段執行（勿在標記內寫 JSX）。 */
+  /* issue-daily:start */
+  function dailyDigest(focus) {
+    var list = focus && Array.isArray(focus.items) ? focus.items : [];
+    var items = [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i] || {};
+      var title = String(it.title || "").trim();
+      if (!title) continue;
+      var meta = String(it.meta || "");
+      var m = meta.match(/(\d{4})[.\-\/](\d{2})[.\-\/](\d{2})/);
+      var date = m ? m[1] + "." + m[2] + "." + m[3] : "";
+      var note = meta.replace(/^\s*\d{4}[.\-\/]\d{2}[.\-\/]\d{2}\s*[·・]?\s*/, "").replace(/（最新）\s*$/, "").trim();
+      var link = String(it.link || "");
+      if (!/^https?:\/\//.test(link) && link.charAt(0) !== "/") link = "";
+      items.push({
+        tag: String(it.tag || "日報"), tone: String(it.tone || "illumination"), icon: String(it.icon || "paper"),
+        title: title, text: String(it.summary || it.desc || "").trim(), date: date, note: note, link: link,
+      });
+    }
+    var latest = "";
+    for (var j = 0; j < items.length; j++) if (items[j].date > latest) latest = items[j].date;
+    var fresh = 0;
+    for (var k = 0; k < items.length; k++) {
+      items[k].isLatest = !!latest && items[k].date === latest;
+      if (items[k].isLatest) fresh++;
+    }
+    return { date: latest, count: items.length, freshCount: fresh, items: items };
+  }
+  /* issue-daily:end */
+  window.dailyDigest = dailyDigest;
+
+  const FOCUS_URL = "/AllenI3Aurora/data/focus.json";
+  function useDailyFocus() {
+    const [data, setData] = React.useState(null);
+    React.useEffect(() => {
+      let alive = true;
+      const load = () => fetch(FOCUS_URL, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => { if (alive && j) setData(j); })
+        .catch(() => {});
+      load();
+      const t = setInterval(load, 10 * 60 * 1000); // 頁面開著時每 10 分鐘重讀，新日報發布後自動出現
+      return () => { alive = false; clearInterval(t); };
+    }, []);
+    return data;
+  }
+
+  function DailyDigestList({ digest }) {
+    const I = window.Icons;
+    return (
+      <div>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, flexWrap: "wrap", marginBottom: "var(--space-6)" }}>
+          <Badge tone="illumination" variant="solid">日報</Badge>
+          {digest.date ? <Badge tone="neutral">{digest.date}</Badge> : null}
+          <Badge tone="neutral">共 {digest.count} 則</Badge>
+        </div>
+        <div style={{ display: "grid", gap: "var(--space-4)" }}>
+          {digest.items.map((it, i) => {
+            const Ico = (I && I[it.icon]) || (I && I.paper);
+            return (
+              <Card key={i} padding="var(--space-6)">
+                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
+                  <Badge tone={it.tone} variant="solid">{it.tag}</Badge>
+                  {it.date ? <Badge tone="neutral">{it.date}</Badge> : null}
+                  {it.note ? <span style={{ color: "var(--text-3)", fontSize: 13 }}>{it.note}</span> : null}
+                  {!it.isLatest && it.date ? <span style={{ color: "var(--text-3)", fontSize: 13 }}>· 當日尚未發布，顯示上一期</span> : null}
+                </div>
+                <h2 style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: "var(--font-display)", fontWeight: 900, fontSize: "var(--text-xl)", lineHeight: 1.25, color: "var(--text-1)", margin: "0 0 10px" }}>
+                  {Ico ? <Ico size={20} /> : null}<span>{it.title}</span>
+                </h2>
+                {it.text ? <p style={{ color: "var(--text-2)", fontSize: "var(--text-md)", lineHeight: "var(--lh-relaxed)", margin: "0 0 16px", whiteSpace: "pre-wrap" }}>{it.text}</p> : null}
+                {it.link ? <Button variant="secondary" icon={<I.ext size={16} />} onClick={() => { location.href = it.link; }}>閱讀全文</Button> : null}
+              </Card>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
   // 由 KIT.issues 取某節奏最新一期，作為 JSON 未就緒時的退回。
   function latestOfKind(kind) {
     const list = (window.KIT && window.KIT.issues) || [];
@@ -375,6 +460,8 @@
     const data = useCurrentIssues();
     const [cad, setCad] = React.useState("day");
     const cur = currentFor(cad, data);
+    const digest = dailyDigest(useDailyFocus());
+    const showDigest = cad === "day" && digest.count > 0; // focus.json 讀不到時退回單張摘要卡
     return (
       <div style={{ maxWidth: 860, margin: "0 auto", padding: "var(--space-10) var(--gutter) var(--space-24)" }}>
         <div style={{ textAlign: "center", marginBottom: "var(--space-8)" }}>
@@ -388,6 +475,7 @@
           </div>
         </div>
 
+        {showDigest ? <DailyDigestList digest={digest} /> : (
         <Card padding="0" style={{ overflow: "hidden" }}>
           <div style={{ position: "relative", height: 260 }}>
             <img src={cur.cover} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
@@ -407,6 +495,7 @@
             </div>
           </div>
         </Card>
+        )}
       </div>
     );
   }
