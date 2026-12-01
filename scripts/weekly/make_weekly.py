@@ -1,0 +1,645 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""艾倫極光週報：日報彙整 → 驗證 → 三平台文案 → 品牌圖卡 → PilotOne 送審包。
+
+每週六 08:00（台北）由 Claude 排程執行；本檔照抄執行、不要重新設計。
+引擎同時放在 repo scripts/weekly/ 與 Drive AllenI3Aurora/newsletter/week/_engine/
+（需與 render_social_card.py 同資料夾，或位於 repo 的 scripts/podcast/）。
+
+用法
+  1) 彙整日報（列出上週日～週五每則新聞，供挑選最重要 3 則）：
+     python3 make_weekly.py collect --day-root <newsletter/day> [--run-date YYYYMMDD] [--out digest.json]
+  2) 產出（weekly.json 由撰稿者依 digest 撰寫，格式見下）：
+     python3 make_weekly.py build weekly.json --day-root <newsletter/day> --out <newsletter/week/YYYYMMDD>
+        [--produced-by trig_xxx] [--draft] [--no-cards]
+     --draft：先不寫 pilotone/manifest.json（Drive 橋接看到 manifest 才會送審），目視檢查圖卡後再：
+  3) python3 make_weekly.py release <newsletter/week/YYYYMMDD>     # 寫入 manifest.json，正式送審
+
+weekly.json
+  {
+    "runDate": "20261205",                      # 週六（台北）
+    "headline": "3 則本週必讀＋2 個大叔啟發：……",   # 依下標準則，≤ 38 字，須含數字
+    "news": [                                   # 恰 3 則，依重要性排序；source 必須是該週日報裡出現過的網址
+      {"category": "無人機系統", "title": "…", "why": "為什麼重要（1～2 句）",
+       "date": "2026-11-30", "sourceName": "DroneLife", "source": "https://…"}
+    ],
+    "insights": [{"title": "…", "text": "…"}, {"title": "…", "text": "…"}],   # 恰 2 則：中年大叔艾倫的啟發心得（第一人稱）
+    "action": {"title": "…", "steps": ["…", "…"], "when": "本週日前"},          # 恰 1 個行動方案，steps 1～3 步
+    "posts": {"fb": "…", "ig": "…", "threads": "…"},   # 三平台各自撰寫的內文；不放網址、品牌列、hashtag（程式會補）
+    "hashtags": ["#智慧家庭", "#無人機"]              # 3～8 個；程式另補 #艾倫極光週報 #艾倫報報
+  }
+"""
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+BRAND = "艾倫極光週報 ALLEN I³ AURORA"
+TOPIC = "weekly"
+WD = "一二三四五六日"
+LIMITS = {"ig": 2200, "threads": 500, "igHashtags": 30}
+MAXLEN = {"headline": 38, "news.title": 44, "news.why": 96, "insight.title": 24, "insight.text": 120,
+          "action.title": 30, "action.step": 46, "action.when": 20}
+URL_RE = re.compile(r"https?://[^\s)\]>\"'）」]+")
+EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\U00002600-\U000027BF\U0001F1E6-\U0001F1FF️‍]")
+
+
+# ---------- 日期 ----------
+def taipei_today():
+    return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).date()
+
+
+def parse_ymd(s):
+    s = re.sub(r"\D", "", str(s))
+    return dt.date(int(s[:4]), int(s[4:6]), int(s[6:8]))
+
+
+def week_window(run):
+    """回傳 (週日, 週五)：執行日之前最近的週五，與它前 5 天的週日。週六執行＝剛結束的那一週。"""
+    fri = run - dt.timedelta(days=1)
+    while fri.weekday() != 4:
+        fri -= dt.timedelta(days=1)
+    return fri - dt.timedelta(days=5), fri
+
+
+def md(d):
+    return f"{d.month}/{d.day}"
+
+
+def mdw(d):
+    return f"{d.month}/{d.day}（{WD[d.weekday()]}）"
+
+
+# ---------- 讀日報 ----------
+def daily_path(day_root, d):
+    ymd = d.strftime("%Y%m%d")
+    folder = Path(day_root) / ymd
+    hits = sorted(folder.glob("艾倫極光日報_*.md")) or sorted(folder.glob("*.md"))
+    return hits[0] if hits else None
+
+
+def parse_daily(text):
+    """解析日報 md：## 分類 → ### 標題 → 內文 → [來源：名稱](網址)。回傳 (items, focus)。"""
+    items, focus, cat, cur = [], "", "", None
+
+    def push():
+        nonlocal cur
+        if cur and cur["title"]:
+            cur["text"] = " ".join(cur["text"]).strip()
+            items.append(cur)
+        cur = None
+
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith("## "):
+            push()
+            cat = EMOJI_RE.sub("", line[3:]).strip()
+            continue
+        if line.startswith("### "):
+            push()
+            cur = {"category": cat, "title": line[4:].strip(), "text": [], "sourceName": "", "source": ""}
+            continue
+        if line.startswith(">") and "重點" in cat:
+            focus = (focus + " " + line.lstrip("> ").strip()).strip()
+            continue
+        if cur is None or not line:
+            continue
+        m = re.match(r"\[來源[:：]\s*(.+?)\]\((https?://[^)\s]+)\)", line)
+        if m:
+            if not cur["source"]:
+                cur["sourceName"], cur["source"] = m.group(1).strip(), m.group(2).strip()
+        else:
+            cur["text"].append(line)
+    push()
+    return [i for i in items if "重點" not in i["category"]], focus
+
+
+def collect(day_root, run):
+    sun, fri = week_window(run)
+    days, missing = [], []
+    d = sun
+    while d <= fri:
+        p = daily_path(day_root, d)
+        if not p:
+            missing.append(d.isoformat())
+        else:
+            text = p.read_text(encoding="utf-8", errors="replace")
+            items, focus = parse_daily(text)
+            day = {"date": d.isoformat(), "label": mdw(d), "file": p.name, "focus": focus, "items": items,
+                   "urls": sorted(set(URL_RE.findall(text)))}
+            if not items:  # 舊版型或格式異動：附原文供人工判讀
+                day["raw"] = text[:6000]
+            days.append(day)
+        d += dt.timedelta(days=1)
+    return {"runDate": run.strftime("%Y%m%d"), "weekStart": sun.isoformat(), "weekEnd": fri.isoformat(),
+            "range": f"{mdw(sun)}–{mdw(fri)}", "days": days, "missing": missing}
+
+
+# ---------- 驗證 ----------
+def clen(s):
+    return len(str(s or "").strip())
+
+
+def hashtags_of(t):
+    return re.findall(r"(?:^|\s)(#[^\s#]+)", t)
+
+
+def norm_url(u):
+    return str(u or "").strip().rstrip("/").lower()
+
+
+def validate(w, digest):
+    errs, warns = [], []
+    sun, fri = dt.date.fromisoformat(digest["weekStart"]), dt.date.fromisoformat(digest["weekEnd"])
+    known = {}
+    for day in digest["days"]:
+        for u in day["urls"]:
+            known.setdefault(norm_url(u), day["date"])
+    if len(digest["days"]) < 3:
+        errs.append(f"該週只有 {len(digest['days'])} 天日報（缺 {', '.join(digest['missing'])}），不足 3 天不出週報")
+
+    h = str(w.get("headline") or "").strip()
+    if not h:
+        errs.append("缺 headline")
+    elif clen(h) > MAXLEN["headline"]:
+        errs.append(f"headline {clen(h)} 字 > {MAXLEN['headline']}")
+    elif not re.search(r"\d", h):
+        errs.append("headline 須含具體數字（下標準則）")
+
+    news = w.get("news") or []
+    if len(news) != 3:
+        errs.append(f"news 須恰 3 則（目前 {len(news)}）")
+    seen = set()
+    for i, n in enumerate(news, 1):
+        for k in ("category", "title", "why", "sourceName", "source", "date"):
+            if not str(n.get(k) or "").strip():
+                errs.append(f"news[{i}] 缺 {k}")
+        if clen(n.get("title")) > MAXLEN["news.title"]:
+            errs.append(f"news[{i}].title {clen(n.get('title'))} 字 > {MAXLEN['news.title']}")
+        if clen(n.get("why")) > MAXLEN["news.why"]:
+            errs.append(f"news[{i}].why {clen(n.get('why'))} 字 > {MAXLEN['news.why']}")
+        u = norm_url(n.get("source"))
+        if u:
+            if not u.startswith("https://") and not u.startswith("http://"):
+                errs.append(f"news[{i}].source 不是網址")
+            elif u not in known:
+                errs.append(f"news[{i}].source 不在 {digest['range']} 的日報裡（只能選日報出現過的新聞）：{n.get('source')}")
+            if u in seen:
+                errs.append(f"news[{i}].source 與其他則重複")
+            seen.add(u)
+        try:
+            nd = dt.date.fromisoformat(str(n.get("date")))
+            if not (sun <= nd <= fri):
+                errs.append(f"news[{i}].date {nd} 不在 {sun}～{fri}（填該則所在日報的日期）")
+        except ValueError:
+            errs.append(f"news[{i}].date 格式須為 YYYY-MM-DD")
+    if len({str(n.get("category")) for n in news}) < min(2, len(news)):
+        warns.append("3 則新聞都在同一分類，建議至少跨 2 個領域")
+
+    ins = w.get("insights") or []
+    if len(ins) != 2:
+        errs.append(f"insights 須恰 2 則（目前 {len(ins)}）")
+    for i, s in enumerate(ins, 1):
+        if not clen(s.get("title")) or not clen(s.get("text")):
+            errs.append(f"insights[{i}] 缺 title 或 text")
+        if clen(s.get("title")) > MAXLEN["insight.title"]:
+            errs.append(f"insights[{i}].title {clen(s.get('title'))} 字 > {MAXLEN['insight.title']}")
+        if clen(s.get("text")) > MAXLEN["insight.text"]:
+            errs.append(f"insights[{i}].text {clen(s.get('text'))} 字 > {MAXLEN['insight.text']}")
+
+    a = w.get("action") or {}
+    steps = a.get("steps") or []
+    if not clen(a.get("title")):
+        errs.append("缺 action.title")
+    elif clen(a.get("title")) > MAXLEN["action.title"]:
+        errs.append(f"action.title {clen(a.get('title'))} 字 > {MAXLEN['action.title']}")
+    if not 1 <= len(steps) <= 3:
+        errs.append(f"action.steps 須 1～3 步（目前 {len(steps)}）")
+    for i, s in enumerate(steps, 1):
+        if clen(s) > MAXLEN["action.step"]:
+            errs.append(f"action.steps[{i}] {clen(s)} 字 > {MAXLEN['action.step']}")
+    if clen(a.get("when")) > MAXLEN["action.when"]:
+        errs.append(f"action.when {clen(a.get('when'))} 字 > {MAXLEN['action.when']}")
+
+    posts = w.get("posts") or {}
+    for k in ("fb", "ig", "threads"):
+        b = str(posts.get(k) or "").strip()
+        if not b:
+            errs.append(f"posts.{k} 空白")
+        if URL_RE.search(b):
+            errs.append(f"posts.{k} 內文不要放網址（程式會補來源連結）")
+        if hashtags_of(b):
+            errs.append(f"posts.{k} 內文不要放 hashtag（程式會補）")
+    bodies = [re.sub(r"\s+", "", str(posts.get(k) or "")) for k in ("fb", "ig", "threads")]
+    if bodies[0] and (bodies[0] == bodies[1] or bodies[1] == bodies[2] or bodies[0] == bodies[2]):
+        errs.append("三平台內文須各自撰寫，不可相同")
+    tags = w.get("hashtags") or []
+    if not 3 <= len(tags) <= 8:
+        errs.append(f"hashtags 須 3～8 個（目前 {len(tags)}）")
+    for t in tags:
+        if not re.fullmatch(r"#[^\s#]+", str(t)):
+            errs.append(f"hashtag 格式錯誤：{t}")
+    return errs, warns
+
+
+# ---------- 文案 ----------
+def build_captions(w, digest):
+    run = parse_ymd(w["runDate"])
+    slash = run.strftime("%Y/%m/%d")
+    rng = digest["range"]
+    head = f"艾倫極光週報｜{w['headline'].strip()}"
+    sub = f"{slash}（週{WD[run.weekday()]}）｜精選自 {rng} 艾倫極光日報"
+    news = w["news"]
+    tags = []
+    for t in ["#艾倫極光週報"] + [str(x) for x in w["hashtags"]] + ["#艾倫報報", "#AllenI3Aurora"]:
+        if t not in tags:
+            tags.append(t)
+    src_full = "\n".join(f"{i}. {n['title']}（{n['sourceName']}）\n🔗 {n['source']}" for i, n in enumerate(news, 1))
+    src_short = "\n".join(f"🔗 {n['source']}" for n in news)
+
+    fb = "\n".join([head, sub, "", w["posts"]["fb"].strip(), "", "📰 本週 3 則新聞來源", src_full, "",
+                    BRAND, " ".join(tags[:6])]) + "\n"
+    ig = "\n".join([head, sub, "", w["posts"]["ig"].strip(), "", "📰 新聞來源", src_full, "",
+                    BRAND, "", " ".join(tags)]) + "\n"
+    th_head = f"艾倫極光週報 {slash}｜{rng}"
+    th = "\n".join([th_head, "", w["posts"]["threads"].strip(), "", src_short, "", BRAND, tags[0]]) + "\n"
+    return {"fb": fb, "ig": ig, "threads": th}, {"title": head, "slash": slash, "tags": tags}
+
+
+def check_captions(caps, slash):
+    errs = []
+    for k, t in caps.items():
+        if slash not in t:
+            errs.append(f"{k} 未含執行日 {slash}")
+    if len(caps["ig"].strip()) > LIMITS["ig"]:
+        errs.append(f"ig {len(caps['ig'].strip())} 字元 > {LIMITS['ig']}")
+    if len(hashtags_of(caps["ig"])) > LIMITS["igHashtags"]:
+        errs.append(f"ig hashtag {len(hashtags_of(caps['ig']))} > {LIMITS['igHashtags']}")
+    n = len(caps["threads"].strip())
+    if n > LIMITS["threads"]:
+        errs.append(f"threads 整篇 {n} 字元 > {LIMITS['threads']}（含程式補的標題、3 個來源網址與品牌列）：posts.threads 請再刪 {n - LIMITS['threads']} 字以上")
+    return errs
+
+
+# ---------- 圖卡（Pillow；莫蘭迪茶褐） ----------
+THEME = {
+    "bg": (242, 238, 232), "panel": (232, 225, 216), "border": (208, 197, 184), "rule": (220, 211, 200),
+    "text1": (58, 46, 40), "text2": (88, 74, 66), "text3": (134, 120, 110), "accent": (150, 104, 82),
+    "band": {"fill": (110, 86, 74), "stripe": (196, 164, 140), "title": (250, 246, 240),
+             "kicker": (228, 208, 190), "meta": (214, 196, 180)},
+    "brand_grad": ((150, 108, 86), (204, 172, 146)), "brand_mark": (252, 249, 244),
+    "brand_text": (58, 46, 40), "brand_sub": (134, 120, 110),
+}
+
+
+def _renderer():
+    for p in (HERE, HERE.parent / "podcast"):
+        if (p / "render_social_card.py").exists():
+            sys.path.insert(0, str(p))
+            import render_social_card as r  # noqa: E402
+            return r
+    sys.exit("找不到 render_social_card.py（需與本檔同資料夾，或在 scripts/podcast/）")
+
+
+def plain(s):
+    return re.sub(r"\s+", " ", EMOJI_RE.sub("", str(s or ""))).strip()
+
+
+class Overflow(Exception):
+    pass
+
+
+class Card:
+    """頁首帶＋內文＋右下品牌鎖定。s＝內文縮放倍率（render_fit 會挑能塞滿版面的最大值）。"""
+
+    def __init__(self, R, size, kicker, meta, title, title_size=None, s=1.0):
+        from PIL import Image, ImageDraw
+        self.R, self.W, self.H, self.s = R, size[0], size[1], s
+        self.tall = self.H > 800
+        self.M = 72 if self.tall else 56
+        self.img = Image.new("RGB", size, THEME["bg"])
+        self.d = ImageDraw.Draw(self.img)
+        b = THEME["band"]
+        ks = 26 if self.tall else 22
+        f_t = R.F("bold", title_size or (58 if self.tall else 44))
+        lines = R.clamp_lines(self.d, R.wrap_text(self.d, plain(title), f_t, self.W - 2 * self.M), f_t,
+                              self.W - 2 * self.M, 3 if self.tall else 2)
+        lh = int(f_t.size * 1.3)
+        top = 56 if self.tall else 40
+        band_h = top + ks + 26 + lh * len(lines) + (40 if self.tall else 28)
+        self.d.rectangle((0, 0, self.W, band_h), fill=b["fill"])
+        self.d.rectangle((0, band_h, self.W, band_h + 8), fill=b["stripe"])
+        self.mixed(self.M, top, kicker, ks, b["kicker"])
+        f_m = R.F("reg", 26 if self.tall else 22)
+        self.d.text((self.W - self.M - self.d.textlength(meta, font=f_m), top - 2), meta, font=f_m, fill=b["meta"])
+        y = top + ks + 26
+        for ln in lines:
+            self.d.text((self.M, y), ln, font=f_t, fill=b["title"])
+            y += lh
+        self.y = band_h + 8 + (44 if self.tall else 28)
+        self.foot = self.H - (150 if self.tall else 112)
+
+    def g(self, n):
+        return int(round(n * self.s))
+
+    def mixed(self, x, y, s, size, fill):
+        """英數用 Poppins、中文用 Noto（Poppins 沒有中文字，直接畫會變方框）。"""
+        R = self.R
+        for run in re.findall(r"[\x00-\x7f]+|[^\x00-\x7f]+", s):
+            asc = run.isascii()
+            f = R.F("latb" if asc else "bold", size)
+            self.d.text((x, y if asc else y - int(size * 0.12)), run, font=f, fill=fill)
+            x += self.d.textlength(run, font=f)
+
+    def wrap(self, s, f, width, max_lines):
+        R = self.R
+        lines = R.wrap_text(self.d, plain(s), f, width)
+        if len(lines) > 1 and len(lines[-1]) <= 2:  # 避免最後一行只剩 1～2 個字
+            alt = R.wrap_text(self.d, plain(s), f, int(width * 0.88))
+            if len(alt) == len(lines):
+                lines = alt
+        if len(lines) > max_lines:  # 不截字：交給 render_fit 換小一級倍率，最小倍率仍放不下就報錯
+            raise Overflow(f"「{plain(s)[:14]}…」超過 {max_lines} 行")
+        return lines
+
+    def text(self, s, kind, size, fill, x=None, max_lines=9, gap=1.45, after=0):
+        x = self.M if x is None else x
+        f = self.R.F(kind, self.g(size))
+        for ln in self.wrap(s, f, self.W - self.M - x, max_lines):
+            self.d.text((x, self.y), ln, font=f, fill=fill)
+            self.y += int(f.size * gap)
+        self.y += self.g(after)
+
+    def badge(self, label):
+        """編號方牌；回傳 (內文起始 x, 方牌底 y)。"""
+        s = self.g(64 if self.tall else 50)
+        y = self.y
+        self.d.rounded_rectangle((self.M, y, self.M + s, y + s), radius=int(s * 0.25), fill=THEME["accent"])
+        f = self.R.F("latb", int(s * 0.5))
+        bb = f.getbbox(label)
+        self.d.text((self.M + (s - (bb[2] - bb[0])) / 2 - bb[0], y + (s - (bb[3] - bb[1])) / 2 - bb[1]), label,
+                    font=f, fill=(252, 249, 244))
+        return self.M + s + self.g(24), y + s
+
+    def rule(self, after=28):
+        self.d.line((self.M, self.y, self.W - self.M, self.y), fill=THEME["rule"], width=2)
+        self.y += self.g(after)
+
+    def panel(self, top, bottom):
+        self.d.rounded_rectangle((self.M - 28, top, self.W - self.M + 28, bottom), radius=24, fill=THEME["panel"],
+                                 outline=THEME["border"], width=2)
+
+    def finish(self, note, out):
+        R = self.R
+        if self.y > self.foot:
+            raise Overflow(f"{Path(out).name}：y={self.y} > {self.foot}")
+        lock = R.make_brand_lockup(84 if self.tall else 68, THEME)
+        ly = self.H - lock.size[1] - (44 if self.tall else 30)
+        self.img.paste(lock, (self.W - self.M - lock.size[0], ly), lock)
+        f = R.F("reg", 22 if self.tall else 19)
+        maxw = self.W - 2 * self.M - lock.size[0] - 30
+        lines = R.clamp_lines(self.d, R.wrap_text(self.d, plain(note), f, maxw), f, maxw, 2)
+        ny = ly + lock.size[1] - len(lines) * int(f.size * 1.4) - 2
+        for ln in lines:
+            self.d.text((self.M, ny), ln, font=f, fill=THEME["text3"])
+            ny += int(f.size * 1.4)
+        self.img.save(out, "PNG", optimize=True)
+
+
+def render_fit(build, note, out):
+    """由大到小試內文倍率，取第一個不超出版面的（內容少時字放大、不留大片空白）。"""
+    for k in range(13):
+        try:
+            build(1.6 - 0.05 * k).finish(note, out)
+            return
+        except Overflow as e:
+            last = e
+    raise SystemExit(f"圖卡內容超出版面（{last}），請縮短文字")
+
+
+def render_cards(w, digest, outdir, dash):
+    R = _renderer()
+    T = THEME
+    rng = f"{md(dt.date.fromisoformat(digest['weekStart']))}–{md(dt.date.fromisoformat(digest['weekEnd']))}"
+    meta = f"{rng} 日報精選"
+    note = "內容整理自艾倫極光日報，來源連結見貼文。個人觀點，僅供參考。"
+    news, ins, act = w["news"], w["insights"], w["action"]
+    names = {k: f"AuroraWeekly_{k}_{dash}.png" for k in ("Cover", "News", "Insights", "Action", "FB")}
+    IG = (1080, 1350)
+
+    def cover(s):
+        c = Card(R, IG, "WEEKLY · 艾倫極光週報", meta, w["headline"], s=s)
+        c.text("本週 3 則最重要新聞", "bold", 32, T["accent"], after=20)
+        for i, n in enumerate(news, 1):
+            x, by = c.badge(str(i))
+            c.text(n["category"], "bold", 24, T["text3"], x=x, max_lines=1, after=2)
+            c.text(n["title"], "bold", 36, T["text1"], x=x, max_lines=3, gap=1.36)
+            c.y = max(c.y, by) + c.g(26)
+        c.rule(28)
+        c.text("＋ 大叔艾倫的 2 則啟發・1 個行動方案", "bold", 30, T["text2"], max_lines=2, after=4)
+        c.text("左滑看完整內容 →", "reg", 26, T["text3"], max_lines=1)
+        return c
+
+    def top3(s):
+        c = Card(R, IG, "TOP 3 NEWS · 本週最重要 3 則", meta, "這 3 則，為什麼值得你花時間", 52, s=s)
+        for i, n in enumerate(news, 1):
+            x, by = c.badge(str(i))
+            c.text(n["title"], "bold", 33, T["text1"], x=x, max_lines=3, gap=1.36, after=6)
+            c.text(n["why"], "reg", 28, T["text2"], x=x, max_lines=5, after=6)
+            c.text(f"{n['category']}・{n['sourceName']}・{md(dt.date.fromisoformat(n['date']))} 日報", "reg", 22,
+                   T["text3"], x=x, max_lines=1)
+            c.y = max(c.y, by) + c.g(14)
+            if i < 3:
+                c.rule(24)
+        return c
+
+    def insights(s):
+        c = Card(R, IG, "INSIGHTS · 大叔艾倫的 2 則啟發", meta, "中年大叔艾倫，這週想通的 2 件事", 52, s=s)
+
+        def block(i, it):
+            c.y += c.g(30)
+            x, by = c.badge(str(i))
+            c.text(it["title"], "bold", 38, T["accent"], x=x, max_lines=2, gap=1.34)
+            c.y = max(c.y, by) + c.g(18)
+            c.text(it["text"], "reg", 30, T["text1"], max_lines=9, gap=1.55)
+            c.y += c.g(22)
+
+        for i, it in enumerate(ins, 1):
+            top = c.y
+            block(i, it)          # 第一次量高度
+            bottom = c.y
+            c.panel(top, bottom)  # 面板蓋過後重畫文字
+            c.y = top
+            block(i, it)
+            c.y = bottom + (c.g(30) if i < len(ins) else 0)
+        return c
+
+    def action(s):
+        c = Card(R, IG, "ACTION · 本週 1 個行動方案", meta, act["title"], 56, s=s)
+        c.text("這週就做這一件事", "bold", 30, T["accent"], after=20)
+        for i, st in enumerate(act["steps"], 1):
+            x, by = c.badge(str(i))
+            c.y += c.g(6)
+            c.text(st, "reg", 32, T["text1"], x=x, max_lines=4, gap=1.44)
+            c.y = max(c.y, by) + c.g(28)
+        if plain(act.get("when")):
+            c.rule(28)
+            c.text(f"完成期限：{plain(act['when'])}", "bold", 30, T["text2"], max_lines=2, after=8)
+        c.text("做完回來留言打卡，大叔陪你一起。", "reg", 26, T["text3"], max_lines=2)
+        return c
+
+    def fb(s):
+        c = Card(R, (1200, 630), "WEEKLY · 艾倫極光週報", meta, w["headline"], s=s)
+        for i, n in enumerate(news, 1):
+            x, by = c.badge(str(i))
+            c.y += c.g(8)
+            c.text(n["title"], "bold", 27, T["text1"], x=x, max_lines=2, gap=1.3)
+            c.y = max(c.y, by) + c.g(12)
+        return c
+
+    render_fit(cover, note, outdir / names["Cover"])
+    render_fit(top3, note, outdir / names["News"])
+    render_fit(insights, note, outdir / names["Insights"])
+    render_fit(action, note, outdir / names["Action"])
+    render_fit(fb, "＋ 大叔艾倫的 2 則啟發・1 個行動方案", outdir / names["FB"])
+    return names
+
+
+# ---------- 輸出 ----------
+def write_outputs(w, digest, outdir, produced_by, cards=True, draft=False):
+    run = parse_ymd(w["runDate"])
+    ymd, dash = run.strftime("%Y%m%d"), run.isoformat()
+    outdir = Path(outdir)
+    pk = outdir / "pilotone"
+    pk.mkdir(parents=True, exist_ok=True)
+    caps, info = build_captions(w, digest)
+    errs = check_captions(caps, info["slash"])
+    if errs:
+        return errs, None
+    names = render_cards(w, digest, pk, dash) if cards else {}
+    for k, fn in (("fb", "fb.txt"), ("ig", "ig.txt"), ("threads", "threads.txt")):
+        (pk / fn).write_text(caps[k], encoding="utf-8")
+
+    news, ins, act = w["news"], w["insights"], w["action"]
+    rep = [f"# 艾倫極光週報 ALLEN I³ AURORA", "", f"**{dash}（週{WD[run.weekday()]}）｜精選自 {digest['range']} 艾倫極光日報**", "",
+           f"## {w['headline']}", "", "## 📰 本週 3 則最重要新聞", ""]
+    for i, n in enumerate(news, 1):
+        rep += [f"### {i}. {n['title']}", "", f"{n['why']}", "",
+                f"- 分類：{n['category']}｜出自 {md(dt.date.fromisoformat(n['date']))} 日報",
+                f"- [來源：{n['sourceName']}]({n['source']})", ""]
+    rep += ["## 💡 中年大叔艾倫的 2 則啟發", ""]
+    for i, s in enumerate(ins, 1):
+        rep += [f"### {i}. {s['title']}", "", s["text"], ""]
+    rep += ["## ✅ 本週 1 個行動方案", "", f"### {act['title']}", ""]
+    rep += [f"{i}. {s}" for i, s in enumerate(act["steps"], 1)]
+    if plain(act.get("when")):
+        rep += ["", f"完成期限：{act['when']}"]
+    if digest["missing"]:
+        rep += ["", f"> 資料限制：{', '.join(digest['missing'])} 無日報，未納入彙整。"]
+    (outdir / f"艾倫極光週報_{ymd}.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
+
+    sp = [f"# 艾倫極光週報 社群文案｜{dash}", "", f"精選自 {digest['range']} 艾倫極光日報。三平台文案各自撰寫；圖卡在 pilotone/。", ""]
+    for label, k in (("Facebook", "fb"), ("Instagram", "ig"), ("Threads", "threads")):
+        sp += [f"## {label}（{len(caps[k].strip())} 字元）", "", caps[k].rstrip(), "", "---", ""]
+    sp += ["## 來源網址", ""] + [f"- [{n['sourceName']}｜{n['title']}]({n['source']})" for n in news] + [""]
+    (outdir / f"SocialPost_AuroraWeekly_{dash}.md").write_text("\n".join(sp), encoding="utf-8")
+
+    now = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).strftime("%Y-%m-%dT%H:%M:%S+08:00")
+    manifest = None
+    if cards:
+        manifest = {"version": 1, "topic": TOPIC, "date": dash, "title": info["title"], "autoPublish": False,
+                    "verified": True,
+                    "platforms": {
+                        "fb": {"caption": "fb.txt", "images": [names[k] for k in ("FB", "News", "Insights", "Action")]},
+                        "ig": {"caption": "ig.txt", "images": [names[k] for k in ("Cover", "News", "Insights", "Action")]},
+                        "threads": {"caption": "threads.txt", "images": [names["Cover"]]}},
+                    "producedBy": produced_by, "producedAt": now}
+        # manifest 最後寫（Drive 橋接以它判斷送審包是否完成）；--draft 先存在送審包外，release 才搬進去
+        target = outdir / "manifest.draft.json" if draft else pk / "manifest.json"
+        target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (outdir / "weekly.json").write_text(json.dumps(w, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return [], {"captions": {k: len(v.strip()) for k, v in caps.items()}, "igHashtags": len(hashtags_of(caps["ig"])),
+                "cards": list(names.values()), "title": info["title"], "package": str(pk), "draft": bool(draft)}
+
+
+def release(outdir):
+    """把 --draft 產生的 manifest.draft.json 寫成 pilotone/manifest.json（producedAt 更新為現在）。"""
+    outdir = Path(outdir)
+    pk, src = outdir / "pilotone", outdir / "manifest.draft.json"
+    if (pk / "manifest.json").exists():
+        return ["pilotone/manifest.json 已存在（已送審），不重寫"]
+    if not src.exists():
+        return ["找不到 manifest.draft.json，請先執行 build --draft"]
+    m = json.loads(src.read_text(encoding="utf-8"))
+    files = {c["caption"] for c in m["platforms"].values()} | {i for c in m["platforms"].values() for i in c["images"]}
+    bad = [f for f in sorted(files) if not (pk / f).exists() or (pk / f).stat().st_size == 0]
+    if bad:
+        return ["送審包缺檔或 0 位元組：" + "、".join(bad)]
+    m["producedAt"] = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).strftime("%Y-%m-%dT%H:%M:%S+08:00")
+    (pk / "manifest.json").write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return []
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="艾倫極光週報")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("collect")
+    c.add_argument("--day-root", required=True)
+    c.add_argument("--run-date")
+    c.add_argument("--out")
+    b = sub.add_parser("build")
+    b.add_argument("weekly")
+    b.add_argument("--day-root", required=True)
+    b.add_argument("--out", required=True)
+    b.add_argument("--produced-by", default="艾倫極光週報排程")
+    b.add_argument("--no-cards", action="store_true")
+    b.add_argument("--draft", action="store_true")
+    r = sub.add_parser("release")
+    r.add_argument("out")
+    a = ap.parse_args(argv)
+
+    if a.cmd == "release":
+        errs = release(a.out)
+        print(("失敗：\n- " + "\n- ".join(errs)) if errs else f"OK 已送審 {Path(a.out) / 'pilotone' / 'manifest.json'}")
+        return 1 if errs else 0
+
+    if a.cmd == "collect":
+        run = parse_ymd(a.run_date) if a.run_date else taipei_today()
+        g = collect(a.day_root, run)
+        if a.out:
+            Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(a.out).write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"週報區間 {g['range']}｜有日報 {len(g['days'])} 天｜缺 {', '.join(g['missing']) or '無'}")
+        for day in g["days"]:
+            print(f"\n===== {day['label']} {day['file']}（{len(day['items'])} 則）")
+            if day["focus"]:
+                print(f"今日重點：{day['focus']}")
+            for it in day["items"]:
+                print(f"- [{it['category']}] {it['title']}｜{it['text']}｜{it['sourceName']} {it['source']}")
+            if day.get("raw"):
+                print(day["raw"])
+        return 0
+
+    w = json.loads(Path(a.weekly).read_text(encoding="utf-8"))
+    if not re.fullmatch(r"\d{8}", str(w.get("runDate") or "")):
+        print("驗證失敗：\n- 缺 runDate（YYYYMMDD）")
+        return 1
+    g = collect(a.day_root, parse_ymd(w["runDate"]))
+    errs, warns = validate(w, g)
+    res = None
+    if not errs:
+        errs, res = write_outputs(w, g, a.out, a.produced_by, cards=not a.no_cards, draft=a.draft)
+    if errs:
+        print("驗證失敗：\n- " + "\n- ".join(errs))
+        return 1
+    for x in warns:
+        print("提醒：" + x)
+    print("OK " + json.dumps(res, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
