@@ -84,19 +84,19 @@
     {
       "id": "cs_heatmap_20261201",
       "topic": "heatmap",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -242,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-01T12:03:36.077Z"
+  "generatedAt": "2026-12-01T13:17:02.663Z"
 }
