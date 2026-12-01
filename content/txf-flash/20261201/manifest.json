@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "topic": "txf-flash",
+  "date": "2026-12-01",
+  "title": "外資台指淨空單增至 110,584 口、微台散戶多空比升至 +26.68%：給期貨交易人的 3 個籌碼訊號",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "TXFFlash_Chips_2026-12-01.png",
+        "TXFFlash_Flash_2026-12-01.png",
+        "TXFFlash_Retail_2026-12-01.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "TXFFlash_Chips_2026-12-01.png",
+        "TXFFlash_Flash_2026-12-01.png",
+        "TXFFlash_Retail_2026-12-01.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "TXFFlash_Chips_2026-12-01.png",
+        "TXFFlash_Flash_2026-12-01.png",
+        "TXFFlash_Retail_2026-12-01.png"
+      ]
+    }
+  },
+  "producedBy": "trig_01AX9chVhyFpy13mDpmyLYQJ",
+  "producedAt": "2026-12-01T16:56:37+08:00"
+}
