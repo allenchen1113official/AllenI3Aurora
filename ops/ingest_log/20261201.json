@@ -102,17 +102,37 @@
       }
     },
     {
+      "id": "cs_stockradar_20261201",
+      "topic": "stockradar",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_dailypick_20261201",
       "topic": "dailypick",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122113456329524851",
         "error": null
       },
       "ig": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgaP_51lRqn/",
         "error": null
       },
       "th": {
@@ -248,6 +268,20 @@
       ]
     },
     {
+      "id": "cs_stockradar_20261201",
+      "topic": "stockradar",
+      "date": "20261201",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-01T23:05:03+08:00",
+      "title": "今日關注動態｜台股選股雷達 2026/12/01（週二）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261201",
       "topic": "tsm-prebrief",
       "date": "20261201",
@@ -276,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-01T15:02:12.464Z"
+  "generatedAt": "2026-12-01T15:09:22.789Z"
 }
