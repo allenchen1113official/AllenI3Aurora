@@ -173,13 +173,15 @@ jobs:
           # 艾倫極光週報：content/weekly 有新一期（或重產／補發）→ 立即觸發 focus-update.yml 重建 data/weekly.json，
           # 首頁側欄「本週報報」卡、weekly.html 與歷期彙整隨即換到新一期（否則要等每 3 小時的排程）。
           weekly_seen=""
-          weekly_tree() { git -C .content rev-parse -q --verify "HEAD:content/weekly" 2>/dev/null || echo none; }
+          # 艾倫極光午報比照辦理：content/noon 有新一期 → 觸發 focus-update.yml 讀 Drive 午報寫 data/noon.json（noon.html、今日關注動態）。
+          content_tree() { git -C .content rev-parse -q --verify "HEAD:content/$1" 2>/dev/null || echo none; }
+          weekly_tree() { echo "$(content_tree weekly)+$(content_tree noon)"; }
           weekly_sync() {
             local cur; cur=$(weekly_tree)
             [[ "$cur" != "$weekly_seen" ]] || return 0
-            if [[ "$SOCIAL_DRY_RUN" == "1" ]]; then echo "（dry_run）週報素材有變動，略過觸發 focus-update"; weekly_seen="$cur"; return 0; fi
+            if [[ "$SOCIAL_DRY_RUN" == "1" ]]; then echo "（dry_run）週報／午報素材有變動，略過觸發 focus-update"; weekly_seen="$cur"; return 0; fi
             if gh workflow run focus-update.yml --ref main -R "$GITHUB_REPOSITORY"; then
-              echo "週報素材有變動（$(tpe)）→ 已觸發 focus-update.yml 更新前台"; weekly_seen="$cur"
+              echo "週報／午報素材有變動（$(tpe)）→ 已觸發 focus-update.yml 更新前台"; weekly_seen="$cur"
             else echo "::warning::觸發 focus-update.yml 失敗（$(tpe)），下一輪再試（另有每 3 小時排程保底）"; fi
           }
 

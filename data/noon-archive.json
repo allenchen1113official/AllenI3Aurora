@@ -1,0 +1,118 @@
+[
+  {
+    "ymd": "20261201",
+    "date": "2026.12.01",
+    "dateLabel": "2026/12/01（二）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.01 台股收復 4 萬點與年線，市場焦點在黃仁勳國會聽證。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "台股收復 4 萬點與年線，市場焦點在黃仁勳國會聽證。",
+      "AI 算力的「價格訊號」轉弱：租金數週內跌 30%–40%。",
+      "ITS 與智慧水務都在從試點走向規模採購。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "OpenAI 反訴蘋果：指控以採購力施壓供應商、阻撓 AI 裝置量產",
+            "text": "OpenAI 與裝置子公司於 11/27 在加州聯邦法院提出反訴。",
+            "sources": [
+              {
+                "name": "WinBuzzer",
+                "url": "https://winbuzzer.com/2026/11/30/openai-countersues-apple/"
+              }
+            ]
+          },
+          {
+            "title": "Google DeepCrossAttention：同等模型品質下訓練最快 3 倍",
+            "text": "Google Research 發表改良 Transformer 殘差連接的 DeepCrossAttention。",
+            "sources": [
+              {
+                "name": "Google Research",
+                "url": "https://research.google/blog/supercharging-transformer-residual-connections/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "第 21 屆中國智能交通大會廣州落幕",
+            "text": "大會於 11/20–22 在廣州舉行。",
+            "sources": [
+              {
+                "name": "科技日報",
+                "url": "https://www.stdaily.com/web/gdxw/2026-11/22/content_617313.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "深圳 2026 環境水務科技博覽會：115 家參展",
+            "text": "主題「數智融合，水潤未來」。",
+            "sources": [
+              {
+                "name": "搜狐／新浪財經",
+                "url": "https://www.sohu.com/a/1108143985_122014422"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "intelligence",
+        "title": "財經",
+        "items": [
+          {
+            "title": "台股收復 4 萬點後續攻：今早暫報 41,307 點",
+            "text": "台股 11/30 大漲 1,811.47 點收 41,119.55 點。",
+            "sources": [
+              {
+                "name": "中央社",
+                "url": "https://www.cna.com.tw/news/afe/202612010011.aspx"
+              },
+              {
+                "name": "壹蘋新聞網",
+                "url": "https://news.nextapple.com/finance/20261201/582CC1C0"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：PTT 股票板",
+            "text": "以上為社群觀點，非事實陳述。",
+            "sources": [
+              {
+                "name": "PTT 股票板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1796089369.A.C64.html"
+              },
+              {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/markets/x.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 6,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://drive.google.com/file/d/1a5nFtykLrdxkV7BWkpkFpCI3SY-6KMft/view?usp=drivesdk",
+    "updatedAt": "2026-12-01T17:58:31.747Z"
+  }
+]

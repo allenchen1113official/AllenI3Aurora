@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>艾倫極光午報 · 午間重點速報 — 艾倫報報</title>
+<meta name="description" content="艾倫極光午報：AI、智慧型運輸、智慧水資源、科技與財經的午間重點，每則附原始來源連結。艾倫報報 Allen I³ Aurora。">
+<link rel="icon" href="/AllenI3Aurora/assets/favicon-32x32.png">
+<link rel="stylesheet" href="/AllenI3Aurora/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="艾倫極光午報 · 午間重點速報 — 艾倫報報">
+<meta property="og:description" content="AI、智慧型運輸、智慧水資源、科技與財經的午間重點，每則附原始來源連結。">
+<meta property="og:image" content="https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  html, body { height: auto; }
+  body { margin: 0; min-height: 100vh; color: var(--text-2); }
+  a { color: inherit; }
+  /* hidden 屬性需勝過 .topics/.chips/.sections 等的 display 設定，確保切換版面時能真正隱藏。 */
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-8, 28px) var(--gutter, 20px) var(--space-24, 96px); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand .mark { width: 36px; height: 36px; border-radius: 11px; background: var(--aurora-gradient); display: grid; place-items: center; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 15px; color: var(--text-on-accent); }
+  .brand .name { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 18px; color: var(--text-1); letter-spacing: .02em; }
+  .back { font-size: 14px; color: var(--text-3); text-decoration: none; border: 1px solid var(--border); border-radius: var(--radius-pill, 999px); padding: 7px 15px; transition: .18s; }
+  .back:hover { color: var(--text-1); border-color: var(--border-strong); }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .badge { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; padding: 5px 12px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border); color: var(--text-2); background: var(--night-800); }
+  .badge.tag { background: var(--illumination-soft); color: var(--illumination); border-color: transparent; }
+  h1 { font-family: var(--font-display, system-ui); font-weight: 900; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.1; letter-spacing: -.02em; color: var(--text-1); margin: 0 0 14px; }
+  h1 .accent { background: var(--aurora-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .dek { color: var(--text-2); font-size: 1.05rem; line-height: 1.7; margin: 0 0 22px; max-width: 68ch; }
+  .topics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 26px; }
+  .topic { border: 1px solid var(--border); border-radius: var(--radius-lg, 18px); padding: 15px 17px; background: var(--night-800); }
+  .topic .h { display: flex; align-items: center; gap: 9px; font-weight: 800; color: var(--text-1); font-size: 1.02rem; margin-bottom: 6px; }
+  .topic .sw { width: 13px; height: 13px; border-radius: 4px; flex: none; }
+  .topic .d { font-size: 13px; color: var(--text-3); line-height: 1.5; }
+  .panel { border: 1px solid var(--border); border-radius: var(--radius-xl, 24px); overflow: hidden; background: var(--night-800); box-shadow: var(--shadow-card); margin: 0 0 26px; }
+  .panel .hd { display: flex; align-items: baseline; gap: 10px; padding: 16px 20px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border-subtle); }
+  .panel .hd .t { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.15rem; color: var(--text-1); }
+  .panel .hd .s { font-size: 13px; color: var(--text-3); }
+  .img-box { position: relative; background: #0b0d12; }
+  .img-box img { display: block; width: 100%; height: auto; }
+  .cap { padding: 12px 20px 18px; font-size: 12.5px; color: var(--text-3); line-height: 1.5; }
+  .highlights { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 10px; }
+  .highlights li { position: relative; border: 1px solid var(--border); border-radius: var(--radius-lg, 18px); padding: 14px 18px 14px 40px; background: var(--night-800); color: var(--text-2); font-size: 14.5px; line-height: 1.6; }
+  .highlights li::before { content: ""; position: absolute; left: 17px; top: 20px; width: 8px; height: 8px; border-radius: 3px; background: var(--illumination); }
+  /* 一頁式：分類快速導覽 chips */
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 22px; }
+  .chips a { font-size: 13px; font-weight: 700; letter-spacing: .02em; padding: 6px 13px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border); color: var(--text-2); background: var(--night-800); text-decoration: none; transition: .18s; }
+  .chips a:hover { color: var(--text-1); border-color: var(--border-strong); }
+  /* 一頁式：主題區塊（標題＋條列＋來源） */
+  .sections { display: grid; gap: 18px; margin: 0 0 26px; }
+  .section { border: 1px solid var(--border); border-radius: var(--radius-xl, 24px); background: var(--night-800); box-shadow: var(--shadow-card); overflow: hidden; scroll-margin-top: 16px; }
+  .section > .sh { display: flex; align-items: center; gap: 10px; padding: 15px 20px; border-bottom: 1px solid var(--border-subtle); }
+  .section > .sh .dot { width: 11px; height: 11px; border-radius: 4px; flex: none; }
+  .section > .sh .tag { font-size: 12px; font-weight: 800; letter-spacing: .06em; padding: 3px 9px; border-radius: var(--radius-pill, 999px); background: var(--night-700); color: var(--text-3); border: 1px solid var(--border); }
+  .section > .sh .t { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.12rem; color: var(--text-1); }
+  .section ul { list-style: none; margin: 0; padding: 8px 20px 16px; display: grid; gap: 4px; }
+  .section li { position: relative; padding: 12px 0 12px 20px; border-bottom: 1px solid var(--border-subtle); }
+  .section li:last-child { border-bottom: 0; }
+  .section li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 7px; height: 7px; border-radius: 3px; background: var(--illumination); }
+  .section li .x { color: var(--text-2); font-size: 14.5px; line-height: 1.66; }
+  .section li .src { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--intelligence); text-decoration: none; }
+  .section li .src:hover { text-decoration: underline; }
+  .section li .src svg { opacity: .8; }
+  /* 一頁式：今日重點 callout */
+  .focus { border: 1px solid color-mix(in srgb, var(--illumination) 34%, transparent); border-radius: var(--radius-xl, 24px); background: var(--illumination-soft); padding: 18px 22px; margin: 0 0 26px; }
+  .focus .fh { display: flex; align-items: center; gap: 8px; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.05rem; color: var(--illumination); margin-bottom: 8px; }
+  .focus p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 1.72; }
+  .hashtags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 26px; }
+  .hashtags .ht { font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--illumination) 32%, transparent); color: var(--illumination); white-space: nowrap; }
+  .source-link { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; color: var(--illumination); text-decoration: none; border: 1px solid color-mix(in srgb, var(--illumination) 35%, transparent); border-radius: var(--radius-pill, 999px); padding: 8px 15px; margin: 0 0 26px; transition: .18s; }
+  .source-link:hover { background: var(--illumination-soft); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 30px 0 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border-strong); background: var(--night-800); color: var(--text-1); cursor: pointer; transition: .18s; font-family: inherit; }
+  .btn:hover { border-color: var(--brand); box-shadow: var(--focus-ring); }
+  .btn.primary { background: var(--aurora-gradient); color: var(--text-on-accent); border-color: transparent; }
+  .btn.fb { background: #1877F2; color: #fff; border-color: transparent; }
+  .btn.ig { background: linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF 85%); color: #fff; border-color: transparent; }
+  .btn.th { background: #000; color: #fff; border-color: #2a2a2a; }
+  .note { margin-top: 22px; font-size: 12.5px; color: var(--text-4); line-height: 1.6; border-top: 1px solid var(--border-subtle); padding-top: 16px; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 500; background: var(--night-700); color: var(--text-1); border: 1px solid var(--border); border-radius: var(--radius-md, 14px); padding: 12px 18px; font-size: 14px; line-height: 1.4; box-shadow: var(--shadow-lg); max-width: min(90vw, 460px); text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 720px) { .topics { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .wrap { padding-left: 16px; padding-right: 16px; } }
+
+  .section li .nt { color: var(--text-1); font-weight: 800; font-size: 15.5px; line-height: 1.5; margin-bottom: 5px; }
+  .section li .srcs { display: flex; gap: 6px 14px; flex-wrap: wrap; }
+  .hl { border: 1px solid color-mix(in srgb, var(--illumination) 34%, transparent); border-radius: var(--radius-xl, 24px); background: var(--illumination-soft); padding: 18px 22px; margin: 0 0 26px; }
+  .hl .fh { display: flex; align-items: center; gap: 8px; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.05rem; color: var(--illumination); margin-bottom: 8px; }
+  .hl ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; color: var(--text-2); font-size: 14.5px; line-height: 1.72; }
+  .past { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+  .past a { font-size: 13px; font-weight: 700; padding: 6px 13px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border); color: var(--text-2); background: var(--night-800); text-decoration: none; }
+  .past a.on, .past a:hover { color: var(--text-1); border-color: var(--border-strong); }
+  .h3 { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.05rem; color: var(--text-1); margin: 30px 0 12px; }
+  .empty { border: 1px dashed var(--border); border-radius: var(--radius-xl, 24px); padding: 28px 22px; color: var(--text-3); text-align: center; margin: 0 0 26px; }
+</style>
+</head>
+<body class="aurora-bg">
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/AllenI3Aurora/">
+      <span class="mark">I³</span><span class="name">艾倫報報</span>
+    </a>
+    <a class="back" href="/AllenI3Aurora/">← 回儀表板</a>
+  </div>
+
+  <div class="badges">
+    <span class="badge tag">午報 · ILLUMINATION</span>
+    <span class="badge" id="b-date">午間速報</span>
+    <span class="badge" id="b-count" hidden></span>
+  </div>
+
+  <h1>艾倫極光<span class="accent">午報</span></h1>
+  <p class="dek" id="dek">AI、智慧型運輸、智慧水資源、科技與財經的午間重點，每則附原始來源連結。</p>
+
+  <div class="empty" id="empty" hidden>午報內容尚未就緒，請稍後再回來看看。</div>
+
+  <div class="hl" id="hl" hidden>
+    <div class="fh">✦ 午間重點</div>
+    <ol id="hl-list"></ol>
+  </div>
+
+  <nav class="chips" id="chips" hidden></nav>
+  <div class="sections" id="sections" hidden></div>
+  <div class="hashtags" id="hashtags"></div>
+
+  <a class="source-link" id="source" href="#" target="_blank" rel="noopener noreferrer" hidden>查看午報原文</a>
+
+  <div class="actions">
+    <button class="btn primary" id="share">🔗 一鍵分享</button>
+    <button class="btn fb" id="fb">Facebook</button>
+    <button class="btn th" id="th">Threads</button>
+  </div>
+
+  <div id="past-box" hidden>
+    <div class="h3">歷期午報</div>
+    <div class="past" id="past"></div>
+  </div>
+
+  <p class="note" id="note"></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
+  var TONE_COLOR = { insight: "var(--insight)", intelligence: "var(--intelligence)", illumination: "var(--illumination)" };
+  var $ = function (id) { return document.getElementById(id); };
+  // 一律以 DOM API 建立節點（textContent），不把資料串進 innerHTML。
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function safeUrl(u) { return /^https?:\/\//i.test(String(u || "")) ? String(u) : ""; }
+  function wantYmd() { try { var d = new URLSearchParams(location.search).get("d") || ""; return /^\d{8}$/.test(d) ? d : ""; } catch (e) { return ""; } }
+
+  var current = null;
+  function pageUrl() { return SITE + "noon.html" + (current && current.ymd && wantYmd() ? "?d=" + current.ymd : ""); }
+
+  function render(d) {
+    current = d;
+    var secs = Array.isArray(d.sections) ? d.sections : [];
+    $("empty").hidden = secs.length > 0;
+    $("b-date").textContent = d.dateLabel || "午間速報";
+    if (d.count) { $("b-count").textContent = "共 " + d.count + " 則"; $("b-count").hidden = false; }
+    document.title = "艾倫極光午報｜" + (d.date || "") + " — 艾倫報報";
+
+    var hl = Array.isArray(d.highlights) ? d.highlights.filter(Boolean) : [];
+    var ol = $("hl-list"); ol.replaceChildren();
+    hl.forEach(function (h) { ol.appendChild(el("li", "", h)); });
+    $("hl").hidden = !hl.length;
+
+    var chips = $("chips"); chips.replaceChildren();
+    var box = $("sections"); box.replaceChildren();
+    secs.forEach(function (s, i) {
+      var a = el("a", "", s.tag || s.title); a.href = "#sec-" + (i + 1); chips.appendChild(a);
+      var sec = el("section", "section"); sec.id = "sec-" + (i + 1);
+      var sh = el("div", "sh");
+      var dot = el("span", "dot"); dot.style.background = TONE_COLOR[s.tone] || "var(--brand)";
+      sh.appendChild(dot); sh.appendChild(el("span", "tag", s.tag || "")); sh.appendChild(el("span", "t", s.title || ""));
+      sec.appendChild(sh);
+      var ul = el("ul");
+      (s.items || []).forEach(function (it) {
+        var li = el("li");
+        li.appendChild(el("div", "nt", it.title || ""));
+        if (it.text) li.appendChild(el("div", "x", it.text));
+        var srcs = el("div", "srcs");
+        (it.sources || []).forEach(function (x) {
+          var u = safeUrl(x.url); if (!u) return;
+          var l = el("a", "src", "↗ " + (x.name || "來源")); l.href = u; l.target = "_blank"; l.rel = "noopener noreferrer";
+          srcs.appendChild(l);
+        });
+        if (srcs.childNodes.length) li.appendChild(srcs);
+        ul.appendChild(li);
+      });
+      sec.appendChild(ul); box.appendChild(sec);
+    });
+    chips.hidden = !secs.length; box.hidden = !secs.length;
+
+    var tags = $("hashtags"); tags.replaceChildren();
+    String(d.hashtags || "").split(/\s+/).filter(Boolean).forEach(function (t) { tags.appendChild(el("span", "ht", t)); });
+
+    var src = $("source"), su = safeUrl(d.source);
+    if (su) { src.href = su; src.hidden = false; } else { src.hidden = true; }
+    $("note").textContent = (d.disclaimer || "") + " 本頁為午報原文的一頁式呈現，每則附原始來源連結。";
+  }
+
+  function renderPast(arch, activeYmd) {
+    var list = (Array.isArray(arch) ? arch : []).filter(function (x) { return x && x.ymd; });
+    if (list.length < 2) return;
+    var box = $("past"); box.replaceChildren();
+    list.forEach(function (x) {
+      var a = el("a", x.ymd === activeYmd ? "on" : "", x.dateLabel || x.date || x.ymd);
+      a.href = "/AllenI3Aurora/noon.html?d=" + x.ymd; box.appendChild(a);
+    });
+    $("past-box").hidden = false;
+  }
+
+  var toastTimer = null;
+  function notify(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2800); }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
+    return Promise.resolve(false);
+  }
+  function post() { var d = current || {}; return [d.summary || "艾倫極光午報", "🔗 " + pageUrl(), d.hashtags || ""].join("\n\n"); }
+  function openWin(url) { var w = window.open(url, "_blank", "noopener,noreferrer,width=640,height=720"); if (!w) window.open(url, "_blank", "noopener,noreferrer"); }
+  $("share").addEventListener("click", function () {
+    if (navigator.share) { navigator.share({ title: document.title, text: post(), url: pageUrl() }).catch(function () {}); return; }
+    copyText(post()).then(function (ok) { notify(ok ? "已複製摘要與連結，貼上即可分享 📋" : "請手動複製網址分享 📋"); });
+  });
+  $("fb").addEventListener("click", function () {
+    copyText(post()).then(function (ok) {
+      openWin("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl()));
+      if (ok) notify("已複製完整貼文，在 Facebook 貼上即可發表 📋");
+    });
+  });
+  $("th").addEventListener("click", function () {
+    var d = current || {};
+    openWin("https://www.threads.net/intent/post?text=" + encodeURIComponent([d.summary || "艾倫極光午報", d.hashtags || ""].join("\n\n")) + "&url=" + encodeURIComponent(pageUrl()));
+  });
+
+  function getJson(u) { return fetch(u, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  Promise.all([getJson("/AllenI3Aurora/data/noon.json"), getJson("/AllenI3Aurora/data/noon-archive.json")]).then(function (res) {
+    var latest = res[0], arch = Array.isArray(res[1]) ? res[1] : [];
+    var want = wantYmd();
+    var pick = want ? (arch.filter(function (x) { return x && x.ymd === want; })[0] || (latest && latest.ymd === want ? latest : null)) : null;
+    var d = pick || latest;
+    if (!d) { $("empty").hidden = false; return; }
+    render(d); renderPast(arch, d.ymd);
+  });
+})();
+</script>
+</body>
+</html>

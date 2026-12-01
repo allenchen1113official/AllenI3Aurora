@@ -49,6 +49,16 @@
       "meta": "2026.12.01 · 每日速報",
       "icon": "paper",
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/daily.html"
+    },
+    {
+      "tag": "午報",
+      "tone": "illumination",
+      "icon": "paper",
+      "title": "艾倫極光午報",
+      "desc": "AI・ITS・水資源・財經",
+      "summary": "【午報】2026.12.01 午間重點：1. 台股收復 4 萬點與年線，市場焦點在黃仁勳國會聽證。 2. AI 算力的「價格訊號」轉弱：租金數週內跌 30%–40%。 3. ITS 與智慧水務都在從試點走向規模採購。",
+      "meta": "2026.12.01 · 午間速報（最新）",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/noon.html"
     }
   ],
   "asOf": "2026.12.02",
