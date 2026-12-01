@@ -4,20 +4,20 @@
     {
       "id": "cs_txf-flash_20261201",
       "topic": "txf-flash",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113393299524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgZn4jLESS9/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgZn6b2EWca",
         "error": null
       }
     },
@@ -208,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-01T08:59:28.810Z"
+  "generatedAt": "2026-12-01T09:13:55.015Z"
 }
