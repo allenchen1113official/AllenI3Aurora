@@ -100,6 +100,8 @@ export const CLAUDE_TASKS = [
   //   執行時需 Mac mini 開機、Claude 桌面版與 Chrome 開著，才能用 Claude in Chrome 抓公開資訊觀測站等官方資料）。
   //   舊 trigger（trig_01AvzcAubP2YPje9PTMJ7JEA／trig_01VC1abuTATbeq5ZtLdr8i9y／trig_014g7ZgDMTzq5LY75tV9V7KG）一律停用、不可補跑。
   { id: "trig_015VCDQcyY63P2AixT6a4St8", name: "極光日報・每日來一股", cron: "CRON_TZ=Asia/Taipei 41 17 * * 1-5", check: "",           kind: "produce" },
+  // 艾倫極光週報（2026-12-02）：每週六 07:49 彙整上週日～週五日報 → Drive newsletter/week/<YYYYMMDD>/pilotone/（主題 weekly），綁定 Mac mini；SOP docs/WEEKLY_SOP.md
+  { id: "trig_01Fc8rbze7tsazyhjvcGASYq", name: "艾倫極光週報｜PilotOne 送審",   cron: "CRON_TZ=Asia/Taipei 49 7 * * 6",   check: "",           kind: "post", manual: true },
   { id: "aurora-agent", tid: "trig_014J2SYkJeqeJ8S2QvSM4WAH", name: "AllenI3Aurora Agent 巡檢",      cron: "CRON_TZ=Asia/Taipei 41 7,9,19,21,23 * * *", check: "", kind: "agent", agent: true },
 ];
 
