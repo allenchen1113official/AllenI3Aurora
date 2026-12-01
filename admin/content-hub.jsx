@@ -1315,6 +1315,36 @@ function ytpMergeRm(prev, ids, atIso) {
 }
 const ytpVideoKey = (url) => { const m = String(url || "").match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/); return m ? m[1] : ""; };
 
+const ytpVideoUrl = (url) => { const k = ytpVideoKey(url); return k ? "https://www.youtube.com/watch?v=" + k : ""; };
+const YTP_V_MAX = 100;   // 「筆記影片」清單上限（firestore.rules 的 aurora_ytnotes/videos）
+/* 失敗原因分類（與 scripts/ytnotes/ytnotes.py 的 FAIL_RULES 同一組規則，改這裡要同步）：[代碼, 判斷式, 說明, 重試是否無效] */
+const YTP_FAIL_RULES = [
+  ["members", /members-only|channel's members|Join this channel to get access/i, "會員限定影片，無法下載", true],
+  ["private", /Private video|video is private/i, "私人影片，無法下載", true],
+  ["upcoming", /Premieres in|live event will begin|This live event|is not yet available|Premiere will begin/i, "首播／直播尚未開始，結束後再重試", false],
+  ["bot", /confirm you.re not a bot/i, "YouTube 要求登入驗證，稍後重試", false],
+  ["age", /confirm your age|age-restricted|inappropriate for some users/i, "年齡限制影片，需登入才能下載", false],
+  ["geo", /not available in your country|not made this video available in your country|geo.?restrict/i, "地區限制，台灣無法觀看", true],
+  ["removed", /Video unavailable|has been removed|been terminated|no longer available/i, "影片已下架或無法觀看", true],
+  ["outdated", /HTTP Error 403|Requested format is not available|nsig|Signature extraction|Unable to extract|Failed to extract/i, "可能是 yt-dlp 過舊", false],
+];
+function ytpFail(error) {
+  const e = String(error || "");
+  for (const [kind, re, label, permanent] of YTP_FAIL_RULES) if (re.test(e)) return { kind, label, permanent };
+  return { kind: "", label: "", permanent: false };
+}
+/* 會員限定影片不列入轉錄清單（引擎與進度同步更新前的舊紀錄，由面板自己濾掉） */
+const ytpIsExcluded = (x) => !!x && x.state === "failed" && ytpFail(x.error).kind === "members";
+/* 貼上的文字 → {add:[網址], bad:[認不出的行], dup:已在清單的數量}；have＝已存在的影片 ID */
+function ytpParseUrls(text, have) {
+  const seen = new Set(have || []), add = [], bad = []; let dup = 0;
+  String(text || "").split(/[\s,，]+/).map((l) => l.trim()).filter(Boolean).forEach((l) => {
+    const k = ytpVideoKey(l);
+    if (!k) bad.push(l); else if (seen.has(k)) dup++; else { seen.add(k); add.push(ytpVideoUrl(l)); }
+  });
+  return { add, bad, dup };
+}
+
 function YtpTag({ st, text }) {
   const m = YTP_ST[st] || YTP_ST.queued;
   return <span style={{ padding: "2px 10px", borderRadius: "var(--radius-pill)", fontSize: 11.5, fontWeight: 800, whiteSpace: "nowrap", background: m.bg, color: m.color, border: "1px solid var(--border)" }}>{text || m.label}</span>;
@@ -1349,7 +1379,9 @@ function useYtProgress() {
 /* 儀表板小卡：狀態＋計數＋目前處理中 */
 function HubYtProgressCard({ go }) {
   const { p, err, now } = useYtProgress();
-  const h = ytpHealth(p, now), c = (p && p.counts) || {}, cur = p && p.current && p.current.id ? p.current : null;
+  const h = ytpHealth(p, now), cur = p && p.current && p.current.id ? p.current : null;
+  const c = Object.assign({}, (p && p.counts) || {});
+  if (p && Array.isArray(p.items)) c.failed = p.items.filter((x) => x.state === "failed" && !ytpIsExcluded(x)).length;   // 會員限定不算失敗
   return (
     <section style={{ ...card, padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
       <SecHead title="YouTube 轉錄進度" action="查看全部" onAction={() => go("ytp")} />
@@ -1381,7 +1413,13 @@ function HubYtProgress({ list }) {
   const [ask, setAsk] = useState(null);          // 等待二次確認的 ID 陣列
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);          // {ok, text}
+  const [vids, setVids] = useState(null);        // aurora_ytnotes/videos 的 items（後台「筆記影片」同一份）
+  const [addOpen, setAddOpen] = useState(false);
+  const [addText, setAddText] = useState("");
+  const [addNote, setAddNote] = useState("");
+  const [edit, setEdit] = useState(null);        // {id, url, note}：正在編輯的那一列
   useEffect(() => db.doc(YTP_RM_DOC).onSnapshot((d) => setRm(d.exists ? d.data() : {}), () => setRm({})), []);
+  useEffect(() => db.doc(YTP_VIDEOS_DOC).onSnapshot((d) => setVids(d.exists && Array.isArray(d.data().items) ? d.data().items : []), () => setVids([])), []);
   const who = (auth && auth.currentUser && auth.currentUser.email) || "";
   const canEdit = who === OWNER_EMAIL;
   if (err) return <div style={{ color: "var(--danger)", fontSize: 13 }}>{err}</div>;
@@ -1395,11 +1433,26 @@ function HubYtProgress({ list }) {
   );
   const all = p.items || [], cur = p.current && p.current.id ? p.current : null;
   const pend = ytpPendingRm(rm, p), pendIds = Object.keys(pend);
-  const items = all.filter((x) => !pend[x.id]);   // 已按刪除、等 Mac mini 清除的先不列
+  const vmap = {}; (vids || []).forEach((v) => { const k = ytpVideoKey(v && v.url); if (k) vmap[k] = v; });
+  /* 會員限定：排除在清單之外，只在下方提一行 */
+  const exMap = {};
+  (p.excluded || []).forEach((x) => { if (x && x.id) exMap[x.id] = x; });
+  all.filter(ytpIsExcluded).forEach((x) => { exMap[x.id] = x; });
+  (p.failures || []).forEach((f) => { if (f && f.id && ytpFail(f.error).kind === "members") exMap[f.id] = exMap[f.id] || f; });
+  const excluded = Object.keys(exMap).filter((id) => !pend[id]).map((id) => exMap[id]);
+  /* 剛在後台加入、Mac mini 還沒讀到的影片：先列成「等待讀取」 */
+  const known = new Set(all.map((x) => x.id)), engineAt = Date.parse(p.updatedAt || "") || 0;
+  const waiting = (vids || []).map((v) => ({ v, id: ytpVideoKey(v && v.url) }))
+    .filter(({ v, id }) => id && !known.has(id) && !exMap[id] && Math.max(Date.parse(v.addedAt || "") || 0, Date.parse(v.retry || "") || 0) > engineAt)
+    .map(({ v, id }) => ({ id, url: ytpVideoUrl(v.url), title: "", author: "", state: "queued", waiting: true, at: v.retry || v.addedAt || "" }));
+  const items = waiting.concat(all.filter((x) => !pend[x.id] && !exMap[x.id]));   // 已按刪除、等 Mac mini 清除的先不列
+  const fails = (p.failures || []).filter((f) => ytpFail(f && f.error).kind !== "members");
   const c = {}; items.forEach((x) => { c[x.state] = (c[x.state] || 0) + 1; });
   const rows = filter === "all" ? items : items.filter((x) => x.state === filter);
   const next = ytpNextNote(now), e = p.engine || {};
   const titleOf = (id) => { const x = all.find((y) => y.id === id); return (x && x.title) || id; };
+  const canEditRow = (x) => x.state !== "processing" && ytpIsYt(x.id) && (!!vmap[x.id] || x.state !== "failed");
+  const canEditUrl = (x) => !!vmap[x.id] && (x.state === "queued" || x.state === "failed");   // 還沒開始轉錄、且是後台指定的影片才能換網址
   const canDel = (x) => x.state !== "processing" && ytpRmOk(x.id);
   const picked = rows.filter((x) => sel.has(x.id) && canDel(x)).map((x) => x.id);
   const pickable = rows.filter(canDel);
@@ -1436,6 +1489,73 @@ function HubYtProgress({ list }) {
       await db.doc(YTP_RM_DOC).set({ items: prev.filter((r) => r && !drop.has(r.id)), updatedAt: at });
       setMsg({ ok: true, text: `已復原 ${ids.length} 支（若先前在「筆記影片」清單，需到該分頁重新加入）。` });
     } catch (ex) { setMsg({ ok: false, text: "復原失敗：" + errText(ex) }); }
+    setBusy(false);
+  };
+  const readVids = async () => { const v = await db.doc(YTP_VIDEOS_DOC).get(); return v.exists && Array.isArray(v.data().items) ? v.data().items.slice() : []; };
+  /* 把這些影片從「等待清除」拿掉（重新加入後不該又被 Mac mini 刪掉） */
+  const clearPendingRm = async (ids, at) => {
+    const drop = new Set(ids.filter((id) => pend[id]));
+    if (!drop.size) return;
+    const cur0 = await db.doc(YTP_RM_DOC).get();
+    const prev = cur0.exists && Array.isArray(cur0.data().items) ? cur0.data().items : [];
+    await db.doc(YTP_RM_DOC).set({ items: prev.filter((r) => r && !drop.has(r.id)), updatedAt: at });
+  };
+  /* 新增：寫進後台「筆記影片」清單，Mac mini 下次執行排入佇列；之前失敗的同一支視為重試 */
+  const addVideos = async () => {
+    setBusy(true); setMsg(null);
+    try {
+      const at = new Date().toISOString(), vl = await readVids();
+      const have = new Set(vl.map((y) => ytpVideoKey(y && y.url)).filter(Boolean));
+      const byId = {}; all.forEach((x) => { byId[x.id] = x; });
+      const r = ytpParseUrls(addText, []);
+      const fresh = [], again = [], skipped = [];
+      r.add.forEach((u) => {
+        const k = ytpVideoKey(u), x = byId[k];
+        if (x && x.state !== "failed" && !pend[k]) skipped.push(k);                 // 已在清單（排隊／轉錄中／已有草稿或筆記）
+        else if (have.has(k)) again.push(k);
+        else fresh.push(u);
+      });
+      if (!fresh.length && !again.length) throw new Error(r.bad.length ? `${r.bad.length} 行不是 YouTube 影片網址` : skipped.length ? "這些影片已在清單中" : "請貼上影片網址");
+      if (vl.length + fresh.length > YTP_V_MAX) throw new Error(`「筆記影片」清單上限 ${YTP_V_MAX} 支（目前 ${vl.length} 支），請先刪除已送審的影片`);
+      const note = addNote.trim().slice(0, 120);
+      const out = vl.map((y) => (again.includes(ytpVideoKey(y && y.url)) ? Object.assign({}, y, { retry: at }, note ? { note } : {}) : y))
+        .concat(fresh.map((u) => ({ url: u, note, addedAt: at })));
+      await db.doc(YTP_VIDEOS_DOC).set({ items: out, updatedAt: at });
+      await clearPendingRm(fresh.map(ytpVideoKey).concat(again), at);
+      setAddText(r.bad.join("\n")); if (!r.bad.length) { setAddNote(""); setAddOpen(false); }
+      const extra = [again.length ? `${again.length} 支重新排入` : "", skipped.length ? `${skipped.length} 支已在清單` : "", r.dup ? `${r.dup} 行重複` : "", r.bad.length ? `${r.bad.length} 行不是影片網址（留在輸入框）` : ""].filter(Boolean).join("、");
+      setMsg({ ok: true, text: `已新增 ${fresh.length} 支${extra ? "（" + extra + "）" : ""}，Mac mini 下次執行（最慢約 15 分鐘）開始轉錄。` });
+    } catch (ex) { setMsg({ ok: false, text: "新增失敗：" + errText(ex) }); }
+    setBusy(false);
+  };
+  /* 編輯：改備註；還沒開始的影片可換網址（舊的那支一併從佇列與收件匣清掉） */
+  const saveEdit = async () => {
+    const x = items.find((y) => y.id === edit.id);
+    if (!x) return setEdit(null);
+    setBusy(true); setMsg(null);
+    try {
+      const at = new Date().toISOString(), vl = await readVids();
+      const note = String(edit.note || "").trim().slice(0, 120);
+      const newId = canEditUrl(x) ? ytpVideoKey(edit.url) : x.id;
+      if (!newId) throw new Error("不是 YouTube 影片網址（支援 watch、youtu.be、Shorts、直播存檔）");
+      const i = vl.findIndex((y) => ytpVideoKey(y && y.url) === x.id);
+      if (newId !== x.id) {
+        if (vl.some((y) => ytpVideoKey(y && y.url) === newId) || all.some((y) => y.id === newId && !pend[y.id])) throw new Error("新網址的影片已在清單中");
+        vl[i] = { url: ytpVideoUrl(edit.url), note, addedAt: at };
+        await db.doc(YTP_VIDEOS_DOC).set({ items: vl, updatedAt: at });
+        const cur0 = await db.doc(YTP_RM_DOC).get();
+        const prev = cur0.exists && Array.isArray(cur0.data().items) ? cur0.data().items : [];
+        await db.doc(YTP_RM_DOC).set({ items: ytpMergeRm(prev.filter((r) => r && r.id !== newId), [x.id], at), updatedAt: at });
+        setMsg({ ok: true, text: "已更換網址，Mac mini 下次執行（最慢約 15 分鐘）改轉錄新的影片。" });
+      } else {
+        if (i >= 0) vl[i] = Object.assign({}, vl[i], { note });
+        else if (vl.length >= YTP_V_MAX) throw new Error(`「筆記影片」清單已滿 ${YTP_V_MAX} 支，無法存備註`);
+        else vl.push({ url: "https://www.youtube.com/watch?v=" + x.id, note, addedAt: at });
+        await db.doc(YTP_VIDEOS_DOC).set({ items: vl, updatedAt: at });
+        setMsg({ ok: true, text: "已儲存備註。" });
+      }
+      setEdit(null);
+    } catch (ex) { setMsg({ ok: false, text: "儲存失敗：" + errText(ex) }); }
     setBusy(false);
   };
   /* 失敗的影片重試：寫進後台「筆記影片」清單並更新 retry，Mac mini 下次執行重新排入 */
@@ -1482,13 +1602,36 @@ function HubYtProgress({ list }) {
 
       <section style={{ ...card, padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
-          <h3 style={h2s}>影片清單</h3>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <h3 style={h2s}>影片清單</h3>
+            <button className="ad-btn primary" style={{ padding: "5px 14px", fontSize: 13 }} disabled={busy || !canEdit} aria-expanded={addOpen} onClick={() => setAddOpen((v) => !v)}>＋ 新增影片</button>
+          </div>
           <div role="group" aria-label="篩選狀態" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             <Pill on={filter === "all"} onClick={() => setFilter("all")}>全部 {items.length}</Pill>
             {["processing", "queued", "drafted", "done", "failed"].map((k) => c[k] ? <Pill key={k} on={filter === k} onClick={() => setFilter(k)}>{YTP_ST[k].label} {c[k]}</Pill> : null)}
           </div>
         </div>
+        {addOpen ? (
+          <form aria-label="新增影片" onSubmit={(ev) => { ev.preventDefault(); addVideos(); }} style={{ ...card, padding: "12px 14px", display: "flex", flexDirection: "column", gap: 8, borderColor: "var(--border-aurora)" }}>
+            <label className="ad-lbl" htmlFor="ytp-add-url">影片網址（可一次多支，一行一個）</label>
+            <textarea id="ytp-add-url" className="ad-in" rows={3} style={{ fontSize: 12.5 }} value={addText} onChange={(ev) => setAddText(ev.target.value)}
+              placeholder={"https://www.youtube.com/watch?v=xxxxxxxxxxx\nhttps://youtu.be/xxxxxxxxxxx"} />
+            <label className="ad-lbl" htmlFor="ytp-add-note">備註（選填，只在後台顯示）</label>
+            <input id="ytp-add-note" className="ad-in" maxLength={120} value={addNote} onChange={(ev) => setAddNote(ev.target.value)} placeholder="例：想看的重點" />
+            <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+              <button type="submit" className="ad-btn primary" disabled={busy || !addText.trim()}>{busy ? "處理中…" : "加入轉錄清單"}</button>
+              <button type="button" className="ad-btn ghost" disabled={busy} onClick={() => setAddOpen(false)}>取消</button>
+              <span style={muted}>支援 watch、youtu.be、Shorts、直播存檔；會員限定影片無法轉錄，會自動排除。{vids ? `清單 ${vids.length}／${YTP_V_MAX}` : ""}</span>
+            </div>
+          </form>
+        ) : null}
         {msg ? <div role="status" style={{ fontSize: 13, color: msg.ok ? "var(--success)" : "var(--danger)" }}>{msg.text}</div> : null}
+        {excluded.length ? (
+          <div style={{ fontSize: 12.5, color: "var(--text-3)" }}>
+            已排除會員限定影片 {excluded.length} 支（無法下載，不列入清單）：
+            {excluded.map((x, i) => <span key={x.id}>{i ? "、" : ""}<a href={x.url || "https://www.youtube.com/watch?v=" + x.id} target="_blank" rel="noopener">{x.title || x.id}</a></span>)}
+          </div>
+        ) : null}
         {pendIds.length ? (
           <div style={{ ...card, padding: "10px 14px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, fontSize: 13, color: "var(--text-2)" }}>
             <strong style={{ color: "var(--text-1)" }}>等待清除 {pendIds.length} 支</strong>
@@ -1517,7 +1660,7 @@ function HubYtProgress({ list }) {
           </div>
         ) : null}
         {!canEdit ? <div style={muted}>目前登入非管理者帳號（{OWNER_EMAIL}），僅能檢視。</div> : null}
-        {rows.length === 0 ? <div style={{ ...muted, padding: "12px 0" }}>沒有符合的影片。佇列在 Drive notes/youtube/_engine/queue.txt（一行一個網址）。</div> : (
+        {rows.length === 0 ? <div style={{ ...muted, padding: "12px 0" }}>沒有符合的影片。按「＋ 新增影片」貼上 YouTube 網址即可加入。</div> : (
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead><tr style={{ textAlign: "left", color: "var(--text-3)" }}>
@@ -1529,23 +1672,37 @@ function HubYtProgress({ list }) {
               <tbody>{rows.map((x) => {
                 const post = ytpPost(list, x.id), pst = post ? hubStatus(post) : null;
                 const note = x.state === "processing" ? (x.stageLabel || "") : x.state === "drafted" ? "等 " + tpHm(new Date(next).toISOString()) + " 筆記排程"
-                  : x.state === "failed" ? String(x.error || "").slice(-120) : x.state === "done" && !post ? "等 Drive 橋接（約 10～20 分鐘）" : "";
+                  : x.state === "failed" ? (ytpFail(x.error).label || String(x.error || "").slice(-120)) : x.waiting ? "等 Mac mini 讀取（最慢約 15 分鐘）"
+                  : x.state === "done" && !post ? "等 Drive 橋接（約 10～20 分鐘）" : "";
+                const vn = (vmap[x.id] && vmap[x.id].note) || "", ed = edit && edit.id === x.id ? edit : null, fk = x.state === "failed" ? ytpFail(x.error) : null;
                 return (
                   <tr key={x.id} style={{ borderBottom: "1px solid var(--border)" }}>
                     <td style={{ padding: "9px 6px 9px 10px" }}>
                       <input type="checkbox" aria-label={"選取 " + (x.title || x.id)} disabled={!canDel(x) || !canEdit} checked={sel.has(x.id) && canDel(x)} onChange={() => toggle(x.id)} />
                     </td>
-                    <td style={{ padding: "9px 10px", whiteSpace: "nowrap" }}><YtpTag st={x.state} /></td>
+                    <td style={{ padding: "9px 10px", whiteSpace: "nowrap" }}><YtpTag st={x.state} text={x.waiting ? "等待讀取" : undefined} /></td>
                     <td style={{ padding: "9px 10px", minWidth: 220 }}>
                       <a href={x.url} target="_blank" rel="noopener" style={{ color: "var(--text-1)", fontWeight: 600 }}>{x.title || x.id}</a>
-                      <div style={{ fontSize: 12, color: x.state === "failed" ? "var(--danger)" : "var(--text-3)" }}>{[x.author, note].filter(Boolean).join(" · ")}</div>
+                      <div style={{ fontSize: 12, color: x.state === "failed" ? "var(--danger)" : "var(--text-3)" }} title={x.state === "failed" ? String(x.error || "") : undefined}>{[x.author, note].filter(Boolean).join(" · ")}</div>
+                      {ed ? (
+                        <form aria-label={"編輯 " + (x.title || x.id)} onSubmit={(ev) => { ev.preventDefault(); saveEdit(); }} style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 8 }}>
+                          {canEditUrl(x) ? <input className="ad-in" aria-label="影片網址" style={{ fontSize: 12.5, padding: "6px 9px" }} value={ed.url} onChange={(ev) => setEdit({ ...ed, url: ev.target.value })} placeholder="https://www.youtube.com/watch?v=…" /> : null}
+                          <input className="ad-in" aria-label="備註" maxLength={120} style={{ fontSize: 12.5, padding: "6px 9px" }} value={ed.note} onChange={(ev) => setEdit({ ...ed, note: ev.target.value })} placeholder="備註（選填，只在後台顯示）" />
+                          <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                            <button type="submit" className="ad-btn primary" style={{ padding: "3px 12px", fontSize: 12 }} disabled={busy}>{busy ? "儲存中…" : "儲存"}</button>
+                            <button type="button" className="ad-btn ghost" style={{ padding: "3px 10px", fontSize: 12 }} disabled={busy} onClick={() => setEdit(null)}>取消</button>
+                            {canEditUrl(x) ? null : <span style={{ fontSize: 11.5, color: "var(--text-4)" }}>{vmap[x.id] ? "已開始處理，網址不能更換" : "頻道掃描排入的影片只能加備註"}</span>}
+                          </span>
+                        </form>
+                      ) : vn ? <div style={{ fontSize: 12, color: "var(--text-3)", marginTop: 2 }}>📝 {vn}</div> : null}
                     </td>
                     <td style={{ padding: "9px 10px", fontFamily: "var(--font-mono)", whiteSpace: "nowrap" }}>{ytpDur(x.durationSec)}{x.draftSeconds ? <div style={{ fontSize: 11.5, color: "var(--text-3)" }}>轉 {ytpDur(x.draftSeconds)}</div> : null}</td>
                     <td style={{ padding: "9px 10px", whiteSpace: "nowrap", color: "var(--text-3)" }}>{x.at ? tpMdHm(x.at) : "—"}</td>
                     <td style={{ padding: "9px 10px", whiteSpace: "nowrap" }}>{post ? <StTag st={pst} /> : <span style={muted}>—</span>}</td>
                     <td style={{ padding: "9px 10px", whiteSpace: "nowrap" }}>
                       <span style={{ display: "inline-flex", gap: 6 }}>
-                        {x.state === "failed" && ytpIsYt(x.id) ? <button className="ad-btn ghost" style={{ padding: "3px 10px", fontSize: 12 }} disabled={busy || !canEdit} onClick={() => retry(x)}>重試</button> : null}
+                        {canEditRow(x) && !ed ? <button className="ad-btn ghost" style={{ padding: "3px 10px", fontSize: 12 }} disabled={busy || !canEdit} onClick={() => setEdit({ id: x.id, url: x.url, note: vn })}>編輯</button> : null}
+                        {fk && !fk.permanent && ytpIsYt(x.id) ? <button className="ad-btn ghost" style={{ padding: "3px 10px", fontSize: 12 }} disabled={busy || !canEdit} onClick={() => retry(x)}>重試</button> : null}
                         <button className="ad-btn danger" style={{ padding: "3px 10px", fontSize: 12 }} disabled={busy || !canEdit || !canDel(x)}
                           title={x.state === "processing" ? "轉錄中，完成後才能刪除" : "從轉錄佇列與收件匣移除"} onClick={() => setAsk([x.id])}>刪除</button>
                       </span>
@@ -1558,15 +1715,17 @@ function HubYtProgress({ list }) {
         )}
       </section>
 
-      {(p.failures || []).length ? (
+      {fails.length ? (
         <section style={{ ...card, padding: 18, display: "flex", flexDirection: "column", gap: 8 }}>
           <SecHead title="近 7 天失敗紀錄（failed.txt）" />
-          {p.failures.slice().reverse().map((f, i) => (
+          {fails.slice().reverse().map((f, i) => (
             <div key={i} style={{ fontSize: 12.5, color: "var(--text-2)" }}>
-              <span style={{ fontFamily: "var(--font-mono)", color: "var(--text-3)" }}>{f.at}</span> · <a href={f.url} target="_blank" rel="noopener">{f.id || f.url}</a> · <span style={{ color: "var(--danger)" }}>{f.error}</span>
+              <span style={{ fontFamily: "var(--font-mono)", color: "var(--text-3)" }}>{f.at}</span> · <a href={f.url} target="_blank" rel="noopener">{f.id || f.url}</a> · <span style={{ color: "var(--danger)" }}>{ytpFail(f.error).label && !String(f.error).includes("｜") ? ytpFail(f.error).label + "｜" : ""}{f.error}</span>
             </div>
           ))}
-          <div style={muted}>下載失敗多半是 yt-dlp 過舊：在 Mac mini 執行 brew upgrade yt-dlp，再把網址加回 queue.txt。</div>
+          {fails.some((f) => { const k = ytpFail(f.error).kind; return !k || k === "outdated"; })
+            ? <div style={muted}>HTTP 403、格式或解析類的錯誤多半是 yt-dlp 過舊：在 Mac mini 執行 brew upgrade yt-dlp，再到影片清單按「重試」。私人、下架、地區限制的影片重試無效，請直接刪除。</div>
+            : <div style={muted}>私人、下架、地區限制的影片重試無效，請直接刪除；首播／直播尚未開始的，結束後再按「重試」。</div>}
         </section>
       ) : null}
 

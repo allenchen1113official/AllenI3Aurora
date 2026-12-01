@@ -80,6 +80,7 @@ bash "$HOME/Library/CloudStorage/GoogleDrive-allenchen1113.official@gmail.com/�
 5. 維護：
    - **撤回**：還在「等待讀取／排隊中」的影片，按「移除」再「儲存變更」；已在轉錄的不會中斷、已有草稿或筆記的不受影響。
    - **重試**：狀態「失敗」的影片按「↻ 重試」再「儲存變更」（先看失敗原因；403 類多半要在 Mac mini `brew upgrade yt-dlp`）。
+   - **PilotOne 中控台也能編修（2026-12-01）**：「YouTube 轉錄 → 影片清單」的「＋ 新增影片」（貼網址，可多支＋備註）、每列「編輯」（改備註；還沒開始轉錄且由後台指定的影片可換網址）、「刪除」、「重試」，寫的是同一份 `aurora_ytnotes/videos`，按下即生效、不必另外儲存。剛新增的影片在 Mac mini 讀到之前顯示「等待讀取」。
    - **清理**：「清掉已送審」一次移除做完的影片再儲存；清單上限 100 支。
    - 「無進度紀錄・可能已完成」＝加入超過 2 天、進度面板已不再保留該筆（只留近 14 天／20 筆已送審），到 `ytnotes.html` 或 PilotOne 內容庫確認後可移除。
 
@@ -101,7 +102,9 @@ bash "$HOME/Library/CloudStorage/GoogleDrive-allenchen1113.official@gmail.com/�
 - 中文：FunASR＋熱詞，轉完套替換規則、OpenCC s2twp；≤15 分鐘再跑 whisper 當第二意見。英文：YouTube 人工字幕優先（自動字幕不算），沒有才用 whisper。
 - 校正：修錯字、同音字、標點、斷句；去口吃與「嗯」「呃」但保留口氣；拿不準標【?猜測】，聽不到標【聽不清】，不硬編。
 - 社群貼文只放**自己的話寫的重點筆記**＋原片連結；逐字稿只存在筆記，不公開貼、不重新上傳原片。
-- 頻道掃描：新加入的頻道第一次只建立基準（不灌舊片）；超過 180 分鐘的影片不自動處理；每輪最多 20 支；下載失敗記進 `failed.txt` 後跳過（先 `brew upgrade yt-dlp`）。
+- 頻道掃描：新加入的頻道第一次只建立基準（不灌舊片）；超過 180 分鐘的影片不自動處理；每輪最多 20 支；下載失敗記進 `failed.txt` 後跳過。
+- 失敗原因分類（2026-12-01；`ytnotes.py` 的 `FAIL_RULES`＝面板 `YTP_FAIL_RULES`，兩邊同一組規則，測試會比對）：會員限定、私人、已下架、地區限制（重試無效）；首播／直播尚未開始、年齡限制、登入驗證（之後可重試）；HTTP 403／格式／解析類才是 yt-dlp 過舊（`brew upgrade yt-dlp` 後重試）。
+- **會員限定影片排除在轉錄清單之外**：頻道掃描看到 `availability` 為 `subscriber_only`／`premium_only`／`private`／`needs_auth` 就不排入；仍排到而下載失敗的，不寫 `failed.txt`、不列入影片清單與失敗計數，只在進度檔 `excluded` 留一筆，面板顯示「已排除會員限定影片 N 支」。`config.json` 有設 `cookies_from_browser`（用已加入會員的瀏覽器帳號）時掃描不略過。測試 `python3 -m unittest scripts/ytnotes/test_failures.py`。
 - 一次只跑一個轉錄（檔案鎖）；FunASR 約吃 3 GB 記憶體。
 
 ## 轉錄進度面板（PilotOne 中控台 → 「YouTube 轉錄」分頁；儀表板也有一張小卡）
