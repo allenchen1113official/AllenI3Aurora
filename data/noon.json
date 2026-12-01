@@ -3,13 +3,13 @@
   "date": "2026.12.01",
   "dateLabel": "2026/12/01（二）",
   "title": "艾倫極光午報",
-  "subtitle": "AI・ITS・水資源・財經",
-  "summary": "【午報】艾倫極光午報｜2026.12.01 台股收復 4 萬點與年線，市場焦點在黃仁勳國會聽證。",
-  "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #財經 #艾倫報報 #AllenI3Aurora",
+  "subtitle": "AI・ITS・水資源・科技・財經",
+  "summary": "【午報】艾倫極光午報｜2026.12.01 台股昨（11/30）大漲 1,811.47 點收 41,119.55 點、收復 4 萬點與年線，今早開高續漲逾百點；市場焦點全押在黃仁勳今（12/1）眾院閉門詢問與 12/3 參院公開聽證。",
+  "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "台股收復 4 萬點與年線，市場焦點在黃仁勳國會聽證。",
-    "AI 算力的「價格訊號」轉弱：租金數週內跌 30%–40%。",
-    "ITS 與智慧水務都在從試點走向規模採購。"
+    "台股昨（11/30）大漲 1,811.47 點收 41,119.55 點、收復 4 萬點與年線，今早開高續漲逾百點；市場焦點全押在黃仁勳今（12/1）眾院閉門詢問與 12/3 參院公開聽證。",
+    "AI 算力的「價格訊號」轉弱：報導指部分輝達高階伺服器晶片多年期租金數週內跌 30%–40%，Burry 隨即示警；輝達同時被傳暫停對東南亞四國出貨 AI 伺服器。",
+    "基礎建設面持續數位化：廣州第 21 屆中國智能交通大會、台灣 TISSA×中華智慧運輸協會交流會（劍指 2029 ITS 世界大會），以及深圳水博會「數智融合，水潤未來」，ITS 與智慧水務都在從試點走向規模採購。"
   ],
   "sections": [
     {
@@ -19,21 +19,31 @@
       "items": [
         {
           "title": "OpenAI 反訴蘋果：指控以採購力施壓供應商、阻撓 AI 裝置量產",
-          "text": "OpenAI 與裝置子公司於 11/27 在加州聯邦法院提出反訴。",
+          "text": "OpenAI 與裝置子公司 io Products 於 11/27 在加州聯邦法院提出反訴，指蘋果利用採購力限制其消費性裝置所需的製造產能與工藝，包括供應商把 OpenAI 的金屬表面處理改排夜班、另一家製造商受威脅後退出。AI 硬體戰正從模型延燒到供應鏈卡位，值得關注對代工生態的影響。",
           "sources": [
             {
               "name": "WinBuzzer",
-              "url": "https://winbuzzer.com/2026/11/30/openai-countersues-apple/"
+              "url": "https://winbuzzer.com/2026/11/30/openai-countersues-apple-accusing-it-of-pressuring-hardware-suppliers-xcxwbn/"
             }
           ]
         },
         {
           "title": "Google DeepCrossAttention：同等模型品質下訓練最快 3 倍",
-          "text": "Google Research 發表改良 Transformer 殘差連接的 DeepCrossAttention。",
+          "text": "Google Research 發表改良 Transformer 殘差連接的 DeepCrossAttention，宣稱在模型品質相當下訓練速度最高可提升 3 倍，登上 Hacker News 熱門。若能落地，等於直接壓低大模型訓練的算力成本。",
           "sources": [
             {
               "name": "Google Research",
               "url": "https://research.google/blog/supercharging-transformer-residual-connections/"
+            }
+          ]
+        },
+        {
+          "title": "AI 晶片租金傳跌 30%–40%，Burry 示警輝達估值",
+          "text": "據 The Information 報導，部分輝達最先進伺服器晶片的多年期租金近幾週下跌 30%–40%，有新創取得 B200/B300 三到五年租約最高 2 成折扣；Michael Burry 表示若屬實，「股價還有得追」。算力租價是 AI 基建供需最即時的溫度計。",
+          "sources": [
+            {
+              "name": "Yahoo Finance（Stocktwits）",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-flags-nvidia-stock-024136128.html"
             }
           ]
         }
@@ -45,12 +55,22 @@
       "title": "ITS 智慧型運輸",
       "items": [
         {
-          "title": "第 21 屆中國智能交通大會廣州落幕",
-          "text": "大會於 11/20–22 在廣州舉行。",
+          "title": "第 21 屆中國智能交通大會廣州落幕：公、鐵、水、空、車全域數智化",
+          "text": "大會於 11/20–22 在廣州舉行，主題「數智賦能 綠色轉型 構建發展新格局」，涵蓋公路、鐵路、水路、空中與汽車領域；美國 ITS America、ERTICO 與亞太 ITS 協會代表皆以視訊致辭。顯示 AI＋交通已是跨國 ITS 組織的共同議程。",
           "sources": [
             {
               "name": "科技日報",
               "url": "https://www.stdaily.com/web/gdxw/2026-11/22/content_617313.html"
+            }
+          ]
+        },
+        {
+          "title": "台灣「AI 領航．智行無界」智慧交通產業升級交流會：瞄準 2029 ITS 世界大會商機",
+          "text": "TISSA 與中華智慧運輸協會於 11/27 在集思北科大舉辦交流會，以「政策 × 技術 × 應用 × 商機」為主軸，邀交通部科技及資訊司司長、ITS 協會數位轉型推動小組主委（說明 2029 ITS 世界大會商機）與 Google Cloud 講者。對國內 ITS 廠商與公部門是未來三年布局的關鍵窗口。",
+          "sources": [
+            {
+              "name": "蕃新聞／中央社",
+              "url": "https://n.yam.com/Article/20261118180674"
             }
           ]
         }
@@ -62,12 +82,59 @@
       "title": "智慧水資源",
       "items": [
         {
-          "title": "深圳 2026 環境水務科技博覽會：115 家參展",
-          "text": "主題「數智融合，水潤未來」。",
+          "title": "深圳 2026 環境水務科技博覽會：115 家參展、近半首發新技術",
+          "text": "第三屆節水產業創新發展成果展暨 2026 環境水務產業科技博覽會於 11/26–28 在深圳舉辦，主題「數智融合，水潤未來」，115 家產業鏈單位參展、近半數首發新技術或新產品，展出水質線上自動監測、聲學都卜勒流速流量儀與雷達流量計等智慧水務方案（參展企業稿）。",
           "sources": [
             {
               "name": "搜狐／新浪財經",
               "url": "https://www.sohu.com/a/1108143985_122014422"
+            }
+          ]
+        },
+        {
+          "title": "（延續關注）首爾徵求大口徑水管「隱藏漏水」偵測技術，12/11 截止",
+          "text": "首爾市針對直徑 2.2–2.4 公尺、埋深逾 7 公尺的輸水幹管徵求漏水早期偵測技術，受理至 12/11，預計選出約 3 項技術於明年實管測試。大管破裂占比低但衝擊極大，是聲學與 AI 偵漏的關鍵戰場。",
+          "sources": [
+            {
+              "name": "Seoul Economic Daily",
+              "url": "https://en.sedaily.com/society/2026/11/30/seoul-seeks-new-technology-to-detect-hidden-water-main-leaks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "科技",
+      "tone": "intelligence",
+      "title": "科技",
+      "items": [
+        {
+          "title": "輝達傳暫停對東南亞四國出貨 AI 伺服器",
+          "text": "據金融時報報導，輝達要求製造夥伴暫停向馬來西亞、新加坡、泰國、印尼出貨 AI 伺服器，Dell 與 Super Micro 已通知買家待出貨訂單無法交付；此舉發生在美國收緊出口管制、要求區域雲端業者申請許可之後，也恰在黃仁勳國會作證前夕。對台灣伺服器供應鏈出貨節奏是直接變數。",
+          "sources": [
+            {
+              "name": "TradingView（Stocktwits）",
+              "url": "https://www.tradingview.com/news/stocktwits:56bf8fd30094b:0-nvidia-reportedly-halts-ai-server-shipments-to-southeast-asia-ahead-of-jensen-huang-s-congress-testimony/"
+            }
+          ]
+        },
+        {
+          "title": "資料中心 45°C 進水溫度「打掛」冷水機組",
+          "text": "The Register 指出，高密度 AI 機櫃推高冷卻水進水溫度至 45°C，正讓傳統冷水機組失效，多數人還沒注意到。AI 機房的散熱與用水，正成為能源與水資源管理的新交會點。",
+          "sources": [
+            {
+              "name": "The Register",
+              "url": "https://www.theregister.com/hpc/2026/11/26/45c-inlets-just-killed-the-chiller-most-people-havent-noticed-yet/5311831"
+            }
+          ]
+        },
+        {
+          "title": "黑五購物網站驚見 WebRTC 信用卡側錄腳本",
+          "text": "資安研究揭露多個熱門購物網站被植入利用 WebRTC 傳送資料的信用卡側錄腳本，可繞過一般網路監控。年底購物季，電商與支付端的前端完整性檢查要再加強。",
+          "sources": [
+            {
+              "name": "InfoHawk",
+              "url": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer"
             }
           ]
         }
@@ -75,12 +142,12 @@
     },
     {
       "tag": "財經",
-      "tone": "intelligence",
+      "tone": "insight",
       "title": "財經",
       "items": [
         {
           "title": "台股收復 4 萬點後續攻：今早暫報 41,307 點",
-          "text": "台股 11/30 大漲 1,811.47 點收 41,119.55 點。",
+          "text": "台股 11/30 大漲 1,811.47 點收 41,119.55 點，收復 4 萬點與年線（約 39,705 點），法人認為恐慌賣壓已化解；12/1 開盤小漲後一度上漲逾百點、暫報 41,307.41 點，台積電則開低 10 元暫報 2,270 元。後市緊盯黃仁勳國會質詢結果。",
           "sources": [
             {
               "name": "中央社",
@@ -88,29 +155,43 @@
             },
             {
               "name": "壹蘋新聞網",
-              "url": "https://news.nextapple.com/finance/20261201/582CC1C0"
+              "url": "https://news.nextapple.com/finance/20261201/582CC1C01A2E13A4A0DCF0DA3CC0DE01"
             }
           ]
         },
         {
-          "title": "社群熱議：PTT 股票板",
-          "text": "以上為社群觀點，非事實陳述。",
+          "title": "美股強彈：費半漲 2.74%，Anthropic 大漲 15.86% 創掛牌收盤新高",
+          "text": "美股四大指數 11/30 同步收紅，費城半導體指數漲 252 點（2.74%）收 9,438.71 點；Anthropic 漲 14.57 美元（15.86%）收 106.45 美元，創掛牌以來收盤新高（IPO 價 83 美元）。另比特幣已連 8 週下跌、11 月跌約 22%，風險資產走勢分歧。",
+          "sources": [
+            {
+              "name": "中央社",
+              "url": "https://www.cna.com.tw/news/afe/202612010011.aspx"
+            },
+            {
+              "name": "Yahoo Finance（Stocktwits）",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-hearings-anthropic-ipo-bitcoins-112830080.html"
+            }
+          ]
+        },
+        {
+          "title": "社群熱議：PTT 股票板熱議「黃仁勳 12/1 閉門詢問生變」（81 推）",
+          "text": "聯合報轉述 Politico：眾院情報委員會共和黨退出今日閉門詢問，僅 4 名議員能直接提問，黃仁勳另將於 12/3 出席參院銀行委員會公開聽證。PTT 鄉民多解讀為「共和黨放手」、有人喊台股大漲，也有人認為民主黨不會罷休（以上為社群觀點，非事實陳述）；Stocktwits 上 NVDA 散戶情緒則在「中性」與「看空」間擺盪（媒體轉述）。",
           "sources": [
             {
               "name": "PTT 股票板",
               "url": "https://www.ptt.cc/bbs/Stock/M.1796089369.A.C64.html"
             },
             {
-              "name": "Yahoo Finance",
-              "url": "https://finance.yahoo.com/markets/x.html"
+              "name": "Yahoo Finance（Stocktwits）",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-hearings-anthropic-ipo-bitcoins-112830080.html"
             }
           ]
         }
       ]
     }
   ],
-  "count": 6,
+  "count": 13,
   "disclaimer": "本文僅供資訊參考，非投資建議。",
-  "source": "https://drive.google.com/file/d/1a5nFtykLrdxkV7BWkpkFpCI3SY-6KMft/view?usp=drivesdk",
-  "updatedAt": "2026-12-01T17:58:31.747Z"
+  "source": "https://docs.google.com/document/d/1a5nFtykLrdxkV7BWkpkFpCI3SY-6KMft/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+  "updatedAt": "2026-12-01T18:00:14.548Z"
 }
