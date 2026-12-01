@@ -6,17 +6,17 @@
       "topic": "tsm-prebrief",
       "queueState": "pending",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113534335524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
+        "state": "processing",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "approved",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -44,19 +44,19 @@
     {
       "id": "cs_pn-caijing-20261201_20261202",
       "topic": "pn-caijing-20261201",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-01T23:38:20.194Z"
+  "generatedAt": "2026-12-01T23:39:51.608Z"
 }
