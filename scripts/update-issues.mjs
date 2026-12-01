@@ -164,7 +164,8 @@ async function main() {
         date: ymdDisplay(dateYmd),
         title,
         summary,
-        link: `${SITE_URL}?issue=${ymdIso(dateYmd)}`,
+        // 週報有自己的前台頁面（weekly.html?wk=<期別日期>）；日報／月報維持 ?issue= 深連結。
+        link: cad.key === "week" ? `${SITE_URL}weekly.html?wk=${dateYmd}` : `${SITE_URL}?issue=${ymdIso(dateYmd)}`,
       };
     } catch (e) {
       console.error(`節奏 ${cad.key} 讀取失敗：`, e.message);

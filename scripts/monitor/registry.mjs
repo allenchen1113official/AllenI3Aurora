@@ -60,6 +60,8 @@ export const DATA_CHECKS = [
     source: "Claude 排程 07:00 → focus-update 讀 Drive" },
   { key: "daily-date", label: "日報換日",           file: "data/daily.json",              type: "date", field: "date",     cadence: "daily",   readyAt: "09:30",
     source: "daily-rollover／daily-update 08:00" },
+  { key: "noon",       label: "艾倫極光午報",       file: "data/noon.json",               type: "date", field: "date",     cadence: "daily",   readyAt: "18:00",
+    source: "Claude 排程 11:30 前後寫 Drive → focus-update 讀 Drive" },
   { key: "heatmap",    label: "台股熱力圖",         file: "data/heatmap.json",            type: "date", field: "date",     cadence: "weekday", readyAt: "23:45",
     source: "Claude 排程 18:00 → focus-update 帶入" },
   { key: "stockradar", label: "台股選股雷達",       file: "data/stockradar.json",         type: "date", field: "date",     cadence: "weekday", readyAt: "23:59",

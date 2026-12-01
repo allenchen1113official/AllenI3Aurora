@@ -348,7 +348,7 @@
   }
 
   /* ---------- 本期報報 · 日報：每日發布的所有日報 ----------
-     日報＝今日關注動態（台股盤前速報／熱力圖／選股雷達／每日來一股／艾倫極光日報）。
+     日報＝今日關注動態（台股盤前速報／熱力圖／選股雷達／每日來一股／艾倫極光日報／艾倫極光午報）。
      讀同源 data/focus.json（focus-update.yml 每次有新內容即重寫），所以任何一則日報
      發布後這裡就跟著更新，不必另外維護。
      dailyDigest 為純函式，測試 scripts/issue-daily.test.mjs 直接取這一段執行（勿在標記內寫 JSX）。 */
@@ -380,8 +380,37 @@
     }
     return { date: latest, count: items.length, freshCount: fresh, items: items };
   }
+  /* 週報分頁：讀同源 data/weekly.json 的 latest（與 weekly.html、首頁側欄「本週報報」卡同一份），
+     「閱讀全文」連到 weekly.html?wk=<期別日期>。沒有資料回傳 null（退回 newsletter-current.json）。 */
+  function weeklyCurrent(latest) {
+    if (!latest || !/^\d{8}$/.test(String(latest.runDate || "")) || !latest.headline) return null;
+    var news = Array.isArray(latest.news) ? latest.news : [];
+    var lines = [];
+    var head = [latest.theme ? "本期主題「" + latest.theme + "」" : "", latest.range || latest.rangeShort || ""].filter(Boolean).join(" · ");
+    if (head) lines.push(head);
+    for (var i = 0; i < news.length && i < 3; i++) if (news[i] && news[i].title) lines.push((i + 1) + ". " + news[i].title);
+    return {
+      no: latest.no, date: String(latest.date || ""), title: String(latest.headline),
+      summary: lines.join("\n"), link: "/AllenI3Aurora/weekly.html?wk=" + latest.runDate,
+    };
+  }
   /* issue-daily:end */
   window.dailyDigest = dailyDigest;
+  window.weeklyCurrent = weeklyCurrent;
+
+  const WEEKLY_URL = "/AllenI3Aurora/data/weekly.json";
+  function useWeeklyLatest() {
+    const [latest, setLatest] = React.useState(null);
+    React.useEffect(() => {
+      let alive = true;
+      fetch(WEEKLY_URL, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => { if (alive && j && j.latest) setLatest(j.latest); })
+        .catch(() => {});
+      return () => { alive = false; };
+    }, []);
+    return latest;
+  }
 
   const FOCUS_URL = "/AllenI3Aurora/data/focus.json";
   function useDailyFocus() {
@@ -459,7 +488,9 @@
     const I = window.Icons;
     const data = useCurrentIssues();
     const [cad, setCad] = React.useState("day");
-    const cur = currentFor(cad, data);
+    let cur = currentFor(cad, data);
+    const wk = weeklyCurrent(useWeeklyLatest());
+    if (cad === "week" && wk) cur = { ...cur, date: wk.date || cur.date, title: wk.title, summary: wk.summary, link: wk.link, no: wk.no };
     const digest = dailyDigest(useDailyFocus());
     const showDigest = cad === "day" && digest.count > 0; // focus.json 讀不到時退回單張摘要卡
     return (
@@ -482,6 +513,7 @@
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(5,7,15,.82), transparent 60%)" }} />
             <div style={{ position: "absolute", top: 16, left: 16, display: "flex", gap: 8 }}>
               <Badge tone={cur.tone} variant="solid">{cur.kind}</Badge>
+              {cur.no ? <Badge tone="neutral">第 {cur.no} 期</Badge> : null}
               {cur.date ? <Badge tone="neutral">{cur.date}</Badge> : null}
             </div>
           </div>

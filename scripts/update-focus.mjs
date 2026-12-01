@@ -24,6 +24,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { focusItem as dailypickFocusItem, insertFocus } from "./dailypick/latest-core.mjs";
+import { noonFocusItem, insertNoonFocus } from "./noon/noon-core.mjs";
 
 const OUT = "data/focus.json";
 const SA = process.env.GDRIVE_SERVICE_ACCOUNT;
@@ -608,6 +609,12 @@ async function main() {
     const dp = JSON.parse(readFileSync("data/dailypick/latest.json", "utf8"));
     finalItems = insertFocus(items, dailypickFocusItem(dp, today));
   } catch (e) { console.error("每日來一股卡片（data/dailypick/latest.json）讀取失敗（略過）：", e.message); }
+
+  // 艾倫極光午報：讀同源 data/noon.json（scripts/noon/update-noon.mjs 於本腳本之前產出），
+  // 卡片排在「日報」之後，連到前台 noon.html。讀不到就不加，不影響其他來源。
+  try {
+    finalItems = insertNoonFocus(finalItems, noonFocusItem(JSON.parse(readFileSync("data/noon.json", "utf8")), today));
+  } catch (e) { console.error("午報卡片（data/noon.json）讀取失敗（略過）：", e.message); }
 
   const result = { items: finalItems, asOf: ymdDisplay(today), updatedAt: new Date().toISOString() };
   mkdirSync(dirname(OUT), { recursive: true });
