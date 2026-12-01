@@ -1,16 +1,42 @@
 {
   "date": "2026-12-02",
-  "posts": [],
+  "posts": [
+    {
+      "id": "cs_weekly_20261202",
+      "topic": "weekly",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
   "lastIngest": [
     {
       "id": "cs_weekly_20261202",
       "topic": "weekly",
       "date": "20261202",
-      "status": "invalid",
-      "errors": [
-        "未知的主題代碼「weekly」"
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T01:18:24+08:00",
+      "title": "艾倫極光週報 第 1 週｜一週內暴跌 17.5% 又狂飆 3,310 點：台股投資人該記住的 2 件事",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
       ]
     }
   ],
-  "generatedAt": "2026-12-01T17:25:24.409Z"
+  "generatedAt": "2026-12-01T18:06:55.497Z"
 }
