@@ -52,6 +52,8 @@ python3 make_weekly.py release <newsletter/week/YYYYMMDD>                       
 - 期別：2026-11-28＝第 1 週，之後每週六 +1（`week_no`）；文案標題、圖卡右上角、週報 md 都會標「第 N 週」。
 - 前台：`weekly.html`（`?wk=<YYYYMMDD>` 指定期別；依 Step 1～7 呈現新聞、艾倫啟發、行動方案、社群圖卡與歷期清單）讀 `data/weekly.json`；「歷期彙整」的週報分頁也讀同一份（`ui_kits/aurora/kit.jsx` 的 `loadDailyArchive`）。
 - `data/weekly.json` 由 `focus-update.yml`（每 3 小時）→ `scripts/weekly/update-weekly.mjs`（純邏輯 `site-core.mjs`）從 content 分支 `content/weekly/<YYYYMMDD>/manifest.json` 的 `site` 區塊產生；圖卡用 content 分支 raw 網址（優先 `_publish/*.jpg`）。送審包進 content 分支後最慢 3 小時前台更新，與 PilotOne 是否核准無關。測試 `node --test scripts/weekly/site.test.mjs`。
+- 首頁側欄「本週報報」卡（`ui_kits/aurora/kit.jsx` 的 `WeeklyTeaser`／純函式 `weeklyTeaser`）讀同一份 `data/weekly.json`，**不寫死期別、不需人工更新**：最新一期出刊當天起 3 天（週六～週一）顯示「本週報報已出刊・第 N 期」＋該期連結；其餘時間顯示「本週報報即將發送・第 N+1 期・MM/DD（六）08:00」，按鈕連到最新一期。期別依日曆週遞增（同 `week_no`）。
+- 即時同步：`social-publish.yml` 常駐輪詢每次匯入後比對 content 分支 `content/weekly` 的 tree（`weekly_sync`），有新一期／重產／補發就以 workflow_dispatch 觸發 `focus-update.yml`，前台約 10 分鐘內換到新一期；每 3 小時排程為保底。
 - 補發（PilotOne 的 Drive 橋接與匯入只收台北「今天與昨天」的日期）：`build --publish-date <今天 YYYYMMDD>`，送審包日期用今天、文案會註明「YYYY/MM/DD 補發」，再把 `pilotone/` 內容放到 content 分支 `content/weekly/<今天>/`（或 Drive `newsletter/week/<今天>/pilotone/`）。第 1 週（11/28）即以此方式於 12/02 補發。
 
 ## 手動補跑／重做

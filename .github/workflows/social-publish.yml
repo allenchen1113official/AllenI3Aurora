@@ -162,10 +162,25 @@ jobs:
             # 每輪先同步 content 分支（上一輪或 Mac mini 排程可能已推新素材）
             git -C .content fetch -q origin content && git -C .content reset -q --hard origin/content \
               || echo "::warning::content 分支同步失敗，沿用本機版本"
+            [[ -n "$weekly_seen" ]] || weekly_seen=$(weekly_tree)
             rm -f "$INGEST_RESULT"
             node scripts/social/drive-bridge.mjs .content || echo "::warning::Drive 橋接失敗（$(tpe)），下一輪再試"
             node scripts/social/ingest-content.mjs .content || echo "::warning::素材匯入失敗（$(tpe)），下一輪再試"
             node scripts/social/notify-review.mjs "$INGEST_RESULT" || echo "::warning::審核通知失敗（$(tpe)）"
+            weekly_sync
+          }
+
+          # 艾倫極光週報：content/weekly 有新一期（或重產／補發）→ 立即觸發 focus-update.yml 重建 data/weekly.json，
+          # 首頁側欄「本週報報」卡、weekly.html 與歷期彙整隨即換到新一期（否則要等每 3 小時的排程）。
+          weekly_seen=""
+          weekly_tree() { git -C .content rev-parse -q --verify "HEAD:content/weekly" 2>/dev/null || echo none; }
+          weekly_sync() {
+            local cur; cur=$(weekly_tree)
+            [[ "$cur" != "$weekly_seen" ]] || return 0
+            if [[ "$SOCIAL_DRY_RUN" == "1" ]]; then echo "（dry_run）週報素材有變動，略過觸發 focus-update"; weekly_seen="$cur"; return 0; fi
+            if gh workflow run focus-update.yml --ref main -R "$GITHUB_REPOSITORY"; then
+              echo "週報素材有變動（$(tpe)）→ 已觸發 focus-update.yml 更新前台"; weekly_seen="$cur"
+            else echo "::warning::觸發 focus-update.yml 失敗（$(tpe)），下一輪再試（另有每 3 小時排程保底）"; fi
           }
 
           # 常看 YouTube 轉錄進度 → aurora_ops/ytnotes_progress（只讀 Drive、只寫這一份文件；dry_run 只印不寫）

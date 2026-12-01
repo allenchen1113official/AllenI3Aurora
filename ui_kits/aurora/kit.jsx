@@ -314,6 +314,54 @@ window.KIT = {
   ],
 };
 
+/* ---------- 側欄「本週報報」卡（艾倫極光週報） ----------
+   讀同源 data/weekly.json（focus-update.yml → update-weekly.mjs 每期自動更新），不寫死期別：
+   · 最新一期出刊當天起 3 天（週六～週一，行動方案期限前）→「本週報報已出刊」＋該期連結
+   · 其餘時間 →「本週報報即將發送」＋下一期期別與發送日（每週六 08:00），按鈕連到最新一期
+   期別依日曆週遞增（與 make_weekly.py 的 week_no 相同：每 7 天 +1）。日期一律台北時間。
+   weeklyTeaser 為純函式，測試 scripts/weekly/site.test.mjs 直接取這一段執行（勿在標記內寫 JSX）。 */
+/* weekly-teaser:start */
+function weeklyTeaser(latest, nowMs) {
+  const DAY = 86400000, WD = "日一二三四五六";
+  const tp = new Date((nowMs == null ? Date.now() : nowMs) + 8 * 3600 * 1000);            // 台北時間（取 UTC 欄位）
+  const today = Date.UTC(tp.getUTCFullYear(), tp.getUTCMonth(), tp.getUTCDate());
+  const md = (ms) => { const d = new Date(ms); return String(d.getUTCMonth() + 1).padStart(2, "0") + "/" + String(d.getUTCDate()).padStart(2, "0") + "（" + WD[d.getUTCDay()] + "）"; };
+  const sat = today + ((6 - new Date(today).getUTCDay() + 7) % 7) * DAY;                 // 今天起（含）最近的週六
+  const y = latest && /^\d{8}$/.test(String(latest.runDate || "")) && Number.isInteger(latest.no) ? String(latest.runDate) : "";
+  const BASE = "/AllenI3Aurora/weekly.html";
+  if (!y) return { state: "upcoming", label: "本週報報即將發送", title: "艾倫極光週報", sub: md(sat) + " 08:00 發送", cta: "看週報", href: BASE };
+  const run = Date.UTC(+y.slice(0, 4), +y.slice(4, 6) - 1, +y.slice(6, 8));
+  const href = BASE + "?wk=" + y;
+  if (today >= run && today - run <= 2 * DAY)
+    return { state: "published", no: latest.no, label: "本週報報已出刊", title: "週報 · 第 " + latest.no + " 期", sub: String(latest.headline || ""), cta: "立即閱讀", href };
+  const next = sat > run ? sat : run + 7 * DAY;
+  const no = latest.no + Math.max(1, Math.round((next - run) / (7 * DAY)));
+  return { state: "upcoming", no, label: "本週報報即將發送", title: "週報 · 第 " + no + " 期", sub: md(next) + " 08:00 發送", cta: "預覽上一期（第 " + latest.no + " 期）", href };
+}
+/* weekly-teaser:end */
+window.weeklyTeaser = weeklyTeaser;
+window.__weeklyLatestPromise = null;
+window.loadWeeklyLatest = function () {
+  if (!window.__weeklyLatestPromise)
+    window.__weeklyLatestPromise = fetch("/AllenI3Aurora/data/weekly.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null))
+      .then((d) => (d && d.latest) || null).catch(() => null);
+  return window.__weeklyLatestPromise;
+};
+function WeeklyTeaser() {
+  const [latest, setLatest] = React.useState(null);
+  const [loaded, setLoaded] = React.useState(false);
+  React.useEffect(() => { let on = true; window.loadWeeklyLatest().then((l) => { if (on) { setLatest(l); setLoaded(true); } }); return () => { on = false; }; }, []);
+  const t = weeklyTeaser(latest);
+  return (
+    <div style={{ marginTop: "auto", padding: 14, borderRadius: "var(--radius-lg)", background: "linear-gradient(160deg, var(--intelligence-soft), transparent)", border: "1px solid var(--border)" }}>
+      <div style={{ fontSize: 12, color: "var(--text-3)", marginBottom: 8 }}>{t.label}</div>
+      <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--text-1)", fontSize: 14, marginBottom: 4 }}>{loaded ? t.title : "艾倫極光週報"}</div>
+      <div style={{ fontSize: 11.5, color: "var(--text-3)", lineHeight: 1.45, marginBottom: 10, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{t.sub}</div>
+      <Button size="sm" block iconRight={<Icons.arrow size={15} />} onClick={() => { window.location.href = t.href; }}>{t.cta}</Button>
+    </div>
+  );
+}
+
 /* ---------- Sidebar ---------- */
 function Sidebar({ active, onNav }) {
   const { nav, brand } = window.KIT;
@@ -338,11 +386,7 @@ function Sidebar({ active, onNav }) {
           );
         })}
       </nav>
-      <div style={{ marginTop: "auto", padding: 14, borderRadius: "var(--radius-lg)", background: "linear-gradient(160deg, var(--intelligence-soft), transparent)", border: "1px solid var(--border)" }}>
-        <div style={{ fontSize: 12, color: "var(--text-3)", marginBottom: 8 }}>本週報報即將發送</div>
-        <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--text-1)", fontSize: 14, marginBottom: 10 }}>週報 · 第 27 期</div>
-        <Button size="sm" block iconRight={<Icons.arrow size={15} />}>立即預覽</Button>
-      </div>
+      <WeeklyTeaser />
       <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px" }}>
         <Avatar src="../../assets/avatar.jpg" name="Allen Chen" size="sm" ring />
         <div style={{ lineHeight: 1.2, flex: 1, minWidth: 0 }}>
