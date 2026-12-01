@@ -1,9 +1,9 @@
 {
-  "date": "2026.11.27",
-  "dateLabel": "2026.11.27（最新）",
-  "asOf": "2026.11.30",
-  "desc": "今日排行：健策、啟碁、群翊、瑞昱…",
-  "summary": "今日排行：健策、啟碁、群翊、瑞昱、研華、統新、洋基工程、鴻呈、日月光投控、華邦電，・十檔全數收紅：健策（+6.54%）、啟碁（+4.15%）、群翊（+3.83%）漲幅居前。，・本期無個股出現 KD 黃金交叉，也沒有個股符合「均線多頭排列」。，・基本…",
+  "date": "2026.11.30",
+  "dateLabel": "2026.11.30（最新）",
+  "asOf": "2026.12.01",
+  "desc": "・敬鵬、汎銓、雍智、定穎投控…",
+  "summary": "・敬鵬、汎銓、雍智、定穎投控、騰輝電子-KY 收漲停或接近漲停，電子族群動能強勁。，・KD黃金交叉：敦陽科、聯發科、華航。，・均線多頭排列：敬鵬（月季半年年且均線皆上揚）。，・基本面三項全達標：騰輝電子-KY（營益率、營收年增、EPS年增近4季皆≥…",
   "hashtags": "#台股 #台股分析 #技術分析 #基本面分析 #投資理財 #KD指標 #均線 #籌碼分析 #選股雷達 #艾倫報報 #AllenI3Aurora",
   "signals": [
     {
@@ -34,102 +34,96 @@
   ],
   "top10": [
     {
-      "code": "3653",
-      "name": "健策",
-      "changePct": "+6.54%",
-      "up": true,
-      "signals": [
-        "om",
-        "eps"
-      ]
-    },
-    {
-      "code": "6285",
-      "name": "啟碁",
-      "changePct": "+4.15%",
-      "up": true,
-      "signals": [
-        "eps"
-      ]
-    },
-    {
-      "code": "6664",
-      "name": "群翊",
-      "changePct": "+3.83%",
+      "code": "2603",
+      "name": "長榮",
+      "changePct": "+2.21%",
       "up": true,
       "signals": [
         "om"
       ]
     },
     {
-      "code": "2379",
-      "name": "瑞昱",
-      "changePct": "+3.42%",
+      "code": "2355",
+      "name": "敬鵬",
+      "changePct": "+9.97%",
+      "up": true,
+      "signals": [
+        "ma",
+        "eps"
+      ]
+    },
+    {
+      "code": "2480",
+      "name": "敦陽科",
+      "changePct": "+1.71%",
+      "up": true,
+      "signals": [
+        "gc",
+        "om",
+        "eps"
+      ]
+    },
+    {
+      "code": "3715",
+      "name": "定穎投控",
+      "changePct": "+9.68%",
+      "up": true,
+      "signals": [
+        "rev"
+      ]
+    },
+    {
+      "code": "6672",
+      "name": "騰輝電子-KY",
+      "changePct": "+9.00%",
+      "up": true,
+      "signals": [
+        "om",
+        "rev",
+        "eps"
+      ]
+    },
+    {
+      "code": "6683",
+      "name": "雍智",
+      "changePct": "+9.90%",
+      "up": true,
+      "signals": [
+        "om",
+        "eps"
+      ]
+    },
+    {
+      "code": "6830",
+      "name": "汎銓",
+      "changePct": "+9.92%",
       "up": true,
       "signals": []
     },
     {
-      "code": "2395",
-      "name": "研華",
-      "changePct": "+2.04%",
+      "code": "2509",
+      "name": "全坤建",
+      "changePct": "-1.22%",
+      "up": false,
+      "signals": []
+    },
+    {
+      "code": "2454",
+      "name": "聯發科",
+      "changePct": "+8.56%",
       "up": true,
       "signals": [
-        "om",
-        "eps"
+        "gc",
+        "om"
       ]
     },
     {
-      "code": "6426",
-      "name": "統新",
-      "changePct": "+1.27%",
+      "code": "2610",
+      "name": "華航",
+      "changePct": "+5.79%",
       "up": true,
       "signals": [
-        "om",
-        "rev",
-        "eps"
-      ]
-    },
-    {
-      "code": "6691",
-      "name": "洋基工程",
-      "changePct": "+0.97%",
-      "up": true,
-      "signals": [
-        "om",
-        "rev",
-        "eps"
-      ]
-    },
-    {
-      "code": "6913",
-      "name": "鴻呈",
-      "changePct": "+0.82%",
-      "up": true,
-      "signals": [
-        "om",
-        "rev",
-        "eps"
-      ]
-    },
-    {
-      "code": "3711",
-      "name": "日月光投控",
-      "changePct": "+0.59%",
-      "up": true,
-      "signals": [
-        "om",
-        "eps"
-      ]
-    },
-    {
-      "code": "2344",
-      "name": "華邦電",
-      "changePct": "+0.48%",
-      "up": true,
-      "signals": [
-        "om",
-        "rev",
-        "eps"
+        "gc"
       ]
     }
   ],
@@ -137,9 +131,9 @@
     "title": "TOP 10 訊號雷達",
     "subtitle": "技術面轉強名單 · 依綜合訊號強度排序",
     "local": "assets/stockradar/stockradar-ig.png",
-    "drive": "https://drive.google.com/thumbnail?id=1LlBdntvcCUEmCV9xm59zatjeibU_tjz2&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1zLi_qerhcSeNub3Wdml7o9mFT9FML8C7&sz=w1600"
   },
-  "source": "https://drive.google.com/file/d/11JFKIIoxzMywqu5oMhteogCTBXPUGPiv/view?usp=drivesdk",
+  "source": "https://drive.google.com/file/d/1StX8VBFFo87X0MQRIvFInuuwkZL7JA24/view?usp=drivesdk",
   "note": "本報表所有數據皆為技術面與公開財務資訊之客觀整理，僅供研究參考，不構成任何投資建議或買賣邀約。過去表現不代表未來績效，投資人應自行判斷產業前景、公司體質與市場風險，並自負盈虧。資料日期為 2026.08.14（TOP10 排行與技術指標採最近可得交易日 2026.08.13 收盤資料）。",
-  "updatedAt": "2026-11-30T12:53:45.825Z"
+  "updatedAt": "2026-12-01T04:39:18.258Z"
 }
