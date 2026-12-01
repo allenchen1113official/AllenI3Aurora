@@ -25,6 +25,10 @@ const vid = (v) => (/^[A-Za-z0-9_-]{5,40}$/.test(String(v || "")) ? String(v) : 
 const when = (v) => (Number.isFinite(Date.parse(v || "")) ? str(v, 40) : "");
 const oneOf = (v, list, dflt) => (list.includes(v) ? v : dflt);
 
+/* 會員限定影片：不列入轉錄清單與失敗紀錄，只在 excluded 提一筆（規則與 ytnotes.py 的 FAIL_RULES、面板 YTP_FAIL_RULES 的 members 相同） */
+export const MEMBERS_RE = /members-only|channel's members|Join this channel to get access/i;
+const isExcluded = (x) => x && x.state === "failed" && MEMBERS_RE.test(String(x.error || ""));
+
 function slimItem(x) {
   const id = vid(x && x.id);
   if (!id) return null;
@@ -44,7 +48,13 @@ export function slimProgress(raw, { driveModified = "", syncedAt = new Date().to
   const p = raw && typeof raw === "object" ? raw : {};
   const e = p.engine && typeof p.engine === "object" ? p.engine : {};
   const seen = new Set();
-  const items = (Array.isArray(p.items) ? p.items : []).map(slimItem).filter((x) => x && !seen.has(x.id) && seen.add(x.id)).slice(0, MAX_ITEMS);
+  const every = (Array.isArray(p.items) ? p.items : []).map(slimItem).filter((x) => x && !seen.has(x.id) && seen.add(x.id));
+  const items = every.filter((x) => !isExcluded(x)).slice(0, MAX_ITEMS);
+  const exSeen = new Set();
+  const excluded = [
+    ...(Array.isArray(p.excluded) ? p.excluded : []).map((x) => ({ id: vid(x && x.id), url: https(x && x.url), at: when(x && x.at), kind: "members" })),
+    ...every.filter(isExcluded).map((x) => ({ id: x.id, url: x.url, at: x.at, kind: "members" })),
+  ].filter((x) => x.id && !exSeen.has(x.id) && exSeen.add(x.id)).slice(-20);
   const pc = p.current && typeof p.current === "object" ? p.current : null;
   const c = pc && (vid(pc.id) || pc.stage === "scan") ? pc : null; // 掃描頻道時沒有影片 id
   const counts = Object.fromEntries(ITEM_STATES.map((s) => [s, items.filter((x) => x.state === s).length]));
@@ -65,7 +75,8 @@ export function slimProgress(raw, { driveModified = "", syncedAt = new Date().to
     queue: (Array.isArray(p.queue) ? p.queue : []).map((q) => ({ id: vid(q && q.id), url: https(q && q.url) })).filter((q) => q.id).slice(0, MAX_QUEUE),
     items,
     counts,
-    failures: (Array.isArray(p.failures) ? p.failures : []).slice(-10).map((f) => ({ at: str(f && f.at, 20), id: vid(f && f.id), url: https(f && f.url), error: str(f && f.error, 300) })),
+    excluded,
+    failures: (Array.isArray(p.failures) ? p.failures : []).filter((f) => !MEMBERS_RE.test(String((f && f.error) || ""))).slice(-10).map((f) => ({ at: str(f && f.at, 20), id: vid(f && f.id), url: https(f && f.url), error: str(f && f.error, 300) })),
     log: (Array.isArray(p.log) ? p.log : []).slice(-12).map((l) => str(l, 300)),
     removalsAt: when(p.removalsAt), // 後台「刪除」已套用到哪一筆（面板據此判斷哪些還在等 Mac mini 清除）
   };

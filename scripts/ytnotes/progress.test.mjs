@@ -95,3 +95,42 @@ test("接線：social-publish 常駐輪詢會跑轉錄進度同步，且單輪�
   assert.match(wf, /publish_once\n\s+progress_once|publish_once;(?: feed_once[^;\n]*;)? progress_once/);
   assert.match(wf, /scripts\/ytnotes\/progress\.test\.mjs/);
 });
+
+/* ---------- 會員限定影片排除、失敗原因分類 ---------- */
+import { MEMBERS_RE } from "./sync-progress.mjs";
+
+const MEMBERS_ERR = "yt-dlp 失敗（1）：ERROR: [youtube] Jv_EkLGVJos: This video is available to this channel's members on level: 財經皓角新觀點🐸 (or any higher level). Join this channel to get access to members-only content and other exclusive perks.";
+
+test("slimProgress：會員限定影片不列入清單、失敗紀錄與計數，改列 excluded", () => {
+  const raw = sample();
+  raw.items.push({ id: "Jv_EkLGVJos", state: "failed", error: MEMBERS_ERR, at: "2026-12-01T06:08:00+08:00" });   // 舊版引擎留下的失敗紀錄
+  raw.failures.push({ at: "2026-12-01 06:08", url: "https://www.youtube.com/watch?v=Jv_EkLGVJos", id: "Jv_EkLGVJos", error: MEMBERS_ERR });
+  raw.excluded = [{ id: "MEMBERS0000", url: "https://www.youtube.com/watch?v=MEMBERS0000", at: "2026-12-01T07:00:00+08:00", kind: "members" }, { id: "bad id!" }];
+  const d = slimProgress(raw);
+  assert.ok(!d.items.some((x) => x.id === "Jv_EkLGVJos"));
+  assert.equal(d.counts.failed, 1);
+  assert.deepEqual(d.failures.map((f) => f.id), ["XXXXXXXXXXX"]);
+  assert.deepEqual(d.excluded.map((x) => x.id), ["MEMBERS0000", "Jv_EkLGVJos"]);
+  assert.ok(d.excluded.every((x) => x.kind === "members" && /^https:/.test(x.url)));
+  assert.deepEqual(slimProgress(sample()).excluded, []);
+});
+
+test("接線：失敗原因分類在引擎與面板是同一組規則；會員限定三處一致", () => {
+  const py = read("scripts/ytnotes/ytnotes.py"), hub = read("admin/content-hub.jsx");
+  const pyRules = [...py.match(/FAIL_RULES = \[([\s\S]*?)\n\]/)[1].matchAll(/\("(\w+)", r"([^"]+)"/g)].map((m) => [m[1], m[2]]);
+  const jsRules = [...hub.match(/const YTP_FAIL_RULES = \[([\s\S]*?)\n\];/)[1].matchAll(/\["(\w+)", \/(.+?)\/i,/g)].map((m) => [m[1], m[2]]);
+  assert.ok(pyRules.length >= 8);
+  assert.deepEqual(jsRules, pyRules);
+  const members = pyRules.find(([k]) => k === "members")[1];
+  assert.equal(MEMBERS_RE.source, members);
+  assert.ok(new RegExp(members, "i").test(MEMBERS_ERR));
+  assert.match(py, /FAIL_EXCLUDE = \{"members"\}/);
+  assert.match(py, /SKIP_AVAILABILITY = \{[^}]*"subscriber_only"/);
+  // 面板：新增／編輯寫的是「筆記影片」同一份文件；上限與規則一致；舊的誤導提示已拿掉
+  const rules = read("firebase/firestore.rules");
+  const v = rules.match(/match \/aurora_ytnotes\/\{doc\} \{([\s\S]*?)\n    \}/)[1].split("allow write:").slice(1).find((w) => /doc == 'videos'/.test(w));
+  assert.equal(Number(v.match(/items\.size\(\) <= (\d+)/)[1]), Number(hub.match(/const YTP_V_MAX = (\d+);/)[1]));
+  assert.match(hub, /const addVideos = async/);
+  assert.match(hub, /const saveEdit = async/);
+  assert.ok(!hub.includes("下載失敗多半是 yt-dlp 過舊"));
+});

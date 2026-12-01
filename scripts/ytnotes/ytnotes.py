@@ -138,6 +138,38 @@ def _append_failed(line):
     except OSError as e:
         print("寫入 failed.txt 失敗：", e, line.strip(), flush=True)
 
+# 失敗原因分類（面板 admin/content-hub.jsx 的 YTP_FAIL_RULES 用同一組規則，改這裡要同步）
+# (代碼, 判斷式, 說明)；permanent 的重試也不會成功
+FAIL_RULES = [
+    ("members", r"members-only|channel's members|Join this channel to get access", "會員限定影片，無法下載（重試無效）"),
+    ("private", r"Private video|video is private", "私人影片，無法下載（重試無效）"),
+    ("upcoming", r"Premieres in|live event will begin|This live event|is not yet available|Premiere will begin", "首播／直播尚未開始，結束後再重試"),
+    ("bot", r"confirm you.re not a bot", "YouTube 要求登入驗證，稍後重試或設定 cookies_from_browser"),
+    ("age", r"confirm your age|age-restricted|inappropriate for some users", "年齡限制影片，需登入才能下載"),
+    ("geo", r"not available in your country|not made this video available in your country|geo.?restrict", "地區限制，台灣無法觀看（重試無效）"),
+    ("removed", r"Video unavailable|has been removed|been terminated|no longer available", "影片已下架或無法觀看（重試無效）"),
+    ("outdated", r"HTTP Error 403|Requested format is not available|nsig|Signature extraction|Unable to extract|Failed to extract", "可能是 yt-dlp 過舊：brew upgrade yt-dlp 後重試"),
+]
+FAIL_PERMANENT = {"members", "private", "geo", "removed"}
+FAIL_EXCLUDE = {"members"}            # 不列入轉錄清單與失敗紀錄（面板只在「已排除」提一行）
+SKIP_AVAILABILITY = {"subscriber_only", "premium_only", "private", "needs_auth"}   # 頻道掃描時就略過，不排進佇列
+
+def fail_kind(msg):
+    """錯誤訊息 → (代碼, 說明)；認不出來回 ("", "")"""
+    for kind, pat, label in FAIL_RULES:
+        if re.search(pat, str(msg or ""), re.I):
+            return kind, label
+    return "", ""
+
+def fail_text(e, limit=300):
+    """寫進 status.json／failed.txt 的錯誤文字：認得出原因就把中文說明放最前面（面板截字時不會被切掉）"""
+    msg = str(e)
+    kind, label = fail_kind(msg)
+    if not label or msg.startswith(label):
+        return msg[-limit:] if limit > 300 else msg[:limit]
+    m = re.search(r"ERROR:.*", msg, re.S)              # 只留 yt-dlp 的 ERROR 那段，前面的指令雜訊不要
+    return f"{label}｜{(m.group(0) if m else msg).strip()}"[:limit]
+
 def which(name, extra=()):
     for d in [*extra, "/opt/homebrew/bin", "/usr/local/bin", str(Path.home() / ".local/bin")]:
         p = Path(d) / name
@@ -226,14 +258,14 @@ def build_progress(now=None, done_days=14, done_max=20, log_lines=12):
     """組出 progress.json 內容。
     {version, updatedAt, host, engine:{state,startedAt,endedAt,processed,batchMax,intervalSec},
      current:{…,stage,stageLabel}|null, queue:[{id,url}], items:[{id,url,title,author,state,at,…}],
-     failures:[{at,url,id,error}], log:[…]}
+     failures:[{at,url,id,error}], excluded:[{id,url,at,kind}], log:[…]}
     items：處理中 → 佇列 → 收件匣（drafted／failed）→ 近 done_days 天已送審（done，最多 done_max 筆）"""
     now = now or now_tpe()
     q = read_queue()
     cur = dict(CUR) if CUR else None
     if cur:
         cur["stageLabel"] = STAGES.get(cur.get("stage"), cur.get("stage") or "")
-    items, seen = [], set()
+    items, seen, excluded = [], set(), []
     if cur and cur.get("id"):
         items.append({**{k: cur.get(k) for k in ("id", "url", "title", "author", "durationSec", "lang")},
                       "state": "processing", "stage": cur.get("stage"), "stageLabel": cur["stageLabel"],
@@ -252,7 +284,12 @@ def build_progress(now=None, done_days=14, done_max=20, log_lines=12):
         live = [d for d in INBOX.iterdir() if d.is_dir() and d.name not in ("_done", "_removed") and not d.name.startswith(".")]
         for d in sorted(live, key=lambda x: x.name):
             if d.name not in seen and (d / "status.json").exists():
-                items.append(_item(d)); seen.add(d.name)
+                it = _item(d); seen.add(d.name)
+                kind = fail_kind(it.get("error"))[0] if it["state"] == "failed" else ""
+                if kind in FAIL_EXCLUDE:          # 會員限定：排除在轉錄清單之外
+                    excluded.append({"id": it["id"], "url": it["url"], "at": it["at"], "kind": kind})
+                    continue
+                items.append(it)
         done_dir = INBOX / "_done"
         if done_dir.is_dir():
             cutoff = now - timedelta(days=done_days)
@@ -291,7 +328,7 @@ def build_progress(now=None, done_days=14, done_max=20, log_lines=12):
         cutoff = (now - timedelta(days=7)).strftime("%Y-%m-%d %H:%M")
         for line in flines:
             cols = line.split("\t")
-            if len(cols) >= 2 and cols[0] >= cutoff:
+            if len(cols) >= 2 and cols[0] >= cutoff and fail_kind(cols[2] if len(cols) > 2 else "")[0] not in FAIL_EXCLUDE:
                 failures.append({"at": cols[0], "url": cols[1], "id": video_key(cols[1]), "error": (cols[2] if len(cols) > 2 else "")[:300]})
     logs = []
     lp = ENGINE / "run.log"
@@ -304,6 +341,7 @@ def build_progress(now=None, done_days=14, done_max=20, log_lines=12):
         "version": 1, "updatedAt": _iso(now), "host": os.uname().nodename if hasattr(os, "uname") else "",
         "engine": {**RUN, "batchMax": CFG.get("batch_max"), "intervalSec": 900},
         "current": cur, "queue": queue, "items": items[:80], "failures": failures[-10:], "log": logs,
+        "excluded": sorted(excluded, key=lambda x: x["at"])[-20:],   # 會員限定等被排除的影片（近 20 支）
         "removalsAt": max([str(v) for v in _read_json(REMOVALS_STATE()).values()] or [""]),   # 後台刪除已套用到哪一筆（面板據此判斷「等待清除」）
     }
 
@@ -668,6 +706,9 @@ def cmd_scan():
             known.add(vid)
             if first_time:
                 continue        # 新加入的頻道：只記錄現有影片，從下一支新片開始做（避免一次灌入舊片）
+            if e.get("availability") in SKIP_AVAILABILITY and not CFG.get("cookies_from_browser"):
+                log("會員限定／需登入，略過自動處理：", e.get("title"), vid)
+                continue
             if (e.get("duration") or 0) > CFG["skip_longer_than_min"] * 60:
                 log(f"超過 {CFG['skip_longer_than_min']} 分鐘，略過自動處理：", e.get("title"), vid)
                 continue
@@ -831,8 +872,10 @@ def draft(url, force=False):
         st.write_text(json.dumps({"state": "drafted", "at": now_tpe().isoformat(timespec="seconds")}, ensure_ascii=False), encoding="utf-8")
         log(f"草稿完成：{key}｜{meta['author']}｜{meta['title']}｜{lang}｜{int(dur)}s｜耗時 {meta['draft_seconds']}s")
     except Exception as e:
-        st.write_text(json.dumps({"state": "failed", "error": str(e)[-1500:], "at": now_tpe().isoformat(timespec="seconds")}, ensure_ascii=False), encoding="utf-8")
-        log("失敗：", key, e)
+        kind = fail_kind(e)[0]
+        st.write_text(json.dumps({"state": "failed", "error": fail_text(e, 1500), **({"kind": kind} if kind else {}),
+                                  "at": now_tpe().isoformat(timespec="seconds")}, ensure_ascii=False), encoding="utf-8")
+        log("失敗：", key, fail_text(e))
         raise
     finally:
         shutil.rmtree(work, ignore_errors=True)      # 暫存一律刪除
@@ -1152,7 +1195,10 @@ def _run_batch():
         try:
             draft(url)
         except Exception as e:
-            _append_failed(f"{now_tpe():%Y-%m-%d %H:%M}\t{url}\t{str(e)[:300]}\n")   # 403 等失敗：記錄後跳過
+            if fail_kind(e)[0] in FAIL_EXCLUDE:
+                log("會員限定影片，已排除在轉錄清單之外：", url)
+            else:
+                _append_failed(f"{now_tpe():%Y-%m-%d %H:%M}\t{url}\t{fail_text(e)}\n".replace("\r", " "))   # 記錄後跳過；原因分類見 FAIL_RULES
         q = read_queue()
         if q and q[0] == url:
             q = q[1:]
