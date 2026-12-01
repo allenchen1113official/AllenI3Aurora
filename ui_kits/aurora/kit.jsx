@@ -156,10 +156,12 @@ window.__dailyArchivePromise = null;
 window.loadDailyArchive = function () {
   if (window.__dailyArchive) return Promise.resolve(window.__dailyArchive);
   if (window.__dailyArchivePromise) return window.__dailyArchivePromise;
-  window.__dailyArchivePromise = fetch("/AllenI3Aurora/data/daily-archive.json")
-    .then((r) => (r.ok ? r.json() : []))
-    .then((arr) => {
-      const days = Array.isArray(arr) ? arr : [];
+  // 艾倫極光週報（data/weekly.json 的 archive，kind「週報」，卡片點擊開 weekly.html?wk=）一併載入；讀不到就略過。
+  const weekly = fetch("/AllenI3Aurora/data/weekly.json").then((r) => (r.ok ? r.json() : null))
+    .then((d) => (d && Array.isArray(d.archive) ? d.archive : [])).catch(() => []);
+  window.__dailyArchivePromise = Promise.all([fetch("/AllenI3Aurora/data/daily-archive.json").then((r) => (r.ok ? r.json() : [])), weekly])
+    .then(([arr, wk]) => {
+      const days = (Array.isArray(arr) ? arr : []).concat(wk);
       const list = (window.KIT.issues = window.KIT.issues || []);
       const seen = new Set(list.map((i) => String(i.no)));
       for (const d of days) { if (!seen.has(String(d.no))) { list.push(d); seen.add(String(d.no)); } }

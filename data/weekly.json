@@ -1,0 +1,188 @@
+{
+  "updatedAt": "2026-12-01T17:21:18.340Z",
+  "count": 1,
+  "latest": {
+    "no": 1,
+    "runDate": "20261128",
+    "date": "2026.11.28",
+    "dateLabel": "2026/11/28（六）",
+    "theme": "理財",
+    "headline": "一週內暴跌 17.5% 又狂飆 3,310 點：台股投資人該記住的 2 件事",
+    "range": "11/22（日）–11/27（五）",
+    "rangeShort": "11/22–11/27",
+    "news": [
+      {
+        "title": "台股單週暴跌 17.50%，上市市值蒸發 24.97 兆元",
+        "why": "加權指數一週少掉 7,641 點、收 36,033 點；台灣 50 指數同樣週跌 17.22%，連買大盤的人也躲不掉這一波。",
+        "cause": "AI 類股拋售擴大成全面修正，權值最重的半導體首當其衝。",
+        "date": "2026-11-22",
+        "sourceName": "Yahoo 奇摩股市",
+        "source": "https://tw.stock.yahoo.com/news/%E6%9C%AC%E9%80%B1%E5%8A%A0%E6%AC%8A%E6%8C%87%E6%95%B8%E8%B7%8C%E5%B9%8517-50-%E7%94%A2%E6%A5%AD%E5%88%A5%E6%8C%87%E6%95%B8%E5%85%A8%E8%B7%8C-%E5%B8%82%E5%80%BC%E8%92%B8%E7%99%BC24%E5%85%869-665%E5%84%84%E5%85%83-072858602.html"
+      },
+      {
+        "title": "台股狂飆 3,310 點收 40,122 點，創史上最大漲點",
+        "why": "上市櫃 621 檔漲停，成交值卻只有 4,194 億元、今年新低；漲最兇的這一天，多數人其實買不到。",
+        "cause": "前一週跌幅過深，加上輝達領導層風波暫時落幕，買盤集中回補。",
+        "date": "2026-11-24",
+        "sourceName": "中央社",
+        "source": "https://news.cts.com.tw/cna/money/202611/202611243104676.html"
+      },
+      {
+        "title": "台股再漲 956 點，外資連九賣、台指期淨空單創新高",
+        "why": "指數回到 39,151 點，外資當天仍賣超 491.8 億元，台指期淨空單 106,275 口；反彈與看空的訊號同時存在。",
+        "cause": "美國關稅衝擊低於預期帶動反彈，但外資對後市仍保守。",
+        "date": "2026-11-27",
+        "sourceName": "經濟日報",
+        "source": "https://udn.com/news/story/7251/9904643"
+      }
+    ],
+    "insights": [
+      {
+        "title": "漲最多那天，多數人買不到",
+        "think": "史上最大漲點那天，成交值卻是今年新低：漲停鎖死，想買的人排不到。換我做決策，不會把計畫押在這種日子上。",
+        "opportunity": "回頭看自己，我是不是也在等「那一天」才動作？風險是把運氣當成實力；機會是趁行情平靜時，先把規則寫好。",
+        "advice": "我建議把決定從「看盤當下」搬到「事前寫好」。人在大漲大跌時最不理性，先寫好，就能少做幾個事後後悔的決定。"
+      },
+      {
+        "title": "分不清反彈或回升，我就不猜",
+        "think": "法人說最壞已過，外資卻連九賣、淨空單創新高。訊號互相矛盾，是因為每個人看的時間長度不同。換我決策，會先承認不知道。",
+        "opportunity": "我的老毛病是把別人的結論當成自己的答案。機會在於只管自己控制得了的事：投入多少、留多少餘裕、晚上睡不睡得著。",
+        "advice": "我建議把「看不懂就不動作」寫成自己的規則。猜對一次只會讓人更敢猜；守住規則，才能把心力留給本業與生活。"
+      }
+    ],
+    "action": {
+      "title": "花 20 分鐘寫一張「再跌 10% 小抄」",
+      "goal": "下次大跌時，照事前寫好的規則反應，而不是照情緒",
+      "steps": [
+        "列出手上每一筆投資，各用一句話寫下當初買進的理由",
+        "寫下大盤再跌 10% 時，自己「不做」的 3 件事",
+        "把小抄存進手機備忘錄並置頂，下次大跌先看它再開 App"
+      ],
+      "owner": "你自己（找一位朋友當見證人）",
+      "when": "11/30（一）晚上前",
+      "metric": "小抄寫滿 3 條「不做的事」，並在手機置頂",
+      "review": "12/5（六）花 5 分鐘回頭看：這週有沒有照小抄做？哪一條最難守？要不要改寫？"
+    },
+    "hashtags": [
+      "#艾倫極光週報",
+      "#理財",
+      "#台股",
+      "#加權指數",
+      "#投資心理",
+      "#風險管理",
+      "#每週精選",
+      "#艾倫報報",
+      "#AllenI3Aurora"
+    ],
+    "cards": [
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Cover_2026-11-28.png",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_News_2026-11-28.png",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Insight1_2026-11-28.png",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Insight2_2026-11-28.png",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Action_2026-11-28.png"
+    ],
+    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_FB_2026-11-28.png",
+    "folder": "20261202"
+  },
+  "history": [
+    {
+      "no": 1,
+      "runDate": "20261128",
+      "date": "2026.11.28",
+      "dateLabel": "2026/11/28（六）",
+      "theme": "理財",
+      "headline": "一週內暴跌 17.5% 又狂飆 3,310 點：台股投資人該記住的 2 件事",
+      "range": "11/22（日）–11/27（五）",
+      "rangeShort": "11/22–11/27",
+      "news": [
+        {
+          "title": "台股單週暴跌 17.50%，上市市值蒸發 24.97 兆元",
+          "why": "加權指數一週少掉 7,641 點、收 36,033 點；台灣 50 指數同樣週跌 17.22%，連買大盤的人也躲不掉這一波。",
+          "cause": "AI 類股拋售擴大成全面修正，權值最重的半導體首當其衝。",
+          "date": "2026-11-22",
+          "sourceName": "Yahoo 奇摩股市",
+          "source": "https://tw.stock.yahoo.com/news/%E6%9C%AC%E9%80%B1%E5%8A%A0%E6%AC%8A%E6%8C%87%E6%95%B8%E8%B7%8C%E5%B9%8517-50-%E7%94%A2%E6%A5%AD%E5%88%A5%E6%8C%87%E6%95%B8%E5%85%A8%E8%B7%8C-%E5%B8%82%E5%80%BC%E8%92%B8%E7%99%BC24%E5%85%869-665%E5%84%84%E5%85%83-072858602.html"
+        },
+        {
+          "title": "台股狂飆 3,310 點收 40,122 點，創史上最大漲點",
+          "why": "上市櫃 621 檔漲停，成交值卻只有 4,194 億元、今年新低；漲最兇的這一天，多數人其實買不到。",
+          "cause": "前一週跌幅過深，加上輝達領導層風波暫時落幕，買盤集中回補。",
+          "date": "2026-11-24",
+          "sourceName": "中央社",
+          "source": "https://news.cts.com.tw/cna/money/202611/202611243104676.html"
+        },
+        {
+          "title": "台股再漲 956 點，外資連九賣、台指期淨空單創新高",
+          "why": "指數回到 39,151 點，外資當天仍賣超 491.8 億元，台指期淨空單 106,275 口；反彈與看空的訊號同時存在。",
+          "cause": "美國關稅衝擊低於預期帶動反彈，但外資對後市仍保守。",
+          "date": "2026-11-27",
+          "sourceName": "經濟日報",
+          "source": "https://udn.com/news/story/7251/9904643"
+        }
+      ],
+      "insights": [
+        {
+          "title": "漲最多那天，多數人買不到",
+          "think": "史上最大漲點那天，成交值卻是今年新低：漲停鎖死，想買的人排不到。換我做決策，不會把計畫押在這種日子上。",
+          "opportunity": "回頭看自己，我是不是也在等「那一天」才動作？風險是把運氣當成實力；機會是趁行情平靜時，先把規則寫好。",
+          "advice": "我建議把決定從「看盤當下」搬到「事前寫好」。人在大漲大跌時最不理性，先寫好，就能少做幾個事後後悔的決定。"
+        },
+        {
+          "title": "分不清反彈或回升，我就不猜",
+          "think": "法人說最壞已過，外資卻連九賣、淨空單創新高。訊號互相矛盾，是因為每個人看的時間長度不同。換我決策，會先承認不知道。",
+          "opportunity": "我的老毛病是把別人的結論當成自己的答案。機會在於只管自己控制得了的事：投入多少、留多少餘裕、晚上睡不睡得著。",
+          "advice": "我建議把「看不懂就不動作」寫成自己的規則。猜對一次只會讓人更敢猜；守住規則，才能把心力留給本業與生活。"
+        }
+      ],
+      "action": {
+        "title": "花 20 分鐘寫一張「再跌 10% 小抄」",
+        "goal": "下次大跌時，照事前寫好的規則反應，而不是照情緒",
+        "steps": [
+          "列出手上每一筆投資，各用一句話寫下當初買進的理由",
+          "寫下大盤再跌 10% 時，自己「不做」的 3 件事",
+          "把小抄存進手機備忘錄並置頂，下次大跌先看它再開 App"
+        ],
+        "owner": "你自己（找一位朋友當見證人）",
+        "when": "11/30（一）晚上前",
+        "metric": "小抄寫滿 3 條「不做的事」，並在手機置頂",
+        "review": "12/5（六）花 5 分鐘回頭看：這週有沒有照小抄做？哪一條最難守？要不要改寫？"
+      },
+      "hashtags": [
+        "#艾倫極光週報",
+        "#理財",
+        "#台股",
+        "#加權指數",
+        "#投資心理",
+        "#風險管理",
+        "#每週精選",
+        "#艾倫報報",
+        "#AllenI3Aurora"
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Cover_2026-11-28.png",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_News_2026-11-28.png",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Insight1_2026-11-28.png",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Insight2_2026-11-28.png",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_Action_2026-11-28.png"
+      ],
+      "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_FB_2026-11-28.png",
+      "folder": "20261202"
+    }
+  ],
+  "archive": [
+    {
+      "no": "weekly-20261128",
+      "kind": "週報",
+      "date": "2026.11.28",
+      "tone": "insight",
+      "title": "艾倫極光週報 第 1 週｜一週內暴跌 17.5% 又狂飆 3,310 點：台股投資人該記住的 2 件事",
+      "subtitle": "本週主題：理財・11/22–11/27 日報精選",
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/AuroraWeekly_FB_2026-11-28.png",
+      "author": "Allen Chen 主編",
+      "readMinutes": 4,
+      "items": 3,
+      "summary": "看新聞 → 想問題 → 找機會 → 提建言 → 做行動：台股單週暴跌 17.50%，上市市值蒸發 24.97 兆元；台股狂飆 3,310 點收 40,122 點，創史上最大漲點；台股再漲 956 點，外資連九賣、台指期淨空單創新高。行動方案：花 20 分鐘寫一張「再跌 10% 小抄」",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/weekly.html?wk=20261128"
+    }
+  ]
+}

@@ -126,6 +126,18 @@ class WeeklyTest(unittest.TestCase):
         self.assertEqual(day["items"][-1]["from"], "午報")
         self.assertEqual(day["focus"], ["日報：重點 20261129", "午報：午間重點 20261129"])
 
+    def test_week_number_and_backfill_date(self):
+        self.assertEqual([mw.week_no(dt.date(2026, 11, 28)), mw.week_no(dt.date(2026, 12, 5)), mw.week_no(dt.date(2026, 12, 9)),
+                          mw.week_no(dt.date(2027, 1, 2))], [1, 2, 2, 6])
+        caps, info = mw.build_captions(weekly(), self.g)
+        self.assertTrue(caps["fb"].startswith("艾倫極光週報 第 2 週｜"))
+        self.assertEqual(info["slash"], "2026/12/05")
+        caps, info = mw.build_captions(weekly(), self.g, dt.date(2026, 12, 8))
+        self.assertEqual(info["slash"], "2026/12/08")
+        for t in caps.values():
+            self.assertIn("2026/12/05", t)
+            self.assertIn("2026/12/08 補發", t)
+
     def test_three_news_must_share_the_theme(self):
         w = weekly()
         w["news"][1].update(source="https://b.example.com/20261130")      # 無人機 → UAV，不是 AI
