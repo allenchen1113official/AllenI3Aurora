@@ -26,8 +26,21 @@ weekly.json
       {"category": "無人機系統", "title": "…", "why": "為什麼重要（1～2 句）",
        "date": "2026-11-30", "sourceName": "DroneLife", "source": "https://…"}
     ],
-    "insights": [{"title": "…", "text": "…"}, {"title": "…", "text": "…"}],   # 恰 2 則「艾倫啟發」（第一人稱）
-    "action": {"title": "…", "steps": ["…", "…"], "when": "本週日前"},          # 恰 1 個行動方案，steps 1～3 步
+    # 啟發與行動依「新聞啟發思維與行動轉化 SOP」七步驟：看新聞 → 想問題 → 找機會 → 提建言 → 做行動
+    #   Step1 蒐集新聞＝news；Step2 掌握重點＝news[].why（說什麼、改變什麼）＋news[].cause（背後原因）
+    "insights": [                               # 恰 2 則「艾倫啟發」（中年大叔艾倫第一人稱）
+      {"title": "…",
+       "think": "…",                            # Step3 啟發思維：為什麼會發生、對未來的影響、如果我是決策者會怎麼做
+       "opportunity": "…",                      # Step4 問題與機會：連結自己的工作與生活——可改善的問題、值得掌握的機會、要提前預防的風險
+       "advice": "…"}                           # Step5 建言：建議改善什麼、為什麼、預期效益
+    ],
+    "action": {"title": "…",                    # Step6 行動方案（恰 1 個）
+               "goal": "…",                     #   明確目標
+               "steps": ["…", "…"],             #   執行步驟 1～3 步
+               "owner": "你自己",                #   負責人
+               "when": "12/6（日）晚上前",        #   完成期限
+               "metric": "…",                   #   衡量指標
+               "review": "…"},                  # Step7 追蹤與反思：何時回頭檢視、問自己什麼
     "posts": {"fb": "…", "ig": "…", "threads": "…"},   # 三平台各自撰寫的內文；不放網址、品牌列、hashtag（程式會補）
     "hashtags": ["#智慧家庭", "#無人機"]              # 3～8 個；程式另補 #艾倫極光週報 #艾倫報報
   }
@@ -44,8 +57,12 @@ BRAND = "艾倫極光週報 ALLEN I³ AURORA"
 TOPIC = "weekly"
 WD = "一二三四五六日"
 LIMITS = {"ig": 2200, "threads": 500, "igHashtags": 30}
-MAXLEN = {"headline": 38, "news.title": 44, "news.why": 96, "insight.title": 24, "insight.text": 120,
-          "action.title": 30, "action.step": 46, "action.when": 20}
+MAXLEN = {"headline": 38, "news.title": 44, "news.why": 96, "news.cause": 60, "insight.title": 24,
+          "insight.think": 100, "insight.opportunity": 100, "insight.advice": 100,
+          "action.title": 30, "action.goal": 50, "action.step": 46, "action.owner": 16, "action.when": 20,
+          "action.metric": 46, "action.review": 70}
+SOP_FLOW = "看新聞 → 想問題 → 找機會 → 提建言 → 做行動"
+INSIGHT_PARTS = (("think", "想問題", "Step 3 啟發思維"), ("opportunity", "找機會", "Step 4 問題與機會"), ("advice", "提建言", "Step 5 建言"))
 THEMES = ["理財", "AI", "智慧交通", "智慧水務", "UAV"]
 THEME_RULES = [("理財", ("財經", "理財")), ("智慧交通", ("ITS", "運輸", "交通")), ("智慧水務", ("水資源", "水務", "智慧水")),
                ("UAV", ("無人機", "UAV")), ("AI", ("AI",))]
@@ -261,11 +278,13 @@ def validate(w, digest):
         errs.append(f"news 須恰 3 則（目前 {len(news)}）")
     seen = set()
     for i, n in enumerate(news, 1):
-        for k in ("title", "why", "sourceName", "source", "date"):
+        for k in ("title", "why", "cause", "sourceName", "source", "date"):
             if not str(n.get(k) or "").strip():
                 errs.append(f"news[{i}] 缺 {k}")
         if clen(n.get("title")) > MAXLEN["news.title"]:
             errs.append(f"news[{i}].title {clen(n.get('title'))} 字 > {MAXLEN['news.title']}")
+        if clen(n.get("cause")) > MAXLEN["news.cause"]:
+            errs.append(f"news[{i}].cause {clen(n.get('cause'))} 字 > {MAXLEN['news.cause']}")
         if clen(n.get("why")) > MAXLEN["news.why"]:
             errs.append(f"news[{i}].why {clen(n.get('why'))} 字 > {MAXLEN['news.why']}")
         u = norm_url(n.get("source"))
@@ -290,26 +309,24 @@ def validate(w, digest):
     if len(ins) != 2:
         errs.append(f"insights 須恰 2 則（目前 {len(ins)}）")
     for i, s in enumerate(ins, 1):
-        if not clen(s.get("title")) or not clen(s.get("text")):
-            errs.append(f"insights[{i}] 缺 title 或 text")
-        if clen(s.get("title")) > MAXLEN["insight.title"]:
-            errs.append(f"insights[{i}].title {clen(s.get('title'))} 字 > {MAXLEN['insight.title']}")
-        if clen(s.get("text")) > MAXLEN["insight.text"]:
-            errs.append(f"insights[{i}].text {clen(s.get('text'))} 字 > {MAXLEN['insight.text']}")
+        for k in ("title", "think", "opportunity", "advice"):
+            if not clen(s.get(k)):
+                errs.append(f"insights[{i}] 缺 {k}")
+            elif clen(s.get(k)) > MAXLEN[f"insight.{k}"]:
+                errs.append(f"insights[{i}].{k} {clen(s.get(k))} 字 > {MAXLEN[f'insight.{k}']}")
 
     a = w.get("action") or {}
     steps = a.get("steps") or []
-    if not clen(a.get("title")):
-        errs.append("缺 action.title")
-    elif clen(a.get("title")) > MAXLEN["action.title"]:
-        errs.append(f"action.title {clen(a.get('title'))} 字 > {MAXLEN['action.title']}")
+    for k in ("title", "goal", "owner", "when", "metric", "review"):
+        if not clen(a.get(k)):
+            errs.append(f"缺 action.{k}")
+        elif clen(a.get(k)) > MAXLEN[f"action.{k}"]:
+            errs.append(f"action.{k} {clen(a.get(k))} 字 > {MAXLEN[f'action.{k}']}")
     if not 1 <= len(steps) <= 3:
         errs.append(f"action.steps 須 1～3 步（目前 {len(steps)}）")
     for i, s in enumerate(steps, 1):
         if clen(s) > MAXLEN["action.step"]:
             errs.append(f"action.steps[{i}] {clen(s)} 字 > {MAXLEN['action.step']}")
-    if clen(a.get("when")) > MAXLEN["action.when"]:
-        errs.append(f"action.when {clen(a.get('when'))} 字 > {MAXLEN['action.when']}")
 
     posts = w.get("posts") or {}
     for k in ("fb", "ig", "threads"):
@@ -501,7 +518,7 @@ class Card:
 
 def render_fit(build, note, out):
     """由大到小試內文倍率，取第一個不超出版面的（內容少時字放大、不留大片空白）。"""
-    for k in range(13):
+    for k in range(17):   # 1.60 → 0.80
         try:
             build(1.6 - 0.05 * k).finish(note, out)
             return
@@ -517,7 +534,7 @@ def render_cards(w, digest, outdir, dash):
     meta = f"{rng}・{w['theme']}"
     note = "整理自艾倫極光日報｜個人觀點，" + ("非投資建議" if w["theme"] == "理財" else "僅供參考")
     news, ins, act = w["news"], w["insights"], w["action"]
-    names = {k: f"AuroraWeekly_{k}_{dash}.png" for k in ("Cover", "News", "Insights", "Action", "FB")}
+    names = {k: f"AuroraWeekly_{k}_{dash}.png" for k in ("Cover", "News", "Insight1", "Insight2", "Action", "FB")}
     IG = (1080, 1350)
 
     def cover(s):
@@ -529,16 +546,18 @@ def render_cards(w, digest, outdir, dash):
             c.text(n["title"], "bold", 36, T["text1"], x=x, max_lines=3, gap=1.36)
             c.y = max(c.y, by) + c.g(26)
         c.rule(28)
-        c.text("＋ 艾倫啟發 2 則・行動方案 1 個", "bold", 30, T["text2"], max_lines=2, after=4)
-        c.text("左滑看完整內容 →", "reg", 26, T["text3"], max_lines=1)
+        c.text("＋ 艾倫啟發 2 則・行動方案 1 個", "bold", 30, T["text2"], max_lines=2, after=6)
+        c.text(SOP_FLOW, "bold", 25, T["accent"], max_lines=2, after=4)
+        c.text("左滑看完整內容 →", "reg", 25, T["text3"], max_lines=1)
         return c
 
     def top3(s):
-        c = Card(R, IG, f"TOP 3 NEWS · {w['theme']}", meta, f"本週{w['theme']} 3 則，為什麼值得你花時間", 52, s=s)
+        c = Card(R, IG, f"看新聞 · {w['theme']} TOP 3", meta, f"本週{w['theme']} 3 則：發生什麼、為什麼", 52, s=s)
         for i, n in enumerate(news, 1):
             x, by = c.badge(str(i))
             c.text(n["title"], "bold", 33, T["text1"], x=x, max_lines=3, gap=1.36, after=6)
-            c.text(n["why"], "reg", 28, T["text2"], x=x, max_lines=5, after=6)
+            c.text(n["why"], "reg", 28, T["text2"], x=x, max_lines=5, after=4)
+            c.text("背後原因｜" + n["cause"], "reg", 26, T["accent"], x=x, max_lines=4, after=6)
             c.text(f"{n['sourceName']}・{md(dt.date.fromisoformat(n['date']))}", "reg", 22,
                    T["text3"], x=x, max_lines=1)
             c.y = max(c.y, by) + c.g(14)
@@ -546,39 +565,40 @@ def render_cards(w, digest, outdir, dash):
                 c.rule(24)
         return c
 
-    def insights(s):
-        c = Card(R, IG, "INSIGHTS · 艾倫啟發", meta, "艾倫啟發｜這週想通的 2 件事", 52, s=s)
+    def insight(i):
+        it = ins[i - 1]
 
-        def block(i, it):
-            c.y += c.g(30)
-            x, by = c.badge(str(i))
-            c.text(it["title"], "bold", 38, T["accent"], x=x, max_lines=2, gap=1.34)
-            c.y = max(c.y, by) + c.g(18)
-            c.text(it["text"], "reg", 30, T["text1"], max_lines=9, gap=1.55)
-            c.y += c.g(22)
+        def build(s):
+            c = Card(R, IG, f"艾倫啟發 {i}/2 · 想問題 → 找機會 → 提建言", meta, it["title"], 54, s=s)
 
-        for i, it in enumerate(ins, 1):
-            top = c.y
-            block(i, it)          # 第一次量高度
-            bottom = c.y
-            c.panel(top, bottom)  # 面板蓋過後重畫文字
-            c.y = top
-            block(i, it)
-            c.y = bottom + (c.g(30) if i < len(ins) else 0)
-        return c
+            def block(key, label):
+                c.y += c.g(24)
+                c.text(label, "bold", 30, T["accent"], max_lines=1, after=8)
+                c.text(it[key], "reg", 29, T["text1"], max_lines=9, gap=1.52)
+                c.y += c.g(20)
+
+            for n, (key, label, _) in enumerate(INSIGHT_PARTS):
+                top = c.y
+                block(key, label)      # 第一次量高度
+                bottom = c.y
+                c.panel(top, bottom)   # 面板蓋過後重畫文字
+                c.y = top
+                block(key, label)
+                c.y = bottom + (c.g(24) if n < 2 else 0)
+            return c
+        return build
 
     def action(s):
-        c = Card(R, IG, "ACTION · 本週 1 個行動方案", meta, act["title"], 56, s=s)
-        c.text("這週就做這一件事", "bold", 30, T["accent"], after=20)
+        c = Card(R, IG, "做行動 · 本週 1 個行動方案", meta, act["title"], 54, s=s)
+        c.text("目標｜" + act["goal"], "bold", 29, T["accent"], max_lines=3, after=18)
         for i, st in enumerate(act["steps"], 1):
             x, by = c.badge(str(i))
             c.y += c.g(6)
-            c.text(st, "reg", 32, T["text1"], x=x, max_lines=4, gap=1.44)
-            c.y = max(c.y, by) + c.g(28)
-        if plain(act.get("when")):
-            c.rule(28)
-            c.text(f"完成期限：{plain(act['when'])}", "bold", 30, T["text2"], max_lines=2, after=8)
-        c.text("做完回來留言打卡，艾倫陪你一起。", "reg", 26, T["text3"], max_lines=2)
+            c.text(st, "reg", 29, T["text1"], x=x, max_lines=4, gap=1.42)
+            c.y = max(c.y, by) + c.g(18)
+        c.rule(22)
+        for label, key in (("負責人", "owner"), ("完成期限", "when"), ("衡量指標", "metric"), ("追蹤反思", "review")):
+            c.text(f"{label}｜{plain(act[key])}", "bold" if key in ("owner", "when") else "reg", 27, T["text2"], max_lines=4, after=8)
         return c
 
     def fb(s):
@@ -592,7 +612,8 @@ def render_cards(w, digest, outdir, dash):
 
     render_fit(cover, note, outdir / names["Cover"])
     render_fit(top3, note, outdir / names["News"])
-    render_fit(insights, note, outdir / names["Insights"])
+    render_fit(insight(1), note, outdir / names["Insight1"])
+    render_fit(insight(2), note, outdir / names["Insight2"])
     render_fit(action, note, outdir / names["Action"])
     render_fit(fb, f"本週主題：{w['theme']}　＋ 艾倫啟發 2 則・行動方案 1 個", outdir / names["FB"])
     return names
@@ -615,18 +636,22 @@ def write_outputs(w, digest, outdir, produced_by, cards=True, draft=False):
 
     news, ins, act = w["news"], w["insights"], w["action"]
     rep = [f"# 艾倫極光週報 ALLEN I³ AURORA", "", f"**{dash}（週{WD[run.weekday()]}）｜精選自 {digest['range']} 艾倫極光日報**", "",
-           f"## {w['headline']}", "", f"## 📰 本週主題「{w['theme']}」3 則最重要新聞", ""]
+           f"## {w['headline']}", "", f"> 新聞啟發思維與行動轉化 SOP：{SOP_FLOW}", "",
+           f"## Step 1｜蒐集新聞：本週主題「{w['theme']}」3 則", ""]
     for i, n in enumerate(news, 1):
-        rep += [f"### {i}. {n['title']}", "", f"{n['why']}", "",
-                f"- 出自 {md(dt.date.fromisoformat(n['date']))} 的日報／午報",
-                f"- [來源：{n['sourceName']}]({n['source']})", ""]
-    rep += ["## 💡 艾倫啟發", ""]
+        rep += [f"{i}. {n['title']}（[{n['sourceName']}]({n['source']})，出自 {md(dt.date.fromisoformat(n['date']))} 的日報／午報）"]
+    rep += ["", "## Step 2｜掌握重點：說了什麼、改變了什麼、背後原因", ""]
+    for i, n in enumerate(news, 1):
+        rep += [f"### {i}. {n['title']}", "", f"- 重點與改變：{n['why']}", f"- 背後原因：{n['cause']}", ""]
+    rep += ["## Step 3～5｜艾倫啟發：想問題 → 找機會 → 提建言", ""]
     for i, s in enumerate(ins, 1):
-        rep += [f"### {i}. {s['title']}", "", s["text"], ""]
-    rep += ["## ✅ 本週 1 個行動方案", "", f"### {act['title']}", ""]
-    rep += [f"{i}. {s}" for i, s in enumerate(act["steps"], 1)]
-    if plain(act.get("when")):
-        rep += ["", f"完成期限：{act['when']}"]
+        rep += [f"### 艾倫啟發 {i}：{s['title']}", ""]
+        rep += [f"- **{label}（{step}）**：{s[key]}" for key, label, step in INSIGHT_PARTS] + [""]
+    rep += ["## Step 6｜行動方案", "", f"### {act['title']}", "", f"- **目標**：{act['goal']}", "- **執行步驟**："]
+    rep += [f"  {i}. {s}" for i, s in enumerate(act["steps"], 1)]
+    rep += [f"- **負責人**：{act['owner']}", f"- **完成期限**：{act['when']}", f"- **衡量指標**：{act['metric']}", "",
+            "## Step 7｜追蹤與反思", "", act["review"], "",
+            "- 行動是否完成？", "- 是否產生預期效益？", "- 有哪些經驗可以複製？", "- 下一步如何精進？"]
     if digest["missing"]:
         rep += ["", f"> 資料限制：{', '.join(digest['missing'])} 無日報／午報，未納入彙整。"]
     (outdir / f"艾倫極光週報_{ymd}.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
@@ -643,8 +668,8 @@ def write_outputs(w, digest, outdir, produced_by, cards=True, draft=False):
         manifest = {"version": 1, "topic": TOPIC, "date": dash, "title": info["title"], "autoPublish": False,
                     "verified": True,
                     "platforms": {
-                        "fb": {"caption": "fb.txt", "images": [names[k] for k in ("FB", "News", "Insights", "Action")]},
-                        "ig": {"caption": "ig.txt", "images": [names[k] for k in ("Cover", "News", "Insights", "Action")]},
+                        "fb": {"caption": "fb.txt", "images": [names[k] for k in ("FB", "News", "Insight1", "Insight2", "Action")]},
+                        "ig": {"caption": "ig.txt", "images": [names[k] for k in ("Cover", "News", "Insight1", "Insight2", "Action")]},
                         "threads": {"caption": "threads.txt", "images": [names["Cover"]]}},
                     "producedBy": produced_by, "producedAt": now}
         # manifest 最後寫（Drive 橋接以它判斷送審包是否完成）；--draft 先存在送審包外，release 才搬進去
