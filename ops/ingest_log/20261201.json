@@ -44,39 +44,39 @@
     {
       "id": "cs_noon_20261201",
       "topic": "noon",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113349565524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgZHeTelCYQ/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgZHewwlK4Y",
         "error": null
       }
     },
     {
       "id": "cs_pn-yutinghao-20261201_20261201",
       "topic": "pn-yutinghao-20261201",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113349823524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -140,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-01T03:56:05.704Z"
+  "generatedAt": "2026-12-01T04:30:40.556Z"
 }
