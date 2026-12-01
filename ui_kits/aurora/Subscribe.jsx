@@ -89,7 +89,7 @@
       setBusy(true);
       try {
         const rec = await SUB.subscribe({ email, cadence: state, daily, source: "web" });
-        setDone({ email: rec.email }); setKnown(rec.token); setEmail("");
+        setDone({ email: rec.email, existing: rec.existing || "", token: rec.token }); setKnown(rec.token); setEmail("");
       } catch (e) {
         const code = (e && e.message) || "";
         setErr(code === "EMAIL_INVALID" ? "請輸入有效的 Email 地址。"
@@ -140,7 +140,20 @@
 
           {/* Email form */}
           <Card accent="aurora" glow padding="var(--space-8)">
-            {done ? (
+            {done && done.existing === "confirmed" ? (
+              <div style={{ textAlign: "center", padding: "var(--space-6) 0" }}>
+                <div style={{ width: 64, height: 64, margin: "0 auto 16px", borderRadius: 99, background: "var(--insight-soft)", color: "var(--insight)", display: "grid", placeItems: "center" }}><I.check size={32} /></div>
+                <div style={{ fontFamily: "var(--font-display)", fontWeight: 900, fontSize: "var(--text-2xl)", color: "var(--text-1)" }}>你已經訂閱了</div>
+                <p style={{ color: "var(--text-3)", marginTop: 10, lineHeight: 1.65 }}>
+                  <span style={{ fontFamily: "var(--font-mono)", color: "var(--text-2)", fontSize: 13.5 }}>{done.email}</span><br/>
+                  已經在訂閱名單上，不需要再訂閱一次，也不會收到兩份。想調整節奏或主題，請到管理頁。
+                </p>
+                <div style={{ marginTop: 18, display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+                  <Button onClick={() => { location.href = SUB.manageUrl(done.token); }}>管理我的訂閱</Button>
+                  <Button variant="secondary" onClick={() => setDone(null)}>返回</Button>
+                </div>
+              </div>
+            ) : done ? (
               <div style={{ textAlign: "center", padding: "var(--space-6) 0" }}>
                 <div style={{ width: 64, height: 64, margin: "0 auto 16px", borderRadius: 99, background: "var(--insight-soft)", color: "var(--insight)", display: "grid", placeItems: "center" }}><I.mail size={32} /></div>
                 <div style={{ fontFamily: "var(--font-display)", fontWeight: 900, fontSize: "var(--text-2xl)", color: "var(--text-1)" }}>確認信已寄出 📮</div>
@@ -149,6 +162,9 @@
                   <span style={{ fontFamily: "var(--font-mono)", color: "var(--text-2)", fontSize: 13.5 }}>{done.email}</span><br/>
                   點擊信中的連結，訂閱才會正式啟用。最久約 10 分鐘送達。
                 </p>
+                {done.existing === "pending" ? (
+                  <p style={{ color: "var(--text-3)", fontSize: 13, marginTop: 10, lineHeight: 1.65 }}>這個 Email 先前已送出過訂閱、還沒確認，所以沒有重複建立；已改成這次勾選的內容，確認信會再寄一次。</p>
+                ) : null}
                 <p style={{ color: "var(--text-4)", fontSize: 12.5, marginTop: 12 }}>沒收到？請看看垃圾信匣，或把寄件地址加入通訊錄。</p>
                 <div style={{ marginTop: 18 }}><Button variant="secondary" onClick={() => setDone(null)}>返回</Button></div>
               </div>
@@ -191,7 +207,7 @@
             {known ? (
               <a href={SUB.manageUrl ? SUB.manageUrl(known) : "#"} style={{ color: "var(--text-2)", marginLeft: 6, borderBottom: "1px solid var(--border)" }}>管理我的訂閱設定</a>
             ) : (
-              <span style={{ marginLeft: 6 }}>打開任何一封艾倫報報，點最下方的「管理訂閱」即可調整節奏或退訂；弄丟了所有信，重新訂閱一次，我們會把管理連結寄給你。</span>
+              <span style={{ marginLeft: 6 }}>打開任何一封艾倫報報，點最下方的「管理訂閱」即可調整節奏或退訂；弄丟了所有信，用同一個 Email 重新訂閱一次，我們不會重複建立，而是把管理連結寄給你。</span>
             )}
           </div>
         </div>

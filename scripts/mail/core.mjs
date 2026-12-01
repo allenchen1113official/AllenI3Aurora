@@ -89,6 +89,50 @@ export async function migrateLegacy({ store, now = () => new Date().toISOString(
 }
 
 /* ---------------------------------------------------------------------
+   同 Email 防呆：一個 Email 只會有一筆生效中的訂閱
+   ---------------------------------------------------------------------
+   前台不能查名單（規則禁止 list，否則任何人都能探測某 Email 是否訂閱），
+   所以去重一律在 worker 端做，共四道：
+     1. 確認信佇列：同 Email 已有「訂閱中」→ 改寄「已在名單」通知；已有較早的「待確認」→
+        併入那一筆（沿用最新勾選的節奏／主題），不產生第二份待確認。
+     2. 歡迎信佇列：確認當下若同 Email 已有另一筆訂閱中 → 這筆標 duplicate、不寄歡迎信。
+     3. dedupeConfirmed()：每日掃一次訂閱中名單，同 Email 只留最早確認的那筆
+        （涵蓋舊資料，以及讀者用舊信連結「復訂」造成的兩筆生效）。
+     4. 寄送名單 uniqueByEmail()：就算上面都還沒跑到，同一封信同一個 Email 也只寄一次。
+   --------------------------------------------------------------------- */
+export const DEDUPE_INTERVAL_MS = 24 * 3600 * 1000;
+const emailKey = (r) => String((r && r.email) || "").trim().toLowerCase();
+/* 誰是「原本那一筆」：確認時間（待確認者用建立時間）早的優先，同時間以 token 排序定案。 */
+const seniority = (r) => String(r.confirmedAt || r.createdAt || "9999");
+export const elderFirst = (a, b) => seniority(a).localeCompare(seniority(b)) || String(a.token).localeCompare(String(b.token));
+
+/** 同 Email 只留最資深的一筆（寄送名單用）。 */
+export function uniqueByEmail(subs) {
+  const best = new Map();
+  for (const r of subs || []) {
+    const k = emailKey(r);
+    if (!k) continue;
+    const cur = best.get(k);
+    if (!cur || elderFirst(r, cur) < 0) best.set(k, r);
+  }
+  return (subs || []).filter((r) => best.get(emailKey(r)) === r);
+}
+
+/** 訂閱中名單去重：同 Email 多筆 → 留最早確認者，其餘標 duplicate。回傳 { scanned, marked }。 */
+export async function dedupeConfirmed({ store, now = () => new Date().toISOString(), dryRun = false, log = () => {} }) {
+  const confirmed = await store.listByField("status", "confirmed");
+  const keep = new Set(uniqueByEmail(confirmed).map((r) => r.token));
+  let marked = 0;
+  for (const r of confirmed) {
+    if (!emailKey(r) || keep.has(r.token)) continue;
+    marked++;
+    log(`同 Email 重複生效：${r.email} → 標記為重複訂閱`);
+    if (!dryRun) await store.update(r.token, { status: "duplicate", mailState: "idle", updatedAt: now() });
+  }
+  return { scanned: confirmed.length, marked };
+}
+
+/* ---------------------------------------------------------------------
    交易性信件：確認信／歡迎信佇列
    --------------------------------------------------------------------- */
 export async function runTransactional({ store, mailer, now = () => new Date().toISOString(), nowMs = Date.now, dryRun = false, log = () => {} }) {
@@ -114,17 +158,36 @@ export async function runTransactional({ store, mailer, now = () => new Date().t
   };
 
   /* 1. 確認信 */
-  const pending = (await store.listByField("mailState", "need_confirm")).slice(0, BATCH);
+  // 依建立時間由舊到新處理：同一輪內同 Email 送出兩次時，先到的那筆成為「原本那一筆」
+  const pending = (await store.listByField("mailState", "need_confirm")).sort(elderFirst).slice(0, BATCH);
   for (const rec of pending) {
     try {
       if (rec.confirmSentAt && nowMs() - Date.parse(rec.confirmSentAt) < RESEND_COOLDOWN_MS) { skipped++; continue; }
+      if (rec.status === "duplicate") { await store.update(rec.token, { mailState: "idle", updatedAt: now() }); skipped++; continue; }
       // 同 email 已有生效中的訂閱 → 不再產生第二份，改寄「已在名單」通知
       const same = await store.listByField("email", rec.email);
-      const live = same.find((d) => d.token !== rec.token && d.status === "confirmed");
+      const live = same.filter((d) => d.token !== rec.token && d.status === "confirmed").sort(elderFirst)[0];
       if (live) {
         await deliver(rec, duplicateMail(rec, live.token), { unsubToken: live.token });
         await store.update(rec.token, { status: "duplicate", mailState: "idle", updatedAt: now() });
         sent++; continue;
+      }
+      // 同 email 已有較早的「待確認」→ 併入那一筆：沿用這次勾選的節奏／主題，確認連結只留一個。
+      // 冷卻期內不重寄（也避免有人拿別人的 Email 連續送出、灌爆對方信箱）。
+      const elder = same.filter((d) => d.token !== rec.token && d.status === "pending" && elderFirst(d, rec) < 0).sort(elderFirst)[0];
+      if (elder) {
+        const merged = { cadence: normalizeCadence(rec.cadence), updatedAt: now() };
+        if (rec.daily && typeof rec.daily === "object") merged.daily = normalizeDaily(rec.daily);
+        const cooling = elder.confirmSentAt && nowMs() - Date.parse(elder.confirmSentAt) < RESEND_COOLDOWN_MS;
+        if (cooling) { skipped++; }
+        else {
+          await deliver(elder, confirmMail({ ...elder, ...merged }), { unsubToken: null });
+          Object.assign(merged, { mailState: "idle", confirmSentAt: now(), retries: 0 });
+          sent++;
+        }
+        await store.update(elder.token, merged);
+        await store.update(rec.token, { status: "duplicate", mailState: "idle", updatedAt: now() });
+        continue;
       }
       await deliver(rec, confirmMail(rec), { unsubToken: null });
       await store.update(rec.token, { mailState: "idle", confirmSentAt: now(), retries: 0, updatedAt: now() });
@@ -137,6 +200,14 @@ export async function runTransactional({ store, mailer, now = () => new Date().t
   for (const rec of welcome) {
     try {
       if (rec.status !== "confirmed") { await store.update(rec.token, { mailState: "idle" }); skipped++; continue; }
+      // 確認當下同 email 已有另一筆訂閱中（例如舊的待確認連結、或管理者已手動加入）→ 這筆不生效
+      const live = (await store.listByField("email", rec.email))
+        .filter((d) => d.token !== rec.token && d.status === "confirmed" && elderFirst(d, rec) < 0).sort(elderFirst)[0];
+      if (live) {
+        await deliver(rec, duplicateMail(rec, live.token), { unsubToken: live.token });
+        await store.update(rec.token, { status: "duplicate", mailState: "idle", updatedAt: now() });
+        sent++; continue;
+      }
       await deliver(rec, welcomeMail(rec), { unsubToken: rec.token });
       await store.update(rec.token, { mailState: "idle", welcomeSentAt: now(), retries: 0, updatedAt: now() });
       sent++;
@@ -182,8 +253,8 @@ export function selectIssue(issues, kind, no, nowMs = Date.now()) {
 /** 符合節奏的已確認讀者。特刊 → 全體。 */
 export function targetsFor(subs, kind) {
   const key = KIND_CADENCE[kind] || null;
-  return (subs || [])
-    .filter((r) => r.status === "confirmed" && r.email)
+  // 先去重再看節奏：同 Email 以「原本那一筆」的偏好為準，不會收到兩份
+  return uniqueByEmail((subs || []).filter((r) => r.status === "confirmed" && r.email))
     .filter((r) => (key ? !!normalizeCadence(r.cadence)[key] : true));
 }
 
@@ -307,7 +378,7 @@ export async function runDigest({
   log(`本輪內容：${items.length ? items.map((i) => `${i.label}（${i.date}）`).join("、") : "無新內容"}`);
   if (!items.length) return { done: true, sent: 0, remain: 0, targets: 0, empty: true };
 
-  const targets = (await store.listByField("status", "confirmed"))
+  const targets = uniqueByEmail((await store.listByField("status", "confirmed")).filter((r) => r.email))
     .map((r) => ({ r, own: digestItemsFor(r, items) })).filter((x) => x.own.length);
   const already = new Set((camp && camp.sentTo) || []);
   const queue = targets.filter((x) => !already.has(x.r.email));
