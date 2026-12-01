@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-yutinghao-20261201",
+  "date": "2026-12-01",
+  "title": "老黃闖國會！3 大關卡＋1 個長鞭效應，看懂 AI 股為何大震盪",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=yutinghao-20261201#pn-yutinghao-20261201",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_yutinghao-20261201_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_yutinghao-20261201_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_yutinghao-20261201_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-01T10:04:26+08:00"
+}
