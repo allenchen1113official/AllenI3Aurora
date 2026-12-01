@@ -54,3 +54,49 @@ test("archiveCard：歷期彙整卡片", () => {
   assert.match(c.title, /^艾倫極光週報 第 1 週｜/);
   assert.match(c.summary, /行動方案：行動$/);
 });
+
+/* ---------- 首頁側欄「本週報報」卡（ui_kits/aurora/kit.jsx 的 weeklyTeaser，純函式） ---------- */
+import { readFileSync } from "node:fs";
+const kitSrc = readFileSync(new URL("../../ui_kits/aurora/kit.jsx", import.meta.url), "utf8");
+const teaserSrc = kitSrc.split("/* weekly-teaser:start */")[1].split("/* weekly-teaser:end */")[0];
+const weeklyTeaser = new Function(teaserSrc + "; return weeklyTeaser;")();
+const tpe = (s) => Date.parse(s + "+08:00");
+const L1 = { no: 1, runDate: "20261128", headline: "標題" };
+
+test("weeklyTeaser：出刊後第 4 天起預告下一期（期別 +1、下個週六），按鈕連到最新一期", () => {
+  const t = weeklyTeaser(L1, tpe("2026-12-02T01:35:00"));
+  assert.equal(t.state, "upcoming");
+  assert.equal(t.title, "週報 · 第 2 期");
+  assert.equal(t.sub, "12/05（六） 08:00 發送");
+  assert.equal(t.href, "/AllenI3Aurora/weekly.html?wk=20261128");
+  assert.match(t.cta, /第 1 期/);
+});
+
+test("weeklyTeaser：新一期產出後自動換成該期（出刊當天～週一），週二起再預告下一期", () => {
+  const L2 = { no: 2, runDate: "20261205", headline: "第二期標題" };
+  for (const d of ["2026-12-05T08:30:00", "2026-12-06T12:00:00", "2026-12-07T23:59:00"]) {
+    const t = weeklyTeaser(L2, tpe(d));
+    assert.equal(t.state, "published", d);
+    assert.equal(t.title, "週報 · 第 2 期");
+    assert.equal(t.sub, "第二期標題");
+    assert.equal(t.href, "/AllenI3Aurora/weekly.html?wk=20261205");
+  }
+  const t = weeklyTeaser(L2, tpe("2026-12-08T00:01:00"));
+  assert.equal(t.title, "週報 · 第 3 期");
+  assert.equal(t.sub, "12/12（六） 08:00 發送");
+});
+
+test("weeklyTeaser：週六當天新一期尚未進站仍預告當天；跳過一週時期別照日曆週遞增；台北換日", () => {
+  assert.equal(weeklyTeaser(L1, tpe("2026-12-05T07:00:00")).title, "週報 · 第 2 期");
+  assert.equal(weeklyTeaser(L1, tpe("2026-12-05T07:00:00")).sub, "12/05（六） 08:00 發送");
+  assert.equal(weeklyTeaser(L1, tpe("2026-12-09T10:00:00")).title, "週報 · 第 3 期");
+  assert.equal(weeklyTeaser(L1, Date.parse("2026-11-30T16:30:00Z")).state, "upcoming");   // 台北 12/01 00:30
+  assert.equal(weeklyTeaser(L1, Date.parse("2026-11-30T15:30:00Z")).state, "published");  // 台北 11/30 23:30
+});
+
+test("weeklyTeaser：沒有週報資料時退回通用預告，不會壞版", () => {
+  const t = weeklyTeaser(null, tpe("2026-12-02T10:00:00"));
+  assert.equal(t.title, "艾倫極光週報");
+  assert.equal(t.href, "/AllenI3Aurora/weekly.html");
+  assert.equal(weeklyTeaser({ no: "x", runDate: "bad" }, tpe("2026-12-02T10:00:00")).state, "upcoming");
+});
