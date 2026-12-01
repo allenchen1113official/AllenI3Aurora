@@ -38,7 +38,7 @@ weekly.json
                "goal": "…",                     #   明確目標
                "steps": ["…", "…"],             #   執行步驟 1～3 步
                "owner": "你自己",                #   負責人
-               "when": "12/6（日）晚上前",        #   完成期限
+               "when": "12/7（一）晚上前",        #   完成期限＝執行日＋2 天（週六發布 → 週一：1 天假日思考、1 天平日行動），須含該日期 M/D
                "metric": "…",                   #   衡量指標
                "review": "…"},                  # Step7 追蹤與反思：何時回頭檢視、問自己什麼
     "posts": {"fb": "…", "ig": "…", "threads": "…"},   # 三平台各自撰寫的內文；不放網址、品牌列、hashtag（程式會補）
@@ -322,6 +322,9 @@ def validate(w, digest):
             errs.append(f"缺 action.{k}")
         elif clen(a.get(k)) > MAXLEN[f"action.{k}"]:
             errs.append(f"action.{k} {clen(a.get(k))} 字 > {MAXLEN[f'action.{k}']}")
+    due = parse_ymd(w["runDate"]) + dt.timedelta(days=2) if re.fullmatch(r"\d{8}", str(w.get("runDate") or "")) else None
+    if due and clen(a.get("when")) and not re.search(rf"(?<!\d){due.month}/{due.day}(?!\d)", str(a.get("when"))):
+        errs.append(f"action.when 須為執行日＋2 天的 {mdw(due)}（1 天假日思考＋1 天平日行動），例「{mdw(due)}晚上前」")
     if not 1 <= len(steps) <= 3:
         errs.append(f"action.steps 須 1～3 步（目前 {len(steps)}）")
     for i, s in enumerate(steps, 1):
