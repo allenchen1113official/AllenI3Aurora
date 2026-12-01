@@ -20,9 +20,111 @@
         "url": "https://www.threads.com/@allenchen1113.official/post/Dgan0HqIE2F",
         "error": null
       }
+    },
+    {
+      "id": "cs_pn-caijing-20261201_20261202",
+      "topic": "pn-caijing-20261201",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-dcf-20261130_20261202",
+      "topic": "pn-dcf-20261130",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261201_20261202",
+      "topic": "pn-zhaohua-20261201",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
+    {
+      "id": "cs_pn-caijing-20261201_20261202",
+      "topic": "pn-caijing-20261201",
+      "date": "20261202",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T03:38:33+08:00",
+      "title": "輝達GTC開進華府！5個重點看懂晶片管制對台股的影響",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-dcf-20261130_20261202",
+      "topic": "pn-dcf-20261130",
+      "date": "20261202",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T03:48:13+08:00",
+      "title": "AI多頭轉弱？PCB女王盯2訊號，台股打底看4種走法",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261201_20261202",
+      "topic": "pn-zhaohua-20261201",
+      "date": "20261202",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T03:45:01+08:00",
+      "title": "聽證會不是重點？反彈後檢視AI持股的3件事",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
     {
       "id": "cs_weekly_20261202",
       "topic": "weekly",
@@ -38,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-01T18:36:49.604Z"
+  "generatedAt": "2026-12-01T19:50:52.840Z"
 }
