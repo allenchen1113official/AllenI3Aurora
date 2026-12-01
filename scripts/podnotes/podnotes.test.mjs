@@ -66,3 +66,27 @@ test("手動新增：規則只開放 shows／manual 兩份文件、後台與管�
   const white = rules.match(/function opsReqFields\(\) \{\s+return \[([\s\S]*?)\];/)[1];
   for (const k of req.match(/\b([a-zA-Z]+):/g).map((x) => x.slice(0, -1)).filter((k) => !["typeof"].includes(k))) assert.ok(white.includes(`'${k}'`), `aurora_ops_requests 欄位 ${k} 不在規則白名單`);
 });
+
+test("啟用節目 CRUD：後台、首頁 RSS 同步、雲端管線三處的節目欄位與合併規則一致", async () => {
+  const { SHOW_FIELDS, mergeShows, remoteShowItems } = await import("../podcast/feeds-core.mjs");
+  const jsx = readFileSync("admin/podnotes.jsx", "utf8");
+  const py = readFileSync("scripts/podnotes/pipeline.py", "utf8");
+  assert.deepEqual(JSON.parse(jsx.match(/const SHOW_FIELDS = (\[[^\]]+\]);/)[1]), SHOW_FIELDS);
+  assert.deepEqual(py.match(/SHOW_FIELDS = \(([^)]+)\)/)[1].split(",").map((x) => x.trim().replace(/"/g, "")), SHOW_FIELDS);
+  assert.match(jsx, /const SHOWS_MAX = 30;/);
+  assert.match(jsx, /SHOWS_DOC\(\)\.set\(\{ items, updatedAt: new Date\(\)\.toISOString\(\) \}\)/);
+  assert.match(readFileSync("scripts/podcast/update-feeds.mjs", "utf8"), /mergeShows\(shows, remoteShowItems\(/);
+  const base = [{ show: "甲", code: "aa", feed: "https://a/rss", lang: "zh", notes: true }, { show: "乙", code: "bb", feed: "https://b/rss", notes: false }];
+  const doc = { fields: { items: { arrayValue: { values: [
+    { mapValue: { fields: { code: { stringValue: "aa" }, enabled: { booleanValue: false }, show: { stringValue: "甲2" }, feed: { stringValue: "ftp://x" }, maxLines: { integerValue: "2" } } } },
+    { mapValue: { fields: { code: { stringValue: "bb" }, enabled: { booleanValue: false }, removed: { booleanValue: true } } } },
+    { mapValue: { fields: { code: { stringValue: "nn" }, enabled: { booleanValue: true }, show: { stringValue: "新" }, feed: { stringValue: "https://n/rss" }, evil: { stringValue: "x" } } } },
+    { mapValue: { fields: { code: { stringValue: "zz" }, enabled: { booleanValue: true } } } },
+  ] } } } };
+  const got = mergeShows(base, remoteShowItems(doc));
+  assert.deepEqual(got.map((s) => s.code), ["aa", "nn"]);
+  assert.deepEqual([got[0].show, got[0].feed, got[0].maxLines, got[0].notes], ["甲2", "https://a/rss", 2, false]);
+  assert.deepEqual([got[1].show, got[1].feed, got[1].notes, got[1].custom, "evil" in got[1]], ["新", "https://n/rss", true, true, false]);
+  assert.deepEqual(mergeShows(base, []).map((s) => [s.code, s.notes]), [["aa", true], ["bb", false]]);
+  assert.deepEqual(remoteShowItems(null), []);
+});

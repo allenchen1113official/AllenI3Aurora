@@ -5,8 +5,8 @@
      筆記    已完成的集數（同源 data/podnotes.json）：重點、康乃爾筆記、社群圖卡、PilotOne 草稿連結；
              點開可讀逐字稿（Firestore aurora_podcast_transcripts，管理者唯讀；不在前台公開）
      處理進度 雲端管線（.github/workflows/podnotes.yml）每集的階段：已轉錄／筆記完成／失敗（aurora_podcast_transcripts 的 stage）
-     啟用節目 勾選要做逐字稿＋筆記＋送審的節目（aurora_podnotes/shows；雲端管線每次執行時讀取），
-             節目清單與 RSS 來自網站 scripts/podcast/feeds.json；後台沒設定的節目看 feeds.json 的 notes 欄位
+     啟用節目 節目的新增／編輯／刪除，並勾選要做逐字稿＋筆記＋送審的節目（aurora_podnotes/shows；雲端管線每次執行時讀取）；
+             內建清單來自網站 scripts/podcast/feeds.json，後台的新增／修改／刪除優先，後台沒設定的節目看 feeds.json 的 notes 欄位
      手動新增 指定「單一集」做筆記（aurora_podnotes/manual，最多 30 筆；雲端管線每輪優先處理、不看 36 小時時間窗、
              不受啟用節目限制）：從常聽節目 RSS 挑一集（或用發布日期／標題關鍵字）、貼 Apple Podcasts 單集連結、或直接給音檔網址；
              管線把解析結果回寫 aurora_podnotes/manual_status；儲存後可寫 aurora_ops_requests 請監控代理立即觸發 podnotes.yml
@@ -25,61 +25,219 @@ const box = { background: "var(--night-800)", border: "1px solid var(--border)",
 const chip = (on) => ({ padding: "2px 9px", borderRadius: "var(--radius-pill)", fontSize: 11.5, fontWeight: 800,
   background: on ? "var(--brand-soft)" : "var(--night-700)", color: on ? "var(--text-1)" : "var(--text-3)", border: "1px solid var(--border)" });
 
-/* ---------------- 啟用節目 ---------------- */
+/* ---------------- 啟用節目（節目的新增／編輯／刪除＋是否做筆記） ---------------- */
+/* 節目來源＝網站 scripts/podcast/feeds.json（內建）＋後台 aurora_podnotes/shows 的覆寫：
+   {code, enabled, removed?, show?, lang?, feed?, page?, tone?, asr?, maxLines?, term?}。
+   內建節目只存有改動的欄位；後台新增的節目存完整欄位；removed＝刪除內建節目（可還原）。
+   合併規則與 scripts/podcast/feeds-core.mjs 的 mergeShows、scripts/podnotes/pipeline.py 的 merge_feeds 一致。 */
+const SHOW_FIELDS = ["show", "lang", "feed", "page", "tone", "asr", "maxLines", "term"];
+const SHOWS_MAX = 30;
+const SHOW_CODE_RE = /^[a-z0-9][a-z0-9-]{1,30}$/;
+const TONES = [["insight", "Insight 洞察（財經）"], ["intelligence", "Intelligence 智慧（產業）"], ["illumination", "Illumination 啟發（科技）"]];
+const normShow = (s) => ({
+  show: String(s.show || "").trim().slice(0, 300), lang: s.lang === "en" ? "en" : "zh", feed: String(s.feed || "").trim().slice(0, 300),
+  page: String(s.page || "").trim().slice(0, 300), tone: TONES.some((t) => t[0] === s.tone) ? s.tone : "insight", asr: s.asr === "whisper" ? "whisper" : "",
+  maxLines: Math.max(0, Math.min(20, parseInt(s.maxLines || 0, 10) || 0)), term: String(s.term || "").trim().slice(0, 300),
+});
+/* feeds.json × 後台設定 → 編輯用清單（含已刪除的內建節目，removed:true） */
+function mergeShows(base, remoteItems) {
+  const remote = new Map();
+  (remoteItems || []).forEach((it) => { const c = it && String(it.code || "").trim(); if (c && SHOW_CODE_RE.test(c) && !remote.has(c)) remote.set(c, it); });
+  const pick = (r) => { const o = {}; SHOW_FIELDS.forEach((k) => { if (k in r) o[k] = r[k]; }); return o; };
+  const out = [], seen = new Set();
+  base.forEach((f) => {
+    seen.add(f.code);
+    const r = remote.get(f.code);
+    out.push({ code: f.code, ...normShow(r ? { ...f, ...pick(r) } : f), notes: r ? r.enabled === true : !!f.notes, removed: !!(r && r.removed === true), custom: false });
+  });
+  remote.forEach((r, code) => {
+    if (seen.has(code) || r.removed === true || !String(r.show || "").trim()) return;
+    out.push({ code, ...normShow(pick(r)), notes: r.enabled === true, removed: false, custom: true });
+  });
+  return out;
+}
+/* 編輯用清單 → 寫入 Firestore 的 items */
+function showItems(list, base) {
+  const by = Object.fromEntries(base.map((f) => [f.code, normShow(f)]));
+  return list.filter((s) => !(s.custom && s.removed)).map((s) => {
+    if (s.removed) return { code: s.code, enabled: false, removed: true };
+    const o = { code: s.code, enabled: !!s.notes }, b = by[s.code], n = normShow(s);
+    SHOW_FIELDS.forEach((k) => { if (b ? n[k] !== b[k] : n[k] !== "" && n[k] !== 0) o[k] = n[k]; });
+    return o;
+  });
+}
+/* 讀 feeds.json＋後台設定：{base, remote（null＝後台尚未存過）, list} */
+async function loadShowList() {
+  const r = await fetch(BASE + "scripts/podcast/feeds.json", { cache: "no-store" });
+  const base = ((await r.json()).shows || []).filter((s) => s.code);
+  let remote = null, remoteError = "";
+  try { const snap = await SHOWS_DOC().get(); remote = snap.exists ? ((snap.data() || {}).items || []) : null; }
+  catch (e) { remoteError = errText(e); }
+  return { base, remote, remoteError, list: mergeShows(base, remote) };
+}
+const EMPTY_SHOW = { code: "", show: "", lang: "zh", feed: "", page: "", tone: "insight", asr: "", maxLines: 0, term: "" };
+
+function ShowEditor({ init, isNew, codes, onApply, onCancel }) {
+  const [v, setV] = useState(init);
+  const [err, setErr] = useState("");
+  const [probe, setProbe] = useState(null);             // "loading"｜{ok, text}
+  const set = (p) => { setV((x) => ({ ...x, ...p })); setErr(""); };
+  const fld = { display: "grid", gap: 4, flex: "1 1 200px", minWidth: 0 };
+  const lbl = { color: "var(--text-3)", fontSize: 12 };
+  const row = { display: "flex", gap: 10, flexWrap: "wrap", alignItems: "flex-end" };
+  const apply = () => {
+    const code = v.code.trim().toLowerCase(), n = normShow(v);
+    if (!n.show) return setErr("請填節目名稱");
+    if (isNew && !SHOW_CODE_RE.test(code)) return setErr("節目代碼需為英數小寫（可含 -），2～31 字，例：myshow");
+    if (isNew && codes.includes(code)) return setErr(`節目代碼「${code}」已被使用`);
+    for (const k of ["feed", "page"]) if (n[k] && !/^https?:\/\/\S+$/.test(n[k])) return setErr((k === "feed" ? "RSS 網址" : "節目頁網址") + "需以 http(s):// 開頭");
+    onApply({ ...n, code });
+  };
+  const test = async () => {
+    const url = v.feed.trim();
+    if (!/^https?:\/\/\S+$/.test(url)) return setProbe({ ok: false, text: "請先填 RSS 網址" });
+    setProbe("loading");
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const eps = parseFeed(await r.text());
+      setProbe(eps.length ? { ok: true, text: `RSS 可讀 ✓ 最新一集：${eps[0].published}｜${eps[0].title}` } : { ok: false, text: "RSS 讀得到，但沒有可下載音檔的集數" });
+    } catch (e) { setProbe({ ok: false, text: "瀏覽器讀不到這個 RSS（" + (e.message || "跨網域限制") + "）；不代表雲端管線讀不到，可先儲存再看「處理進度」。" }); }
+  };
+  return (
+    <div data-testid="ps-editor" style={{ ...box, borderColor: "var(--brand)" }}>
+      <b style={{ color: "var(--text-1)" }}>{isNew ? "新增節目" : "編輯節目 · " + init.code}</b>
+      <div style={{ display: "grid", gap: 10, marginTop: 10 }}>
+        <div style={row}>
+          <label style={fld}><span style={lbl}>節目名稱＊</span><input className="ad-in" data-testid="ps-show" value={v.show} onChange={(e) => set({ show: e.target.value })} /></label>
+          <label style={{ ...fld, flex: "0 1 170px" }}><span style={lbl}>節目代碼＊（集數ID 前綴{isNew ? "，建立後不可改" : "，不可改"}）</span>
+            <input className="ad-in" data-testid="ps-code" placeholder="myshow" autoCapitalize="none" disabled={!isNew} value={v.code} onChange={(e) => set({ code: e.target.value })} /></label>
+        </div>
+        <div style={row}>
+          <label style={{ ...fld, flex: "1 1 320px" }}><span style={lbl}>RSS 網址（留空＝無法自動處理）</span>
+            <input className="ad-in" data-testid="ps-feed" inputMode="url" autoCapitalize="none" placeholder="https://feeds.soundon.fm/podcasts/….xml" value={v.feed} onChange={(e) => { set({ feed: e.target.value }); setProbe(null); }} /></label>
+          <button className="ad-btn ghost" onClick={test} disabled={probe === "loading"}>{probe === "loading" ? "測試中…" : "測試 RSS"}</button>
+        </div>
+        {probe && probe !== "loading" ? <div style={{ color: probe.ok ? "var(--success)" : "var(--illumination)", fontSize: 12.5, overflowWrap: "anywhere" }}>{probe.text}</div> : null}
+        <label style={fld}><span style={lbl}>節目頁網址（Spotify／Apple／官網；集數沒有連結時使用）</span>
+          <input className="ad-in" data-testid="ps-page" inputMode="url" autoCapitalize="none" value={v.page} onChange={(e) => set({ page: e.target.value })} /></label>
+        <div style={row}>
+          <label style={{ ...fld, flex: "1 1 130px" }}><span style={lbl}>語言</span>
+            <select className="ad-in" data-testid="ps-lang" value={v.lang} onChange={(e) => set({ lang: e.target.value })}><option value="zh">中文</option><option value="en">英文</option></select></label>
+          <label style={{ ...fld, flex: "1 1 190px" }}><span style={lbl}>轉錄器</span>
+            <select className="ad-in" value={v.asr} onChange={(e) => set({ asr: e.target.value })}><option value="">自動（中文 FunASR／英文 Whisper）</option><option value="whisper">Whisper（中英夾雜的節目）</option></select></label>
+          <label style={{ ...fld, flex: "1 1 190px" }}><span style={lbl}>首頁卡片色調</span>
+            <select className="ad-in" value={v.tone} onChange={(e) => set({ tone: e.target.value })}>{TONES.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
+        </div>
+        <div style={row}>
+          <label style={{ ...fld, flex: "0 1 190px" }}><span style={lbl}>首頁摘要只取前 N 行（0＝不限）</span>
+            <input className="ad-in" type="number" min="0" max="20" value={v.maxLines} onChange={(e) => set({ maxLines: e.target.value })} /></label>
+          <label style={fld}><span style={lbl}>iTunes 搜尋詞（沒有 RSS 時首頁用它找節目，選填）</span>
+            <input className="ad-in" value={v.term} onChange={(e) => set({ term: e.target.value })} /></label>
+        </div>
+      </div>
+      {err ? <div data-testid="ps-err" style={{ color: "var(--danger)", fontSize: 13, marginTop: 10 }}>{err}</div> : null}
+      <div style={{ display: "flex", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
+        <button className="ad-btn primary" data-testid="ps-apply" onClick={apply}>{isNew ? "加入清單" : "套用修改"}</button>
+        <button className="ad-btn ghost" onClick={onCancel}>取消</button>
+      </div>
+    </div>
+  );
+}
+
 function ShowsTab() {
-  const [feeds, setFeeds] = useState(null);
-  const [remote, setRemote] = useState(null);     // {code: enabled}｜null＝尚未存過
-  const [draft, setDraft] = useState({});
+  const [base, setBase] = useState(null);
+  const [remote, setRemote] = useState(null);     // 後台 items｜null＝尚未存過
+  const [list, setList] = useState([]);
+  const [saved, setSaved] = useState("[]");
+  const [edit, setEdit] = useState(null);         // null｜"__new"｜節目代碼
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const load = useCallback(async () => {
-    setMsg("");
+    setMsg(""); setEdit(null);
     try {
-      const r = await fetch(BASE + "scripts/podcast/feeds.json", { cache: "no-store" });
-      setFeeds(((await r.json()).shows || []).filter((s) => s.code));
-    } catch (e) { setMsg("讀取節目清單失敗：" + e.message); setFeeds([]); }
-    try {
-      const snap = await SHOWS_DOC().get();
-      const m = snap.exists ? Object.fromEntries(((snap.data() || {}).items || []).map((x) => [x.code, x.enabled === true])) : null;
-      setRemote(m); setDraft(m || {});
-    } catch (e) { setMsg("讀取後台設定失敗：" + errText(e)); setRemote(null); }
+      const d = await loadShowList();
+      setBase(d.base); setRemote(d.remote); setList(d.list); setSaved(JSON.stringify(showItems(d.list, d.base)));
+      if (d.remoteError) setMsg("讀取後台設定失敗：" + d.remoteError);
+    } catch (e) { setMsg("讀取節目清單失敗：" + e.message); setBase([]); setList([]); }
   }, []);
   useEffect(() => { load(); }, [load]);
-  const on = (s) => (s.code in draft ? draft[s.code] : !!s.notes);
-  const dirty = feeds && feeds.some((s) => on(s) !== (remote && s.code in remote ? remote[s.code] : !!s.notes));
+  if (!base) return <div style={{ color: "var(--text-3)", padding: 20 }}>載入中…</div>;
+  const items = showItems(list, base);
+  const dirty = JSON.stringify(items) !== saved;
+  const live = list.filter((s) => !s.removed), gone = list.filter((s) => s.removed && !s.custom);
+  const patch = (code, p) => setList((l) => l.map((s) => (s.code === code ? { ...s, ...p } : s)));
+  const applyEdit = (v) => {
+    if (edit === "__new") {
+      if (items.length >= SHOWS_MAX) return setMsg(`節目最多 ${SHOWS_MAX} 個，儲存失敗：請先刪除不用的節目`);
+      setList((l) => [...l.filter((s) => s.code !== v.code), { ...v, notes: !!v.feed, removed: false, custom: !base.some((f) => f.code === v.code) }]);
+    } else patch(edit, v);
+    setEdit(null); setMsg("已套用，按「儲存變更」後生效 ✓");
+  };
+  const remove = (s) => { setEdit(null); if (s.custom) setList((l) => l.filter((x) => x.code !== s.code)); else patch(s.code, { removed: true, notes: false }); setMsg(`已從清單拿掉「${s.show}」，按「儲存變更」後生效 ✓`); };
   const save = async () => {
+    if (items.length > SHOWS_MAX) return setMsg(`節目最多 ${SHOWS_MAX} 個，儲存失敗`);
     setBusy(true); setMsg("");
     try {
-      const items = feeds.map((s) => ({ code: s.code, enabled: on(s) }));
       await SHOWS_DOC().set({ items, updatedAt: new Date().toISOString() });
-      setMsg("已儲存 ✓ 下一次雲端管線（台北 10:17／13:47／20:17／22:47）生效；只處理 36 小時內發布的集數，不會補做舊集。");
       await load();
+      setMsg("已儲存 ✓ 下一次雲端管線（台北 10:17／13:47／20:17／22:47）生效；只處理 36 小時內發布的集數，不會補做舊集。");
     } catch (e) { setMsg("儲存失敗：" + errText(e)); }
     setBusy(false);
   };
-  if (!feeds) return <div style={{ color: "var(--text-3)", padding: 20 }}>載入中…</div>;
+  const sm = { padding: "5px 12px", fontSize: 12.5, flex: "none" };
   return (
     <div>
       <div style={{ color: "var(--text-4)", fontSize: 12.5, lineHeight: 1.7, marginBottom: 12 }}>
         勾選的節目，每天最新 1 集會由 GitHub Actions 下載音檔轉成逐字稿，再由 Claude 整理康乃爾筆記、三平台文案與圖卡送 PilotOne 審核。
-        節目與 RSS 在 <code>scripts/podcast/feeds.json</code> 維護（新增節目請在那裡補 RSS 與代碼）。
+        節目可直接在這裡新增、編輯、刪除（存在後台，優先於 <code>scripts/podcast/feeds.json</code> 的內建清單）；首頁「常聽 Podcast」的最新一集也會跟著更新。
         {remote == null ? "　目前沿用 feeds.json 的預設值（尚未在後台存過）。" : ""}
       </div>
-      <div style={{ display: "grid", gap: 8 }}>
-        {feeds.map((s) => (
-          <label key={s.code} style={{ ...box, marginBottom: 0, display: "flex", alignItems: "center", gap: 12, cursor: "pointer", padding: "12px 16px" }}>
-            <input type="checkbox" checked={on(s)} onChange={(e) => setDraft((d) => ({ ...d, [s.code]: e.target.checked }))} style={{ width: 18, height: 18 }} />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ color: "var(--text-1)", fontWeight: 700 }}>{s.show}</div>
-              <div style={{ color: "var(--text-4)", fontSize: 11.5, fontFamily: "var(--font-mono)" }}>{s.code} · {s.lang === "en" ? "英文" : "中文"} · {s.feed ? "RSS ✓" : "尚無 RSS（無法處理）"}</div>
-            </div>
-            <span style={chip(on(s))}>{on(s) ? "做筆記" : "不處理"}</span>
-          </label>
-        ))}
+      <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 10, flexWrap: "wrap" }}>
+        <b style={{ color: "var(--text-1)" }}>節目清單</b>
+        <span style={{ color: "var(--text-4)", fontSize: 12 }}>{live.length} 個節目・{live.filter((s) => s.notes).length} 個做筆記</span>
+        <div style={{ flex: 1 }} />
+        <button className="ad-btn ghost" data-testid="ps-new" style={sm} onClick={() => { setEdit("__new"); setMsg(""); }} disabled={edit === "__new"}>＋ 新增節目</button>
       </div>
+      {edit === "__new" ? <ShowEditor init={EMPTY_SHOW} isNew codes={live.map((s) => s.code)} onApply={applyEdit} onCancel={() => setEdit(null)} /> : null}
+      <div style={{ display: "grid", gap: 8 }}>
+        {live.map((s) => edit === s.code ? <ShowEditor key={s.code} init={s} codes={[]} onApply={applyEdit} onCancel={() => setEdit(null)} /> : (
+          <div key={s.code} data-testid="ps-row" style={{ ...box, marginBottom: 0, padding: "12px 16px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <input type="checkbox" aria-label={"做筆記：" + s.show} checked={s.notes} onChange={(e) => patch(s.code, { notes: e.target.checked })} style={{ width: 18, height: 18, flex: "none" }} />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ color: "var(--text-1)", fontWeight: 700, overflowWrap: "anywhere" }}>{s.show}</div>
+                <div style={{ color: "var(--text-4)", fontSize: 11.5, fontFamily: "var(--font-mono)" }}>{s.code} · {s.lang === "en" ? "英文" : "中文"}{s.asr === "whisper" ? " · Whisper" : ""} · {s.feed ? "RSS ✓" : "尚無 RSS（無法處理）"}{s.custom ? " · 後台新增" : ""}</div>
+              </div>
+              <span style={{ ...chip(s.notes), flex: "none" }}>{s.notes ? "做筆記" : "不處理"}</span>
+            </div>
+            <div style={{ display: "flex", gap: 8, marginTop: 10, justifyContent: "flex-end", flexWrap: "wrap" }}>
+              {s.page ? <a className="ad-btn ghost" style={{ ...sm, textDecoration: "none" }} href={s.page} target="_blank" rel="noopener noreferrer">節目頁 ↗</a> : null}
+              <button className="ad-btn ghost" data-testid="ps-edit" style={sm} onClick={() => { setEdit(s.code); setMsg(""); }}>編輯</button>
+              <button className="ad-btn danger" data-testid="ps-del" style={sm} onClick={() => remove(s)}>刪除</button>
+            </div>
+          </div>
+        ))}
+        {live.length === 0 ? <div style={{ color: "var(--text-3)", padding: 12 }}>清單是空的。按「＋ 新增節目」加入。</div> : null}
+      </div>
+      {gone.length ? (
+        <div style={{ marginTop: 16 }}>
+          <div style={{ color: "var(--text-3)", fontSize: 12.5, marginBottom: 8 }}>已刪除的內建節目（feeds.json 仍保留，可還原）</div>
+          <div style={{ display: "grid", gap: 6 }}>
+            {gone.map((s) => (
+              <div key={s.code} style={{ ...box, marginBottom: 0, padding: "8px 16px", display: "flex", alignItems: "center", gap: 10, opacity: .75 }}>
+                <div style={{ flex: 1, minWidth: 0, color: "var(--text-3)", overflowWrap: "anywhere" }}>{s.show} <span style={{ fontFamily: "var(--font-mono)", fontSize: 11.5 }}>· {s.code}</span></div>
+                <button className="ad-btn ghost" data-testid="ps-restore" style={sm} onClick={() => patch(s.code, { removed: false })}>還原</button>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
       <div style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 14, flexWrap: "wrap" }}>
-        <button className="ad-btn primary" onClick={save} disabled={busy || !dirty}>{busy ? "儲存中…" : "儲存啟用設定"}</button>
-        {msg ? <span style={{ color: msg.includes("失敗") ? "var(--danger)" : "var(--success)", fontSize: 13 }}>{msg}</span> : null}
+        <button className="ad-btn primary" data-testid="ps-save" onClick={save} disabled={busy || !dirty}>{busy ? "儲存中…" : "儲存變更"}</button>
+        {dirty ? <button className="ad-btn ghost" onClick={load} disabled={busy}>放棄變更</button> : null}
+        {dirty && !msg ? <span style={{ color: "var(--illumination)", fontSize: 12.5 }}>有未儲存的變更</span> : null}
+        {msg ? <span data-testid="ps-msg" style={{ color: msg.includes("失敗") ? "var(--danger)" : "var(--success)", fontSize: 13 }}>{msg}</span> : null}
       </div>
     </div>
   );
@@ -146,8 +304,7 @@ function ManualTab() {
   }, []);
   const load = useCallback(async () => {
     try {
-      const r = await fetch(BASE + "scripts/podcast/feeds.json", { cache: "no-store" });
-      const l = ((await r.json()).shows || []).filter((s) => s.code);
+      const l = (await loadShowList()).list.filter((s) => !s.removed);      // feeds.json＋後台新增／修改／刪除的節目
       setFeeds(l);
       setF((x) => (x.code ? x : { ...x, code: (l.find((s) => s.feed) || {}).code || "" }));
     } catch (e) { say("讀取節目清單失敗：" + e.message); setFeeds([]); }
