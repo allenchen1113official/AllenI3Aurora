@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02",
+  "posts": [],
+  "lastIngest": [
+    {
+      "id": "cs_weekly_20261202",
+      "topic": "weekly",
+      "date": "20261202",
+      "status": "invalid",
+      "errors": [
+        "未知的主題代碼「weekly」"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-01T17:25:24.409Z"
+}
