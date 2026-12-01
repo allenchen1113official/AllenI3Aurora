@@ -9,7 +9,7 @@
 | 來源 | Drive `AllenI3Aurora/newsletter/day/<YYYYMMDD>/艾倫極光日報_<YYYYMMDD>.md` 與 `newsletter/noon/<YYYYMMDD>/艾倫極光午報_<YYYYMMDD>.md`（週日～週五；少於 3 天不出週報） |
 | 主題 | 每期一個主題，3 則新聞必須同一主題（Allen 2026-12-02 指定）：理財（午報「財經」）、AI（午報）、智慧交通（午報 ITS）、智慧水務（午報 智慧水資源）、UAV（日報 無人機系統）。挑當週最有份量的主題，份量相近時選最久沒做的 |
 | 內容 | 同主題最重要 3 則新聞（只能選日報／午報該主題段落出現過的，附來源網址）＋「艾倫啟發」2 則＋1 個行動方案；主題為理財時文案與圖卡自動加註「非投資建議」 |
-| 產出 | Drive `newsletter/week/<YYYYMMDD>/`：`艾倫極光週報_<YYYYMMDD>.md`、`SocialPost_AuroraWeekly_<日期>.md`（三平台文案＋來源網址）、`weekly.json`；`pilotone/`：`fb.txt`／`ig.txt`／`threads.txt`、5 張圖卡、`manifest.json` |
+| 產出 | Drive `newsletter/week/<YYYYMMDD>/`：`艾倫極光週報_<YYYYMMDD>.md`、`SocialPost_AuroraWeekly_<日期>.md`（三平台文案＋來源網址）、`weekly.json`；`pilotone/`：`fb.txt`／`ig.txt`／`threads.txt`、6 張圖卡、`manifest.json` |
 | 圖卡 | 莫蘭迪亮橙。IG 輪播 5 張 1080×1350（Cover／News／Insight1／Insight2／Action）；FB 1200×630＋News／Insight1／Insight2／Action；Threads 只放 Cover |
 | PilotOne | 主題代碼 `weekly`（`ingest-core.mjs` 的 `KNOWN_TOPICS`、`drive-bridge-core.mjs` 的 `DRIVE_PATHS` → `newsletter/week`），貼文 id `cs_weekly_<YYYYMMDD>`，`autoPublish` 固定 false，一律人工核准 |
 
@@ -24,7 +24,7 @@
 | Step 3 啟發思維（Thinking） | 為什麼會發生？對未來的影響？如果我是決策者怎麼做？ | `insights[].think`（想問題） | Insight1／Insight2 圖卡 |
 | Step 4 問題與機會（Opportunity） | 連結自身工作與生活：可改善的問題、值得掌握的機會、要預防的風險 | `insights[].opportunity`（找機會） | 同上 |
 | Step 5 提出建言（Recommendation） | 建議改善什麼？為什麼？預期效益？（具體建議，不是只有評論） | `insights[].advice`（提建言） | 同上 |
-| Step 6 行動方案（Action） | 明確目標、執行步驟、負責人與完成期限、衡量指標 | `action.goal`／`steps`／`owner`／`when`／`metric` | Action 圖卡 |
+| Step 6 行動方案（Action） | 明確目標、執行步驟、負責人與完成期限（＝執行日＋2 天，週六發布 → 週一：1 天假日思考、1 天平日行動；引擎會驗證）、衡量指標 | `action.goal`／`steps`／`owner`／`when`／`metric` | Action 圖卡 |
 | Step 7 追蹤與反思（Review） | 是否完成？有無預期效益？哪些經驗可複製？下一步如何精進？ | `action.review` | Action 圖卡、週報 md |
 
 週報全文 `艾倫極光週報_<YYYYMMDD>.md` 依 Step 1～7 分節。圖卡共 6 張：IG 輪播 5 張（Cover／News／Insight1／Insight2／Action），FB＝FB 圖＋後 4 張，Threads 只放 Cover。

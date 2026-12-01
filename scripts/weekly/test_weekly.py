@@ -91,7 +91,7 @@ def weekly():
         ],
         "insights": [{"title": "啟發一", "think": "想一", "opportunity": "機會一", "advice": "建言一"},
                      {"title": "啟發二", "think": "想二", "opportunity": "機會二", "advice": "建言二"}],
-        "action": {"title": "做一件事", "goal": "目標", "steps": ["第一步", "第二步"], "owner": "你自己", "when": "週日前",
+        "action": {"title": "做一件事", "goal": "目標", "steps": ["第一步", "第二步"], "owner": "你自己", "when": "12/7（一）晚上前",
                    "metric": "做完一次", "review": "下週六回頭看"},
         "posts": {"fb": "臉書內文", "ig": "IG 內文", "threads": "Threads 內文"},
         "hashtags": ["#智慧家庭", "#無人機", "#每週精選"],
@@ -165,11 +165,12 @@ class WeeklyTest(unittest.TestCase):
         del w["insights"][0]["advice"]
         del w["action"]["metric"]
         w["news"][1]["cause"] = ""
+        w["action"]["when"] = "12/6（日）晚上前"
         w["headline"] = "沒有數字的標題"
         w["posts"]["ig"] = "內文 https://x.example.com #tag"
         errs, _ = mw.validate(w, self.g)
         joined = "\n".join(errs)
-        for key in ("insights[1] 缺 advice", "缺 action.metric", "news[2] 缺 cause", "news[1].source 不在", "insights 須恰 2 則", "action.steps 須 1～3 步", "headline 須含具體數字",
+        for key in ("action.when 須為執行日＋2 天的 12/7（一）", "insights[1] 缺 advice", "缺 action.metric", "news[2] 缺 cause", "news[1].source 不在", "insights 須恰 2 則", "action.steps 須 1～3 步", "headline 須含具體數字",
                     "posts.ig 內文不要放網址", "posts.ig 內文不要放 hashtag"):
             self.assertIn(key, joined)
 
