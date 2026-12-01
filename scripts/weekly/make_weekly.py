@@ -13,7 +13,8 @@
      主題（THEMES）：理財（午報「財經」）、AI（午報）、智慧交通（午報 ITS）、智慧水務（午報 智慧水資源）、UAV（日報 無人機系統）
   2) 產出（weekly.json 由撰稿者依 digest 撰寫，格式見下）：
      python3 make_weekly.py build weekly.json --day-root <newsletter/day> [--noon-root <newsletter/noon>]
-        --out <newsletter/week/YYYYMMDD> [--produced-by trig_xxx] [--draft] [--no-cards]
+        --out <newsletter/week/YYYYMMDD> [--produced-by trig_xxx] [--draft] [--no-cards] [--publish-date YYYYMMDD]
+     期別：11/28＝第 1 週，之後每週 +1（week_no）。--publish-date＝補發（PilotOne 只收今天與昨天的日期）。
      --draft：先不寫 pilotone/manifest.json（Drive 橋接看到 manifest 才會送審），目視檢查圖卡後再：
   3) python3 make_weekly.py release <newsletter/week/YYYYMMDD>     # 寫入 manifest.json，正式送審
 
@@ -61,6 +62,13 @@ MAXLEN = {"headline": 38, "news.title": 44, "news.why": 96, "news.cause": 60, "i
           "insight.think": 100, "insight.opportunity": 100, "insight.advice": 100,
           "action.title": 30, "action.goal": 50, "action.step": 46, "action.owner": 16, "action.when": 20,
           "action.metric": 46, "action.review": 70}
+FIRST_ISSUE = dt.date(2026, 11, 28)   # 第 1 週（Allen 2026-12-02 指定：11/28 為第 1 週，之後每週六 +1）
+
+
+def week_no(run):
+    return max(1, (run - FIRST_ISSUE).days // 7 + 1)
+
+
 SOP_FLOW = "看新聞 → 想問題 → 找機會 → 提建言 → 做行動"
 INSIGHT_PARTS = (("think", "想問題", "Step 3 啟發思維"), ("opportunity", "找機會", "Step 4 問題與機會"), ("advice", "提建言", "Step 5 建言"))
 THEMES = ["理財", "AI", "智慧交通", "智慧水務", "UAV"]
@@ -353,12 +361,14 @@ def validate(w, digest):
 
 
 # ---------- 文案 ----------
-def build_captions(w, digest):
+def build_captions(w, digest, publish=None):
     run = parse_ymd(w["runDate"])
     slash = run.strftime("%Y/%m/%d")
     rng = digest["range"]
-    head = f"艾倫極光週報｜{w['headline'].strip()}"
-    sub = f"{slash}（週{WD[run.weekday()]}）｜本週主題：{w['theme']}｜精選自 {rng} 艾倫極光日報"
+    no = week_no(run)
+    head = f"艾倫極光週報 第 {no} 週｜{w['headline'].strip()}"
+    late = f"・{publish.strftime('%Y/%m/%d')} 補發" if publish and publish != run else ""   # 補發：PilotOne 以發布日建檔，文案須含該日期
+    sub = f"{slash}（週{WD[run.weekday()]}）{late}｜本週主題：{w['theme']}｜精選自 {rng} 艾倫極光日報"
     news = w["news"]
     tags = []
     for t in ["#艾倫極光週報", "#" + w["theme"]] + [str(x) for x in w["hashtags"]] + ["#艾倫報報", "#AllenI3Aurora"]:
@@ -373,10 +383,10 @@ def build_captions(w, digest):
                    [BRAND, " ".join(tags[:6])]) + "\n"
     ig = "\n".join([head, sub, "", w["posts"]["ig"].strip(), "", "📰 新聞來源", src_full, ""] + disc +
                    [BRAND, "", " ".join(tags)]) + "\n"
-    th_head = f"艾倫極光週報 {slash}｜{w['theme']}"
+    th_head = f"艾倫極光週報 第 {no} 週 {slash}{late}｜{w['theme']}"
     th = "\n".join([th_head, "", w["posts"]["threads"].strip(), "", src_short, ""] +
                    (["非投資建議"] if disc else []) + [BRAND, tags[0]]) + "\n"
-    return {"fb": fb, "ig": ig, "threads": th}, {"title": head, "slash": slash, "tags": tags}
+    return {"fb": fb, "ig": ig, "threads": th}, {"title": head, "slash": (publish or run).strftime("%Y/%m/%d"), "tags": tags, "no": no}
 
 
 def check_captions(caps, slash):
@@ -534,7 +544,7 @@ def render_cards(w, digest, outdir, dash):
     R = _renderer()
     T = THEME
     rng = f"{md(dt.date.fromisoformat(digest['weekStart']))}–{md(dt.date.fromisoformat(digest['weekEnd']))}"
-    meta = f"{rng}・{w['theme']}"
+    meta = f"第 {week_no(parse_ymd(w['runDate']))} 週・{rng}・{w['theme']}"
     note = "整理自艾倫極光日報｜個人觀點，" + ("非投資建議" if w["theme"] == "理財" else "僅供參考")
     news, ins, act = w["news"], w["insights"], w["action"]
     names = {k: f"AuroraWeekly_{k}_{dash}.png" for k in ("Cover", "News", "Insight1", "Insight2", "Action", "FB")}
@@ -623,13 +633,14 @@ def render_cards(w, digest, outdir, dash):
 
 
 # ---------- 輸出 ----------
-def write_outputs(w, digest, outdir, produced_by, cards=True, draft=False):
+def write_outputs(w, digest, outdir, produced_by, cards=True, draft=False, publish=None):
     run = parse_ymd(w["runDate"])
     ymd, dash = run.strftime("%Y%m%d"), run.isoformat()
+    publish = publish or run
     outdir = Path(outdir)
     pk = outdir / "pilotone"
     pk.mkdir(parents=True, exist_ok=True)
-    caps, info = build_captions(w, digest)
+    caps, info = build_captions(w, digest, publish)
     errs = check_captions(caps, info["slash"])
     if errs:
         return errs, None
@@ -638,7 +649,7 @@ def write_outputs(w, digest, outdir, produced_by, cards=True, draft=False):
         (pk / fn).write_text(caps[k], encoding="utf-8")
 
     news, ins, act = w["news"], w["insights"], w["action"]
-    rep = [f"# 艾倫極光週報 ALLEN I³ AURORA", "", f"**{dash}（週{WD[run.weekday()]}）｜精選自 {digest['range']} 艾倫極光日報**", "",
+    rep = [f"# 艾倫極光週報 ALLEN I³ AURORA｜第 {info['no']} 週", "", f"**{dash}（週{WD[run.weekday()]}）｜精選自 {digest['range']} 艾倫極光日報**", "",
            f"## {w['headline']}", "", f"> 新聞啟發思維與行動轉化 SOP：{SOP_FLOW}", "",
            f"## Step 1｜蒐集新聞：本週主題「{w['theme']}」3 則", ""]
     for i, n in enumerate(news, 1):
@@ -668,8 +679,15 @@ def write_outputs(w, digest, outdir, produced_by, cards=True, draft=False):
     now = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).strftime("%Y-%m-%dT%H:%M:%S+08:00")
     manifest = None
     if cards:
-        manifest = {"version": 1, "topic": TOPIC, "date": dash, "title": info["title"], "autoPublish": False,
-                    "verified": True,
+        sun, fri = dt.date.fromisoformat(digest["weekStart"]), dt.date.fromisoformat(digest["weekEnd"])
+        site = {"no": info["no"], "runDate": ymd, "date": dash, "theme": w["theme"], "headline": w["headline"],
+                "range": digest["range"], "weekStart": digest["weekStart"], "weekEnd": digest["weekEnd"],
+                "rangeShort": f"{md(sun)}–{md(fri)}", "news": w["news"], "insights": w["insights"], "action": w["action"],
+                "hashtags": info["tags"], "cards": [names[k] for k in ("Cover", "News", "Insight1", "Insight2", "Action")],
+                "fbCard": names["FB"]}
+        # site＝前台 weekly.html 用的結構化內容（scripts/weekly/update-weekly.mjs 從 content 分支的 manifest 讀取）
+        manifest = {"version": 1, "topic": TOPIC, "date": publish.isoformat(), "title": info["title"], "autoPublish": False,
+                    "verified": True, "site": site,
                     "platforms": {
                         "fb": {"caption": "fb.txt", "images": [names[k] for k in ("FB", "News", "Insight1", "Insight2", "Action")]},
                         "ig": {"caption": "ig.txt", "images": [names[k] for k in ("Cover", "News", "Insight1", "Insight2", "Action")]},
@@ -718,6 +736,7 @@ def main(argv=None):
     b.add_argument("--produced-by", default="艾倫極光週報排程")
     b.add_argument("--no-cards", action="store_true")
     b.add_argument("--draft", action="store_true")
+    b.add_argument("--publish-date", help="補發用：PilotOne 送審包的日期（YYYYMMDD，預設＝runDate）")
     r = sub.add_parser("release")
     r.add_argument("out")
     a = ap.parse_args(argv)
@@ -759,7 +778,8 @@ def main(argv=None):
     errs, warns = validate(w, g)
     res = None
     if not errs:
-        errs, res = write_outputs(w, g, a.out, a.produced_by, cards=not a.no_cards, draft=a.draft)
+        errs, res = write_outputs(w, g, a.out, a.produced_by, cards=not a.no_cards, draft=a.draft,
+                                  publish=parse_ymd(a.publish_date) if a.publish_date else None)
     if errs:
         print("驗證失敗：\n- " + "\n- ".join(errs))
         return 1
