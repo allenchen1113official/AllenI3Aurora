@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261201_20261201",
+      "topic": "pn-ailanren-20261201",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261201_20261201",
       "topic": "pn-yutinghao-20261201",
       "queueState": "done",
@@ -112,6 +132,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261201_20261201",
+      "topic": "pn-ailanren-20261201",
+      "date": "20261201",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-01T12:44:15+08:00",
+      "title": "1,200 個 AI 駭進 Hugging Face，OpenAI 董事示警",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261201_20261201",
       "topic": "pn-yutinghao-20261201",
       "date": "20261201",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-01T04:37:37.767Z"
+  "generatedAt": "2026-12-01T04:51:17.476Z"
 }
