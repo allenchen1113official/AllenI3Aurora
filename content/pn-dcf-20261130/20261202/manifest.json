@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-dcf-20261130",
+  "date": "2026-12-02",
+  "title": "AI多頭轉弱？PCB女王盯2訊號，台股打底看4種走法",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=dcf-20261130#pn-dcf-20261130",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_dcf-20261130_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_dcf-20261130_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_dcf-20261130_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-02T03:48:13+08:00"
+}
