@@ -85,12 +85,14 @@ def weekly():
     return {
         "runDate": "20261205", "theme": "AI", "headline": "3 則本週 AI 必讀＋2 個艾倫啟發",
         "news": [
-            {"title": "甲", "why": "因為甲", "date": "2026-11-29", "sourceName": "Site C", "source": "https://c.example.com/20261129/ai1"},
-            {"title": "乙", "why": "因為乙", "date": "2026-11-30", "sourceName": "Site C", "source": "https://c.example.com/20261130/ai2"},
-            {"title": "丙", "why": "因為丙", "date": "2026-12-04", "sourceName": "Site C", "source": "https://c.example.com/20261204/ai1/"},
+            {"title": "甲", "why": "因為甲", "cause": "原因甲", "date": "2026-11-29", "sourceName": "Site C", "source": "https://c.example.com/20261129/ai1"},
+            {"title": "乙", "why": "因為乙", "cause": "原因乙", "date": "2026-11-30", "sourceName": "Site C", "source": "https://c.example.com/20261130/ai2"},
+            {"title": "丙", "why": "因為丙", "cause": "原因丙", "date": "2026-12-04", "sourceName": "Site C", "source": "https://c.example.com/20261204/ai1/"},
         ],
-        "insights": [{"title": "啟發一", "text": "心得一"}, {"title": "啟發二", "text": "心得二"}],
-        "action": {"title": "做一件事", "steps": ["第一步", "第二步"], "when": "週日前"},
+        "insights": [{"title": "啟發一", "think": "想一", "opportunity": "機會一", "advice": "建言一"},
+                     {"title": "啟發二", "think": "想二", "opportunity": "機會二", "advice": "建言二"}],
+        "action": {"title": "做一件事", "goal": "目標", "steps": ["第一步", "第二步"], "owner": "你自己", "when": "週日前",
+                   "metric": "做完一次", "review": "下週六回頭看"},
         "posts": {"fb": "臉書內文", "ig": "IG 內文", "threads": "Threads 內文"},
         "hashtags": ["#智慧家庭", "#無人機", "#每週精選"],
     }
@@ -160,11 +162,14 @@ class WeeklyTest(unittest.TestCase):
         w["news"][0]["source"] = "https://a.example.com/20261128/x"   # 上上週六的日報
         w["insights"].pop()
         w["action"]["steps"] = []
+        del w["insights"][0]["advice"]
+        del w["action"]["metric"]
+        w["news"][1]["cause"] = ""
         w["headline"] = "沒有數字的標題"
         w["posts"]["ig"] = "內文 https://x.example.com #tag"
         errs, _ = mw.validate(w, self.g)
         joined = "\n".join(errs)
-        for key in ("news[1].source 不在", "insights 須恰 2 則", "action.steps 須 1～3 步", "headline 須含具體數字",
+        for key in ("insights[1] 缺 advice", "缺 action.metric", "news[2] 缺 cause", "news[1].source 不在", "insights 須恰 2 則", "action.steps 須 1～3 步", "headline 須含具體數字",
                     "posts.ig 內文不要放網址", "posts.ig 內文不要放 hashtag"):
             self.assertIn(key, joined)
 
@@ -184,7 +189,10 @@ class WeeklyTest(unittest.TestCase):
             for n in weekly()["news"]:
                 self.assertIn(n["source"], t)
         self.assertLessEqual(len(th.strip()), 500)
-        self.assertTrue((out / "艾倫極光週報_20261205.md").exists())
+        report = (out / "艾倫極光週報_20261205.md").read_text(encoding="utf-8")
+        for key in ("Step 1｜蒐集新聞", "Step 2｜掌握重點", "背後原因：原因甲", "想問題（Step 3 啟發思維）**：想一", "找機會（Step 4 問題與機會）**：機會二",
+                    "提建言（Step 5 建言）**：建言一", "Step 6｜行動方案", "**衡量指標**：做完一次", "Step 7｜追蹤與反思", "下週六回頭看"):
+            self.assertIn(key, report)
         self.assertFalse((out / "pilotone" / "manifest.json").exists())   # 無圖卡不寫 manifest
         w = weekly()
         w["posts"]["threads"] = "長" * 480
