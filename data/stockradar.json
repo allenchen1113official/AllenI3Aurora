@@ -1,9 +1,9 @@
 {
-  "date": "2026.11.30",
-  "dateLabel": "2026.11.30（最新）",
-  "asOf": "2026.12.01",
-  "desc": "・敬鵬、汎銓、雍智、定穎投控…",
-  "summary": "・敬鵬、汎銓、雍智、定穎投控、騰輝電子-KY 收漲停或接近漲停，電子族群動能強勁。，・KD黃金交叉：敦陽科、聯發科、華航。，・均線多頭排列：敬鵬（月季半年年且均線皆上揚）。，・基本面三項全達標：騰輝電子-KY（營益率、營收年增、EPS年增近4季皆≥…",
+  "date": "2026.12.01",
+  "dateLabel": "2026.12.01（最新）",
+  "asOf": "2026.12.02",
+  "desc": "台股選股雷達 TOP 10 2026…",
+  "summary": "台股選股雷達 TOP 10 2026-12-01（星期二），今日 TOP 10：敬鵬(2355)、盟立(2464)、豐達科(3004)、華新科(2492)、世芯-KY(3661)、中華資安(7765)、台玻(1802)、敦陽科(2480)、萬泰科(…",
   "hashtags": "#台股 #台股分析 #技術分析 #基本面分析 #投資理財 #KD指標 #均線 #籌碼分析 #選股雷達 #艾倫報報 #AllenI3Aurora",
   "signals": [
     {
@@ -34,18 +34,9 @@
   ],
   "top10": [
     {
-      "code": "2603",
-      "name": "長榮",
-      "changePct": "+2.21%",
-      "up": true,
-      "signals": [
-        "om"
-      ]
-    },
-    {
       "code": "2355",
       "name": "敬鵬",
-      "changePct": "+9.97%",
+      "changePct": "+45.93%",
       "up": true,
       "signals": [
         "ma",
@@ -53,77 +44,86 @@
       ]
     },
     {
-      "code": "2480",
-      "name": "敦陽科",
-      "changePct": "+1.71%",
+      "code": "2464",
+      "name": "盟立",
+      "changePct": "+35.17%",
       "up": true,
       "signals": [
-        "gc",
-        "om",
         "eps"
       ]
     },
     {
-      "code": "3715",
-      "name": "定穎投控",
-      "changePct": "+9.68%",
+      "code": "3004",
+      "name": "豐達科",
+      "changePct": "+49.86%",
       "up": true,
       "signals": [
+        "om",
         "rev"
       ]
     },
     {
-      "code": "6672",
-      "name": "騰輝電子-KY",
-      "changePct": "+9.00%",
+      "code": "2492",
+      "name": "華新科",
+      "changePct": "+60.16%",
       "up": true,
       "signals": [
-        "om",
-        "rev",
         "eps"
       ]
     },
     {
-      "code": "6683",
-      "name": "雍智",
-      "changePct": "+9.90%",
+      "code": "3661",
+      "name": "世芯-KY",
+      "changePct": "+13.22%",
       "up": true,
       "signals": [
-        "om",
-        "eps"
-      ]
-    },
-    {
-      "code": "6830",
-      "name": "汎銓",
-      "changePct": "+9.92%",
-      "up": true,
-      "signals": []
-    },
-    {
-      "code": "2509",
-      "name": "全坤建",
-      "changePct": "-1.22%",
-      "up": false,
-      "signals": []
-    },
-    {
-      "code": "2454",
-      "name": "聯發科",
-      "changePct": "+8.56%",
-      "up": true,
-      "signals": [
-        "gc",
         "om"
       ]
     },
     {
-      "code": "2610",
-      "name": "華航",
-      "changePct": "+5.79%",
+      "code": "7765",
+      "name": "中華資安",
+      "changePct": "+56.70%",
       "up": true,
       "signals": [
-        "gc"
+        "om"
+      ]
+    },
+    {
+      "code": "1802",
+      "name": "台玻",
+      "changePct": "+79.15%",
+      "up": true,
+      "signals": [
+        "eps"
+      ]
+    },
+    {
+      "code": "2480",
+      "name": "敦陽科",
+      "changePct": "+23.46%",
+      "up": true,
+      "signals": [
+        "ma",
+        "om",
+        "eps"
+      ]
+    },
+    {
+      "code": "6190",
+      "name": "萬泰科",
+      "changePct": "+29.15%",
+      "up": true,
+      "signals": []
+    },
+    {
+      "code": "6271",
+      "name": "同欣電",
+      "changePct": "+45.50%",
+      "up": true,
+      "signals": [
+        "om",
+        "eps"
       ]
     }
   ],
@@ -131,9 +131,9 @@
     "title": "TOP 10 訊號雷達",
     "subtitle": "技術面轉強名單 · 依綜合訊號強度排序",
     "local": "assets/stockradar/stockradar-ig.png",
-    "drive": "https://drive.google.com/thumbnail?id=1zLi_qerhcSeNub3Wdml7o9mFT9FML8C7&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1-q-8fym5Q_pTll7PT9MshDToQxA-9YX9&sz=w1600"
   },
-  "source": "https://drive.google.com/file/d/1StX8VBFFo87X0MQRIvFInuuwkZL7JA24/view?usp=drivesdk",
+  "source": "https://drive.google.com/file/d/1ftqC6Ut49KDMRRB_dufaQSDCoSNZaEk3/view?usp=drivesdk",
   "note": "本報表所有數據皆為技術面與公開財務資訊之客觀整理，僅供研究參考，不構成任何投資建議或買賣邀約。過去表現不代表未來績效，投資人應自行判斷產業前景、公司體質與市場風險，並自負盈虧。資料日期為 2026.08.14（TOP10 排行與技術指標採最近可得交易日 2026.08.13 收盤資料）。",
-  "updatedAt": "2026-12-01T06:00:18.831Z"
+  "updatedAt": "2026-12-01T16:04:05.392Z"
 }

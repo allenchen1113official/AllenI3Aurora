@@ -1,5 +1,18 @@
 [
   {
+    "no": "heatmap-20261130",
+    "kind": "熱力圖",
+    "date": "2026.11.30",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.11.30",
+    "cover": "https://drive.google.com/thumbnail?id=1X3e9-n6-AAqhXsK_ZIHeae4vYC0K5LUs&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1X3e9-n6-AAqhXsK_ZIHeae4vYC0K5LUs&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=1X3e9-n6-AAqhXsK_ZIHeae4vYC0K5LUs&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=1NFYVDprgq6m0WlhfSdXtcmDvLkC-Tz6y&sz=w1600",
+    "summary": "加權指數暴衝 1,811 點、收 41,119.55（+4.61%），成交約 9,970 億元，美股費半大漲帶動 AI、半導體、PCB、記憶體全面噴發。，權值股台積電 +4.59% 收 2,280 元、聯發科 +8.56%；防禦股統一 -0.39%…",
+    "items": 2
+  },
+  {
     "no": "heatmap-20261127",
     "kind": "熱力圖",
     "date": "2026.11.27",
