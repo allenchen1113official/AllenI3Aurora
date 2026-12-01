@@ -1,7 +1,8 @@
 /* =====================================================================
    首頁「常聽 Podcast · 重點筆記」最新一集同步（focus-update.yml 每 3 小時執行）
 
-   依 scripts/podcast/feeds.json 逐一抓各節目官方 RSS，取最新一集（標題／台北日期／時長／
+   依 scripts/podcast/feeds.json＋後台「Podcast 重點筆記 → 啟用節目」的新增／修改／刪除（Firestore
+   aurora_podnotes/shows）逐一抓各節目官方 RSS，取最新一集（標題／台北日期／時長／
    連結／節目說明整理的摘要），寫入 data/podcast-episodes.json（同源）。前台 aurora-data.js
    讀入後與 Firestore／內建集數合併：同節目以日期新者為準，後台編修（含康乃爾筆記）的較新集數優先。
    單一節目抓取失敗時沿用上次該節目的資料；全部失敗則維持現有檔案不變。
@@ -9,10 +10,12 @@
    ===================================================================== */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
-import { parseItems, parseLatestItem, toEpisode } from "./feeds-core.mjs";
+import { parseItems, parseLatestItem, toEpisode, mergeShows, remoteShowItems } from "./feeds-core.mjs";
 
 const OUT = "data/podcast-episodes.json";
 const CFG = "scripts/podcast/feeds.json";
+/* 後台「Podcast 重點筆記 → 啟用節目」維護的節目（公開讀）；讀不到就只用 feeds.json */
+const SHOWS_URL = "https://firestore.googleapis.com/v1/projects/alleni3aurora/databases/(default)/documents/aurora_podnotes/shows";
 const UA = "Mozilla/5.0 (compatible; AllenI3Aurora-podcast-sync/1.0; +https://allenchen1113official.github.io/AllenI3Aurora/)";
 
 async function get(url, ms = 20000) {
@@ -34,7 +37,12 @@ async function resolveFeed(cfg) {
 }
 
 async function main() {
-  const { shows } = JSON.parse(readFileSync(CFG, "utf8"));
+  let shows = JSON.parse(readFileSync(CFG, "utf8")).shows;
+  try {
+    const r = await fetch(SHOWS_URL, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(15000) });
+    if (r.ok) shows = mergeShows(shows, remoteShowItems(await r.json()));
+    else if (r.status !== 404) throw new Error("HTTP " + r.status);
+  } catch (e) { console.error("讀後台節目設定失敗（改用 feeds.json）：" + e.message); }
   const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : { items: [] };
   const prevBy = new Map((prev.items || []).map((x) => [x.show, x]));
   const items = [];

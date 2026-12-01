@@ -42,6 +42,32 @@ class PlanTest(unittest.TestCase):
         codes = [s["code"] for s in P.enabled_shows({"items": [{"code": "zhaohua", "enabled": False}, {"code": "gooaye", "enabled": True}]})]
         self.assertEqual(sorted(codes), ["ailanren", "gooaye", "yutinghao"])
 
+    def test_merge_feeds_backend_crud(self):
+        """後台「啟用節目」可新增／修改／刪除節目；不合法的欄位值丟掉、沿用 feeds.json"""
+        base = [{"show": "甲", "code": "aa", "feed": "https://a/rss", "lang": "zh", "notes": True},
+                {"show": "乙", "code": "bb", "feed": "https://b/rss", "lang": "zh", "notes": False},
+                {"show": "丙", "code": "cc", "feed": "https://c/rss", "lang": "en", "notes": True}]
+        doc = {"items": [
+            {"code": "aa", "enabled": True, "show": "甲（改名）", "feed": "javascript:alert(1)", "lang": "xx", "asr": "whisper", "maxLines": "3"},
+            {"code": "bb", "enabled": False, "removed": True},
+            {"code": "new1", "enabled": True, "show": "新節目", "feed": "https://n/rss", "lang": "en", "evil": "x"},
+            {"code": "new2", "enabled": True, "feed": "https://x/rss"},          # 沒有名稱 → 不收
+            {"code": "BAD CODE", "enabled": True, "show": "壞代碼"},
+            "not-a-dict",
+        ]}
+        got = {f["code"]: f for f in P.merge_feeds(base, doc)}
+        self.assertEqual(list(got), ["aa", "cc", "new1"])
+        self.assertEqual((got["aa"]["show"], got["aa"]["feed"], got["aa"]["lang"], got["aa"]["asr"], got["aa"]["maxLines"]),
+                         ("甲（改名）", "https://a/rss", "zh", "whisper", 3))
+        self.assertEqual((got["cc"]["notes"], got["cc"]["lang"]), (True, "en"))     # 後台沒設定 → 看 feeds.json
+        self.assertEqual((got["new1"]["show"], got["new1"]["feed"], got["new1"]["lang"], got["new1"]["notes"]), ("新節目", "https://n/rss", "en", True))
+        self.assertNotIn("evil", got["new1"])
+        self.assertEqual([f["code"] for f in P.merge_feeds(base, None)], ["aa", "bb", "cc"])
+        # 內建清單＋後台：啟用中的節目含後台新增者
+        codes = [s["code"] for s in P.enabled_shows({"items": [{"code": "pod9", "enabled": True, "show": "九", "feed": "https://9/rss"},
+                                                              {"code": "yutinghao", "enabled": True, "removed": True}]})]
+        self.assertEqual(sorted(codes), ["ailanren", "pod9", "zhaohua"])
+
 
 ITUNES = json.dumps({"resultCount": 3, "results": [
     {"wrapperType": "track", "kind": "podcast", "collectionId": 1500000001, "collectionName": "Some Other Show", "feedUrl": "https://other/feed.xml"},

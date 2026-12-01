@@ -143,3 +143,63 @@ export function toEpisode(cfg, item, items) {
     source: "rss",
   };
 }
+
+/* ---------- 後台「Podcast 重點筆記 → 啟用節目」的節目維護（Firestore aurora_podnotes/shows） ----------
+   後台可改 feeds.json 既有節目的欄位、新增節目、以 removed 刪除；本檔、scripts/podnotes/pipeline.py 的
+   merge_feeds 與 admin/podnotes.jsx 的 mergeShows 三處規則一致（podnotes.test.mjs 會比對欄位）。 */
+export const SHOW_FIELDS = ["show", "lang", "feed", "page", "tone", "asr", "maxLines", "term"];
+const SHOW_CODE = /^[a-z0-9][a-z0-9-]{1,30}$/;
+const SHOW_TONES = ["insight", "intelligence", "illumination"];
+
+export function cleanShowOverride(it) {
+  const o = {};
+  for (const k of SHOW_FIELDS) {
+    if (!(k in it)) continue;
+    if (k === "maxLines") { const n = parseInt(it[k] || 0, 10); if (isFinite(n)) o[k] = Math.max(0, Math.min(20, n)); continue; }
+    const v = String(it[k] == null ? "" : it[k]).trim().slice(0, 300);
+    if ((k === "feed" || k === "page") && v && !/^https?:\/\/\S+$/.test(v)) continue;
+    if (k === "lang" && !["zh", "en"].includes(v)) continue;
+    if (k === "asr" && !["", "whisper"].includes(v)) continue;
+    if (k === "tone" && !SHOW_TONES.includes(v)) continue;
+    if (k === "show" && !v) continue;
+    o[k] = v;
+  }
+  return o;
+}
+
+/* feeds.json 的節目 × 後台設定 → 完整節目清單（每筆 notes＝是否做筆記；custom＝後台新增、feeds.json 沒有） */
+export function mergeShows(base, remoteItems) {
+  const remote = new Map();
+  for (const it of remoteItems || []) {
+    const code = it && typeof it === "object" ? String(it.code || "").trim() : "";
+    if (SHOW_CODE.test(code) && !remote.has(code)) remote.set(code, it);
+  }
+  const out = [], seen = new Set();
+  for (const f of base || []) {
+    const code = String((f && f.code) || "").trim();
+    if (!code) { if (f && f.show) out.push(f); continue; }          // 沒代碼的節目（僅首頁用）照舊保留
+    seen.add(code);
+    const r = remote.get(code);
+    if (!r) out.push({ ...f, notes: !!f.notes });
+    else if (r.removed !== true) out.push({ ...f, ...cleanShowOverride(r), notes: r.enabled === true });
+  }
+  for (const [code, r] of remote) {
+    if (seen.has(code) || r.removed === true) continue;
+    const o = cleanShowOverride(r);
+    if (o.show) out.push({ lang: "zh", feed: "", tone: "insight", ...o, code, notes: r.enabled === true, custom: true });
+  }
+  return out;
+}
+
+/* Firestore REST 文件 → 一般 JS 值（只處理本檔用得到的型別） */
+export function fsValue(v) {
+  if (!v || typeof v !== "object") return null;
+  if ("stringValue" in v) return v.stringValue;
+  if ("booleanValue" in v) return v.booleanValue;
+  if ("integerValue" in v) return Number(v.integerValue);
+  if ("doubleValue" in v) return v.doubleValue;
+  if ("arrayValue" in v) return (v.arrayValue.values || []).map(fsValue);
+  if ("mapValue" in v) return Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, x]) => [k, fsValue(x)]));
+  return null;
+}
+export const remoteShowItems = (doc) => { const d = fsValue({ mapValue: { fields: (doc && doc.fields) || {} } }); return Array.isArray(d.items) ? d.items : []; };

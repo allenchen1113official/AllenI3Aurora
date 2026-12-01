@@ -63,13 +63,74 @@ def now_tpe():
 
 
 # ───────────────────────── 選集 ─────────────────────────
-def enabled_shows(remote_doc):
-    feeds = json.loads(FEEDS.read_text(encoding="utf-8")).get("shows") or []
+SHOW_FIELDS = ("show", "lang", "feed", "page", "tone", "asr", "maxLines", "term")   # 後台可覆寫的節目欄位（與 admin/podnotes.jsx、feeds-core.mjs 一致）
+SHOW_CODE = re.compile(r"^[a-z0-9][a-z0-9-]{1,30}$")
+SHOW_TONES = ("insight", "intelligence", "illumination")
+
+
+def clean_show_override(it):
+    """後台一筆節目設定 → 合法的覆寫欄位（只留 SHOW_FIELDS；網址限 http(s)、其餘不合法的值丟掉）"""
+    o = {}
+    for k in SHOW_FIELDS:
+        if k not in it:
+            continue
+        v = it[k]
+        if k == "maxLines":
+            try:
+                o[k] = max(0, min(20, int(v or 0)))
+            except (TypeError, ValueError):
+                pass
+            continue
+        v = str(v or "").strip()[:300]
+        if k in ("feed", "page") and v and not re.match(r"^https?://[^\s]+$", v):
+            continue
+        if k == "lang" and v not in ("zh", "en"):
+            continue
+        if k == "asr" and v not in ("", "whisper"):
+            continue
+        if k == "tone" and v not in SHOW_TONES:
+            continue
+        if k == "show" and not v:
+            continue
+        o[k] = v
+    return o
+
+
+def merge_feeds(base, remote_doc):
+    """feeds.json 的節目 × 後台「啟用節目」（aurora_podnotes/shows）→ 完整節目清單。
+    後台可改既有節目的欄位、新增 feeds.json 沒有的節目（需代碼＋名稱）、以 removed 刪除；
+    每筆的 notes＝是否做筆記（後台有設定以後台為準，否則看 feeds.json）。"""
     remote = {}
     for it in (remote_doc or {}).get("items") or []:
-        if isinstance(it, dict) and str(it.get("code") or "").strip():
-            remote[str(it["code"]).strip()] = {"enabled": it.get("enabled") is True}
-    return Y.merge_shows(feeds, remote)
+        code = str(it.get("code") or "").strip() if isinstance(it, dict) else ""
+        if SHOW_CODE.match(code) and code not in remote:
+            remote[code] = it
+    out, seen = [], set()
+    for f in base:
+        code = str(f.get("code") or "").strip()
+        if not code:
+            continue
+        seen.add(code)
+        r = remote.get(code)
+        if r is None:
+            out.append(dict(f, notes=bool(f.get("notes"))))
+        elif r.get("removed") is not True:
+            out.append(dict(f, **clean_show_override(r), notes=r.get("enabled") is True))
+    for code, r in remote.items():
+        if code in seen or r.get("removed") is True:
+            continue
+        o = clean_show_override(r)
+        if o.get("show"):
+            out.append(dict({"lang": "zh", "feed": "", "tone": "insight"}, **o, code=code, notes=r.get("enabled") is True))
+    return out
+
+
+def base_feeds():
+    return json.loads(FEEDS.read_text(encoding="utf-8")).get("shows") or []
+
+
+def enabled_shows(remote_doc):
+    return [f for f in merge_feeds(base_feeds(), remote_doc) if f["notes"] and f.get("feed")]
 
 
 def fetch(url, timeout=60):
@@ -124,8 +185,8 @@ def plan(shows, states, now, only=None, force=False, max_age_h=36):
 REQ_KEYS = ("rid", "kind", "code", "show", "lang", "date", "keyword", "link", "audioUrl", "title", "published", "retry")
 
 
-def all_feeds():
-    return json.loads(FEEDS.read_text(encoding="utf-8")).get("shows") or []
+def all_feeds(remote_doc=None):
+    return merge_feeds(base_feeds(), remote_doc)
 
 
 def clean_requests(doc):
@@ -712,7 +773,9 @@ def main():
     model = os.environ.get("PODNOTES_MODEL", "").strip() or "claude-sonnet-5-5"
     db = firestore()
     sd = db.collection(SHOWS_DOC[0]).document(SHOWS_DOC[1]).get()
-    shows = enabled_shows(sd.to_dict() if sd.exists else None)
+    shows_doc = sd.to_dict() if sd.exists else None
+    shows = enabled_shows(shows_doc)
+    feeds = all_feeds(shows_doc)                     # feeds.json＋後台新增／修改／刪除的節目
     log(f"啟用節目 {len(shows)} 個：{'、'.join(s['show'] for s in shows)}｜筆記引擎：{model if key else '未設定 ANTHROPIC_API_KEY（只轉錄）'}")
     ids_states = {}
     now = now_tpe()
@@ -731,7 +794,7 @@ def main():
         reqs = clean_requests(md.to_dict() if md.exists else None)
         if reqs or ms.exists:
             taken = {ep["id"]: ep["audio_url"] for ep, _ in auto}
-            manual, status = plan_manual(reqs, (ms.to_dict() or {}).get("items") if ms.exists else {}, states, all_feeds(), taken,
+            manual, status = plan_manual(reqs, (ms.to_dict() or {}).get("items") if ms.exists else {}, states, feeds, taken,
                                          datetime.now(timezone.utc).isoformat(timespec="seconds"))
             for it in status.values():                # 重新解析後換了集數ID：清掉舊 ID 沒有逐字稿的失敗紀錄
                 old = it.pop("replaces", "")
@@ -754,7 +817,7 @@ def main():
         work = Path(tempfile.mkdtemp(prefix="pn-"))
         try:
             if action == "transcribe":
-                md, dur, lang, engine = transcribe(ep, work, all_feeds())
+                md, dur, lang, engine = transcribe(ep, work, feeds)
                 st = {"id": ep["id"], "code": ep["code"], "show": ep["show"], "title": ep["title"], "published": ep["published"],
                       "durationSec": dur, "language": lang, "transcriber": engine, "url": ep.get("url") or "",
                       "audioUrl": ep["audio_url"], "description": (ep.get("description") or "")[:2000],
