@@ -1,27 +1,19 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "asof": "2026-12-01",
- "updatedAt": "2026-12-01T10:48:16.798Z",
+ "updatedAt": "2026-12-01T16:05:18.076Z",
  "rule": "指定下一檔 → 優先組（上市市值前 100＋上櫃市值前 50，依市值）→ 其餘上市櫃普通股（依市值）；已分析不重複、略過者排除",
  "counts": {
   "total": 1990,
   "tier1": 150,
-  "done": 7,
-  "pending": 1983,
-  "tier1Pending": 143,
+  "done": 8,
+  "pending": 1982,
+  "tier1Pending": 142,
   "skipped": 0,
   "delisted": 0,
-  "newToday": 1
+  "newToday": 0
  },
  "next": [
-  {
-   "code": "1303",
-   "name": "南亞",
-   "market": "TWSE",
-   "tier": 1,
-   "rank": 6,
-   "pinned": 0
-  },
   {
    "code": "2882",
    "name": "國泰金",
@@ -93,18 +85,24 @@
    "tier": 1,
    "rank": 16,
    "pinned": 0
+  },
+  {
+   "code": "6669",
+   "name": "緯穎",
+   "market": "TWSE",
+   "tier": 1,
+   "rank": 17,
+   "pinned": 0
   }
  ],
- "newToday": [
-  "7889"
- ],
+ "newToday": [],
  "items": [
 {"code":"2330","name":"台積電","market":"TWSE","industry":"半導體業","mcap":591258,"close":2280,"tier":1,"marketRank":1,"status":"done","pinned":0,"analyzedAt":"2026-11-24","score":69.9,"light":"黃燈","rating":"中性","folder":"daily_pick/20261124","addedAt":"2026-11-24","isNew":false,"listed":"1994-09-05","rank":1},
 {"code":"2454","name":"聯發科","market":"TWSE","industry":"半導體業","mcap":64117,"close":3995,"tier":1,"marketRank":2,"status":"done","pinned":0,"analyzedAt":"2026-11-25","score":51.9,"light":"橘燈","rating":"偏弱","folder":"daily_pick/20261125","addedAt":"2026-11-24","isNew":false,"listed":"2001-07-23","rank":2},
 {"code":"2317","name":"鴻海","market":"TWSE","industry":"其他電子業","mcap":32022,"close":227.5,"tier":1,"marketRank":3,"status":"done","pinned":0,"analyzedAt":"2026-11-26","score":62.6,"light":"黃燈","rating":"中性","folder":"daily_pick/20261126","addedAt":"2026-11-24","isNew":false,"listed":"1991-06-18","rank":3},
 {"code":"2308","name":"台達電","market":"TWSE","industry":"電子零組件業","mcap":30261,"close":1165,"tier":1,"marketRank":4,"status":"done","pinned":0,"analyzedAt":"2026-11-27","score":57.5,"light":"黃燈","rating":"中性","folder":"daily_pick/20261127","addedAt":"2026-11-24","isNew":false,"listed":"1988-12-19","rank":4},
 {"code":"3711","name":"日月光投控","market":"TWSE","industry":"半導體業","mcap":25268,"close":563,"tier":1,"marketRank":5,"status":"done","pinned":0,"analyzedAt":"2026-11-27","score":60.5,"light":"黃燈","rating":"中性","folder":"daily_pick/20261129","addedAt":"2026-11-24","isNew":false,"listed":"2018-04-30","rank":5},
-{"code":"1303","name":"南亞","market":"TWSE","industry":"塑膠工業","mcap":20541,"close":259,"tier":1,"marketRank":6,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1967-11-15","rank":6},
+{"code":"1303","name":"南亞","market":"TWSE","industry":"塑膠工業","mcap":20541,"close":259,"tier":1,"marketRank":6,"status":"done","pinned":0,"analyzedAt":"2026-12-01","score":64.7,"light":"黃燈","rating":"中性","folder":"daily_pick/20261201","addedAt":"2026-11-24","isNew":false,"listed":"1967-11-15","rank":6},
 {"code":"2881","name":"富邦金","market":"TWSE","industry":"金融保險","mcap":19750,"close":141,"tier":1,"marketRank":7,"status":"done","pinned":0,"analyzedAt":"2026-11-27","score":61.5,"light":"黃燈","rating":"中性","folder":"daily_pick/20261128","addedAt":"2026-11-24","isNew":false,"listed":"2001-12-19","rank":7},
 {"code":"2882","name":"國泰金","market":"TWSE","industry":"金融保險","mcap":15329,"close":104.5,"tier":1,"marketRank":8,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2001-12-31","rank":8},
 {"code":"2383","name":"台光電","market":"TWSE","industry":"電子零組件業","mcap":14207,"close":3965,"tier":1,"marketRank":9,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1998-11-27","rank":9},
@@ -1825,7 +1823,7 @@
 {"code":"6872","name":"浩宇生醫","market":"TPEx","industry":"生技醫療業","mcap":11,"close":16.05,"tier":2,"marketRank":696,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2025-03-07","rank":1724},
 {"code":"6961","name":"旅天下","market":"TPEx","industry":"觀光餐旅","mcap":11,"close":40.2,"tier":2,"marketRank":697,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2026-01-22","rank":1725},
 {"code":"7803","name":"雲象科技-創","market":"TWSE","industry":"生技醫療業","mcap":11,"close":11.8,"tier":2,"marketRank":1029,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2026-05-20","rank":1726},
-{"code":"7889","name":"騰勢","market":"TPEx","industry":"食品工業","mcap":11,"close":46.7,"tier":2,"marketRank":698,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-01","isNew":true,"listed":"2026-12-01","rank":1727},
+{"code":"7889","name":"騰勢","market":"TPEx","industry":"食品工業","mcap":11,"close":46.7,"tier":2,"marketRank":698,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-01","isNew":false,"listed":"2026-12-01","rank":1727},
 {"code":"8068","name":"全達","market":"TPEx","industry":"電子通路業","mcap":11,"close":13.55,"tier":2,"marketRank":699,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2004-03-25","rank":1728},
 {"code":"8354","name":"冠好","market":"TPEx","industry":"其他業","mcap":11,"close":14.2,"tier":2,"marketRank":700,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2004-04-15","rank":1729},
 {"code":"8466","name":"美吉吉-KY","market":"TWSE","industry":"其他業","mcap":11,"close":14.35,"tier":2,"marketRank":1030,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2016-11-01","rank":1730},
