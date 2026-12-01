@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261201",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261201_20261201",
       "topic": "pn-yutinghao-20261201",
       "queueState": "draft",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261201",
+      "topic": "noon",
+      "date": "20261201",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-01T11:52:10+08:00",
+      "title": "13 則午間必讀：黃仁勳今赴國會閉門詢問，台股 4 萬點為什麼全看這一週？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261201_20261201",
       "topic": "pn-yutinghao-20261201",
       "date": "20261201",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-01T02:06:46.389Z"
+  "generatedAt": "2026-12-01T03:56:05.704Z"
 }
