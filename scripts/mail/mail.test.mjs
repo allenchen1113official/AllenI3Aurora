@@ -5,6 +5,7 @@ import {
   migrateLegacy, runTransactional, runIssue, selectIssue, targetsFor, RESEND_COOLDOWN_MS,
   runDigest, focusItems, digestItemsFor, normalizeDaily, DAILY_TOPICS,
   digestDecision, digestSlotAt, taipeiParts, DIGEST_SLOTS, runDigestAuto, maskEmails, maskedLog,
+  dedupeConfirmed, uniqueByEmail,
 } from "./core.mjs";
 import { shell, confirmMail, welcomeMail, issueMail, digestMail, cadenceLabel, renderText, bgFallback, C } from "./template.mjs";
 
@@ -536,4 +537,118 @@ test("每支寄信 worker 都把 log 包上遮蔽，例外訊息也遮蔽", asyn
     assert.doesNotMatch(src, /log: console\.log/, f);
     assert.match(src, /寄送流程異常：", maskEmails\(/, f + " 的例外訊息未遮蔽");
   }
+});
+
+/* ===================== 同 Email 防呆（不重複訂閱） ===================== */
+const pend = (email, ms, extra = {}) => ({ email, status: "pending", mailState: "need_confirm", cadence: { week: true }, createdAt: iso(ms), ...extra });
+
+test("同 Email 同一輪送出兩次：只寄一封確認信，後到的併入先到的那一筆", async () => {
+  const store = makeStore({
+    tok_b: pend("twice@example.com", T0 + 5000, { cadence: { day: true }, daily: { prebrief: true } }),
+    tok_a: pend("twice@example.com", T0),
+  });
+  const mailer = makeMailer();
+  const r = await runTransactional({ store, mailer, nowMs: () => T0 + 60e3, now: () => iso(T0 + 60e3) });
+  const mails = mailer.sent.filter((m) => m.to === "twice@example.com");
+  assert.equal(mails.length, 1, "同 Email 只該收到一封確認信");
+  assert.match(mails[0].html, /confirm\.html\?t=tok_a/, "確認連結指向先到的那一筆");
+  assert.equal(store.subs.tok_a.status, "pending");
+  assert.equal(store.subs.tok_b.status, "duplicate");
+  assert.equal(store.subs.tok_b.mailState, "idle");
+  assert.deepEqual(store.subs.tok_a.cadence, { day: true, week: false, month: false }, "沿用最新一次勾選的節奏");
+  assert.equal(store.subs.tok_a.daily.prebrief, true);
+  assert.equal(r.failed, 0);
+});
+
+test("同 Email 隔一陣子再訂一次（還沒確認）：重寄原本那筆的確認信，不產生第二筆待確認", async () => {
+  const sentAt = T0 - RESEND_COOLDOWN_MS - 1000;
+  const store = makeStore({
+    tok_a: { ...pend("again@example.com", sentAt - 1000), mailState: "idle", confirmSentAt: iso(sentAt) },
+    tok_b: pend("again@example.com", T0, { cadence: { month: true } }),
+  });
+  const mailer = makeMailer();
+  await runTransactional({ store, mailer, nowMs: () => T0, now: () => iso(T0) });
+  assert.equal(mailer.sent.length, 1);
+  assert.match(mailer.sent[0].html, /t=tok_a/); assert.doesNotMatch(mailer.sent[0].html, /t=tok_b/);
+  assert.equal(store.subs.tok_a.confirmSentAt, iso(T0));
+  assert.deepEqual(store.subs.tok_a.cadence, { day: false, week: false, month: true });
+  assert.equal(store.subs.tok_b.status, "duplicate");
+  assert.equal(Object.values(store.subs).filter((d) => d.status === "pending").length, 1);
+});
+
+test("冷卻期內重複送出同 Email：不再寄信（防灌信），仍只留一筆待確認", async () => {
+  const store = makeStore({
+    tok_a: { ...pend("flood@example.com", T0 - 120e3), mailState: "idle", confirmSentAt: iso(T0 - 60e3) },
+    tok_b: pend("flood@example.com", T0 - 30e3), tok_c: pend("flood@example.com", T0 - 20e3), tok_d: pend("flood@example.com", T0 - 10e3),
+  });
+  const mailer = makeMailer();
+  await runTransactional({ store, mailer, nowMs: () => T0, now: () => iso(T0) });
+  assert.equal(mailer.sent.length, 0);
+  assert.deepEqual(["tok_b", "tok_c", "tok_d"].map((t) => store.subs[t].status), ["duplicate", "duplicate", "duplicate"]);
+  assert.equal(store.subs.tok_a.status, "pending");
+});
+
+test("曾退訂的 Email 重新訂閱：照常寄確認信（重新同意），舊紀錄不動", async () => {
+  const store = makeStore({
+    tok_gone: { email: "back@example.com", status: "unsubscribed", mailState: "idle", cadence: { week: true }, createdAt: iso(T0 - 9e9) },
+    tok_new: pend("back@example.com", T0),
+  });
+  const mailer = makeMailer();
+  await runTransactional({ store, mailer, nowMs: () => T0 });
+  assert.equal(mailer.sent.length, 1); assert.match(mailer.sent[0].subject, /確認/);
+  assert.equal(store.subs.tok_new.status, "pending"); assert.equal(store.subs.tok_gone.status, "unsubscribed");
+});
+
+test("兩個確認連結都被點了：後確認的那筆標為重複、不寄歡迎信，改寄已在名單通知", async () => {
+  const store = makeStore({
+    tok_first:  { email: "both@example.com", status: "confirmed", mailState: "idle", cadence: { week: true }, confirmedAt: iso(T0 - 3600e3) },
+    tok_second: { email: "both@example.com", status: "confirmed", mailState: "need_welcome", cadence: { day: true }, confirmedAt: iso(T0) },
+  });
+  const mailer = makeMailer();
+  await runTransactional({ store, mailer, nowMs: () => T0 });
+  assert.equal(mailer.sent.length, 1);
+  assert.ok(mailer.sent[0].subject.includes("已經在")); assert.ok(mailer.sent[0].headers["List-Unsubscribe"].includes("tok_first"));
+  assert.equal(store.subs.tok_second.status, "duplicate"); assert.equal(store.subs.tok_first.status, "confirmed");
+});
+
+test("同時確認的兩筆不會互相標成重複（只留一筆）", async () => {
+  const mk = () => ({ email: "race@example.com", status: "confirmed", mailState: "need_welcome", cadence: { week: true }, confirmedAt: iso(T0) });
+  const store = makeStore({ tok_y: mk(), tok_x: mk() });
+  const mailer = makeMailer();
+  await runTransactional({ store, mailer, nowMs: () => T0 });
+  assert.deepEqual([store.subs.tok_x.status, store.subs.tok_y.status], ["confirmed", "duplicate"]);
+  assert.equal(mailer.sent.filter((m) => m.subject.includes("歡迎")).length, 1);
+});
+
+test("每日去重：訂閱中名單同 Email 只留最早確認者；dry-run 不寫入", async () => {
+  const subs = () => ({
+    t1: { email: "d@x.io", status: "confirmed", confirmedAt: iso(T0) },
+    t2: { email: "d@x.io", status: "confirmed", confirmedAt: iso(T0 - 1000) },
+    t3: { email: "d@x.io", status: "unsubscribed" },
+    t4: { email: "solo@x.io", status: "confirmed", confirmedAt: iso(T0) },
+  });
+  const dry = makeStore(subs());
+  assert.deepEqual(await dedupeConfirmed({ store: dry, dryRun: true }), { scanned: 3, marked: 1 });
+  assert.equal(dry.subs.t1.status, "confirmed");
+  const store = makeStore(subs());
+  const r = await dedupeConfirmed({ store });
+  assert.equal(r.marked, 1);
+  assert.deepEqual(["t1", "t2", "t3", "t4"].map((t) => store.subs[t].status), ["duplicate", "confirmed", "unsubscribed", "confirmed"]);
+  assert.equal((await dedupeConfirmed({ store })).marked, 0, "再跑一次不再變動");
+});
+
+test("寄送名單同 Email 只寄一次（本期電子報與今日關注動態）", async () => {
+  const twins = {
+    a1: { email: "twin@x.io", status: "confirmed", cadence: { day: true, week: true }, confirmedAt: iso(T0 - 1000) },
+    a2: { email: "twin@x.io", status: "confirmed", cadence: { day: true, week: true }, confirmedAt: iso(T0) },
+    b1: { email: "one@x.io", status: "confirmed", cadence: { day: true, week: true }, confirmedAt: iso(T0) },
+  };
+  assert.deepEqual(uniqueByEmail(Object.entries(twins).map(([token, d]) => ({ token, ...d }))).map((r) => r.token), ["a1", "b1"]);
+  const s1 = makeStore(structuredClone(twins), ISSUES); const m1 = makeMailer();
+  const r1 = await runIssue({ store: s1, mailer: m1, kind: "週報", nowMs: () => T0 });
+  assert.equal(r1.sent, 2); assert.deepEqual(m1.sent.map((m) => m.to).sort(), ["one@x.io", "twin@x.io"]);
+  assert.ok(m1.sent.find((m) => m.to === "twin@x.io").headers["List-Unsubscribe"].includes("t=a1"));
+  const s2 = makeStore(structuredClone(twins)); const m2 = makeMailer();
+  const r2 = await runDigest({ store: s2, mailer: m2, focus: focusFixture(), date: "20261130" });
+  assert.equal(r2.sent, 2); assert.deepEqual(m2.sent.map((m) => m.to).sort(), ["one@x.io", "twin@x.io"]);
 });

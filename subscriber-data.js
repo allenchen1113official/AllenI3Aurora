@@ -102,7 +102,7 @@
   var nowIso = function () { return new Date().toISOString(); };
   var docRef = function (token) { return db.collection(COL).doc(String(token || "")); };
 
-  /** 建立訂閱（pending，等確認信）。 */
+  /** 建立訂閱（pending，等確認信）。回傳的 existing＝"confirmed"｜"pending" 表示這台裝置已訂閱過同一個 Email，未新增。 */
   API.subscribe = async function (opts) {
     opts = opts || {};
     var email = API.normalizeEmail(opts.email);
@@ -111,6 +111,18 @@
     if (!cadence.day && !cadence.week && !cadence.month) throw new Error("CADENCE_EMPTY");
     var daily = API.normalizeDaily(opts.daily);
     if (cadence.day && !API.anyDaily(daily)) throw new Error("DAILY_EMPTY");
+    // 同 Email 防呆（本機）：這台裝置訂閱過同一個 Email 就不再建立第二筆。
+    // 只查自己的 token 那一筆；別台裝置的重複由寄信 worker 併入原本那一筆（前台不能查名單）。
+    var prev = null;
+    try { prev = await API.get(API.savedToken()); } catch { prev = null; }
+    if (prev && prev.email === email && prev.status === "confirmed") {
+      return { token: prev.token, email: email, cadence: API.normalizeCadence(prev.cadence), daily: API.normalizeDaily(prev.daily), existing: "confirmed" };
+    }
+    if (prev && prev.email === email && prev.status === "pending") {
+      // 還沒點確認信：更新成這次勾選的內容並重新排入確認信（worker 有 10 分鐘冷卻，不會連發）
+      await docRef(prev.token).update({ cadence: cadence, daily: daily, mailState: "need_confirm", updatedAt: nowIso() });
+      return { token: prev.token, email: email, cadence: cadence, daily: daily, existing: "pending" };
+    }
     var token = API.newToken();
     var ts = nowIso();
     await docRef(token).set({

@@ -1094,6 +1094,14 @@ const SUB_STATUS = {
   duplicate:    { label: "重複訂閱", color: "var(--text-4)", bg: "var(--night-700)" },
   active:       { label: "待搬遷",   color: "var(--illumination)", bg: "var(--night-700)" }, // 舊格式
 };
+/* 同 Email 防呆（手動新增用）：訂閱中／待確認 → 擋下；只有已退訂 → 恢復那一筆；其餘（無紀錄、僅重複訂閱殘留）→ 可新增。 */
+function subDupCheck(sameEmailRows) {
+  const rows = sameEmailRows || [];
+  if (rows.some((r) => r.status === "confirmed" || r.status === "active")) return { block: "已在訂閱名單中，不需重複新增。" };
+  if (rows.some((r) => r.status === "pending")) return { block: "已送出訂閱、尚待讀者點確認信；可在該列按「重寄確認信」，不需重複新增。" };
+  const gone = rows.filter((r) => r.status === "unsubscribed").sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")))[0];
+  return gone ? { revive: gone } : {};
+}
 const subIsLegacy = (r) => String(r.id || "").includes("@");
 const subManageUrl = (id) => "https://allenchen1113official.github.io/AllenI3Aurora/manage.html?t=" + encodeURIComponent(id);
 function subNewToken() {
@@ -1128,7 +1136,7 @@ function subToCsv(rows) {
 }
 
 /* ---------- 單一訂閱者列 ---------- */
-function SubscriberRow({ row, onChanged, onError }) {
+function SubscriberRow({ row, onChanged, onError, dupLive }) {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState(row.note || "");
   const legacy = subIsLegacy(row);
@@ -1179,6 +1187,7 @@ function SubscriberRow({ row, onChanged, onError }) {
             {row.mailState === "need_confirm" ? <span style={{ color: "var(--illumination)" }}> · 確認信排隊中</span> : null}
             {row.mailState === "need_welcome" ? <span style={{ color: "var(--illumination)" }}> · 歡迎信排隊中</span> : null}
             {legacy ? <span style={{ color: "var(--illumination)" }}> · 舊格式，worker 下一輪自動搬遷</span> : null}
+            {dupLive && row.status !== "duplicate" ? <span style={{ color: "var(--illumination)" }}> · 同 Email 另有一筆訂閱中</span> : null}
           </div>
         </div>
         <span style={{ padding: "3px 10px", borderRadius: "var(--radius-pill)", fontSize: 11.5, fontWeight: 800,
@@ -1206,7 +1215,8 @@ function SubscriberRow({ row, onChanged, onError }) {
               onClick={() => patch({ mailState: "need_confirm", confirmSentAt: null, retries: 0, lastError: null })}>重寄確認信</button>
           ) : null}
           {row.status === "unsubscribed" ? (
-            <button className="ad-btn ghost" disabled={busy || legacy} onClick={() => patch({ status: "confirmed", mailState: "idle" })}>復訂</button>
+            <button className="ad-btn ghost" disabled={busy || legacy || dupLive} title={dupLive ? "同一個 Email 已有另一筆訂閱中，不能重複復訂" : ""}
+              onClick={() => patch({ status: "confirmed", mailState: "idle" })}>復訂</button>
           ) : row.status !== "duplicate" ? (
             <button className="ad-btn ghost" disabled={busy || legacy} onClick={() => patch({ status: "unsubscribed", mailState: "idle", unsubscribedAt: new Date().toISOString() })}>退訂</button>
           ) : null}
@@ -1288,10 +1298,22 @@ function SubscribersPanel() {
     const key = newEmail.trim().toLowerCase();
     if (!SUB_EMAIL_RE.test(key)) { setErr("請輸入有效的 Email。"); return; }
     if (!newCad.day && !newCad.week && !newCad.month) { setErr("請至少選擇一種節奏。"); return; }
-    if (all.some((r) => r.email === key && r.status !== "unsubscribed")) { setErr(`「${key}」已在名單中。`); return; }
     setBusy(true); setErr("");
     const now = new Date().toISOString();
     try {
+      // 同 Email 防呆：以資料庫當下的名單為準（畫面上的清單可能是幾分鐘前載入的）
+      const hit = (await db.collection("aurora_subscribers").where("email", "==", key).get()).docs.map((d) => Object.assign({ id: d.id }, d.data()));
+      const dup = subDupCheck(hit);
+      if (dup.block) { setErr(`「${key}」${dup.block}`); setQ(key); setStatus("all"); setBusy(false); await load(); return; }
+      if (dup.revive) {
+        // 曾退訂 → 恢復原本那一筆（保留同意／撤回軌跡與讀者手上的管理連結），不另建新紀錄
+        await db.collection("aurora_subscribers").doc(dup.revive.id).update({
+          cadence: { day: !!newCad.day, week: !!newCad.week, month: !!newCad.month },
+          status: "confirmed", mailState: "idle", confirmedAt: dup.revive.confirmedAt || now, updatedAt: now,
+        });
+        setAdding(false); setNewEmail(""); setNote(`${key} 曾退訂，已恢復原本那一筆（未重複建立）`); setTimeout(() => setNote(""), 4000);
+        await load(); setBusy(false); return;
+      }
       // 後台手動新增視為已確認（例如讀者來信要求加入），不走確認信；仍記 consent 與來源以留軌跡。
       await db.collection("aurora_subscribers").doc(subNewToken()).set({
         email: key, cadence: { day: !!newCad.day, week: !!newCad.week, month: !!newCad.month },
@@ -1389,11 +1411,13 @@ function SubscribersPanel() {
           {all.length === 0 ? "尚無訂閱者。讀者從前台「訂閱管理」頁送出 Email 後會出現在這裡，也可點「＋ 手動新增」。" : "沒有符合篩選條件的訂閱者。"}
         </div>
       ) : (
-        shown.map((r) => <SubscriberRow key={r.id} row={r} onChanged={load} onError={setErr} />)
+        shown.map((r) => <SubscriberRow key={r.id} row={r} onChanged={load} onError={setErr}
+          dupLive={all.some((o) => o.id !== r.id && o.email === r.email && o.status === "confirmed")} />)
       )}
       <div style={{ color: "var(--text-4)", fontSize: 11.5, lineHeight: 1.7, marginTop: 18 }}>
         確認信／歡迎信由 GitHub Actions「subscriber-mail」每 10 分鐘掃描佇列寄出；未設定寄信 Secrets 時狀態會停在「待確認」。
         寄送本期電子報見「寄送紀錄」分頁。退訂建議用「退訂」而非刪除，以保留同意與撤回軌跡。
+        同一個 Email 只會有一筆生效：重複送出的訂閱由 worker 併入原本那一筆並標為「重複訂閱」（可刪除），不會寄兩份。
       </div>
     </div>
   );
