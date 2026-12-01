@@ -35,21 +35,59 @@ DAILY = """# 艾倫極光日報 ALLEN I³ AURORA
 > 重點 {n}
 """
 
+NOON = """# 艾倫極光午報｜{d}
+
+## 午間重點
+
+1. 午間重點 {n}
+
+## 🤖 AI
+
+**AI 新聞 {n} 甲**
+內文。
+`來源：[Site C](https://c.example.com/{n}/ai1)`
+
+**AI 新聞 {n} 乙**
+內文。
+`來源：[Site C](https://c.example.com/{n}/ai2)`
+
+## 🚦 ITS 智慧型運輸
+
+**交通新聞 {n}**
+內文。
+`來源：[Site D](https://d.example.com/{n})`
+
+## 💧 智慧水資源
+
+**水務新聞 {n}**
+內文。
+`來源：[Site E](https://e.example.com/{n})`
+
+## 📈 財經
+
+**財經新聞 {n}**
+內文。
+`來源：[Site F](https://f.example.com/{n})`
+"""
+
 
 def make_days(root, days):
     for d in days:
         ymd = d.strftime("%Y%m%d")
         (root / ymd).mkdir(parents=True)
         (root / ymd / f"艾倫極光日報_{ymd}.md").write_text(DAILY.format(d=d.isoformat(), n=ymd), encoding="utf-8")
+        noon = root.parent / "noon" / ymd
+        noon.mkdir(parents=True)
+        (noon / f"艾倫極光午報_{ymd}.md").write_text(NOON.format(d=d.isoformat(), n=ymd), encoding="utf-8")
 
 
 def weekly():
     return {
-        "runDate": "20261205", "headline": "3 則本週必讀＋2 個大叔啟發",
+        "runDate": "20261205", "theme": "AI", "headline": "3 則本週 AI 必讀＋2 個艾倫啟發",
         "news": [
-            {"category": "智慧家庭", "title": "甲", "why": "因為甲", "date": "2026-11-29", "sourceName": "Site A", "source": "https://a.example.com/20261129/x"},
-            {"category": "無人機", "title": "乙", "why": "因為乙", "date": "2026-11-30", "sourceName": "Site B", "source": "https://b.example.com/20261130"},
-            {"category": "智慧家庭", "title": "丙", "why": "因為丙", "date": "2026-12-04", "sourceName": "Site A", "source": "https://a.example.com/20261204/x/"},
+            {"title": "甲", "why": "因為甲", "date": "2026-11-29", "sourceName": "Site C", "source": "https://c.example.com/20261129/ai1"},
+            {"title": "乙", "why": "因為乙", "date": "2026-11-30", "sourceName": "Site C", "source": "https://c.example.com/20261130/ai2"},
+            {"title": "丙", "why": "因為丙", "date": "2026-12-04", "sourceName": "Site C", "source": "https://c.example.com/20261204/ai1/"},
         ],
         "insights": [{"title": "啟發一", "text": "心得一"}, {"title": "啟發二", "text": "心得二"}],
         "action": {"title": "做一件事", "steps": ["第一步", "第二步"], "when": "週日前"},
@@ -64,7 +102,8 @@ class WeeklyTest(unittest.TestCase):
         self.root = Path(self.tmp.name) / "day"
         sun = dt.date(2026, 11, 29)
         make_days(self.root, [sun + dt.timedelta(days=i) for i in range(6)] + [dt.date(2026, 11, 28), dt.date(2026, 12, 5)])
-        self.g = mw.collect(self.root, dt.date(2026, 12, 5))
+        self.noon = self.root.parent / "noon"
+        self.g = mw.collect(self.root, dt.date(2026, 12, 5), self.noon)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -78,10 +117,39 @@ class WeeklyTest(unittest.TestCase):
     def test_collect_parses_items_and_excludes_other_days(self):
         self.assertEqual([d["date"] for d in self.g["days"]], [f"2026-11-{x}" for x in (29, 30)] + [f"2026-12-0{x}" for x in (1, 2, 3, 4)])
         day = self.g["days"][0]
-        self.assertEqual(len(day["items"]), 2)
-        self.assertEqual(day["items"][0], {"category": "智慧家庭 / IoT", "title": "新聞 20261129 甲", "text": "內文甲。",
-                                           "sourceName": "Site A", "source": "https://a.example.com/20261129/x"})
-        self.assertEqual(day["focus"], "重點 20261129")
+        self.assertEqual(len(day["items"]), 7)
+        self.assertEqual(day["items"][0], {"category": "智慧家庭 / IoT", "title": "新聞 20261129 甲", "text": "內文甲。", "sourceName": "Site A",
+                                           "source": "https://a.example.com/20261129/x", "from": "日報", "theme": ""})
+        self.assertEqual([i["theme"] for i in day["items"]], ["", "UAV", "AI", "AI", "智慧交通", "智慧水務", "理財"])
+        self.assertEqual(day["items"][-1]["from"], "午報")
+        self.assertEqual(day["focus"], ["日報：重點 20261129", "午報：午間重點 20261129"])
+
+    def test_three_news_must_share_the_theme(self):
+        w = weekly()
+        w["news"][1].update(source="https://b.example.com/20261130")      # 無人機 → UAV，不是 AI
+        w["news"][2].update(source="https://a.example.com/20261204/x")    # 智慧家庭，非五大主題
+        errs, _ = mw.validate(w, self.g)
+        self.assertTrue(any("news[2] 不屬於主題「AI」" in e and "UAV" in e for e in errs))
+        self.assertTrue(any("news[3] 不屬於主題「AI」" in e and "非五大主題" in e for e in errs))
+        w = weekly()
+        w["theme"] = "攝影"
+        self.assertTrue(any("theme 須為" in e for e in mw.validate(w, self.g)[0]))
+
+    def test_recent_themes_and_finance_disclaimer(self):
+        week = self.root.parent / "week"
+        (week / "20261128").mkdir(parents=True)
+        (week / "20261128" / "weekly.json").write_text(json.dumps({"theme": "UAV"}), encoding="utf-8")
+        g = mw.collect(self.root, dt.date(2026, 12, 5), self.noon, week)
+        self.assertEqual(g["recentThemes"], [{"runDate": "20261128", "theme": "UAV"}])
+        w = weekly()
+        w["theme"] = "理財"
+        for i, n in enumerate(w["news"]):
+            n["source"] = "https://f.example.com/2026%s" % ("1129", "1130", "1204")[i] + "/" + "x" * 130 * (i == 0)
+        caps, _ = mw.build_captions(w, self.g)
+        self.assertIn("非投資建議", caps["fb"])
+        self.assertIn("非投資建議", caps["threads"])
+        self.assertIn("🔗 來源：Site C", caps["threads"])            # 過長網址在 Threads 改列來源名稱
+        self.assertIn(w["news"][0]["source"], caps["fb"])
 
     def test_valid_weekly_passes(self):
         errs, _ = mw.validate(weekly(), self.g)
@@ -101,7 +169,7 @@ class WeeklyTest(unittest.TestCase):
             self.assertIn(key, joined)
 
     def test_requires_three_days_of_dailies(self):
-        g = mw.collect(self.root, dt.date(2026, 12, 12))   # 12/6～12/11 沒有日報
+        g = mw.collect(self.root, dt.date(2026, 12, 12), self.noon)   # 12/6～12/11 沒有日報
         errs, _ = mw.validate(weekly(), g)
         self.assertTrue(any("不足 3 天" in e for e in errs))
 

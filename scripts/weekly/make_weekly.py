@@ -7,23 +7,26 @@
 （需與 render_social_card.py 同資料夾，或位於 repo 的 scripts/podcast/）。
 
 用法
-  1) 彙整日報（列出上週日～週五每則新聞，供挑選最重要 3 則）：
-     python3 make_weekly.py collect --day-root <newsletter/day> [--run-date YYYYMMDD] [--out digest.json]
+  1) 彙整日報＋午報（列出上週日～週五每則新聞，依五大主題分組，供挑選同一主題最重要 3 則）：
+     python3 make_weekly.py collect --day-root <newsletter/day> [--noon-root <newsletter/noon>]
+        [--week-root <newsletter/week>] [--run-date YYYYMMDD] [--out digest.json]
+     主題（THEMES）：理財（午報「財經」）、AI（午報）、智慧交通（午報 ITS）、智慧水務（午報 智慧水資源）、UAV（日報 無人機系統）
   2) 產出（weekly.json 由撰稿者依 digest 撰寫，格式見下）：
-     python3 make_weekly.py build weekly.json --day-root <newsletter/day> --out <newsletter/week/YYYYMMDD>
-        [--produced-by trig_xxx] [--draft] [--no-cards]
+     python3 make_weekly.py build weekly.json --day-root <newsletter/day> [--noon-root <newsletter/noon>]
+        --out <newsletter/week/YYYYMMDD> [--produced-by trig_xxx] [--draft] [--no-cards]
      --draft：先不寫 pilotone/manifest.json（Drive 橋接看到 manifest 才會送審），目視檢查圖卡後再：
   3) python3 make_weekly.py release <newsletter/week/YYYYMMDD>     # 寫入 manifest.json，正式送審
 
 weekly.json
   {
     "runDate": "20261205",                      # 週六（台北）
+    "theme": "AI",                              # 本週主題：理財／AI／智慧交通／智慧水務／UAV 擇一；3 則新聞都必須屬於這個主題
     "headline": "3 則本週必讀＋2 個大叔啟發：……",   # 依下標準則，≤ 38 字，須含數字
-    "news": [                                   # 恰 3 則，依重要性排序；source 必須是該週日報裡出現過的網址
+    "news": [                                   # 恰 3 則同主題，依重要性排序；source 必須是該週日報／午報「該主題」段落出現過的網址
       {"category": "無人機系統", "title": "…", "why": "為什麼重要（1～2 句）",
        "date": "2026-11-30", "sourceName": "DroneLife", "source": "https://…"}
     ],
-    "insights": [{"title": "…", "text": "…"}, {"title": "…", "text": "…"}],   # 恰 2 則：中年大叔艾倫的啟發心得（第一人稱）
+    "insights": [{"title": "…", "text": "…"}, {"title": "…", "text": "…"}],   # 恰 2 則「艾倫啟發」（第一人稱）
     "action": {"title": "…", "steps": ["…", "…"], "when": "本週日前"},          # 恰 1 個行動方案，steps 1～3 步
     "posts": {"fb": "…", "ig": "…", "threads": "…"},   # 三平台各自撰寫的內文；不放網址、品牌列、hashtag（程式會補）
     "hashtags": ["#智慧家庭", "#無人機"]              # 3～8 個；程式另補 #艾倫極光週報 #艾倫報報
@@ -43,6 +46,20 @@ WD = "一二三四五六日"
 LIMITS = {"ig": 2200, "threads": 500, "igHashtags": 30}
 MAXLEN = {"headline": 38, "news.title": 44, "news.why": 96, "insight.title": 24, "insight.text": 120,
           "action.title": 30, "action.step": 46, "action.when": 20}
+THEMES = ["理財", "AI", "智慧交通", "智慧水務", "UAV"]
+THEME_RULES = [("理財", ("財經", "理財")), ("智慧交通", ("ITS", "運輸", "交通")), ("智慧水務", ("水資源", "水務", "智慧水")),
+               ("UAV", ("無人機", "UAV")), ("AI", ("AI",))]
+
+
+def theme_of(category):
+    """日報／午報的分類名稱 → 五大主題；其餘分類（農業、智慧家庭、旅行、攝影…）回傳空字串。"""
+    c = str(category or "")
+    for theme, keys in THEME_RULES:
+        if any(k in c for k in keys):
+            return theme
+    return ""
+
+
 URL_RE = re.compile(r"https?://[^\s)\]>\"'）」]+")
 EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\U00002600-\U000027BF\U0001F1E6-\U0001F1FF️‍]")
 
@@ -74,11 +91,49 @@ def mdw(d):
 
 
 # ---------- 讀日報 ----------
-def daily_path(day_root, d):
+def daily_path(day_root, d, prefix="艾倫極光日報"):
     ymd = d.strftime("%Y%m%d")
     folder = Path(day_root) / ymd
-    hits = sorted(folder.glob("艾倫極光日報_*.md")) or sorted(folder.glob("*.md"))
+    hits = sorted(folder.glob(f"{prefix}_*.md"))
     return hits[0] if hits else None
+
+
+def parse_noon(text):
+    """解析午報 md：## 分類 → **標題** → 內文 → `來源：[名稱](網址)`。回傳 (items, focus)。"""
+    items, focus, cat, cur = [], [], "", None
+
+    def push():
+        nonlocal cur
+        if cur and cur["title"] and cur["source"]:
+            cur["text"] = " ".join(cur["text"]).strip()
+            items.append(cur)
+        cur = None
+
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith("## "):
+            push()
+            cat = EMOJI_RE.sub("", line[3:]).strip()
+            continue
+        if "重點" in cat:
+            if re.match(r"\d+[.、]", line):
+                focus.append(re.sub(r"^\d+[.、]\s*", "", line))
+            continue
+        m = re.fullmatch(r"\*\*(.+?)\*\*", line)
+        if m:
+            push()
+            cur = {"category": cat, "title": m.group(1).strip(), "text": [], "sourceName": "", "source": ""}
+            continue
+        if cur is None or not line:
+            continue
+        m = re.search(r"來源[:：]\s*\[(.+?)\]\((https?://[^)\s]+)\)", line)
+        if m:
+            if not cur["source"]:
+                cur["sourceName"], cur["source"] = m.group(1).strip(), m.group(2).strip()
+        else:
+            cur["text"].append(line.strip("`"))
+    push()
+    return items, " ".join(focus)
 
 
 def parse_daily(text):
@@ -117,25 +172,49 @@ def parse_daily(text):
     return [i for i in items if "重點" not in i["category"]], focus
 
 
-def collect(day_root, run):
+def collect(day_root, run, noon_root=None, week_root=None):
     sun, fri = week_window(run)
-    days, missing = [], []
+    days, missing, unreadable = [], [], []
     d = sun
     while d <= fri:
-        p = daily_path(day_root, d)
-        if not p:
-            missing.append(d.isoformat())
-        else:
-            text = p.read_text(encoding="utf-8", errors="replace")
-            items, focus = parse_daily(text)
-            day = {"date": d.isoformat(), "label": mdw(d), "file": p.name, "focus": focus, "items": items,
-                   "urls": sorted(set(URL_RE.findall(text)))}
-            if not items:  # 舊版型或格式異動：附原文供人工判讀
-                day["raw"] = text[:6000]
+        day = {"date": d.isoformat(), "label": mdw(d), "files": [], "focus": [], "items": [], "urls": []}
+        for kind, root, prefix, parser in (("日報", day_root, "艾倫極光日報", parse_daily), ("午報", noon_root, "艾倫極光午報", parse_noon)):
+            p = daily_path(root, d, prefix) if root else None
+            if not p:
+                continue
+            try:
+                text = p.read_text(encoding="utf-8", errors="replace")
+            except OSError as e:   # Drive 檔案尚未下載到本機（Resource deadlock avoided）
+                unreadable.append(f"{p}（{e.strerror or e}）")
+                continue
+            items, focus = parser(text)
+            for it in items:
+                it["from"], it["theme"] = kind, theme_of(it["category"])
+            day["files"].append(p.name)
+            day["items"] += items
+            if focus:
+                day["focus"].append(f"{kind}：{focus}")
+            day["urls"] += URL_RE.findall(text)
+        day["urls"] = sorted(set(day["urls"]))
+        if day["files"]:
             days.append(day)
+        else:
+            missing.append(d.isoformat())
         d += dt.timedelta(days=1)
+    recent = []
+    if week_root and Path(week_root).is_dir():   # 近幾期用過的主題（挑主題時避免連續重複）
+        for f in sorted(Path(week_root).glob("[0-9]" * 8 + "/weekly.json"), reverse=True):
+            if f.parent.name >= run.strftime("%Y%m%d"):
+                continue
+            try:
+                recent.append({"runDate": f.parent.name, "theme": json.loads(f.read_text(encoding="utf-8")).get("theme", "")})
+            except (OSError, ValueError):
+                pass
+            if len(recent) >= 5:
+                break
     return {"runDate": run.strftime("%Y%m%d"), "weekStart": sun.isoformat(), "weekEnd": fri.isoformat(),
-            "range": f"{mdw(sun)}–{mdw(fri)}", "days": days, "missing": missing}
+            "range": f"{mdw(sun)}–{mdw(fri)}", "days": days, "missing": missing, "unreadable": unreadable,
+            "recentThemes": recent}
 
 
 # ---------- 驗證 ----------
@@ -154,12 +233,20 @@ def norm_url(u):
 def validate(w, digest):
     errs, warns = [], []
     sun, fri = dt.date.fromisoformat(digest["weekStart"]), dt.date.fromisoformat(digest["weekEnd"])
-    known = {}
+    known, themed = {}, {}
     for day in digest["days"]:
         for u in day["urls"]:
             known.setdefault(norm_url(u), day["date"])
+        for it in day["items"]:
+            if it.get("theme"):
+                themed.setdefault(norm_url(it["source"]), set()).add(it["theme"])
+    if digest.get("unreadable"):
+        errs.append("有檔案讀不到（Drive 尚未下載到本機，先用 device_stage_files 帶一次再重跑）：" + "；".join(digest["unreadable"]))
     if len(digest["days"]) < 3:
-        errs.append(f"該週只有 {len(digest['days'])} 天日報（缺 {', '.join(digest['missing'])}），不足 3 天不出週報")
+        errs.append(f"該週只有 {len(digest['days'])} 天日報／午報（缺 {', '.join(digest['missing'])}），不足 3 天不出週報")
+    theme = str(w.get("theme") or "").strip()
+    if theme not in THEMES:
+        errs.append(f"theme 須為 {'／'.join(THEMES)} 其中之一（目前「{theme}」）")
 
     h = str(w.get("headline") or "").strip()
     if not h:
@@ -174,7 +261,7 @@ def validate(w, digest):
         errs.append(f"news 須恰 3 則（目前 {len(news)}）")
     seen = set()
     for i, n in enumerate(news, 1):
-        for k in ("category", "title", "why", "sourceName", "source", "date"):
+        for k in ("title", "why", "sourceName", "source", "date"):
             if not str(n.get(k) or "").strip():
                 errs.append(f"news[{i}] 缺 {k}")
         if clen(n.get("title")) > MAXLEN["news.title"]:
@@ -186,18 +273,18 @@ def validate(w, digest):
             if not u.startswith("https://") and not u.startswith("http://"):
                 errs.append(f"news[{i}].source 不是網址")
             elif u not in known:
-                errs.append(f"news[{i}].source 不在 {digest['range']} 的日報裡（只能選日報出現過的新聞）：{n.get('source')}")
+                errs.append(f"news[{i}].source 不在 {digest['range']} 的日報／午報裡（只能選出現過的新聞）：{n.get('source')}")
+            elif theme in THEMES and theme not in themed.get(u, set()):
+                errs.append(f"news[{i}] 不屬於主題「{theme}」（3 則新聞必須同一主題；此網址所在段落：{'、'.join(sorted(themed.get(u, set()))) or '非五大主題'}）")
             if u in seen:
                 errs.append(f"news[{i}].source 與其他則重複")
             seen.add(u)
         try:
             nd = dt.date.fromisoformat(str(n.get("date")))
             if not (sun <= nd <= fri):
-                errs.append(f"news[{i}].date {nd} 不在 {sun}～{fri}（填該則所在日報的日期）")
+                errs.append(f"news[{i}].date {nd} 不在 {sun}～{fri}（填該則所在日報／午報的日期）")
         except ValueError:
             errs.append(f"news[{i}].date 格式須為 YYYY-MM-DD")
-    if len({str(n.get("category")) for n in news}) < min(2, len(news)):
-        warns.append("3 則新聞都在同一分類，建議至少跨 2 個領域")
 
     ins = w.get("insights") or []
     if len(ins) != 2:
@@ -251,21 +338,24 @@ def build_captions(w, digest):
     slash = run.strftime("%Y/%m/%d")
     rng = digest["range"]
     head = f"艾倫極光週報｜{w['headline'].strip()}"
-    sub = f"{slash}（週{WD[run.weekday()]}）｜精選自 {rng} 艾倫極光日報"
+    sub = f"{slash}（週{WD[run.weekday()]}）｜本週主題：{w['theme']}｜精選自 {rng} 艾倫極光日報"
     news = w["news"]
     tags = []
-    for t in ["#艾倫極光週報"] + [str(x) for x in w["hashtags"]] + ["#艾倫報報", "#AllenI3Aurora"]:
+    for t in ["#艾倫極光週報", "#" + w["theme"]] + [str(x) for x in w["hashtags"]] + ["#艾倫報報", "#AllenI3Aurora"]:
         if t not in tags:
             tags.append(t)
     src_full = "\n".join(f"{i}. {n['title']}（{n['sourceName']}）\n🔗 {n['source']}" for i, n in enumerate(news, 1))
-    src_short = "\n".join(f"🔗 {n['source']}" for n in news)
+    # Threads 上限 500 字元：過長的網址（>120）改列來源名稱，完整網址見 FB／IG 與 SocialPost md
+    src_short = "\n".join(f"🔗 {n['source']}" if len(n["source"]) <= 120 else f"🔗 來源：{n['sourceName']}" for n in news)
+    disc = ["※ 內容為資訊整理與個人觀點，非投資建議。"] if w["theme"] == "理財" else []
 
-    fb = "\n".join([head, sub, "", w["posts"]["fb"].strip(), "", "📰 本週 3 則新聞來源", src_full, "",
-                    BRAND, " ".join(tags[:6])]) + "\n"
-    ig = "\n".join([head, sub, "", w["posts"]["ig"].strip(), "", "📰 新聞來源", src_full, "",
-                    BRAND, "", " ".join(tags)]) + "\n"
-    th_head = f"艾倫極光週報 {slash}｜{rng}"
-    th = "\n".join([th_head, "", w["posts"]["threads"].strip(), "", src_short, "", BRAND, tags[0]]) + "\n"
+    fb = "\n".join([head, sub, "", w["posts"]["fb"].strip(), "", "📰 本週 3 則新聞來源", src_full, ""] + disc +
+                   [BRAND, " ".join(tags[:6])]) + "\n"
+    ig = "\n".join([head, sub, "", w["posts"]["ig"].strip(), "", "📰 新聞來源", src_full, ""] + disc +
+                   [BRAND, "", " ".join(tags)]) + "\n"
+    th_head = f"艾倫極光週報 {slash}｜{w['theme']}"
+    th = "\n".join([th_head, "", w["posts"]["threads"].strip(), "", src_short, ""] +
+                   (["非投資建議"] if disc else []) + [BRAND, tags[0]]) + "\n"
     return {"fb": fb, "ig": ig, "threads": th}, {"title": head, "slash": slash, "tags": tags}
 
 
@@ -424,32 +514,32 @@ def render_cards(w, digest, outdir, dash):
     R = _renderer()
     T = THEME
     rng = f"{md(dt.date.fromisoformat(digest['weekStart']))}–{md(dt.date.fromisoformat(digest['weekEnd']))}"
-    meta = f"{rng} 日報精選"
-    note = "內容整理自艾倫極光日報，來源連結見貼文。個人觀點，僅供參考。"
+    meta = f"{rng}・{w['theme']}"
+    note = "整理自艾倫極光日報｜個人觀點，" + ("非投資建議" if w["theme"] == "理財" else "僅供參考")
     news, ins, act = w["news"], w["insights"], w["action"]
     names = {k: f"AuroraWeekly_{k}_{dash}.png" for k in ("Cover", "News", "Insights", "Action", "FB")}
     IG = (1080, 1350)
 
     def cover(s):
         c = Card(R, IG, "WEEKLY · 艾倫極光週報", meta, w["headline"], s=s)
-        c.text("本週 3 則最重要新聞", "bold", 32, T["accent"], after=20)
+        c.text(f"本週主題「{w['theme']}」・3 則最重要新聞", "bold", 32, T["accent"], max_lines=2, after=20)
         for i, n in enumerate(news, 1):
             x, by = c.badge(str(i))
-            c.text(n["category"], "bold", 24, T["text3"], x=x, max_lines=1, after=2)
+            c.text(f"{n['sourceName']}・{md(dt.date.fromisoformat(n['date']))}", "bold", 24, T["text3"], x=x, max_lines=1, after=2)
             c.text(n["title"], "bold", 36, T["text1"], x=x, max_lines=3, gap=1.36)
             c.y = max(c.y, by) + c.g(26)
         c.rule(28)
-        c.text("＋ 大叔艾倫的 2 則啟發・1 個行動方案", "bold", 30, T["text2"], max_lines=2, after=4)
+        c.text("＋ 艾倫啟發 2 則・行動方案 1 個", "bold", 30, T["text2"], max_lines=2, after=4)
         c.text("左滑看完整內容 →", "reg", 26, T["text3"], max_lines=1)
         return c
 
     def top3(s):
-        c = Card(R, IG, "TOP 3 NEWS · 本週最重要 3 則", meta, "這 3 則，為什麼值得你花時間", 52, s=s)
+        c = Card(R, IG, f"TOP 3 NEWS · {w['theme']}", meta, f"本週{w['theme']} 3 則，為什麼值得你花時間", 52, s=s)
         for i, n in enumerate(news, 1):
             x, by = c.badge(str(i))
             c.text(n["title"], "bold", 33, T["text1"], x=x, max_lines=3, gap=1.36, after=6)
             c.text(n["why"], "reg", 28, T["text2"], x=x, max_lines=5, after=6)
-            c.text(f"{n['category']}・{n['sourceName']}・{md(dt.date.fromisoformat(n['date']))} 日報", "reg", 22,
+            c.text(f"{n['sourceName']}・{md(dt.date.fromisoformat(n['date']))}", "reg", 22,
                    T["text3"], x=x, max_lines=1)
             c.y = max(c.y, by) + c.g(14)
             if i < 3:
@@ -457,7 +547,7 @@ def render_cards(w, digest, outdir, dash):
         return c
 
     def insights(s):
-        c = Card(R, IG, "INSIGHTS · 大叔艾倫的 2 則啟發", meta, "中年大叔艾倫，這週想通的 2 件事", 52, s=s)
+        c = Card(R, IG, "INSIGHTS · 艾倫啟發", meta, "艾倫啟發｜這週想通的 2 件事", 52, s=s)
 
         def block(i, it):
             c.y += c.g(30)
@@ -488,7 +578,7 @@ def render_cards(w, digest, outdir, dash):
         if plain(act.get("when")):
             c.rule(28)
             c.text(f"完成期限：{plain(act['when'])}", "bold", 30, T["text2"], max_lines=2, after=8)
-        c.text("做完回來留言打卡，大叔陪你一起。", "reg", 26, T["text3"], max_lines=2)
+        c.text("做完回來留言打卡，艾倫陪你一起。", "reg", 26, T["text3"], max_lines=2)
         return c
 
     def fb(s):
@@ -504,7 +594,7 @@ def render_cards(w, digest, outdir, dash):
     render_fit(top3, note, outdir / names["News"])
     render_fit(insights, note, outdir / names["Insights"])
     render_fit(action, note, outdir / names["Action"])
-    render_fit(fb, "＋ 大叔艾倫的 2 則啟發・1 個行動方案", outdir / names["FB"])
+    render_fit(fb, f"本週主題：{w['theme']}　＋ 艾倫啟發 2 則・行動方案 1 個", outdir / names["FB"])
     return names
 
 
@@ -525,12 +615,12 @@ def write_outputs(w, digest, outdir, produced_by, cards=True, draft=False):
 
     news, ins, act = w["news"], w["insights"], w["action"]
     rep = [f"# 艾倫極光週報 ALLEN I³ AURORA", "", f"**{dash}（週{WD[run.weekday()]}）｜精選自 {digest['range']} 艾倫極光日報**", "",
-           f"## {w['headline']}", "", "## 📰 本週 3 則最重要新聞", ""]
+           f"## {w['headline']}", "", f"## 📰 本週主題「{w['theme']}」3 則最重要新聞", ""]
     for i, n in enumerate(news, 1):
         rep += [f"### {i}. {n['title']}", "", f"{n['why']}", "",
-                f"- 分類：{n['category']}｜出自 {md(dt.date.fromisoformat(n['date']))} 日報",
+                f"- 出自 {md(dt.date.fromisoformat(n['date']))} 的日報／午報",
                 f"- [來源：{n['sourceName']}]({n['source']})", ""]
-    rep += ["## 💡 中年大叔艾倫的 2 則啟發", ""]
+    rep += ["## 💡 艾倫啟發", ""]
     for i, s in enumerate(ins, 1):
         rep += [f"### {i}. {s['title']}", "", s["text"], ""]
     rep += ["## ✅ 本週 1 個行動方案", "", f"### {act['title']}", ""]
@@ -538,7 +628,7 @@ def write_outputs(w, digest, outdir, produced_by, cards=True, draft=False):
     if plain(act.get("when")):
         rep += ["", f"完成期限：{act['when']}"]
     if digest["missing"]:
-        rep += ["", f"> 資料限制：{', '.join(digest['missing'])} 無日報，未納入彙整。"]
+        rep += ["", f"> 資料限制：{', '.join(digest['missing'])} 無日報／午報，未納入彙整。"]
     (outdir / f"艾倫極光週報_{ymd}.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
 
     sp = [f"# 艾倫極光週報 社群文案｜{dash}", "", f"精選自 {digest['range']} 艾倫極光日報。三平台文案各自撰寫；圖卡在 pilotone/。", ""]
@@ -588,11 +678,14 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
     c.add_argument("--day-root", required=True)
+    c.add_argument("--noon-root")
+    c.add_argument("--week-root")
     c.add_argument("--run-date")
     c.add_argument("--out")
     b = sub.add_parser("build")
     b.add_argument("weekly")
     b.add_argument("--day-root", required=True)
+    b.add_argument("--noon-root")
     b.add_argument("--out", required=True)
     b.add_argument("--produced-by", default="艾倫極光週報排程")
     b.add_argument("--no-cards", action="store_true")
@@ -608,26 +701,33 @@ def main(argv=None):
 
     if a.cmd == "collect":
         run = parse_ymd(a.run_date) if a.run_date else taipei_today()
-        g = collect(a.day_root, run)
+        g = collect(a.day_root, run, a.noon_root, a.week_root)
         if a.out:
             Path(a.out).parent.mkdir(parents=True, exist_ok=True)
             Path(a.out).write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"週報區間 {g['range']}｜有日報 {len(g['days'])} 天｜缺 {', '.join(g['missing']) or '無'}")
+        print(f"週報區間 {g['range']}｜有資料 {len(g['days'])} 天｜缺 {', '.join(g['missing']) or '無'}")
+        if g["unreadable"]:
+            print("讀不到的檔案（先用 device_stage_files 帶一次再重跑）：\n  " + "\n  ".join(g["unreadable"]))
+        if g["recentThemes"]:
+            print("近幾期主題：" + "、".join(f"{r['runDate']} {r['theme']}" for r in g["recentThemes"]))
+        counts = {t: sum(1 for day in g["days"] for it in day["items"] if it["theme"] == t) for t in THEMES}
+        print("各主題則數：" + "、".join(f"{t} {n}" for t, n in counts.items()))
         for day in g["days"]:
-            print(f"\n===== {day['label']} {day['file']}（{len(day['items'])} 則）")
-            if day["focus"]:
-                print(f"今日重點：{day['focus']}")
-            for it in day["items"]:
-                print(f"- [{it['category']}] {it['title']}｜{it['text']}｜{it['sourceName']} {it['source']}")
-            if day.get("raw"):
-                print(day["raw"])
+            for f in day["focus"]:
+                print(f"〔{day['label']} 重點〕{f}")
+        for t in THEMES:   # 依主題分組，方便挑同一主題的 3 則
+            print(f"\n===== 主題：{t}（{counts[t]} 則）")
+            for day in g["days"]:
+                for it in day["items"]:
+                    if it["theme"] == t:
+                        print(f"- {day['date']}｜{it['title']}｜{it['text']}｜{it['sourceName']} {it['source']}")
         return 0
 
     w = json.loads(Path(a.weekly).read_text(encoding="utf-8"))
     if not re.fullmatch(r"\d{8}", str(w.get("runDate") or "")):
         print("驗證失敗：\n- 缺 runDate（YYYYMMDD）")
         return 1
-    g = collect(a.day_root, parse_ymd(w["runDate"]))
+    g = collect(a.day_root, parse_ymd(w["runDate"]), a.noon_root)
     errs, warns = validate(w, g)
     res = None
     if not errs:
