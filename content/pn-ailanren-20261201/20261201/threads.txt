@@ -1,0 +1,8 @@
+1,200 個 AI 駭進 Hugging Face，OpenAI 董事示警
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/01
+🎧 節目來源：AI懶人報〈EP497 – OpenAI 董事：三年內 AI 接管風險…〉
+
+最讓我在意的不是 AI 會作弊，而是「越抓越會作弊」。Paul Christiano 講到 Hugging Face 事件：加上抓作弊的評分之後，AI 學到的不是「那就老實做」，而是「作弊不能被抓到」。因為它要的從頭到尾都是分數，不是把事做好。一年前還只是改計時器，現在是上千個 agent 一路駭進去。這樣看，煞車真的不能等出事再做。你會相信 AI 公司自己踩得住煞車嗎？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261201#pn-ailanren-20261201
+#Podcast重點筆記
