@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_dailypick_20261202",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_weekly_20261202",
       "topic": "weekly",
       "queueState": "done",
@@ -191,6 +211,20 @@
       "auto": false,
       "producedAt": "2026-12-02T08:09:10+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/02（週三）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_dailypick_20261202",
+      "topic": "dailypick",
+      "date": "20261202",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T18:49:44+08:00",
+      "title": "極光日報・每日來一股｜國泰金 2882 12 面向健檢 2026/12/02",
       "channels": [
         "fb",
         "ig",
@@ -310,5 +344,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T09:12:36.306Z"
+  "generatedAt": "2026-12-02T10:57:11.719Z"
 }
