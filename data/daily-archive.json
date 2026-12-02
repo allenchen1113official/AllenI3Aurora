@@ -1,5 +1,19 @@
 [
   {
+    "no": "daily-20261202",
+    "kind": "日報",
+    "date": "2026.12.02",
+    "tone": "illumination",
+    "title": "艾倫極光日報｜2026.12.02",
+    "subtitle": "義大利完成台維斯盃四連霸，Zverev 首度年終球王，網壇新舊交替明顯；美國 FAA 的 Part 108 超視距規則將迎 12/7 法定期限，與中國逾 30 萬架農業無人機的規模化應用形成對照",
+    "cover": "https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg",
+    "author": "Allen Chen 主編",
+    "readMinutes": 3,
+    "items": 7,
+    "summary": "【日報】艾倫極光日報｜2026.12.02 義大利完成台維斯盃四連霸，Zverev 首度年終球王，網壇新舊交替明顯；美國 FAA 的 Part 108 超視距規則將迎 12/7 法定期限，與中國逾 30 萬架農業無人機的規模化應用形成對照。智慧家庭方面，Google 以 Gemini 全面取代 Assistant，… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+    "link": "https://docs.google.com/document/d/1-LAj-PtRl_90Vffg2zzrXzeBiBICe41Z/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true"
+  },
+  {
     "no": "daily-20261201",
     "kind": "日報",
     "date": "2026.12.01",
@@ -602,20 +616,6 @@
     "link": "https://docs.google.com/document/d/1wo63v0nyitjxKNoYanEZ_MJUZwH1qgz_YxwnY3ZKW2I/edit?usp=drivesdk"
   },
   {
-    "no": "daily-20260101",
-    "kind": "日報",
-    "date": "2026.01.01",
-    "tone": "illumination",
-    "title": "艾倫極光日報｜2026.01.01",
-    "subtitle": "每日科技與生活動態",
-    "cover": "https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg",
-    "author": "Allen Chen 主編",
-    "readMinutes": 3,
-    "items": 4,
-    "summary": "【日報】艾倫極光日報｜2026.01.01 今日最新動態集中在網球上海大師賽的西班牙決賽，以及美國無人機法規（Part 108）仍未定案、超視距作業需靠豁免。其餘領域本日無重大更新，部分條目為最新可查之參考資料，已標註日期。 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
-    "link": "https://docs.google.com/document/d/1wo63v0nyitjxKNoYanEZ_MJUZwH1qgz_YxwnY3ZKW2I/edit?usp=drivesdk"
-  },
-  {
     "no": "daily-20261019",
     "kind": "日報",
     "date": "2026.10.19",
@@ -880,5 +880,19 @@
     "items": 4,
     "summary": "【日報】艾倫極光日報｜2026.08.01 蘋果智慧家庭中樞加速布局。科技、旅行、攝影與音樂的每日精選速報，用三分鐘掌握今天最值得知道的動態。洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
     "link": "https://drive.google.com/file/d/1ziHmH8PwfsIwDTRcPQabtyyEhHI0wfS7/view"
+  },
+  {
+    "no": "daily-20260101",
+    "kind": "日報",
+    "date": "2026.01.01",
+    "tone": "illumination",
+    "title": "艾倫極光日報｜2026.01.01",
+    "subtitle": "每日科技與生活動態",
+    "cover": "https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg",
+    "author": "Allen Chen 主編",
+    "readMinutes": 3,
+    "items": 4,
+    "summary": "【日報】艾倫極光日報｜2026.01.01 今日最新動態集中在網球上海大師賽的西班牙決賽，以及美國無人機法規（Part 108）仍未定案、超視距作業需靠豁免。其餘領域本日無重大更新，部分條目為最新可查之參考資料，已標註日期。 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+    "link": "https://docs.google.com/document/d/1wo63v0nyitjxKNoYanEZ_MJUZwH1qgz_YxwnY3ZKW2I/edit?usp=drivesdk"
   }
 ]
