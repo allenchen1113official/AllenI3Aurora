@@ -377,6 +377,22 @@ function WeeklyTeaser() {
   );
 }
 
+/* ---------- 贊助：Buy Me a Coffee（側欄，2026-12-02） ----------
+   網址集中在 SUPPORT_URL，換帳號只改這一行。外部連結一律新分頁＋noopener。 */
+const SUPPORT_URL = "https://buymeacoffee.com/allenchen1n";
+window.SUPPORT_URL = SUPPORT_URL;
+function SupportLink() {
+  const [hover, setHover] = React.useState(false);
+  return (
+    <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" aria-label="Buy Me a Coffee：請艾倫喝杯咖啡（另開新分頁）"
+      onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+      style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "9px 12px", borderRadius: "var(--radius-md)", border: "1px solid " + (hover ? "var(--illumination)" : "var(--border)"), background: hover ? "var(--illumination-soft)" : "transparent", color: hover ? "var(--text-1)" : "var(--text-2)", textDecoration: "none", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 13, transition: "all var(--dur)" }}>
+      <span aria-hidden="true" style={{ fontSize: 15, lineHeight: 1 }}>☕</span>
+      <span>Buy Me a Coffee</span>
+    </a>
+  );
+}
+
 /* ---------- Sidebar ---------- */
 function Sidebar({ active, onNav }) {
   const { nav, brand } = window.KIT;
@@ -402,6 +418,7 @@ function Sidebar({ active, onNav }) {
         })}
       </nav>
       <WeeklyTeaser />
+      <SupportLink />
       <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px" }}>
         <Avatar src="../../assets/avatar.jpg" name="Allen Chen" size="sm" ring />
         <div style={{ lineHeight: 1.2, flex: 1, minWidth: 0 }}>
