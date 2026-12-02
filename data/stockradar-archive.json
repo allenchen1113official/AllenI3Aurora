@@ -1,5 +1,17 @@
 [
   {
+    "no": "stockradar-20261201",
+    "kind": "選股",
+    "date": "2026.12.01",
+    "tone": "intelligence",
+    "title": "台股選股雷達 · TOP 10 訊號排行｜2026.12.01",
+    "desc": "台股選股雷達 TOP 10 2026…",
+    "cover": "https://drive.google.com/thumbnail?id=1-q-8fym5Q_pTll7PT9MshDToQxA-9YX9&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1-q-8fym5Q_pTll7PT9MshDToQxA-9YX9&sz=w1600",
+    "summary": "台股選股雷達 TOP 10 2026-12-01（星期二），今日 TOP 10：敬鵬(2355)、盟立(2464)、豐達科(3004)、華新科(2492)、世芯-KY(3661)、中華資安(7765)、台玻(1802)、敦陽科(2480)、萬泰科(…",
+    "items": 10
+  },
+  {
     "no": "stockradar-20261130",
     "kind": "選股",
     "date": "2026.11.30",

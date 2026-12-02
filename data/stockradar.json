@@ -1,9 +1,9 @@
 {
-  "date": "2026.12.01",
-  "dateLabel": "2026.12.01（最新）",
+  "date": "2026.12.02",
+  "dateLabel": "2026.12.02",
   "asOf": "2026.12.02",
-  "desc": "台股選股雷達 TOP 10 2026…",
-  "summary": "台股選股雷達 TOP 10 2026-12-01（星期二），今日 TOP 10：敬鵬(2355)、盟立(2464)、豐達科(3004)、華新科(2492)、世芯-KY(3661)、中華資安(7765)、台玻(1802)、敦陽科(2480)、萬泰科(…",
+  "desc": "02 2105 正新 29.35（▼…",
+  "summary": "02 2105 正新 29.35（▼0.68%） 本期無符合訊號，03 2355 敬鵬 69.8（▼2.51%） 均線多頭、EPS年增10%，05 7765 中華資安 335.5（▼0.74%） 營益率10%，06 3004 豐達科 133（－0.…",
   "hashtags": "#台股 #台股分析 #技術分析 #基本面分析 #投資理財 #KD指標 #均線 #籌碼分析 #選股雷達 #艾倫報報 #AllenI3Aurora",
   "signals": [
     {
@@ -34,6 +34,22 @@
   ],
   "top10": [
     {
+      "code": "2464",
+      "name": "盟立",
+      "changePct": "+35.17%",
+      "up": true,
+      "signals": [
+        "eps"
+      ]
+    },
+    {
+      "code": "2105",
+      "name": "正新",
+      "changePct": "+79.0%",
+      "up": true,
+      "signals": []
+    },
+    {
       "code": "2355",
       "name": "敬鵬",
       "changePct": "+45.93%",
@@ -44,12 +60,21 @@
       ]
     },
     {
-      "code": "2464",
-      "name": "盟立",
-      "changePct": "+35.17%",
+      "code": "6526",
+      "name": "達發",
+      "changePct": "+76.89%",
       "up": true,
       "signals": [
-        "eps"
+        "om"
+      ]
+    },
+    {
+      "code": "7765",
+      "name": "中華資安",
+      "changePct": "+56.7%",
+      "up": true,
+      "signals": [
+        "om"
       ]
     },
     {
@@ -63,38 +88,22 @@
       ]
     },
     {
-      "code": "2492",
-      "name": "華新科",
-      "changePct": "+60.16%",
+      "code": "3715",
+      "name": "定穎投控",
+      "changePct": "+27.68%",
       "up": true,
       "signals": [
-        "eps"
+        "rev"
       ]
     },
     {
-      "code": "3661",
-      "name": "世芯-KY",
-      "changePct": "+13.22%",
+      "code": "2330",
+      "name": "台積電",
+      "changePct": "+84.86%",
       "up": true,
       "signals": [
-        "om"
-      ]
-    },
-    {
-      "code": "7765",
-      "name": "中華資安",
-      "changePct": "+56.70%",
-      "up": true,
-      "signals": [
-        "om"
-      ]
-    },
-    {
-      "code": "1802",
-      "name": "台玻",
-      "changePct": "+79.15%",
-      "up": true,
-      "signals": [
+        "om",
+        "rev",
         "eps"
       ]
     },
@@ -110,19 +119,12 @@
       ]
     },
     {
-      "code": "6190",
-      "name": "萬泰科",
-      "changePct": "+29.15%",
-      "up": true,
-      "signals": []
-    },
-    {
-      "code": "6271",
-      "name": "同欣電",
-      "changePct": "+45.50%",
+      "code": "3028",
+      "name": "增你強",
+      "changePct": "+38.9%",
       "up": true,
       "signals": [
-        "om",
+        "rev",
         "eps"
       ]
     }
@@ -131,9 +133,9 @@
     "title": "TOP 10 訊號雷達",
     "subtitle": "技術面轉強名單 · 依綜合訊號強度排序",
     "local": "assets/stockradar/stockradar-ig.png",
-    "drive": "https://drive.google.com/thumbnail?id=1-q-8fym5Q_pTll7PT9MshDToQxA-9YX9&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1vMrbcSj5Y6BBiGxs_xOtijQyQ5j5Z841&sz=w1600"
   },
-  "source": "https://drive.google.com/file/d/1ftqC6Ut49KDMRRB_dufaQSDCoSNZaEk3/view?usp=drivesdk",
+  "source": "https://drive.google.com/file/d/1dDQwdVsCQ1-lqf8RzaDdHsiLkhKWG2bH/view?usp=drivesdk",
   "note": "本報表所有數據皆為技術面與公開財務資訊之客觀整理，僅供研究參考，不構成任何投資建議或買賣邀約。過去表現不代表未來績效，投資人應自行判斷產業前景、公司體質與市場風險，並自負盈虧。資料日期為 2026.08.14（TOP10 排行與技術指標採最近可得交易日 2026.08.13 收盤資料）。",
-  "updatedAt": "2026-12-02T13:12:56.030Z"
+  "updatedAt": "2026-12-02T14:43:00.582Z"
 }
