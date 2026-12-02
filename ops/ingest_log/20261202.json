@@ -122,6 +122,26 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261202_20261202",
+      "topic": "pn-ailanren-20261202",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-caijing-20261201_20261202",
       "topic": "pn-caijing-20261201",
       "queueState": "done",
@@ -162,6 +182,26 @@
       }
     },
     {
+      "id": "cs_pn-gooaye-20261202_20261202",
+      "topic": "pn-gooaye-20261202",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-lex-20261202_20261202",
       "topic": "pn-lex-20261202",
       "queueState": "done",
@@ -182,6 +222,26 @@
       }
     },
     {
+      "id": "cs_pn-yutinghao-20261202_20261202",
+      "topic": "pn-yutinghao-20261202",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-zhaohua-20261201_20261202",
       "topic": "pn-zhaohua-20261201",
       "queueState": "done",
@@ -198,6 +258,26 @@
       "th": {
         "state": "published",
         "url": "https://www.threads.com/@allenchen1113.official/post/DgbL8S0mbpd",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261202_20261202",
+      "topic": "pn-zhaohua-20261202",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
         "error": null
       }
     }
@@ -246,6 +326,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261202_20261202",
+      "topic": "pn-ailanren-20261202",
+      "date": "20261202",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T18:58:09+08:00",
+      "title": "AI 會取代你嗎？OpenAI 工程師拆解 3 個擔心：差距在野心",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-caijing-20261201_20261202",
       "topic": "pn-caijing-20261201",
       "date": "20261202",
@@ -274,6 +368,20 @@
       ]
     },
     {
+      "id": "cs_pn-gooaye-20261202_20261202",
+      "topic": "pn-gooaye-20261202",
+      "date": "20261202",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T19:08:36+08:00",
+      "title": "素人60天跑完半馬2:08，加碼聊巴菲特教我的3個投資觀念",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-lex-20261202_20261202",
       "topic": "pn-lex-20261202",
       "date": "20261202",
@@ -288,6 +396,20 @@
       ]
     },
     {
+      "id": "cs_pn-yutinghao-20261202_20261202",
+      "topic": "pn-yutinghao-20261202",
+      "date": "20261202",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T19:02:28+08:00",
+      "title": "巴菲特辭世：給2026投資人的5個啟示，從指標到槓桿一次看",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-zhaohua-20261201_20261202",
       "topic": "pn-zhaohua-20261201",
       "date": "20261202",
@@ -295,6 +417,20 @@
       "auto": false,
       "producedAt": "2026-12-02T03:45:01+08:00",
       "title": "聽證會不是重點？反彈後檢視AI持股的3件事",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261202_20261202",
+      "topic": "pn-zhaohua-20261202",
+      "date": "20261202",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T18:55:22+08:00",
+      "title": "巴菲特指標在台股失靈了？3 個經典觀念，AI 時代仍受用",
       "channels": [
         "fb",
         "ig",
@@ -344,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T10:57:11.719Z"
+  "generatedAt": "2026-12-02T11:13:05.451Z"
 }
