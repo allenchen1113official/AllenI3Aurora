@@ -17,7 +17,7 @@
    migrateLegacy() 會把它們搬成 token 文件並視為已確認（讀者當時已在表單同意）。
    ===================================================================== */
 
-import { confirmMail, welcomeMail, duplicateMail, issueMail, digestMail, manageUrl, DAILY_TOPICS, normalizeDaily } from "./template.mjs";
+import { confirmMail, welcomeMail, duplicateMail, issueMail, digestMail, weeklyMail, manageUrl, DAILY_TOPICS, normalizeDaily } from "./template.mjs";
 
 export { DAILY_TOPICS, normalizeDaily };
 
@@ -136,6 +136,67 @@ export async function dedupeConfirmed({ store, now = () => new Date().toISOStrin
     if (!dryRun) await store.update(r.token, { status: "duplicate", mailState: "idle", updatedAt: now() });
   }
   return { scanned: confirmed.length, marked };
+}
+
+/* ---------------------------------------------------------------------
+   週報＝艾倫極光週報（data/weekly.json；2026-12-02 起週報各期一律是透過 PilotOne 發布者，
+   不再存在 aurora_issues，所以不能走 runIssue）。寄送紀錄 aurora_campaigns/週報-weekly-<期別日期>。
+   --------------------------------------------------------------------- */
+export function selectWeekly(data, no = "") {
+  const all = [data && data.latest, ...((data && data.history) || [])].filter((w) => w && w.runDate && w.headline);
+  if (!all.length) return { error: "data/weekly.json 沒有已出刊的週報" };
+  const want = String(no || "").trim().replace(/^weekly-/, "");
+  if (!want) return { weekly: all[0] };
+  const hit = all.find((w) => String(w.runDate) === want || String(w.no) === want);
+  return hit ? { weekly: hit } : { error: `找不到週報「${no}」（可填期別日期如 ${all[0].runDate}，或第幾週如 ${all[0].no}）` };
+}
+
+export async function runWeekly({
+  store, mailer, loadWeekly, no = "", testTo = "", dryRun = false,
+  now = () => new Date().toISOString(), sleep = async () => {}, maxPerRun = MAX_PER_RUN, log = () => {},
+}) {
+  const picked = selectWeekly(await loadWeekly(), no);
+  if (picked.error) return { error: picked.error };
+  const wk = picked.weekly;
+  log(`本期：艾倫極光週報 第 ${wk.no} 週 · ${wk.date || wk.runDate} · ${wk.headline}`);
+  const send = async (to, token) => {
+    const mail = weeklyMail(wk, token);
+    if (dryRun) { log(`  [dry-run] → ${to}　「${mail.subject}」`); return; }
+    await mailer.send({ to, subject: mail.subject, html: mail.html, text: mail.text, headers: unsubHeaders(token) });
+  };
+  if (testTo) {
+    await send(testTo, "TEST-TOKEN");
+    log(`試寄完成 → ${testTo}（未寫入寄送紀錄）`);
+    return { test: true, issue: { kind: "週報", no: `weekly-${wk.runDate}` } };
+  }
+  const targets = targetsFor(await store.listByField("status", "confirmed"), "週報");
+  const campaignId = `週報-weekly-${wk.runDate}`;
+  const camp = (await store.getCampaign(campaignId)) || null;
+  const already = new Set((camp && camp.sentTo) || []);
+  const queue = targets.filter((r) => !already.has(r.email));
+  log(`訂閱週報：${targets.length} 人；已寄過 ${already.size} 人；本輪待寄 ${queue.length} 人`);
+  if (!queue.length) return { done: true, sent: 0, remain: 0, targets: targets.length };
+  const sentNow = [], failures = [];
+  for (const r of queue.slice(0, maxPerRun)) {
+    try { await send(r.email, r.token); sentNow.push(r.email); }
+    catch (e) {
+      failures.push({ email: r.email, error: String(e.message || e).slice(0, 200) }); log(`  ✗ ${r.email}：${e.message}`);
+      if (isTransportError(e)) { log("::warning::寄信主機連不上或登入被拒，本輪中止（未寄的人下一輪續寄）"); break; }
+    }
+    await sleep(SEND_INTERVAL_MS);
+  }
+  if (!dryRun) {
+    const sentTo = [...already, ...sentNow];
+    await store.setCampaign(campaignId, {
+      campaignId, kind: "週報", no: `weekly-${wk.runDate}`, title: wk.headline, date: wk.date || "",
+      cadenceKey: "week", sentTo, sentCount: sentTo.length, targetCount: targets.length,
+      failures: failures.slice(0, 50),
+      startedAt: (camp && camp.startedAt) || now(), updatedAt: now(),
+      finishedAt: sentTo.length >= targets.length ? now() : null,
+    });
+  }
+  const remain = queue.length - sentNow.length - failures.length;
+  return { done: remain === 0 && !failures.length, sent: sentNow.length, failed: failures.length, remain, targets: targets.length };
 }
 
 /* ---------------------------------------------------------------------

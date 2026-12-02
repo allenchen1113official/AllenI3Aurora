@@ -343,6 +343,42 @@ export function issueMail(issue, blocks, token) {
 
 /* ---------- 日報：今日關注動態摘要 ----------
    items 為 core.mjs focusItems() 的結果，且已依這位讀者勾選的主題篩過。 */
+export const weeklyUrl = (runDate) => SITE + "weekly.html?wk=" + encodeURIComponent(runDate);
+const httpUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "");
+
+/** 艾倫極光週報（data/weekly.json 的一期：透過 PilotOne 發布者）→ 信件。 */
+export function weeklyMail(wk, token) {
+  const mg = manageUrl(token), url = weeklyUrl(wk.runDate);
+  const news = (wk.news || []).slice(0, 3), insights = (wk.insights || []).slice(0, 2), act = wk.action || null;
+  const label = (t) => `<div style="margin:22px 0 10px;font-family:'Courier New',monospace;font-size:12px;color:${C.text4};letter-spacing:.08em;">${esc(t)}</div>`;
+  const card = (inner) => `<div style="margin:0 0 14px;padding:16px 18px;background-color:${C.wash};border:1px solid ${C.line};border-radius:14px;">${inner}</div>`;
+  const h = (t) => `<div style="font-family:${FONT};font-weight:800;font-size:16px;line-height:1.45;color:${C.text1};">${esc(t)}</div>`;
+  const para = (t) => (t ? `<div style="margin-top:8px;font-size:14px;line-height:1.75;color:${C.text2};">${esc(t)}</div>` : "");
+  const body =
+    label("本週 3 則重點新聞") + news.map((n) => card(h(n.title) + para(n.why) +
+      (httpUrl(n.source) ? `<div style="margin-top:10px;font-size:12.5px;"><a href="${esc(httpUrl(n.source))}" style="color:${C.link};text-decoration:none;">來源：${esc(n.sourceName || "原文")} →</a></div>` : ""))).join("") +
+    (insights.length ? label("艾倫啟發") + insights.map((i) => card(h(i.title) + para(i.advice || i.think))).join("") : "") +
+    (act ? label("本週行動") + card(h(act.title) + para(act.goal) +
+      ((act.steps || []).length ? `<ol style="margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.75;color:${C.text2};">${act.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : "")) : "") +
+    `<div style="margin-top:22px;"><a href="${esc(url)}" style="color:${C.insight};font-family:${FONT};font-weight:800;font-size:14px;text-decoration:none;">在網站上閱讀完整週報 →</a></div>` +
+    (wk.theme === "理財" ? `<div style="margin-top:16px;font-size:12.5px;line-height:1.7;color:${C.text4};">理財相關內容為公開資料彙整與個人觀察，非投資建議。</div>` : "");
+  const text = [`艾倫極光週報 第 ${wk.no} 週｜${wk.headline}`, `本週主題：${wk.theme}（${wk.rangeShort || wk.range || ""}）`, "", "【本週 3 則重點新聞】"];
+  for (const n of news) text.push(`・${n.title}`, n.why || "", httpUrl(n.source), "");
+  if (insights.length) { text.push("【艾倫啟發】"); for (const i of insights) text.push(`・${i.title}`, i.advice || i.think || "", ""); }
+  if (act) { text.push("【本週行動】" + act.title, act.goal || ""); (act.steps || []).forEach((x, k) => text.push(`${k + 1}. ${x}`)); text.push(""); }
+  text.push("完整週報：" + url, wk.theme === "理財" ? "理財相關內容為公開資料彙整與個人觀察，非投資建議。" : "", "調整訂閱或退訂：" + mg, "", supportText, "艾倫報報 " + SITE);
+  return {
+    subject: `艾倫極光週報 第 ${wk.no} 週｜${wk.headline}`,
+    html: shell({
+      preheader: `本週主題：${wk.theme}・${news.map((n) => n.title).join("／")}`,
+      heading: wk.headline,
+      lead: `<span style="font-family:'Courier New',monospace;font-size:12.5px;color:${C.text4};letter-spacing:.04em;">${esc(`艾倫極光週報 · 第 ${wk.no} 週 · ${wk.dateLabel || wk.date || ""}`)}</span><br><br>${esc(`本週主題：${wk.theme}・${wk.range || wk.rangeShort || ""} 日報精選`)}`,
+      body, footerNote: "本信為週報 · 艾倫極光週報。", manage: mg, support: true,
+    }),
+    text: text.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n"),
+  };
+}
+
 export function digestMail(items, token, date) {
   const mg = manageUrl(token);
   const md = `${Number(date.slice(4, 6))}/${Number(date.slice(6, 8))}`;

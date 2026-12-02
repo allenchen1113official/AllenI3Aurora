@@ -132,8 +132,8 @@
               desc="盤前速報、熱力圖、選股雷達、極光日報、每日來一股——只收你勾選的主題。">
               {state.day ? <DailyTopics value={daily} onChange={(v) => { setDaily(v); setErr(""); }} /> : null}
             </Cadence>
-            <Cadence icon="paper" tone="insight" title="週報 · 深度彙整" when="每週一 09:00" on={state.week} onToggle={(v) => setState({ ...state, week: v })}
-              desc="一週脈絡的收斂：關注動態、籌碼洞察、閱讀與啟發。旗艦內容。" />
+            <Cadence icon="paper" tone="insight" title="週報 · 深度彙整" when="每週六" on={state.week} onToggle={(v) => setState({ ...state, week: v })}
+              desc="艾倫極光週報：每週一個主題，從當週日報精選 3 則重點新聞、2 則艾倫啟發與 1 個行動方案。" />
             <Cadence icon="rings" tone="intelligence" title="月報 · 沉澱回顧" when="每月 1 號" on={state.month} onToggle={(v) => setState({ ...state, month: v })}
               desc="一個月的成長回顧與下月計畫，附個人年輪的新刻度。" />
           </div>
