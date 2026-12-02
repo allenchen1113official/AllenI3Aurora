@@ -4,19 +4,19 @@
     {
       "id": "cs_stock-3661_20261203",
       "topic": "stock-3661",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -38,5 +38,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T17:39:00.975Z"
+  "generatedAt": "2026-12-02T17:46:03.424Z"
 }
