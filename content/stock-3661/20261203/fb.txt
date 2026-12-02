@@ -1,0 +1,41 @@
+世芯-KY3661 10月營收年增516%，毛利率卻從50%降到18%？5個重點1張看懂📉
+
+發布日 2026/12/03｜資料基準：12/02（週三）收盤，所有數字已與官方資料交叉驗證。
+
+① 基本面｜持平
+・10月營收 102.6 億元，月增 2.82%、年增 515.81%
+・前10月 480.6 億元，年增 72.62%
+・單季毛利率 50.2% → 34.8% → 18.0%
+・本年累計 EPS 75.94 元
+
+② 籌碼面｜強
+・近5日（11/26–12/02）外資 +460 張、投信 +561 張、自營商 +43 張
+・千張大戶持股 8.23% → 9.03%（10/30 → 11/27）
+・融資 5,548 → 3,873 張（-30.2%）
+
+③ 均線｜糾結
+・12/02 收盤 3,930，單日 -7.09%；5日 3,888、10日 3,736、20日 3,612、60日 3,706
+
+④ 趨勢（DMI／MACD）｜多方主導
+・ADX 11.1（下降），+DI 31.3、−DI 28.6
+・MACD 柱 58.7（近20日最低 -92.6）
+
+⑤ 事件｜無經雙來源確認的近期事件
+
+🔑 關鍵價位：3,930（最新收盤）／3,736（10日線 支撐）／3,612（月線 支撐）／4,490（10/12 波段高）
+✅ 轉弱訊號：跌破 10 日線＋−DI 上穿 +DI
+
+📎 資料來源
+・股價：https://www.twse.com.tw/zh/trading/historical/stock-day.html
+・月營收：https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_10_1.html
+・財報：https://mopsov.twse.com.tw/mops/web/t163sb04
+・三大法人：https://www.twse.com.tw/zh/trading/foreign/t86.html
+・融資：https://www.twse.com.tw/zh/trading/margin/mi-margn.html
+・集保股權分散：https://www.tdcc.com.tw/portal/zh/smWeb/qryStock
+・財報新聞：https://uanalyze.com.tw/articles/4032658624
+・財報新聞（第二來源）：https://www.pocket.tw/school/articles/article-mw8mtwqc/
+・營收新聞：https://winvest.tw/News/Detail/98589
+
+※ 技術指標由官方日K自行計算（Wilder DMI 14、MACD 12/26/9）。僅供研究參考，非投資建議。
+
+#世芯KY #3661 #台股 #技術分析 #艾倫極光報報

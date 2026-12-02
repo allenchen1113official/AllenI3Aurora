@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "topic": "stock-3661",
+ "date": "2026-12-03",
+ "title": "世芯-KY 3661 交易診斷 2026/12/03",
+ "autoPublish": false,
+ "verified": true,
+ "producedBy": "個股交易診斷排程",
+ "producedAt": "2026-12-03T01:31:52+08:00",
+ "platforms": {
+  "fb": {
+   "caption": "fb.txt",
+   "images": [
+    "3661_FB_1200x630_20261202.png"
+   ]
+  },
+  "ig": {
+   "caption": "ig.txt",
+   "images": [
+    "3661_IG_1080x1350_20261202.png"
+   ]
+  },
+  "threads": {
+   "caption": "threads.txt",
+   "images": [
+    "3661_Threads_1080x1350_20261202.png"
+   ]
+  }
+ }
+}
