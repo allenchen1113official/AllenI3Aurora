@@ -1,11 +1,15 @@
 name: 更新艾倫極光日報（每日 08:00）
 
-# 每日台北 08:00 讀取 Google Drive 當日「艾倫極光日報_YYYYMMDD_無樣式版」文件，
-# 解析成七大主題的一頁式內容寫入 data/daily.json（daily.html 顯示摘要與關鍵字
-# hashtag），並將前一日移入 data/daily-archive.json（歷期彙整），同步 focus.json
-# 的日報卡片。需在 Repo Settings → Secrets 設定 GDRIVE_SERVICE_ACCOUNT，並把
+# 讀取 Google Drive 當日 newsletter/day/YYYYMMDD 的日報原文（優先「艾倫極光日報_YYYYMMDD.md」，
+# 否則 Google 文件；同名日期資料夾全部都讀），解析成七大主題的一頁式內容寫入
+# data/daily.json（daily.html 顯示摘要與關鍵字 hashtag），**當日即寫入**
+# data/daily-archive.json（歷期彙整「日報」分頁），同步 focus.json 的日報卡片。
+# 需在 Repo Settings → Secrets 設定 GDRIVE_SERVICE_ACCOUNT，並把
 # Drive 的「AllenI3Aurora」資料夾以「檢視者」分享給該服務帳戶 email
 # （見 docs/GDRIVE_SETUP_SOP.md）。未設定或讀取失敗時維持現有檔案不變（不會失敗）。
+# 觸發：GitHub cron 嚴重節流（00:00 UTC 實測延後 6～15 小時），主要由 social-publish.yml
+# 常駐輪詢的 daily_sync 觸發（台北 07:10 起，歷期彙整還沒有當日日報就每 20 分鐘觸發一次）；
+# cron 只是保險。手動觸發可填 backfill_days 依 Drive 原文重建最近 N 天的歷期彙整卡片。
 # 註：GitHub 排程以 UTC 計；台北 = UTC+8，故 08:00 = 00:00 UTC。
 on:
   schedule:
@@ -15,7 +19,12 @@ on:
     paths:
       - ".github/workflows/daily-update.yml"
       - "scripts/update-daily.mjs"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: "補登歷期彙整：依 Drive 原文重建最近 N 天的日報卡片（0＝不補登，最多 60）"
+        required: false
+        default: "0"
 
 # 避免與 focus-update 等排程同時寫入造成 push 衝突。
 concurrency:
@@ -35,19 +44,24 @@ jobs:
           node-version: 24
       - name: 安裝相依套件
         run: npm install --no-save googleapis
-      - name: 讀取 Drive 當日日報並更新 data/daily.json
+      - name: 讀取 Drive 當日日報並更新 data/daily.json、data/daily-archive.json（推送衝突時以最新 main 重做）
         env:
           GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
-        run: node scripts/update-daily.mjs
-      - name: 有變動才提交
+          BACKFILL_DAYS: ${{ inputs.backfill_days || '0' }}
         run: |
-          if [[ -n "$(git status --porcelain data/daily.json data/daily-archive.json data/focus.json)" ]]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            node scripts/update-daily.mjs
+            if [[ -z "$(git status --porcelain data/daily.json data/daily-archive.json data/focus.json)" ]]; then
+              echo "艾倫極光日報無變動，略過提交。"; exit 0
+            fi
             git add data/daily.json data/daily-archive.json data/focus.json
-            git commit -m "chore(daily): 自動更新艾倫極光日報一頁式內容 [skip ci]"
-            git pull --rebase --autostash origin main || true
-            git push
-          else
-            echo "艾倫極光日報無變動，略過提交。"
-          fi
+            git commit -q -m "chore(daily): 自動更新艾倫極光日報一頁式內容 [skip ci]"
+            if git push; then exit 0; fi
+            # 其他排程（換日、今日關注動態）同時寫入 → 丟掉本次提交，接在最新 main 之後重做一次
+            echo "::warning::推送失敗（第 $attempt 次），改以最新 main 重做"
+            git fetch -q origin main && git reset -q --hard origin/main
+            sleep $((attempt * 5))
+          done
+          echo "::error::連續 3 次推送失敗"; exit 1
