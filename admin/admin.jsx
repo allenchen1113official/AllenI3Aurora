@@ -2271,6 +2271,8 @@ function SocialPanel() {
   };
   const setF = (k, v) => setSel((s) => ({ ...s, [k]: v }));
   const setFb = (k, v) => setSel((s) => ({ ...s, fb: { ...s.fb, [k]: v } }));
+  /* 核准後「返回審核列表」：回到列表並切到「待審核」，方便接著審下一則 */
+  const backToReview = () => { setSel(null); setErr(""); setFilter("review"); load(); };
 
   const st = sel ? socFbState(sel) : "draft";
   const editable = sel && isOwnerUser && (sel.__new || SOC_EDITABLE.includes(st) || sel.queueState === "rejected");
@@ -2597,7 +2599,10 @@ function SocialPanel() {
           {isOwnerUser && st === "approved" ? (
             <div style={box}>
               <div style={{ color: "var(--text-2)", fontSize: 13, marginBottom: 10 }}>已核准，等待排程器送出（預定 {fmtLocal(sel.scheduledAt)}）。</div>
-              <button className="ad-btn ghost" onClick={withdraw} disabled={busy}>撤回核准（回到待審核）</button>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                <button className="ad-btn primary" onClick={backToReview} disabled={busy}>← 返回審核列表</button>
+                <button className="ad-btn ghost" onClick={withdraw} disabled={busy}>撤回核准（回到待審核）</button>
+              </div>
             </div>
           ) : null}
           {isOwnerUser && st === "scheduled" ? (
@@ -2607,7 +2612,10 @@ function SocialPanel() {
             </div>
           ) : null}
           {st === "publishing" || st === "cancel_requested" ? (
-            <div style={{ ...box, color: "var(--text-3)", fontSize: 13 }}>排程器處理中，請稍後按「返回列表」查看最新結果。</div>
+            <div style={{ ...box, color: "var(--text-3)", fontSize: 13 }}>
+              <div style={{ marginBottom: 10 }}>排程器處理中，請稍後回列表查看最新結果。</div>
+              <button className="ad-btn primary" onClick={backToReview} disabled={busy}>← 返回審核列表</button>
+            </div>
           ) : null}
         </div>
       </div>
