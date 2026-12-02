@@ -1,0 +1,21 @@
+11 則午間必讀：股神巴菲特辭世、美債衝上 5.06%，科技人的投資組合該怎麼看？
+今日關注動態｜艾倫極光午報 2026/12/02
+
+午安！今天的大消息是股神巴菲特辭世，享壽 96 歲，價值投資一個時代就此落幕。美國 10 年期公債殖利率又跳升到 5.06%，就業數據偏強，降息預期再度降溫。AI 這邊，Amazon 推出 1.1 兆參數的開放權重模型 Ergo，Anthropic 的格子密碼論文則讓大家重新討論後量子加密到底還安不安全。
+
+🤖 AI：Amazon 首款開放權重模型 Ergo，1.1 兆參數瞄準企業 AI 代理
+🔗 https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/
+🚦 智慧交通：FAA 全美停飛原因出爐，路由器不相容引發訊息洪泛
+🔗 https://www.local3news.com/regional-national/cause-of-faa-systems-failure-that-grounded-flights-nationwide-identified-contractor-says/article_194bc6e5-67cd-57e0-9cf9-ee66f381e067.html
+💧 智慧水務：新北 AI＋智慧園區污水 BTO 開工，日處理 480 萬公升
+🔗 https://cna.com.tw/news/aloc/202612010225.aspx
+💻 科技：ty 1.0 上線，Rust 寫的極速 Python 型別檢查器
+🔗 https://astral.sh/blog/ty-1.0
+📈 財經：股神巴菲特辭世，享壽 96 歲
+🔗 https://www.cbsnews.com/news/warren-buffett-berkshire-hathaway-dies-age-96/
+
+💬 美債破 5%、股神謝幕，你的台股／美股部位會怎麼調整？歡迎留言聊聊，也分享給關心 AI 與投資的朋友！
+
+⚠️ 本文僅供資訊參考，非投資建議。
+艾倫極光報報 ALLEN I³ AURORA
+#艾倫極光午報 #AI
