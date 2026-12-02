@@ -1,5 +1,18 @@
 [
   {
+    "no": "heatmap-20261201",
+    "kind": "熱力圖",
+    "date": "2026.12.01",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.01",
+    "cover": "https://drive.google.com/thumbnail?id=13LNyFCeVimhkBiVUa0LmgGo-Qmtdz8Um&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=13LNyFCeVimhkBiVUa0LmgGo-Qmtdz8Um&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=13LNyFCeVimhkBiVUa0LmgGo-Qmtdz8Um&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=1OiPsF4L0X55xGJwWb2_0UG8ixx33mGFE&sz=w1600",
+    "summary": "加權指數收 41,540.04 點，上漲 420.49 點（+1.02%）。熱力圖一看就懂：半導體、電子零組件偏紅，電信、電腦周邊偏綠。，焦點個股：欣興(3037) +10.00%、聯發科(2454) +4.13%；台積電(2330) 平盤；華南金…",
+    "items": 2
+  },
+  {
     "no": "heatmap-20261130",
     "kind": "熱力圖",
     "date": "2026.11.30",

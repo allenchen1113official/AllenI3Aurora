@@ -1,6 +1,6 @@
 {
-  "date": "2026.12.01",
-  "dateLabel": "2026.12.01（最新）",
+  "date": "2026.12.02",
+  "dateLabel": "2026.12.02",
   "asOf": "2026.12.02",
   "taiex": {
     "name": "加權指數 TAIEX",
@@ -16,20 +16,20 @@
     "changePct": "-1.27%",
     "up": false
   },
-  "summary": "加權指數收 41,540.04 點，上漲 420.49 點（+1.02%）。熱力圖一看就懂：半導體、電子零組件偏紅，電信、電腦周邊偏綠。，焦點個股：欣興(3037) +10.00%、聯發科(2454) +4.13%；台積電(2330) 平盤；華南金…",
+  "summary": "加權指數收 41,252.01 點，下跌 288.03 點（-0.69%）。已查證的 96 檔上市代表股中，75 檔收跌、21 檔收漲，電子權值股明顯分歧。，焦點個股（Yahoo 收盤價自行計算）：，加權指數 41,252.01 點，-288.03…",
   "hashtags": "#台股 #台股熱力圖 #市值熱力圖 #上市 #上櫃 #台積電 #台光電 #群聯 #AI伺服器 #記憶體 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "listed": {
     "title": "上市 · TWSE",
     "subtitle": "市值前 100 大代表股",
     "local": "assets/heatmap/twse-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=13LNyFCeVimhkBiVUa0LmgGo-Qmtdz8Um&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1YzI-VRCOhgaIGWV4_TcYqoPb_eAvLryE&sz=w1600"
   },
   "otc": {
     "title": "上櫃 · TPEx",
     "subtitle": "市值前 50 大代表股",
     "local": "assets/heatmap/tpex-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1OiPsF4L0X55xGJwWb2_0UG8ixx33mGFE&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1qUVbYsxao2Z-CDMkXo_rSATTveKfvhfR&sz=w1600"
   },
   "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。加權指數為證交所 2026/08/14 收盤資料（45,811.01、-0.46%），櫃買指數收 400.95（-1.27%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20260814）當日產出，資料僅供參考，不構成投資建議。",
-  "updatedAt": "2026-12-02T04:02:57.988Z"
+  "updatedAt": "2026-12-02T13:12:52.642Z"
 }
