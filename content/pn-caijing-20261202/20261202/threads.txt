@@ -1,0 +1,11 @@
+輝達護城河被鑿開的3個原因：Anthropic崛起，台股供應鏈怎麼看？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/02
+🎧 節目來源：財經一路發〈輝達逐步沉淪！ Anthropic 旭日東昇？ 2026.…〉
+
+聽完阿文師這集最有感的一點：輝達不是變差，而是「護城河變淺」。
+以前 CUDA 是鎖住客戶的牆，現在 Anthropic 讓轉換成本變低，同樣的算力，用 3 萬、甚至 1 萬美元的方案也能做。客戶會往便宜的地方流，很合理。
+但他也說，這不代表整個 AI 完蛋，資金只是流到 ASIC、散熱、銅箔基板這些地方。
+你覺得台灣供應鏈會是贏家還是輸家？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=caijing-20261202#pn-caijing-20261202
+#Podcast重點筆記
