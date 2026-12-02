@@ -14,7 +14,7 @@ on:
         default: "週報"
         options: ["日報", "週報", "月報", "特刊", "今日關注動態"]
       no:
-        description: "期號（留空＝該期別最新一期「已發布」者；今日關注動態不用填）"
+        description: "期號（留空＝該期別最新一期「已發布」者；週報＝艾倫極光週報，可填期別日期如 20261128；今日關注動態不用填）"
         type: string
         required: false
       test_to:
@@ -42,7 +42,7 @@ jobs:
         with:
           node-version: 20
       - name: 安裝相依套件
-        run: npm install --no-save firebase-admin nodemailer
+        run: npm install --no-save --no-audit --no-fund firebase-admin@13 nodemailer@6
       - name: 寄送
         run: |
           if [ "$NL_KIND" = "今日關注動態" ]; then

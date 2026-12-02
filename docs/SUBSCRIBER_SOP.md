@@ -223,6 +223,17 @@ Repo → Settings → Secrets and variables → Actions：
 **中途失敗直接重跑**不會有人收到兩份；超過 200 人時每輪 200 封，log 提示尚餘人數，再跑一次續寄。
 後台「寄送紀錄」頁可看進度條與失敗明細。
 
+### 週報＝艾倫極光週報（2026-12-02）
+
+週報各期一律是透過 PilotOne 發布的艾倫極光週報（`data/weekly.json`），不在後台「電子報」的 `aurora_issues`，
+所以 `kind`＝週報時改讀 `data/weekly.json`（`core.mjs` 的 `runWeekly`、版型 `template.mjs` 的 `weeklyMail`）：
+3 則重點新聞（附來源）、艾倫啟發、本週行動、連回 `weekly.html?wk=<期別日期>`。
+
+- `no` 留空＝最新一期；或填期別日期（如 `20261128`）／第幾週（如 `1`）。
+- 寄送紀錄 `aurora_campaigns/週報-weekly-<期別日期>`，重跑不重複。
+- **目前為手動**：每週六週報在 PilotOne 核准、網站出刊後，依 `dry_run` → `test_to` → 正式 的順序執行一次。
+  （`data/weekly.json` 在送審包匯入時就會更新，早於人工核准，所以未做成自動寄送。）
+
 ### 日報 · 今日關注動態（讀者自選主題）
 
 訂閱頁與偏好中心開啟「日報」時，讀者可勾選要收的主題，存在 `aurora_subscribers.daily`：

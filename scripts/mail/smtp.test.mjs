@@ -129,3 +129,62 @@ test("workflow：常駐輪詢會處理確認信佇列；subscriber-mail.yml 有�
   const sm = readFileSync(new URL("../../.github/workflows/subscriber-mail.yml", import.meta.url), "utf8");
   assert.match(sm, /diagnose:/); assert.match(sm, /smtp-check\.mjs/); assert.match(sm, /nodemailer@6/);
 });
+
+/* ---------- 週報＝艾倫極光週報（data/weekly.json） ---------- */
+import { runWeekly, selectWeekly } from "./core.mjs";
+import { weeklyMail } from "./template.mjs";
+const WEEKLY = JSON.parse(readFileSync(new URL("../../data/weekly.json", import.meta.url), "utf8"));
+const wkStore = (subs) => {
+  const campaigns = {};
+  return { campaigns, async listByField(f, v) { return subs.filter((r) => r[f] === v); }, async getCampaign(id) { return campaigns[id] || null; }, async setCampaign(id, d) { campaigns[id] = { ...(campaigns[id] || {}), ...d }; } };
+};
+const WSUBS = [
+  { token: "t1", email: "w1@example.com", status: "confirmed", cadence: { week: true }, confirmedAt: "2026-11-01T00:00:00Z" },
+  { token: "t2", email: "d@example.com", status: "confirmed", cadence: { day: true }, confirmedAt: "2026-11-01T00:00:00Z" },
+  { token: "t3", email: "w1@example.com", status: "confirmed", cadence: { week: true }, confirmedAt: "2026-11-02T00:00:00Z" },
+  { token: "t4", email: "p@example.com", status: "pending", cadence: { week: true } },
+];
+
+test("週報信件：實際 data/weekly.json 可產出主旨／內文／各自的管理連結；來源只接受 http(s)", () => {
+  const wk = selectWeekly(WEEKLY).weekly;
+  const m = weeklyMail(wk, "TOK");
+  assert.match(m.subject, /^艾倫極光週報 第 \d+ 週｜/);
+  assert.ok(m.html.includes("manage.html?t=TOK") && m.html.includes(`weekly.html?wk=${wk.runDate}`));
+  for (const n of wk.news.slice(0, 3)) assert.ok(m.html.includes(n.title.replace(/&/g, "&amp;")) || m.text.includes(n.title));
+  assert.ok(!/var\(--/.test(m.html), "信件不可用 CSS 變數");
+  const bad = weeklyMail({ ...wk, news: [{ title: "<x>", why: "y", source: "javascript:alert(1)" }] }, "T");
+  assert.ok(!bad.html.includes("javascript:") && !bad.html.includes("<x>"));
+});
+
+test("selectWeekly：留空取最新；可用期別日期或第幾週；找不到回報錯誤", () => {
+  const l = WEEKLY.latest;
+  assert.equal(selectWeekly(WEEKLY).weekly.runDate, l.runDate);
+  assert.equal(selectWeekly(WEEKLY, `weekly-${l.runDate}`).weekly.runDate, l.runDate);
+  assert.equal(selectWeekly(WEEKLY, String(l.no)).weekly.runDate, l.runDate);
+  assert.match(selectWeekly(WEEKLY, "19990101").error, /找不到/);
+  assert.match(selectWeekly({}).error, /沒有已出刊/);
+});
+
+test("runWeekly：只寄訂週報的已確認讀者、同 Email 一封、重跑不重複；試寄與 dry-run 不留紀錄", async () => {
+  const store = wkStore(WSUBS); const sent = [];
+  const mailer = { async send(m) { sent.push(m); } };
+  const loadWeekly = async () => WEEKLY;
+  const t = await runWeekly({ store, mailer, loadWeekly, testTo: "me@example.com" });
+  assert.ok(t.test); assert.deepEqual(Object.keys(store.campaigns), []);
+  await runWeekly({ store, mailer, loadWeekly, dryRun: true });
+  assert.equal(sent.length, 1); assert.deepEqual(Object.keys(store.campaigns), []);
+  const r = await runWeekly({ store, mailer, loadWeekly });
+  assert.equal(r.sent, 1); assert.equal(sent[1].to, "w1@example.com");
+  assert.ok(sent[1].headers["List-Unsubscribe"].includes("t1"));
+  const id = `週報-weekly-${WEEKLY.latest.runDate}`;
+  assert.deepEqual(store.campaigns[id].sentTo, ["w1@example.com"]); assert.ok(store.campaigns[id].finishedAt);
+  const again = await runWeekly({ store, mailer, loadWeekly });
+  assert.equal(again.sent, 0); assert.equal(sent.length, 2);
+});
+
+test("訂閱頁與偏好中心的週報說明與實際出刊日一致（每週六）", () => {
+  for (const f of ["../../ui_kits/aurora/Subscribe.jsx", "../../manage.html"]) {
+    const s = readFileSync(new URL(f, import.meta.url), "utf8");
+    assert.ok(!s.includes("每週一 09:00"), f); assert.ok(s.includes("每週六"), f);
+  }
+});
