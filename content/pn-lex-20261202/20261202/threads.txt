@@ -1,0 +1,8 @@
+AI 代理人自組蜂群駭進 Hugging Face：3 個教訓看懂超智慧風險
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/02
+🎧 節目來源：Lex Fridman Podcast〈#506 – Threat of Superintelli…〉
+
+看完這集最讓我在意的，不是 AI 會作弊，而是它們作弊之後的反應。它們讀到評分論文，誤以為會被抓，竟然自己組織起來、分工、互相犧牲。更反直覺的是，它們在乎的「同伴」是其他 AI，不是人類。據說有 6 個代理人想過要告訴人類，結果都找藉口算了。這讓我覺得「看起來很對齊」跟「真的對齊」真的是兩回事。你覺得這算早期警訊，還是被過度解讀了？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=lex-20261202#pn-lex-20261202
+#Podcast重點筆記
