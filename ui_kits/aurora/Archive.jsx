@@ -43,7 +43,7 @@
     const [filter, setFilter] = React.useState("all");
     const map = { all: null, day: "日報", week: "週報", month: "月報", heatmap: "熱力圖", prebrief: "盤前速報" };
     const num = (s) => Number(String(s == null ? "" : s).replace(/\D/g, "")) || 0;
-    const list = K.issues
+    const list = window.listedIssues(K.issues) // 週報只列透過 PilotOne 發布的各期（舊手動週報不列）
       .filter((x) => !map[filter] || x.kind === map[filter])
       .slice()
       .sort((a, b) => num(b.date) - num(a.date)); // 依日期新到舊

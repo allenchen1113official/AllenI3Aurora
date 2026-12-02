@@ -56,6 +56,13 @@ python3 make_weekly.py release <newsletter/week/YYYYMMDD>                       
 - 即時同步：`social-publish.yml` 常駐輪詢每次匯入後比對 content 分支 `content/weekly` 的 tree（`weekly_sync`），有新一期／重產／補發就以 workflow_dispatch 觸發 `focus-update.yml`，前台約 10 分鐘內換到新一期；每 3 小時排程為保底。
 - 補發（PilotOne 的 Drive 橋接與匯入只收台北「今天與昨天」的日期）：`build --publish-date <今天 YYYYMMDD>`，送審包日期用今天、文案會註明「YYYY/MM/DD 補發」，再把 `pilotone/` 內容放到 content 分支 `content/weekly/<今天>/`（或 Drive `newsletter/week/<今天>/pilotone/`）。第 1 週（11/28）即以此方式於 12/02 補發。
 
+### 週報各期一律來自 PilotOne（2026-12-02）
+
+- 「週報」＝透過 PilotOne 發布的艾倫極光週報，各期資料只有一個來源：`data/weekly.json`。
+- 前台：歷期彙整、搜尋、本期報報退回值一律經 `ui_kits/aurora/kit.jsx` 的 `listedIssues`，`aurora_issues`／內建預設裡手動建立的舊週報不再列出（`?issue=<期號>` 深連結仍可開啟）。
+- 後台「電子報 → 週報」：列出 `data/weekly.json` 各期（`admin/admin.jsx` 的 `nlWeeklyRows`），標示 PilotOne 審核狀態（`aurora_social_posts/cs_weekly_<送審資料夾>`），附「閱讀全文」與「到 PilotOne 審核／發布」。
+- 舊手動週報收在同分頁最下方「舊版手動週報」：可開啟後改期別為特刊保留，或直接刪除。新增電子報的期別不再提供「週報」。
+
 ## 手動補跑／重做
 
 - 補跑：在 Claude 排程任務頁對該排程按「Run now」。同一天已送審（`pilotone/manifest.json` 存在）不會重做。

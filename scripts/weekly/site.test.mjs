@@ -100,3 +100,51 @@ test("weeklyTeaser：沒有週報資料時退回通用預告，不會壞版", ()
   assert.equal(t.href, "/AllenI3Aurora/weekly.html");
   assert.equal(weeklyTeaser({ no: "x", runDate: "bad" }, tpe("2026-12-02T10:00:00")).state, "upcoming");
 });
+
+/* ---------- 週報來源＝PilotOne 發布的各期（kit.jsx 的 listedIssues、admin.jsx 的 nlWeeklyRows） ---------- */
+const srcSection = kitSrc.split("/* weekly-source:start */")[1].split("/* weekly-source:end */")[0];
+const { isLegacyWeekly, listedIssues } = new Function(srcSection + "; return { isLegacyWeekly, listedIssues };")();
+const adminSrc = readFileSync(new URL("../../admin/admin.jsx", import.meta.url), "utf8");
+const nlSection = adminSrc.split("/* nl-weekly:start */")[1].split("/* nl-weekly:end */")[0];
+const { nlWeeklyRows, nlSplitIssues } = new Function(nlSection + "; return { nlWeeklyRows, nlSplitIssues };")();
+
+test("listedIssues：前台清單的週報只留 PilotOne 各期，舊手動週報不列，其他期別不受影響", () => {
+  const list = [
+    { no: 26, kind: "週報", title: "舊手動週報" }, { no: "06", kind: "月報" }, { no: "183", kind: "日報" },
+    { no: "weekly-20261128", kind: "週報", link: "x" }, { no: "weekly-bad", kind: "週報" }, null,
+  ];
+  assert.deepEqual(listedIssues(list).map((i) => String(i.no)), ["06", "183", "weekly-20261128"]);
+  assert.equal(isLegacyWeekly({ no: 26, kind: "週報" }), true);
+  assert.equal(isLegacyWeekly({ no: 26, kind: "月報" }), false);
+  assert.deepEqual(listedIssues(null), []);
+});
+
+test("archiveCard 產出的週報卡片一定通過 listedIssues（兩邊的 no 格式要一致）", () => {
+  const it = issueFrom({ site: site() }, "20261202", tree, REPO);
+  assert.equal(listedIssues([archiveCard(it)]).length, 1);
+  const wk = JSON.parse(readFileSync(new URL("../../data/weekly.json", import.meta.url), "utf8"));
+  assert.equal(listedIssues(wk.archive).length, wk.archive.length);
+});
+
+test("nlWeeklyRows：後台週報清單讀 data/weekly.json 各期（新到舊），審核貼文 id 用送審資料夾日期", () => {
+  const rows = nlWeeklyRows({ history: [
+    { no: 1, runDate: "20261128", date: "2026.11.28", theme: "理財", headline: "第一週", rangeShort: "11/22–11/27", cards: ["a", "b"], folder: "20261202" },
+    { no: 2, runDate: "20261205", date: "2026.12.05", theme: "AI", headline: "第二週", cards: [], folder: "20261205" },
+    { no: 3, runDate: "bad", headline: "壞資料" }, { no: 4, runDate: "20261212" },
+  ] });
+  assert.deepEqual(rows.map((r) => r.no), [2, 1]);
+  assert.equal(rows[1].postId, "cs_weekly_20261202");
+  assert.equal(rows[1].link, "/AllenI3Aurora/weekly.html?wk=20261128");
+  assert.equal(rows[1].cards, 2);
+  assert.deepEqual(nlWeeklyRows(null), []);
+  const wk = JSON.parse(readFileSync(new URL("../../data/weekly.json", import.meta.url), "utf8"));
+  assert.equal(nlWeeklyRows(wk).length, wk.count);
+});
+
+test("nlSplitIssues：aurora_issues 的手動週報收進舊版區；後台預設資料不再帶範例週報", () => {
+  const { rows, legacyWeekly } = nlSplitIssues([{ id: "a", kind: "週報" }, { id: "b", kind: "月報" }, { id: "c", kind: "日報" }]);
+  assert.deepEqual(rows.map((r) => r.id), ["b", "c"]);
+  assert.deepEqual(legacyWeekly.map((r) => r.id), ["a"]);
+  const seed = adminSrc.split("const SEED = {")[1].split("\n};")[0];
+  assert.doesNotMatch(seed, /kind: "週報"/);
+});

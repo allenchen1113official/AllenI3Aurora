@@ -463,7 +463,7 @@
 
   // 由 KIT.issues 取某節奏最新一期，作為 JSON 未就緒時的退回。
   function latestOfKind(kind) {
-    const list = (window.KIT && window.KIT.issues) || [];
+    const list = window.listedIssues((window.KIT && window.KIT.issues) || []); // 週報不退回舊手動期別
     const num = (s) => Number(String(s == null ? "" : s).replace(/\D/g, "")) || 0;
     return list.filter((i) => i.kind === kind).sort((a, b) => num(b.date) - num(a.date))[0] || null;
   }
@@ -472,7 +472,7 @@
   function currentFor(cad, data) {
     const d = data && data[cad];
     const fb = latestOfKind(CADENCE_KIND[cad]);
-    const fbLink = fb && fb.no != null && fb.no !== "" ? (location.pathname + "?issue=" + encodeURIComponent(fb.no)) : "";
+    const fbLink = fb && fb.link ? fb.link : fb && fb.no != null && fb.no !== "" ? (location.pathname + "?issue=" + encodeURIComponent(fb.no)) : "";
     return {
       kind: CADENCE_KIND[cad],
       tone: (d && d.tone) || CADENCE_TONE[cad],
