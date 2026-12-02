@@ -340,6 +340,21 @@ function weeklyTeaser(latest, nowMs) {
 }
 /* weekly-teaser:end */
 window.weeklyTeaser = weeklyTeaser;
+
+/* ---------- 週報來源：一律為透過 PilotOne 發布的艾倫極光週報（2026-12-02） ----------
+   週報各期＝data/weekly.json（PilotOne 主題 weekly 的送審包）；archive 卡片的 no 為 `weekly-<YYYYMMDD>`。
+   aurora_issues／內建預設裡手動建立的舊「週報」不再列入前台清單（歷期彙整、搜尋、本期報報退回值）；
+   `?issue=<期號>` 深連結仍可開啟舊文。純函式，測試 scripts/weekly/site.test.mjs 直接取這一段執行。 */
+/* weekly-source:start */
+function isLegacyWeekly(it) {
+  return !!it && it.kind === "週報" && !/^weekly-\d{8}$/.test(String(it.no));
+}
+function listedIssues(list) {
+  return (Array.isArray(list) ? list : []).filter((it) => it && !isLegacyWeekly(it));
+}
+/* weekly-source:end */
+window.isLegacyWeekly = isLegacyWeekly;
+window.listedIssues = listedIssues;
 window.__weeklyLatestPromise = null;
 window.loadWeeklyLatest = function () {
   if (!window.__weeklyLatestPromise)
@@ -424,7 +439,7 @@ function Topbar({ title, sub, onMenu, onNav }) {
       if (n.label.includes(q) || n.en.toLowerCase().includes(ql))
         hits.push({ kind: "頁面", label: n.label, sub: n.en, navId: n.id });
     });
-    issues.forEach(iss => {
+    window.listedIssues(issues).forEach(iss => {
       if (iss.title.includes(q) || iss.kind.includes(q) || iss.date.includes(q))
         hits.push({ kind: "報報", label: iss.title, sub: `${iss.kind} · ${iss.date}`, navId: "archive" });
     });
