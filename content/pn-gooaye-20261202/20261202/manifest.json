@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-gooaye-20261202",
+  "date": "2026-12-02",
+  "title": "素人60天跑完半馬2:08，加碼聊巴菲特教我的3個投資觀念",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=gooaye-20261202#pn-gooaye-20261202",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_gooaye-20261202_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_gooaye-20261202_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_gooaye-20261202_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-02T19:08:36+08:00"
+}
