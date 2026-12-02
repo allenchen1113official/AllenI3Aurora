@@ -734,6 +734,40 @@ function blankIssue(maxSort) {
     blocks: [], social: { facebook: "", instagram: "", hashtags: "" },
     pubStatus: "draft", publishAt: "", publishedAt: "" }; // 新內容一律從草稿開始
 }
+/* nl-pilotone:start */
+/* 電子報「日報」分頁：併入透過 PilotOne 發布的日報（aurora_social_posts 內已發布的今日關注動態主題）。
+   主題與前台本期報報日報分頁（data/focus.json 六則）一致；純函式，測試 scripts/admin-daily.test.mjs。 */
+const NL_P1_DAILY = {
+  "tsm-prebrief": "台股盤前速報", heatmap: "台股熱力圖", stockradar: "台股選股雷達",
+  dailypick: "每日來一股", daily: "艾倫極光日報", noon: "艾倫極光午報",
+};
+const NL_P1_CH = [["fb", "Facebook"], ["ig", "Instagram"], ["th", "Threads"]];
+function pilotOneDaily(posts) {
+  const safe = (u) => (/^https:\/\//.test(String(u || "")) ? String(u) : "");
+  const out = [];
+  for (const r of Array.isArray(posts) ? posts : []) {
+    if (!r || !r.source) continue;
+    const topic = String(r.source.topic || "");
+    const label = NL_P1_DAILY[topic];
+    if (!label) continue;
+    const channels = [];
+    for (const [ch, name] of NL_P1_CH) {
+      const c = r[ch];
+      if (!c || c.enabled === false || c.state !== "published") continue;
+      const url = safe(c.permalink) || (ch === "fb" && /^\w+$/.test(String(c.postId || "")) ? "https://www.facebook.com/" + c.postId : "");
+      channels.push({ ch, label: name, url, publishedAt: String(c.publishedAt || "") });
+    }
+    if (!channels.length) continue;   // 草稿／待審／已排程未送出都不算「已發布」
+    const m = /(\d{4})-?(\d{2})-?(\d{2})/.exec(String(r.source.date || "")) || /_(\d{4})(\d{2})(\d{2})$/.exec(String(r.id || ""));
+    const date = m ? m[1] + "." + m[2] + "." + m[3] : "";
+    const publishedAt = channels.map((c) => c.publishedAt).filter(Boolean).sort()[0] || "";
+    const body = String((r.fb && r.fb.caption) || (r.hub && r.hub.body) || "");
+    const text = (body.split(/\n/).map((x) => x.trim()).filter(Boolean).find((x) => x !== String(r.title || "").trim()) || "").slice(0, 120);
+    out.push({ id: String(r.id || ""), topic, label, date, title: String(r.title || label), text, channels, publishedAt });
+  }
+  return out.sort((a, b) => b.date.localeCompare(a.date) || b.publishedAt.localeCompare(a.publishedAt));
+}
+/* nl-pilotone:end */
 function NewsletterPanel() {
   const [list, setList] = useState(null);
   const [sel, setSel] = useState(null);       // 目前編輯的 draft
@@ -743,6 +777,9 @@ function NewsletterPanel() {
   const [toast, setToast] = useState("");
   const [kindFilter, setKindFilter] = useState("全部");
   const [pubAt, setPubAt] = useState(""); // 發布分頁的 datetime-local 值
+  const [p1, setP1] = useState(null);     // 透過 PilotOne 發布的日報（null＝載入中）
+  const [p1Err, setP1Err] = useState("");
+  const [p1More, setP1More] = useState(false);
 
   const load = useCallback(async () => {
     setErr("");
@@ -752,6 +789,14 @@ function NewsletterPanel() {
     } catch (ex) { setErr("讀取失敗：" + errText(ex)); setList([]); }
   }, []);
   useEffect(() => { load(); }, [load]);
+  /* PilotOne 已發布的日報：與中控台同一份佇列，唯讀；讀不到不影響電子報列表 */
+  useEffect(() => {
+    let dead = false;
+    db.collection("aurora_social_posts").get()
+      .then((snap) => { if (!dead) setP1(pilotOneDaily(snap.docs.map((d) => Object.assign({ id: d.id }, d.data())))); })
+      .catch((ex) => { if (!dead) { setP1([]); setP1Err("PilotOne 發布紀錄讀取失敗：" + errText(ex)); } });
+    return () => { dead = true; };
+  }, []);
 
   const maxSort = (list || []).reduce((m, r) => Math.max(m, Number(r.sort) || 0), 0);
 
@@ -864,7 +909,7 @@ function NewsletterPanel() {
                 borderColor: kindFilter === k ? "var(--border-aurora)" : "var(--border)",
                 background: kindFilter === k ? "var(--brand-soft)" : "transparent",
                 color: kindFilter === k ? "var(--text-1)" : "var(--text-4)" }}>
-              {k}{k !== "全部" ? `（${(list || []).filter((r) => r.kind === k).length}）` : ""}
+              {k}{k !== "全部" ? `（${(list || []).filter((r) => r.kind === k).length + (k === "日報" ? (p1 || []).length : 0)}）` : ""}
             </button>
           ))}
         </div>
@@ -890,6 +935,38 @@ function NewsletterPanel() {
               })}
             </div>
           )}
+        {kindFilter === "日報" ? (
+          <div style={{ marginTop: 22 }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap", marginBottom: 10 }}>
+              <h3 style={{ fontFamily: "var(--font-display)", color: "var(--text-1)", fontSize: 16, margin: 0 }}>透過 PilotOne 發布的日報</h3>
+              <span style={{ color: "var(--text-3)", fontSize: 12, fontFamily: "var(--font-mono)" }}>aurora_social_posts · {p1 ? p1.length : "…"} 則 · 發布後自動列入</span>
+            </div>
+            {p1Err && <div style={{ color: "var(--danger)", fontSize: 13, marginBottom: 10 }}>{p1Err}</div>}
+            {p1 == null ? <div style={{ color: "var(--text-3)", padding: 20 }}>載入中…</div>
+              : p1.length === 0 ? (p1Err ? null : <div style={{ color: "var(--text-3)", padding: 20 }}>尚無透過 PilotOne 發布的日報。</div>)
+              : (
+                <div style={{ display: "grid", gap: 10 }}>
+                  {(p1More ? p1 : p1.slice(0, 12)).map((r) => (
+                    <div key={r.id} style={{ background: "var(--night-800)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 16 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6, flexWrap: "wrap" }}>
+                        <span style={{ padding: "2px 9px", borderRadius: "var(--radius-pill)", fontSize: 11.5, fontWeight: 800, background: "var(--night-700)", color: "var(--text-2)" }}>{r.label}</span>
+                        <PubBadge status="published" small />
+                        <span style={{ color: "var(--text-3)", fontSize: 12, fontFamily: "var(--font-mono)" }}>{r.date || "—"}{r.publishedAt ? " · 發布 " + fmtLocal(r.publishedAt) : ""}</span>
+                      </div>
+                      <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--text-1)", fontSize: 16 }}>{r.title}</div>
+                      {r.text ? <div style={{ color: "var(--text-3)", fontSize: 13, marginTop: 4, lineHeight: 1.6 }}>{r.text}</div> : null}
+                      <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
+                        {r.channels.map((c) => c.url
+                          ? <a key={c.ch} href={c.url} target="_blank" rel="noopener" className="ad-btn ghost" style={{ padding: "5px 11px", fontSize: 12, textDecoration: "none" }}>{c.label} ↗</a>
+                          : <span key={c.ch} className="ad-btn ghost" style={{ padding: "5px 11px", fontSize: 12, color: "var(--text-4)", cursor: "default" }}>{c.label} 已發布</span>)}
+                      </div>
+                    </div>
+                  ))}
+                  {!p1More && p1.length > 12 ? <button className="ad-btn ghost" onClick={() => setP1More(true)}>顯示全部 {p1.length} 則</button> : null}
+                </div>
+              )}
+          </div>
+        ) : null}
       </div>
     );
   }
