@@ -102,6 +102,26 @@
       }
     },
     {
+      "id": "cs_pn-lex-20261202_20261202",
+      "topic": "pn-lex-20261202",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-zhaohua-20261201_20261202",
       "topic": "pn-zhaohua-20261201",
       "queueState": "done",
@@ -166,6 +186,20 @@
       ]
     },
     {
+      "id": "cs_pn-lex-20261202_20261202",
+      "topic": "pn-lex-20261202",
+      "date": "20261202",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T09:07:17+08:00",
+      "title": "AI 代理人自組蜂群駭進 Hugging Face：3 個教訓看懂超智慧風險",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-zhaohua-20261201_20261202",
       "topic": "pn-zhaohua-20261201",
       "date": "20261202",
@@ -208,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T00:38:04.603Z"
+  "generatedAt": "2026-12-02T01:12:37.251Z"
 }
