@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261202",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_weekly_20261202",
       "topic": "weekly",
       "queueState": "done",
@@ -158,6 +178,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261202",
+      "topic": "noon",
+      "date": "20261202",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T11:52:31+08:00",
+      "title": "11 則午間必讀：股神巴菲特辭世、美債衝上 5.06%，科技人的投資組合該怎麼看？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-caijing-20261201_20261202",
       "topic": "pn-caijing-20261201",
       "date": "20261202",
@@ -242,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T02:17:12.887Z"
+  "generatedAt": "2026-12-02T04:00:16.516Z"
 }
