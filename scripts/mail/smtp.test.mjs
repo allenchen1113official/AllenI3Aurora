@@ -125,7 +125,7 @@ test("復原：先前因連線逾時被標 failed 的待確認／待歡迎紀錄
 test("workflow：常駐輪詢會處理確認信佇列；subscriber-mail.yml 有診斷模式且固定套件版本", () => {
   const sp = readFileSync(new URL("../../.github/workflows/social-publish.yml", import.meta.url), "utf8");
   assert.match(sp, /submail_once\(\) \{[\s\S]*send-transactional\.mjs/);
-  assert.match(sp, /submail_once\n\s+digest_once\n\s+weekly_mail_once\n\s+\(\( \$\(date/);
+  assert.match(sp, /submail_once\n(?:\s+daily_sync\n)?\s+digest_once\n\s+weekly_mail_once\n\s+\(\( \$\(date/);
   assert.match(sp, /weekly_mail_once\(\) \{[\s\S]*weekly-auto\.mjs/); assert.match(sp, /WEEKLY_AUTO: \$\{\{ vars\.WEEKLY_AUTO \}\}/);
   const sm = readFileSync(new URL("../../.github/workflows/subscriber-mail.yml", import.meta.url), "utf8");
   assert.match(sm, /diagnose:/); assert.match(sm, /smtp-check\.mjs/); assert.match(sm, /nodemailer@6/);

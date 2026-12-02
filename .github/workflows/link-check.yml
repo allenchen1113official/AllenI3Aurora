@@ -1,0 +1,32 @@
+name: 前台連結檢查
+
+# 掃描前台頁面／元件／data/*.json 的所有連結：站內連結比對 repo 檔案，站外連結實際連線。
+# 只讀不寫、手動執行（Actions →「前台連結檢查」→ Run workflow）；有「失效」或「未公開」連結時執行紅燈，
+# 清單在執行摘要與日誌。含後台維護的 Firestore 公開集合（常用連結、常聽 Podcast 等）。
+# 腳本 scripts/check-links.mjs；測試 node --test scripts/check-links.test.mjs。
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: link-check
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: 檢查連結
+        run: |
+          set +e
+          node scripts/check-links.mjs --json link-report.json | tee link-report.txt
+          code=${PIPESTATUS[0]}
+          { echo '```'; cat link-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
