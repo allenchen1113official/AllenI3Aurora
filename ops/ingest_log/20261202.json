@@ -2,6 +2,26 @@
   "date": "2026-12-02",
   "posts": [
     {
+      "id": "cs_txf-flash_20261202",
+      "topic": "txf-flash",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tsm-prebrief_20261202",
       "topic": "tsm-prebrief",
       "queueState": "done",
@@ -262,6 +282,20 @@
       ]
     },
     {
+      "id": "cs_txf-flash_20261202",
+      "topic": "txf-flash",
+      "date": "20261202",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T16:56:35+08:00",
+      "title": "加權盤中高低差 1,771.21 點收跌、小台散戶多空比降至 -20.32%：給期貨交易人的 3 個籌碼訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_weekly_20261202",
       "topic": "weekly",
       "date": "20261202",
@@ -276,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T06:06:44.239Z"
+  "generatedAt": "2026-12-02T09:02:57.469Z"
 }
