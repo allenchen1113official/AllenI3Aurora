@@ -1000,7 +1000,7 @@ function NewsletterPanel() {
               : wkRows.length === 0 ? (kindFilter === "週報" ? <div style={{ color: "var(--text-3)", padding: 12 }}>尚無透過 PilotOne 發布的週報；下一期於週六 08:00 產出。</div> : null)
               : wkRows.map(weeklyCard)) : null}
             {kindFilter !== "週報" ? rows.filter((r) => kindFilter === "全部" || r.kind === kindFilter).map(issueCard) : null}
-            {kindFilter !== "週報" && rows.length === 0 && !(kindFilter === "全部" && wkRows.length) ? <div style={{ color: "var(--text-3)", padding: 20 }}>尚無電子報，點右上角「新增一期電子報」開始。</div> : null}
+            {kindFilter === "全部" && rows.length === 0 && wkRows.length === 0 ? <div style={{ color: "var(--text-3)", padding: 20 }}>尚無電子報，點右上角「新增一期電子報」開始。</div> : null}
             {kindFilter === "週報" && legacyWeekly.length ? (
               <div style={{ marginTop: 6 }}>
                 <button className="ad-btn ghost" onClick={() => setShowLegacy((v) => !v)} style={{ padding: "6px 12px", fontSize: 12.5 }}>
