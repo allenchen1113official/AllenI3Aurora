@@ -37,17 +37,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 170
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: 取出 content 分支（PilotOne 送審包）
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: content
           path: _content
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: 模型快取（FunASR／Whisper）
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/.cache/modelscope

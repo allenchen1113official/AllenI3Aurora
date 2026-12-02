@@ -28,7 +28,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 2   # 需要上一版 firestore.rules 比對版次
       - name: 檢查規則版次與語法版本
@@ -47,9 +47,9 @@ jobs:
           else
             echo "規則版次 r$CUR（本次未修改規則檔）"
           fi
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
       - name: 檢查 Secret 是否已設定
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

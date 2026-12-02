@@ -30,12 +30,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main   # 一律取 main 最新（連續兩次推送時，排隊的第二次要接在第一次的結果之後，不用觸發當下的舊 commit）
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
       - name: 單元測試
         run: node --test scripts/dailypick/dailypick.test.mjs
       - name: 更新分析順序清單
