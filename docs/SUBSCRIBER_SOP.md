@@ -231,8 +231,13 @@ Repo → Settings → Secrets and variables → Actions：
 
 - `no` 留空＝最新一期；或填期別日期（如 `20261128`）／第幾週（如 `1`）。
 - 寄送紀錄 `aurora_campaigns/週報-weekly-<期別日期>`，重跑不重複。
-- **目前為手動**：每週六週報在 PilotOne 核准、網站出刊後，依 `dry_run` → `test_to` → 正式 的順序執行一次。
-  （`data/weekly.json` 在送審包匯入時就會更新，早於人工核准，所以未做成自動寄送。）
+- **自動寄送（2026-12-02）**：`social-publish.yml` 常駐輪詢每 2 分鐘跑 `scripts/mail/weekly-auto.mjs`，以下全部成立才寄：
+  1. 台北 08:00–22:00；
+  2. `data/weekly.json` 最新一期出刊 3 天內（週六出刊 → 最晚週二）——更舊的期別不會被自動補寄；
+  3. PilotOne 那筆週報貼文（`aurora_social_posts/cs_weekly_<送審資料夾>`）FB／IG／Threads 至少一個平台**已發布**。
+     `data/weekly.json` 在送審包匯入時就更新、早於人工核准，所以以「你在 PilotOne 核准並發布」作為可以寄信的依據。
+- 每期只寄一次；寄信主機失敗最多試 3 次，狀態在 `aurora_subscribers_meta/runner.weeklyAuto`（`runDate／done／tries／note`）。
+- 停用：Repo Variable `WEEKLY_AUTO=off`。超過 3 天才核准、或要補寄舊期別：用上面的手動流程（`dry_run` → `test_to` → 正式），不會重複寄。
 
 ### 日報 · 今日關注動態（讀者自選主題）
 

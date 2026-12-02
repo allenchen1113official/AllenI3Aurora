@@ -115,6 +115,7 @@ export async function createFirestoreStore(sa) {
     async listIssuesByKind(kind) { return (await db.collection("aurora_issues").where("kind", "==", kind).get()).docs.map((d) => ({ id: d.id, ...d.data() })); },
     async getCampaign(id) { const s = await db.collection("aurora_campaigns").doc(id).get(); return s.exists ? s.data() : null; },
     async setCampaign(id, d) { await db.collection("aurora_campaigns").doc(id).set(d, { merge: true }); },
+    async getSocialPost(id) { const d = await db.collection("aurora_social_posts").doc(id).get(); return d.exists ? d.data() : null; },
     async getMeta() { const s = await db.doc(META_DOC).get(); return s.exists ? s.data() : {}; },
     async setMeta(p) { await db.doc(META_DOC).set(p, { merge: true }); },
   };

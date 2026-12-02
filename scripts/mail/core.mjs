@@ -199,6 +199,56 @@ export async function runWeekly({
   return { done: remain === 0 && !failures.length, sent: sentNow.length, failed: failures.length, remain, targets: targets.length };
 }
 
+/* 週報自動寄送（2026-12-02）：social-publish.yml 常駐輪詢每 2 分鐘呼叫。
+   data/weekly.json 在送審包匯入時就更新（早於人工核准），所以一定要等 PilotOne 那筆貼文
+   （aurora_social_posts/cs_weekly_<送審資料夾>）至少一個平台「已發布」才寄——核准發布＝同意寄信。
+   只寄最新一期、出刊 3 天內（週六出刊→最晚週二）、台北 08:00–22:00；舊期別不會被自動補寄。
+   狀態 aurora_subscribers_meta/runner.weeklyAuto = { runDate, done, tries, at, note }，失敗最多試 3 次。 */
+export const WEEKLY_AUTO_WINDOW = { from: 8 * 60, until: 22 * 60 };
+export const WEEKLY_AUTO_MAX_AGE_DAYS = 3;
+export const WEEKLY_MAX_TRIES = 3;
+const ymdToMs = (y) => Date.UTC(Number(y.slice(0, 4)), Number(y.slice(4, 6)) - 1, Number(y.slice(6, 8)));
+export const postPublished = (post) => !!post && ["fb", "ig", "th"].some((ch) => post[ch] && post[ch].enabled !== false && post[ch].state === "published");
+
+/** 不碰 Firestore 的前置判斷：現在該不該檢查這一期。 */
+export function weeklyAutoCandidate({ nowMs, weekly }) {
+  const t = taipeiParts(nowMs);
+  if (t.minutes < WEEKLY_AUTO_WINDOW.from || t.minutes >= WEEKLY_AUTO_WINDOW.until) return { action: "idle", reason: "時段外" };
+  const picked = selectWeekly(weekly);
+  if (picked.error) return { action: "idle", reason: picked.error };
+  const wk = picked.weekly;
+  if (!/^\d{8}$/.test(String(wk.runDate))) return { action: "idle", reason: "期別日期格式不符" };
+  const age = Math.round((ymdToMs(t.date) - ymdToMs(String(wk.runDate))) / 86400000);
+  if (age < 0 || age > WEEKLY_AUTO_MAX_AGE_DAYS) return { action: "idle", reason: `最新一期已出刊 ${age} 天，不自動寄` };
+  const folder = /^\d{8}$/.test(String(wk.folder || "")) ? String(wk.folder) : String(wk.runDate);
+  return { action: "check", weekly: wk, runDate: String(wk.runDate), postId: `cs_weekly_${folder}` };
+}
+
+export async function runWeeklyAuto({
+  store, mailer, loadWeekly, nowMs = Date.now(), dryRun = false, mailReady = true,
+  now = () => new Date().toISOString(), sleep = async () => {}, maxPerRun = MAX_PER_RUN, log = () => {},
+}) {
+  const weekly = await loadWeekly();
+  const c = weeklyAutoCandidate({ nowMs, weekly });
+  if (c.action !== "check") return c;
+  const st = ((await store.getMeta()) || {}).weeklyAuto || {};
+  const same = st.runDate === c.runDate;
+  if (same && (st.done || Number(st.tries || 0) >= WEEKLY_MAX_TRIES)) return { action: "done", runDate: c.runDate };
+  if (!postPublished(await store.getSocialPost(c.postId))) return { action: "wait", runDate: c.runDate, reason: "PilotOne 尚未發布這一期" };
+  const tries = (same ? Number(st.tries || 0) : 0) + 1;
+  const record = async (done, note) => { if (!dryRun) await store.setMeta({ weeklyAuto: { runDate: c.runDate, done, tries, at: now(), note: String(note).slice(0, 200) } }); };
+  if (!mailReady && !dryRun) { log("::warning::艾倫極光週報自動寄送：未設定寄信 Secrets"); await record(false, "未設定寄信 Secrets"); return { action: "failed", runDate: c.runDate }; }
+  log(`艾倫極光週報（${c.runDate}）自動寄送開始，第 ${tries} 次`);
+  const r = await runWeekly({ store, mailer, loadWeekly: async () => weekly, no: c.runDate, dryRun, now, sleep, maxPerRun, log });
+  if (r.error) { log(`::warning::艾倫極光週報未寄：${r.error}`); await record(false, r.error); return { action: "failed", runDate: c.runDate, result: r }; }
+  const done = !!r.done && !r.failed;
+  log(`艾倫極光週報（${c.runDate}）：寄出 ${r.sent}、失敗 ${r.failed || 0}、尚餘 ${r.remain}${done ? "，本期完成" : "，下一次輪詢續寄"}`);
+  if (r.failed) log(`::warning::艾倫極光週報有 ${r.failed} 封寄送失敗`);
+  // 名單分批續寄不算失敗：沒有失敗時不累計次數
+  if (!dryRun) await store.setMeta({ weeklyAuto: { runDate: c.runDate, done, tries: r.failed ? tries : tries - 1, at: now(), note: `寄出 ${r.sent}、失敗 ${r.failed || 0}、尚餘 ${r.remain}` } });
+  return { action: done ? "sent" : "partial", runDate: c.runDate, result: r };
+}
+
 /* ---------------------------------------------------------------------
    交易性信件：確認信／歡迎信佇列
    --------------------------------------------------------------------- */
