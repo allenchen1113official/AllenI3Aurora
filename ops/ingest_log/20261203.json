@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-03",
+  "posts": [
+    {
+      "id": "cs_stock-3661_20261203",
+      "topic": "stock-3661",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_stock-3661_20261203",
+      "topic": "stock-3661",
+      "date": "20261203",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-03T01:31:52+08:00",
+      "title": "世芯-KY 3661 交易診斷 2026/12/03",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-02T17:39:00.975Z"
+}
