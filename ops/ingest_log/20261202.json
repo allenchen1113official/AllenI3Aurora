@@ -182,6 +182,26 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261202_20261202",
+      "topic": "pn-caijing-20261202",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-dcf-20261130_20261202",
       "topic": "pn-dcf-20261130",
       "queueState": "done",
@@ -388,6 +408,20 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261202_20261202",
+      "topic": "pn-caijing-20261202",
+      "date": "20261202",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-02T20:51:02+08:00",
+      "title": "輝達護城河被鑿開的3個原因：Anthropic崛起，台股供應鏈怎麼看？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-dcf-20261130_20261202",
       "topic": "pn-dcf-20261130",
       "date": "20261202",
@@ -514,5 +548,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T12:03:49.127Z"
+  "generatedAt": "2026-12-02T12:54:24.146Z"
 }
