@@ -104,20 +104,20 @@
     {
       "id": "cs_dailypick_20261202",
       "topic": "dailypick",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122113694043524851",
         "error": null
       },
       "ig": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dgcs-ouoEJS/",
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgctAduoLIN",
         "error": null
       }
     },
@@ -144,20 +144,20 @@
     {
       "id": "cs_pn-ailanren-20261202_20261202",
       "topic": "pn-ailanren-20261202",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113696605524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgctYRAIOFl/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgctYu_oLAa",
         "error": null
       }
     },
@@ -184,20 +184,20 @@
     {
       "id": "cs_pn-caijing-20261202_20261202",
       "topic": "pn-caijing-20261202",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113696713524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DgctZ5noLgy/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DgctaTzoGCq",
         "error": null
       }
     },
@@ -224,20 +224,20 @@
     {
       "id": "cs_pn-gooaye-20261202_20261202",
       "topic": "pn-gooaye-20261202",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113697127524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dgcts2EIA3K/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/Dgcttq1IMy_",
         "error": null
       }
     },
@@ -264,19 +264,19 @@
     {
       "id": "cs_pn-yutinghao-20261202_20261202",
       "topic": "pn-yutinghao-20261202",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113697607524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -304,19 +304,19 @@
     {
       "id": "cs_pn-zhaohua-20261202_20261202",
       "topic": "pn-zhaohua-20261202",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113697739524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -548,5 +548,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T13:54:03.478Z"
+  "generatedAt": "2026-12-02T14:02:56.995Z"
 }
