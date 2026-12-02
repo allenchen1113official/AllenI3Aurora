@@ -1,14 +1,22 @@
 /* =====================================================================
    艾倫極光日報 — 每日 08:00 定時更新腳本（伺服器端，由 GitHub Actions 執行）。
 
-   讀取 Google Drive 當日（台北時區）newsletter/day/YYYYMMDD 資料夾內的
-   「艾倫極光日報_YYYYMMDD_無樣式版」Google 文件（無樣式版格式穩定、便於解析），
-   以 text/markdown 匯出後解析成七大主題的一頁式內容，寫入同源 data/daily.json：
+   讀取 Google Drive 當日（台北時區）newsletter/day/YYYYMMDD 資料夾內的日報原文，
+   解析成七大主題的一頁式內容，寫入同源 data/daily.json。來源優先序（2026-12-02）：
+     1. 「艾倫極光日報_YYYYMMDD.md」（日報排程的主要成品；parseDailyMd）
+     2. Google 文件「…_無樣式版」或「艾倫極光日報_YYYYMMDD」（匯出 text/markdown；parseDailyMarkdown）
+   Drive 上同一天可能有兩個同名日期資料夾（桌面版同步建一個放 md／pdf、連接器另建
+   一個放 Google 文件），所以**同名資料夾全部都要讀**，不能只取第一個。
+   產出：
      - sections：主題區塊（標題＋條列內容，每則附原始來源連結）
      - focusNote：今日重點
      - summary／hashtags：社群分享摘要與關鍵字（daily.html 顯示）
-   並將前一日的 data/daily.json 狀態移入 data/daily-archive.json（歷期彙整），
-   同時同步首頁「今日關注動態」focus.json 的日報卡片摘要。
+   當日日報一讀到就寫入 data/daily-archive.json（歷期彙整「日報」分頁當天即出現，
+   不必等隔日換日；同一天重跑以 no 覆寫），同時同步首頁「今日關注動態」focus.json
+   的日報卡片摘要。
+
+   補登歷期：node scripts/update-daily.mjs --backfill 14（或環境變數 BACKFILL_DAYS）
+   依 Drive 原文重建最近 N 天的歷期彙整卡片（不動 data/daily.json 的日期）。
 
    授權：需以 Google 服務帳戶（Service Account）唯讀存取 AllenI3Aurora 資料夾，
    金鑰（JSON 全文）由 GitHub Actions Secrets 提供：GDRIVE_SERVICE_ACCOUNT。
@@ -131,6 +139,93 @@ export function parseDailyMarkdown(md) {
   return { ymd, sections, focusNote: focusNote.trim() };
 }
 
+/* 主題標題 → 短標籤（daily.html 的主題導覽與區塊標籤用）。 */
+const TITLE_TAG = [
+  [/農業/, "農業"], [/家庭|IoT/i, "家庭"], [/無人機|UAV/i, "無人機"], [/冰島/, "冰島"], [/旅行/, "旅行"],
+  [/攝影/, "攝影"], [/薩克斯風/, "薩克斯風"], [/樂器/, "樂器"], [/音樂/, "音樂"], [/網球/, "網球"], [/AI|人工智慧/i, "AI"],
+];
+export function tagForTitle(title) {
+  const hit = TITLE_TAG.find(([re]) => re.test(title));
+  return hit ? hit[1] : String(title || "").replace(/\s*[\/·].*$/, "").slice(0, 4);
+}
+
+/* ---------- 解析「艾倫極光日報_YYYYMMDD.md」（純函式，供測試重用） ----------
+   md 版格式：
+     # 艾倫極光日報 ALLEN I³ AURORA
+     **2026-12-02**
+     ## 🌾 智慧農業
+     ### <標題>
+     <內文>
+     [來源：來源名](https://…)
+     …
+     ## 📌 今日重點
+     > <今日重點內文>
+   每則存成「標題：內文」，與 Google 文件版的「引言：內文」同形。 */
+export function parseDailyMd(md) {
+  const unesc = (s) => String(s).replace(/\\([\\`*_{}[\]()#+\-.!>~|])/g, "$1");
+  const lines = String(md).split(/\r?\n/).map((s) => unesc(s).trim()).filter(Boolean);
+  const srcRe = /^\[來源[:：]\s*(.+?)\]\((https?:\/\/[^)\s]+)\)$/;
+  let ymd = null;
+  const sections = [];
+  let focusNote = "";
+  const footRe = /(ALLEN\s*I|每日自動整理|點擊來源名稱|洞察世界)/i;
+  let cur = null, inFocus = false, focusQuoted = false, head = "", body = "";
+  const reset = () => { head = ""; body = ""; };
+
+  for (const ln of lines) {
+    if (!ymd && !sections.length && !inFocus) { // 日期只認第一個主題之前的那一行
+      const m = ln.match(/(\d{4})[-\/.年]\s*(\d{1,2})[-\/.月]\s*(\d{1,2})/);
+      if (m) { ymd = m[1] + String(m[2]).padStart(2, "0") + String(m[3]).padStart(2, "0"); if (!/^#/.test(ln)) continue; }
+    }
+    if (/^#\s/.test(ln)) continue; // 文件大標
+    if (/^##\s/.test(ln)) {
+      const title = cleanTitle(ln.replace(/^##\s*/, ""));
+      reset();
+      if (/今日重點/.test(title)) { inFocus = true; cur = null; }
+      else { inFocus = false; cur = { tag: tagForTitle(title), title, items: [] }; sections.push(cur); }
+      continue;
+    }
+    if (/^###\s/.test(ln)) { reset(); head = stripMd(ln.replace(/^###\s*/, "")); continue; }
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(ln)) { inFocus = false; cur = null; reset(); continue; } // 分隔線之後為頁尾
+    const s = ln.match(srcRe);
+    if (s) {
+      if (cur && (head || body)) cur.items.push({ text: head && body ? `${head}：${body}` : (head || body), sourceName: stripMd(s[1]), source: s[2] });
+      reset();
+      continue;
+    }
+    const quoted = /^>/.test(ln);
+    const text = stripMd(ln.replace(/^>\s*/, ""));
+    if (!text) continue;
+    if (inFocus) {
+      // 今日重點以引言（>）為準；引言之後的一般行是頁尾說明，不收。
+      if (quoted) { focusNote += text; focusQuoted = true; }
+      else if (!focusQuoted && !footRe.test(text)) focusNote += text;
+    } else if (cur) body += text;
+  }
+  return { ymd, sections: sections.filter((x) => x.items.length), focusNote: focusNote.trim() };
+}
+
+/* 依內容判斷格式：有「## 」主題標題者為 md 版，否則為 Google 文件無樣式版。 */
+export function parseDaily(md) {
+  const text = String(md || "");
+  return /^\\?#\\?#\s+\S/m.test(text) ? parseDailyMd(text) : parseDailyMarkdown(text);
+}
+
+/* ---------- 由檔案清單挑出當日日報原文（純函式，供測試重用） ----------
+   files：同一天所有同名日期資料夾內的檔案合併清單 [{id,name,mimeType,webViewLink}]。
+   回傳 { kind:"md"|"doc", file, styled }；styled＝完整原文連結用的 Google 文件（沒有則為 null）。 */
+const DOC_MIME = "application/vnd.google-apps.document";
+export function pickDailySource(files, ymd) {
+  const list = Array.isArray(files) ? files : [];
+  const docs = list.filter((f) => f.mimeType === DOC_MIME);
+  const styled = docs.find((f) => f.name === "艾倫極光日報_" + ymd) || null;
+  const md = list.find((f) => f.name === `艾倫極光日報_${ymd}.md`)
+    || list.find((f) => /^艾倫極光日報[^/]*\.md$/i.test(f.name) && f.mimeType !== DOC_MIME);
+  if (md) return { kind: "md", file: md, styled };
+  const doc = docs.find((f) => /無樣式版/.test(f.name)) || styled || docs.find((f) => /艾倫極光日報/.test(f.name));
+  return doc ? { kind: "doc", file: doc, styled } : null;
+}
+
 /* ---------- 由解析結果組出 data/daily.json 物件（純函式，供測試重用） ---------- */
 export function buildDailyJson(parsed, ymd, opts = {}) {
   const date = ymdDisplay(ymd);
@@ -167,25 +262,47 @@ export function buildDailyJson(parsed, ymd, opts = {}) {
   };
 }
 
-/* ---------- 前一日移入歷期彙整（以 no 去重） ---------- */
+/* ---------- 歷期彙整卡片（純函式，供測試重用） ---------- */
+export function archiveEntry(d) {
+  const headline = String(d.summary || "").replace(/^【[^】]*】/, "")
+    .replace(/^\s*艾倫極光日報[｜|]\s*[\d.]+\s*/, "").replace(/。.*$/, "").trim();
+  return {
+    no: "daily-" + String(d.date).replace(/\D/g, ""), kind: "日報", date: d.date, tone: "illumination",
+    title: `艾倫極光日報｜${d.date}`, subtitle: headline || (d.subtitle || ""),
+    cover: (d.cover && d.cover.drive) || (SITE_URL + "assets/rabbit-reading.jpeg"),
+    author: "Allen Chen 主編", readMinutes: 3, items: (d.sections && d.sections.length) || 4,
+    summary: d.summary || "",
+    link: d.source || (SITE_URL + "daily.html"),
+  };
+}
+/* 以 no 新增或覆寫一筆，並維持日期新到舊。回傳 { list, changed }。 */
+export function upsertArchive(arch, entry) {
+  const list = (Array.isArray(arch) ? arch : []).slice();
+  const i = list.findIndex((x) => String(x.no) === String(entry.no));
+  if (i >= 0 && JSON.stringify(list[i]) === JSON.stringify(entry)) return { list, changed: false };
+  if (i >= 0) list[i] = entry; else list.push(entry);
+  const num = (x) => Number(String(x.date || "").replace(/\D/g, "")) || 0;
+  list.sort((a, b) => num(b) - num(a));
+  return { list, changed: true };
+}
+function readArchive() {
+  try { const a = JSON.parse(readFileSync(ARCHIVE, "utf8")); return Array.isArray(a) ? a : []; } catch { return []; }
+}
+/* 把一期日報寫入歷期彙整（當日也寫，歷期彙整當天就看得到）。 */
+export function archiveDaily(daily) {
+  if (!daily || !daily.date) return false;
+  const { list, changed } = upsertArchive(readArchive(), archiveEntry(daily));
+  if (changed) writeFileSync(ARCHIVE, JSON.stringify(list, null, 2) + "\n");
+  return changed;
+}
+
+/* ---------- 前一日移入歷期彙整（以 no 去重；已存在者不覆寫） ---------- */
 export function rollArchive(prev) {
   if (!prev || !prev.date) return false;
-  let arch = [];
-  try { arch = JSON.parse(readFileSync(ARCHIVE, "utf8")); } catch { arch = []; }
-  if (!Array.isArray(arch)) arch = [];
-  const no = "daily-" + String(prev.date).replace(/\D/g, "");
-  if (arch.some((x) => String(x.no) === no)) return false;
-  const headline = String(prev.summary || "").replace(/^【[^】]*】/, "")
-    .replace(/^\s*艾倫極光日報[｜|]\s*[\d.]+\s*/, "").replace(/。.*$/, "").trim();
-  arch.unshift({
-    no, kind: "日報", date: prev.date, tone: "illumination",
-    title: `艾倫極光日報｜${prev.date}`, subtitle: headline || (prev.subtitle || ""),
-    cover: (prev.cover && prev.cover.drive) || (SITE_URL + "assets/rabbit-reading.jpeg"),
-    author: "Allen Chen 主編", readMinutes: 3, items: (prev.sections && prev.sections.length) || 4,
-    summary: prev.summary || "",
-    link: prev.source || (SITE_URL + "daily.html"),
-  });
-  writeFileSync(ARCHIVE, JSON.stringify(arch, null, 2) + "\n");
+  const arch = readArchive();
+  const entry = archiveEntry(prev);
+  if (arch.some((x) => String(x.no) === entry.no)) return false;
+  writeFileSync(ARCHIVE, JSON.stringify(upsertArchive(arch, entry).list, null, 2) + "\n");
   return true;
 }
 
@@ -246,41 +363,65 @@ async function main() {
   for (const seg of ["newsletter", "day"]) { dayParent = dayParent && (await childFolder(seg, dayParent)); }
   if (!dayParent) keep("找不到 newsletter/day 資料夾");
 
-  // 當日資料夾，否則取最近一個 YYYYMMDD。
-  const today = taipeiYmd();
-  let dateId = await childFolder(today, dayParent);
-  let ymd = today;
-  if (!dateId) {
-    const dates = (await list(`'${dayParent}' in parents and mimeType='application/vnd.google-apps.folder'`, "id,name"))
-      .filter((f) => /^\d{8}$/.test(f.name)).sort((a, b) => (a.name < b.name ? 1 : -1));
-    if (!dates.length) keep("newsletter/day 下無日期資料夾");
-    dateId = dates[0].id; ymd = dates[0].name;
+  // 同名資料夾全部都要（Drive 上同一天可能有兩個同名日期資料夾）。
+  const childFolders = async (name, parentId) =>
+    (await list(`name='${name.replace(/'/g, "\\'")}' and '${parentId}' in parents and mimeType='application/vnd.google-apps.folder'`, "id,name")).map((f) => f.id);
+  const filesOf = async (ymd) => {
+    const out = [];
+    for (const id of await childFolders(ymd, dayParent)) out.push(...await list(`'${id}' in parents`, "id,name,mimeType,webViewLink"));
+    return out;
+  };
+  const downloadText = async (fileId) => {
+    const res = await drive.files.get({ fileId, alt: "media", supportsAllDrives: true }, { responseType: "text" });
+    return typeof res.data === "string" ? res.data : String(res.data || "");
+  };
+  /* 讀某一天的日報 → data/daily.json 形狀的物件；讀不到或解析不出來回傳 { error }。 */
+  const loadDay = async (ymd) => {
+    const src = pickDailySource(await filesOf(ymd), ymd);
+    if (!src) return { error: `newsletter/day/${ymd} 內找不到艾倫極光日報（md 或 Google 文件）` };
+    let text;
+    try { text = src.kind === "md" ? await downloadText(src.file.id) : await exportDoc(src.file.id); }
+    catch (e) { return { error: `讀取 ${ymd} 日報原文失敗：` + e.message }; }
+    const parsed = parseDaily(text);
+    if (!parsed.sections.length) return { error: `解析 ${ymd} 日報內容失敗（無主題區塊）` };
+    const link = (src.styled && src.styled.webViewLink) || src.file.webViewLink || "";
+    // 日期一律以資料夾（台北日）為準；內文日期只在資料夾讀不到時才用。
+    return { daily: buildDailyJson(parsed, ymd, { source: link }), kind: src.kind };
+  };
+
+  // ---- 補登歷期：只重建歷期彙整卡片，不動 data/daily.json ----
+  const backfill = Number(process.env.BACKFILL_DAYS || (process.argv.includes("--backfill") ? process.argv[process.argv.indexOf("--backfill") + 1] : 0)) || 0;
+  if (backfill > 0) {
+    let n = 0;
+    for (let i = Math.min(backfill, 60); i >= 1; i--) {
+      const ymd = taipeiYmd(new Date(Date.now() - i * 86400000));
+      const r = await loadDay(ymd);
+      if (r.error) { console.log("補登略過：" + r.error); continue; }
+      if (archiveDaily(r.daily)) { n++; console.log(`已補登歷期彙整：${r.daily.date}（${r.kind}）`); }
+    }
+    console.log(`補登完成：更新 ${n} 筆。`);
   }
 
-  const files = await list(`'${dateId}' in parents and mimeType='application/vnd.google-apps.document'`, "id,name,webViewLink");
-  // 優先「無樣式版」（格式穩定），否則退回任一「艾倫極光日報_YYYYMMDD」文件。
-  const pick = (re) => files.find((f) => re.test(f.name));
-  const doc = pick(/無樣式版/) || pick(new RegExp("艾倫極光日報_" + ymd)) || pick(/艾倫極光日報/);
-  if (!doc) keep(`newsletter/day/${ymd} 內找不到艾倫極光日報文件`);
+  // ---- 當日 ----
+  const today = taipeiYmd();
+  const r = await loadDay(today);
+  if (r.error) keep(r.error);
+  const daily = r.daily;
 
-  let md;
-  try { md = await exportDoc(doc.id); } catch (e) { keep("匯出日報文件失敗：" + e.message); }
-
-  const parsed = parseDailyMarkdown(md);
-  if (!parsed.sections.length) keep("解析日報內容失敗（無主題區塊）");
-  const useYmd = parsed.ymd || ymd;
-  // 完整原文連結：優先「有樣式」的成品文件，否則用當前文件。
-  const styled = pick(new RegExp("艾倫極光日報_" + useYmd + "$")) || doc;
-  const daily = buildDailyJson(parsed, useYmd, { source: styled.webViewLink || doc.webViewLink || "" });
-
-  // 若日期改變，前一日移入歷期彙整。
   let prev = null;
   try { prev = JSON.parse(readFileSync(DAILY, "utf8")); } catch { prev = null; }
+  // 前一日若還沒進歷期彙整（例如當天沒讀到原文）才補一筆；已存在者不覆寫。
   if (prev && prev.date && prev.date !== daily.date) { if (rollArchive(prev)) console.log("已將前一日移入 data/daily-archive.json：", prev.date); }
 
-  writeFileSync(DAILY, JSON.stringify(daily, null, 2) + "\n");
-  console.log(`已更新 ${DAILY}（${daily.date}，${daily.sections.length} 個主題區塊）`);
-  if (patchFocus(daily)) console.log("已同步 focus.json 日報卡片");
+  // 內容沒變就不重寫（避免只有 updatedAt 不同的空提交）。
+  const same = (a, b) => JSON.stringify(Object.assign({}, a, { updatedAt: "" })) === JSON.stringify(Object.assign({}, b, { updatedAt: "" }));
+  if (prev && same(prev, daily)) console.log(`${DAILY} 已是 ${daily.date} 最新內容，不重寫。`);
+  else {
+    writeFileSync(DAILY, JSON.stringify(daily, null, 2) + "\n");
+    console.log(`已更新 ${DAILY}（${daily.date}，${daily.sections.length} 個主題區塊，來源 ${r.kind}）`);
+    if (patchFocus(daily)) console.log("已同步 focus.json 日報卡片");
+  }
+  if (archiveDaily(daily)) console.log("已將當日日報寫入歷期彙整：", daily.date);
 }
 
 // 僅在直接執行時跑主流程；被 import（測試）時只匯出純函式。

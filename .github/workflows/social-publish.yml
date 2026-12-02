@@ -12,6 +12,8 @@ name: 社群自動發文（Facebook／Instagram／Threads／YouTube／Podcast）
 #     Repo Variable DIGEST_AUTO=off 可停用。失敗不影響發文。見 docs/SUBSCRIBER_SOP.md 第四節。
 #   - 每 2 分鐘處理一次訂閱確認信／歡迎信佇列（scripts/mail/send-transactional.mjs，2026-12-02）：讀者訂閱後
 #     2～3 分鐘內收到確認信（原本只靠 subscriber-mail.yml 的 cron，實測 3～8 小時才觸發一次）。失敗不影響發文。
+#   - 約每 10 分鐘檢查一次艾倫極光日報是否已上網站（daily_sync，2026-12-02）：台北 07:10 起，main 的
+#     data/daily-archive.json 沒有當日日報就觸發 daily-update.yml（cron 00:00 UTC 實測延後 6～15 小時）。
 #   - 每 2 分鐘檢查一次「週報 · 艾倫極光週報」自動寄送（scripts/mail/weekly-auto.mjs，2026-12-02）：最新一期出刊 3 天內、
 #     PilotOne 那筆週報貼文已發布才寄給訂週報的讀者，每期一次。Repo Variable WEEKLY_AUTO=off 可停用。
 #   - 跑滿約 5.5 小時後以 workflow_dispatch 自我接力（GITHUB_TOKEN 觸發 workflow_dispatch 是 GitHub 允許的例外），
@@ -225,6 +227,24 @@ jobs:
             node scripts/mail/weekly-auto.mjs || echo "::warning::艾倫極光週報自動寄送失敗（$(tpe)），下一輪再試"
           }
 
+          # 艾倫極光日報上網站：GitHub cron 延後 6～15 小時，改由這裡補位。台北 07:10 起，
+          # main 的 data/daily-archive.json 還沒有當日日報（daily-<YYYYMMDD>）就觸發 daily-update.yml
+          # （讀 Drive 當日日報 → data/daily.json＋歷期彙整「日報」分頁）。約每 10 分鐘查一次，
+          # 觸發後 20 分鐘內不再觸發；Drive 還沒有當日日報時 daily-update 會維持原狀，之後再試。
+          daily_skip=0
+          daily_sync() {
+            [[ "$SOCIAL_DRY_RUN" == "1" ]] && return 0
+            if (( daily_skip > 0 )); then daily_skip=$((daily_skip-1)); return 0; fi
+            daily_skip=4
+            (( 10#$(TZ=Asia/Taipei date +%H%M) >= 710 )) || return 0
+            local today; today=$(TZ=Asia/Taipei date +%Y%m%d)
+            local arch; arch=$(gh api "repos/$GITHUB_REPOSITORY/contents/data/daily-archive.json?ref=main" -H "Accept: application/vnd.github.raw" 2>/dev/null) || return 0
+            grep -q "\"daily-$today\"" <<<"$arch" && return 0
+            if gh workflow run daily-update.yml --ref main -R "$GITHUB_REPOSITORY"; then
+              echo "歷期彙整尚無 $today 日報（$(tpe)）→ 已觸發 daily-update.yml"; daily_skip=9
+            else echo "::warning::觸發 daily-update.yml 失敗（$(tpe)），下一輪再試"; fi
+          }
+
           publish_fail=0
           publish_once() {
             if node scripts/social/publish-social-posts.mjs; then publish_fail=0
@@ -249,6 +269,7 @@ jobs:
             echo "::group::發文 $(tpe)"; publish_once; echo "::endgroup::"
             echo "::group::轉錄進度 $(tpe)"; progress_once; echo "::endgroup::"
             submail_once
+            daily_sync
             digest_once
             weekly_mail_once
             (( $(date +%s) - start >= LOOP_SECONDS )) && break
