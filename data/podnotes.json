@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02T11:08:36+00:00",
+ "updatedAt": "2026-12-02T12:51:02+00:00",
  "items": [
   {
    "id": "zhaohua-20261202",
@@ -214,6 +214,60 @@
    "cards": {
     "fb": "assets/podnotes/gooaye-20261202_FB.png",
     "ig": "assets/podnotes/gooaye-20261202_IG.png"
+   },
+   "added": "20261202"
+  },
+  {
+   "id": "caijing-20261202",
+   "code": "caijing",
+   "show": "財經一路發",
+   "title": "輝達逐步沉淪！ Anthropic 旭日東昇？ 2026.12.02",
+   "url": "https://open.firstory.fm/story/cmx610414036l01z42qoy05zr",
+   "published": "2026-12-02",
+   "date": "2026.12.02",
+   "duration": "41 分",
+   "category": "理財",
+   "headline": "輝達護城河被鑿開的3個原因：Anthropic崛起，台股供應鏈怎麼看？",
+   "language": "zh",
+   "summary": [
+    "阿文師認為輝達短期受電力審批、出口限制與 CUDA 護城河鬆動三面夾擊",
+    "Anthropic 年化營收暴增、手握大量現金，被視為這輪 AI 版圖的新主角",
+    "ASIC、散熱、銅箔基板與機器人，被來賓點名為受惠族群",
+    "來賓強調輝達走弱不等於整個 AI 走弱，資金會轉向其他 AI 供應鏈",
+    "市場震盪放大，來賓認為 3 萬 5 千點是低點，但追高風險仍大"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "台股大震盪",
+      "note": "櫃買振幅近 7%，加權盤中高低差近 1800 點；追高風險大，盤勢尚未穩定"
+     },
+     {
+      "cue": "輝達三重壓力",
+      "note": "資料中心審批與電價民怨、東南亞與中國出口受限、CUDA 護城河被攻破"
+     },
+     {
+      "cue": "算力價差",
+      "note": "輝達 GPU 約 5～6 萬美元，AMD 約 3 萬，Google、亞馬遜自家晶片約 1 萬"
+     },
+     {
+      "cue": "Anthropic 崛起",
+      "note": "年化營收大增、現金約 2500 億美元，目標投入約 9000 億美元建設 AI 基礎設施"
+     },
+     {
+      "cue": "受惠族群",
+      "note": "ASIC 訂單、客製化散熱、較高階銅箔基板，以及機器人概念"
+     },
+     {
+      "cue": "OpenAI 與軟銀",
+      "note": "OpenAI 籌資縮水，軟銀重押 OpenAI、股價重挫、CDS 飆升，來賓認為不至於出事"
+     }
+    ],
+    "summary": "輝達護城河鬆動、Anthropic 竄起，AI 供應鏈資金流向正在重排。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/caijing-20261202_FB.png",
+    "ig": "assets/podnotes/caijing-20261202_IG.png"
    },
    "added": "20261202"
   },
