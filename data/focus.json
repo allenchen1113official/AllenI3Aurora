@@ -45,7 +45,7 @@
       "tone": "illumination",
       "title": "艾倫極光日報",
       "desc": "智慧農業・智慧家庭・無人機系統",
-      "summary": "【日報】艾倫極光日報｜2026.12.03 科技、旅行、攝影與音樂的每日精選速報，用三分鐘掌握今天最值得知道的動態。洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+      "summary": "【日報】艾倫極光日報｜2026.12.03 Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現。無人機物流與公共安全同步加速：Amazon 每日 6,000 趟配送、Tucson 啟動 DFR 試辦；… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
       "meta": "2026.12.03 · 每日速報",
       "icon": "paper",
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/daily.html"
@@ -62,5 +62,5 @@
     }
   ],
   "asOf": "2026.12.03",
-  "updatedAt": "2026-12-02T20:35:01.595Z"
+  "updatedAt": "2026-12-02T23:18:52.873Z"
 }

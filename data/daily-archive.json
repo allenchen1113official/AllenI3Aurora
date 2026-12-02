@@ -1,5 +1,19 @@
 [
   {
+    "no": "daily-20261203",
+    "kind": "日報",
+    "date": "2026.12.03",
+    "tone": "illumination",
+    "title": "艾倫極光日報｜2026.12.03",
+    "subtitle": "Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現",
+    "cover": "https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg",
+    "author": "Allen Chen 主編",
+    "readMinutes": 3,
+    "items": 7,
+    "summary": "【日報】艾倫極光日報｜2026.12.03 Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現。無人機物流與公共安全同步加速：Amazon 每日 6,000 趟配送、Tucson 啟動 DFR 試辦；… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+    "link": "https://docs.google.com/document/d/1wdS1wo6BwEvAmotKY3bwgXbpJzBKKtfewKBJmD1qPhc/edit?usp=drivesdk"
+  },
+  {
     "no": "daily-20261202",
     "kind": "日報",
     "date": "2026.12.02",
