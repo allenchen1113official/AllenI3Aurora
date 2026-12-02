@@ -12,7 +12,7 @@
 ```
 訪客填 Email ─▶ aurora_subscribers/{token}  status=pending, mailState=need_confirm
                      │
-   subscriber-mail.yml（每 10 分鐘）掃佇列 ─▶ 寄確認信
+   social-publish.yml 常駐輪詢（每 2 分鐘；subscriber-mail.yml 的 cron 為保險）掃佇列 ─▶ 寄確認信
                      │
    讀者點 confirm.html?t={token} ─▶ status=confirmed, mailState=need_welcome ─▶ 下一輪寄歡迎信
                      │
@@ -110,7 +110,7 @@ Repo → Settings → Secrets and variables → Actions：
 | Secret | 值 | 必要 |
 |---|---|---|
 | `SMTP_HOST` | `smtp.gmail.com`（B：`smtp-relay.brevo.com`） | ✅ |
-| `SMTP_PORT` | `587` | |
+| `SMTP_PORT` | `587` | 只能是 `587`（STARTTLS）或 `465`（SSL）；填錯會連線逾時 |
 | `SMTP_USER` | `allenchen1113.official@gmail.com`（B：Brevo 登入帳號） | ✅ |
 | `SMTP_PASS` | 16 碼 App Password（B：Brevo SMTP key） | ✅ |
 | `MAIL_FROM` | `艾倫報報 <allenchen1113.official@gmail.com>` | ✅ |
@@ -169,6 +169,22 @@ Repo → Settings → Secrets and variables → Actions：
 - **讀者弄丟所有信**：請他在首頁重新訂閱一次，worker 會偵測到同 Email 已確認、改寄「已在名單」通知附管理連結。
 
 ---
+
+### 寄不出去時（Connection timeout／登入被拒，2026-12-02）
+
+實例：12/2 設好 Secrets 後所有確認信都「Connection timeout」，原因是 `SMTP_PORT` 填了 Gmail 沒開的埠。
+
+1. Actions →「寄送訂閱信件（確認信／歡迎信）」→ Run workflow → 勾 **diagnose**：只做連線診斷（`scripts/mail/smtp-check.mjs`），不寄信。日誌依序列出 Secrets 格式、DNS、各埠能否連線、登入是否成功。
+2. 對照處理：
+
+| 診斷結果 | 處理 |
+|---|---|
+| 「目前設定」的埠逾時、STARTTLS／SSL 可連線 | `SMTP_PORT` 改 `587`（或 `465`）。程式會自動改用可連上的埠先寄，但每次要多等一次逾時 |
+| 登入驗證失敗（EAUTH） | Gmail 重新產生應用程式密碼（16 碼）；`SMTP_USER` 填完整 Email |
+| 主機名稱解析失敗 | `SMTP_HOST` 打錯（Gmail：`smtp.gmail.com`） |
+
+- 寄信主機層級的失敗（連不上、逾時、登入被拒）**不算收件人的失敗**：信留在佇列、不累計重試次數，該次執行顯示紅燈（排程監控會開 Issue）。修好後下一輪自動寄出；先前因此被標「寄送失敗」的紀錄也會自動重新排入。
+- 收件人層級的失敗（信箱不存在等）仍是累計 3 次後標「寄送失敗」。
 
 ### 同 Email 防呆（一個 Email 只有一筆生效，2026-12-02）
 

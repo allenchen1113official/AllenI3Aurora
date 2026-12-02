@@ -10,6 +10,8 @@ name: 社群自動發文（Facebook／Instagram／Threads／YouTube／Podcast）
 #   - 每 2 分鐘檢查一次「日報 · 今日關注動態」自動寄送（scripts/mail/digest-auto.mjs，2026-12-01）：台北 08:20
 #     （平日等當天盤前速報上線，最晚 08:50）與 21:15 各寄一輪，每位讀者只收自己勾選的主題；不在時段內立即結束。
 #     Repo Variable DIGEST_AUTO=off 可停用。失敗不影響發文。見 docs/SUBSCRIBER_SOP.md 第四節。
+#   - 每 2 分鐘處理一次訂閱確認信／歡迎信佇列（scripts/mail/send-transactional.mjs，2026-12-02）：讀者訂閱後
+#     2～3 分鐘內收到確認信（原本只靠 subscriber-mail.yml 的 cron，實測 3～8 小時才觸發一次）。失敗不影響發文。
 #   - 跑滿約 5.5 小時後以 workflow_dispatch 自我接力（GITHUB_TOKEN 觸發 workflow_dispatch 是 GitHub 允許的例外），
 #     concurrency 讓新的一輪排隊到這一輪結束後立即接手，全天不中斷；下列 cron 與監控代理補跑只是保險。
 #   - push 觸發與 dry_run 只跑單輪（不常駐）。
@@ -202,6 +204,19 @@ jobs:
             node scripts/mail/digest-auto.mjs || echo "::warning::今日關注動態自動寄送失敗（$(tpe)），下一輪再試"
           }
 
+          # 訂閱確認信／歡迎信佇列（與 subscriber-mail.yml 同一支程式；佇列空時只做 3 次小查詢）。
+          # dry_run／push 單輪模式不寄信。
+          # 寄信主機有問題時約 10 分鐘後才再試，避免每輪都卡在連線逾時、拖慢發文。
+          submail_skip=0
+          submail_once() {
+            [[ "$SOCIAL_DRY_RUN" == "1" ]] && return 0
+            if (( submail_skip > 0 )); then submail_skip=$((submail_skip-1)); return 0; fi
+            if ! node scripts/mail/send-transactional.mjs; then
+              submail_skip=4
+              echo "::warning::訂閱確認信／歡迎信寄送失敗（$(tpe)），約 10 分鐘後再試"
+            fi
+          }
+
           publish_fail=0
           publish_once() {
             if node scripts/social/publish-social-posts.mjs; then publish_fail=0
@@ -211,7 +226,7 @@ jobs:
 
           if [[ "$SOCIAL_LOOP" != "1" ]]; then
             echo "單輪模式（$(tpe)）"
-            ingest_once; publish_once; feed_once force; progress_once; digest_once
+            ingest_once; publish_once; feed_once force; progress_once; submail_once; digest_once
             exit $(( publish_fail > 0 ? 1 : 0 ))
           fi
 
@@ -225,6 +240,7 @@ jobs:
             fi
             echo "::group::發文 $(tpe)"; publish_once; echo "::endgroup::"
             echo "::group::轉錄進度 $(tpe)"; progress_once; echo "::endgroup::"
+            submail_once
             digest_once
             (( $(date +%s) - start >= LOOP_SECONDS )) && break
             sleep "$PUBLISH_EVERY"

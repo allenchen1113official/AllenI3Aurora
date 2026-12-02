@@ -13,9 +13,11 @@
      MAIL_REPLY_TO             選填，預設同 MAIL_FROM
      MAIL_DRY_RUN=1            只列出不寄送
    缺設定時以 ::warning 略過本輪，不讓排程變紅燈（比照 social）。
+   寄信主機連不上／登入被拒（設定有誤）則以 ::error 結束並回傳非 0：信留在佇列、不扣收件人重試次數。
+   social-publish.yml 常駐輪詢也會每 2 分鐘呼叫本程式（GitHub cron 實測數小時才觸發一次）。
    ===================================================================== */
 import { migrateLegacy, runTransactional, dedupeConfirmed, DEDUPE_INTERVAL_MS, maskedLog, maskEmails } from "./core.mjs";
-import { env, createFirestoreStore, createSmtpMailer } from "./adapters.mjs";
+import { env, createFirestoreStore, createSmtpMailer, smtpProblems } from "./adapters.mjs";
 
 async function main() {
   const dryRun = process.env.MAIL_DRY_RUN === "1";
@@ -23,6 +25,8 @@ async function main() {
   if (!sa) { console.log("::warning::未設定 FIREBASE_SERVICE_ACCOUNT，略過本輪。見 docs/SUBSCRIBER_SOP.md。"); return; }
   const missing = ["SMTP_HOST", "SMTP_USER", "SMTP_PASS", "MAIL_FROM"].filter((k) => !env(k));
   if (missing.length && !dryRun) { console.log(`::warning::未設定寄信 Secrets（${missing.join(", ")}），略過本輪。見 docs/SUBSCRIBER_SOP.md。`); return; }
+
+  if (!dryRun) for (const p of smtpProblems()) console.log(`::warning::${p}`);
 
   const store = await createFirestoreStore(sa);
   const mailer = createSmtpMailer();
@@ -38,7 +42,7 @@ async function main() {
   }
 
   const r = await runTransactional({ store, mailer, dryRun, log: maskedLog(console.log)   /* 公開 repo：日誌不可出現讀者 Email */ });
-  console.log(`完成：寄出 ${r.sent}、略過 ${r.skipped}、失敗 ${r.failed}${dryRun ? "（dry-run）" : ""}`);
+  console.log(`完成：寄出 ${r.sent}、略過 ${r.skipped}、失敗 ${r.failed}${r.requeued ? `、重新排入 ${r.requeued}` : ""}${dryRun ? "（dry-run）" : ""}`);
   if (!dryRun) await store.setMeta({ lastRunAt: nowIso, lastRun: r, runner: `gha-${process.env.GITHUB_RUN_ID || "local"}` });
 
   // 同 Email 去重：整份訂閱中名單要讀一遍，所以一天只掃一次（寄送名單本身另有去重，不會因此寄兩份）
@@ -47,6 +51,13 @@ async function main() {
     const d = await dedupeConfirmed({ store, dryRun, log: maskedLog(console.log) });
     console.log(`同 Email 去重：訂閱中 ${d.scanned} 筆、標記重複 ${d.marked} 筆${dryRun ? "（dry-run）" : ""}`);
     if (!dryRun) await store.setMeta({ dedupeAt: nowIso, dedupe: d });
+  }
+
+  // 寄信主機連不上／登入被拒：信還留在佇列，但要讓這次執行顯示失敗（排程監控才會開 Issue 提醒），
+  // 不能像以前一樣「全部寄不出去卻是綠燈」。
+  if (r.transportError) {
+    console.log(`::error::寄信主機連線或登入失敗（${maskEmails(r.transportError)}），確認信／歡迎信仍在佇列。請手動執行本工作流程並勾選 diagnose 找原因，見 docs/SUBSCRIBER_SOP.md。`);
+    process.exitCode = 1;
   }
 }
 
