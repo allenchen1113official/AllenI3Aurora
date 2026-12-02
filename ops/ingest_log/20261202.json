@@ -104,19 +104,19 @@
     {
       "id": "cs_pn-lex-20261202_20261202",
       "topic": "pn-lex-20261202",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -242,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T01:12:37.251Z"
+  "generatedAt": "2026-12-02T02:09:56.381Z"
 }
