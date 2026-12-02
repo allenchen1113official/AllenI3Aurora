@@ -34,6 +34,12 @@ export const KIND_CADENCE = { "日報": "day", "週報": "week", "月報": "mont
 export const maskEmails = (s) => String(s).replace(/([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*@([A-Za-z0-9.-]+)/g, "$1***@$2");
 export const maskedLog = (log) => (...a) => log(...a.map((x) => (typeof x === "string" ? maskEmails(x) : x)));
 
+/* 寄信主機層級的失敗（連不上、逾時、登入被拒）：問題在我們的設定，不在收件人。
+   不計入該收件人的重試次數、不把人標成 failed，並中止本輪（否則每封都要空等逾時）。 */
+const TRANSPORT_CODES = new Set(["ETIMEDOUT", "ECONNECTION", "ECONNREFUSED", "ESOCKET", "EDNS", "ENOTFOUND", "EAUTH", "EHOSTUNREACH", "ENETUNREACH", "ETLS"]);
+export const TRANSPORT_ERR_RE = /Connection timeout|Greeting never received|Invalid login|getaddrinfo|ECONNREFUSED|Connection closed|Missing credentials|Username and Password not accepted/i;
+export const isTransportError = (e) => !!e && (TRANSPORT_CODES.has(e.code) || e.command === "CONN" || TRANSPORT_ERR_RE.test(String(e.message || e)));
+
 export const normalizeCadence = (c) => {
   const o = c || {};
   return { day: !!o.day, week: !!o.week, month: !!o.month };
@@ -136,7 +142,21 @@ export async function dedupeConfirmed({ store, now = () => new Date().toISOStrin
    交易性信件：確認信／歡迎信佇列
    --------------------------------------------------------------------- */
 export async function runTransactional({ store, mailer, now = () => new Date().toISOString(), nowMs = Date.now, dryRun = false, log = () => {} }) {
-  let sent = 0, skipped = 0, failed = 0;
+  let sent = 0, skipped = 0, failed = 0, requeued = 0;
+  let transportError = null;
+
+  /* 0. 復原：先前因「寄信主機連不上」被標成 failed 的紀錄（不是收件人的問題）重新排入佇列。
+        2026-12-02 之前這類失敗會累計 3 次後停手，SMTP 修好後也不會再寄。 */
+  if (!dryRun) {
+    for (const rec of await store.listByField("mailState", "failed")) {
+      if (!TRANSPORT_ERR_RE.test(String(rec.lastError || ""))) continue;
+      const back = rec.status === "pending" ? "need_confirm" : (rec.status === "confirmed" && !rec.welcomeSentAt) ? "need_welcome" : null;
+      if (!back) continue;
+      await store.update(rec.token, { mailState: back, retries: 0, lastError: "", updatedAt: now() });
+      requeued++;
+      log(`↻ ${rec.email}：先前因寄信主機連線失敗而停寄，重新排入佇列`);
+    }
+  }
 
   // unsubToken：一鍵退訂表頭要指向「生效中」的那筆；重複訂閱通知的收件紀錄本身
   // 即將標為 duplicate，若表頭指向它，讀者按退訂會打到一筆死紀錄、什麼都不會發生。
@@ -146,6 +166,14 @@ export async function runTransactional({ store, mailer, now = () => new Date().t
     await mailer.send({ to: rec.email, subject: mail.subject, html: mail.html, text: mail.text, headers });
   };
   const markFail = async (rec, e) => {
+    if (isTransportError(e)) {
+      // 主機層級失敗：保留在佇列、不扣收件人的重試次數，本輪中止
+      failed++;
+      transportError = String(e.message || e).slice(0, 200);
+      log(`✗ ${rec.email}：${e.message}（寄信主機問題，保留在佇列）`);
+      await store.update(rec.token, { lastError: transportError, updatedAt: now() });
+      return;
+    }
     const retries = Number(rec.retries || 0) + 1;
     failed++;
     log(`✗ ${rec.email}：${e.message}（第 ${retries} 次）`);
@@ -161,6 +189,7 @@ export async function runTransactional({ store, mailer, now = () => new Date().t
   // 依建立時間由舊到新處理：同一輪內同 Email 送出兩次時，先到的那筆成為「原本那一筆」
   const pending = (await store.listByField("mailState", "need_confirm")).sort(elderFirst).slice(0, BATCH);
   for (const rec of pending) {
+    if (transportError) break;
     try {
       if (rec.confirmSentAt && nowMs() - Date.parse(rec.confirmSentAt) < RESEND_COOLDOWN_MS) { skipped++; continue; }
       if (rec.status === "duplicate") { await store.update(rec.token, { mailState: "idle", updatedAt: now() }); skipped++; continue; }
@@ -196,8 +225,9 @@ export async function runTransactional({ store, mailer, now = () => new Date().t
   }
 
   /* 2. 歡迎信 */
-  const welcome = (await store.listByField("mailState", "need_welcome")).slice(0, BATCH);
+  const welcome = transportError ? [] : (await store.listByField("mailState", "need_welcome")).slice(0, BATCH);
   for (const rec of welcome) {
+    if (transportError) break;
     try {
       if (rec.status !== "confirmed") { await store.update(rec.token, { mailState: "idle" }); skipped++; continue; }
       // 確認當下同 email 已有另一筆訂閱中（例如舊的待確認連結、或管理者已手動加入）→ 這筆不生效
@@ -214,7 +244,10 @@ export async function runTransactional({ store, mailer, now = () => new Date().t
     } catch (e) { await markFail(rec, e); }
   }
 
-  return { sent, skipped, failed };
+  const out = { sent, skipped, failed };
+  if (requeued) out.requeued = requeued;
+  if (transportError) out.transportError = transportError;
+  return out;
 }
 
 /* ---------------------------------------------------------------------
@@ -293,7 +326,10 @@ export async function runIssue({
   const sentNow = [], failures = [];
   for (const r of batch) {
     try { await send(r.email, r.token); sentNow.push(r.email); }
-    catch (e) { failures.push({ email: r.email, error: String(e.message || e).slice(0, 200) }); log(`  ✗ ${r.email}：${e.message}`); }
+    catch (e) {
+      failures.push({ email: r.email, error: String(e.message || e).slice(0, 200) }); log(`  ✗ ${r.email}：${e.message}`);
+      if (isTransportError(e)) { log("::warning::寄信主機連不上或登入被拒，本輪中止（未寄的人下一輪續寄）"); break; }
+    }
     await sleep(SEND_INTERVAL_MS);
   }
 
@@ -309,7 +345,7 @@ export async function runIssue({
       finishedAt: sentTo.length >= targets.length ? now() : null,
     });
   }
-  const remain = queue.length - batch.length;
+  const remain = queue.length - sentNow.length - failures.length;   // 含因主機問題中止而沒寄到的人
   return { done: remain === 0, sent: sentNow.length, failed: failures.length, remain, targets: targets.length };
 }
 
@@ -388,7 +424,10 @@ export async function runDigest({
   const sentNow = [], failures = [];
   for (const { r, own } of batch) {
     try { await send(r.email, r.token, own); sentNow.push(r.email); }
-    catch (e) { failures.push({ email: r.email, error: String(e.message || e).slice(0, 200) }); log(`  ✗ ${r.email}：${e.message}`); }
+    catch (e) {
+      failures.push({ email: r.email, error: String(e.message || e).slice(0, 200) }); log(`  ✗ ${r.email}：${e.message}`);
+      if (isTransportError(e)) { log("::warning::寄信主機連不上或登入被拒，本輪中止（未寄的人下一輪續寄）"); break; }
+    }
     await sleep(SEND_INTERVAL_MS);
   }
 
@@ -408,7 +447,7 @@ export async function runDigest({
     for (const i of items) if (i.date > String(next[i.k] || "")) next[i.k] = i.date;
     await store.setMeta({ digestLastSent: next });
   }
-  const remain = queue.length - batch.length;
+  const remain = queue.length - sentNow.length - failures.length;   // 含因主機問題中止而沒寄到的人
   return { done: remain === 0, sent: sentNow.length, failed: failures.length, remain, targets: targets.length };
 }
 

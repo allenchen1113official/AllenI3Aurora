@@ -1,7 +1,9 @@
 name: 寄送訂閱信件（確認信／歡迎信）
 
 # 純前端靜態站沒有後端可寄信，改由排程掃描 Firestore 的信件佇列後寄出。
-# 每 10 分鐘一次（UTC，與時區無關），訂閱者最久等 10 分鐘收到確認信。
+# 主要由 social-publish.yml 常駐輪詢每 2 分鐘呼叫同一支程式（2026-12-02：本 repo 的 GitHub cron 嚴重節流，
+# `*/10` 實測 3～8 小時才觸發一次，訂閱者等不到確認信）；這裡的 cron 只是常駐輪詢中斷時的保險。
+# 手動執行勾 diagnose：只做 SMTP 連線診斷（scripts/mail/smtp-check.mjs），不寄信。
 # 第一次執行會自動把舊格式訂閱者（doc id = email）搬成 token 文件。
 # 未設定 Secrets 時以 ::warning 略過，不變紅燈。設定方式見 docs/SUBSCRIBER_SOP.md。
 on:
@@ -11,6 +13,10 @@ on:
     inputs:
       dry_run:
         description: "只列出待寄信件、不實際寄送"
+        type: boolean
+        default: false
+      diagnose:
+        description: "只做 SMTP 連線診斷（找出寄不出去的原因），不寄信"
         type: boolean
         default: false
 
@@ -30,8 +36,18 @@ jobs:
         with:
           node-version: 20
       - name: 安裝相依套件
-        run: npm install --no-save firebase-admin nodemailer
+        run: npm install --no-save --no-audit --no-fund firebase-admin@13 nodemailer@6
+      - name: SMTP 連線診斷
+        if: ${{ inputs.diagnose }}
+        run: node scripts/mail/smtp-check.mjs
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
       - name: 掃描佇列並寄送
+        if: ${{ !inputs.diagnose }}
         run: node scripts/mail/send-transactional.mjs
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
