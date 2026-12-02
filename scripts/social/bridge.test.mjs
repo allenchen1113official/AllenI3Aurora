@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DRIVE_PATHS, DRIVE_FAMILIES, familyTopic, referencedFiles, needsSync, pickFile, pickFolder, q } from "./drive-bridge-core.mjs";
-import { reviewItems, buildReviewMessage, lineText, REVIEW_URL } from "./notify-core.mjs";
+import { reviewItems, buildReviewMessage, lineText, REVIEW_URL, reviewItemOf, pendingNotices, markSent, seedLedger, SETTLE_MS } from "./notify-core.mjs";
 import { KNOWN_TOPICS, topicInfo, docIdOf } from "./ingest-core.mjs";
 
 const manifest = () => ({
@@ -85,6 +85,85 @@ test("審核通知 HTML 跳脫標題、LINE 文字不超過上限", () => {
   const msg = buildReviewMessage([{ topic: "daily", date: "20261119", status: "created", title: "<b>x</b>", channels: ["fb"] }]);
   assert.ok(msg.html.includes("&lt;b&gt;x&lt;/b&gt;") && !msg.html.includes("<b>x</b>"));
   assert.ok(lineText({ text: "字".repeat(6000) }).length <= 4900);
+});
+
+/* ---------- 審核通知：以佇列狀態為準（2026-12-03） ---------- */
+const NOW = Date.parse("2026-12-03T02:00:00Z");
+const old = new Date(NOW - 30 * 60000).toISOString();
+const chD = (o = {}) => ({ enabled: true, caption: "文案", state: "draft", ...o });
+const sched = (topic, o = {}) => ({ title: "標題 " + topic, queueState: "draft", createdAt: old, updatedAt: old,
+  source: { type: "claude-schedule", topic, date: "2026-12-03", producedAt: "2026-12-03T01:00:00Z" }, fb: chD(), ig: chD(), th: chD(), pc: { enabled: false, state: "draft" }, ...o });
+const manual = (type, o = {}) => ({ title: "手動 " + type, queueState: "draft", createdAt: old, updatedAt: old, source: { type }, fb: chD(), ig: { enabled: false, state: "skipped" }, ...o });
+
+test("審核通知：所有來源的待審貼文都列入，標籤／日期／平台正確", () => {
+  const a = reviewItemOf("cs_stock-3661_20261203", sched("stock-3661"), NOW);
+  assert.deepEqual([a.label, a.date, a.channels.join(), a.key], ["個股交易診斷 3661", "20261203", "fb,ig,th", "p:2026-12-03T01:00:00Z"]);
+  assert.equal(reviewItemOf("x", sched("pn-gooaye-20261203"), NOW).label, "常聽 Podcast 重點筆記 gooaye-20261203");
+  assert.equal(reviewItemOf("x", sched("yt-abc12345678"), NOW).label, "常看 YouTube 重點筆記 abc12345678");
+  assert.equal(reviewItemOf("x", sched("weekly"), NOW).label, "艾倫極光週報");
+  assert.equal(reviewItemOf("x", manual("issue"), NOW).label, "電子報送審");
+  assert.equal(reviewItemOf("x", manual("manual"), NOW).label, "手動新增貼文");
+  const v = reviewItemOf("x", manual("vlog", { fb: { enabled: false, state: "skipped" }, yt: chD() }), NOW);
+  assert.deepEqual([v.label, v.channels.join(), v.date], ["Vlog 影片系列", "yt", "20261203"]);
+  assert.equal(reviewItemOf("x", manual("hub", { hub: { stage: "review" } }), NOW).label, "中控台建立內容");
+  assert.equal(reviewItemOf("x", { ...sched("pc-ep1"), fb: { enabled: false }, ig: { enabled: false }, th: { enabled: false }, pc: chD() }, NOW).channels.join(), "pc");
+});
+
+test("審核通知：不該通知的情況", () => {
+  assert.equal(reviewItemOf("x", sched("daily", { queueState: "pending" }), NOW), null, "已核准");
+  assert.equal(reviewItemOf("x", sched("daily", { queueState: "rejected" }), NOW), null, "已退回");
+  assert.equal(reviewItemOf("x", sched("daily", { hub: { archived: true } }), NOW), null, "已封存");
+  assert.equal(reviewItemOf("x", manual("hub", { hub: { stage: "draft" } }), NOW), null, "中控台只存草稿");
+  assert.equal(reviewItemOf("x", manual("copy", { hub: { stage: "draft" } }), NOW), null, "複製的草稿");
+  assert.equal(reviewItemOf("x", manual("manual", { title: "", fb: chD({ caption: " " }) }), NOW), null, "空白貼文");
+  assert.equal(reviewItemOf("x", manual("issue", { updatedAt: new Date(NOW - SETTLE_MS + 1000).toISOString() }), NOW), null, "剛儲存，還在編修");
+  assert.ok(reviewItemOf("x", sched("daily", { updatedAt: new Date(NOW).toISOString() }), NOW), "排程素材不必等");
+  assert.equal(reviewItemOf("x", null, NOW), null);
+});
+
+test("審核通知：寄過不重寄、失敗的管道下一輪重試、素材重產再通知一次", () => {
+  const posts = [{ id: "a", data: sched("daily") }, { id: "b", data: manual("issue") }];
+  let todo = pendingNotices(posts, {}, { now: NOW });
+  assert.deepEqual([todo.email.map((x) => x.id), todo.line.map((x) => x.id)], [["a", "b"], ["a", "b"]]);
+  assert.ok(todo.email.every((x) => x.status === "created"));
+  // Email 成功、LINE 失敗 → 只有 LINE 下一輪還在
+  let sent = markSent({}, todo.email, "email", NOW);
+  todo = pendingNotices(posts, sent, { now: NOW });
+  assert.deepEqual([todo.email.length, todo.line.length], [0, 2]);
+  sent = markSent(sent, todo.line, "line", NOW);
+  assert.deepEqual(sent.a, { key: "p:2026-12-03T01:00:00Z", email: true, line: true, at: new Date(NOW).toISOString() });
+  todo = pendingNotices(posts, sent, { now: NOW });
+  assert.deepEqual([todo.email.length, todo.line.length], [0, 0]);
+  // 撤回核准回到待審核：同一版素材不重寄
+  assert.equal(pendingNotices([{ id: "a", data: sched("daily", { updatedAt: new Date(NOW).toISOString() }) }], sent, { now: NOW }).email.length, 0);
+  // 素材重產（producedAt 改變）→ 再通知，標「素材已重產」；舊 key 的管道紀錄不沿用
+  const re = sched("daily"); re.source = { ...re.source, producedAt: "2026-12-03T01:40:00Z" };
+  todo = pendingNotices([{ id: "a", data: re }], sent, { now: NOW });
+  assert.equal(todo.email[0].status, "updated");
+  assert.match(buildReviewMessage(todo.email).text, /艾倫極光日報 2026\/12\/03｜FB＋IG＋Threads（素材已重產）/);
+  sent = markSent(sent, todo.email, "email", NOW);
+  assert.deepEqual([sent.a.key, sent.a.email, sent.a.line], ["p:2026-12-03T01:40:00Z", true, undefined]);
+  // 只設定 Email 時不產生 LINE 待辦
+  assert.deepEqual(Object.keys(pendingNotices(posts, {}, { channels: ["email"], now: NOW })), ["email"]);
+});
+
+test("審核通知：首次啟用把現有待審記為已通知；帳本清掉 14 天前紀錄", () => {
+  const posts = [{ id: "a", data: sched("daily") }, { id: "b", data: manual("issue", { updatedAt: new Date(NOW).toISOString() }) }, { id: "c", data: sched("noon", { queueState: "done" }) }];
+  const sent = seedLedger(posts, ["email"], NOW);
+  assert.deepEqual(Object.keys(sent).sort(), ["a", "b"]);
+  assert.equal(pendingNotices(posts, sent, { channels: ["email"], now: NOW + SETTLE_MS }).email.length, 0);
+  const pruned = markSent({ z: { key: "k", email: true, at: new Date(NOW - 15 * 86400000).toISOString() }, a: sent.a }, [], "email", NOW);
+  assert.deepEqual(Object.keys(pruned), ["a"]);
+});
+
+test("審核通知信：與既有版型一致，發布目的地依啟用平台", () => {
+  const it = reviewItemOf("cs_stock-3661_20261203", sched("stock-3661", { title: "世芯-KY 3661 交易診斷 2026/12/03" }), NOW);
+  const msg = buildReviewMessage([{ ...it, status: "created" }]);
+  assert.equal(msg.subject, "［PilotOne 待審核］個股交易診斷 3661 2026/12/03");
+  assert.ok(msg.html.includes("PILOTONE · 艾倫報報 ALLEN I³ AURORA") && msg.html.includes("PilotOne 有 1 則貼文待審核") && msg.html.includes("前往 PilotOne 審核"));
+  assert.ok(msg.html.includes("核准後由官方 API 發布到 FB 粉專「艾倫報報」 / Instagram / Threads；未核准的貼文不會發出，也不會過期。"));
+  const yt = buildReviewMessage([{ ...reviewItemOf("v", manual("vlog", { fb: { enabled: false }, yt: chD() }), NOW), status: "created" }]);
+  assert.ok(yt.html.includes("發布到 YouTube；") && /Vlog 影片系列 2026\/12\/03｜YouTube/.test(yt.text));
 });
 
 import { fbNameMismatch } from "./core.mjs";
