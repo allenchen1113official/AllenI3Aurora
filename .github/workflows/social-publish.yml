@@ -38,7 +38,7 @@ name: 社群自動發文（Facebook／Instagram／Threads／YouTube／Podcast）
 #   圖卡轉 JPEG 推回 content 分支，建立／更新 aurora_social_posts/cs_<topic>_<YYYYMMDD>。
 #   全部主題預設為草稿（後台 PilotOne 審核核准；未核准不發、不過期）；只有 Repo Variable SOCIAL_AUTO_TOPICS
 #   明確列出、且 manifest 標記 autoPublish＋verified 者才直接發布。見 docs/SOCIAL_SOP.md 第九節。
-# 匯入後執行審核通知（scripts/social/notify-review.mjs）：新的待審草稿以 Email＋LINE 通知 Allen。
+# 匯入後執行審核通知（scripts/social/notify-review.mjs）：所有來源新的待審貼文（排程素材、中控台送審、電子報送審、Vlog、手動新增）以 Email＋LINE 通知 Allen。
 #
 # 需要的 Repo Secrets：
 #   FIREBASE_SERVICE_ACCOUNT  服務帳戶 JSON（需加授「Cloud Datastore 使用者」角色）
@@ -164,8 +164,12 @@ jobs:
           fi
           tpe() { TZ=Asia/Taipei date "+%m/%d %H:%M:%S"; }
 
+          # 審核通知以 Firestore 佇列為準（所有來源的待審貼文；寄過的記帳、失敗下一輪重試），沒有 content 分支也照跑
+          notify_once() {
+            node scripts/social/notify-review.mjs || echo "::warning::審核通知失敗（$(tpe)）"
+          }
           ingest_once() {
-            [[ "$HAS_CONTENT" == "1" ]] || return 0
+            [[ "$HAS_CONTENT" == "1" ]] || { notify_once; return 0; }
             # 每輪先同步 content 分支（上一輪或 Mac mini 排程可能已推新素材）
             git -C .content fetch -q origin content && git -C .content reset -q --hard origin/content \
               || echo "::warning::content 分支同步失敗，沿用本機版本"
@@ -173,7 +177,7 @@ jobs:
             rm -f "$INGEST_RESULT"
             node scripts/social/drive-bridge.mjs .content || echo "::warning::Drive 橋接失敗（$(tpe)），下一輪再試"
             node scripts/social/ingest-content.mjs .content || echo "::warning::素材匯入失敗（$(tpe)），下一輪再試"
-            node scripts/social/notify-review.mjs "$INGEST_RESULT" || echo "::warning::審核通知失敗（$(tpe)）"
+            notify_once
             weekly_sync
           }
 

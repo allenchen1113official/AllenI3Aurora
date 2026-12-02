@@ -331,7 +331,7 @@ Mac mini 發文排程（原時間）── 整理三平台文案＋圖卡 ──
 social-publish.yml（常駐輪詢：每 2 分鐘發文、每 6 分鐘匯入）
    ├─ drive-bridge.mjs：GDRIVE_SERVICE_ACCOUNT 讀送審包 → content 分支 content/<topic>/<YYYYMMDD>/
    ├─ ingest-content.mjs：驗證、轉 JPEG → aurora_social_posts/cs_<topic>_<YYYYMMDD>（草稿）
-   ├─ notify-review.mjs：新草稿 → Email＋LINE 通知「PilotOne 待審核」
+   ├─ notify-review.mjs：所有來源新的待審貼文 → Email＋LINE 通知「PilotOne 待審核」
    └─ publish-social-posts.mjs：已核准者以 Graph API／Instagram API／Threads API 發布
 PilotOne 審核（admin/pilotone/#review）── 核准 ──→ aurora_ops_requests 請監控代理立即觸發 social-publish.yml
 ```
@@ -350,6 +350,23 @@ PilotOne 審核（admin/pilotone/#review）── 核准 ──→ aurora_ops_re
 | `tw-whale-weekly` | `finance/whale` | trig_018dDeuwJzTCfNVVTd4Azru7（每週六 18:26；成品同步推 StockAdvisor `whale/YYYYMMDD/`） |
 
 **個股交易診斷（主題家族 `stock-<代號>`，2026-11-20 起）**：不定時 Claude 排程 `trig_014UpfHCuU1p27Fg6aEE1LbE`「個股交易診斷｜PilotOne 送審（不定時）」，無 cron，需要時在 Claude 排程任務頁按「Run now」並附上股票代號（如 `6274`、`6274 2330`）。任務在 Mac 的 Chrome 抓官方資料 → StockAdvisor `tw-stock-diagnosis-card` skill 驗證與出圖（成品存 StockAdvisor `reports/<代號>/<YYYYMMDD>/`）→ 直接推 content 分支 `content/stock-<代號>/<YYYYMMDD>/`（不走 Drive 橋接，故不在 `DRIVE_PATHS`）。貼文 id `cs_stock-<代號>_<YYYYMMDD>`，`autoPublish` 恆為 false，一律在「PilotOne 審核」核准。代號規則 `^stock-\d{4,6}[A-Z]?$`（`ingest-core.mjs` 的 `TOPIC_FAMILIES`／`topicInfo()`）。
+
+**所有送審一律通知（2026-12-03 起）**：`notify-review.mjs` 不再只看「本輪素材匯入結果」，改讀 Firestore `aurora_social_posts`——最近 48 小時有異動、`queueState`＝`draft`（待審核）、還沒通知過的貼文，每 6 分鐘彙整成一封「PilotOne 待審核」信（版型同原本的匯入通知）＋LINE。
+
+| 來源（`source.type`） | 信中標示 | 何時通知 |
+|---|---|---|
+| `claude-schedule`：Claude 排程／Drive 送審包／GitHub Actions 管線（今日關注動態各主題、週報、個股交易診斷、常看 YouTube／常聽 Podcast 重點筆記、Podcast 單集…） | 主題名稱 | 匯入後的同一輪；素材重產（`producedAt` 改變）再通知一次並標「素材已重產」 |
+| `hub`／`copy`：中控台「建立內容」 | 中控台建立內容 | 按「送交審核」後（`hub.stage`＝`review`）；只「儲存草稿」不通知 |
+| `issue`：電子報一鍵送審 | 電子報送審 | 建立後 |
+| `vlog`：Vlog 影片系列（FB 貼文草稿、YouTube 上傳排程） | Vlog 影片系列 | 建立後 |
+| `manual`：後台「PilotOne 審核」手動新增 | 手動新增貼文 | 建立後 |
+
+- 後台人工建立的貼文在最後一次儲存滿 3 分鐘後才通知（避免還在編修），加上輪詢間隔，最慢約 10 分鐘收到。
+- 每筆貼文每版素材只通知一次：帳本 `aurora_social_meta/review_notify`（`sent.<貼文id>`＝`{key, email, line, at}`，Email／LINE 分開記，14 天後清除）。撤回核准、退回後再編修都不重寄。
+- **寄送失敗不記帳，下一輪自動重試**（先前 SMTP 逾時那一輪的通知就直接漏掉）。
+- 已核准、已退回、已封存、沒有啟用平台或空白的貼文不通知。
+- 首次啟用（帳本不存在）會把當時的待審貼文記為已通知，不補寄。
+- 邏輯在 `notify-core.mjs`（`reviewItemOf`／`pendingNotices`／`markSent`／`seedLedger`）；新增貼文來源時在 `SOURCE_LABEL` 補標示名稱（沒補也會通知，標「PilotOne 貼文」）。
 
 **審核通知三管道**：
 1. **Claude 推播**：發文排程寫完送審包後推播（手機）。
