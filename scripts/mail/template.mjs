@@ -45,6 +45,10 @@ export const confirmUrl = (t) => SITE + "confirm.html?t=" + encodeURIComponent(t
 export const manageUrl = (t) => SITE + "manage.html?t=" + encodeURIComponent(t);
 export const issueUrl = (no) => SITE + "?issue=" + encodeURIComponent(no);
 export const privacyUrl = SITE + "privacy.html";
+/** 贊助連結 Buy Me a Coffee：須與 ui_kits/aurora/kit.jsx、support-link.js 的 SUPPORT_URL 一致（scripts/support-link.test.mjs 比對）。
+    只放在讀者已確認訂閱後的信（歡迎信、各期電子報、今日關注動態）；確認信／已在名單通知不放。 */
+export const SUPPORT_URL = "https://buymeacoffee.com/allenchen1n";
+export const supportText = "喜歡這封信？請艾倫喝杯咖啡：" + SUPPORT_URL;
 
 export function esc(s) {
   return String(s == null ? "" : s)
@@ -90,9 +94,10 @@ export function cadenceLabel(c, daily) {
  * @param {string}  [o.body]      主體（允許 HTML）
  * @param {string}  [o.footerNote] 頁尾第一行說明
  * @param {string}  [o.manage]    管理／退訂連結；有值才顯示退訂區
+ * @param {boolean} [o.support]   頁尾是否附 Buy Me a Coffee 贊助連結
  */
 export function shell(o) {
-  const { preheader, heading, lead, ctaUrl, ctaText, body, footerNote, manage } = o;
+  const { preheader, heading, lead, ctaUrl, ctaText, body, footerNote, manage, support } = o;
   return `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -121,6 +126,7 @@ export function shell(o) {
       <div style="border-top:1px solid ${C.line};padding-top:18px;font-family:${FONT_BODY};font-size:12px;line-height:1.7;color:${C.text4};">
         ${footerNote ? esc(footerNote) + "<br>" : ""}
         洞察世界．累積智慧．點亮未來。<br>
+        ${support ? `喜歡這封信？<a href="${esc(SUPPORT_URL)}" style="color:${C.illumination};font-weight:700;">☕ 請艾倫喝杯咖啡（Buy Me a Coffee）</a><br>` : ""}
         ${manage ? `<a href="${esc(manage)}" style="color:${C.link};">管理訂閱</a> · <a href="${esc(manage)}" style="color:${C.link};">退訂</a> · ` : ""}<a href="${esc(privacyUrl)}" style="color:${C.link};">隱私權政策</a> · <a href="${esc(SITE)}" style="color:${C.link};">艾倫報報</a>
       </div>
     </td></tr>
@@ -170,6 +176,7 @@ export function welcomeMail(rec) {
 最後一件事：這封信可以直接回覆。讀者的回信是我寫下去最大的動力。`,
       footerNote: "這封信寄給 " + rec.email,
       manage: mg,
+      support: true,
     }),
     text: [
       "訂閱已啟用，歡迎你。", "",
@@ -177,6 +184,7 @@ export function welcomeMail(rec) {
       "你目前訂閱的節奏：" + cadenceLabel(rec.cadence, rec.daily),
       "調整節奏或退訂：" + mg, "",
       "這封信可以直接回覆，讀者的回信是我寫下去最大的動力。", "",
+      supportText,
       "艾倫報報 " + SITE,
     ].join("\n"),
   };
@@ -309,7 +317,7 @@ export function renderText(issue, blocks, mgUrl) {
       if (id) lines.push("", "▶ " + (b.title || "YouTube 影片") + "：https://www.youtube.com/watch?v=" + id, ...(b.text ? [b.text] : []));
     }
   }
-  lines.push("", "線上閱讀：" + issueUrl(issue.no), "調整節奏或退訂：" + mgUrl, "", "艾倫報報 " + SITE);
+  lines.push("", "線上閱讀：" + issueUrl(issue.no), "調整節奏或退訂：" + mgUrl, "", supportText, "艾倫報報 " + SITE);
   return lines.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n");
 }
 
@@ -327,6 +335,7 @@ export function issueMail(issue, blocks, token) {
         `<div style="margin-top:26px;"><a href="${esc(issueUrl(issue.no))}" style="color:${C.insight};font-family:${FONT};font-weight:800;font-size:14px;text-decoration:none;">在網站上閱讀本期 →</a></div>`,
       footerNote: "本期為 " + issue.kind + "。",
       manage: mg,
+      support: true,
     }),
     text: renderText(issue, blocks, mg),
   };
@@ -349,7 +358,7 @@ export function digestMail(items, token, date) {
     `<div style="font-size:12.5px;line-height:1.7;color:${C.text4};">理財相關內容為公開資料彙整與個人觀察，非投資建議。想增減日報主題，到<a href="${esc(mg)}" style="color:${C.link};">偏好中心</a>勾選即可。</div>`;
   const text = [`今日關注動態 ${md}`, ""];
   for (const i of items) text.push(`【${i.label}】${i.title}（${i.date}）`, i.summary || "", i.link, "");
-  text.push("理財相關內容為公開資料彙整與個人觀察，非投資建議。", "調整日報主題或退訂：" + mg, "", "艾倫報報 " + SITE);
+  text.push("理財相關內容為公開資料彙整與個人觀察，非投資建議。", "調整日報主題或退訂：" + mg, "", supportText, "艾倫報報 " + SITE);
   return {
     subject,
     html: shell({
@@ -359,6 +368,7 @@ export function digestMail(items, token, date) {
       body,
       footerNote: "本信為日報 · 今日關注動態。",
       manage: mg,
+      support: true,
     }),
     text: text.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n"),
   };
