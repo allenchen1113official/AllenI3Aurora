@@ -114,12 +114,12 @@ const SEED = {
     { sort: 3, title: "台股籌碼面實戰：三大法人解讀", src: "PDF", pct: 12 },
   ],
   podcasts: [
-    { sort: 1, title: "股癌 Gooaye — EP.整理盤心法", meta: "1h 12m · 昨天", tone: "insight", url: "https://open.firstory.me/user/stocks" },
+    { sort: 1, title: "股癌 Gooaye — EP.整理盤心法", meta: "1h 12m · 昨天", tone: "insight", url: "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3" },
     { sort: 2, title: "曼報 Manny's Newsletter Radio", meta: "38m · 2 天前", tone: "intelligence", url: "https://open.spotify.com/show/0jMy3OygUQts67tHIYcufS" },
     { sort: 3, title: "Lex Fridman — Memory & Agents", meta: "2h 04m · 本週", tone: "illumination", url: "https://lexfridman.com/podcast/" },
   ],
   links: [
-    { sort: 1, label: "Showmethemoney 看盤", url: "https://showmethemoney.tw/", desc: "台股即時看盤儀表板", icon: "chart" },
+    { sort: 1, label: "Showmethemoney 看盤", url: "https://allenchen1113official.github.io/Showmethemoney/", desc: "台股即時看盤儀表板", icon: "chart" },
     { sort: 2, label: "TradingView", url: "https://www.tradingview.com/", desc: "全球市場圖表與技術分析", icon: "chart" },
     { sort: 3, label: "Notion 研究庫", url: "https://www.notion.so/", desc: "筆記與研究資料整理", icon: "book" },
     { sort: 4, label: "GitHub", url: "https://github.com/", desc: "程式碼與專案管理", icon: "link" },

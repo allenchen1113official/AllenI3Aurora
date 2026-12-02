@@ -215,7 +215,7 @@ window.KIT = {
      有最新一集者顯示摘要卡＋康乃爾筆記圖卡，尚無集數者以此清單的精簡連結卡呈現。
      url 皆為查證過的官方節目頁（Spotify show 頁／官網）。 */
   podcasts: [
-    { title: "股癌 Gooaye — EP.整理盤心法", meta: "1h 12m · 昨天", tone: "insight", url: "https://open.firstory.me/user/stocks" },
+    { title: "股癌 Gooaye — EP.整理盤心法", meta: "1h 12m · 昨天", tone: "insight", url: "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3" },
     { title: "曼報 Manny's Newsletter Radio", meta: "38m · 2 天前", tone: "intelligence", url: "https://open.spotify.com/show/0jMy3OygUQts67tHIYcufS" },
     { title: "Lex Fridman — Memory & Agents", meta: "2h 04m · 本週", tone: "illumination", url: "https://lexfridman.com/podcast/" },
     { title: "財經一路發", meta: "News98 · 週一至週五", tone: "insight", url: "https://open.spotify.com/show/16vk9uoUXgbtWqIMbwyHsa" },
@@ -230,7 +230,7 @@ window.KIT = {
      每個常聽節目各取其最新一集，顯示摘要與一頁康乃爾筆記圖卡（依 show 對應）。 */
   podcastEpisodes: [
     { sort: 1, show: "股癌 Gooaye", title: "EP.整理盤心法", date: "2026.08.21", duration: "58m",
-      tone: "insight", url: "https://open.firstory.me/user/stocks", status: "published",
+      tone: "insight", url: "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3", status: "published",
       summary: "本集聚焦整理盤的操作心法：指數區間震盪時，重點不是預測方向，而是控制部位與等待訊號。主持人以近期台股量縮盤整為例，提醒投資人此階段最忌重倉猜底摸頭；應把資金分批、留足現金，等趨勢表態再加碼。後段談到 AI 供應鏈的籌碼輪動，認為修正是健康換手而非趨勢反轉。",
       cornell: {
         rows: [
@@ -267,7 +267,7 @@ window.KIT = {
       } },
   ],
   links: [
-    { label: "Showmethemoney 看盤", url: "https://showmethemoney.tw/", desc: "台股即時看盤儀表板", icon: "chart" },
+    { label: "Showmethemoney 看盤", url: "https://allenchen1113official.github.io/Showmethemoney/", desc: "台股即時看盤儀表板", icon: "chart" },
     { label: "TradingView", url: "https://www.tradingview.com/", desc: "全球市場圖表與技術分析", icon: "chart" },
     { label: "Notion 研究庫", url: "https://www.notion.so/", desc: "筆記與研究資料整理", icon: "book" },
     { label: "GitHub", url: "https://github.com/", desc: "程式碼與專案管理", icon: "link" },
