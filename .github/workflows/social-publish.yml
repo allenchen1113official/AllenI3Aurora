@@ -96,10 +96,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355   # 常駐輪詢約 5.5 小時（GitHub 上限 6 小時）＋YouTube 上傳餘裕
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
       - name: 行為測試
         run: |
           node --test scripts/mail/mail.test.mjs scripts/social/publish.test.mjs scripts/social/youtube.test.mjs scripts/social/podcast.test.mjs scripts/social/ingest.test.mjs scripts/social/bridge.test.mjs scripts/podcast/show-feed.test.mjs scripts/ytnotes/progress.test.mjs
@@ -109,7 +109,7 @@ jobs:
       - name: 取出 content 分支（Claude 排程素材）
         id: content
         continue-on-error: true   # 分支尚未建立時略過匯入，不影響發文
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: content
           path: .content

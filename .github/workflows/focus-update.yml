@@ -42,12 +42,12 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main   # 一律取 main 最新（連續推送時排隊的下一次要接在前一次的結果之後）
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
       - name: 安裝相依套件
         run: npm install --no-save googleapis
       - name: 更新每日來一股分析成果 data/dailypick/latest.json（分析紀錄＋content 分支送審包）

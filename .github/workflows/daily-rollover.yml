@@ -34,10 +34,10 @@ jobs:
   rollover:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
       - name: 換日到今天（台北）並歸檔前一日
         run: node scripts/rotate-daily.mjs
       - name: 有變動才提交並推送 main
