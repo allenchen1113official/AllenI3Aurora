@@ -1,5 +1,182 @@
 [
   {
+    "ymd": "20261202",
+    "date": "2026.12.02",
+    "dateLabel": "2026/12/02（三）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.02 股神巴菲特辭世，享壽 96 歲，伯克希爾由 Greg Abel 領導，價值投資一個時代畫下句點。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "股神巴菲特辭世，享壽 96 歲，伯克希爾由 Greg Abel 領導，價值投資一個時代畫下句點。",
+      "美國 10 年期公債殖利率單日跳升約 13 個基點至 5.06%，10 月 JOLTS 職缺增至 774 萬，降息預期再降溫。",
+      "AI 戰線同時在開源與安全兩端推進：Amazon 發表 1.1 兆參數開放權重模型 Ergo，Anthropic 格子密碼論文則引發「後量子加密是否仍安全」討論。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "Amazon 發表首款開放權重模型 Ergo，1.1 兆參數瞄準企業 AI 代理",
+            "text": "Ergo 參數達 1.1 兆，專為長時程任務與 AI 代理設計，可下載到企業自有基礎設施，或以 SGLang、vLLM 部署。在 Bedrock 搭配 Trainium3 時輸出超過每秒 400 token，turbo mode 約每秒 2,200 token。重點在於讓企業自行掌控模型，保護提示詞與資料。",
+            "sources": [
+              {
+                "name": "TechCrunch",
+                "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
+              }
+            ]
+          },
+          {
+            "title": "Anthropic 格子密碼論文引發討論，Cloudflare：後量子加密仍安全",
+            "text": "Anthropic 11/30 發表四篇論文，提出量子演算法理論上可處理 ML-KEM／ML-DSA 依賴的 Module-LWE、Module-SIS 問題。Cloudflare 分析指出，攻擊需要數十億個邏輯量子位元，在實際參數下比已知古典攻擊還慢，目前沒有實際威脅。AI 輔助研究加快了密碼學界檢驗安全等級的速度，資安團隊應持續關注，不必恐慌。",
+            "sources": [
+              {
+                "name": "Cloudflare Blog",
+                "url": "https://blog.cloudflare.com/pq-is-still-safe/"
+              }
+            ]
+          },
+          {
+            "title": "Google DeepMind 開源 CellGemma，預測細胞對藥物的反應",
+            "text": "CellGemma 能預測細胞對化學藥物、免疫訊號蛋白、基因編輯，以及真實腫瘤治療的反應。模型可在單一工作站 GPU 上做大規模虛擬篩選，採 Apache 2.0 授權開放，AI 加速新藥研發的門檻因此降低。",
+            "sources": [
+              {
+                "name": "Google Blog",
+                "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "FAA 全美停飛事故原因出爐：路由器不相容引發訊息洪泛",
+            "text": "11/13 的 FAA 系統故障波及 22 個航路管制中心中的 17 個，網路每 4 至 5 秒湧入 1,000 次連線嘗試。承包商 L3Harris 指出，原因是兩種路由器不相容，加上線路由銅線改為光纖後情況惡化；FAA 尚未獨立證實。這起事故提醒所有關鍵運輸系統，汰換網路設備時必須做好相容性驗證與監管。",
+            "sources": [
+              {
+                "name": "Local 3 News",
+                "url": "https://www.local3news.com/regional-national/cause-of-faa-systems-failure-that-grounded-flights-nationwide-identified-contractor-says/article_194bc6e5-67cd-57e0-9cf9-ee66f381e067.html"
+              }
+            ]
+          },
+          {
+            "title": "日本擬修法：L4 自駕系統開發方也要負召回責任",
+            "text": "據日經亞洲報導，日本國土交通省計畫在 2027 年 1 月的國會提交《道路交通法》修正案，讓整車廠以外的智駕系統開發方也承擔召回責任，以便快速修補軟體問題。軟體定義車輛的責任歸屬開始法制化，值得台灣自駕與車聯網法規參考。",
+            "sources": [
+              {
+                "name": "新浪自動駕駛熱點小時報",
+                "url": "https://k.sina.com.cn/article_7857201856_1d45362c001908wgnu.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "新北 AI＋智慧園區污水下水道 BTO 案開工，每日可處理 480 萬公升",
+            "text": "新北市 12/1 在林口為「國際 AI＋智慧園區污水下水道系統 BTO 案」舉行開工典禮，預計民國 118 年（2029 年）完工，每日平均可處理約 480 萬公升污水。園區面積 67.17 公頃，ASML 已取得工廠登記。崇越投入 9.35 億元，這是半導體與 AI 產業聚落的水資源基礎建設。",
+            "sources": [
+              {
+                "name": "中央社",
+                "url": "https://cna.com.tw/news/aloc/202612010225.aspx"
+              },
+              {
+                "name": "中央社財經",
+                "url": "https://cna.com.tw/news/afe/202612010108.aspx"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "Astral 發布 ty 1.0：Rust 打造的極速 Python 型別檢查器",
+            "text": "ty 1.0 進入可用於生產環境的階段，在 18 個專案基準測試中有 16 個最快，幾何平均速度是 Pyrefly 的 1.46 倍、Zuban 的 3.56 倍。新版內建 Pydantic、Django、pytest 支援，並提供 --fix 自動修正與 baseline 漸進遷移，對大型 Python 專案很實用。",
+            "sources": [
+              {
+                "name": "Astral",
+                "url": "https://astral.sh/blog/ty-1.0"
+              }
+            ]
+          },
+          {
+            "title": "ATProto Spaces 公測上線：去中心化社群支援私有群組資料",
+            "text": "Spaces 是 AT Protocol 推出以來最大的擴展，讓應用程式能在特定群組內分享資料，不必公開到整個網路。上線 24 小時內已有超過 1,300 個 PDS 主機支援，群組也能跨應用運作，Bluesky 生態系離「可攜式社群」又更近一步。",
+            "sources": [
+              {
+                "name": "AT Protocol Blog",
+                "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "股神巴菲特辭世，享壽 96 歲",
+            "text": "伯克希爾·哈撒韋 12/1（美東）宣布巴菲特逝世。他把一家紡織廠打造成全球最有價值的企業之一，並承諾捐出 99% 財富。Greg Abel 已於 2025 年底接任執行長，市場接下來會關注伯克希爾的資本配置與持股動向。",
+            "sources": [
+              {
+                "name": "CBS News",
+                "url": "https://www.cbsnews.com/news/warren-buffett-berkshire-hathaway-dies-age-96/"
+              }
+            ]
+          },
+          {
+            "title": "美 10 年期公債殖利率衝上 5.06%，就業數據強於預期",
+            "text": "10 年期殖利率單日跳升約 13 個基點至 5.06%；10 月 JOLTS 職缺增加 21.4 萬至 774 萬，為 2024 年 5 月以來最高。高利率環境壓抑成長股評價，科技股與高本益比族群的波動可能放大。",
+            "sources": [
+              {
+                "name": "Wolf Street",
+                "url": "https://wolfstreet.com/2026/12/01/treasury-10-year-yield-spikes-to-5-06-after-labor-market-data-job-openings-jump-layoffs-discharges-plunge/"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：PTT 股板「巴菲特逝世」「黃仁勳國會」多篇爆文",
+            "text": "（社群熱議，非事實陳述）PTT 股票板今午有〈快訊／股神巴菲特逝世 享耆壽96歲〉〈黃仁勳離開眾院不發一語〉等多篇推文數「爆」的文章，〈外資現貨轉買 法人：年底不悲觀〉也引起討論。另據 Fox Business 報導，Nvidia 財務長 Colette Kress 表示成長計畫「完全不變」，並重申下一財年營收成長 75% 的預測，股價盤中一度上漲約 4%。",
+            "sources": [
+              {
+                "name": "PTT 巴菲特逝世",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1796167847.A.FCE.html"
+              },
+              {
+                "name": "PTT 黃仁勳",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1796179137.A.E29.html"
+              },
+              {
+                "name": "Fox Business",
+                "url": "https://www.foxbusiness.com/markets/nvidia-cfo-colette-kress-says-growth-plans-completely-still-intact-after-jensen-huang-turmoil"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 11,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1Zyha4jJ-3XFvaD9L3wlCM8_RPyzpyNL5/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-02T04:02:52.913Z"
+  },
+  {
     "ymd": "20261201",
     "date": "2026.12.01",
     "dateLabel": "2026/12/01（二）",
