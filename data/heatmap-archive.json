@@ -1,5 +1,18 @@
 [
   {
+    "no": "heatmap-20261202",
+    "kind": "熱力圖",
+    "date": "2026.12.02",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.02",
+    "cover": "https://drive.google.com/thumbnail?id=1YzI-VRCOhgaIGWV4_TcYqoPb_eAvLryE&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1YzI-VRCOhgaIGWV4_TcYqoPb_eAvLryE&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=1YzI-VRCOhgaIGWV4_TcYqoPb_eAvLryE&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=1qUVbYsxao2Z-CDMkXo_rSATTveKfvhfR&sz=w1600",
+    "summary": "加權指數收 41,252.01 點，下跌 288.03 點（-0.69%）。已查證的 96 檔上市代表股中，75 檔收跌、21 檔收漲，電子權值股明顯分歧。，焦點個股（Yahoo 收盤價自行計算）：，加權指數 41,252.01 點，-288.03…",
+    "items": 2
+  },
+  {
     "no": "heatmap-20261201",
     "kind": "熱力圖",
     "date": "2026.12.01",

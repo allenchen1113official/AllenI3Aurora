@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T08:12:51.743Z",
+ "updatedAt": "2026-12-03T10:53:07.155Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP499 – Netflix 怎麼把 AI 推給全公司？接上 MCP 之後，真正難的是「該聽誰的」｜AI Engineer Code Summit 2026 演講重點",
+   "title": "EP500 – Amazon 殺回 AI 戰場！開源模型 Ergo 能接手 Claude 哪些工作",
    "date": "2026.12.03",
-   "duration": "12m",
+   "duration": "10m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/e648816d-a87f-4132-8c51-a3a4405bb5c6",
-   "summary": "公司把 AI agent 接上越來越多資料，員工問同一個問題，拿到的答案反而開始打架？Netflix 資深工程經理 Utkarsh Shrivastava 帶領公司內部企業 AI 的工程團隊，他們把內部的 AI agent 平台推給一萬多名員工。他在 AI Engineer Code Summit 2026 的演講講的是：MCP 把資料接起來之後，真正難的是「兩個系統說法不一樣，agent 該聽誰的」。這一集整理他的重點。\n這集的重點：",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/a8e22343-bec1-4e76-81be-052662d9116a",
+   "summary": "Amazon 殺回 AI 戰場：推出第一個自己開發的開源權重模型 Amazon Ergo，輸出價格只有 Opus 5.5 的大約七分之一。Claude Code 跑到一半額度用完、API 帳單又越來越高的話，它能幫上什麼忙？這一集先講清楚 Ergo 是什麼、有多強，再用一張分工表回答：哪些工作可以交給 Ergo、哪些還是留給 Claude，最後示範怎麼把它接進你現在的 Claude Code。",
    "status": "published",
    "source": "rss"
   },
