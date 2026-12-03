@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { pkgYmd, parseFbCaption, buildLatest, focusItem, insertFocus, pickCards, lightTone, mdWeek, summaryOf, PAGE_URL } from "./latest-core.mjs";
+import { recordFromCaption, missingRecords, appendHistoryText, pkgYmd, parseFbCaption, buildLatest, focusItem, insertFocus, pickCards, lightTone, mdWeek, summaryOf, PAGE_URL } from "./latest-core.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -175,4 +175,50 @@ test("同一基準日多檔（假日加跑／補推）：最新＝產出資料�
   // 沒有 folder、同日兩筆 → 後追加者為新
   const o2 = buildLatest({ history: [{ date: "2026-11-27", code: "1111", score: 1 }, { date: "2026-11-27", code: "2222", score: 2 }] });
   assert.equal(o2.latest.code, "2222");
+});
+
+
+/* ── 分析紀錄自動補登 ── */
+const HIST_TXT = `[
+ {"date": "2026-11-27", "code": "2308", "name": "台達電", "score": 57.5, "risk": 36.0, "folder": "daily_pick/20261127"}
+]
+`;
+const bfTree = (ymd, code = "2308") => [`content/dailypick/${ymd}/manifest.json`, `content/dailypick/${ymd}/fb.txt`, `content/dailypick/${ymd}/${code}_FB_1200x630_${ymd}.png`];
+const bfRead = (producedAt) => (p) => p.endsWith("manifest.json") ? JSON.stringify({ topic: "dailypick", date: "2026-11-27", producedAt }) : (p.endsWith("fb.txt") ? FB : "");
+const NOW = new Date("2026-11-28T12:00:00+08:00");
+
+test("recordFromCaption：由 fb.txt 還原分析紀錄", () => {
+  const r = recordFromCaption({ text: FB, ymd: "20261128", lookup: () => ({ market: "TWSE", industry: "電子零組件業" }) });
+  assert.deepEqual(r, { date: "2026-11-27", code: "2308", name: "台達電", market: "TWSE", industry: "電子零組件業", score: 57.5, light: "黃燈", rating: "中性",
+    quality: 68.5, timing: 50.7, risk: 36, coverage: 0.92, action: "觀察", folder: "daily_pick/20261128", backfilled: true });
+  assert.equal(recordFromCaption({ text: "沒有版型的文字", ymd: "20261128" }), null);
+});
+
+test("missingRecords：送審包有、紀錄沒有才補；已有、太新、同代號都不補", () => {
+  const old = "2026-11-28T09:00:00+08:00";
+  const hist = [{ date: "2026-11-26", code: "2330", folder: "daily_pick/20261126" }];
+  const miss = missingRecords({ history: hist, tree: bfTree("20261128"), readText: bfRead(old), now: NOW });
+  assert.equal(miss.length, 1);
+  assert.equal(miss[0].code, "2308");
+  // 產出未滿等待時間：留給排程自己推
+  assert.equal(missingRecords({ history: hist, tree: bfTree("20261128"), readText: bfRead("2026-11-28T11:40:00+08:00"), now: NOW }).length, 0);
+  // 代號已在紀錄
+  assert.equal(missingRecords({ history: [{ date: "2026-11-27", code: "2308", folder: "daily_pick/20261127" }], tree: bfTree("20261128"), readText: bfRead(old), now: NOW }).length, 0);
+  // 資料夾不晚於最後一筆紀錄
+  assert.equal(missingRecords({ history: [{ date: "2026-11-27", code: "2330", folder: "daily_pick/20261128" }], tree: bfTree("20261128"), readText: bfRead(old), now: NOW }).length, 0);
+  // 圖卡不是同一檔代號
+  assert.equal(missingRecords({ history: hist, tree: bfTree("20261128", "9999"), readText: bfRead(old), now: NOW }).length, 0);
+  // 非每日來一股主題
+  assert.equal(missingRecords({ history: hist, tree: bfTree("20261128"), readText: (p) => p.endsWith("manifest.json") ? '{"topic":"weekly"}' : FB, now: NOW }).length, 0);
+});
+
+test("appendHistoryText：接在尾端、既有內容原樣保留", () => {
+  const out = appendHistoryText(HIST_TXT, [{ date: "2026-11-28", code: "2881", score: 61.5 }]);
+  assert.ok(out.startsWith(HIST_TXT.replace(/\n\]\n$/, "")));
+  assert.ok(out.includes('"risk": 36.0'));
+  const arr = JSON.parse(out);
+  assert.equal(arr.length, 2);
+  assert.equal(arr[1].code, "2881");
+  assert.equal(JSON.parse(appendHistoryText("[]\n", [{ code: "1" }])).length, 1);
+  assert.equal(appendHistoryText(HIST_TXT, []), HIST_TXT);
 });

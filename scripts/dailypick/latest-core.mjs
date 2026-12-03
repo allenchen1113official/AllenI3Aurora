@@ -124,6 +124,69 @@ export function pkgYmd(r) {
   return m ? m[1] : ymdOf(r && r.date);
 }
 
+/* ── 分析紀錄自動補登（2026-12-03） ───────────────────────────────
+   Claude 排程分析完應追加 history.json 並推送 main；實際多次發生「送審包已進 content 分支、
+   history.json 卻沒推上來」（12/1 南亞、12/2 國泰金），前台與後台因此停在上一檔。
+   這裡以送審包 fb.txt（固定版型）還原一筆分析紀錄，由 focus-update.yml 自動補上。 */
+export const BACKFILL_GRACE_MIN = 45;   // 送審包產出後先等排程自己推 history.json，逾時才補登
+
+/* 由 fb.txt 還原 history.json 的一筆紀錄；必要欄位（代號、名稱、分數、燈號）缺任何一項回傳 null。 */
+export function recordFromCaption({ text, ymd, date = "", lookup = null }) {
+  const t = String(text || "");
+  const m = t.match(/^\s*(.+?)[（(]\s*(\d{4,6}[A-Z]?)\s*[）)]\s*收\s*[\d,.]+\s*元.*?綜合評分\s*(\d+(?:\.\d+)?)\s*[／\/]\s*100[，,]\s*([^・･·\s]+燈)\s*[・･·]\s*([^；;，,。\s]+)[；;]\s*模型判讀[:：]\s*([^。\s]+)/m);
+  if (!m) return null;
+  const trio = t.match(/公司品質\s*(\d+(?:\.\d+)?)\s*分[、,，]\s*投資時機\s*(\d+(?:\.\d+)?)\s*分[、,，]\s*投資安全\s*(\d+(?:\.\d+)?)\s*分/);
+  const cov = t.match(/資料完整度\s*(\d+(?:\.\d+)?)\s*%/);
+  const basis = t.match(/資料基準[:：]\s*(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+  const iso = basis ? `${basis[1]}-${basis[2].padStart(2, "0")}-${basis[3].padStart(2, "0")}`
+    : (ymdOf(date).length === 8 ? `${ymdOf(date).slice(0, 4)}-${ymdOf(date).slice(4, 6)}-${ymdOf(date).slice(6, 8)}` : "");
+  if (!iso) return null;
+  const code = m[2];
+  const q = (lookup && lookup(code)) || {};
+  return {
+    date: iso, code, name: clean(m[1]), market: String(q.market || ""), industry: String(q.industry || ""),
+    score: num(m[3]), light: m[4], rating: m[5],
+    quality: trio ? num(trio[1]) : null, timing: trio ? num(trio[2]) : null, risk: trio ? num(trio[3]) : null,
+    coverage: cov ? Math.round(num(cov[1]) * 10) / 1000 : null,
+    action: m[6], folder: `daily_pick/${ymd}`, backfilled: true,
+  };
+}
+
+/* 找出 content 分支有送審包、history.json 卻沒有對應紀錄的日期，回傳要補登的紀錄（舊到新）。
+   條件：manifest topic＝dailypick、圖卡檔名帶代號、該代號不在 history、資料夾日期晚於 history 最後一筆的資料夾、
+   且送審包已產出超過 BACKFILL_GRACE_MIN 分鐘（producedAt 讀不到視為已逾時）。 */
+export function missingRecords({ history, tree = [], readText = () => "", lookup = null, now = new Date(), graceMin = BACKFILL_GRACE_MIN }) {
+  const rows = (Array.isArray(history) ? history : []).filter((r) => r && r.code);
+  const done = new Set(rows.map((r) => String(r.code)));
+  const lastYmd = rows.map(pkgYmd).sort().pop() || "";
+  const days = [...new Set((tree || []).map((p) => (p.match(new RegExp(`^${CONTENT_ROOT}/(\\d{8})/`)) || [])[1]).filter(Boolean))].sort();
+  const out = [];
+  for (const ymd of days) {
+    if (ymd <= lastYmd) continue;
+    const dir = `${CONTENT_ROOT}/${ymd}/`;
+    let manifest = null;
+    try { const t = readText(dir + "manifest.json"); manifest = t ? JSON.parse(t) : null; } catch { manifest = null; }
+    if (!manifest || manifest.topic !== "dailypick") continue;
+    const at = Date.parse(manifest.producedAt || "");
+    if (Number.isFinite(at) && now.getTime() - at < graceMin * 60000) continue;
+    const rec = recordFromCaption({ text: readText(dir + "fb.txt"), ymd, date: manifest.date, lookup });
+    if (!rec || done.has(rec.code)) continue;
+    if (!(tree || []).some((p) => p.startsWith(dir) && p.slice(dir.length).replace(/^_publish\//, "").startsWith(rec.code + "_"))) continue;
+    done.add(rec.code);
+    out.push(rec);
+  }
+  return out;
+}
+
+/* 把紀錄接到 history.json 原文尾端（不重排既有內容：既有列由 Python 產出，36.0 這類寫法要原樣保留）。 */
+export function appendHistoryText(text, records) {
+  const line = (r) => " {" + Object.entries(r).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(", ") + "}";
+  const body = String(text || "").replace(/\s*\]\s*$/, "");
+  if (!records.length || body === String(text || "")) return String(text || "");
+  const sep = /\[\s*$/.test(body) ? "\n" : ",\n";
+  return body + sep + records.map(line).join(",\n") + "\n]\n";
+}
+
 /* 組出 data/dailypick/latest.json。
    history：history.json 陣列；tree：content 分支 content/dailypick/ 下的檔案路徑；
    readText(path)：讀 content 分支檔案內容（讀不到回傳空字串）。 */
