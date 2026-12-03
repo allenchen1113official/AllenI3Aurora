@@ -142,6 +142,46 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261203_20261203",
+      "topic": "pn-caijing-20261203",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-dcf-20261203_20261203",
+      "topic": "pn-dcf-20261203",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261203_20261203",
       "topic": "pn-yutinghao-20261203",
       "queueState": "done",
@@ -314,6 +354,34 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261203_20261203",
+      "topic": "pn-caijing-20261203",
+      "date": "20261203",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-03T20:35:24+08:00",
+      "title": "美股本益比殺30%：買點到了？3個關鍵先看基本面",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-dcf-20261203_20261203",
+      "topic": "pn-dcf-20261203",
+      "date": "20261203",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-03T20:39:19+08:00",
+      "title": "00981A還能長期存嗎？3個重點看懂主動式ETF怎麼配",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261203_20261203",
       "topic": "pn-yutinghao-20261203",
       "date": "20261203",
@@ -412,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-03T12:28:45.478Z"
+  "generatedAt": "2026-12-03T12:43:29.371Z"
 }
