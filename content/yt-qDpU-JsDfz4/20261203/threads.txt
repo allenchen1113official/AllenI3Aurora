@@ -1,0 +1,12 @@
+AI 氣象預報 3 個突破：每小時更新、降雨誤差最多降 60%，DeepMind WeatherNext 3 怎麼做到？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/03
+📺 影片來源：Two Minute Papers〈DeepMind 剛讓我們看見 AI 真正的用途〉
+
+① WeatherNext 3 從傳統約 6 小時一次，改成每小時產出一次全球預報，搶回防災的關鍵時間。
+② 只在需要的地方加密：高空用粗網格、地面用細網格，兼顧速度與在地地形細節。
+③ 除了傳統模型的二手資料，也直接用衛星、雷達與地面測站的原始觀測訓練，避免繼承舊模型的偏差。
+
+💡 一句話總結：WeatherNext 3 用多尺度網格加真實觀測資料，讓 AI 氣象預報同時更快、更準、更便宜，但還不能完全取代物理模型。
+
+原片：https://www.youtube.com/watch?v=qDpU-JsDfz4
+#YouTube重點筆記

@@ -1,0 +1,12 @@
+Home Assistant 2026.12 必看 7 大更新：語音喚醒二次確認、資料庫空間一眼看穿
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/03
+📺 影片來源：Everything Smart Home〈Home Assistant 2026.12 新功能總整〉
+
+① 語音計時器變成實體，可在儀表板操作、也能寫進自動化；實驗室「新一代語音」由伺服器再確認喚醒詞，誤觸發更少、指令可一口氣講完。
+② 攝影機改用內建播放器：顯示 WebRTC／HLS、支援子母畫面與縮放、觀看時不休眠。
+③ 窗簾、車庫門等 cover 裝置依類型有專屬外觀與動畫。
+
+💡 一句話總結：2026.12 把語音、攝影機與系統診斷都補強，最實用的是資料庫空間分析與攝影機子母畫面。
+
+原片：https://www.youtube.com/watch?v=s1LZnCTXrCo
+#YouTube重點筆記
