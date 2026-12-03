@@ -58,3 +58,13 @@
   兩個 workflow 都改為 checkout `main` 最新，推送時 rebase 衝突以本次產出為準（`-X theirs`），
   三次重試都失敗會讓該次執行標為失敗（不再靜默成功）。
 - 後台仍顯示「待分析」時：到「排程監控」重新執行「每日來一股 · 分析順序清單」與「更新今日關注動態」。
+
+## 分析紀錄自動補登（2026-12-03）
+
+排程分析完應追加 `history.json` 推送 main，但 12/1（南亞）、12/2（國泰金）都發生「送審包已進 `content` 分支、`history.json` 沒推上來」，前台與後台停在上一檔。現在由 `focus-update.yml` 自動補上：
+
+- `update-latest.mjs` 每次執行先比對（`latest-core.mjs` 的 `missingRecords`）：`content/dailypick/<YYYYMMDD>/` 有送審包（manifest `topic`＝dailypick、圖卡檔名帶代號）、該代號不在 `history.json`、資料夾日期晚於最後一筆紀錄、且產出已超過 45 分鐘（`BACKFILL_GRACE_MIN`，先留給排程自己推）→ 依 `fb.txt` 還原一筆（`recordFromCaption`；市場／產業取自 `queue.json`），接在 `history.json` 尾端並標 `"backfilled": true`。
+- workflow 把 `history.json` 一併提交，並觸發 `dailypick-queue.yml` 重排（後台已分析／下一檔跟著更新）。執行摘要會有「已依送審包自動補登」警告。
+- `social-publish.yml` 匯入後偵測 `content/dailypick` 有變動即觸發 `focus-update.yml`（與週報／午報共用 `weekly_sync`），圖卡不必等 3 小時。
+- `coverage` 取文案「資料完整度 N%」（整數百分比），比排程原始值少小數位；`copywriter.py` 版型改動時同步調整 `recordFromCaption` 與 `parseFbCaption`。
+- 根因（排程那一輪為何沒推 `history.json`）仍須看 Mac mini 排程的執行紀錄；補登只是讓網站不再卡住。

@@ -9,10 +9,11 @@
    讀 data/dailypick/history.json 與 content 分支的 PilotOne 送審包
    （content/dailypick/<YYYYMMDD>/），純邏輯在 latest-core.mjs。
    content 分支讀不到時只用 history.json 的摘要；任何失敗都不覆寫既有檔案。
+   送審包已在 content 分支、history.json 卻缺該筆（排程沒推上來）時，依 fb.txt 自動補登。
    ===================================================================== */
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { buildLatest, focusItem, insertFocus, CONTENT_ROOT } from "./latest-core.mjs";
+import { buildLatest, focusItem, insertFocus, CONTENT_ROOT, missingRecords, appendHistoryText } from "./latest-core.mjs";
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -20,6 +21,7 @@ const REF = arg("--ref", "origin/content");
 const HISTORY = arg("--history", "data/dailypick/history.json");
 const OUT = arg("--out", "data/dailypick/latest.json");
 const FOCUS = arg("--focus", "data/focus.json");
+const QUEUE = arg("--queue", "data/dailypick/queue.json");
 const REPO = process.env.GITHUB_REPOSITORY || "allenchen1113official/AllenI3Aurora";
 
 function taipeiYmd(date = new Date()) {
@@ -32,14 +34,31 @@ const TODAY = arg("--today", taipeiYmd());
 const git = (...a) => execFileSync("git", ["-c", "core.quotePath=false", ...a], { encoding: "utf8", maxBuffer: 32 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
 const stable = (o) => { const c = JSON.parse(JSON.stringify(o)); delete c.updatedAt; return JSON.stringify(c); };
 
-let history;
-try { history = JSON.parse(readFileSync(HISTORY, "utf8")); }
+let history, historyText = "";
+try { historyText = readFileSync(HISTORY, "utf8"); history = JSON.parse(historyText); }
 catch (e) { console.error(`讀不到 ${HISTORY}（${e.message}）→ 不更新。`); process.exit(0); }
 
 let tree = [];
 try { tree = git("ls-tree", "-r", "--name-only", REF, CONTENT_ROOT + "/").split("\n").filter(Boolean); }
 catch { console.error(`讀不到 ${REF} 的 ${CONTENT_ROOT}/（尚未 fetch content 分支？）→ 只用分析紀錄摘要。`); }
 const readText = (path) => { try { return tree.includes(path) ? git("show", `${REF}:${path}`) : ""; } catch { return ""; } };
+
+// 送審包已進 content 分支、history.json 卻沒有對應紀錄（排程沒推上來）→ 依 fb.txt 自動補登。
+try {
+  let items = [];
+  try { items = JSON.parse(readFileSync(QUEUE, "utf8")).items || []; } catch { items = []; }
+  const lookup = (code) => items.find((x) => String(x.code) === String(code)) || null;
+  const miss = missingRecords({ history, tree, readText, lookup });
+  if (miss.length) {
+    const next = appendHistoryText(historyText, miss);
+    const parsed = JSON.parse(next);
+    if (Array.isArray(parsed) && parsed.length === history.length + miss.length) {
+      writeFileSync(HISTORY, next);
+      history = parsed;
+      for (const r of miss) console.log(`::warning::分析紀錄缺 ${r.folder}（${r.code} ${r.name}）→ 已依送審包自動補登 ${HISTORY}`);
+    }
+  }
+} catch (e) { console.error(`自動補登分析紀錄失敗（略過）：${e.message}`); }
 
 const data = buildLatest({ history, tree, readText, repo: REPO, ref: "content" });
 if (!data) { console.error("分析紀錄是空的 → 不更新。"); process.exit(0); }

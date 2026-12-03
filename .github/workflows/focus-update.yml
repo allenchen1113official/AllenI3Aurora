@@ -37,6 +37,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write   # 自動補登分析紀錄後觸發 dailypick-queue.yml 重排（GITHUB_TOKEN 的 push 不會觸發其他 workflow）
 
 jobs:
   update:
@@ -75,12 +76,16 @@ jobs:
       - name: 抓常聽 Podcast 官方 RSS 並更新 data/podcast-episodes.json（各節目最新一集）
         run: node scripts/podcast/update-feeds.mjs
       - name: 有變動才提交
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json data/weekly.json data/noon.json data/noon-archive.json assets/ytnotes)" ]]; then
+          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json data/dailypick/history.json data/weekly.json data/noon.json data/noon-archive.json assets/ytnotes)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A assets/ytnotes 2>/dev/null || true
             git add data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json
+            backfilled=""
+            if [[ -n "$(git status --porcelain data/dailypick/history.json)" ]]; then git add data/dailypick/history.json; backfilled=1; fi
             git add data/weekly.json 2>/dev/null || true
             git add data/noon.json data/noon-archive.json 2>/dev/null || true
             git commit -m "chore(newsletter): 自動更新今日關注動態與本期報報 [skip ci]"
@@ -92,6 +97,10 @@ jobs:
               echo "push 失敗，第 $i 次重試"; sleep 10
             done
             if [[ -z "$ok" ]]; then echo "::error::今日關注動態推送失敗（3 次重試皆未成功）"; exit 1; fi
+            # 分析紀錄是自動補登的 → 後台「每日來一股」的已分析／下一檔也要跟著重排。
+            if [[ -n "$backfilled" ]]; then
+              gh workflow run dailypick-queue.yml --ref main -R "$GITHUB_REPOSITORY" || echo "::warning::觸發 dailypick-queue.yml 失敗（下一次排程會重排）"
+            fi
           else
             echo "今日關注動態與本期報報無變動，略過提交。"
           fi
