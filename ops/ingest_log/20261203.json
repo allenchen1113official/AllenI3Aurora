@@ -2,6 +2,26 @@
   "date": "2026-12-03",
   "posts": [
     {
+      "id": "cs_txf-flash_20261203",
+      "topic": "txf-flash",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tsm-prebrief_20261203",
       "topic": "tsm-prebrief",
       "queueState": "done",
@@ -98,6 +118,26 @@
       "th": {
         "state": "published",
         "url": "https://www.threads.com/@allenchen1113.official/post/DgeWc8fFHj7",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261203_20261203",
+      "topic": "pn-zhaohua-20261203",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
         "error": null
       }
     },
@@ -220,6 +260,20 @@
       ]
     },
     {
+      "id": "cs_pn-zhaohua-20261203_20261203",
+      "topic": "pn-zhaohua-20261203",
+      "date": "20261203",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-03T16:55:32+08:00",
+      "title": "反彈8天大盤漲2成，3個檢查看你的持股有沒有跟上",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_stock-3661_20261203",
       "topic": "stock-3661",
       "date": "20261203",
@@ -241,6 +295,20 @@
       "auto": false,
       "producedAt": "2026-12-03T06:57:00+08:00",
       "title": "今日關注動態｜台股盤前速報 2026/12/03（週四）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_txf-flash_20261203",
+      "topic": "txf-flash",
+      "date": "20261203",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-03T16:56:44+08:00",
+      "title": "加權大漲 791.08 點、微台散戶多空比驟降至 +3.41%：給期貨交易人的 3 個籌碼訊號",
       "channels": [
         "fb",
         "ig",
@@ -276,5 +344,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-03T05:17:37.014Z"
+  "generatedAt": "2026-12-03T09:01:56.362Z"
 }
