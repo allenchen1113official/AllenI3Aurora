@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "topic": "txf-flash",
+  "date": "2026-12-03",
+  "title": "加權大漲 791.08 點、微台散戶多空比驟降至 +3.41%：給期貨交易人的 3 個籌碼訊號",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "TXFFlash_Chips_2026-12-03.png",
+        "TXFFlash_Flash_2026-12-03.png",
+        "TXFFlash_Retail_2026-12-03.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "TXFFlash_Chips_2026-12-03.png",
+        "TXFFlash_Flash_2026-12-03.png",
+        "TXFFlash_Retail_2026-12-03.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "TXFFlash_Chips_2026-12-03.png",
+        "TXFFlash_Flash_2026-12-03.png",
+        "TXFFlash_Retail_2026-12-03.png"
+      ]
+    }
+  },
+  "producedBy": "trig_01AX9chVhyFpy13mDpmyLYQJ",
+  "producedAt": "2026-12-03T16:56:44+08:00"
+}
