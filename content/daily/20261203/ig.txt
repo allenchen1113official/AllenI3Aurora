@@ -1,0 +1,29 @@
+今日關注動態｜艾倫極光日報 2026/12/03（週四）
+
+📌 今日重點
+Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現。無人機物流與公共安全同步加速：Amazon 每日 6,000 趟配送、Tucson 啟動 DFR 試辦；攝影圈則迎來 Fujifilm X-T6 與輕量化 XF50-140 II。
+
+🌾 智慧農業：Calyx 完成 1,000 萬美元 B 輪：AI 鏡頭管理雞舍
+🔗 https://growinagri.substack.com/p/2nd-december-2026-growinagri-daily
+
+🏠 智慧家庭／IoT：Home Assistant 2026.12「Under cover」正式釋出，支援 Matter 1.5 開合裝置
+🔗 https://home-assistant.io/blog/2026/12/02/release-202612
+
+🚁 無人機系統：Amazon：Prime Air 每天全美 6,000 趟無人機配送
+🔗 https://dronexl.co/2026/12/02/amazon-drones-columbus-6000-a-day/
+
+🇮🇸 冰島旅行：北部、東部與高地暴風雪警報，自駕前先查 road.is
+🔗 https://www.icelandreview.com/news/iceland-weather-warnings-saturday-november-28-2026/
+
+📷 攝影：Fujifilm X-T6 於巴黎 X Summit 發表：40.2MP、8K 錄影
+🔗 https://photoinduced.com/32463/fujifilm-finishes-2026-strong-with-new-products/
+
+🎷 薩克斯風：次中音 Ralph Moore 睽違多年新專輯《Convergence》
+🔗 https://www.wtju.net/new-jazz-releases-11-30-2026/
+
+🎾 網球：ATP 公布 2026 年度獎項提名，球迷票選 12/3 截止
+🔗 https://www.atptour.com/en/news/atp-awards-2026-categories-nominees
+
+艾倫極光日報 ALLEN I³ AURORA
+
+#艾倫極光日報 #智慧農業 #SmartHome #IoT #Matter #無人機 #冰島旅行 #攝影 #薩克斯風 #網球

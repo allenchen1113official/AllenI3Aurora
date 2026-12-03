@@ -1,0 +1,18 @@
+今日關注動態｜艾倫極光日報 2026/12/03（週四）
+
+今日重點：HA 支援 Matter 1.5、SmartThings API 改收費；無人機配送加速。
+
+🌾 智慧農業：Calyx 獲千萬美元 B 輪，AI 管雞舍
+🏠 智慧家庭／IoT：HA 2026.12 支援 Matter 1.5
+🚁 無人機系統：Prime Air 每天 6,000 趟配送
+🇮🇸 冰島旅行：暴風雪警報，自駕先查 road.is
+📷 攝影：Fujifilm X-T6 發表，40.2MP
+🎷 薩克斯風：Ralph Moore 新專輯《Convergence》
+🎾 網球：ATP 年度獎項提名出爐
+
+🔗 https://www.wtju.net/new-jazz-releases-11-30-2026/
+🔗 https://home-assistant.io/blog/2026/12/02/release-202612
+🔗 https://dronexl.co/2026/12/02/amazon-drones-columbus-6000-a-day/
+
+艾倫極光日報 ALLEN I³ AURORA
+#艾倫極光日報
