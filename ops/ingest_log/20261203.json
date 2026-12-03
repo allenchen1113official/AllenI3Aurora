@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261203",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_stock-3661_20261203",
       "topic": "stock-3661",
       "queueState": "done",
@@ -118,6 +138,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261203",
+      "topic": "noon",
+      "date": "20261203",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-03T11:35:11+08:00",
+      "title": "5 大午間訊號：輝達聽證、美債破 5%、後量子加密，為什麼同時牽動你的投資與資安？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_stock-3661_20261203",
       "topic": "stock-3661",
       "date": "20261203",
@@ -174,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-03T03:03:54.139Z"
+  "generatedAt": "2026-12-03T03:59:03.269Z"
 }
