@@ -21,6 +21,10 @@ Allen 的決定：只做後台勾選的節目（先開 游庭皓的財經皓角�
 - 前台：`aurora-data.js` 讀 `data/podnotes.json` 成 `AURORA.podNotes`（source `notes`），同節目同日優先於後台／內建集數；**未轉錄成功的集數不發布**（只有 RSS 節目說明、還沒有逐字稿筆記者前台一律不顯示，該節目顯示上一集已完成的筆記）；首頁只放最新 1 則，`podcast.html` 列各節目最新一集＋歷期重點筆記；`podcast.html?pn=<集數ID>#pn-<集數ID>` 直接展開該集圖卡（社群文案用這個連結）。
 - 後台 `admin/#podnotes`：筆記與逐字稿（可搜尋、複製）／手動新增／處理進度／啟用節目。
 
+## 排程補位（2026-12-03）
+
+`podnotes.yml` 的 GitHub cron 常延後數小時（2026-12-03 台北 10:17 那輪到 12:30 仍未觸發，當天早上的集數沒有筆記）。`social-publish.yml` 常駐輪詢的 `podnotes_sync` 約每 10 分鐘查一次：時點（台北 10:17／13:47／20:17／22:47）過了 8 分鐘、且 `podnotes.yml` 自該時點起沒有任何執行（排程、手動、push 皆算）就以 workflow_dispatch 觸發；超過 200 分鐘不補，留給下一個時點。判斷邏輯 `scripts/podnotes/slot.mjs`（`SLOTS` 須與 `podnotes.yml` 的 cron 一致），測試 `node --test scripts/podnotes/slot.test.mjs`。遲到的 cron 之後才觸發也無妨，已處理的集數會略過。
+
 ## 手動新增一集（後台 `admin/#podnotes` →「手動新增」，2026-11-29）
 
 指定**單一集**做筆記：不受「啟用節目」與 36 小時時間窗限制，可補做舊集、同一天的第二集，或不在常聽清單的節目。三種方式：
