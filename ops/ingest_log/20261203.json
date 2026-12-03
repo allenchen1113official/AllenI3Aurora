@@ -24,19 +24,19 @@
     {
       "id": "cs_daily_20261203",
       "topic": "daily",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -106,5 +106,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-03T00:12:38.579Z"
+  "generatedAt": "2026-12-03T00:34:01.045Z"
 }
