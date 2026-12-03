@@ -18,7 +18,7 @@ Allen 的決定：只做後台勾選的節目（先開 游庭皓的財經皓角�
 
 ## 前台與後台
 
-- 前台：`aurora-data.js` 讀 `data/podnotes.json` 成 `AURORA.podNotes`（source `notes`），同節目同日優先於後台／內建與 RSS 節目說明；首頁只放最新 1 則，`podcast.html` 列各節目最新一集＋歷期重點筆記；`podcast.html?pn=<集數ID>#pn-<集數ID>` 直接展開該集圖卡（社群文案用這個連結）。
+- 前台：`aurora-data.js` 讀 `data/podnotes.json` 成 `AURORA.podNotes`（source `notes`），同節目同日優先於後台／內建集數；**未轉錄成功的集數不發布**（只有 RSS 節目說明、還沒有逐字稿筆記者前台一律不顯示，該節目顯示上一集已完成的筆記）；首頁只放最新 1 則，`podcast.html` 列各節目最新一集＋歷期重點筆記；`podcast.html?pn=<集數ID>#pn-<集數ID>` 直接展開該集圖卡（社群文案用這個連結）。
 - 後台 `admin/#podnotes`：筆記與逐字稿（可搜尋、複製）／手動新增／處理進度／啟用節目。
 
 ## 手動新增一集（後台 `admin/#podnotes` →「手動新增」，2026-11-29）

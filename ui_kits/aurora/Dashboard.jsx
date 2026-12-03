@@ -575,21 +575,26 @@
      合併邏輯：每個節目（show）各取最新一集（日期數字化新者優先，同日比 sort），
      依「常聽 Podcast」清單（KIT.podcasts）對應節目；有集數者以摘要卡呈現
      （可展開康乃爾筆記圖卡＋前往收聽），並依日期新→舊排序、最新一集標記於首；
-     尚無集數的常聽節目維持原本的精簡連結卡殿後。 */
+     尚無集數的常聽節目維持原本的精簡連結卡殿後。
+     2026-12-03：未轉錄成功的集數不發布——只有官方 RSS 節目說明（source:"rss"）、
+     還沒有逐字稿筆記的集數一律不顯示；該節目改顯示上一集已完成的筆記，沒有就退回連結卡。 */
+  /* podcast-merge:start */
   const epDateNum = (s) => Number(String(s == null ? "" : s).replace(/\D/g, "")) || 0;
   // 遞減排序比較器：b 較新（日期大、同日 sort 大）時回傳正值。
   const epNewer = (a, b) => (epDateNum(b.date) - epDateNum(a.date)) || ((Number(b.sort) || 0) - (Number(a.sort) || 0));
 
-  // 同日優先序：逐字稿整理的重點筆記（notes）＞ 後台／內建集數 ＞ RSS 節目說明
+  // 同日優先序：逐字稿整理的重點筆記（notes）＞ 後台／內建集數
   const epRank = (x) => (x && x.source === "notes" ? 2 : x && x.source === "rss" ? 0 : 1);
+  // 可發布的集數：已發布，且不是「只有 RSS 節目說明、尚未轉錄」的集數。
+  const epPublishable = (e) => !!e && (!e.status || e.status === "published") && e.source !== "rss";
 
   /* 各節目（show）→ 該節目最新一集。 */
   function latestEpisodeByShow() {
     const map = new Map();
-    // 後台／內建集數＋官方 RSS 最新一集（aurora-data.js 的 rssEpisodes）；同節目取日期新者，
-    // 同日時後台編修的集數（含康乃爾筆記）優先於 RSS。
+    // 後台／內建集數＋逐字稿重點筆記（aurora-data.js 的 podNotes）；同節目取日期新者，
+    // 同日時逐字稿筆記優先。官方 RSS 最新一集（rssEpisodes）尚未轉錄，不列入（epPublishable）。
     (window.KIT.podcastEpisodes || []).concat((window.AURORA && window.AURORA.podNotes) || [], (window.AURORA && window.AURORA.rssEpisodes) || [])
-      .filter((e) => e && (!e.status || e.status === "published"))
+      .filter(epPublishable)
       .forEach((e) => {
         // 節目名互相包含者視為同一節目（如「Lex Fridman」與 RSS 的「Lex Fridman Podcast」）
         const raw = String(e.show || "").trim().toLowerCase();
@@ -629,6 +634,7 @@
     const linkOnly = items.filter((x) => !x.ep);
     return withEp.concat(linkOnly);
   }
+  /* podcast-merge:end */
 
   /* 一頁康乃爾筆記圖卡：左欄線索（Cues）、右欄筆記（Notes）、底部總結（Summary）。 */
   function CornellCard({ ep }) {
