@@ -44,19 +44,19 @@
     {
       "id": "cs_noon_20261203",
       "topic": "noon",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -208,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-03T03:59:03.269Z"
+  "generatedAt": "2026-12-03T04:20:12.748Z"
 }
