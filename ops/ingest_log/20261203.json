@@ -62,6 +62,46 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261203_20261203",
+      "topic": "pn-ailanren-20261203",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-yutinghao-20261203_20261203",
+      "topic": "pn-yutinghao-20261203",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_stock-3661_20261203",
       "topic": "stock-3661",
       "queueState": "done",
@@ -152,6 +192,34 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261203_20261203",
+      "topic": "pn-ailanren-20261203",
+      "date": "20261203",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-03T12:39:19+08:00",
+      "title": "Netflix 把 AI 推給一萬多人後：用 3 位法官解決答案打架",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-yutinghao-20261203_20261203",
+      "topic": "pn-yutinghao-20261203",
+      "date": "20261203",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-03T12:46:11+08:00",
+      "title": "VIX七天腰斬！3個重點看懂美股反彈、AI四年報酬與電力缺口",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_stock-3661_20261203",
       "topic": "stock-3661",
       "date": "20261203",
@@ -208,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-03T04:27:35.255Z"
+  "generatedAt": "2026-12-03T04:48:41.504Z"
 }
