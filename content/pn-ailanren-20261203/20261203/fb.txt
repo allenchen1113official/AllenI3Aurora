@@ -1,0 +1,29 @@
+Netflix 把 AI 推給一萬多人後：用 3 位法官解決答案打架
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜今日關注動態｜常聽 Podcast 重點筆記 2026/12/03（週四）
+
+🎧 節目來源：AI懶人報〈EP499 – Netflix 怎麼把 AI 推給全公司？接上 MCP 之後，真正難的是「該聽誰的」｜AI Engineer Code Summit 2026 演講重點〉（2026-12-03・11 分）
+
+同一個問題，兩個系統給了不同答案，AI agent 到底該聽誰的？
+公司把 AI 接上越多資料，這個問題越容易出現。
+
+這集 AI 懶人報 EP499，整理 Netflix 資深工程經理 Utkarsh Shrivastava 在 AI Engineer Code Summit 2026 的演講：他們把內部 AI agent 平台推給一萬多名員工，接上 MCP 之後遇到的真正難題。
+
+1️⃣ 工具選哪家沒那麼重要：真正花時間的是公司自己的 skills、MCP，以及有人把關的流程。
+2️⃣ 兩個答案都對：問「那場比賽多少人看」，分析系統答 1,240 萬（三場主賽平均），直播系統答近 1,700 萬（最高峰），agent 卻只挑一個講。
+3️⃣ 先上權限、再做測試：用 RBAC 依角色開權限，放在平台入口；再用 eval 加 CI，從 20–50 題真的出過錯的問題開始，改 connector、改 prompt、換模型都要重跑。
+4️⃣ 三位法官：擁有者、證據、直覺。做了收不回來的動作，先停下來問人。
+
+重點不是指定誰贏，而是建一套能裁決衝突的機制。
+
+你的公司導入 AI 時，有遇過「不同系統答案打架」的情況嗎？留言分享你的經驗。
+
+非投資建議
+
+💡 一句話總結：MCP 讓資料好接，真正難的是衝突時 agent 該聽誰的，答案是建一套裁決機制。
+
+📝 康乃爾筆記全文：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261203#pn-ailanren-20261203
+🎧 收聽原節目：https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/e648816d-a87f-4132-8c51-a3a4405bb5c6
+
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AI #MCP #AIAgent #企業AI #Netflix #AIEngineer #LLM #平台工程

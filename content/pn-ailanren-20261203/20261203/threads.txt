@@ -1,0 +1,8 @@
+Netflix 把 AI 推給一萬多人後：用 3 位法官解決答案打架
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/03
+🎧 節目來源：AI懶人報〈EP499 – Netflix 怎麼把 AI 推給全公司？…〉
+
+Netflix 這場演講最有感的一點：MCP 讓資料很好接，問題反而是答案太多。同樣問「那場比賽多少人看」，分析系統說 1,240 萬，直播系統說近 1,700 萬，兩個都對，只是一個算平均、一個算最高峰。agent 只會挑一個講，問的人還不知道有另一個答案。他們的做法不是指定誰贏，而是用權限、eval 和三位法官去裁決。你覺得公司裡「該聽誰的」，現在有人在管嗎？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261203#pn-ailanren-20261203
+#Podcast重點筆記
