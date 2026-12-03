@@ -22,6 +22,26 @@
       }
     },
     {
+      "id": "cs_daily_20261203",
+      "topic": "daily",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_stock-3661_20261203",
       "topic": "stock-3661",
       "queueState": "done",
@@ -43,6 +63,20 @@
     }
   ],
   "lastIngest": [
+    {
+      "id": "cs_daily_20261203",
+      "topic": "daily",
+      "date": "20261203",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-03T08:09:09+08:00",
+      "title": "今日關注動態｜艾倫極光日報 2026/12/03（週四）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
     {
       "id": "cs_stock-3661_20261203",
       "topic": "stock-3661",
@@ -72,5 +106,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T23:58:27.458Z"
+  "generatedAt": "2026-12-03T00:12:38.579Z"
 }
