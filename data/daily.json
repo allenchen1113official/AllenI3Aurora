@@ -1,10 +1,10 @@
 {
-  "date": "2026.12.03",
-  "dateLabel": "2026/12/03（四）",
-  "asOf": "2026.12.03",
+  "date": "2026.12.04",
+  "dateLabel": "2026/12/04（五）",
+  "asOf": "2026.12.04",
   "title": "艾倫極光日報",
   "subtitle": "每日科技與生活動態",
-  "summary": "【日報】艾倫極光日報｜2026.12.03 Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現。無人機物流與公共安全同步加速：Amazon 每日 6,000 趟配送、Tucson 啟動 DFR 試辦；… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+  "summary": "【日報】艾倫極光日報｜2026.12.04 科技、旅行、攝影與音樂的每日精選速報，用三分鐘掌握今天最值得知道的動態。洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
   "hashtags": "#艾倫極光日報 #日報 #智慧農業 #智慧家庭 #無人機 #冰島旅行 #攝影 #薩克斯風 #網球 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "focusNote": "Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現。無人機物流與公共安全同步加速：Amazon 每日 6,000 趟配送、Tucson 啟動 DFR 試辦；攝影圈則迎來 Fujifilm X-T6 與輕量化 XF50-140 II。",
   "sections": [
@@ -193,10 +193,10 @@
   ],
   "cover": {
     "title": "今日日報封面",
-    "drive": "",
-    "local": "assets/rabbit-reading.jpeg"
+    "local": "assets/rabbit-reading.jpeg",
+    "drive": ""
   },
   "source": "https://docs.google.com/document/d/1wdS1wo6BwEvAmotKY3bwgXbpJzBKKtfewKBJmD1qPhc/edit?usp=drivesdk",
   "note": "每日日報彙整科技與生活動態，每則附原始來源連結。完整內容以 Google Drive 當日日報原文為準；本頁為一頁式彙整呈現。",
-  "updatedAt": "2026-12-02T23:18:52.872Z"
+  "updatedAt": "2026-12-03T19:50:56.841Z"
 }
