@@ -84,19 +84,19 @@
     {
       "id": "cs_dailypick_20261203",
       "topic": "dailypick",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -378,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-03T10:52:03.842Z"
+  "generatedAt": "2026-12-03T11:28:26.961Z"
 }
