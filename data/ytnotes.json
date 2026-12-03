@@ -1,6 +1,104 @@
 {
- "updatedAt": "2026-11-30T21:23:42+08:00",
+ "updatedAt": "2026-12-03T10:20:39+08:00",
  "items": [
+  {
+   "id": "s1LZnCTXrCo",
+   "title": "Home Assistant 2026.12 新功能總整理！",
+   "author": "Everything Smart Home",
+   "channelUrl": "https://www.youtube.com/channel/UCrVLgIniVg6jW38uVqDRIiQ",
+   "url": "https://www.youtube.com/watch?v=s1LZnCTXrCo",
+   "date": "2026-12-02",
+   "duration": "13 分 37 秒",
+   "category": "科技",
+   "headline": "Home Assistant 2026.12 必看 7 大更新：語音喚醒二次確認、資料庫空間一眼看穿",
+   "thumbnail": "https://i.ytimg.com/vi/s1LZnCTXrCo/hqdefault.jpg",
+   "summary": [
+    "語音計時器變成實體，可在儀表板操作、也能寫進自動化；實驗室「新一代語音」由伺服器再確認喚醒詞，誤觸發更少、指令可一口氣講完。",
+    "攝影機改用內建播放器：顯示 WebRTC／HLS、支援子母畫面與縮放、觀看時不休眠。",
+    "窗簾、車庫門等 cover 裝置依類型有專屬外觀與動畫。",
+    "整合「健康」頁與重開機載入頁，列出最慢的 10 個整合；資料庫分析可找出最吃空間的實體。",
+    "能源儀表板提醒漏加的耗電裝置、電池可分方向計量；另有大量 MCP 工具與 16 個新整合。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "語音有什麼進步？",
+      "note": "語音計時器可視化＋可自動化；新一代語音讓伺服器二次確認喚醒詞"
+     },
+     {
+      "cue": "攝影機怎麼變好用？",
+      "note": "專屬播放器、子母畫面、縮放、看畫面時螢幕不睡"
+     },
+     {
+      "cue": "系統變慢怎麼查？",
+      "note": "整合健康頁、啟動最慢 10 名、資料庫逐實體佔用空間"
+     },
+     {
+      "cue": "能源管理新功能？",
+      "note": "列出漏加的耗電裝置；電池充放電分方向統計"
+     },
+     {
+      "cue": "升級前注意？",
+      "note": "破壞性變更中等數量，多為屬性名稱小調整，先讀發布說明"
+     }
+    ],
+    "summary": "2026.12 把語音、攝影機與系統診斷都補強，最實用的是資料庫空間分析與攝影機子母畫面。"
+   },
+   "added": "20261203",
+   "cards": {
+    "fb": "assets/ytnotes/s1LZnCTXrCo-20261203_FB.png",
+    "ig": "assets/ytnotes/s1LZnCTXrCo-20261203_IG.png"
+   }
+  },
+  {
+   "id": "qDpU-JsDfz4",
+   "title": "DeepMind 剛讓我們看見 AI 真正的用途",
+   "author": "Two Minute Papers",
+   "channelUrl": "https://www.youtube.com/channel/UCbfYPyITQ-7l4upoX8nvctg",
+   "url": "https://www.youtube.com/watch?v=qDpU-JsDfz4",
+   "date": "2026-12-02",
+   "duration": "6 分 53 秒",
+   "category": "AI 應用",
+   "headline": "AI 氣象預報 3 個突破：每小時更新、降雨誤差最多降 60%，DeepMind WeatherNext 3 怎麼做到？",
+   "thumbnail": "https://i.ytimg.com/vi/qDpU-JsDfz4/hqdefault.jpg",
+   "summary": [
+    "WeatherNext 3 從傳統約 6 小時一次，改成每小時產出一次全球預報，搶回防災的關鍵時間。",
+    "只在需要的地方加密：高空用粗網格、地面用細網格，兼顧速度與在地地形細節。",
+    "除了傳統模型的二手資料，也直接用衛星、雷達與地面測站的原始觀測訓練，避免繼承舊模型的偏差。",
+    "論文數據：地面溫濕度誤差最多降約 40%、降雨預報誤差最多降約 60%，更準也更省運算。",
+    "限制仍在：還要靠物理模型輔助、偶見六角形殘影、風場解析度不夠細；未釋出模型權重。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "為什麼要更快？",
+      "note": "颶風轉向、洪水野火時每分鐘都是人命；傳統模型算太久，只能 6 小時更新一次"
+     },
+     {
+      "cue": "怎麼又快又細？",
+      "note": "多尺度輸出：高空粗、地面細，只在重要處加密，避免資料量暴增"
+     },
+     {
+      "cue": "訓練資料換了什麼？",
+      "note": "加入衛星、雷達與測站原始觀測，不只學傳統模型的二手答案"
+     },
+     {
+      "cue": "成效多少？",
+      "note": "溫濕度誤差最多降約 40%，降雨誤差最多降約 60%"
+     },
+     {
+      "cue": "還差在哪？",
+      "note": "仍需物理模型撐腰、有六角形殘影、風場不夠精細"
+     }
+    ],
+    "summary": "WeatherNext 3 用多尺度網格加真實觀測資料，讓 AI 氣象預報同時更快、更準、更便宜，但還不能完全取代物理模型。"
+   },
+   "added": "20261203",
+   "cards": {
+    "fb": "assets/ytnotes/qDpU-JsDfz4-20261203_FB.png",
+    "ig": "assets/ytnotes/qDpU-JsDfz4-20261203_IG.png"
+   }
+  },
   {
    "id": "u6UYsl-KEoc",
    "title": "DeepMind 新 AI 剛剛改變了 AI 競賽",
