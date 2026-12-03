@@ -1,15 +1,15 @@
 {
-  "ymd": "20261202",
-  "date": "2026.12.02",
-  "dateLabel": "2026/12/02（三）",
+  "ymd": "20261203",
+  "date": "2026.12.03",
+  "dateLabel": "2026/12/03（四）",
   "title": "艾倫極光午報",
   "subtitle": "AI・ITS・水資源・科技・財經",
-  "summary": "【午報】艾倫極光午報｜2026.12.02 股神巴菲特辭世，享壽 96 歲，伯克希爾由 Greg Abel 領導，價值投資一個時代畫下句點。",
+  "summary": "【午報】艾倫極光午報｜2026.12.03 輝達風暴延燒：眾院外委會主席 Mast 指法務長 Tim Teter 的閉門證詞與黃仁勳說法矛盾，黃仁勳將於美東 12/3 出席參議院銀行委員會公開聽證；NVDA 12/2 收跌 3.00% 至 151.72 美元。",
   "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "股神巴菲特辭世，享壽 96 歲，伯克希爾由 Greg Abel 領導，價值投資一個時代畫下句點。",
-    "美國 10 年期公債殖利率單日跳升約 13 個基點至 5.06%，10 月 JOLTS 職缺增至 774 萬，降息預期再降溫。",
-    "AI 戰線同時在開源與安全兩端推進：Amazon 發表 1.1 兆參數開放權重模型 Ergo，Anthropic 格子密碼論文則引發「後量子加密是否仍安全」討論。"
+    "輝達風暴延燒：眾院外委會主席 Mast 指法務長 Tim Teter 的閉門證詞與黃仁勳說法矛盾，黃仁勳將於美東 12/3 出席參議院銀行委員會公開聽證；NVDA 12/2 收跌 3.00% 至 151.72 美元。",
+    "利率壓力重回市場：美國 10 年期公債殖利率重回 5% 以上，交易員已完全計入 Fed 下週升息 1 碼（25 個基點）；Salesforce 第四季指引不如預期，盤後重挫約 10.5%。",
+    "後量子資安成為跨領域焦點：NSA 呼籲國安系統立即轉向後量子密碼學（PQC），OpenSSH、WireGuard 同步推進後量子功能。"
   ],
   "sections": [
     {
@@ -18,32 +18,32 @@
       "title": "AI",
       "items": [
         {
-          "title": "Amazon 發表首款開放權重模型 Ergo，1.1 兆參數瞄準企業 AI 代理",
-          "text": "Ergo 參數達 1.1 兆，專為長時程任務與 AI 代理設計，可下載到企業自有基礎設施，或以 SGLang、vLLM 部署。在 Bedrock 搭配 Trainium3 時輸出超過每秒 400 token，turbo mode 約每秒 2,200 token。重點在於讓企業自行掌控模型，保護提示詞與資料。",
-          "sources": [
-            {
-              "name": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
-            }
-          ]
-        },
-        {
-          "title": "Anthropic 格子密碼論文引發討論，Cloudflare：後量子加密仍安全",
-          "text": "Anthropic 11/30 發表四篇論文，提出量子演算法理論上可處理 ML-KEM／ML-DSA 依賴的 Module-LWE、Module-SIS 問題。Cloudflare 分析指出，攻擊需要數十億個邏輯量子位元，在實際參數下比已知古典攻擊還慢，目前沒有實際威脅。AI 輔助研究加快了密碼學界檢驗安全等級的速度，資安團隊應持續關注，不必恐慌。",
-          "sources": [
-            {
-              "name": "Cloudflare Blog",
-              "url": "https://blog.cloudflare.com/pq-is-still-safe/"
-            }
-          ]
-        },
-        {
-          "title": "Google DeepMind 開源 CellGemma，預測細胞對藥物的反應",
-          "text": "CellGemma 能預測細胞對化學藥物、免疫訊號蛋白、基因編輯，以及真實腫瘤治療的反應。模型可在單一工作站 GPU 上做大規模虛擬篩選，採 Apache 2.0 授權開放，AI 加速新藥研發的門檻因此降低。",
+          "title": "Google 發表 Gemini 4 Live：語音首回應延遲降至 0.39 秒，即時翻譯支援 70+ 語言",
+          "text": "Gemini 4 Live 的首次音訊延遲比 Gemini 3.8 Live 縮短 3 倍以上，Tau Voice v2 分數由 65.1% 提升到 79.6%。Gemini 4 Live Translate 把翻譯起始等待從 3 秒以上縮到 2 秒以內，支援 70 多種語言、2,000 多種預設語音，並陸續進入 Gemini app、Google Meet、Google 翻譯與 Live API。即時語音代理的門檻再降，客服、會議與跨語溝通場景最先受惠。",
           "sources": [
             {
               "name": "Google Blog",
-              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+            }
+          ]
+        },
+        {
+          "title": "Nvidia 與 SpaceX 合作太空資料中心，Kyber Galaxy 預計明年入軌",
+          "text": "Nvidia 在 GTC DC 發表與 SpaceX 共同設計的 Kyber Galaxy，內含 72 顆 Rubin GPU 與 32 顆 Vera CPU，體積約為標準 Vera Rubin NVL72 的三分之一，預計明年隨 SpaceX 發射。BCG 估計太空資料中心成本可能是地面的 3 倍，較適合延遲容忍的推論或衛星資料處理。AI 算力的電力與散熱瓶頸，正把基礎設施競賽推向軌道。",
+          "sources": [
+            {
+              "name": "The Next Platform",
+              "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880"
+            }
+          ]
+        },
+        {
+          "title": "DeepMind 結合 AI 代理與形式化驗證，搜尋更快的量子演算法",
+          "text": "Google DeepMind 發表研究，讓 AI 代理提出量子演算法候選，再以形式化驗證確認正確性，登上 Hacker News 熱門。「代理產生＋機器驗證」的組合，讓 AI 從寫程式延伸到可被證明正確的科學發現，也是 AI 進入高可靠領域的關鍵做法。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"
             }
           ]
         }
@@ -55,22 +55,22 @@
       "title": "ITS 智慧型運輸",
       "items": [
         {
-          "title": "FAA 全美停飛事故原因出爐：路由器不相容引發訊息洪泛",
-          "text": "11/13 的 FAA 系統故障波及 22 個航路管制中心中的 17 個，網路每 4 至 5 秒湧入 1,000 次連線嘗試。承包商 L3Harris 指出，原因是兩種路由器不相容，加上線路由銅線改為光纖後情況惡化；FAA 尚未獨立證實。這起事故提醒所有關鍵運輸系統，汰換網路設備時必須做好相容性驗證與監管。",
+          "title": "密西根左轉（Median U-turn）再受關注：FHWA 指致命與傷害事故可減 54%",
+          "text": "密西根左轉要求駕駛先右轉、再於中央分隔帶迴轉完成左轉，雖不直覺卻能消除路口主要衝突點。聯邦公路管理局（FHWA）指出可減少 54% 的致命與傷害事故，密西根州交通部估計安全效益為 30% 至 60%，研究也顯示可提升約 30% 通行效率。對號誌路口改善與交通安全計畫，是低成本、高效益的幾何設計選項。",
           "sources": [
             {
-              "name": "Local 3 News",
-              "url": "https://www.local3news.com/regional-national/cause-of-faa-systems-failure-that-grounded-flights-nationwide-identified-contractor-says/article_194bc6e5-67cd-57e0-9cf9-ee66f381e067.html"
+              "name": "Jalopnik",
+              "url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/"
             }
           ]
         },
         {
-          "title": "日本擬修法：L4 自駕系統開發方也要負召回責任",
-          "text": "據日經亞洲報導，日本國土交通省計畫在 2027 年 1 月的國會提交《道路交通法》修正案，讓整車廠以外的智駕系統開發方也承擔召回責任，以便快速修補軟體問題。軟體定義車輛的責任歸屬開始法制化，值得台灣自駕與車聯網法規參考。",
+          "title": "邊開邊充電：多家公司試驗行駛中為電動車電池補電",
+          "text": "《經濟學人》報導，多家公司正在試驗讓車輛在行駛中為電池補電的技術。動態充電若能規模化，可縮小車載電池、降低續航焦慮，並把道路本身變成能源基礎設施，與 ITS 路側設施、車路協同的整合將是後續觀察重點。",
           "sources": [
             {
-              "name": "新浪自動駕駛熱點小時報",
-              "url": "https://k.sina.com.cn/article_7857201856_1d45362c001908wgnu.html"
+              "name": "The Economist",
+              "url": "https://www.economist.com/science-and-technology/2026/12/02/companies-are-trialling-ways-to-refill-vehicles-batteries-as-they-drive"
             }
           ]
         }
@@ -82,16 +82,22 @@
       "title": "智慧水資源",
       "items": [
         {
-          "title": "新北 AI＋智慧園區污水下水道 BTO 案開工，每日可處理 480 萬公升",
-          "text": "新北市 12/1 在林口為「國際 AI＋智慧園區污水下水道系統 BTO 案」舉行開工典禮，預計民國 118 年（2029 年）完工，每日平均可處理約 480 萬公升污水。園區面積 67.17 公頃，ASML 已取得工廠登記。崇越投入 9.35 億元，這是半導體與 AI 產業聚落的水資源基礎建設。",
+          "title": "大氣河流疊加國王潮，加州進入洪災應對模式",
+          "text": "《大西洋月刊》報導，大氣河流與國王潮（大潮）同時來襲，南加州出現大範圍暴雨與積淹水，加州轉入洪災應對模式。極端降雨與海平面高潮位疊加，考驗排水、滯洪與預警系統，也凸顯即時水情監測與預報整合的重要性。",
           "sources": [
             {
-              "name": "中央社",
-              "url": "https://cna.com.tw/news/aloc/202612010225.aspx"
-            },
+              "name": "The Atlantic",
+              "url": "https://www.theatlantic.com/science/2026/12/california-flooding/689618/"
+            }
+          ]
+        },
+        {
+          "title": "延續關注：新北智慧防汛平台每分鐘整合 6 萬筆水情，應變提前 2 小時以上",
+          "text": "新北市水利局的智慧防汛平台獲 2026 IASE 影響力創新獎，每分鐘整合超過 6 萬筆水情資料，讓防災應變提前逾 2 小時；12 處積淹水熱點的 CCTV 雨絲辨識，比傳統雨量站早 16 分鐘掌握強降雨。對照加州洪災，AI 影像辨識與預抽機制是本土可借鏡的智慧水務實例。",
+          "sources": [
             {
-              "name": "中央社財經",
-              "url": "https://cna.com.tw/news/afe/202612010108.aspx"
+              "name": "聯合報",
+              "url": "https://udn.com/news/story/7323/9643487"
             }
           ]
         }
@@ -103,22 +109,32 @@
       "title": "科技",
       "items": [
         {
-          "title": "Astral 發布 ty 1.0：Rust 打造的極速 Python 型別檢查器",
-          "text": "ty 1.0 進入可用於生產環境的階段，在 18 個專案基準測試中有 16 個最快，幾何平均速度是 Pyrefly 的 1.46 倍、Zuban 的 3.56 倍。新版內建 Pydantic、Django、pytest 支援，並提供 --fix 自動修正與 baseline 漸進遷移，對大型 Python 專案很實用。",
+          "title": "NSA 呼籲立即轉向後量子密碼學",
+          "text": "美國國家安全局 12/2 發布聲明，建議國家安全系統的擁有者、營運者與供應商立即加速轉向 PQC，並指出已有前沿 AI 公司通報可能影響現行密碼系統的新弱點，攻擊者也在「先蒐集、後解密」。建議步驟為盤點密碼相依性、優先採用 CNSA 2.0 並納入採購要求、規劃汰換既有設備。政府與關鍵基礎設施的資訊單位應盡早把 PQC 列入採購規格。",
           "sources": [
             {
-              "name": "Astral",
-              "url": "https://astral.sh/blog/ty-1.0"
+              "name": "NSA",
+              "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
             }
           ]
         },
         {
-          "title": "ATProto Spaces 公測上線：去中心化社群支援私有群組資料",
-          "text": "Spaces 是 AT Protocol 推出以來最大的擴展，讓應用程式能在特定群組內分享資料，不必公開到整個網路。上線 24 小時內已有超過 1,300 個 PDS 主機支援，群組也能跨應用運作，Bluesky 生態系離「可攜式社群」又更近一步。",
+          "title": "OpenSSH、WireGuard 同步推進後量子加密",
+          "text": "OpenSSH 公布其後量子密碼學支援說明，WireGuard 郵件列表也宣布後量子 WireGuard 與 WireGuard v2 等進展，兩則都登上 Hacker News 熱門。維運人員日常使用的遠端連線與 VPN 工具已開始換上後量子金鑰交換，升級路徑比預期來得快。",
           "sources": [
             {
-              "name": "AT Protocol Blog",
-              "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live"
+              "name": "OpenSSH",
+              "url": "https://www.openssh.org/pq.html"
+            }
+          ]
+        },
+        {
+          "title": "福特因一氧化碳洩漏風險召回美國逾 70 萬輛 SUV",
+          "text": "在俄亥俄州兩人死亡後，福特宣布在美國召回約 70.4 萬輛 SUV，原因是車廂可能發生一氧化碳洩漏。大規模召回再度凸顯車輛安全監理與 OTA／遠端診斷的重要性。",
+          "sources": [
+            {
+              "name": "AP News",
+              "url": "https://apnews.com/article/ford-recall-bronco-carbon-monoxide-nhtsa-b7e699e04c274f19ba66128dc5473bd1"
             }
           ]
         }
@@ -130,48 +146,40 @@
       "title": "財經",
       "items": [
         {
-          "title": "股神巴菲特辭世，享壽 96 歲",
-          "text": "伯克希爾·哈撒韋 12/1（美東）宣布巴菲特逝世。他把一家紡織廠打造成全球最有價值的企業之一，並承諾捐出 99% 財富。Greg Abel 已於 2025 年底接任執行長，市場接下來會關注伯克希爾的資本配置與持股動向。",
+          "title": "美股：道指漲 320 點、10 年期美債殖利率重回 5%，市場計入 Fed 升息",
+          "text": "12/2 道瓊上漲 320 點，連漲紀錄創一年多新高，但 Nvidia 下跌拖累那斯達克；10 年期美債殖利率重回 5% 以上。交易員已完全計入 Fed 下週升息 1 碼，部分人押注 2 碼，週五將公布 11 月非農就業報告。花旗則預測標普 500 到明年底上漲約 12% 至 8,300 點。",
           "sources": [
             {
-              "name": "CBS News",
-              "url": "https://www.cbsnews.com/news/warren-buffett-berkshire-hathaway-dies-age-96/"
+              "name": "MarketWatch",
+              "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-winning-streak-tech-rally-bond-yields-marvell-results"
             }
           ]
         },
         {
-          "title": "美 10 年期公債殖利率衝上 5.06%，就業數據強於預期",
-          "text": "10 年期殖利率單日跳升約 13 個基點至 5.06%；10 月 JOLTS 職缺增加 21.4 萬至 774 萬，為 2024 年 5 月以來最高。高利率環境壓抑成長股評價，科技股與高本益比族群的波動可能放大。",
+          "title": "Salesforce 第四季指引不如預期，盤後重挫約 10.5%",
+          "text": "Salesforce 第三季營收 116.3 億美元、年增 13%，調整後 EPS 4.14 美元，皆優於預期；但第四季營收指引 121.4 億至 122.9 億美元、EPS 3.39 至 3.41 美元，均低於市場共識，盤後股價重挫約 10.5%。市場正在檢驗 SaaS 業者能否證明 AI 不會侵蝕自家生意。",
           "sources": [
             {
-              "name": "Wolf Street",
-              "url": "https://wolfstreet.com/2026/12/01/treasury-10-year-yield-spikes-to-5-06-after-labor-market-data-job-openings-jump-layoffs-discharges-plunge/"
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/markets/article/salesforce-stock-falls-sharply-after-q4-revenue-profit-guidance-miss-estimates-211629593.html"
             }
           ]
         },
         {
-          "title": "社群熱議：PTT 股板「巴菲特逝世」「黃仁勳國會」多篇爆文",
-          "text": "（社群熱議，非事實陳述）PTT 股票板今午有〈快訊／股神巴菲特逝世 享耆壽96歲〉〈黃仁勳離開眾院不發一語〉等多篇推文數「爆」的文章，〈外資現貨轉買 法人：年底不悲觀〉也引起討論。另據 Fox Business 報導，Nvidia 財務長 Colette Kress 表示成長計畫「完全不變」，並重申下一財年營收成長 75% 的預測，股價盤中一度上漲約 4%。",
+          "title": "社群熱議（PTT 股票板）：輝達法務長與黃仁勳證詞矛盾？97 推",
+          "text": "PTT 股票板轉貼鉅亨網報導，眾院外委會主席 Mast 稱 Nvidia 法務長 Teter 的部分閉門證詞與黃仁勳說法矛盾，黃仁勳將於美東 12/3 出席參院銀行委員會公開聽證；文中引述 NVDA 12/2 收跌 3.00% 至 151.72 美元。推文正反並陳，有人認為是政治施壓，也有人擔心聽證成為破口。以上為社群討論，非事實陳述。",
           "sources": [
             {
-              "name": "PTT 巴菲特逝世",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1796167847.A.FCE.html"
-            },
-            {
-              "name": "PTT 黃仁勳",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1796179137.A.E29.html"
-            },
-            {
-              "name": "Fox Business",
-              "url": "https://www.foxbusiness.com/markets/nvidia-cfo-colette-kress-says-growth-plans-completely-still-intact-after-jensen-huang-turmoil"
+              "name": "PTT Stock",
+              "url": "https://www.ptt.cc/bbs/Stock/M.1796259575.A.87D.html"
             }
           ]
         }
       ]
     }
   ],
-  "count": 11,
+  "count": 13,
   "disclaimer": "本文僅供資訊參考，非投資建議。",
-  "source": "https://docs.google.com/document/d/1Zyha4jJ-3XFvaD9L3wlCM8_RPyzpyNL5/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
-  "updatedAt": "2026-12-02T04:02:52.913Z"
+  "source": "https://docs.google.com/document/d/13fhM2rvY7sUZaI3RYOC8XPRRydF6cvje/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+  "updatedAt": "2026-12-03T03:59:41.818Z"
 }

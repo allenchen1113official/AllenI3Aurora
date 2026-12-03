@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T01:33:39.000Z",
+ "updatedAt": "2026-12-03T04:00:09.254Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP498 – AI 會取代你嗎？OpenAI 工程師的答案：執行變免費，差距在野心｜Jason Liu 演講重點",
-   "date": "2026.12.02",
-   "duration": "10m",
+   "title": "EP499 – Netflix 怎麼把 AI 推給全公司？接上 MCP 之後，真正難的是「該聽誰的」｜AI Engineer Code Summit 2026 演講重點",
+   "date": "2026.12.03",
+   "duration": "12m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/43d3aad0-e653-4caa-93f2-b0a29cd19ee7",
-   "summary": "AI 會不會取代我？OpenAI 開發者體驗團隊的 Jason Liu，在舊金山 AI Engineer Code Summit 2026 講了一場「Execution Is Free. How Ambitious Are You?」。他的主張是：寫程式、做東西這些「執行」越來越接近免費，接下來的差距在人的野心。\n他把野心拆解成三件事，剛好回應大家對 AI 的三個擔心：",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/e648816d-a87f-4132-8c51-a3a4405bb5c6",
+   "summary": "公司把 AI agent 接上越來越多資料，員工問同一個問題，拿到的答案反而開始打架？Netflix 資深工程經理 Utkarsh Shrivastava 帶領公司內部企業 AI 的工程團隊，他們把內部的 AI agent 平台推給一萬多名員工。他在 AI Engineer Code Summit 2026 的演講講的是：MCP 把資料接起來之後，真正難的是「兩個系統說法不一樣，agent 該聽誰的」。這一集整理他的重點。\n這集的重點：",
    "status": "published",
    "source": "rss"
   },

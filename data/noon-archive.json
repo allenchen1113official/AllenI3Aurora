@@ -1,5 +1,190 @@
 [
   {
+    "ymd": "20261203",
+    "date": "2026.12.03",
+    "dateLabel": "2026/12/03（四）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.03 輝達風暴延燒：眾院外委會主席 Mast 指法務長 Tim Teter 的閉門證詞與黃仁勳說法矛盾，黃仁勳將於美東 12/3 出席參議院銀行委員會公開聽證；NVDA 12/2 收跌 3.00% 至 151.72 美元。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "輝達風暴延燒：眾院外委會主席 Mast 指法務長 Tim Teter 的閉門證詞與黃仁勳說法矛盾，黃仁勳將於美東 12/3 出席參議院銀行委員會公開聽證；NVDA 12/2 收跌 3.00% 至 151.72 美元。",
+      "利率壓力重回市場：美國 10 年期公債殖利率重回 5% 以上，交易員已完全計入 Fed 下週升息 1 碼（25 個基點）；Salesforce 第四季指引不如預期，盤後重挫約 10.5%。",
+      "後量子資安成為跨領域焦點：NSA 呼籲國安系統立即轉向後量子密碼學（PQC），OpenSSH、WireGuard 同步推進後量子功能。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "Google 發表 Gemini 4 Live：語音首回應延遲降至 0.39 秒，即時翻譯支援 70+ 語言",
+            "text": "Gemini 4 Live 的首次音訊延遲比 Gemini 3.8 Live 縮短 3 倍以上，Tau Voice v2 分數由 65.1% 提升到 79.6%。Gemini 4 Live Translate 把翻譯起始等待從 3 秒以上縮到 2 秒以內，支援 70 多種語言、2,000 多種預設語音，並陸續進入 Gemini app、Google Meet、Google 翻譯與 Live API。即時語音代理的門檻再降，客服、會議與跨語溝通場景最先受惠。",
+            "sources": [
+              {
+                "name": "Google Blog",
+                "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+              }
+            ]
+          },
+          {
+            "title": "Nvidia 與 SpaceX 合作太空資料中心，Kyber Galaxy 預計明年入軌",
+            "text": "Nvidia 在 GTC DC 發表與 SpaceX 共同設計的 Kyber Galaxy，內含 72 顆 Rubin GPU 與 32 顆 Vera CPU，體積約為標準 Vera Rubin NVL72 的三分之一，預計明年隨 SpaceX 發射。BCG 估計太空資料中心成本可能是地面的 3 倍，較適合延遲容忍的推論或衛星資料處理。AI 算力的電力與散熱瓶頸，正把基礎設施競賽推向軌道。",
+            "sources": [
+              {
+                "name": "The Next Platform",
+                "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880"
+              }
+            ]
+          },
+          {
+            "title": "DeepMind 結合 AI 代理與形式化驗證，搜尋更快的量子演算法",
+            "text": "Google DeepMind 發表研究，讓 AI 代理提出量子演算法候選，再以形式化驗證確認正確性，登上 Hacker News 熱門。「代理產生＋機器驗證」的組合，讓 AI 從寫程式延伸到可被證明正確的科學發現，也是 AI 進入高可靠領域的關鍵做法。",
+            "sources": [
+              {
+                "name": "Google DeepMind",
+                "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "密西根左轉（Median U-turn）再受關注：FHWA 指致命與傷害事故可減 54%",
+            "text": "密西根左轉要求駕駛先右轉、再於中央分隔帶迴轉完成左轉，雖不直覺卻能消除路口主要衝突點。聯邦公路管理局（FHWA）指出可減少 54% 的致命與傷害事故，密西根州交通部估計安全效益為 30% 至 60%，研究也顯示可提升約 30% 通行效率。對號誌路口改善與交通安全計畫，是低成本、高效益的幾何設計選項。",
+            "sources": [
+              {
+                "name": "Jalopnik",
+                "url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/"
+              }
+            ]
+          },
+          {
+            "title": "邊開邊充電：多家公司試驗行駛中為電動車電池補電",
+            "text": "《經濟學人》報導，多家公司正在試驗讓車輛在行駛中為電池補電的技術。動態充電若能規模化，可縮小車載電池、降低續航焦慮，並把道路本身變成能源基礎設施，與 ITS 路側設施、車路協同的整合將是後續觀察重點。",
+            "sources": [
+              {
+                "name": "The Economist",
+                "url": "https://www.economist.com/science-and-technology/2026/12/02/companies-are-trialling-ways-to-refill-vehicles-batteries-as-they-drive"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "大氣河流疊加國王潮，加州進入洪災應對模式",
+            "text": "《大西洋月刊》報導，大氣河流與國王潮（大潮）同時來襲，南加州出現大範圍暴雨與積淹水，加州轉入洪災應對模式。極端降雨與海平面高潮位疊加，考驗排水、滯洪與預警系統，也凸顯即時水情監測與預報整合的重要性。",
+            "sources": [
+              {
+                "name": "The Atlantic",
+                "url": "https://www.theatlantic.com/science/2026/12/california-flooding/689618/"
+              }
+            ]
+          },
+          {
+            "title": "延續關注：新北智慧防汛平台每分鐘整合 6 萬筆水情，應變提前 2 小時以上",
+            "text": "新北市水利局的智慧防汛平台獲 2026 IASE 影響力創新獎，每分鐘整合超過 6 萬筆水情資料，讓防災應變提前逾 2 小時；12 處積淹水熱點的 CCTV 雨絲辨識，比傳統雨量站早 16 分鐘掌握強降雨。對照加州洪災，AI 影像辨識與預抽機制是本土可借鏡的智慧水務實例。",
+            "sources": [
+              {
+                "name": "聯合報",
+                "url": "https://udn.com/news/story/7323/9643487"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "NSA 呼籲立即轉向後量子密碼學",
+            "text": "美國國家安全局 12/2 發布聲明，建議國家安全系統的擁有者、營運者與供應商立即加速轉向 PQC，並指出已有前沿 AI 公司通報可能影響現行密碼系統的新弱點，攻擊者也在「先蒐集、後解密」。建議步驟為盤點密碼相依性、優先採用 CNSA 2.0 並納入採購要求、規劃汰換既有設備。政府與關鍵基礎設施的資訊單位應盡早把 PQC 列入採購規格。",
+            "sources": [
+              {
+                "name": "NSA",
+                "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+              }
+            ]
+          },
+          {
+            "title": "OpenSSH、WireGuard 同步推進後量子加密",
+            "text": "OpenSSH 公布其後量子密碼學支援說明，WireGuard 郵件列表也宣布後量子 WireGuard 與 WireGuard v2 等進展，兩則都登上 Hacker News 熱門。維運人員日常使用的遠端連線與 VPN 工具已開始換上後量子金鑰交換，升級路徑比預期來得快。",
+            "sources": [
+              {
+                "name": "OpenSSH",
+                "url": "https://www.openssh.org/pq.html"
+              }
+            ]
+          },
+          {
+            "title": "福特因一氧化碳洩漏風險召回美國逾 70 萬輛 SUV",
+            "text": "在俄亥俄州兩人死亡後，福特宣布在美國召回約 70.4 萬輛 SUV，原因是車廂可能發生一氧化碳洩漏。大規模召回再度凸顯車輛安全監理與 OTA／遠端診斷的重要性。",
+            "sources": [
+              {
+                "name": "AP News",
+                "url": "https://apnews.com/article/ford-recall-bronco-carbon-monoxide-nhtsa-b7e699e04c274f19ba66128dc5473bd1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "美股：道指漲 320 點、10 年期美債殖利率重回 5%，市場計入 Fed 升息",
+            "text": "12/2 道瓊上漲 320 點，連漲紀錄創一年多新高，但 Nvidia 下跌拖累那斯達克；10 年期美債殖利率重回 5% 以上。交易員已完全計入 Fed 下週升息 1 碼，部分人押注 2 碼，週五將公布 11 月非農就業報告。花旗則預測標普 500 到明年底上漲約 12% 至 8,300 點。",
+            "sources": [
+              {
+                "name": "MarketWatch",
+                "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-winning-streak-tech-rally-bond-yields-marvell-results"
+              }
+            ]
+          },
+          {
+            "title": "Salesforce 第四季指引不如預期，盤後重挫約 10.5%",
+            "text": "Salesforce 第三季營收 116.3 億美元、年增 13%，調整後 EPS 4.14 美元，皆優於預期；但第四季營收指引 121.4 億至 122.9 億美元、EPS 3.39 至 3.41 美元，均低於市場共識，盤後股價重挫約 10.5%。市場正在檢驗 SaaS 業者能否證明 AI 不會侵蝕自家生意。",
+            "sources": [
+              {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/markets/article/salesforce-stock-falls-sharply-after-q4-revenue-profit-guidance-miss-estimates-211629593.html"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議（PTT 股票板）：輝達法務長與黃仁勳證詞矛盾？97 推",
+            "text": "PTT 股票板轉貼鉅亨網報導，眾院外委會主席 Mast 稱 Nvidia 法務長 Teter 的部分閉門證詞與黃仁勳說法矛盾，黃仁勳將於美東 12/3 出席參院銀行委員會公開聽證；文中引述 NVDA 12/2 收跌 3.00% 至 151.72 美元。推文正反並陳，有人認為是政治施壓，也有人擔心聽證成為破口。以上為社群討論，非事實陳述。",
+            "sources": [
+              {
+                "name": "PTT Stock",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1796259575.A.87D.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/13fhM2rvY7sUZaI3RYOC8XPRRydF6cvje/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-03T03:59:41.818Z"
+  },
+  {
     "ymd": "20261202",
     "date": "2026.12.02",
     "dateLabel": "2026/12/02（三）",
