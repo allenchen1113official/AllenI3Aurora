@@ -104,20 +104,20 @@
     {
       "id": "cs_stockradar_20261203",
       "topic": "stockradar",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113931757524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dgfe8n4lKFV/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/Dgfe9EpFGyW",
         "error": null
       }
     },
@@ -184,19 +184,19 @@
     {
       "id": "cs_pn-dcf-20261203_20261203",
       "topic": "pn-dcf-20261203",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122113932177524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -514,5 +514,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-03T15:45:48.041Z"
+  "generatedAt": "2026-12-03T15:53:30.738Z"
 }
