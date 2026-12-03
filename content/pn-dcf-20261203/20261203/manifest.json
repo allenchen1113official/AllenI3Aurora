@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-dcf-20261203",
+  "date": "2026-12-03",
+  "title": "00981A還能長期存嗎？3個重點看懂主動式ETF怎麼配",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=dcf-20261203#pn-dcf-20261203",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_dcf-20261203_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_dcf-20261203_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_dcf-20261203_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-03T20:39:19+08:00"
+}
