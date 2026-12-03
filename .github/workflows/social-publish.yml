@@ -12,6 +12,8 @@ name: 社群自動發文（Facebook／Instagram／Threads／YouTube／Podcast）
 #     Repo Variable DIGEST_AUTO=off 可停用。失敗不影響發文。見 docs/SUBSCRIBER_SOP.md 第四節。
 #   - 每 2 分鐘處理一次訂閱確認信／歡迎信佇列（scripts/mail/send-transactional.mjs，2026-12-02）：讀者訂閱後
 #     2～3 分鐘內收到確認信（原本只靠 subscriber-mail.yml 的 cron，實測 3～8 小時才觸發一次）。失敗不影響發文。
+#   - 約每 10 分鐘檢查一次常聽 Podcast 重點筆記的排程時點是否已執行（podnotes_sync，2026-12-03）：
+#     podnotes.yml 的 cron 延後時由這裡觸發（scripts/podnotes/slot.mjs）
 #   - 約每 10 分鐘檢查一次艾倫極光日報是否已上網站（daily_sync，2026-12-02）：台北 07:10 起，main 的
 #     data/daily-archive.json 沒有當日日報就觸發 daily-update.yml（cron 00:00 UTC 實測延後 6～15 小時）。
 #   - 每 2 分鐘檢查一次「週報 · 艾倫極光週報」自動寄送（scripts/mail/weekly-auto.mjs，2026-12-02）：最新一期出刊 3 天內、
@@ -71,6 +73,7 @@ on:
       - ".github/workflows/social-publish.yml"
       - "scripts/social/**"
       - "scripts/ytnotes/sync-progress.mjs"
+      - "scripts/podnotes/slot.mjs"
       - "scripts/podcast/show-feed-core.mjs"
       - "scripts/podcast/build-show-feed.mjs"
       - "scripts/podcast/show.json"
@@ -104,7 +107,7 @@ jobs:
           node-version: 24
       - name: 行為測試
         run: |
-          node --test scripts/mail/mail.test.mjs scripts/social/publish.test.mjs scripts/social/youtube.test.mjs scripts/social/podcast.test.mjs scripts/social/ingest.test.mjs scripts/social/bridge.test.mjs scripts/podcast/show-feed.test.mjs scripts/ytnotes/progress.test.mjs
+          node --test scripts/mail/mail.test.mjs scripts/social/publish.test.mjs scripts/social/youtube.test.mjs scripts/social/podcast.test.mjs scripts/social/ingest.test.mjs scripts/social/bridge.test.mjs scripts/podcast/show-feed.test.mjs scripts/ytnotes/progress.test.mjs scripts/podnotes/slot.test.mjs
           python3 -m unittest scripts/ytnotes/test_progress.py scripts/ytnotes/test_channels.py scripts/ytnotes/test_podcast.py
       - name: 安裝 firebase-admin、sharp、googleapis、nodemailer
         run: npm install --no-save --no-audit --no-fund firebase-admin@13 sharp@0.34 googleapis@144 nodemailer@6
@@ -250,6 +253,23 @@ jobs:
             else echo "::warning::觸發 daily-update.yml 失敗（$(tpe)），下一輪再試"; fi
           }
 
+          # 常聽 Podcast 重點筆記排程補位（2026-12-03）：podnotes.yml 的 cron 實測延後數小時（台北 10:17 那輪常到
+          # 下午才觸發，當天早上的集數遲遲沒有筆記）。約每 10 分鐘查一次：時點（台北 10:17／13:47／20:17／22:47）
+          # 過了 8 分鐘、podnotes.yml 自該時點起還沒有任何執行就觸發（判斷在 scripts/podnotes/slot.mjs）；
+          # 觸發後 20 分鐘內不再查。遲到的 cron 之後才觸發也無妨：已處理的集數會略過。
+          podnotes_skip=0
+          podnotes_sync() {
+            [[ "$SOCIAL_DRY_RUN" == "1" ]] && return 0
+            if (( podnotes_skip > 0 )); then podnotes_skip=$((podnotes_skip-1)); return 0; fi
+            podnotes_skip=4
+            local runs; runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/podnotes.yml/runs?per_page=5" --jq '.workflow_runs[].created_at' 2>/dev/null) || return 0
+            local due; due=$(node scripts/podnotes/slot.mjs $runs 2>/dev/null) || return 0
+            [[ "$due" == due* ]] || return 0
+            if gh workflow run podnotes.yml --ref main -R "$GITHUB_REPOSITORY"; then
+              echo "podnotes.yml 台北 ${due#due } 那輪尚未執行（$(tpe)）→ 已觸發"; podnotes_skip=9
+            else echo "::warning::觸發 podnotes.yml 失敗（$(tpe)），下一輪再試"; fi
+          }
+
           publish_fail=0
           publish_once() {
             if node scripts/social/publish-social-posts.mjs; then publish_fail=0
@@ -273,6 +293,7 @@ jobs:
             fi
             echo "::group::發文 $(tpe)"; publish_once; echo "::endgroup::"
             echo "::group::轉錄進度 $(tpe)"; progress_once; echo "::endgroup::"
+            podnotes_sync
             submail_once
             daily_sync
             digest_once
