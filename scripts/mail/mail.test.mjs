@@ -338,6 +338,25 @@ test("focus.json 依連結對應到主題，依固定順序，不認得的卡片
   assert.equal(items[2].date, "2026.11.27");
 });
 
+test("交付連結、寫入結果、本機路徑等內部作業資訊不寄給讀者", async () => {
+  const { stripInternal, cutInternalTail, isInternalLine } = await import("./reader-safe.mjs");
+  const leak = "加權指數收 41,252.01 點、下跌 288.03 點（−0.69%）。交付連結與寫入結果：Drive 資料夾 https://drive.google.com/drive/folders/abc；本機 PDF 與三張社群圖卡已成功寫入（大小與雲端工作區完全一致）";
+  const f = focusFixture(); f.items[0].summary = leak;
+  const pre = focusItems(f)[0];
+  assert.equal(pre.summary, "加權指數收 41,252.01 點、下跌 288.03 點（−0.69%）。");
+  const mail = digestMail([pre], "TOK", "20261203");
+  for (const body of [mail.html, mail.text]) assert.doesNotMatch(body, /交付|寫入|drive\.google|本機|Drive 資料夾/);
+  assert.match(mail.text, /41,252\.01/);
+
+  const report = ["一句話開盤觀點", "台積電獨撐，大盤漲千點後翻黑。", "## 交付連結與檔案", "* 網頁 Artifact：https://claude.ai/artifact/x", "本機 PDF 與三張社群圖卡已成功寫入：", "/Users/me/Library/CloudStorage/GoogleDrive-x/20261203/", "・台股盤前速報_20261203.pdf（2,619,658 bytes）", "本內容為資料彙整，非投資建議"].join("\n");
+  assert.equal(cutInternalTail(report), "一句話開盤觀點\n台積電獨撐，大盤漲千點後翻黑。");
+  // 段落標題之外零星出現的也逐行濾掉；一般內文不受影響
+  assert.equal(cutInternalTail("外資賣超 2.67 億\nTSMPreBrief_FB_2026-12-03.png（1,588,754 bytes）\n投信連 7 買"), "外資賣超 2.67 億\n投信連 7 買");
+  assert.equal(isInternalLine("Google Drive 推出新功能，Claude Artifacts 支援分享"), false);
+  assert.equal(stripInternal("盤前摘要"), "盤前摘要");
+  assert.equal(stripInternal("12 面向健檢：綜合 63.8 分；資料基準 12/2（週三）收盤，非投資建議。"), "12 面向健檢：綜合 63.8 分；資料基準 12/2（週三）收盤，非投資建議。");
+});
+
 test("讀者只收到自己勾選的主題；沒訂日報或未確認者不收", () => {
   const items = focusItems(focusFixture()); const s = DSUBS();
   assert.deepEqual(digestItemsFor(s.two, items).map((i) => i.k), ["prebrief", "pick"]);

@@ -297,3 +297,12 @@ Repo → Settings → Secrets and variables → Actions：
 3. **無開信／點擊追蹤**：刻意不做，隱私權政策也明寫「不放追蹤像素」。
 4. **確認信最長 10 分鐘延遲**：要即時只能上 Cloud Functions（Blaze）。
 5. **本期寄送需手動觸發**：刻意設計（週報／月報／特刊／手編日報）。日報 · 今日關注動態自 2026-12-01 起自動寄送。
+
+## 內部作業資訊不寄給讀者（2026-12-03）
+
+排程任務報告文末的「交付連結與檔案」「寫入結果」「本機 PDF 與圖卡已成功寫入」、本機路徑、Drive 資料夾／Artifact 連結、檔案位元組數，只給管理者看，不可出現在電子報信件與前台摘要。
+
+- `scripts/mail/reader-safe.mjs`：`cutInternalTail`（整份文字，從「交付…」段落標題起到文末捨去、其餘逐行濾）、`stripInternal`（已串成一段的摘要逐句濾）、關鍵字清單 `INTERNAL`。
+- `scripts/update-focus.mjs` 擷取 `data/focus.json`／`data/prebrief.json` 的簡要、摘要、重點前先過濾；`scripts/mail/core.mjs` 的 `focusItems` 寄信前再過濾一次。
+- 排程任務自己寄給管理者的報告信（Gmail）不經過本站，交付資訊要不要留在那封信裡，由排程 prompt 的「交付方式」決定。
+- 測試：`node --test scripts/mail/mail.test.mjs`。

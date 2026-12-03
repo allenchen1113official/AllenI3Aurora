@@ -25,6 +25,7 @@ import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { focusItem as dailypickFocusItem, insertFocus } from "./dailypick/latest-core.mjs";
 import { noonFocusItem, insertNoonFocus } from "./noon/noon-core.mjs";
+import { cutInternalTail } from "./mail/reader-safe.mjs";
 
 const OUT = "data/focus.json";
 const SA = process.env.GDRIVE_SERVICE_ACCOUNT;
@@ -124,7 +125,7 @@ function cleanLine(s) {
    於 8～上限字之間的標點處收尾，形成通順短句。 */
 const SKIP = /(社群分享文案|建議搭配圖片|盤後速報|盤前速報|每日科技|資料日期說明|資料說明|目標日期|補產出|發布日|休市|本篇|提示|重點摘要|今日重點|三項訊號|風險提醒|非投資建議|艾倫極光日報|艾倫極光報報|艾倫報報|ALLEN|排行總覽|Facebook|Instagram|建議|來源[:：]|版$)/;
 function extractDesc(raw) {
-  const lines = String(raw).split(/\r?\n/).map(cleanLine).filter(Boolean);
+  const lines = cutInternalTail(raw).split(/\r?\n/).map(cleanLine).filter(Boolean);
   for (const ln of lines) {
     if (SKIP.test(ln)) continue;
     const cjk = (ln.match(/[一-鿿]/g) || []).length;
@@ -143,7 +144,7 @@ function extractDesc(raw) {
 /* 自來源文字內容擷取「約 125 字元」的社群分享摘要；找不到合適內容回傳空字串。
    累積數行內文（跳過標題／宣告等非內文行）串成通順短文，於上限處收尾。 */
 function extractSummary(raw) {
-  const lines = String(raw).split(/\r?\n/).map(cleanLine).filter(Boolean);
+  const lines = cutInternalTail(raw).split(/\r?\n/).map(cleanLine).filter(Boolean);
   const picked = [];
   let total = 0;
   for (const ln of lines) {
@@ -163,7 +164,7 @@ function extractSummary(raw) {
    逐行清理、跳過標題／宣告等非內文行，回傳前幾行足夠中文的內文。 */
 const HL_MAX = 60; // 單則重點字數上限
 function extractLines(raw, max = 4) {
-  const lines = String(raw).split(/\r?\n/).map(cleanLine).filter(Boolean);
+  const lines = cutInternalTail(raw).split(/\r?\n/).map(cleanLine).filter(Boolean);
   const picked = [];
   for (const ln of lines) {
     if (SKIP.test(ln)) continue;

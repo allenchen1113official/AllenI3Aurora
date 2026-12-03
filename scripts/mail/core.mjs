@@ -17,6 +17,7 @@
    migrateLegacy() 會把它們搬成 token 文件並視為已確認（讀者當時已在表單同意）。
    ===================================================================== */
 
+import { stripInternal } from "./reader-safe.mjs";
 import { confirmMail, welcomeMail, duplicateMail, issueMail, digestMail, weeklyMail, manageUrl, DAILY_TOPICS, normalizeDaily } from "./template.mjs";
 
 export { DAILY_TOPICS, normalizeDaily };
@@ -481,8 +482,9 @@ export function focusItems(focus) {
     // 多數卡片的 title 就是主題名稱；這時改用 desc 當標題，信裡才不會同一個名稱連寫兩次
     const title = String(it.title || "");
     out.push({
-      k: topic.k, label: topic.label, title: title && title !== topic.label ? title : String(it.desc || topic.label),
-      summary: String(it.summary || it.desc || ""), link, date: `${m[1]}.${m[2]}.${m[3]}`,
+      // 交付連結、寫入結果、本機路徑等內部作業資訊不寄給讀者（reader-safe.mjs）
+      k: topic.k, label: topic.label, title: stripInternal(title && title !== topic.label ? title : String(it.desc || topic.label)) || topic.label,
+      summary: stripInternal(String(it.summary || it.desc || "")), link, date: `${m[1]}.${m[2]}.${m[3]}`,
     });
   }
   return DAILY_TOPICS.map((t) => out.find((o) => o.k === t.k)).filter(Boolean);
