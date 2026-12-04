@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261204",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261204_20261204",
       "topic": "pn-yutinghao-20261204",
       "queueState": "done",
@@ -98,6 +118,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261204",
+      "topic": "noon",
+      "date": "20261204",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-04T11:50:31+08:00",
+      "title": "給科技人的 13 則午間必讀：黃仁勳聽證風暴下，費半為何逆勢衝回萬點？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261204_20261204",
       "topic": "pn-yutinghao-20261204",
       "date": "20261204",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-04T03:02:47.108Z"
+  "generatedAt": "2026-12-04T03:52:33.706Z"
 }
