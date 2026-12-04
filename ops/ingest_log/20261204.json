@@ -40,6 +40,26 @@
         "url": "https://www.threads.com/@allenchen1113.official/post/DggaJMDof0u",
         "error": null
       }
+    },
+    {
+      "id": "cs_yt-rQktQuQajV0_20261204",
+      "topic": "yt-rQktQuQajV0",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -70,7 +90,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_yt-rQktQuQajV0_20261204",
+      "topic": "yt-rQktQuQajV0",
+      "date": "20261204",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-04T10:19:27+08:00",
+      "title": "AI 破解 RSA？3 個發現看懂 Claude 格密碼論文為何不會讓網路崩潰",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-04T00:30:29.013Z"
+  "generatedAt": "2026-12-04T02:25:48.835Z"
 }
