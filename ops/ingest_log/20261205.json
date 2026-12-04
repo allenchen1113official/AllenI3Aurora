@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-05",
+  "posts": [
+    {
+      "id": "cs_pn-caijing-20261205_20261205",
+      "topic": "pn-caijing-20261205",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_pn-caijing-20261205_20261205",
+      "topic": "pn-caijing-20261205",
+      "date": "20261205",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-05T06:17:01+08:00",
+      "title": "3大利空夾擊股市：OpenAI、黃仁勳、Fed，為何專家看震盪？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-04T22:18:11.830Z"
+}
