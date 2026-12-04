@@ -1,0 +1,388 @@
+{
+  "updatedAt": "2026-12-04T06:30:24.736Z",
+  "count": 1,
+  "latest": {
+    "no": 1,
+    "month": "202611",
+    "label": "2026 年 11 月號",
+    "runDate": "20261204",
+    "date": "2026.12.04",
+    "dateLabel": "2026/12/04（五）",
+    "range": "11/1–11/30",
+    "headline": "為什麼 11 月 252 則新聞，我只記住 5 個趨勢？給沒空天天追新聞的你",
+    "stats": {
+      "dailyDays": 30,
+      "noonDays": 17,
+      "noonFrom": "11/14",
+      "items": 252,
+      "weeklies": 1
+    },
+    "trends": [
+      {
+        "theme": "理財",
+        "trend": "一則人事消息，讓台股單週跌 17.5%，隔週又創史上最大漲點",
+        "point": "輝達執行長月中辭任、月底回任，指數跟著大起大落；財報優於預期也擋不住賣壓。",
+        "news": [
+          {
+            "title": "台股單週暴跌 17.50%，市值蒸發 24.97 兆元",
+            "date": "2026-11-22",
+            "sourceName": "Yahoo 奇摩股市",
+            "source": "https://tw.stock.yahoo.com/news/%E6%9C%AC%E9%80%B1%E5%8A%A0%E6%AC%8A%E6%8C%87%E6%95%B8%E8%B7%8C%E5%B9%8517-50-%E7%94%A2%E6%A5%AD%E5%88%A5%E6%8C%87%E6%95%B8%E5%85%A8%E8%B7%8C-%E5%B8%82%E5%80%BC%E8%92%B8%E7%99%BC24%E5%85%869-665%E5%84%84%E5%85%83-072858602.html"
+          },
+          {
+            "title": "台股狂飆 3,310 點收 40,122 點，創史上最大漲點",
+            "date": "2026-11-24",
+            "sourceName": "中央社",
+            "source": "https://news.cts.com.tw/cna/money/202611/202611243104676.html"
+          }
+        ]
+      },
+      {
+        "theme": "AI",
+        "trend": "AI 開始被資本市場打分數：Anthropic 以 83 美元上市，一週內跌破發行價",
+        "point": "同一個月，Google 與微軟的新模型都主打更低的成本，競爭從「誰最強」轉向「誰划算」。",
+        "news": [
+          {
+            "title": "Anthropic IPO 定價每股 83 美元，11/19 那斯達克掛牌",
+            "date": "2026-11-20",
+            "sourceName": "Anthropic",
+            "source": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+          },
+          {
+            "title": "Anthropic 股價跌破 83 美元 IPO 發行價",
+            "date": "2026-11-26",
+            "sourceName": "Bloomberg",
+            "source": "https://www.bloomberg.com/news/articles/2026-11-24/anthropic-breaks-below-83-ipo-price-in-premarket-trading"
+          }
+        ]
+      },
+      {
+        "theme": "智慧交通",
+        "trend": "號誌優化從「加設備」轉向「用資料」，自駕車則在高速公路踩了煞車",
+        "point": "北京 100 個路口不加路側硬體，通行效率提升約 19%；Waymo 因誤入封閉車道召回近 4,500 輛。",
+        "news": [
+          {
+            "title": "北京 100 個路口導入雲控紅綠燈，實測通行效率提升約 19%",
+            "date": "2026-11-24",
+            "sourceName": "經濟日報（新浪轉載）",
+            "source": "https://www.sina.cn/weibo/detail/5368529668017538.html"
+          },
+          {
+            "title": "Waymo 召回近 4,500 輛 robotaxi，起因是誤入封閉高速公路車道",
+            "date": "2026-11-29",
+            "sourceName": "Law Commentary",
+            "source": "https://www.lawcommentary.com/articles/waymo-recall-4500-robotaxis-freeway-safety"
+          }
+        ]
+      },
+      {
+        "theme": "智慧水務",
+        "trend": "漏水偵測往兩頭延伸：天上用衛星找管網漏點，家裡用 AI 抓每小時 4 滴",
+        "point": "智慧水表也進入大規模採購，Thames Water 啟動 13.2 億英鎊標案。",
+        "news": [
+          {
+            "title": "ASTERRA 與新墨西哥州 LeakTracer 偵漏：年省水最多 3.28 億加侖",
+            "date": "2026-11-20",
+            "sourceName": "Business Wire",
+            "source": "https://financialcontent.com/article/bizwire-2026-11-19-asterra-and-new-mexico-environment-departments-leaktracer-program-saves-up-to-328-million-gallons-of-water-annually"
+          },
+          {
+            "title": "Resideo 推 AI 水流監測與自動關斷閥，可偵測每小時 4 滴的微漏",
+            "date": "2026-11-22",
+            "sourceName": "PR Newswire",
+            "source": "https://www.prnewswire.com/news-releases/resideo-introduces-ai-powered-water-intelligence-with-new-first-alert-l7-smart-water-flow-monitor--shutoff-valve-302942639.html"
+          }
+        ]
+      },
+      {
+        "theme": "UAV",
+        "trend": "技術和頻譜都到位，超視距飛行只等一紙法規",
+        "point": "FAA 今年已用 UTM 協調 220 萬架次、FCC 以 3:0 通過無人機頻譜命令，但 Part 108 仍在白宮審查。",
+        "news": [
+          {
+            "title": "FAA：今年 220 萬架次無人機飛行已透過 UTM 解衝突",
+            "date": "2026-11-21",
+            "sourceName": "UAV Coach",
+            "source": "https://uavcoach.com/faa-utm-flights-part-108-update/"
+          },
+          {
+            "title": "FCC 以 3:0 通過無人機頻譜命令",
+            "date": "2026-11-24",
+            "sourceName": "DroneXL",
+            "source": "https://dronexl.co/2026/11/20/fcc-drone-spectrum-order-adopted-trusty-800-mhz-air-ground-drones/"
+          }
+        ]
+      }
+    ],
+    "weeklies": [
+      {
+        "no": 1,
+        "runDate": "20261128",
+        "theme": "理財",
+        "headline": "一週內暴跌 17.5% 又狂飆 3,310 點：台股投資人該記住的 2 件事",
+        "insights": [
+          "漲最多那天，多數人買不到",
+          "分不清反彈或回升，我就不猜"
+        ],
+        "action": "花 20 分鐘寫一張「再跌 10% 小抄」",
+        "when": "11/30（一）晚上前",
+        "review": "首週週報，追蹤反思日是 12/5，覆盤結果併入 12 月號"
+      }
+    ],
+    "weeklyNote": "週報 11/28 創刊，本月只有首週 1 期；12 月號起回顧當月完整各期週報。",
+    "insight": {
+      "title": "五個主題同一件事：技術到位了，卡在規則和人",
+      "think": "無人機一年協調 220 萬架次，法規卻還在審；輝達財報優於預期，股價卻跟著人事走。這個月左右結果的，幾乎都不是技術本身。",
+      "opportunity": "回到自己的工作，事情卡住時我習慣先找技術解法。也許該先問：卡的是技術、資料、規則，還是人？問對了，力氣才不會白花。",
+      "advice": "我建議每次進度卡關，先花 5 分鐘把卡點歸到這四類再動手。歸錯類的問題，再好的工具也解不了。"
+    },
+    "action": {
+      "title": "12 月找出一件工作真正的卡點，寫成一頁建議",
+      "goal": "月底前，替手上一件卡住的工作找出真正的瓶頸，提出一個具體改善建議",
+      "steps": [
+        "第 1 週：挑一件進度卡住的工作，寫下卡點屬於技術、資料、規則還是人",
+        "第 2～3 週：找一位相關的人聊 15 分鐘，確認自己的歸類對不對",
+        "第 4 週：寫成一頁建議：改善什麼、為什麼、預期效益"
+      ],
+      "owner": "你自己（找一位同事當見證人）",
+      "when": "12/31（四）前",
+      "metric": "一頁建議寫完，並至少給 1 個人看過",
+      "review": "下一期月報出刊時回頭看：卡點歸類對了嗎？建議有沒有被採用？"
+    },
+    "watch": [
+      {
+        "when": "12/7",
+        "what": "FAA Part 108 超視距規則的法定期限",
+        "sourceName": "UAV Coach",
+        "source": "https://uavcoach.com/faa-utm-flights-part-108-update/"
+      },
+      {
+        "when": "12 月初",
+        "what": "黃仁勳赴美國國會作證",
+        "sourceName": "NVIDIA 8-K（SEC）",
+        "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+      },
+      {
+        "when": "2027 年 1 月",
+        "what": "鳳凰城擬進入乾旱第二階段，超量用水加收費用",
+        "sourceName": "Smart Water Magazine",
+        "source": "https://smartwatermagazine.com/news/newsroom/phoenix-plans-january-move-to-stage-2-drought-response-with-us2-10-surcharge"
+      }
+    ],
+    "hashtags": [
+      "#艾倫極光月報",
+      "#AI",
+      "#智慧交通",
+      "#智慧水務",
+      "#無人機",
+      "#台股",
+      "#月度回顧",
+      "#艾倫報報",
+      "#AllenI3Aurora"
+    ],
+    "cards": [],
+    "fbCard": "",
+    "folder": "20261204"
+  },
+  "history": [
+    {
+      "no": 1,
+      "month": "202611",
+      "label": "2026 年 11 月號",
+      "runDate": "20261204",
+      "date": "2026.12.04",
+      "dateLabel": "2026/12/04（五）",
+      "range": "11/1–11/30",
+      "headline": "為什麼 11 月 252 則新聞，我只記住 5 個趨勢？給沒空天天追新聞的你",
+      "stats": {
+        "dailyDays": 30,
+        "noonDays": 17,
+        "noonFrom": "11/14",
+        "items": 252,
+        "weeklies": 1
+      },
+      "trends": [
+        {
+          "theme": "理財",
+          "trend": "一則人事消息，讓台股單週跌 17.5%，隔週又創史上最大漲點",
+          "point": "輝達執行長月中辭任、月底回任，指數跟著大起大落；財報優於預期也擋不住賣壓。",
+          "news": [
+            {
+              "title": "台股單週暴跌 17.50%，市值蒸發 24.97 兆元",
+              "date": "2026-11-22",
+              "sourceName": "Yahoo 奇摩股市",
+              "source": "https://tw.stock.yahoo.com/news/%E6%9C%AC%E9%80%B1%E5%8A%A0%E6%AC%8A%E6%8C%87%E6%95%B8%E8%B7%8C%E5%B9%8517-50-%E7%94%A2%E6%A5%AD%E5%88%A5%E6%8C%87%E6%95%B8%E5%85%A8%E8%B7%8C-%E5%B8%82%E5%80%BC%E8%92%B8%E7%99%BC24%E5%85%869-665%E5%84%84%E5%85%83-072858602.html"
+            },
+            {
+              "title": "台股狂飆 3,310 點收 40,122 點，創史上最大漲點",
+              "date": "2026-11-24",
+              "sourceName": "中央社",
+              "source": "https://news.cts.com.tw/cna/money/202611/202611243104676.html"
+            }
+          ]
+        },
+        {
+          "theme": "AI",
+          "trend": "AI 開始被資本市場打分數：Anthropic 以 83 美元上市，一週內跌破發行價",
+          "point": "同一個月，Google 與微軟的新模型都主打更低的成本，競爭從「誰最強」轉向「誰划算」。",
+          "news": [
+            {
+              "title": "Anthropic IPO 定價每股 83 美元，11/19 那斯達克掛牌",
+              "date": "2026-11-20",
+              "sourceName": "Anthropic",
+              "source": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+            },
+            {
+              "title": "Anthropic 股價跌破 83 美元 IPO 發行價",
+              "date": "2026-11-26",
+              "sourceName": "Bloomberg",
+              "source": "https://www.bloomberg.com/news/articles/2026-11-24/anthropic-breaks-below-83-ipo-price-in-premarket-trading"
+            }
+          ]
+        },
+        {
+          "theme": "智慧交通",
+          "trend": "號誌優化從「加設備」轉向「用資料」，自駕車則在高速公路踩了煞車",
+          "point": "北京 100 個路口不加路側硬體，通行效率提升約 19%；Waymo 因誤入封閉車道召回近 4,500 輛。",
+          "news": [
+            {
+              "title": "北京 100 個路口導入雲控紅綠燈，實測通行效率提升約 19%",
+              "date": "2026-11-24",
+              "sourceName": "經濟日報（新浪轉載）",
+              "source": "https://www.sina.cn/weibo/detail/5368529668017538.html"
+            },
+            {
+              "title": "Waymo 召回近 4,500 輛 robotaxi，起因是誤入封閉高速公路車道",
+              "date": "2026-11-29",
+              "sourceName": "Law Commentary",
+              "source": "https://www.lawcommentary.com/articles/waymo-recall-4500-robotaxis-freeway-safety"
+            }
+          ]
+        },
+        {
+          "theme": "智慧水務",
+          "trend": "漏水偵測往兩頭延伸：天上用衛星找管網漏點，家裡用 AI 抓每小時 4 滴",
+          "point": "智慧水表也進入大規模採購，Thames Water 啟動 13.2 億英鎊標案。",
+          "news": [
+            {
+              "title": "ASTERRA 與新墨西哥州 LeakTracer 偵漏：年省水最多 3.28 億加侖",
+              "date": "2026-11-20",
+              "sourceName": "Business Wire",
+              "source": "https://financialcontent.com/article/bizwire-2026-11-19-asterra-and-new-mexico-environment-departments-leaktracer-program-saves-up-to-328-million-gallons-of-water-annually"
+            },
+            {
+              "title": "Resideo 推 AI 水流監測與自動關斷閥，可偵測每小時 4 滴的微漏",
+              "date": "2026-11-22",
+              "sourceName": "PR Newswire",
+              "source": "https://www.prnewswire.com/news-releases/resideo-introduces-ai-powered-water-intelligence-with-new-first-alert-l7-smart-water-flow-monitor--shutoff-valve-302942639.html"
+            }
+          ]
+        },
+        {
+          "theme": "UAV",
+          "trend": "技術和頻譜都到位，超視距飛行只等一紙法規",
+          "point": "FAA 今年已用 UTM 協調 220 萬架次、FCC 以 3:0 通過無人機頻譜命令，但 Part 108 仍在白宮審查。",
+          "news": [
+            {
+              "title": "FAA：今年 220 萬架次無人機飛行已透過 UTM 解衝突",
+              "date": "2026-11-21",
+              "sourceName": "UAV Coach",
+              "source": "https://uavcoach.com/faa-utm-flights-part-108-update/"
+            },
+            {
+              "title": "FCC 以 3:0 通過無人機頻譜命令",
+              "date": "2026-11-24",
+              "sourceName": "DroneXL",
+              "source": "https://dronexl.co/2026/11/20/fcc-drone-spectrum-order-adopted-trusty-800-mhz-air-ground-drones/"
+            }
+          ]
+        }
+      ],
+      "weeklies": [
+        {
+          "no": 1,
+          "runDate": "20261128",
+          "theme": "理財",
+          "headline": "一週內暴跌 17.5% 又狂飆 3,310 點：台股投資人該記住的 2 件事",
+          "insights": [
+            "漲最多那天，多數人買不到",
+            "分不清反彈或回升，我就不猜"
+          ],
+          "action": "花 20 分鐘寫一張「再跌 10% 小抄」",
+          "when": "11/30（一）晚上前",
+          "review": "首週週報，追蹤反思日是 12/5，覆盤結果併入 12 月號"
+        }
+      ],
+      "weeklyNote": "週報 11/28 創刊，本月只有首週 1 期；12 月號起回顧當月完整各期週報。",
+      "insight": {
+        "title": "五個主題同一件事：技術到位了，卡在規則和人",
+        "think": "無人機一年協調 220 萬架次，法規卻還在審；輝達財報優於預期，股價卻跟著人事走。這個月左右結果的，幾乎都不是技術本身。",
+        "opportunity": "回到自己的工作，事情卡住時我習慣先找技術解法。也許該先問：卡的是技術、資料、規則，還是人？問對了，力氣才不會白花。",
+        "advice": "我建議每次進度卡關，先花 5 分鐘把卡點歸到這四類再動手。歸錯類的問題，再好的工具也解不了。"
+      },
+      "action": {
+        "title": "12 月找出一件工作真正的卡點，寫成一頁建議",
+        "goal": "月底前，替手上一件卡住的工作找出真正的瓶頸，提出一個具體改善建議",
+        "steps": [
+          "第 1 週：挑一件進度卡住的工作，寫下卡點屬於技術、資料、規則還是人",
+          "第 2～3 週：找一位相關的人聊 15 分鐘，確認自己的歸類對不對",
+          "第 4 週：寫成一頁建議：改善什麼、為什麼、預期效益"
+        ],
+        "owner": "你自己（找一位同事當見證人）",
+        "when": "12/31（四）前",
+        "metric": "一頁建議寫完，並至少給 1 個人看過",
+        "review": "下一期月報出刊時回頭看：卡點歸類對了嗎？建議有沒有被採用？"
+      },
+      "watch": [
+        {
+          "when": "12/7",
+          "what": "FAA Part 108 超視距規則的法定期限",
+          "sourceName": "UAV Coach",
+          "source": "https://uavcoach.com/faa-utm-flights-part-108-update/"
+        },
+        {
+          "when": "12 月初",
+          "what": "黃仁勳赴美國國會作證",
+          "sourceName": "NVIDIA 8-K（SEC）",
+          "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+        },
+        {
+          "when": "2027 年 1 月",
+          "what": "鳳凰城擬進入乾旱第二階段，超量用水加收費用",
+          "sourceName": "Smart Water Magazine",
+          "source": "https://smartwatermagazine.com/news/newsroom/phoenix-plans-january-move-to-stage-2-drought-response-with-us2-10-surcharge"
+        }
+      ],
+      "hashtags": [
+        "#艾倫極光月報",
+        "#AI",
+        "#智慧交通",
+        "#智慧水務",
+        "#無人機",
+        "#台股",
+        "#月度回顧",
+        "#艾倫報報",
+        "#AllenI3Aurora"
+      ],
+      "cards": [],
+      "fbCard": "",
+      "folder": "20261204"
+    }
+  ],
+  "archive": [
+    {
+      "no": "monthly-202611",
+      "kind": "月報",
+      "date": "2026.12.04",
+      "tone": "intelligence",
+      "title": "艾倫極光月報 2026 年 11 月號｜為什麼 11 月 252 則新聞，我只記住 5 個趨勢？給沒空天天追新聞的你",
+      "subtitle": "11/1–11/30 日報、午報與週報彙整・5 個月度趨勢",
+      "cover": "https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-mountain.jpeg",
+      "author": "Allen Chen 主編",
+      "readMinutes": 6,
+      "items": 5,
+      "summary": "理財：一則人事消息，讓台股單週跌 17.5%，隔週又創史上最大漲點；AI：AI 開始被資本市場打分數：Anthropic 以 83 美元上市，一週內跌破發行價；智慧交通：號誌優化從「加設備」轉向「用資料」，自駕車則在高速公路踩了煞車；智慧水務：漏水偵測往兩頭延伸：天上用衛星找管網漏點，家裡用 AI 抓每小時 4 滴；UAV：技術和頻譜都到位，超視距飛行只等一紙法規。月度啟發：五個主題同一件事：技術到位了，卡在規則和人。下月行動：12 月找出一件工作真正的卡點，寫成一頁建議",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/monthly.html?m=202611"
+    }
+  ]
+}

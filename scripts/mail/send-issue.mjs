@@ -9,11 +9,13 @@
      NL_KIND      日報 / 週報 / 月報 / 特刊（必要）
      NL_NO        期號；留空＝該期別最新一期「可寄的」（草稿與未到時間的排程不算）
                   週報讀 data/weekly.json（艾倫極光週報）：留空＝最新一期，或填期別日期（20261128）／第幾週
+                  月報讀 data/monthly.json（艾倫極光月報）：留空＝最新一期，或填月份（202611）／第幾期
      NL_TEST_TO   只寄給這個地址（試寄，不寫寄送紀錄）
      MAIL_DRY_RUN=1  只列出收件人，不寄送
    ===================================================================== */
 import { readFileSync } from "node:fs";
 import { runIssue, runWeekly, maskedLog, maskEmails } from "./core.mjs";
+import { runMonthly } from "./monthly.mjs";
 import { env, createFirestoreStore, createSmtpMailer } from "./adapters.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -31,8 +33,10 @@ async function main() {
   const mailer = createSmtpMailer();
   const common = { store, mailer, no: env("NL_NO") || "", testTo: (env("NL_TEST_TO") || "").toLowerCase(), dryRun, sleep, log: maskedLog(console.log) /* 公開 repo：日誌不可出現讀者 Email */ };
   // 週報＝艾倫極光週報（data/weekly.json，透過 PilotOne 發布）；其餘期別讀後台 aurora_issues
-  const r = kind === "週報"
-    ? await runWeekly({ ...common, loadWeekly: async () => JSON.parse(readFileSync(new URL("../../data/weekly.json", import.meta.url), "utf8")) })
+  // 月報＝艾倫極光月報（data/monthly.json，同樣透過 PilotOne 發布；2026-12-04）
+  const local = (f) => async () => JSON.parse(readFileSync(new URL(`../../data/${f}`, import.meta.url), "utf8"));
+  const r = kind === "週報" ? await runWeekly({ ...common, loadWeekly: local("weekly.json") })
+    : kind === "月報" ? await runMonthly({ ...common, loadMonthly: local("monthly.json") })
     : await runIssue({ ...common, kind });
   if (r.error) { console.log("::error::" + maskEmails(r.error)); process.exit(1); }
   if (r.test) return;

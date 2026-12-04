@@ -157,11 +157,13 @@ window.loadDailyArchive = function () {
   if (window.__dailyArchive) return Promise.resolve(window.__dailyArchive);
   if (window.__dailyArchivePromise) return window.__dailyArchivePromise;
   // 艾倫極光週報（data/weekly.json 的 archive，kind「週報」，卡片點擊開 weekly.html?wk=）一併載入；讀不到就略過。
-  const weekly = fetch("/AllenI3Aurora/data/weekly.json").then((r) => (r.ok ? r.json() : null))
+  // 艾倫極光月報（data/monthly.json 的 archive，kind「月報」，卡片點擊開 monthly.html?m=）比照辦理。
+  const extra = (url) => fetch(url).then((r) => (r.ok ? r.json() : null))
     .then((d) => (d && Array.isArray(d.archive) ? d.archive : [])).catch(() => []);
-  window.__dailyArchivePromise = Promise.all([fetch("/AllenI3Aurora/data/daily-archive.json").then((r) => (r.ok ? r.json() : [])), weekly])
-    .then(([arr, wk]) => {
-      const days = (Array.isArray(arr) ? arr : []).concat(wk);
+  const weekly = extra("/AllenI3Aurora/data/weekly.json"), monthly = extra("/AllenI3Aurora/data/monthly.json");
+  window.__dailyArchivePromise = Promise.all([fetch("/AllenI3Aurora/data/daily-archive.json").then((r) => (r.ok ? r.json() : [])), weekly, monthly])
+    .then(([arr, wk, mo]) => {
+      const days = (Array.isArray(arr) ? arr : []).concat(wk, mo);
       const list = (window.KIT.issues = window.KIT.issues || []);
       const seen = new Set(list.map((i) => String(i.no)));
       for (const d of days) { if (!seen.has(String(d.no))) { list.push(d); seen.add(String(d.no)); } }
@@ -349,11 +351,16 @@ window.weeklyTeaser = weeklyTeaser;
 function isLegacyWeekly(it) {
   return !!it && it.kind === "週報" && !/^weekly-\d{8}$/.test(String(it.no));
 }
+// 月報比照辦理（2026-12-04）：各期＝data/monthly.json（PilotOne 主題 monthly），archive 卡片的 no 為 `monthly-<YYYYMM>`。
+function isLegacyMonthly(it) {
+  return !!it && it.kind === "月報" && !/^monthly-\d{6}$/.test(String(it.no));
+}
 function listedIssues(list) {
-  return (Array.isArray(list) ? list : []).filter((it) => it && !isLegacyWeekly(it));
+  return (Array.isArray(list) ? list : []).filter((it) => it && !isLegacyWeekly(it) && !isLegacyMonthly(it));
 }
 /* weekly-source:end */
 window.isLegacyWeekly = isLegacyWeekly;
+window.isLegacyMonthly = isLegacyMonthly;
 window.listedIssues = listedIssues;
 window.__weeklyLatestPromise = null;
 window.loadWeeklyLatest = function () {

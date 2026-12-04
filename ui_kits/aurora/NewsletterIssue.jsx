@@ -394,16 +394,32 @@
       summary: lines.join("\n"), link: "/AllenI3Aurora/weekly.html?wk=" + latest.runDate,
     };
   }
+  /* 月報分頁：讀同源 data/monthly.json 的 latest（與 monthly.html 同一份），
+     「閱讀全文」連到 monthly.html?m=<YYYYMM>。沒有資料回傳 null（退回 newsletter-current.json）。 */
+  function monthlyCurrent(latest) {
+    if (!latest || !/^\d{6}$/.test(String(latest.month || "")) || !latest.headline) return null;
+    var trends = Array.isArray(latest.trends) ? latest.trends : [];
+    var lines = [];
+    var head = [latest.label || "", latest.range ? "彙整 " + latest.range : ""].filter(Boolean).join(" · ");
+    if (head) lines.push(head);
+    for (var i = 0; i < trends.length && i < 5; i++) if (trends[i] && trends[i].trend) lines.push((i + 1) + ". " + (trends[i].theme ? trends[i].theme + "｜" : "") + trends[i].trend);
+    return {
+      no: latest.no, date: String(latest.date || ""), title: String(latest.headline),
+      summary: lines.join("\n"), link: "/AllenI3Aurora/monthly.html?m=" + latest.month,
+    };
+  }
   /* issue-daily:end */
   window.dailyDigest = dailyDigest;
   window.weeklyCurrent = weeklyCurrent;
+  window.monthlyCurrent = monthlyCurrent;
 
   const WEEKLY_URL = "/AllenI3Aurora/data/weekly.json";
-  function useWeeklyLatest() {
+  const MONTHLY_URL = "/AllenI3Aurora/data/monthly.json";
+  function useWeeklyLatest(url) {
     const [latest, setLatest] = React.useState(null);
     React.useEffect(() => {
       let alive = true;
-      fetch(WEEKLY_URL, { cache: "no-store" })
+      fetch(url || WEEKLY_URL, { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
         .then((j) => { if (alive && j && j.latest) setLatest(j.latest); })
         .catch(() => {});
@@ -491,6 +507,8 @@
     let cur = currentFor(cad, data);
     const wk = weeklyCurrent(useWeeklyLatest());
     if (cad === "week" && wk) cur = { ...cur, date: wk.date || cur.date, title: wk.title, summary: wk.summary, link: wk.link, no: wk.no };
+    const mo = monthlyCurrent(useWeeklyLatest(MONTHLY_URL));
+    if (cad === "month" && mo) cur = { ...cur, date: mo.date || cur.date, title: mo.title, summary: mo.summary, link: mo.link, no: mo.no };
     const digest = dailyDigest(useDailyFocus());
     const showDigest = cad === "day" && digest.count > 0; // focus.json 讀不到時退回單張摘要卡
     return (

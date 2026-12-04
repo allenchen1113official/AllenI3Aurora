@@ -103,7 +103,7 @@ test("weeklyTeaser：沒有週報資料時退回通用預告，不會壞版", ()
 
 /* ---------- 週報來源＝PilotOne 發布的各期（kit.jsx 的 listedIssues、admin.jsx 的 nlWeeklyRows） ---------- */
 const srcSection = kitSrc.split("/* weekly-source:start */")[1].split("/* weekly-source:end */")[0];
-const { isLegacyWeekly, listedIssues } = new Function(srcSection + "; return { isLegacyWeekly, listedIssues };")();
+const { isLegacyWeekly, isLegacyMonthly, listedIssues } = new Function(srcSection + "; return { isLegacyWeekly, isLegacyMonthly, listedIssues };")();
 const adminSrc = readFileSync(new URL("../../admin/admin.jsx", import.meta.url), "utf8");
 const nlSection = adminSrc.split("/* nl-weekly:start */")[1].split("/* nl-weekly:end */")[0];
 const { nlWeeklyRows, nlSplitIssues } = new Function(nlSection + "; return { nlWeeklyRows, nlSplitIssues };")();
@@ -112,8 +112,13 @@ test("listedIssues：前台清單的週報只留 PilotOne 各期，舊手動週�
   const list = [
     { no: 26, kind: "週報", title: "舊手動週報" }, { no: "06", kind: "月報" }, { no: "183", kind: "日報" },
     { no: "weekly-20261128", kind: "週報", link: "x" }, { no: "weekly-bad", kind: "週報" }, null,
+    { no: "monthly-202611", kind: "月報", link: "y" }, { no: "monthly-2026", kind: "月報" },
   ];
-  assert.deepEqual(listedIssues(list).map((i) => String(i.no)), ["06", "183", "weekly-20261128"]);
+  // 月報比照週報（2026-12-04）：只留 PilotOne 各期（monthly-<YYYYMM>），舊手動月報不列
+  assert.deepEqual(listedIssues(list).map((i) => String(i.no)), ["183", "weekly-20261128", "monthly-202611"]);
+  assert.equal(isLegacyMonthly({ no: "06", kind: "月報" }), true);
+  assert.equal(isLegacyMonthly({ no: "monthly-202611", kind: "月報" }), false);
+  assert.equal(isLegacyMonthly({ no: "06", kind: "週報" }), false);
   assert.equal(isLegacyWeekly({ no: 26, kind: "週報" }), true);
   assert.equal(isLegacyWeekly({ no: 26, kind: "月報" }), false);
   assert.deepEqual(listedIssues(null), []);
