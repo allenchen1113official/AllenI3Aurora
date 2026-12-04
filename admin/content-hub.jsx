@@ -1,7 +1,7 @@
 /* =====================================================================
    PilotOne · 內容中控台（Content Hub）— 一次製作、逐平台微調、排程與追蹤
    資料沿用 aurora_social_posts（與「社群發文」同一佇列），多平台欄位放在
-   hub：{ stage, body, hashtags, category, platforms, variants }，排程器忽略此欄。
+   hub：{ stage, body, hashtags, category, categories, platforms, variants }，排程器忽略此欄。
    實際送出由 social-publish.yml 處理：Facebook、Instagram、Threads、YouTube 由排程器自動發布
    （各頻道狀態存在 fb／ig／th／yt 欄位，狀態機見 scripts/social/core.mjs；
    yt 另有 title／videoUrl／privacy／tags，影片以可直接下載的 https 網址提供）；
@@ -24,7 +24,50 @@ const HUB_RESERVED = [
   ["TT", "TikTok", "第二階段"], ["LN", "LINE 官方帳號", "第二階段"], ["X", "X", "第二階段"], ["RED", "小紅書", "第二階段"],
   ["IN", "LinkedIn", "第二階段"], ["PT", "Pinterest", "第二階段"], ["MD", "Medium", "第三階段"], ["GH", "GitHub Pages + Jekyll", "第三階段"],
 ];
+/* hub-cats:start（純函式，scripts/social/hub-cats.test.mjs 直接載入這一段） */
 const HUB_CATS = ["智慧家庭", "無人機", "智慧農業", "ITS", "智慧水資源", "AI 應用", "理財", "生活"];
+/* 內容分類可複選（2026-12-04）：hub.categories 為陣列；hub.category 保留第一個分類，供舊資料與排程素材（ingest-core 只寫 category）相容 */
+function hubCatsOf(h) {
+  const a = h && Array.isArray(h.categories) ? h.categories : h && h.category ? [h.category] : [];
+  return HUB_CATS.filter((c) => a.indexOf(c) >= 0);
+}
+const hubCatLabel = (h, sep) => hubCatsOf(h).join(sep || "、");
+/* 分類關鍵字：英數關鍵字比對完整單字（前後不接英數）；"=" 開頭者區分大小寫（如 ITS、ETC） */
+const HUB_CAT_KW = {
+  "智慧家庭": ["智慧家庭", "智慧家居", "智能家居", "智慧家電", "Home Assistant", "HomeKit", "ESPHome", "Zigbee", "Z-Wave", "=Matter", "智慧音箱", "智慧門鎖", "智慧插座", "智慧照明", "掃地機器人", "居家自動化"],
+  "無人機": ["無人機", "UAV", "=UAS", "drone", "drones", "PX4", "ArduPilot", "MAVLink", "飛控", "空拍", "低空經濟", "eVTOL", "無人載具", "BVLOS", "無人飛行"],
+  "智慧農業": ["智慧農業", "精準農業", "農業", "農田", "農民", "農作", "作物", "溫室", "植物工廠", "灌溉", "農藥", "畜牧", "養殖", "農機"],
+  "ITS": ["=ITS", "智慧交通", "智慧運輸", "智慧型運輸", "車聯網", "V2X", "自駕", "自動駕駛", "Robotaxi", "Waymo", "號誌", "=ETC", "電子收費", "交通", "運輸", "高速公路", "國道", "路口", "車流", "捷運", "公車", "MaaS"],
+  "智慧水資源": ["智慧水務", "智慧水資源", "水資源", "水務", "漏水", "自來水", "水庫", "防洪", "淹水", "水利", "水情", "污水", "再生水", "海水淡化", "水表", "管網", "供水", "抗旱", "缺水"],
+  "AI 應用": ["AI", "人工智慧", "生成式", "LLM", "大模型", "語言模型", "ChatGPT", "Claude", "Gemini", "OpenAI", "Anthropic", "Copilot", "NotebookLM", "機器學習", "深度學習", "AI Agent", "智慧代理", "算力", "GPU", "輝達", "NVIDIA", "提示詞"],
+  "理財": ["理財", "投資", "台股", "股市", "加權指數", "台指期", "盤前", "盤後", "收盤", "選股", "個股", "籌碼", "大戶", "外資", "投信", "法人", "殖利率", "ETF", "美股", "那斯達克", "道瓊", "費半", "財報", "營收", "EPS", "本益比", "降息", "升息", "聯準會", "=Fed", "匯率", "基金", "債券", "熱力圖", "台積電"],
+  "生活": ["生活", "旅行", "旅遊", "Vlog", "攝影", "網球", "薩克斯風", "美食", "咖啡", "閱讀", "健康", "運動", "親子", "冰島", "中年大叔"],
+};
+function hubKwCount(text, kw) {
+  const cs = kw[0] === "=", k = cs ? kw.slice(1) : kw;
+  const esc = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pat = /^[\x00-\x7F]+$/.test(k) ? "(?:^|[^A-Za-z0-9])" + esc + "(?![A-Za-z0-9])" : esc; // 不用 lookbehind（舊版 Safari 不支援）
+  const m = String(text || "").match(new RegExp(pat, cs ? "g" : "gi"));
+  return m ? m.length : 0;
+}
+/* 依內容建議分類：標題／Hashtag 命中每個關鍵字 3 分，內文命中 1 分（同一關鍵字出現 3 次以上 2 分）；
+   至少 2 分且不低於最高分的四分之一才列入，依分數高到低、最多 5 個。沒有把握時回傳空陣列。 */
+function hubSuggestCats(c) {
+  const head = [c && c.title, c && c.hashtags].filter(Boolean).join("\n"), body = String((c && c.body) || "");
+  const sc = HUB_CATS.map((cat, i) => {
+    let n = 0;
+    for (const kw of HUB_CAT_KW[cat]) { if (hubKwCount(head, kw)) n += 3; const b = hubKwCount(body, kw); if (b) n += b >= 3 ? 2 : 1; }
+    return { cat, n, i };
+  }).filter((x) => x.n >= 2).sort((a, b) => b.n - a.n || a.i - b.i);
+  const top = sc.length ? sc[0].n : 0;
+  return sc.filter((x) => x.n * 4 >= top).slice(0, 5).map((x) => x.cat);
+}
+/* 存檔欄位：categories 依 HUB_CATS 順序去重，category 取第一個（沒有勾選時為空字串） */
+function hubCatFields(list) {
+  const categories = HUB_CATS.filter((c) => (list || []).indexOf(c) >= 0);
+  return { category: categories[0] || "", categories };
+}
+/* hub-cats:end */
 
 /* 內容狀態（彙整 FB／IG／Threads 各頻道狀態，草稿再細分「草稿／待審核」） */
 const HUB_ST = {
@@ -213,7 +256,7 @@ function HubDashboard({ list, meta, ins, go, openPost }) {
                 <strong style={{ fontFamily: "var(--font-mono)", fontSize: 14, color: "var(--text-1)", width: 48, flex: "none" }}>{tpHm(hubWhen(r))}</strong>
                 <span style={{ display: "flex", flexDirection: "column", gap: 3, flex: 1, minWidth: 0 }}>
                   <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-1)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.title || "（未命名）"}</span>
-                  <span style={{ fontSize: 12, color: fail ? "var(--danger)" : "var(--text-3)" }}>{fail ? "發布失敗，點開查看原因後重試" : (r.hub && r.hub.category) || "社群貼文"}</span>
+                  <span style={{ fontSize: 12, color: fail ? "var(--danger)" : "var(--text-3)" }}>{fail ? "發布失敗，點開查看原因後重試" : hubCatLabel(r.hub) || "社群貼文"}</span>
                 </span>
                 <PfRow r={r} />
                 <HubTag r={r} />
@@ -318,7 +361,7 @@ function HubTable({ rows, openPost, empty, compact, selected, onToggle, onToggle
   const thumb = (r, size) => r.imageUrl
     ? <img src={r.imageUrl} alt="" style={{ width: size, height: size, borderRadius: "var(--radius-md)", objectFit: "cover", flex: "none", background: "var(--night-700)" }} />
     : <span aria-hidden="true" style={{ width: size, height: size, borderRadius: "var(--radius-md)", flex: "none", background: "var(--aurora-gradient-soft)" }} />;
-  const sub = (r, err, withCat) => err || [(withCat && r.hub && r.hub.category) || "", hubArchived(r) ? "已封存" : "", "更新於 " + tpMdHm(r.updatedAt || r.createdAt)].filter(Boolean).join(" · ");
+  const sub = (r, err, withCat) => err || [(withCat && hubCatLabel(r.hub)) || "", hubArchived(r) ? "已封存" : "", "更新於 " + tpMdHm(r.updatedAt || r.createdAt)].filter(Boolean).join(" · ");
   const ellip = { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };
   if (!rows.length) return <div ref={boxRef} style={{ ...muted, padding: "18px 0" }}>{empty}</div>;
 
@@ -389,7 +432,7 @@ function HubTable({ rows, openPost, empty, compact, selected, onToggle, onToggle
                   </div>
                 </div>
               </td>
-              {compact || slim ? null : <td style={{ ...td, whiteSpace: "nowrap" }}>{(r.hub && r.hub.category) || "—"}</td>}
+              {compact || slim ? null : <td style={td}>{hubCatLabel(r.hub) || "—"}</td>}
               <td style={td}><PfRow r={r} all={!compact && !slim} /></td>
               <td style={{ ...td, fontFamily: "var(--font-mono)", whiteSpace: "nowrap" }}>{tpMdHm(hubWhen(r))}</td>
               {slim
@@ -533,7 +576,7 @@ function hubImgsOf(r) {
   return o;
 }
 function hubBlank() {
-  return { __new: true, id: null, title: "", body: "", hashtags: "", category: HUB_CATS[0], imageUrl: "", link: "", note: "", imgs: { fb: [], ig: [], th: [] }, imgPool: [],
+  return { __new: true, id: null, title: "", body: "", hashtags: "", categories: [], catAuto: true, imageUrl: "", link: "", note: "", imgs: { fb: [], ig: [], th: [] }, imgPool: [],
     platforms: { fb: true, ig: false, th: false, yt: false, pc: false }, variants: { fb: "", ig: "", th: "", yt: "", pc: "" },
     ytTitle: "", videoUrl: "", ytPrivacy: "public", pcTitle: "", audioUrl: "",
     fb: { state: "draft" }, queueState: "draft", scheduledAt: "", mode: "time", when: "", needReview: true };
@@ -547,7 +590,7 @@ function hubFromPost(r) {
   const own = (c) => { const x = r[c] && r[c].enabled !== false ? String(r[c].caption || "").trim() : ""; return x && x !== fbCap ? x : ""; };
   const imgs = hubImgsOf(r);
   return { __new: false, id: r.id, title: r.title || "", body: sp ? sp.body : h.body != null ? h.body : "", hashtags: (sp && sp.tags) || h.hashtags || "",
-    category: h.category || HUB_CATS[0], imageUrl: r.imageUrl || "", link: (r.fb && r.fb.link) || hubDefaultLink(r), note: r.note || "",
+    categories: hubCatsOf(h), catAuto: false, imageUrl: r.imageUrl || "", link: (r.fb && r.fb.link) || hubDefaultLink(r), note: r.note || "",
     imgs, imgPool: hubUniq([...imgs.fb, ...imgs.ig, ...imgs.th, r.imageUrl || ""]), source: r.source || null,
     platforms: Object.assign({ ig: false, th: false, yt: false, pc: false }, h.platforms || {},
       { fb: !!(r.fb && r.fb.enabled !== false), ig: chWanted(r, "ig"), th: chWanted(r, "th"), yt: chWanted(r, "yt"), pc: chWanted(r, "pc") }),
@@ -640,7 +683,18 @@ function HubComposer({ init, reload, flash, go }) {
   const chosen = HUB_PF.filter((p) => s.platforms[p.id]);
   const pf = HUB_PF.find((p) => p.id === tab);
 
-  const hubField = (stage) => ({ stage, body: s.body, hashtags: s.hashtags, category: s.category, platforms: s.platforms, variants: s.variants });
+  /* 內容分類：依標題／內文／Hashtag 建議；新內容在手動勾選前自動跟著建議走，已存檔的內容只提示、不自動改 */
+  const catSug = hubSuggestCats({ title: s.title, body: s.body, hashtags: s.hashtags });
+  const catSugKey = catSug.join("|");
+  useEffect(() => {
+    if (!s.catAuto) return;
+    setS((x) => (x.catAuto && x.categories.join("|") !== catSugKey ? { ...x, categories: catSugKey ? catSugKey.split("|") : [] } : x));
+  }, [catSugKey, s.catAuto]);
+  const toggleCat = (c) => setS((x) => ({ ...x, catAuto: false, categories: HUB_CATS.filter((k) => (k === c) !== (x.categories.indexOf(k) >= 0)) }));
+  const catMissing = catSug.filter((c) => s.categories.indexOf(c) < 0);
+  const applyCatSug = () => setS((x) => ({ ...x, catAuto: false, categories: HUB_CATS.filter((k) => x.categories.indexOf(k) >= 0 || catSug.indexOf(k) >= 0) }));
+
+  const hubField = (stage) => ({ stage, body: s.body, hashtags: s.hashtags, ...hubCatFields(s.categories), platforms: s.platforms, variants: s.variants });
   /* YouTube 專屬欄位：標題（預設主稿標題）、影片網址、可見度、標籤（由 hashtag 轉換） */
   const ytFields = () => ({ title: (s.ytTitle || s.title).trim().slice(0, YT_TITLE_MAX), videoUrl: s.videoUrl.trim(), privacy: s.ytPrivacy || "public", tags: hubTags(s.hashtags) });
   /* 已發布的頻道維持原狀；失敗的保留錯誤供參考，重新核准時才清除 */
@@ -792,8 +846,27 @@ function HubComposer({ init, reload, flash, go }) {
             <div style={{ ...muted, fontSize: 11.5, marginTop: 5, lineHeight: 1.6 }}>Facebook 會把連結接在內文最後。{hubDefaultLink(s) ? <>常看 YouTube 筆記預設連到網站該支重點筆記：<button type="button" style={linkBtn} onClick={() => set("link", hubDefaultLink(s))}>套用預設</button></> : null}</div></div>
           <div><label className="ad-lbl" htmlFor="hub-tags">標籤 / Hashtag</label><input id="hub-tags" className="ad-in" value={s.hashtags} onChange={(e) => set("hashtags", e.target.value)} placeholder="例：#AI #ClaudeCode（開啟時自動取自文案結尾）" />
             <div style={{ ...muted, fontSize: 11.5, marginTop: 5 }}>{s.hashtags.trim() ? `${s.hashtags.trim().split(/\s+/).length} 個（自動取自文案結尾，會接在主稿後面）` : "多個標籤以空白分隔，會接在主稿後面"}</div></div>
-          <div><label className="ad-lbl" htmlFor="hub-cat">內容分類</label>
-            <select id="hub-cat" className="ad-in" value={s.category} onChange={(e) => set("category", e.target.value)}>{HUB_CATS.map((c) => <option key={c}>{c}</option>)}</select></div>
+          <div role="group" aria-labelledby="hub-cat-lbl"><span id="hub-cat-lbl" className="ad-lbl" style={{ display: "block" }}>內容分類（可複選）</span>
+            <div id="hub-cat" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              {HUB_CATS.map((c) => {
+                const on = s.categories.indexOf(c) >= 0, sug = catSug.indexOf(c) >= 0;
+                return (
+                  <button key={c} type="button" aria-pressed={on} data-cat={c} onClick={() => toggleCat(c)} title={sug ? "依內容建議的分類" : undefined}
+                    style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 13px", borderRadius: 999, cursor: "pointer", font: "inherit", fontSize: 13, fontWeight: on ? 700 : 500,
+                      color: on ? "var(--text-1)" : "var(--text-2)", background: on ? "var(--intelligence-soft)" : "var(--night-850)",
+                      border: "1px " + (sug && !on ? "dashed" : "solid") + " " + (on || sug ? "var(--intelligence)" : "var(--border)") }}>
+                    <span aria-hidden="true">{on ? "✓" : "＋"}</span>{c}
+                    {sug ? <span style={{ fontSize: 10.5, fontWeight: 700, color: "var(--intelligence)" }}>建議</span> : null}
+                  </button>
+                );
+              })}
+            </div>
+            <div id="hub-cat-hint" style={{ ...muted, fontSize: 11.5, marginTop: 6, lineHeight: 1.6 }}>
+              {!catSug.length ? (s.title.trim() || s.body.trim() ? "內容裡沒有找到明確的分類關鍵字，請自行勾選。" : "輸入標題與內文後，會依內容建議分類。")
+                : !catMissing.length ? "已勾選依內容建議的分類：" + catSug.join("、") + "。"
+                : <>依內容建議：{catSug.join("、")}。<button type="button" style={{ ...linkBtn, fontSize: 11.5 }} onClick={applyCatSug}>加入建議分類</button></>}
+              {s.catAuto && catSug.length ? "（尚未手動調整，會隨內容自動更新）" : ""}
+            </div></div>
         </section>
 
         <div style={{ flex: "1 1 340px", minWidth: 0, display: "flex", flexDirection: "column", gap: 14 }}>
@@ -1016,7 +1089,7 @@ const HUB_PAGE = 20;
 function hubCsv(rows) {
   const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
   const head = ["標題", "分類", "平台", "排程/發布時間（台北）", "狀態", "觸及", "互動", "更新時間（台北）"];
-  return "﻿" + [head, ...rows.map((r) => [r.title, (r.hub && r.hub.category) || "", hubPlatforms(r).map((p) => p.short).join("/"), tpMdHm(hubWhen(r)), HUB_ST[hubStatus(r)].label,
+  return "﻿" + [head, ...rows.map((r) => [r.title, hubCatLabel(r.hub, "/"), hubPlatforms(r).map((p) => p.short).join("/"), tpMdHm(hubWhen(r)), HUB_ST[hubStatus(r)].label,
     r.stats && r.stats.reach != null ? r.stats.reach : "", r.stats ? r.stats.engagement : "", tpMdHm(r.updatedAt)])]
     .map((l) => l.map(esc).join(",")).join("\r\n");
 }
@@ -1034,7 +1107,7 @@ function HubLibrary({ list, openPost, query, setQuery, reload }) {
   useEffect(() => { setAskDel(false); }, [selected]);
   const who = (auth && auth.currentUser && auth.currentUser.email) || "";
   const q = query.trim().toLowerCase();
-  const matched = list.filter((r) => (pf === "all" || hubPlatforms(r).some((p) => p.id === pf)) && (cat === "all" || (r.hub && r.hub.category) === cat)
+  const matched = list.filter((r) => (pf === "all" || hubPlatforms(r).some((p) => p.id === pf)) && (cat === "all" || hubCatsOf(r.hub).indexOf(cat) >= 0)
     && (!q || [r.title, r.hub && r.hub.hashtags, r.fb && r.fb.caption].some((x) => String(x || "").toLowerCase().includes(q))));
   const base = matched.filter((r) => !hubArchived(r)); // 封存的只在「已封存」篩選出現
   const archived = matched.filter(hubArchived);
