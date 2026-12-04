@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_heatmap_20261204",
+      "topic": "heatmap",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_monthly_20261204",
       "topic": "monthly",
       "queueState": "done",
@@ -171,6 +191,20 @@
       "auto": false,
       "producedAt": "2026-12-04T08:08:54+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/04（週五）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_heatmap_20261204",
+      "topic": "heatmap",
+      "date": "20261204",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-04T19:56:47+08:00",
+      "title": "今日關注動態｜台股熱力圖．上市／上櫃 2026/12/04（週五）",
       "channels": [
         "fb",
         "ig",
@@ -276,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-04T10:50:31.091Z"
+  "generatedAt": "2026-12-04T12:02:17.837Z"
 }
