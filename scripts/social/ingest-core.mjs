@@ -21,6 +21,7 @@ export const KNOWN_TOPICS = {
   "tw-whale-weekly": { label: "台股大戶籌碼週報", category: "理財" },
   dailypick: { label: "極光日報・每日來一股", category: "理財" },
   weekly: { label: "艾倫極光週報", category: "生活" },
+  monthly: { label: "艾倫極光月報", category: "生活" },
 };
 /* 主題家族：一個主題代碼對應多檔個股（同一天可各有一筆貼文）。
    stock-<代號> ＝ 台股個股交易診斷（StockAdvisor tw-stock-diagnosis-card skill，不定時手動觸發的 Claude 排程產出）。

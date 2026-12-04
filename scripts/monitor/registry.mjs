@@ -104,6 +104,8 @@ export const CLAUDE_TASKS = [
   { id: "trig_015VCDQcyY63P2AixT6a4St8", name: "極光日報・每日來一股", cron: "CRON_TZ=Asia/Taipei 41 17 * * 1-5", check: "",           kind: "produce" },
   // 艾倫極光週報（2026-12-02）：每週六 07:49 彙整上週日～週五日報 → Drive newsletter/week/<YYYYMMDD>/pilotone/（主題 weekly），綁定 Mac mini；SOP docs/WEEKLY_SOP.md
   { id: "trig_01Fc8rbze7tsazyhjvcGASYq", name: "艾倫極光週報｜PilotOne 送審",   cron: "CRON_TZ=Asia/Taipei 49 7 * * 6",   check: "",           kind: "post", manual: true },
+  // 艾倫極光月報（2026-12-04）：每月 1 日 06:43 彙整上個月日報／午報／週報 → Drive newsletter/month/<YYYYMMDD>/pilotone/（主題 monthly），綁定 Mac mini；SOP docs/MONTHLY_SOP.md
+  { id: "trig_012qZZqVetoHf1VkfnkiWmdR", name: "艾倫極光月報｜PilotOne 送審",   cron: "CRON_TZ=Asia/Taipei 43 6 1 * *",   check: "",           kind: "post", manual: true },
   { id: "aurora-agent", tid: "trig_014J2SYkJeqeJ8S2QvSM4WAH", name: "AllenI3Aurora Agent 巡檢",      cron: "CRON_TZ=Asia/Taipei 41 7,9,19,21,23 * * *", check: "", kind: "agent", agent: true },
 ];
 

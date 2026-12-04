@@ -20,6 +20,7 @@ test("Drive 路徑涵蓋所有已知主題", () => {
   assert.deepEqual(DRIVE_PATHS["txf-flash"], ["finance", "twex"]);
   assert.deepEqual(DRIVE_PATHS["tw-whale-weekly"], ["finance", "whale"]);
   assert.deepEqual(DRIVE_PATHS.weekly, ["newsletter", "week"]);
+  assert.deepEqual(DRIVE_PATHS.monthly, ["newsletter", "month"]);
 });
 
 test("referencedFiles：文案與圖卡去重，擋下路徑穿越與子資料夾", () => {
@@ -101,6 +102,7 @@ test("審核通知：所有來源的待審貼文都列入，標籤／日期／�
   assert.equal(reviewItemOf("x", sched("pn-gooaye-20261203"), NOW).label, "常聽 Podcast 重點筆記 gooaye-20261203");
   assert.equal(reviewItemOf("x", sched("yt-abc12345678"), NOW).label, "常看 YouTube 重點筆記 abc12345678");
   assert.equal(reviewItemOf("x", sched("weekly"), NOW).label, "艾倫極光週報");
+  assert.equal(reviewItemOf("x", sched("monthly"), NOW).label, "艾倫極光月報");
   assert.equal(reviewItemOf("x", manual("issue"), NOW).label, "電子報送審");
   assert.equal(reviewItemOf("x", manual("manual"), NOW).label, "手動新增貼文");
   const v = reviewItemOf("x", manual("vlog", { fb: { enabled: false, state: "skipped" }, yt: chD() }), NOW);

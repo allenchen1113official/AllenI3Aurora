@@ -22,6 +22,7 @@ export const DRIVE_PATHS = {
   stockradar: ["finance", "stockradar"],
   "tw-whale-weekly": ["finance", "whale"],
   weekly: ["newsletter", "week"],        // 艾倫極光週報（每週六 08:00；scripts/weekly/make_weekly.py 產出，SOP docs/WEEKLY_SOP.md）
+  monthly: ["newsletter", "month"],      // 艾倫極光月報（每月 1 日 07:00；scripts/monthly/make_monthly.py 產出，SOP docs/MONTHLY_SOP.md）
   dailypick: ["finance", "dailypick"],   // 極光日報・每日來一股（StockAdvisor daily_pick 產出；trig_015VCDQcyY63P2AixT6a4St8）
 };
 /* 主題家族：同一天可有多份送審包，各放在 pilotone/<子代碼>/ 底下，topic＝<前綴>-<子代碼>。
