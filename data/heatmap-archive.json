@@ -1,5 +1,18 @@
 [
   {
+    "no": "heatmap-20261203",
+    "kind": "熱力圖",
+    "date": "2026.12.03",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.03",
+    "cover": "https://drive.google.com/thumbnail?id=1fXbxiqOsTNPRO1oWpFk5u0w9ImjSFu1J&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1fXbxiqOsTNPRO1oWpFk5u0w9ImjSFu1J&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=1fXbxiqOsTNPRO1oWpFk5u0w9ImjSFu1J&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=1ZcGg3ohniUjXo6xlg69rTe9K_uAtLCn8&sz=w1600",
+    "summary": "今天加權指數收在42,043.09點，大漲791.08點(+1.92%)！上市市值前100大代表股裡，電子零組件(台達電+9.78%、台光電+9.93%、欣興+8.83%)與半導體封測/材料明顯領漲；權值王台積電小漲0.22%，金融股(富邦金-1.…",
+    "items": 2
+  },
+  {
     "no": "heatmap-20261202",
     "kind": "熱力圖",
     "date": "2026.12.02",
