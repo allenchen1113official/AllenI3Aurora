@@ -1,15 +1,15 @@
 {
-  "ymd": "20261203",
-  "date": "2026.12.03",
-  "dateLabel": "2026/12/03（四）",
+  "ymd": "20261204",
+  "date": "2026.12.04",
+  "dateLabel": "2026/12/04（五）",
   "title": "艾倫極光午報",
   "subtitle": "AI・ITS・水資源・科技・財經",
-  "summary": "【午報】艾倫極光午報｜2026.12.03 輝達風暴延燒：眾院外委會主席 Mast 指法務長 Tim Teter 的閉門證詞與黃仁勳說法矛盾，黃仁勳將於美東 12/3 出席參議院銀行委員會公開聽證；NVDA 12/2 收跌 3.00% 至 151.72 美元。",
+  "summary": "【午報】艾倫極光午報｜2026.12.04 黃仁勳國會聽證風波持續擴大，共和黨高層指輝達涉中爭議「可能更大」，輝達股價走弱，費半卻逆勢大漲 3.90% 重返萬點，AI 交易出現明顯分化。",
   "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "輝達風暴延燒：眾院外委會主席 Mast 指法務長 Tim Teter 的閉門證詞與黃仁勳說法矛盾，黃仁勳將於美東 12/3 出席參議院銀行委員會公開聽證；NVDA 12/2 收跌 3.00% 至 151.72 美元。",
-    "利率壓力重回市場：美國 10 年期公債殖利率重回 5% 以上，交易員已完全計入 Fed 下週升息 1 碼（25 個基點）；Salesforce 第四季指引不如預期，盤後重挫約 10.5%。",
-    "後量子資安成為跨領域焦點：NSA 呼籲國安系統立即轉向後量子密碼學（PQC），OpenSSH、WireGuard 同步推進後量子功能。"
+    "黃仁勳國會聽證風波持續擴大，共和黨高層指輝達涉中爭議「可能更大」，輝達股價走弱，費半卻逆勢大漲 3.90% 重返萬點，AI 交易出現明顯分化。",
+    "美國那斯達克與 NYSE Arca 預定 12/6（美東週日晚間）起推出每週一至五 23 小時交易，台灣投資人夜間也能直接下單美股，夜盤流動性與價差成新課題。",
+    "城市基礎設施加速「數位大腦化」：新北智慧運輸中心 12/7 啟用整合交控、停車與公共運輸，美國水務單位也以 AI 預防水管破裂。"
   ],
   "sections": [
     {
@@ -18,8 +18,18 @@
       "title": "AI",
       "items": [
         {
-          "title": "Google 發表 Gemini 4 Live：語音首回應延遲降至 0.39 秒，即時翻譯支援 70+ 語言",
-          "text": "Gemini 4 Live 的首次音訊延遲比 Gemini 3.8 Live 縮短 3 倍以上，Tau Voice v2 分數由 65.1% 提升到 79.6%。Gemini 4 Live Translate 把翻譯起始等待從 3 秒以上縮到 2 秒以內，支援 70 多種語言、2,000 多種預設語音，並陸續進入 Gemini app、Google Meet、Google 翻譯與 Live API。即時語音代理的門檻再降，客服、會議與跨語溝通場景最先受惠。",
+          "title": "黃仁勳聽證風暴延燒：輝達律師證詞被指與 CEO 說法矛盾",
+          "text": "美國眾議院外委會主席 Brian Mast 表示，輝達首席律師 Tim Teter 的證詞與黃仁勳說法相互矛盾，並稱輝達涉中醜聞規模可能更大；參議員 Warren、Wyden 也質疑輝達是否調整會計做法以隱藏可疑晶片銷售。這場政治風險直接牽動全球 AI 供應鏈與台灣相關權值股的情緒。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html"
+            }
+          ]
+        },
+        {
+          "title": "Google 發表 Gemini 4 Live 與 Gemini 4 Live Translate",
+          "text": "Google 推出 Gemini 4 世代的即時語音互動與即時翻譯版本，主打低延遲的對話與跨語言溝通。即時多語 AI 一旦普及，客服、觀光、跨國會議與交通場站服務都可能被改寫。",
           "sources": [
             {
               "name": "Google Blog",
@@ -28,18 +38,8 @@
           ]
         },
         {
-          "title": "Nvidia 與 SpaceX 合作太空資料中心，Kyber Galaxy 預計明年入軌",
-          "text": "Nvidia 在 GTC DC 發表與 SpaceX 共同設計的 Kyber Galaxy，內含 72 顆 Rubin GPU 與 32 顆 Vera CPU，體積約為標準 Vera Rubin NVL72 的三分之一，預計明年隨 SpaceX 發射。BCG 估計太空資料中心成本可能是地面的 3 倍，較適合延遲容忍的推論或衛星資料處理。AI 算力的電力與散熱瓶頸，正把基礎設施競賽推向軌道。",
-          "sources": [
-            {
-              "name": "The Next Platform",
-              "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880"
-            }
-          ]
-        },
-        {
-          "title": "DeepMind 結合 AI 代理與形式化驗證，搜尋更快的量子演算法",
-          "text": "Google DeepMind 發表研究，讓 AI 代理提出量子演算法候選，再以形式化驗證確認正確性，登上 Hacker News 熱門。「代理產生＋機器驗證」的組合，讓 AI 從寫程式延伸到可被證明正確的科學發現，也是 AI 進入高可靠領域的關鍵做法。",
+          "title": "DeepMind 用 AI 智能體＋形式化驗證，找出更快的量子演算法",
+          "text": "DeepMind 發表以智能體搜尋、再以形式化驗證確保正確性的方法，用於發現更有效率的量子演算法。「AI 提案、數學驗證」的組合，代表 AI 正從寫程式走向可被證明正確的科學發現。",
           "sources": [
             {
               "name": "Google DeepMind",
@@ -55,22 +55,22 @@
       "title": "ITS 智慧型運輸",
       "items": [
         {
-          "title": "密西根左轉（Median U-turn）再受關注：FHWA 指致命與傷害事故可減 54%",
-          "text": "密西根左轉要求駕駛先右轉、再於中央分隔帶迴轉完成左轉，雖不直覺卻能消除路口主要衝突點。聯邦公路管理局（FHWA）指出可減少 54% 的致命與傷害事故，密西根州交通部估計安全效益為 30% 至 60%，研究也顯示可提升約 30% 通行效率。對號誌路口改善與交通安全計畫，是低成本、高效益的幾何設計選項。",
+          "title": "新北智慧運輸中心 12/7 啟用，整合交控、停車與公共運輸",
+          "text": "新北市位於三重第二行政中心的智慧運輸中心將於 12 月 7 日啟用，串接智慧交通管制、停車與大眾運輸系統，並與警消單位聯動提升緊急應變效率。交通局也指出 YouBike 累計騎乘已破 3.4 億人次，並朝 2030 年市區公車全面電動化邁進。",
           "sources": [
             {
-              "name": "Jalopnik",
-              "url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/"
+              "name": "中央社",
+              "url": "https://www.cna.com.tw/news/aloc/202612020117.aspx"
             }
           ]
         },
         {
-          "title": "邊開邊充電：多家公司試驗行駛中為電動車電池補電",
-          "text": "《經濟學人》報導，多家公司正在試驗讓車輛在行駛中為電池補電的技術。動態充電若能規模化，可縮小車載電池、降低續航焦慮，並把道路本身變成能源基礎設施，與 ITS 路側設施、車路協同的整合將是後續觀察重點。",
+          "title": "「密西根左轉」設計受關注：以中央分隔迴轉減少左轉事故",
+          "text": "Jalopnik 介紹「Michigan Left」路口設計：禁止直接左轉，改為通過路口後在中央分隔帶迴轉，藉此減少左轉衝突點與事故。對號誌時制與路口改善設計者而言，這是以幾何設計取代號誌複雜化的經典案例。",
           "sources": [
             {
-              "name": "The Economist",
-              "url": "https://www.economist.com/science-and-technology/2026/12/02/companies-are-trialling-ways-to-refill-vehicles-batteries-as-they-drive"
+              "name": "Jalopnik",
+              "url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/"
             }
           ]
         }
@@ -82,22 +82,22 @@
       "title": "智慧水資源",
       "items": [
         {
-          "title": "大氣河流疊加國王潮，加州進入洪災應對模式",
-          "text": "《大西洋月刊》報導，大氣河流與國王潮（大潮）同時來襲，南加州出現大範圍暴雨與積淹水，加州轉入洪災應對模式。極端降雨與海平面高潮位疊加，考驗排水、滯洪與預警系統，也凸顯即時水情監測與預報整合的重要性。",
+          "title": "美國 Suffolk County 水務局導入 AI 預防水管破裂",
+          "text": "紐約長島的 Suffolk County Water Authority 以 AI 分析管網資料，預測並預防自來水幹管破裂。從「破了再修」轉向「預測性維護」，是智慧水務最直接的降漏損、降成本路徑。",
           "sources": [
             {
-              "name": "The Atlantic",
-              "url": "https://www.theatlantic.com/science/2026/12/california-flooding/689618/"
+              "name": "WSHU",
+              "url": "https://wshu.org/long-island-news/2026-12-02/suffolk-county-ai-water-main-breaks"
             }
           ]
         },
         {
-          "title": "延續關注：新北智慧防汛平台每分鐘整合 6 萬筆水情，應變提前 2 小時以上",
-          "text": "新北市水利局的智慧防汛平台獲 2026 IASE 影響力創新獎，每分鐘整合超過 6 萬筆水情資料，讓防災應變提前逾 2 小時；12 處積淹水熱點的 CCTV 雨絲辨識，比傳統雨量站早 16 分鐘掌握強降雨。對照加州洪災，AI 影像辨識與預抽機制是本土可借鏡的智慧水務實例。",
+          "title": "加州進入「洪水災難模式」，極端降雨考驗水資源調度",
+          "text": "The Atlantic 報導加州正面臨洪災風險升高的局面，乾旱與暴雨交替讓水庫操作、防洪與蓄水策略更加兩難。氣候波動加劇下，即時水文監測與預報型調度系統的重要性持續上升。",
           "sources": [
             {
-              "name": "聯合報",
-              "url": "https://udn.com/news/story/7323/9643487"
+              "name": "The Atlantic",
+              "url": "https://www.theatlantic.com/science/2026/12/california-flooding/689618/"
             }
           ]
         }
@@ -109,8 +109,18 @@
       "title": "科技",
       "items": [
         {
-          "title": "NSA 呼籲立即轉向後量子密碼學",
-          "text": "美國國家安全局 12/2 發布聲明，建議國家安全系統的擁有者、營運者與供應商立即加速轉向 PQC，並指出已有前沿 AI 公司通報可能影響現行密碼系統的新弱點，攻擊者也在「先蒐集、後解密」。建議步驟為盤點密碼相依性、優先採用 CNSA 2.0 並納入採購要求、規劃汰換既有設備。政府與關鍵基礎設施的資訊單位應盡早把 PQC 列入採購規格。",
+          "title": "輝達與 SpaceX 合作，計畫把資料中心送上太空",
+          "text": "The Next Platform 報導輝達與 SpaceX 合作推動太空資料中心。AI 算力對電力與散熱的需求逼近地面極限，「軌道算力」從概念走向產業合作，值得持續追蹤其成本與可行性。",
+          "sources": [
+            {
+              "name": "The Next Platform",
+              "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880"
+            }
+          ]
+        },
+        {
+          "title": "NSA 建議立即轉向後量子密碼學，OpenSSH 同步推進",
+          "text": "美國國安局發布公告，建議立即轉換至後量子密碼（PQC）以保護國家系統；OpenSSH 也公布其後量子密碼支援說明。對政府與關鍵基礎設施（含交通、水務 OT 系統）而言，PQC 盤點與遷移規劃已是當務之急。",
           "sources": [
             {
               "name": "NSA",
@@ -119,22 +129,12 @@
           ]
         },
         {
-          "title": "OpenSSH、WireGuard 同步推進後量子加密",
-          "text": "OpenSSH 公布其後量子密碼學支援說明，WireGuard 郵件列表也宣布後量子 WireGuard 與 WireGuard v2 等進展，兩則都登上 Hacker News 熱門。維運人員日常使用的遠端連線與 VPN 工具已開始換上後量子金鑰交換，升級路徑比預期來得快。",
+          "title": "Truss：專為 AI 智能體寫程式而設計的新程式語言",
+          "text": "開源專案 Truss 登上 Hacker News 熱門，定位為「為智能體所寫軟體而最佳化」的程式語言。當程式碼越來越多由 AI 產生，語言設計開始以「讓 AI 好寫、讓人好審」為目標。",
           "sources": [
             {
-              "name": "OpenSSH",
-              "url": "https://www.openssh.org/pq.html"
-            }
-          ]
-        },
-        {
-          "title": "福特因一氧化碳洩漏風險召回美國逾 70 萬輛 SUV",
-          "text": "在俄亥俄州兩人死亡後，福特宣布在美國召回約 70.4 萬輛 SUV，原因是車廂可能發生一氧化碳洩漏。大規模召回再度凸顯車輛安全監理與 OTA／遠端診斷的重要性。",
-          "sources": [
-            {
-              "name": "AP News",
-              "url": "https://apnews.com/article/ford-recall-bronco-carbon-monoxide-nhtsa-b7e699e04c274f19ba66128dc5473bd1"
+              "name": "GitHub",
+              "url": "https://github.com/finiteloop/truss"
             }
           ]
         }
@@ -146,32 +146,36 @@
       "title": "財經",
       "items": [
         {
-          "title": "美股：道指漲 320 點、10 年期美債殖利率重回 5%，市場計入 Fed 升息",
-          "text": "12/2 道瓊上漲 320 點，連漲紀錄創一年多新高，但 Nvidia 下跌拖累那斯達克；10 年期美債殖利率重回 5% 以上。交易員已完全計入 Fed 下週升息 1 碼，部分人押注 2 碼，週五將公布 11 月非農就業報告。花旗則預測標普 500 到明年底上漲約 12% 至 8,300 點。",
+          "title": "美股漲跌互見：費半大漲 3.90% 重返萬點，輝達收跌約 0.8%",
+          "text": "12/3 美股收盤，道瓊跌 0.20% 至 51,156.87 點，標普 500 漲 0.06% 至 7,405.98 點，那斯達克漲 0.34% 至 24,773.02 點，費半逆勢漲 3.90% 至 10,002.29 點；輝達受聽證會拖累收跌約 0.8%，比特幣一度跌至約 5.1 萬美元、約兩年低點。另據 Yahoo 報導，12/3 台指期夜盤最低 41,033 點、一度暴跌 989 點（當日台股日盤收 42,043.09 點、漲 791.09 點）。",
           "sources": [
             {
-              "name": "MarketWatch",
-              "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-winning-streak-tech-rally-bond-yields-marvell-results"
+              "name": "知新聞",
+              "url": "https://www.knews.com.tw/news/C184792CBB9F468296924736740EE700"
+            },
+            {
+              "name": "Yahoo 股市",
+              "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E4%B8%8B%E6%AE%BA%E8%BF%91%E5%8D%83%E9%BB%9E-%E9%BB%83%E4%BB%81%E5%8B%B3%E8%81%BD%E8%AD%89%E9%A2%A8%E6%B3%A2%E6%93%BE%E4%BA%82ai%E4%BA%A4%E6%98%93-%E8%B2%BB%E5%8D%8A%E9%80%86%E5%8B%A2%E5%B0%8F%E6%BC%B2-144132689.html"
             }
           ]
         },
         {
-          "title": "Salesforce 第四季指引不如預期，盤後重挫約 10.5%",
-          "text": "Salesforce 第三季營收 116.3 億美元、年增 13%，調整後 EPS 4.14 美元，皆優於預期；但第四季營收指引 121.4 億至 122.9 億美元、EPS 3.39 至 3.41 美元，均低於市場共識，盤後股價重挫約 10.5%。市場正在檢驗 SaaS 業者能否證明 AI 不會侵蝕自家生意。",
+          "title": "那斯達克、NYSE Arca 12/6 起推 23 小時交易",
+          "text": "兩家交易所將自美東時間 12/6（週日）晚間 9 點起，提供每週一至五 23 小時股票交易，夜盤為美東晚間 9 點至凌晨 4 點，不設開盤競價且拒收市價單。夜盤流動性較低、價差較大，台灣投資人夜間交易宜使用限價單。",
           "sources": [
             {
-              "name": "Yahoo Finance",
-              "url": "https://finance.yahoo.com/markets/article/salesforce-stock-falls-sharply-after-q4-revenue-profit-guidance-miss-estimates-211629593.html"
+              "name": "24/7 Wall St.",
+              "url": "https://247wallst.com/investing/2026/11/30/nasdaq-and-nyse-arca-are-set-to-launch-23-hour-stock-trading-on-dec-6/"
             }
           ]
         },
         {
-          "title": "社群熱議（PTT 股票板）：輝達法務長與黃仁勳證詞矛盾？97 推",
-          "text": "PTT 股票板轉貼鉅亨網報導，眾院外委會主席 Mast 稱 Nvidia 法務長 Teter 的部分閉門證詞與黃仁勳說法矛盾，黃仁勳將於美東 12/3 出席參院銀行委員會公開聽證；文中引述 NVDA 12/2 收跌 3.00% 至 151.72 美元。推文正反並陳，有人認為是政治施壓，也有人擔心聽證成為破口。以上為社群討論，非事實陳述。",
+          "title": "社群熱議｜PTT 股票板〈2026/12/04 盤中閒聊〉推文破千、達「爆」",
+          "text": "今日盤中閒聊推文逾 1,400 則，鄉民熱議大盤盤中殺破今日低點、輝達聽證風波拖累 AI 權值股，以及國安基金與當沖回補等話題，情緒在恐慌與「V 轉」期待間快速擺盪。此為社群討論，非事實陳述，盤勢請以官方行情為準。",
           "sources": [
             {
               "name": "PTT Stock",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1796259575.A.87D.html"
+              "url": "https://www.ptt.cc/bbs/Stock/M.1796344206.A.315.html"
             }
           ]
         }
@@ -180,6 +184,6 @@
   ],
   "count": 13,
   "disclaimer": "本文僅供資訊參考，非投資建議。",
-  "source": "https://docs.google.com/document/d/13fhM2rvY7sUZaI3RYOC8XPRRydF6cvje/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
-  "updatedAt": "2026-12-03T03:59:41.818Z"
+  "source": "https://docs.google.com/document/d/1dw5AQVtbxHQ-meydd3igM9dUnB7vlRL3/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+  "updatedAt": "2026-12-04T03:52:41.735Z"
 }

@@ -1,6 +1,55 @@
 {
- "updatedAt": "2026-12-03T10:20:39+08:00",
+ "updatedAt": "2026-12-04T10:19:36+08:00",
  "items": [
+  {
+   "id": "rQktQuQajV0",
+   "title": "Claude 的新發現，跟你想的不一樣",
+   "author": "Two Minute Papers",
+   "channelUrl": "https://www.youtube.com/channel/UCbfYPyITQ-7l4upoX8nvctg",
+   "url": "https://www.youtube.com/watch?v=rQktQuQajV0",
+   "date": "2026-12-03",
+   "duration": "9 分 14 秒",
+   "category": "AI 應用",
+   "headline": "AI 破解 RSA？3 個發現看懂 Claude 格密碼論文為何不會讓網路崩潰",
+   "thumbnail": "https://i.ytimg.com/vi/rQktQuQajV0/hqdefault.jpg",
+   "summary": [
+    "「AI 實驗室破解 2048 位元 RSA」是謠言：Anthropic 公開的是格密碼的理論成果，既有系統沒有被攻破。",
+    "發現一：現行格密碼標準帶有重複結構，量子電腦可利用規律走捷徑，推翻「區塊越大必然越難破」的假設。",
+    "發現二：這條捷徑的啟動成本超過 2 的 1000 次方步，需要數十億邏輯量子位元，實務上遠不可行。",
+    "發現三：283 頁論文的核心結果以 81 個主要定理寫成 Lean 形式化證明，可由電腦驗證。",
+    "Signal 等系統以後量子加密搭配前向保密，「先收集、日後解密」對這種攻擊也不划算。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "事件真相",
+      "note": "社群瘋傳 RSA 被破解，實際上是理論論文；審查小組與 Cloudflare 都確認既有系統不受影響。"
+     },
+     {
+      "cue": "格密碼原理",
+      "note": "把訊息藏在略偏離格點的位置，維度拉到數百以上，沒有金鑰幾乎無法還原。"
+     },
+     {
+      "cue": "捷徑在哪",
+      "note": "標準格子有重複結構，量子演算法能利用規律，讓難度曲線大幅下降。"
+     },
+     {
+      "cue": "為何不危險",
+      "note": "啟動成本是天文數字，只有在遠超實務的問題規模才會勝過舊攻擊。"
+     },
+     {
+      "cue": "可信度",
+      "note": "81 個主要定理以 Lean 形式化並通過電腦驗證，結論可被檢查。"
+     }
+    ],
+    "summary": "這是一篇值得關注的理論突破，不是網路安全的末日；看到聳動標題，先找原始論文與專業機構的說法。"
+   },
+   "added": "20261204",
+   "cards": {
+    "fb": "assets/ytnotes/rQktQuQajV0-20261204_FB.png",
+    "ig": "assets/ytnotes/rQktQuQajV0-20261204_IG.png"
+   }
+  },
   {
    "id": "s1LZnCTXrCo",
    "title": "Home Assistant 2026.12 新功能總整理！",

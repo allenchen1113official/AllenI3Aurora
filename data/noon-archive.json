@@ -1,5 +1,194 @@
 [
   {
+    "ymd": "20261204",
+    "date": "2026.12.04",
+    "dateLabel": "2026/12/04（五）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.04 黃仁勳國會聽證風波持續擴大，共和黨高層指輝達涉中爭議「可能更大」，輝達股價走弱，費半卻逆勢大漲 3.90% 重返萬點，AI 交易出現明顯分化。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "黃仁勳國會聽證風波持續擴大，共和黨高層指輝達涉中爭議「可能更大」，輝達股價走弱，費半卻逆勢大漲 3.90% 重返萬點，AI 交易出現明顯分化。",
+      "美國那斯達克與 NYSE Arca 預定 12/6（美東週日晚間）起推出每週一至五 23 小時交易，台灣投資人夜間也能直接下單美股，夜盤流動性與價差成新課題。",
+      "城市基礎設施加速「數位大腦化」：新北智慧運輸中心 12/7 啟用整合交控、停車與公共運輸，美國水務單位也以 AI 預防水管破裂。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "黃仁勳聽證風暴延燒：輝達律師證詞被指與 CEO 說法矛盾",
+            "text": "美國眾議院外委會主席 Brian Mast 表示，輝達首席律師 Tim Teter 的證詞與黃仁勳說法相互矛盾，並稱輝達涉中醜聞規模可能更大；參議員 Warren、Wyden 也質疑輝達是否調整會計做法以隱藏可疑晶片銷售。這場政治風險直接牽動全球 AI 供應鏈與台灣相關權值股的情緒。",
+            "sources": [
+              {
+                "name": "CNBC",
+                "url": "https://www.cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html"
+              }
+            ]
+          },
+          {
+            "title": "Google 發表 Gemini 4 Live 與 Gemini 4 Live Translate",
+            "text": "Google 推出 Gemini 4 世代的即時語音互動與即時翻譯版本，主打低延遲的對話與跨語言溝通。即時多語 AI 一旦普及，客服、觀光、跨國會議與交通場站服務都可能被改寫。",
+            "sources": [
+              {
+                "name": "Google Blog",
+                "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+              }
+            ]
+          },
+          {
+            "title": "DeepMind 用 AI 智能體＋形式化驗證，找出更快的量子演算法",
+            "text": "DeepMind 發表以智能體搜尋、再以形式化驗證確保正確性的方法，用於發現更有效率的量子演算法。「AI 提案、數學驗證」的組合，代表 AI 正從寫程式走向可被證明正確的科學發現。",
+            "sources": [
+              {
+                "name": "Google DeepMind",
+                "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "新北智慧運輸中心 12/7 啟用，整合交控、停車與公共運輸",
+            "text": "新北市位於三重第二行政中心的智慧運輸中心將於 12 月 7 日啟用，串接智慧交通管制、停車與大眾運輸系統，並與警消單位聯動提升緊急應變效率。交通局也指出 YouBike 累計騎乘已破 3.4 億人次，並朝 2030 年市區公車全面電動化邁進。",
+            "sources": [
+              {
+                "name": "中央社",
+                "url": "https://www.cna.com.tw/news/aloc/202612020117.aspx"
+              }
+            ]
+          },
+          {
+            "title": "「密西根左轉」設計受關注：以中央分隔迴轉減少左轉事故",
+            "text": "Jalopnik 介紹「Michigan Left」路口設計：禁止直接左轉，改為通過路口後在中央分隔帶迴轉，藉此減少左轉衝突點與事故。對號誌時制與路口改善設計者而言，這是以幾何設計取代號誌複雜化的經典案例。",
+            "sources": [
+              {
+                "name": "Jalopnik",
+                "url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "美國 Suffolk County 水務局導入 AI 預防水管破裂",
+            "text": "紐約長島的 Suffolk County Water Authority 以 AI 分析管網資料，預測並預防自來水幹管破裂。從「破了再修」轉向「預測性維護」，是智慧水務最直接的降漏損、降成本路徑。",
+            "sources": [
+              {
+                "name": "WSHU",
+                "url": "https://wshu.org/long-island-news/2026-12-02/suffolk-county-ai-water-main-breaks"
+              }
+            ]
+          },
+          {
+            "title": "加州進入「洪水災難模式」，極端降雨考驗水資源調度",
+            "text": "The Atlantic 報導加州正面臨洪災風險升高的局面，乾旱與暴雨交替讓水庫操作、防洪與蓄水策略更加兩難。氣候波動加劇下，即時水文監測與預報型調度系統的重要性持續上升。",
+            "sources": [
+              {
+                "name": "The Atlantic",
+                "url": "https://www.theatlantic.com/science/2026/12/california-flooding/689618/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "輝達與 SpaceX 合作，計畫把資料中心送上太空",
+            "text": "The Next Platform 報導輝達與 SpaceX 合作推動太空資料中心。AI 算力對電力與散熱的需求逼近地面極限，「軌道算力」從概念走向產業合作，值得持續追蹤其成本與可行性。",
+            "sources": [
+              {
+                "name": "The Next Platform",
+                "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880"
+              }
+            ]
+          },
+          {
+            "title": "NSA 建議立即轉向後量子密碼學，OpenSSH 同步推進",
+            "text": "美國國安局發布公告，建議立即轉換至後量子密碼（PQC）以保護國家系統；OpenSSH 也公布其後量子密碼支援說明。對政府與關鍵基礎設施（含交通、水務 OT 系統）而言，PQC 盤點與遷移規劃已是當務之急。",
+            "sources": [
+              {
+                "name": "NSA",
+                "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+              }
+            ]
+          },
+          {
+            "title": "Truss：專為 AI 智能體寫程式而設計的新程式語言",
+            "text": "開源專案 Truss 登上 Hacker News 熱門，定位為「為智能體所寫軟體而最佳化」的程式語言。當程式碼越來越多由 AI 產生，語言設計開始以「讓 AI 好寫、讓人好審」為目標。",
+            "sources": [
+              {
+                "name": "GitHub",
+                "url": "https://github.com/finiteloop/truss"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "美股漲跌互見：費半大漲 3.90% 重返萬點，輝達收跌約 0.8%",
+            "text": "12/3 美股收盤，道瓊跌 0.20% 至 51,156.87 點，標普 500 漲 0.06% 至 7,405.98 點，那斯達克漲 0.34% 至 24,773.02 點，費半逆勢漲 3.90% 至 10,002.29 點；輝達受聽證會拖累收跌約 0.8%，比特幣一度跌至約 5.1 萬美元、約兩年低點。另據 Yahoo 報導，12/3 台指期夜盤最低 41,033 點、一度暴跌 989 點（當日台股日盤收 42,043.09 點、漲 791.09 點）。",
+            "sources": [
+              {
+                "name": "知新聞",
+                "url": "https://www.knews.com.tw/news/C184792CBB9F468296924736740EE700"
+              },
+              {
+                "name": "Yahoo 股市",
+                "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E4%B8%8B%E6%AE%BA%E8%BF%91%E5%8D%83%E9%BB%9E-%E9%BB%83%E4%BB%81%E5%8B%B3%E8%81%BD%E8%AD%89%E9%A2%A8%E6%B3%A2%E6%93%BE%E4%BA%82ai%E4%BA%A4%E6%98%93-%E8%B2%BB%E5%8D%8A%E9%80%86%E5%8B%A2%E5%B0%8F%E6%BC%B2-144132689.html"
+              }
+            ]
+          },
+          {
+            "title": "那斯達克、NYSE Arca 12/6 起推 23 小時交易",
+            "text": "兩家交易所將自美東時間 12/6（週日）晚間 9 點起，提供每週一至五 23 小時股票交易，夜盤為美東晚間 9 點至凌晨 4 點，不設開盤競價且拒收市價單。夜盤流動性較低、價差較大，台灣投資人夜間交易宜使用限價單。",
+            "sources": [
+              {
+                "name": "24/7 Wall St.",
+                "url": "https://247wallst.com/investing/2026/11/30/nasdaq-and-nyse-arca-are-set-to-launch-23-hour-stock-trading-on-dec-6/"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議｜PTT 股票板〈2026/12/04 盤中閒聊〉推文破千、達「爆」",
+            "text": "今日盤中閒聊推文逾 1,400 則，鄉民熱議大盤盤中殺破今日低點、輝達聽證風波拖累 AI 權值股，以及國安基金與當沖回補等話題，情緒在恐慌與「V 轉」期待間快速擺盪。此為社群討論，非事實陳述，盤勢請以官方行情為準。",
+            "sources": [
+              {
+                "name": "PTT Stock",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1796344206.A.315.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1dw5AQVtbxHQ-meydd3igM9dUnB7vlRL3/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-04T03:52:41.735Z"
+  },
+  {
     "ymd": "20261203",
     "date": "2026.12.03",
     "dateLabel": "2026/12/03（四）",
