@@ -64,20 +64,20 @@
     {
       "id": "cs_pn-ailanren-20261204_20261204",
       "topic": "pn-ailanren-20261204",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122114031597524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DghEBJnmwo-/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DghEBn1FfZJ",
         "error": null
       }
     },
@@ -208,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-04T06:29:03.061Z"
+  "generatedAt": "2026-12-04T06:36:29.598Z"
 }
