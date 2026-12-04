@@ -1,0 +1,45 @@
+艾倫極光月報 2026 年 11 月號｜為什麼 11 月 252 則新聞，我只記住 5 個趨勢？給沒空天天追新聞的你
+2026/12/04｜第 1 期｜彙整 11/1–11/30 艾倫極光日報 30 天、午報 17 天、週報 1 期
+
+11 月我讀了 252 則新聞，最後只留下 5 個趨勢。如果你也沒空天天追，這一篇幫你補齊。
+
+📌 五大主題，一句話看完
+1️⃣ 理財｜一則人事消息，讓台股單週跌 17.5%，隔週又創史上最大漲點
+2️⃣ AI｜Anthropic 以 83 美元上市，一週內跌破發行價
+3️⃣ 智慧交通｜北京 100 個路口不加硬體，通行效率提升約 19%
+4️⃣ 智慧水務｜衛星找管網漏點、家用 AI 抓每小時 4 滴的微漏
+5️⃣ UAV｜UTM 一年協調 220 萬架次，超視距法規卻還在審
+
+💡 艾倫月度啟發
+五個主題講的是同一件事：技術到位了，卡在規則和人。我的建言是，進度卡關時先花 5 分鐘分清楚卡的是技術、資料、規則還是人，再動手。
+
+✅ 12 月行動
+找出手上一件工作真正的卡點，月底前寫成一頁建議，至少給 1 個人看過。
+
+你這個月印象最深的是哪一則新聞？留言告訴我。
+
+📰 本月新聞來源
+・理財｜台股單週暴跌 17.50%，市值蒸發 24.97 兆元（Yahoo 奇摩股市）
+🔗 https://tw.stock.yahoo.com/news/%E6%9C%AC%E9%80%B1%E5%8A%A0%E6%AC%8A%E6%8C%87%E6%95%B8%E8%B7%8C%E5%B9%8517-50-%E7%94%A2%E6%A5%AD%E5%88%A5%E6%8C%87%E6%95%B8%E5%85%A8%E8%B7%8C-%E5%B8%82%E5%80%BC%E8%92%B8%E7%99%BC24%E5%85%869-665%E5%84%84%E5%85%83-072858602.html
+・理財｜台股狂飆 3,310 點收 40,122 點，創史上最大漲點（中央社）
+🔗 https://news.cts.com.tw/cna/money/202611/202611243104676.html
+・AI｜Anthropic IPO 定價每股 83 美元，11/19 那斯達克掛牌（Anthropic）
+🔗 https://www.anthropic.com/news/anthropic-prices-initial-public-offering
+・AI｜Anthropic 股價跌破 83 美元 IPO 發行價（Bloomberg）
+🔗 https://www.bloomberg.com/news/articles/2026-11-24/anthropic-breaks-below-83-ipo-price-in-premarket-trading
+・智慧交通｜北京 100 個路口導入雲控紅綠燈，實測通行效率提升約 19%（經濟日報（新浪轉載））
+🔗 https://www.sina.cn/weibo/detail/5368529668017538.html
+・智慧交通｜Waymo 召回近 4,500 輛 robotaxi，起因是誤入封閉高速公路車道（Law Commentary）
+🔗 https://www.lawcommentary.com/articles/waymo-recall-4500-robotaxis-freeway-safety
+・智慧水務｜ASTERRA 與新墨西哥州 LeakTracer 偵漏：年省水最多 3.28 億加侖（Business Wire）
+🔗 https://financialcontent.com/article/bizwire-2026-11-19-asterra-and-new-mexico-environment-departments-leaktracer-program-saves-up-to-328-million-gallons-of-water-annually
+・智慧水務｜Resideo 推 AI 水流監測與自動關斷閥，可偵測每小時 4 滴的微漏（PR Newswire）
+🔗 https://www.prnewswire.com/news-releases/resideo-introduces-ai-powered-water-intelligence-with-new-first-alert-l7-smart-water-flow-monitor--shutoff-valve-302942639.html
+・UAV｜FAA：今年 220 萬架次無人機飛行已透過 UTM 解衝突（UAV Coach）
+🔗 https://uavcoach.com/faa-utm-flights-part-108-update/
+・UAV｜FCC 以 3:0 通過無人機頻譜命令（DroneXL）
+🔗 https://dronexl.co/2026/11/20/fcc-drone-spectrum-order-adopted-trusty-800-mhz-air-ground-drones/
+
+※ 內容為資訊整理與個人觀點，非投資建議。
+艾倫極光月報 ALLEN I³ AURORA
+#艾倫極光月報 #AI #智慧交通 #智慧水務 #無人機 #台股
