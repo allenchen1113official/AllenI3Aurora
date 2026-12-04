@@ -126,8 +126,7 @@ const SEED = {
     { sort: 5, label: "Medium 草稿", url: "https://medium.com/", desc: "文章寫作與發布平台", icon: "paper" },
     { sort: 6, label: "Google Scholar", url: "https://scholar.google.com/", desc: "學術論文檢索", icon: "compass" },
   ],
-  issues: [ // 週報不放範例：各期一律為透過 PilotOne 發布的艾倫極光週報（data/weekly.json）
-    { sort: 3, no: "06", kind: "月報", date: "2026.06.01", tone: "intelligence", title: "六月總結：三個決定，一次轉身", items: 14, cover: "../../assets/rabbit-mountain.jpeg" },
+  issues: [ // 週報、月報不放範例：各期一律為透過 PilotOne 發布的艾倫極光週報／月報（data/weekly.json、data/monthly.json）
     { sort: 6, no: "183", kind: "日報", date: "2026.06.30", tone: "illumination", title: "週一速報：新的一週，三個先看的訊號", items: 3, cover: "../../assets/rabbit-golden.jpeg" },
   ],
   annuli: [
@@ -742,15 +741,38 @@ function nlWeeklyRows(data) {
     })
     .sort((a, b) => b.runDate.localeCompare(a.runDate));
 }
+/* 月報比照週報（2026-12-04）：各期讀同源 data/monthly.json（PilotOne 主題 monthly 送審包 → update-monthly.mjs），
+   審核狀態讀 aurora_social_posts/cs_monthly_<送審資料夾>；aurora_issues 的舊手動月報收在「舊版手動月報」。 */
+function nlMonthlyRows(data) {
+  const hist = data && Array.isArray(data.history) ? data.history : [];
+  const ymd = (v) => /^\d{8}$/.test(String(v || ""));
+  return hist.filter((it) => it && /^\d{6}$/.test(String(it.month || "")) && it.headline)
+    .map((it) => {
+      const folder = ymd(it.folder) ? String(it.folder) : (ymd(it.runDate) ? String(it.runDate) : "");
+      const st = it.stats || {};
+      return {
+        month: String(it.month), no: it.no, label: it.label || "", date: it.date || "", headline: String(it.headline),
+        range: it.range || "", trends: Array.isArray(it.trends) ? it.trends.length : 0, items: Number(st.items) || 0,
+        weeklies: Array.isArray(it.weeklies) ? it.weeklies.length : 0, cards: Array.isArray(it.cards) ? it.cards.length : 0,
+        folder, postId: folder ? "cs_monthly_" + folder : "", link: "/AllenI3Aurora/monthly.html?m=" + it.month,
+      };
+    })
+    .sort((a, b) => b.month.localeCompare(a.month));
+}
 function nlSplitIssues(list) {
   const all = Array.isArray(list) ? list : [];
-  return { rows: all.filter((r) => r.kind !== "週報"), legacyWeekly: all.filter((r) => r.kind === "週報") };
+  const p1 = (r) => r.kind === "週報" || r.kind === "月報";
+  return { rows: all.filter((r) => !p1(r)), legacyWeekly: all.filter((r) => r.kind === "週報"), legacyMonthly: all.filter((r) => r.kind === "月報") };
+}
+/* PilotOne 貼文是否已發布（FB／IG／Threads 任一平台）；月報信件自動寄送以此為準 */
+function nlPostPublished(post) {
+  return !!post && ["fb", "ig", "th"].some((ch) => post[ch] && post[ch].enabled !== false && post[ch].state === "published");
 }
 /* nl-weekly:end */
 
 /* ---------- 電子報主面板 ---------- */
 function blankIssue(maxSort, kind) {
-  return { __new: true, sort: (maxSort || 0) + 1, no: "", kind: kind && kind !== "週報" ? kind : "特刊", date: "", tone: "insight",
+  return { __new: true, sort: (maxSort || 0) + 1, no: "", kind: kind && kind !== "週報" && kind !== "月報" ? kind : "特刊", date: "", tone: "insight",
     title: "", subtitle: "", cover: "", coverCaption: "", author: "Allen Chen 主編", readMinutes: "", items: 0,
     blocks: [], social: { facebook: "", instagram: "", hashtags: "" },
     pubStatus: "draft", publishAt: "", publishedAt: "" }; // 新內容一律從草稿開始
@@ -800,6 +822,7 @@ function NewsletterPanel() {
   const [pubAt, setPubAt] = useState(""); // 發布分頁的 datetime-local 值
   const [weekly, setWeekly] = useState(null);     // PilotOne 週報各期（data/weekly.json）；null＝載入中
   const [wkPosts, setWkPosts] = useState({});     // postId → aurora_social_posts 文件（審核／發布狀態）
+  const [monthly, setMonthly] = useState(null);   // PilotOne 月報各期（data/monthly.json）；null＝載入中
   const [showLegacy, setShowLegacy] = useState(false);
   const [p1, setP1] = useState(null);     // 透過 PilotOne 發布的日報（null＝載入中）
   const [p1Err, setP1Err] = useState("");
@@ -817,6 +840,8 @@ function NewsletterPanel() {
     let alive = true;
     fetch("/AllenI3Aurora/data/weekly.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
       .then((d) => { if (alive) setWeekly(nlWeeklyRows(d)); });
+    fetch("/AllenI3Aurora/data/monthly.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      .then((d) => { if (alive) setMonthly(nlMonthlyRows(d)); });
     return () => { alive = false; };
   }, []);
   /* PilotOne 已發布的日報：與中控台同一份佇列，唯讀；讀不到不影響電子報列表 */
@@ -827,7 +852,7 @@ function NewsletterPanel() {
         if (dead) return;
         const posts = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
         setP1(pilotOneDaily(posts));
-        const wk = {}; for (const r of posts) if (/^cs_weekly_\d{8}$/.test(r.id)) wk[r.id] = r;   // 週報各期的 PilotOne 審核狀態
+        const wk = {}; for (const r of posts) if (/^cs_(weekly|monthly)_\d{8}$/.test(r.id)) wk[r.id] = r;   // 週報／月報各期的 PilotOne 審核狀態
         setWkPosts(wk);
       })
       .catch((ex) => { if (!dead) { setP1([]); setP1Err("PilotOne 發布紀錄讀取失敗：" + errText(ex)); } });
@@ -928,9 +953,13 @@ function NewsletterPanel() {
 
   /* --- 列表視圖（未選任何一期） --- */
   if (!sel) {
-    const { rows, legacyWeekly } = nlSplitIssues(list);
+    const { rows, legacyWeekly, legacyMonthly } = nlSplitIssues(list);
     const wkRows = weekly || [];
+    const moRows = monthly || [];
     const showWk = kindFilter === "全部" || kindFilter === "週報";
+    const showMo = kindFilter === "全部" || kindFilter === "月報";
+    const p1Kind = kindFilter === "週報" || kindFilter === "月報";
+    const legacy = kindFilter === "週報" ? legacyWeekly : kindFilter === "月報" ? legacyMonthly : [];
     const pill = { padding: "2px 9px", borderRadius: "var(--radius-pill)", fontSize: 11.5, fontWeight: 800 };
     const issueCard = (r) => {
       const st = pubStatusOf(r);
@@ -968,12 +997,33 @@ function NewsletterPanel() {
         </div>
       );
     };
+    const monthlyCard = (w) => {
+      const post = wkPosts[w.postId];
+      const m = post ? (socIsRejected(post) ? { label: "已退回", color: "var(--danger)", bg: "var(--night-700)" }
+        : nlPostPublished(post) ? SOC_FB_META.published : (SOC_FB_META[socFbState(post)] || SOC_FB_META.draft)) : null;
+      return (
+        <div key={w.month} style={{ background: "var(--night-800)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6, flexWrap: "wrap" }}>
+            <span style={{ ...pill, background: "var(--night-700)", color: "var(--text-2)" }}>月報</span>
+            <span style={{ ...pill, background: "var(--brand-soft)", color: "var(--text-1)", border: "1px solid var(--border-aurora)" }}>PilotOne</span>
+            {m ? <span style={{ ...pill, background: m.bg, color: m.color, border: "1px solid var(--border)" }}>{m.label}</span> : null}
+            <span style={{ color: "var(--text-3)", fontSize: 12, fontFamily: "var(--font-mono)" }}>第 {w.no} 期 · {w.label || w.month} · {w.date}</span>
+            <span style={{ color: "var(--text-4)", fontSize: 11.5 }}>{w.range ? w.range + " 彙整" : "月度彙整"}{w.trends ? "・趨勢 " + w.trends + " 個" : ""}{w.items ? "・新聞 " + w.items + " 則" : ""}{w.weeklies ? "・週報 " + w.weeklies + " 期" : ""}{w.cards ? "・圖卡 " + w.cards + " 張" : ""}</span>
+          </div>
+          <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--text-1)", fontSize: 16, marginBottom: 10 }}>{w.headline}</div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <a className="ad-btn ghost" href={w.link} target="_blank" rel="noopener" style={{ padding: "6px 12px", fontSize: 12.5, textDecoration: "none" }}>閱讀全文 ↗</a>
+            <a className="ad-btn ghost" href={PILOTONE.url + "#review"} target="_blank" rel="noopener" style={{ padding: "6px 12px", fontSize: 12.5, textDecoration: "none" }}>到 PilotOne 審核／發布 ↗</a>
+          </div>
+        </div>
+      );
+    };
     return (
       <div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16, flexWrap: "wrap", gap: 10 }}>
           <div>
             <h2 style={{ fontFamily: "var(--font-display)", color: "var(--text-1)", fontSize: 22, margin: 0 }}>電子報</h2>
-            <div style={{ color: "var(--text-3)", fontSize: 12.5, fontFamily: "var(--font-mono)" }}>aurora_issues · {list ? rows.length : "…"} 期 ＋ PilotOne 週報 {weekly ? wkRows.length : "…"} 期 · 立即編修內文與社群貼文</div>
+            <div style={{ color: "var(--text-3)", fontSize: 12.5, fontFamily: "var(--font-mono)" }}>aurora_issues · {list ? rows.length : "…"} 期 ＋ PilotOne 週報 {weekly ? wkRows.length : "…"} 期、月報 {monthly ? moRows.length : "…"} 期 · 立即編修內文與社群貼文</div>
           </div>
           <button className="ad-btn primary" onClick={newIssue}>＋ 新增一期電子報</button>
         </div>
@@ -985,7 +1035,7 @@ function NewsletterPanel() {
                 borderColor: kindFilter === k ? "var(--border-aurora)" : "var(--border)",
                 background: kindFilter === k ? "var(--brand-soft)" : "transparent",
                 color: kindFilter === k ? "var(--text-1)" : "var(--text-4)" }}>
-              {k}{k !== "全部" ? `（${k === "週報" ? wkRows.length : rows.filter((r) => r.kind === k).length + (k === "日報" ? (p1 || []).length : 0)}）` : ""}
+              {k}{k !== "全部" ? `（${k === "週報" ? wkRows.length : k === "月報" ? moRows.length : rows.filter((r) => r.kind === k).length + (k === "日報" ? (p1 || []).length : 0)}）` : ""}
             </button>
           ))}
         </div>
@@ -999,14 +1049,22 @@ function NewsletterPanel() {
             {showWk ? (weekly == null ? <div style={{ color: "var(--text-3)", padding: 12 }}>週報載入中…</div>
               : wkRows.length === 0 ? (kindFilter === "週報" ? <div style={{ color: "var(--text-3)", padding: 12 }}>尚無透過 PilotOne 發布的週報；下一期於週六 08:00 產出。</div> : null)
               : wkRows.map(weeklyCard)) : null}
-            {kindFilter !== "週報" ? rows.filter((r) => kindFilter === "全部" || r.kind === kindFilter).map(issueCard) : null}
-            {kindFilter === "全部" && rows.length === 0 && wkRows.length === 0 ? <div style={{ color: "var(--text-3)", padding: 20 }}>尚無電子報，點右上角「新增一期電子報」開始。</div> : null}
-            {kindFilter === "週報" && legacyWeekly.length ? (
+            {kindFilter === "月報" ? (
+              <div style={{ color: "var(--text-3)", fontSize: 12.5, lineHeight: 1.7 }}>
+                月報各期＝透過 <b style={{ color: "var(--text-1)" }}>PilotOne</b> 發布的「艾倫極光月報」：每月 1 日產出送審包，核准後發布到 FB／IG／Threads 並自動寄給訂月報的讀者，前台 monthly.html 與歷期彙整同步顯示。
+              </div>
+            ) : null}
+            {showMo ? (monthly == null ? <div style={{ color: "var(--text-3)", padding: 12 }}>月報載入中…</div>
+              : moRows.length === 0 ? (kindFilter === "月報" ? <div style={{ color: "var(--text-3)", padding: 12 }}>尚無透過 PilotOne 發布的月報；下一期於每月 1 日 07:00 產出。</div> : null)
+              : moRows.map(monthlyCard)) : null}
+            {!p1Kind ? rows.filter((r) => kindFilter === "全部" || r.kind === kindFilter).map(issueCard) : null}
+            {kindFilter === "全部" && rows.length === 0 && wkRows.length === 0 && moRows.length === 0 ? <div style={{ color: "var(--text-3)", padding: 20 }}>尚無電子報，點右上角「新增一期電子報」開始。</div> : null}
+            {p1Kind && legacy.length ? (
               <div style={{ marginTop: 6 }}>
                 <button className="ad-btn ghost" onClick={() => setShowLegacy((v) => !v)} style={{ padding: "6px 12px", fontSize: 12.5 }}>
-                  {showLegacy ? "▾" : "▸"} 舊版手動週報（{legacyWeekly.length}）· 前台已不顯示
+                  {showLegacy ? "▾" : "▸"} 舊版手動{kindFilter}（{legacy.length}）· 前台已不顯示
                 </button>
-                {showLegacy ? <div style={{ display: "grid", gap: 10, marginTop: 10, opacity: 0.8 }}>{legacyWeekly.map(issueCard)}</div> : null}
+                {showLegacy ? <div style={{ display: "grid", gap: 10, marginTop: 10, opacity: 0.8 }}>{legacy.map(issueCard)}</div> : null}
               </div>
             ) : null}
           </div>
@@ -1076,15 +1134,15 @@ function NewsletterPanel() {
 
       {tab === "content" && (
         <div>
-          {sel.kind === "週報" ? (
+          {sel.kind === "週報" || sel.kind === "月報" ? (
             <div style={{ ...box, borderColor: "var(--border-aurora)", color: "var(--text-2)", fontSize: 13, lineHeight: 1.7 }}>
-              這是舊版手動週報：週報已改為透過 PilotOne 發布的「艾倫極光週報」，本期不會出現在前台的歷期彙整與搜尋（原網址 ?issue={String(sel.no)} 仍可開啟）。要保留可把「期別」改為特刊；不需要可直接刪除。
+              這是舊版手動{sel.kind}：{sel.kind}已改為透過 PilotOne 發布的「艾倫極光{sel.kind}」，本期不會出現在前台的歷期彙整與搜尋（原網址 ?issue={String(sel.no)} 仍可開啟）。要保留可把「期別」改為特刊；不需要可直接刪除。
             </div>
           ) : null}
           <div style={box}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 12 }}>
               <div><label className="ad-lbl">期別 kind</label>
-                <select className="ad-in" value={sel.kind} onChange={(e) => setF("kind", e.target.value)}>{NL_KINDS.filter((k) => k !== "週報" || sel.kind === "週報").map((k) => <option key={k} value={k}>{k}</option>)}</select></div>
+                <select className="ad-in" value={sel.kind} onChange={(e) => setF("kind", e.target.value)}>{NL_KINDS.filter((k) => (k !== "週報" && k !== "月報") || sel.kind === k).map((k) => <option key={k} value={k}>{k}</option>)}</select></div>
               <div><label className="ad-lbl">期號 no</label><input className="ad-in" value={sel.no} onChange={(e) => setF("no", e.target.value)} placeholder="27" /></div>
               <div><label className="ad-lbl">日期 date</label><input className="ad-in" value={sel.date} onChange={(e) => setF("date", e.target.value)} placeholder="2026.07.06" /></div>
               <div><label className="ad-lbl">色調 tone</label>

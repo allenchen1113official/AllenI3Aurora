@@ -106,7 +106,7 @@ const srcSection = kitSrc.split("/* weekly-source:start */")[1].split("/* weekly
 const { isLegacyWeekly, isLegacyMonthly, listedIssues } = new Function(srcSection + "; return { isLegacyWeekly, isLegacyMonthly, listedIssues };")();
 const adminSrc = readFileSync(new URL("../../admin/admin.jsx", import.meta.url), "utf8");
 const nlSection = adminSrc.split("/* nl-weekly:start */")[1].split("/* nl-weekly:end */")[0];
-const { nlWeeklyRows, nlSplitIssues } = new Function(nlSection + "; return { nlWeeklyRows, nlSplitIssues };")();
+const { nlWeeklyRows, nlSplitIssues, nlMonthlyRows, nlPostPublished } = new Function(nlSection + "; return { nlWeeklyRows, nlSplitIssues, nlMonthlyRows, nlPostPublished };")();
 
 test("listedIssues：前台清單的週報只留 PilotOne 各期，舊手動週報不列，其他期別不受影響", () => {
   const list = [
@@ -147,9 +147,34 @@ test("nlWeeklyRows：後台週報清單讀 data/weekly.json 各期（新到舊�
 });
 
 test("nlSplitIssues：aurora_issues 的手動週報收進舊版區；後台預設資料不再帶範例週報", () => {
-  const { rows, legacyWeekly } = nlSplitIssues([{ id: "a", kind: "週報" }, { id: "b", kind: "月報" }, { id: "c", kind: "日報" }]);
-  assert.deepEqual(rows.map((r) => r.id), ["b", "c"]);
+  const { rows, legacyWeekly, legacyMonthly } = nlSplitIssues([{ id: "a", kind: "週報" }, { id: "b", kind: "月報" }, { id: "c", kind: "日報" }]);
+  assert.deepEqual(rows.map((r) => r.id), ["c"]);
   assert.deepEqual(legacyWeekly.map((r) => r.id), ["a"]);
+  assert.deepEqual(legacyMonthly.map((r) => r.id), ["b"]);   // 月報比照週報（2026-12-04）
   const seed = adminSrc.split("const SEED = {")[1].split("\n};")[0];
-  assert.doesNotMatch(seed, /kind: "週報"/);
+  assert.doesNotMatch(seed, /kind: "(週報|月報)"/);
+});
+
+test("nlMonthlyRows：後台月報清單讀 data/monthly.json 各期（月份新到舊），審核貼文 id 用送審資料夾日期", () => {
+  const rows = nlMonthlyRows({ history: [
+    { no: 1, month: "202611", label: "2026 年 11 月號", runDate: "20261204", date: "2026.12.04", headline: "十一月", range: "11/1–11/30",
+      stats: { items: 252 }, trends: [1, 2, 3, 4, 5], weeklies: [1], cards: ["a", "b"], folder: "20261204" },
+    { no: 2, month: "202612", label: "2026 年 12 月號", runDate: "20270101", headline: "十二月" },
+    { no: 3, month: "bad", headline: "壞資料" }, { no: 4, month: "202701" }, null,
+  ] });
+  assert.deepEqual(rows.map((r) => r.no), [2, 1]);
+  assert.equal(rows[0].postId, "cs_monthly_20270101");   // 沒有 folder 時退回執行日
+  assert.equal(rows[1].postId, "cs_monthly_20261204");
+  assert.equal(rows[1].link, "/AllenI3Aurora/monthly.html?m=202611");
+  assert.deepEqual([rows[1].trends, rows[1].items, rows[1].weeklies, rows[1].cards], [5, 252, 1, 2]);
+  assert.deepEqual(nlMonthlyRows(null), []);
+  const mo = JSON.parse(readFileSync(new URL("../../data/monthly.json", import.meta.url), "utf8"));
+  assert.equal(nlMonthlyRows(mo).length, mo.count);
+});
+
+test("nlPostPublished：FB／IG／Threads 任一平台已發布才算已發布", () => {
+  assert.equal(nlPostPublished({ fb: { state: "draft" }, ig: { state: "published" } }), true);
+  assert.equal(nlPostPublished({ fb: { state: "published", enabled: false } }), false);
+  assert.equal(nlPostPublished({ fb: { state: "scheduled" } }), false);
+  assert.equal(nlPostPublished(null), false);
 });
