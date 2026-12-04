@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T06:30:24.736Z",
+  "updatedAt": "2026-12-04T06:52:58.414Z",
   "count": 1,
   "latest": {
     "no": 1,
@@ -180,8 +180,15 @@
       "#艾倫報報",
       "#AllenI3Aurora"
     ],
-    "cards": [],
-    "fbCard": "",
+    "cards": [
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_Cover_202611.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_Trends1_202611.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_Trends2_202611.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_Weekly_202611.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_Insight_202611.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_Action_202611.jpg"
+    ],
+    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_FB_202611.jpg",
     "folder": "20261204"
   },
   "history": [
@@ -364,8 +371,15 @@
         "#艾倫報報",
         "#AllenI3Aurora"
       ],
-      "cards": [],
-      "fbCard": "",
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_Cover_202611.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_Trends1_202611.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_Trends2_202611.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_Weekly_202611.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_Insight_202611.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_Action_202611.jpg"
+      ],
+      "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_FB_202611.jpg",
       "folder": "20261204"
     }
   ],
@@ -377,7 +391,7 @@
       "tone": "intelligence",
       "title": "艾倫極光月報 2026 年 11 月號｜為什麼 11 月 252 則新聞，我只記住 5 個趨勢？給沒空天天追新聞的你",
       "subtitle": "11/1–11/30 日報、午報與週報彙整・5 個月度趨勢",
-      "cover": "https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-mountain.jpeg",
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/monthly/20261204/_publish/AuroraMonthly_FB_202611.jpg",
       "author": "Allen Chen 主編",
       "readMinutes": 6,
       "items": 5,
