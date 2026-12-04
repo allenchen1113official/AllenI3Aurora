@@ -1,0 +1,34 @@
+微軟 Copilot 不再只靠 OpenAI？3 層策略看懂誰當大腦
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/04（週五）
+
+🎧 節目來源：AI懶人報〈EP501 – 微軟不再只押 OpenAI？微軟 AI 執行長談 Copilot 背後換誰當大腦｜Suleyman 訪談重點〉（2026-12-04・9 分）
+
+Copilot 的大腦，不一定是 OpenAI 了 🧠
+
+微軟 AI 執行長 Suleyman 講了什麼？
+
+📌 微軟 2019 年起投資 OpenAI，累計承諾 130 億美元
+📌 2026 年 4 月授權改成非獨家，雙方不再互相綁死
+
+✔️ 三層策略：各家模型都給
+✔️ 加上安全與治理，讓企業敢導入
+✔️ 再自己從頭訓練模型
+
+💰 MAI Code 2：官方稱 GPT-6.1 Sol 98% 效能、40% 價格
+不追數學、物理，專攻工程師每天在做的事
+
+為什麼便宜比第一名重要？
+重度用戶的 token 用量是其他人十倍以上，agent 要整天開著跑，價格決定誰用得起。
+
+🔧 GitHub Copilot 選單現在有 OpenAI、Anthropic、Google 和微軟自家模型
+🔧 M365 Copilot Cowork 預設自動選模型
+
+👉 先收藏，下次評估 AI 工具時回來看
+👉 分享給正在用 Copilot 的朋友
+
+💡 一句話總結：微軟賭的不是誰的模型最聰明，而是誰能讓最多人整天用得起。
+
+📝 康乃爾筆記全文：個人檔案連結 → 艾倫報報「常聽 Podcast 重點筆記」
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#微軟 #Copilot #OpenAI #AI模型 #GitHubCopilot #MAICode2 #MustafaSuleyman #Anthropic #艾倫極光報報 #Podcast重點筆記

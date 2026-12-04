@@ -1,0 +1,8 @@
+微軟 Copilot 不再只靠 OpenAI？3 層策略看懂誰當大腦
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/04
+🎧 節目來源：AI懶人報〈EP501 – 微軟不再只押 OpenAI？微軟 AI 執…〉
+
+聽完微軟 AI 執行長的訪談，我最有感的不是模型多強，而是他的算盤：不追第一名，追「讓最多人整天用得起」。重度用戶的 token 用量是其他人十倍以上，agent 要整天開著跑，模型貴一點帳單就差很多。所以微軟一邊提供各家模型，一邊自己做便宜夠用的 MAI Code 2。你買的 Copilot，可能是一個會一直換大腦的平台。你會想自己選模型嗎？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261204#pn-ailanren-20261204
+#Podcast重點筆記

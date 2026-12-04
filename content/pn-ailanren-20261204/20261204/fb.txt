@@ -1,0 +1,30 @@
+微軟 Copilot 不再只靠 OpenAI？3 層策略看懂誰當大腦
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜今日關注動態｜常聽 Podcast 重點筆記 2026/12/04（週五）
+
+🎧 節目來源：AI懶人報〈EP501 – 微軟不再只押 OpenAI？微軟 AI 執行長談 Copilot 背後換誰當大腦｜Suleyman 訪談重點〉（2026-12-04・9 分）
+
+你每天在用的 Copilot，背後的大腦還是 OpenAI 嗎？
+答案是：微軟已經不打算只靠它一家了。
+
+這集「AI懶人報」整理微軟 AI 執行長 Mustafa Suleyman 在 Ignite 後的訪談，抓 4 個重點：
+
+1️⃣ 關係鬆開了：微軟 2019 年起投資 OpenAI，累計承諾 130 億美元；2025 年 10 月重簽協議，2026 年 4 月授權改成非獨家，OpenAI 也能在任何雲端賣產品。
+
+2️⃣ 三層策略：各家模型都提供、上面加安全與治理，第三層是自己從頭訓練模型。
+
+3️⃣ 便宜比第一名重要：自家 MAI Code 2 官方稱做到 GPT-6.1 Sol 98% 的效能、40% 的價格。重度用戶的 token 用量是其他人十倍以上，agent 要整天開著跑，價格就是門檻。
+
+4️⃣ 你手上的變化：GitHub Copilot 的模型選單多了 MAI Code 2；Microsoft 365 Copilot 的 Cowork 預設自動選模型，背後換誰由微軟決定。
+
+對正在評估導入哪家 AI 的主管來說，買的其實是一個會一直換模型的平台。
+
+你現在用 Copilot，會想自己挑模型，還是交給系統自動選？留言告訴我 👇
+
+💡 一句話總結：微軟賭的不是誰的模型最聰明，而是誰能讓最多人整天用得起。
+
+📝 康乃爾筆記全文：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261204#pn-ailanren-20261204
+🎧 收聽原節目：https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/d2f37be9-0f9b-4b01-a48d-71680ec8872c
+
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#微軟 #Copilot #OpenAI #AI模型 #GitHubCopilot #MAICode2 #MustafaSuleyman #Anthropic
