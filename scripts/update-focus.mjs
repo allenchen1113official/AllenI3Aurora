@@ -402,7 +402,8 @@ async function main() {
                   title: `台股盤前速報｜${cur.date}`,
                   desc: cur.desc || "",
                   cover: cur.image || LOCAL_CARD,
-                  link: cur.source || "",
+                  // 卡片點擊開本站 prebrief.html?d=（與週報／月報同版面）；Drive 原始報告留在 source。
+                  link: `${SITE_URL}prebrief.html?d=${prevNo.slice(9)}`, source: cur.source || "",
                   summary: cur.summary || "",
                   items: Array.isArray(cur.highlights) ? cur.highlights.length : 0,
                 });

@@ -22,12 +22,13 @@
    金鑰（JSON 全文）由 GitHub Actions Secrets 提供：GDRIVE_SERVICE_ACCOUNT。
    詳見 docs/GDRIVE_SETUP_SOP.md。未設定或讀取失敗時，維持現有檔案不變（不會失敗）。
    ===================================================================== */
-import { writeFileSync, readFileSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const DAILY = "data/daily.json";
 const ARCHIVE = "data/daily-archive.json";
 const FOCUS = "data/focus.json";
+const DAY_DIR = "data/daily"; // 每日完整內容 data/daily/<YYYYMMDD>.json（daily.html?d= 讀取）
 const SITE_URL = "https://allenchen1113official.github.io/AllenI3Aurora/";
 const SUMMARY_MAX = 150; // 摘要主體（今日重點濃縮）上限
 const TONES = ["insight", "intelligence", "illumination"];
@@ -272,8 +273,55 @@ export function archiveEntry(d) {
     cover: (d.cover && d.cover.drive) || (SITE_URL + "assets/rabbit-reading.jpeg"),
     author: "Allen Chen 主編", readMinutes: 3, items: (d.sections && d.sections.length) || 4,
     summary: d.summary || "",
-    link: d.source || (SITE_URL + "daily.html"),
+    // 卡片點擊開本站 daily.html?d=<YYYYMMDD>（與週報／月報同版面）；Drive 原文留在 source。
+    link: pageLink(String(d.date).replace(/\D/g, "")),
+    source: d.source || "",
   };
+}
+export const pageLink = (ymd) => `${SITE_URL}daily.html?d=${ymd}`;
+
+/* 歷期卡片連結一律改連本站頁面（舊資料連的是 Google 文件／md 原文，移到 source）。
+   只動 daily-<YYYYMMDD>；回傳 { list, changed }。 */
+export function migrateArchive(arch) {
+  let changed = false;
+  const list = (Array.isArray(arch) ? arch : []).map((x) => {
+    const m = String((x && x.no) || "").match(/^daily-(\d{8})$/);
+    if (!m) return x;
+    const want = pageLink(m[1]);
+    if (x.link === want) return x;
+    changed = true;
+    const y = Object.assign({}, x, { link: want });
+    if (x.link && !y.source && !String(x.link).startsWith(SITE_URL)) y.source = x.link;
+    return y;
+  });
+  return { list, changed };
+}
+
+/* 每日完整內容檔（data/daily/<YYYYMMDD>.json）：內容相同不重寫。回傳是否有寫入。 */
+export function writeDayFile(daily, dir = DAY_DIR) {
+  const ymd = String((daily && daily.date) || "").replace(/\D/g, "");
+  if (ymd.length !== 8 || !Array.isArray(daily.sections) || !daily.sections.length) return false;
+  const strip = (o) => JSON.stringify(Object.assign({}, o, { updatedAt: "" }));
+  const file = `${dir}/${ymd}.json`;
+  try { if (strip(JSON.parse(readFileSync(file, "utf8"))) === strip(daily)) return false; } catch { /* 尚無檔案 */ }
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(file, JSON.stringify(daily) + "\n");
+  return true;
+}
+
+/* 歷期彙整中還沒有完整內容檔的日期（新到舊，最多 limit 筆、只看 maxDays 天內）。 */
+export function missingDays(arch, haveYmds, todayYmd, { limit = 40, maxDays = 90 } = {}) {
+  const have = new Set(haveYmds || []);
+  const t = Date.UTC(+todayYmd.slice(0, 4), +todayYmd.slice(4, 6) - 1, +todayYmd.slice(6, 8));
+  const out = [];
+  for (const x of Array.isArray(arch) ? arch : []) {
+    const m = String((x && x.no) || "").match(/^daily-(\d{8})$/);
+    if (!m || have.has(m[1]) || m[1] === todayYmd) continue;
+    const d = Date.UTC(+m[1].slice(0, 4), +m[1].slice(4, 6) - 1, +m[1].slice(6, 8));
+    if ((t - d) / 86400000 > maxDays) continue;
+    out.push(m[1]);
+  }
+  return out.sort().reverse().slice(0, limit);
 }
 /* 以 no 新增或覆寫一筆，並維持日期新到舊。回傳 { list, changed }。 */
 export function upsertArchive(arch, entry) {
@@ -397,13 +445,27 @@ async function main() {
       const ymd = taipeiYmd(new Date(Date.now() - i * 86400000));
       const r = await loadDay(ymd);
       if (r.error) { console.log("補登略過：" + r.error); continue; }
+      writeDayFile(r.daily);
       if (archiveDaily(r.daily)) { n++; console.log(`已補登歷期彙整：${r.daily.date}（${r.kind}）`); }
     }
     console.log(`補登完成：更新 ${n} 筆。`);
   }
 
-  // ---- 當日 ----
+  // ---- 歷期卡片改連站內頁面＋自動補齊每日完整內容檔（daily.html?d= 讀取；每輪最多 40 天） ----
   const today = taipeiYmd();
+  try {
+    const mig = migrateArchive(readArchive());
+    if (mig.changed) { writeFileSync(ARCHIVE, JSON.stringify(mig.list, null, 2) + "\n"); console.log("歷期彙整卡片已改連站內 daily.html?d="); }
+    let have = [];
+    try { have = readdirSync(DAY_DIR).map((f) => (f.match(/^(\d{8})\.json$/) || [])[1]).filter(Boolean); } catch { have = []; }
+    for (const ymd of missingDays(mig.list, have, today)) {
+      const r0 = await loadDay(ymd);
+      if (r0.error) { console.log("完整內容略過：" + r0.error); continue; }
+      if (writeDayFile(r0.daily)) console.log(`已寫入 ${DAY_DIR}/${ymd}.json（${r0.kind}）`);
+    }
+  } catch (e) { console.error("補齊每日完整內容失敗（略過）：" + e.message); }
+
+  // ---- 當日 ----
   const r = await loadDay(today);
   if (r.error) keep(r.error);
   const daily = r.daily;
@@ -421,6 +483,7 @@ async function main() {
     console.log(`已更新 ${DAILY}（${daily.date}，${daily.sections.length} 個主題區塊，來源 ${r.kind}）`);
     if (patchFocus(daily)) console.log("已同步 focus.json 日報卡片");
   }
+  if (writeDayFile(daily)) console.log(`已寫入 ${DAY_DIR}/${today}.json`);
   if (archiveDaily(daily)) console.log("已將當日日報寫入歷期彙整：", daily.date);
 }
 
