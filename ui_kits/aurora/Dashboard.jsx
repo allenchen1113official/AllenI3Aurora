@@ -738,7 +738,7 @@
           </div>
           {list.length ? (
             <div style={{ margin: "0 0 12px" }}>
-              <div style={{ fontSize: 11, letterSpacing: ".08em", fontWeight: 700, color: "var(--text-3)", marginBottom: 4 }}>本集重點 · 逐字稿整理</div>
+              <div style={{ fontSize: 11, letterSpacing: ".08em", fontWeight: 700, color: "var(--text-3)", marginBottom: 4 }}>本集重點 · 收聽整理</div>
               {ep.headline ? <div style={{ color: "var(--text-1)", fontWeight: 700, fontSize: 14, lineHeight: 1.5, marginBottom: 6 }}>{ep.headline}</div> : null}
               <ul style={{ color: "var(--text-2)", fontSize: 13.5, lineHeight: 1.7, margin: 0, paddingLeft: 18 }}>
                 {list.slice(0, 5).map((x, i) => <li key={i}>{x}</li>)}

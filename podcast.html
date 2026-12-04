@@ -41,7 +41,7 @@
     <a class="back" href="/AllenI3Aurora/#podcast">← 回首頁</a>
   </div>
   <h1>常聽 Podcast · 重點筆記</h1>
-  <p class="dek">常聽節目各自最新一集，由逐字稿整理成繁中重點、康乃爾筆記與社群圖卡，新到舊排列；尚未完成轉錄的集數不發布，尚無筆記的節目只附收聽連結。</p>
+  <p class="dek">常聽節目各自最新一集，於個人收聽後整理成繁中重點、康乃爾筆記與社群圖卡，新到舊排列；尚未整理完成的集數不發布，尚無筆記的節目只附收聽連結。</p>
   <div id="root"><div class="empty">載入中…</div></div>
 </div>
 <!-- kit.jsx 提供 KIT 內建預設與 Icons；Dashboard.jsx 匯出 window.AuroraPodcast（與首頁同一份合併邏輯與卡片） -->
@@ -65,7 +65,7 @@ function PodcastAll() {
       {past.length ? (
         <div style={{ marginTop: 34 }}>
           <h2 style={{ fontFamily: "var(--font-display, system-ui)", fontWeight: 900, color: "var(--text-1)", fontSize: 20, margin: "0 0 6px" }}>歷期重點筆記</h2>
-          <p style={{ color: "var(--text-3)", fontSize: 13.5, margin: "0 0 14px" }}>由逐字稿整理的康乃爾筆記與社群圖卡，新到舊排列。</p>
+          <p style={{ color: "var(--text-3)", fontSize: 13.5, margin: "0 0 14px" }}>個人收聽後整理的康乃爾筆記與社群圖卡，新到舊排列。</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {past.map((e) => <P.PodcastEpisodeCard key={e.id} ep={e} isLatest={false} />)}
           </div>
