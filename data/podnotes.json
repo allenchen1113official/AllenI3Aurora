@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T02:43:04+00:00",
+ "updatedAt": "2026-12-04T06:03:56+00:00",
  "items": [
   {
    "id": "yutinghao-20261204",
@@ -52,6 +52,60 @@
    "cards": {
     "fb": "assets/podnotes/yutinghao-20261204_FB.png",
     "ig": "assets/podnotes/yutinghao-20261204_IG.png"
+   },
+   "added": "20261204"
+  },
+  {
+   "id": "ailanren-20261204",
+   "code": "ailanren",
+   "show": "AI懶人報",
+   "title": "EP501 – 微軟不再只押 OpenAI？微軟 AI 執行長談 Copilot 背後換誰當大腦｜Suleyman 訪談重點",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/d2f37be9-0f9b-4b01-a48d-71680ec8872c",
+   "published": "2026-12-04",
+   "date": "2026.12.04",
+   "duration": "9 分",
+   "category": "AI科技",
+   "headline": "微軟 Copilot 不再只靠 OpenAI？3 層策略看懂誰當大腦",
+   "language": "zh",
+   "summary": [
+    "微軟 2019 年起投資 OpenAI，2026 年 4 月授權改為非獨家，雙方不再互相綁死。",
+    "微軟三層策略：各家模型都提供、加上安全與治理、再自己從頭訓練模型。",
+    "MAI Code 2 官方稱達 GPT-6.1 Sol 98% 效能、40% 價格，不追第一名。",
+    "重度用戶的 token 用量是其他人十倍以上，agent 整天跑，價格決定誰用得起。",
+    "Suleyman 說 AI 自我改進的循環肯定已開始，也反對讓模型能拒絕人類的路線。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "微軟與 OpenAI",
+      "note": "2019 年起投資，累計承諾 130 億美元；2025 年 10 月重簽協議，2026 年 4 月授權改非獨家。"
+     },
+     {
+      "cue": "三層策略",
+      "note": "第一層各家模型都給；第二層加安全與治理；第三層自己從頭訓練模型。"
+     },
+     {
+      "cue": "為何不押單一家",
+      "note": "沒人知道市場怎麼走，數兆美元市值的公司不能把整個 Copilot 壓在單一供應商。"
+     },
+     {
+      "cue": "MAI Code 2",
+      "note": "官方稱達 GPT-6.1 Sol 98% 效能、40% 價格；專攻日常寫程式，不追數學、物理與超長任務。"
+     },
+     {
+      "cue": "便宜比第一名重要",
+      "note": "重度用戶 token 用量是其他人十倍以上，agent 要整天跑，價格差距直接影響帳單。"
+     },
+     {
+      "cue": "你手上的 Copilot",
+      "note": "GitHub Copilot 選單有多家模型加 MAI Code 2；M365 Cowork 預設自動選模型。"
+     }
+    ],
+    "summary": "微軟賭的不是誰的模型最聰明，而是誰能讓最多人整天用得起。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/ailanren-20261204_FB.png",
+    "ig": "assets/podnotes/ailanren-20261204_IG.png"
    },
    "added": "20261204"
   },
