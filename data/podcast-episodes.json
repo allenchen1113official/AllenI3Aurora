@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T03:53:13.386Z",
+ "updatedAt": "2026-12-04T06:33:53.459Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP500 – Amazon 殺回 AI 戰場！開源模型 Ergo 能接手 Claude 哪些工作",
-   "date": "2026.12.03",
+   "title": "EP501 – 微軟不再只押 OpenAI？微軟 AI 執行長談 Copilot 背後換誰當大腦｜Suleyman 訪談重點",
+   "date": "2026.12.04",
    "duration": "10m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/a8e22343-bec1-4e76-81be-052662d9116a",
-   "summary": "Amazon 殺回 AI 戰場：推出第一個自己開發的開源權重模型 Amazon Ergo，輸出價格只有 Opus 5.5 的大約七分之一。Claude Code 跑到一半額度用完、API 帳單又越來越高的話，它能幫上什麼忙？這一集先講清楚 Ergo 是什麼、有多強，再用一張分工表回答：哪些工作可以交給 Ergo、哪些還是留給 Claude，最後示範怎麼把它接進你現在的 Claude Code。",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/d2f37be9-0f9b-4b01-a48d-71680ec8872c",
+   "summary": "你每天在用的 Copilot，背後的大腦還是 OpenAI 嗎？微軟 AI 執行長 Mustafa Suleyman（DeepMind、Inflection AI 共同創辦人）在微軟 Ignite 2026 發表一批自家 MAI 模型時接受了 Forward Future 的訪談。這一集整理他講的重點：微軟和 OpenAI 原本是什麼關係、微軟現在「什麼模型都提供＋自己做便宜模型」的三層策略，以及 Microsoft 365 Copilot、GitHub Copilot 手上已經變了什麼。",
    "status": "published",
    "source": "rss"
   },
