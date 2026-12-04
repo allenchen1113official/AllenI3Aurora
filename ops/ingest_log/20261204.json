@@ -42,8 +42,8 @@
       }
     },
     {
-      "id": "cs_yt-rQktQuQajV0_20261204",
-      "topic": "yt-rQktQuQajV0",
+      "id": "cs_pn-yutinghao-20261204_20261204",
+      "topic": "pn-yutinghao-20261204",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -60,6 +60,26 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_yt-rQktQuQajV0_20261204",
+      "topic": "yt-rQktQuQajV0",
+      "queueState": "pending",
+      "fb": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -71,6 +91,20 @@
       "auto": false,
       "producedAt": "2026-12-04T08:08:54+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/04（週五）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-yutinghao-20261204_20261204",
+      "topic": "pn-yutinghao-20261204",
+      "date": "20261204",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-04T10:43:04+08:00",
+      "title": "3 大事件看懂美股：黃仁勳聽證、流動性吃緊、比特幣重挫",
       "channels": [
         "fb",
         "ig",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-04T02:25:48.835Z"
+  "generatedAt": "2026-12-04T02:47:16.227Z"
 }
