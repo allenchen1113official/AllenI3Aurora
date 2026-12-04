@@ -142,6 +142,26 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261204_20261204",
+      "topic": "pn-caijing-20261204",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261204_20261204",
       "topic": "pn-yutinghao-20261204",
       "queueState": "done",
@@ -158,6 +178,26 @@
       "th": {
         "state": "published",
         "url": "https://www.threads.com/@allenchen1113.official/post/DggrhVOjlv9",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261204_20261204",
+      "topic": "pn-zhaohua-20261204",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
         "error": null
       }
     },
@@ -254,6 +294,20 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261204_20261204",
+      "topic": "pn-caijing-20261204",
+      "date": "20261204",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-04T20:32:28+08:00",
+      "title": "聯準會升息前夕：3 個關鍵看點，為什麼實質利率比升不升息更重要？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261204_20261204",
       "topic": "pn-yutinghao-20261204",
       "date": "20261204",
@@ -261,6 +315,20 @@
       "auto": false,
       "producedAt": "2026-12-04T10:43:04+08:00",
       "title": "3 大事件看懂美股：黃仁勳聽證、流動性吃緊、比特幣重挫",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261204_20261204",
+      "topic": "pn-zhaohua-20261204",
+      "date": "20261204",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-04T20:39:38+08:00",
+      "title": "AI沒泡沫只是停滯？3個風險看懂明年上半年台股怎麼走",
       "channels": [
         "fb",
         "ig",
@@ -310,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-04T12:02:17.837Z"
+  "generatedAt": "2026-12-04T12:46:50.875Z"
 }
