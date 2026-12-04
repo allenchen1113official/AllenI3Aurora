@@ -4,19 +4,19 @@
     {
       "id": "cs_txf-flash_20261204",
       "topic": "txf-flash",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -276,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-04T09:02:52.026Z"
+  "generatedAt": "2026-12-04T10:50:31.091Z"
 }
