@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 const src = readFileSync(new URL("../ui_kits/aurora/NewsletterIssue.jsx", import.meta.url), "utf8");
 const body = src.split("/* issue-daily:start */")[1].split("/* issue-daily:end */")[0];
-const { dailyDigest, weeklyCurrent } = new Function(body + "; return { dailyDigest, weeklyCurrent };")();
+const { dailyDigest, weeklyCurrent, monthlyCurrent } = new Function(body + "; return { dailyDigest, weeklyCurrent, monthlyCurrent };")();
 const focus = JSON.parse(readFileSync(new URL("../data/focus.json", import.meta.url), "utf8"));
 
 test("dailyDigest：列出 focus.json 的每一則日報（不只艾倫極光日報）", () => {
@@ -57,4 +57,17 @@ test("newsletter-current.json 的週報連結指向 weekly.html（不是 ?issue=
   if (cur.week) assert.match(cur.week.link, /\/weekly\.html\?wk=\d{8}$/);
   const src2 = readFileSync(new URL("./update-issues.mjs", import.meta.url), "utf8");
   assert.match(src2, /weekly\.html\?wk=\$\{dateYmd\}/);
+});
+
+test("monthlyCurrent：月報分頁讀 data/monthly.json 最新一期，連到 monthly.html?m=", () => {
+  const latest = { no: 1, month: "202611", label: "2026 年 11 月號", range: "11/1–11/30", date: "2026.12.04", headline: "11 月 5 個趨勢",
+    trends: [{ theme: "理財", trend: "趨勢一" }, { theme: "AI", trend: "趨勢二" }, { theme: "", trend: "趨勢三" }, { theme: "x" }] };
+  const c = monthlyCurrent(latest);
+  assert.equal(c.title, "11 月 5 個趨勢"); assert.equal(c.no, 1); assert.equal(c.date, "2026.12.04");
+  assert.equal(c.link, "/AllenI3Aurora/monthly.html?m=202611");
+  assert.deepEqual(c.summary.split("\n"), ["2026 年 11 月號 · 彙整 11/1–11/30", "1. 理財｜趨勢一", "2. AI｜趨勢二", "3. 趨勢三"]);
+  assert.equal(monthlyCurrent(null), null);
+  assert.equal(monthlyCurrent({ month: "2026", headline: "x" }), null);
+  assert.equal(monthlyCurrent({ month: "202611" }), null);
+  assert.match(src, /cad === "month" && mo/);
 });

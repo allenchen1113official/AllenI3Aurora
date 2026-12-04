@@ -67,7 +67,23 @@ Drive `newsletter/month/<執行日 YYYYMMDD>/`：
 - 排程執行的是 Drive `newsletter/month/_engine/` 的三個檔案；repo 改版後同步複製並比對 sha256。
 - 測試：`python3 -m unittest scripts/monthly/test_monthly.py`。
 
+## 前台呈現
+
+- `data/monthly.json`：`focus-update.yml` → `scripts/monthly/update-monthly.mjs`（純邏輯 `site-core.mjs`）讀 content 分支 `content/monthly/<YYYYMMDD>/manifest.json` 的 `site` 區塊產生；送審包匯入後由 `social-publish.yml` 立即觸發，另有每 3 小時排程保底。與 PilotOne 是否核准無關。
+- `monthly.html`（`?m=<YYYYMM>` 指定期別）：月度趨勢、週報回顧與行動覆盤、艾倫月度啟發、下月行動方案、下月觀察、社群圖卡、歷期月報清單。
+- 「歷期彙整」月報分頁列出各期（點擊開 `monthly.html`）；「本期報報」月報分頁顯示最新一期。
+- 月報各期一律是透過 PilotOne 發布的艾倫極光月報；後台 `aurora_issues` 與內建預設的舊手動月報前台不再列出（`?issue=` 深連結仍可開）。
+- 測試：`node --test scripts/monthly/site.test.mjs scripts/issue-daily.test.mjs`。
+
+## 月報信件
+
+- 自動寄送：`social-publish.yml` 常駐輪詢每 2 分鐘跑 `scripts/mail/monthly-auto.mjs`。條件：台北 08:00–22:00、最新一期出刊 7 天內、PilotOne 貼文 `cs_monthly_<送審資料夾>` 任一平台已發布。每期只寄一次給訂閱月報的讀者，失敗最多試 3 次。
+- 停用：Repo Variable `MONTHLY_AUTO=off`。
+- 手動寄／補寄舊期別：`newsletter-send.yml` 的期別選「月報」，期號留空＝最新一期，或填月份（如 `202611`）；可先 dry_run 或 test_to 試寄。
+- 寄送紀錄 `aurora_campaigns/月報-monthly-<YYYYMM>`，狀態 `aurora_subscribers_meta/runner.monthlyAuto`。
+- 測試：`node --test scripts/mail/monthly.test.mjs`。
+
 ## 重做與尚未完成
 
 - 重做當期：先移走 Drive `newsletter/month/<執行日>/pilotone/manifest.json`，再對排程按 Run now。
-- 前台尚未呈現月報（`monthly.html`、歷期彙整與本期報報月報分頁），月報信件也尚未自動寄送；manifest 的 `site` 區塊已備妥供日後使用。
+- 後台「電子報」的月報分頁尚未改列 `data/monthly.json` 各期。

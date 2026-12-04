@@ -379,6 +379,48 @@ export function weeklyMail(wk, token) {
   };
 }
 
+export const monthlyUrl = (month) => SITE + "monthly.html?m=" + encodeURIComponent(month);
+
+/** 艾倫極光月報（data/monthly.json 的一期：透過 PilotOne 發布者）→ 信件。 */
+export function monthlyMail(mo, token) {
+  const mg = manageUrl(token), url = monthlyUrl(mo.month);
+  const trends = (mo.trends || []).slice(0, 5), wks = (mo.weeklies || []).slice(0, 6), ins = mo.insight || null, act = mo.action || null, watch = (mo.watch || []).slice(0, 3);
+  const label = (t) => `<div style="margin:22px 0 10px;font-family:'Courier New',monospace;font-size:12px;color:${C.text4};letter-spacing:.08em;">${esc(t)}</div>`;
+  const card = (inner) => `<div style="margin:0 0 14px;padding:16px 18px;background-color:${C.wash};border:1px solid ${C.line};border-radius:14px;">${inner}</div>`;
+  const tag = (t) => `<div style="margin-bottom:6px;font-family:'Courier New',monospace;font-size:12px;color:${C.text4};letter-spacing:.04em;">${esc(t)}</div>`;
+  const h = (t) => `<div style="font-family:${FONT};font-weight:800;font-size:16px;line-height:1.45;color:${C.text1};">${esc(t)}</div>`;
+  const para = (t) => (t ? `<div style="margin-top:8px;font-size:14px;line-height:1.75;color:${C.text2};">${esc(t)}</div>` : "");
+  const src = (n) => (httpUrl(n.source) ? `<div style="margin-top:8px;font-size:12.5px;line-height:1.6;"><a href="${esc(httpUrl(n.source))}" style="color:${C.link};text-decoration:none;">${esc(n.title)}（${esc(n.sourceName || "原文")}）→</a></div>` : "");
+  const body =
+    label(`${trends.length} 個主題的月度趨勢`) + trends.map((t) => card(tag(t.theme) + h(t.trend) + para(t.point) + (t.news || []).map(src).join(""))).join("") +
+    (wks.length ? label("本月週報回顧與行動覆盤") + wks.map((w) => card(tag(`第 ${w.no} 週・${w.theme}`) + h(w.headline) +
+      para(w.action ? `行動方案：${w.action}${w.when ? `（期限 ${w.when}）` : ""}` : "") + para(w.review ? `行動覆盤：${w.review}` : ""))).join("") : "") +
+    (ins ? label("艾倫月度啟發") + card(h(ins.title) + para(ins.think) + para(ins.advice)) : "") +
+    (act ? label("下月行動方案") + card(h(act.title) + para(act.goal) +
+      ((act.steps || []).length ? `<ol style="margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.75;color:${C.text2};">${act.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : "") +
+      para(act.when ? `完成期限：${act.when}` : "")) : "") +
+    (watch.length ? label("下月觀察重點") + card(`<ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.8;color:${C.text2};">${watch.map((w) => `<li>${esc((w.when ? w.when + "｜" : "") + w.what)}</li>`).join("")}</ul>`) : "") +
+    `<div style="margin-top:22px;"><a href="${esc(url)}" style="color:${C.insight};font-family:${FONT};font-weight:800;font-size:14px;text-decoration:none;">在網站上閱讀完整月報 →</a></div>` +
+    `<div style="margin-top:16px;font-size:12.5px;line-height:1.7;color:${C.text4};">內容為公開資料彙整與個人觀察，非投資建議。</div>`;
+  const text = [`艾倫極光月報 ${mo.label}｜${mo.headline}`, `彙整 ${mo.range || ""} 艾倫極光日報、午報與週報`, "", "【月度趨勢】"];
+  for (const t of trends) { text.push(`・${t.theme}｜${t.trend}`, t.point || ""); for (const n of t.news || []) if (httpUrl(n.source)) text.push(`  ${n.title}（${n.sourceName || "原文"}）${httpUrl(n.source)}`); text.push(""); }
+  if (wks.length) { text.push("【本月週報回顧與行動覆盤】"); for (const w of wks) text.push(`・第 ${w.no} 週｜${w.headline}`, w.action ? `行動方案：${w.action}` : "", w.review ? `行動覆盤：${w.review}` : "", ""); }
+  if (ins) text.push("【艾倫月度啟發】" + ins.title, ins.think || "", ins.advice || "", "");
+  if (act) { text.push("【下月行動方案】" + act.title, act.goal || ""); (act.steps || []).forEach((x, k) => text.push(`${k + 1}. ${x}`)); if (act.when) text.push(`完成期限：${act.when}`); text.push(""); }
+  if (watch.length) { text.push("【下月觀察重點】"); for (const w of watch) text.push(`・${(w.when ? w.when + "｜" : "") + w.what}`); text.push(""); }
+  text.push("完整月報：" + url, "內容為公開資料彙整與個人觀察，非投資建議。", "調整訂閱或退訂：" + mg, "", supportText, "艾倫報報 " + SITE);
+  return {
+    subject: `艾倫極光月報 ${mo.label}｜${mo.headline}`,
+    html: shell({
+      preheader: trends.map((t) => `${t.theme}：${t.trend}`).join("／"),
+      heading: mo.headline,
+      lead: `<span style="font-family:'Courier New',monospace;font-size:12.5px;color:${C.text4};letter-spacing:.04em;">${esc(`艾倫極光月報 · ${mo.label} · 第 ${mo.no} 期 · ${mo.dateLabel || mo.date || ""}`)}</span><br><br>${esc(`彙整 ${mo.range || ""} 的艾倫極光日報、午報與週報`)}`,
+      body, footerNote: "本信為月報 · 艾倫極光月報。", manage: mg, support: true,
+    }),
+    text: text.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n"),
+  };
+}
+
 export function digestMail(items, token, date) {
   const mg = manageUrl(token);
   const md = `${Number(date.slice(4, 6))}/${Number(date.slice(6, 8))}`;

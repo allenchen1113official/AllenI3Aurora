@@ -48,7 +48,7 @@ export const normalizeCadence = (c) => {
 export const anyCadence = (c) => { const n = normalizeCadence(c); return n.day || n.week || n.month; };
 export const isLegacyId = (id) => typeof id === "string" && id.includes("@");
 
-const unsubHeaders = (token) => ({
+export const unsubHeaders = (token) => ({
   "List-Unsubscribe": `<${manageUrl(token)}>`,
   "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
 });

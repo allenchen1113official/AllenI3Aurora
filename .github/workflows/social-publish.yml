@@ -18,6 +18,7 @@ name: 社群自動發文（Facebook／Instagram／Threads／YouTube／Podcast）
 #     data/daily-archive.json 沒有當日日報就觸發 daily-update.yml（cron 00:00 UTC 實測延後 6～15 小時）。
 #   - 每 2 分鐘檢查一次「週報 · 艾倫極光週報」自動寄送（scripts/mail/weekly-auto.mjs，2026-12-02）：最新一期出刊 3 天內、
 #     PilotOne 那筆週報貼文已發布才寄給訂週報的讀者，每期一次。Repo Variable WEEKLY_AUTO=off 可停用。
+#     月報 · 艾倫極光月報比照辦理（scripts/mail/monthly-auto.mjs，2026-12-04）：出刊 7 天內、PilotOne 已發布才寄，MONTHLY_AUTO=off 可停用。
 #   - 跑滿約 5.5 小時後以 workflow_dispatch 自我接力（GITHUB_TOKEN 觸發 workflow_dispatch 是 GitHub 允許的例外），
 #     concurrency 讓新的一輪排隊到這一輪結束後立即接手，全天不中斷；下列 cron 與監控代理補跑只是保險。
 #   - push 觸發與 dry_run 只跑單輪（不常駐）。
@@ -133,6 +134,7 @@ jobs:
           MAIL_REPLY_TO: ${{ secrets.MAIL_REPLY_TO }}
           DIGEST_AUTO: ${{ vars.DIGEST_AUTO }}
           WEEKLY_AUTO: ${{ vars.WEEKLY_AUTO }}
+          MONTHLY_AUTO: ${{ vars.MONTHLY_AUTO }}
           PILOTONE_NOTIFY_EMAIL: ${{ secrets.PILOTONE_NOTIFY_EMAIL }}
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
@@ -190,7 +192,8 @@ jobs:
           # 艾倫極光午報比照辦理：content/noon 有新一期 → 觸發 focus-update.yml 讀 Drive 午報寫 data/noon.json（noon.html、今日關注動態）。
           content_tree() { git -C .content rev-parse -q --verify "HEAD:content/$1" 2>/dev/null || echo none; }
           # 每日來一股比照辦理：content/dailypick 有新送審包 → 觸發 focus-update.yml 補上圖卡與 12 面向（分析紀錄沒推上來時也由它自動補登）。
-          weekly_tree() { echo "$(content_tree weekly)+$(content_tree noon)+$(content_tree dailypick)"; }
+          # 艾倫極光月報比照辦理：content/monthly 有新一期 → 觸發 focus-update.yml 重建 data/monthly.json（monthly.html、歷期彙整、本期報報月報分頁）。
+          weekly_tree() { echo "$(content_tree weekly)+$(content_tree noon)+$(content_tree dailypick)+$(content_tree monthly)"; }
           weekly_sync() {
             local cur; cur=$(weekly_tree)
             [[ "$cur" != "$weekly_seen" ]] || return 0
@@ -233,6 +236,8 @@ jobs:
           # 週報 · 艾倫極光週報自動寄送：最新一期出刊 3 天內、PilotOne 已發布才寄，每期一次（台北 08:00–22:00）。
           weekly_mail_once() {
             node scripts/mail/weekly-auto.mjs || echo "::warning::艾倫極光週報自動寄送失敗（$(tpe)），下一輪再試"
+            # 月報 · 艾倫極光月報比照辦理（2026-12-04）：最新一期出刊 7 天內、PilotOne 已發布才寄，每期一次。
+            node scripts/mail/monthly-auto.mjs || echo "::warning::艾倫極光月報自動寄送失敗（$(tpe)），下一輪再試"
           }
 
           # 艾倫極光日報上網站：GitHub cron 延後 6～15 小時，改由這裡補位。台北 07:10 起，
