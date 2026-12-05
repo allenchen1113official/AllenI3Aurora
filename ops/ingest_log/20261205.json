@@ -100,6 +100,46 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_pn-gooaye-20261205_20261205",
+      "topic": "pn-gooaye-20261205",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261205_20261205",
+      "topic": "pn-zhaohua-20261205",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -160,6 +200,34 @@
       ]
     },
     {
+      "id": "cs_pn-gooaye-20261205_20261205",
+      "topic": "pn-gooaye-20261205",
+      "date": "20261205",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-05T19:05:52+08:00",
+      "title": "資金轉向軟體與資安，孟恭提醒3個要先想清楚的風險",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261205_20261205",
+      "topic": "pn-zhaohua-20261205",
+      "date": "20261205",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-05T18:58:43+08:00",
+      "title": "大跌三成後如何判斷落底？朱家泓、林穎看這3個技術面訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tw-whale-weekly_20261205",
       "topic": "tw-whale-weekly",
       "date": "20261205",
@@ -174,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T06:17:13.768Z"
+  "generatedAt": "2026-12-05T11:13:03.128Z"
 }
