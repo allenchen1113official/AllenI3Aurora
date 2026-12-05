@@ -1,90 +1,175 @@
 {
-  "updatedAt": "2026-12-01T18:09:25.427Z",
-  "count": 1,
+  "updatedAt": "2026-12-05T23:56:34.730Z",
+  "count": 2,
   "latest": {
-    "no": 1,
-    "runDate": "20261128",
-    "date": "2026.11.28",
-    "dateLabel": "2026/11/28（六）",
-    "theme": "理財",
-    "headline": "一週內暴跌 17.5% 又狂飆 3,310 點：台股投資人該記住的 2 件事",
-    "range": "11/22（日）–11/27（五）",
-    "rangeShort": "11/22–11/27",
+    "no": 2,
+    "runDate": "20261206",
+    "date": "2026.12.06",
+    "dateLabel": "2026/12/06（日）",
+    "theme": "智慧交通",
+    "headline": "4,500 輛召回、17 個管制中心出狀況：系統出包教我的 3 件事",
+    "range": "11/29（日）–12/4（五）",
+    "rangeShort": "11/29–12/4",
     "news": [
       {
-        "title": "台股單週暴跌 17.50%，上市市值蒸發 24.97 兆元",
-        "why": "加權指數一週少掉 7,641 點、收 36,033 點；台灣 50 指數同樣週跌 17.22%，連買大盤的人也躲不掉這一波。",
-        "cause": "AI 類股拋售擴大成全面修正，權值最重的半導體首當其衝。",
-        "date": "2026-11-22",
-        "sourceName": "Yahoo 奇摩股市",
-        "source": "https://tw.stock.yahoo.com/news/%E6%9C%AC%E9%80%B1%E5%8A%A0%E6%AC%8A%E6%8C%87%E6%95%B8%E8%B7%8C%E5%B9%8517-50-%E7%94%A2%E6%A5%AD%E5%88%A5%E6%8C%87%E6%95%B8%E5%85%A8%E8%B7%8C-%E5%B8%82%E5%80%BC%E8%92%B8%E7%99%BC24%E5%85%869-665%E5%84%84%E5%85%83-072858602.html"
+        "title": "Waymo 召回近 4,500 輛無人計程車：11 次誤入封閉高速公路車道",
+        "why": "加州 11/11 下令暫停 Waymo 高速公路測試與載客，Waymo 11/19 向美國提交召回，未造成碰撞或傷亡。自駕車規模一大，施工封閉這類臨時路況就成了安全破口。",
+        "cause": "報導指出是第五、六代自駕系統反覆出現的軟體缺陷，永久修正仍在開發中。",
+        "date": "2026-11-29",
+        "sourceName": "Law Commentary",
+        "source": "https://www.lawcommentary.com/articles/waymo-recall-4500-robotaxis-freeway-safety"
       },
       {
-        "title": "台股狂飆 3,310 點收 40,122 點，創史上最大漲點",
-        "why": "上市櫃 621 檔漲停，成交值卻只有 4,194 億元、今年新低；漲最兇的這一天，多數人其實買不到。",
-        "cause": "前一週跌幅過深，加上輝達領導層風波暫時落幕，買盤集中回補。",
-        "date": "2026-11-24",
-        "sourceName": "中央社",
-        "source": "https://news.cts.com.tw/cna/money/202611/202611243104676.html"
+        "title": "美國 FAA 全國停飛原因曝光：22 個航路管制中心有 17 個受波及",
+        "why": "11/13 的故障讓網路每 4 至 5 秒湧入約 1,000 次連線嘗試，航班大規模停擺。一次設備汰換就能癱瘓全國運輸，提醒所有關鍵系統：汰換升級也是高風險時刻。",
+        "cause": "承包商 L3Harris 指出兩種路由器不相容，線路由銅線改光纖後惡化；FAA 尚未獨立證實。",
+        "date": "2026-12-02",
+        "sourceName": "Local 3 News",
+        "source": "https://www.local3news.com/regional-national/cause-of-faa-systems-failure-that-grounded-flights-nationwide-identified-contractor-says/article_194bc6e5-67cd-57e0-9cf9-ee66f381e067.html"
       },
       {
-        "title": "台股再漲 956 點，外資連九賣、台指期淨空單創新高",
-        "why": "指數回到 39,151 點，外資當天仍賣超 491.8 億元，台指期淨空單 106,275 口；反彈與看空的訊號同時存在。",
-        "cause": "美國關稅衝擊低於預期帶動反彈，但外資對後市仍保守。",
-        "date": "2026-11-27",
-        "sourceName": "經濟日報",
-        "source": "https://udn.com/news/story/7251/9904643"
+        "title": "日本擬修法：L4 自駕系統開發商也要負召回責任",
+        "why": "日本國土交通省計畫 2027 年 1 月向國會提出《道路交通法》修正案，把召回責任從整車廠延伸到智駕系統開發方。寫軟體的人，開始要為上路後的問題負責。",
+        "cause": "報導指出整車與智駕系統常由不同企業開發，出問題時車廠難以快速查明原因並修正。",
+        "date": "2026-12-02",
+        "sourceName": "新浪自動駕駛熱點小時報",
+        "source": "https://k.sina.com.cn/article_7857201856_1d45362c001908wgnu.html"
       }
     ],
     "insights": [
       {
-        "title": "漲最多那天，多數人買不到",
-        "think": "史上最大漲點那天，成交值卻是今年新低：漲停鎖死，想買的人排不到。換我做決策，不會把計畫押在這種日子上。",
-        "opportunity": "回頭看自己，我是不是也在等「那一天」才動作？風險是把運氣當成實力；機會是趁行情平靜時，先把規則寫好。",
-        "advice": "我建議把決定從「看盤當下」搬到「事前寫好」。人在大漲大跌時最不理性，先寫好，就能少做幾個事後後悔的決定。"
+        "title": "升級比新建更容易出事",
+        "think": "FAA 這次不是被駭，是換線路、換設備時兩種路由器合不來。老系統跑得穩，常常是因為沒人動它。如果是我負責這種案子，我會把「切換那一天」當成整個專案最危險的時刻來規劃。",
+        "opportunity": "我做交通系統這些年，最怕的也是汰換期：新舊設備並存、文件對不上。風險是一次切換拖垮全線；機會是把相容性測試與退回舊版的演練做成標準流程，下次就不用靠運氣。",
+        "advice": "我建議任何系統升級前，先寫好「退回方案」並實際演練一次。因為出事時沒人有空翻文件；演練過，停擺時間能大幅縮短，團隊也才敢放心換新。"
       },
       {
-        "title": "分不清反彈或回升，我就不猜",
-        "think": "法人說最壞已過，外資卻連九賣、淨空單創新高。訊號互相矛盾，是因為每個人看的時間長度不同。換我決策，會先承認不知道。",
-        "opportunity": "我的老毛病是把別人的結論當成自己的答案。機會在於只管自己控制得了的事：投入多少、留多少餘裕、晚上睡不睡得著。",
-        "advice": "我建議把「看不懂就不動作」寫成自己的規則。猜對一次只會讓人更敢猜；守住規則，才能把心力留給本業與生活。"
+        "title": "規模變大，責任跟著變大",
+        "think": "Waymo 車一多，11 次誤闖封閉車道就變成近 4,500 輛的召回；日本乾脆修法，要寫系統的人一起扛。換我做決策，我會在產品放量之前先問清楚：出事時誰查、誰修、誰負責。",
+        "opportunity": "問題是很多專案的責任切在合約上，卻切不到現場，出包時容易互踢皮球。風險是等法規來了才補，成本最高；機會是先把責任、紀錄與通報窗口講清楚的團隊，更容易被託付大案子。",
+        "advice": "我建議每個上線的系統都列一張「出事聯絡單」：誰判斷、誰修、誰對外說明。因為臨時路況、軟體缺陷不會事先通知；單子在手，反應時間與責任歸屬都清楚。"
       }
     ],
     "action": {
-      "title": "花 20 分鐘寫一張「再跌 10% 小抄」",
-      "goal": "下次大跌時，照事前寫好的規則反應，而不是照情緒",
+      "title": "花 30 分鐘，為手上 1 個系統寫好退回方案與聯絡單",
+      "goal": "手上最重要的一個系統，出事時知道怎麼退回、該找誰。",
       "steps": [
-        "列出手上每一筆投資，各用一句話寫下當初買進的理由",
-        "寫下大盤再跌 10% 時，自己「不做」的 3 件事",
-        "把小抄存進手機備忘錄並置頂，下次大跌先看它再開 App"
+        "選出 1 個你最不能停擺的系統或服務，寫下它下一次更新的時間",
+        "列出 3 件事：出事徵兆、怎麼退回上一版、第一通電話打給誰",
+        "把清單存成一頁，傳給 1 位同事或家人請他看一遍"
       ],
-      "owner": "你自己（找一位朋友當見證人）",
-      "when": "11/30（一）晚上前",
-      "metric": "小抄寫滿 3 條「不做的事」，並在手機置頂",
-      "review": "12/5（六）花 5 分鐘回頭看：這週有沒有照小抄做？哪一條最難守？要不要改寫？"
+      "owner": "你自己＋1 位同事或家人",
+      "when": "12/7（一）晚上前",
+      "metric": "完成 1 頁清單：含 3 個欄位，且至少 1 個人看過並回覆",
+      "review": "12/13（日）回頭看：清單寫完了嗎？有沒有發現原本沒人負責的缺口？這個做法能不能複製到第二個系統？"
     },
     "hashtags": [
       "#艾倫極光週報",
-      "#理財",
-      "#台股",
-      "#加權指數",
-      "#投資心理",
+      "#智慧交通",
+      "#自駕車",
+      "#Waymo",
+      "#ITS",
+      "#系統升級",
       "#風險管理",
-      "#每週精選",
+      "#專案管理",
       "#艾倫報報",
       "#AllenI3Aurora"
     ],
     "cards": [
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_Cover_2026-11-28.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_News_2026-11-28.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_Insight1_2026-11-28.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_Insight2_2026-11-28.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_Action_2026-11-28.jpg"
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_Cover_2026-12-06.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_News_2026-12-06.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_Insight1_2026-12-06.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_Insight2_2026-12-06.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_Action_2026-12-06.jpg"
     ],
-    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261202/_publish/AuroraWeekly_FB_2026-11-28.jpg",
-    "folder": "20261202"
+    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_FB_2026-12-06.jpg",
+    "folder": "20261206"
   },
   "history": [
+    {
+      "no": 2,
+      "runDate": "20261206",
+      "date": "2026.12.06",
+      "dateLabel": "2026/12/06（日）",
+      "theme": "智慧交通",
+      "headline": "4,500 輛召回、17 個管制中心出狀況：系統出包教我的 3 件事",
+      "range": "11/29（日）–12/4（五）",
+      "rangeShort": "11/29–12/4",
+      "news": [
+        {
+          "title": "Waymo 召回近 4,500 輛無人計程車：11 次誤入封閉高速公路車道",
+          "why": "加州 11/11 下令暫停 Waymo 高速公路測試與載客，Waymo 11/19 向美國提交召回，未造成碰撞或傷亡。自駕車規模一大，施工封閉這類臨時路況就成了安全破口。",
+          "cause": "報導指出是第五、六代自駕系統反覆出現的軟體缺陷，永久修正仍在開發中。",
+          "date": "2026-11-29",
+          "sourceName": "Law Commentary",
+          "source": "https://www.lawcommentary.com/articles/waymo-recall-4500-robotaxis-freeway-safety"
+        },
+        {
+          "title": "美國 FAA 全國停飛原因曝光：22 個航路管制中心有 17 個受波及",
+          "why": "11/13 的故障讓網路每 4 至 5 秒湧入約 1,000 次連線嘗試，航班大規模停擺。一次設備汰換就能癱瘓全國運輸，提醒所有關鍵系統：汰換升級也是高風險時刻。",
+          "cause": "承包商 L3Harris 指出兩種路由器不相容，線路由銅線改光纖後惡化；FAA 尚未獨立證實。",
+          "date": "2026-12-02",
+          "sourceName": "Local 3 News",
+          "source": "https://www.local3news.com/regional-national/cause-of-faa-systems-failure-that-grounded-flights-nationwide-identified-contractor-says/article_194bc6e5-67cd-57e0-9cf9-ee66f381e067.html"
+        },
+        {
+          "title": "日本擬修法：L4 自駕系統開發商也要負召回責任",
+          "why": "日本國土交通省計畫 2027 年 1 月向國會提出《道路交通法》修正案，把召回責任從整車廠延伸到智駕系統開發方。寫軟體的人，開始要為上路後的問題負責。",
+          "cause": "報導指出整車與智駕系統常由不同企業開發，出問題時車廠難以快速查明原因並修正。",
+          "date": "2026-12-02",
+          "sourceName": "新浪自動駕駛熱點小時報",
+          "source": "https://k.sina.com.cn/article_7857201856_1d45362c001908wgnu.html"
+        }
+      ],
+      "insights": [
+        {
+          "title": "升級比新建更容易出事",
+          "think": "FAA 這次不是被駭，是換線路、換設備時兩種路由器合不來。老系統跑得穩，常常是因為沒人動它。如果是我負責這種案子，我會把「切換那一天」當成整個專案最危險的時刻來規劃。",
+          "opportunity": "我做交通系統這些年，最怕的也是汰換期：新舊設備並存、文件對不上。風險是一次切換拖垮全線；機會是把相容性測試與退回舊版的演練做成標準流程，下次就不用靠運氣。",
+          "advice": "我建議任何系統升級前，先寫好「退回方案」並實際演練一次。因為出事時沒人有空翻文件；演練過，停擺時間能大幅縮短，團隊也才敢放心換新。"
+        },
+        {
+          "title": "規模變大，責任跟著變大",
+          "think": "Waymo 車一多，11 次誤闖封閉車道就變成近 4,500 輛的召回；日本乾脆修法，要寫系統的人一起扛。換我做決策，我會在產品放量之前先問清楚：出事時誰查、誰修、誰負責。",
+          "opportunity": "問題是很多專案的責任切在合約上，卻切不到現場，出包時容易互踢皮球。風險是等法規來了才補，成本最高；機會是先把責任、紀錄與通報窗口講清楚的團隊，更容易被託付大案子。",
+          "advice": "我建議每個上線的系統都列一張「出事聯絡單」：誰判斷、誰修、誰對外說明。因為臨時路況、軟體缺陷不會事先通知；單子在手，反應時間與責任歸屬都清楚。"
+        }
+      ],
+      "action": {
+        "title": "花 30 分鐘，為手上 1 個系統寫好退回方案與聯絡單",
+        "goal": "手上最重要的一個系統，出事時知道怎麼退回、該找誰。",
+        "steps": [
+          "選出 1 個你最不能停擺的系統或服務，寫下它下一次更新的時間",
+          "列出 3 件事：出事徵兆、怎麼退回上一版、第一通電話打給誰",
+          "把清單存成一頁，傳給 1 位同事或家人請他看一遍"
+        ],
+        "owner": "你自己＋1 位同事或家人",
+        "when": "12/7（一）晚上前",
+        "metric": "完成 1 頁清單：含 3 個欄位，且至少 1 個人看過並回覆",
+        "review": "12/13（日）回頭看：清單寫完了嗎？有沒有發現原本沒人負責的缺口？這個做法能不能複製到第二個系統？"
+      },
+      "hashtags": [
+        "#艾倫極光週報",
+        "#智慧交通",
+        "#自駕車",
+        "#Waymo",
+        "#ITS",
+        "#系統升級",
+        "#風險管理",
+        "#專案管理",
+        "#艾倫報報",
+        "#AllenI3Aurora"
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_Cover_2026-12-06.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_News_2026-12-06.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_Insight1_2026-12-06.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_Insight2_2026-12-06.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_Action_2026-12-06.jpg"
+      ],
+      "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_FB_2026-12-06.jpg",
+      "folder": "20261206"
+    },
     {
       "no": 1,
       "runDate": "20261128",
@@ -170,6 +255,20 @@
     }
   ],
   "archive": [
+    {
+      "no": "weekly-20261206",
+      "kind": "週報",
+      "date": "2026.12.06",
+      "tone": "insight",
+      "title": "艾倫極光週報 第 2 週｜4,500 輛召回、17 個管制中心出狀況：系統出包教我的 3 件事",
+      "subtitle": "本週主題：智慧交通・11/29–12/4 日報精選",
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_FB_2026-12-06.jpg",
+      "author": "Allen Chen 主編",
+      "readMinutes": 4,
+      "items": 3,
+      "summary": "看新聞 → 想問題 → 找機會 → 提建言 → 做行動：Waymo 召回近 4,500 輛無人計程車：11 次誤入封閉高速公路車道；美國 FAA 全國停飛原因曝光：22 個航路管制中心有 17 個受波及；日本擬修法：L4 自駕系統開發商也要負召回責任。行動方案：花 30 分鐘，為手上 1 個系統寫好退回方案與聯絡單",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/weekly.html?wk=20261206"
+    },
     {
       "no": "weekly-20261128",
       "kind": "週報",
