@@ -2154,7 +2154,7 @@ async function socCreateFromIssue(issue) {
 function SocBadge({ r }) {
   const st = socIsRejected(r) ? null : socFbState(r);
   const m = st ? SOC_FB_META[st] : { label: "已退回", color: "var(--text-4)", bg: "var(--night-700)" };
-  return <span style={{ padding: "2px 9px", borderRadius: "var(--radius-pill)", fontSize: 11.5, fontWeight: 800, background: m.bg, color: m.color, border: "1px solid var(--border)" }}>{m.label}</span>;
+  return <span style={{ padding: "2px 9px", borderRadius: "var(--radius-pill)", fontSize: 11.5, fontWeight: 800, background: m.bg, color: m.color, border: "1px solid var(--border)" }}>{m.label}{st === "published" && r.fb && r.fb.manual ? "・手動" : ""}</span>;
 }
 
 /* Facebook 貼文樣式預覽（照片貼文：連結併入內文，與排程器送出內容一致）
@@ -2290,6 +2290,154 @@ function SocFbPreview({ p }) {
   );
 }
 
+/* soc-manual:start */
+/* 手動發布模式（2026-12-05）：官方 API 無法使用時（Token 失效、App 受限），在審核頁複製各平台文案、
+   下載圖卡，自行貼到平台後按「標記已手動發布」。標記＝把該平台寫成 published（manual: true），
+   排程器不再處理它（plan 為 noop），整筆的 queueState 依各平台狀態重算——不必改排程器。
+   純函式，測試 scripts/social/manual.test.mjs（queueState 規則須與 scripts/social/core.mjs 的 nextQueueState 一致）。 */
+const SOC_MANUAL_CH = ["fb", "ig", "th"];
+const SOC_MANUAL_LABEL = { fb: "Facebook", ig: "Instagram", th: "Threads" };
+const SOC_MANUAL_FROM = ["draft", "approved", "failed"]; // 這些狀態才可標記；送出中／已交 Meta 排程／取消中不可（避免重複貼文）
+const SOC_MANUAL_LOCK_MS = 15 * 60 * 1000;
+const SOC_Q_CHANNELS = ["fb", "ig", "th", "yt", "pc"];
+const SOC_Q_ACTIVE = {
+  fb: ["approved", "publishing", "scheduled", "cancel_requested"],
+  ig: ["approved", "processing", "publishing", "cancel_requested"],
+  th: ["approved", "processing", "publishing", "cancel_requested"],
+  yt: ["approved", "publishing", "scheduled", "cancel_requested"],
+  pc: ["approved", "publishing", "cancel_requested"],
+};
+function socQueueState(post) {
+  const c = (ch) => (post && post[ch]) || {};
+  const en = SOC_Q_CHANNELS.filter((ch) => c(ch).enabled);
+  if (en.some((ch) => SOC_Q_ACTIVE[ch].includes(c(ch).state))) return "pending";
+  if (en.length && en.every((ch) => !c(ch).state || c(ch).state === "draft")) return "draft";
+  return "done";
+}
+/* 要貼到平台的文字：FB 與排程器的照片貼文一致（連結接在內文最後）；IG／Threads 用各自文案 */
+function socManualText(post, ch) {
+  const c = (post && post[ch]) || {};
+  return ch === "fb" ? [c.caption, c.link].map((x) => String(x || "").trim()).filter(Boolean).join("\n\n") : String(c.caption || "");
+}
+/* 可否標記；回傳空字串＝可以，否則為原因 */
+function socManualBlock(post, ch, now) {
+  const c = post && post[ch];
+  if (!c || !c.enabled) return "這個平台沒有啟用。";
+  if (post.queueState === "rejected") return "貼文已退回，請先重新送審。";
+  const st = c.state || "draft";
+  if (st === "published") return "這個平台已經發布。";
+  if (!SOC_MANUAL_FROM.includes(st)) return st === "scheduled" ? "已交給 Meta 排程，請先取消排程再標記，以免重複貼文。" : "排程器正在處理這個平台，請稍後再試。";
+  const at = Date.parse((post.lock && post.lock.at) || "");
+  if (post.lock && post.lock.by && isFinite(at) && now - at < SOC_MANUAL_LOCK_MS) return "排程器正在處理這則貼文，請 15 分鐘後再試。";
+  return "";
+}
+/* 貼文連結（選填）：只收 https，其餘視為沒填 */
+function socManualUrl(u) {
+  const s = String(u || "").trim();
+  return /^https:\/\/[^\s]+$/i.test(s) ? s : "";
+}
+/* 標記已手動發布的寫入內容（'fb.state' 這類欄位路徑） */
+function socManualPatch(post, ch, opt) {
+  const o = opt || {}, t = new Date(o.now || Date.now()).toISOString();
+  const after = Object.assign({}, post, { [ch]: Object.assign({}, post[ch], { state: "published" }) });
+  return {
+    [ch + ".state"]: "published", [ch + ".manual"]: true, [ch + ".publishedAt"]: t,
+    [ch + ".permalink"]: socManualUrl(o.url) || null, [ch + ".error"]: null,
+    "review.manualBy": o.by || "", "review.manualAt": t,
+    queueState: socQueueState(after), lock: { by: null, at: null }, updatedAt: t,
+  };
+}
+/* 取消手動標記：只對手動標記的平台有效，退回草稿 */
+function socManualUndoPatch(post, ch, now) {
+  const c = post && post[ch];
+  if (!c || !c.manual || c.state !== "published") return null;
+  const t = new Date(now || Date.now()).toISOString();
+  const after = Object.assign({}, post, { [ch]: Object.assign({}, c, { state: "draft" }) });
+  return { [ch + ".state"]: "draft", [ch + ".manual"]: false, [ch + ".publishedAt"]: null, [ch + ".permalink"]: null, queueState: socQueueState(after), updatedAt: t };
+}
+/* 下載檔名：<貼文代號>_<平台>_<序號>.<副檔名> */
+function socManualFileName(post, ch, i, url) {
+  const base = String((post && (post.id || post.title)) || "post").replace(/[^\w一-鿿-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60) || "post";
+  const m = /\.(png|jpe?g|webp|gif)(?:[?#]|$)/i.exec(String(url || ""));
+  return base + "_" + ch.toUpperCase() + "_" + String(i + 1).padStart(2, "0") + "." + (m ? m[1].toLowerCase().replace("jpeg", "jpg") : "jpg");
+}
+/* soc-manual:end */
+
+/* 下載圖卡：先抓成 blob 再存檔（跨網域的 <a download> 會被瀏覽器忽略）；抓不到就開新分頁讓使用者另存 */
+async function socDownloadImages(post, ch, urls) {
+  let saved = 0, opened = 0;
+  for (let i = 0; i < urls.length; i++) {
+    const tries = [urls[i]].concat(socImgMirrors(urls[i]));
+    let blob = null;
+    for (const u of tries) {
+      try { const r = await fetch(u, { mode: "cors" }); if (r.ok) { blob = await r.blob(); break; } } catch (e) { /* 換下一個來源 */ }
+    }
+    if (!blob) { window.open(urls[i], "_blank", "noopener"); opened++; continue; }
+    const href = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = href; a.download = socManualFileName(post, ch, i, urls[i]);
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 30000);
+    saved++;
+    await new Promise((ok) => setTimeout(ok, 350)); // 連續下載間隔，避免瀏覽器擋下
+  }
+  return { saved, opened };
+}
+const SOC_MANUAL_OPEN = {
+  fb: { label: "開啟 Meta Business Suite ↗", url: "https://business.facebook.com/latest/home" },
+  ig: { label: "開啟 Instagram ↗", url: "https://www.instagram.com/" },
+  th: { label: "開啟 Threads ↗", url: "https://www.threads.com/" },
+};
+/* 手動發布區塊（審核頁右欄）：每個啟用的平台一列——複製文案、下載圖卡、開平台、貼文連結（選填）、標記已手動發布 */
+function SocManualPublish({ p, busy, onCopy, onDownload, onMark, onUndo }) {
+  const [urls, setUrls] = useState({});
+  const chans = SOC_MANUAL_CH.filter((ch) => p && p[ch] && p[ch].enabled);
+  if (!chans.length || p.queueState === "rejected") return null;
+  const row = { borderTop: "1px solid var(--border)", paddingTop: 12, marginTop: 12 };
+  return (
+    <div>
+      <div style={{ fontWeight: 800, color: "var(--text-1)", fontFamily: "var(--font-display)", marginBottom: 6 }}>手動發布模式</div>
+      <div style={{ color: "var(--text-4)", fontSize: 11.5, lineHeight: 1.7 }}>
+        官方 API 無法使用時（Token 異常、App 受限）改用這裡：複製文案、下載圖卡，自行貼到平台後按「標記已手動發布」。標記後排程器不再處理該平台，貼文不會停在排程中或失敗。
+      </div>
+      {chans.map((ch) => {
+        const c = p[ch], st = c.state || "draft";
+        const imgs = socImagesFor(p, ch);
+        const text = socManualText(p, ch);
+        const block = socManualBlock(p, ch, Date.now());
+        const done = st === "published";
+        return (
+          <div key={ch} style={row}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
+              <span style={{ fontWeight: 800, color: "var(--text-2)", fontSize: 13.5 }}>{SOC_MANUAL_LABEL[ch]}</span>
+              <span style={{ fontSize: 11.5, color: done ? "var(--success)" : st === "failed" ? "var(--danger)" : "var(--text-4)" }}>
+                {done ? (c.manual ? "已發布（手動標記）" : "已發布") : (st === "processing" ? "處理中" : SOC_FB_META[st] ? SOC_FB_META[st].label : st)}・{text.length} 字・{imgs.length} 張圖
+              </span>
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <button className="ad-btn" disabled={busy || !text} onClick={() => onCopy(ch, text)}>複製文案</button>
+              <button className="ad-btn" disabled={busy || !imgs.length} onClick={() => onDownload(ch, imgs)}>下載圖卡{imgs.length > 1 ? `（${imgs.length} 張）` : ""}</button>
+              <a className="ad-btn ghost" href={SOC_MANUAL_OPEN[ch].url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>{SOC_MANUAL_OPEN[ch].label}</a>
+            </div>
+            {done ? (
+              <div style={{ marginTop: 8, fontSize: 12.5, display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+                {socManualUrl(c.permalink) ? <a href={socManualUrl(c.permalink)} target="_blank" rel="noopener noreferrer" style={{ color: "var(--brand)" }}>查看貼文 ↗</a> : null}
+                {c.manual ? <button className="ad-btn ghost" style={{ padding: "4px 10px", fontSize: 12 }} disabled={busy} onClick={() => onUndo(ch)}>取消手動標記</button> : null}
+              </div>
+            ) : (
+              <div style={{ marginTop: 8, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                <input className="ad-in" style={{ flex: "1 1 200px", minWidth: 0 }} value={urls[ch] || ""} onChange={(e) => setUrls((u) => ({ ...u, [ch]: e.target.value }))} placeholder="貼文連結（選填，https://…）" />
+                <button className="ad-btn primary" disabled={busy || !!block} onClick={() => onMark(ch, urls[ch] || "")}>✓ 標記已手動發布</button>
+              </div>
+            )}
+            {!done && block ? <div style={{ marginTop: 6, fontSize: 11.5, color: "var(--illumination)" }}>{block}</div> : null}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function SocialPanel() {
   const [list, setList] = useState(null);
   const [meta, setMeta] = useState(null);
@@ -2323,6 +2471,7 @@ function SocialPanel() {
       fb: Object.assign({ enabled: true, caption: "", link: "", state: "draft", attempts: 0 }, r.fb || {}),
       ig: r.ig || null, th: r.th || null, // 內容中控台建立的 IG／Threads 頻道，核准與撤回時一併處理
       pc: r.pc || null, // Podcast 單集（Drive 送審包或中控台建立），核准與撤回時一併處理
+      imageUrls: Array.isArray(r.imageUrls) ? r.imageUrls : null, // 手動發布下載圖卡時與排程器取圖順序一致
     });
     setWhen(isoToLocalInput(r.scheduledAt));
     setErr(""); setToast("");
@@ -2462,6 +2611,61 @@ function SocialPanel() {
     setBusy(true);
     try { await db.collection(SOC_COLL).doc(sel.id).delete(); setSel(null); await load(); }
     catch (ex) { setErr("刪除失敗：" + errText(ex)); }
+    setBusy(false);
+  };
+
+  /* --- 手動發布模式 --- */
+  const manualCopy = async (ch, text) => {
+    try { await navigator.clipboard.writeText(text); flash(SOC_MANUAL_LABEL[ch] + " 文案已複製 ✓"); }
+    catch (ex) { window.prompt("複製這段文案：", text); }
+  };
+  const manualDownload = async (ch, urls) => {
+    setBusy(true); setErr("");
+    try {
+      const r = await socDownloadImages(sel, ch, urls);
+      flash(`${SOC_MANUAL_LABEL[ch]} 圖卡：已下載 ${r.saved} 張` + (r.opened ? `，${r.opened} 張改開新分頁（請另存圖片）` : " ✓"));
+    } catch (ex) { setErr("下載失敗：" + errText(ex)); }
+    setBusy(false);
+  };
+  /* 標記已手動發布：transaction 內重讀最新狀態再檢查，排程器正在處理就不寫 */
+  const manualMark = async (ch, url) => {
+    if (String(url || "").trim() && !socManualUrl(url)) { setErr("貼文連結需為 https:// 開頭的完整網址，或留空。"); return; }
+    if (!window.confirm(`確認已自行把這則貼文發到 ${SOC_MANUAL_LABEL[ch]}？標記後排程器不會再發這個平台。`)) return;
+    setBusy(true); setErr("");
+    const ref = db.collection(SOC_COLL).doc(sel.id);
+    try {
+      const res = await db.runTransaction(async (tx) => {
+        const d = Object.assign({ id: sel.id }, (await tx.get(ref)).data() || {});
+        const why = socManualBlock(d, ch, Date.now());
+        if (why) return { why };
+        const upd = socManualPatch(d, ch, { url, by: who });
+        tx.update(ref, upd);
+        return { upd };
+      });
+      if (res.why) setErr("無法標記：" + res.why);
+      else {
+        setSel((s) => ({ ...s, queueState: res.upd.queueState, [ch]: { ...s[ch], state: "published", manual: true, permalink: res.upd[ch + ".permalink"], publishedAt: res.upd[ch + ".publishedAt"], error: null } }));
+        flash(SOC_MANUAL_LABEL[ch] + " 已標記為手動發布 ✓");
+      }
+      await load();
+    } catch (ex) { setErr("標記失敗：" + errText(ex)); }
+    setBusy(false);
+  };
+  const manualUndo = async (ch) => {
+    if (!window.confirm(`取消 ${SOC_MANUAL_LABEL[ch]} 的手動標記？該平台會回到待審核。`)) return;
+    setBusy(true); setErr("");
+    const ref = db.collection(SOC_COLL).doc(sel.id);
+    try {
+      const upd = await db.runTransaction(async (tx) => {
+        const d = Object.assign({ id: sel.id }, (await tx.get(ref)).data() || {});
+        const u = socManualUndoPatch(d, ch, Date.now());
+        if (u) tx.update(ref, u);
+        return u;
+      });
+      if (!upd) setErr("這個平台不是手動標記的發布，無法取消。");
+      else { setSel((s) => ({ ...s, queueState: upd.queueState, [ch]: { ...s[ch], state: "draft", manual: false, permalink: null, publishedAt: null } })); flash("已取消手動標記"); }
+      await load();
+    } catch (ex) { setErr("取消失敗：" + errText(ex)); }
     setBusy(false);
   };
 
@@ -2651,6 +2855,12 @@ function SocialPanel() {
               <div style={{ color: "var(--text-4)", fontSize: 11.5, marginTop: 10, lineHeight: 1.7 }}>
                 {SOC_NATIVE_MIN_MIN} 分鐘以後、29 天以內的時間會交給 Meta 原生排程，準時到分鐘；更近的時間由排程器下一輪直接發出（每 2 分鐘一輪）。超過 29 天者會先保留，進入範圍後再交給 Meta。
               </div>
+            </div>
+          ) : null}
+
+          {isOwnerUser && !sel.__new && sel.queueState !== "rejected" && SOC_MANUAL_CH.some((ch) => sel[ch] && sel[ch].enabled) ? (
+            <div style={box}>
+              <SocManualPublish p={sel} busy={busy} onCopy={manualCopy} onDownload={manualDownload} onMark={manualMark} onUndo={manualUndo} />
             </div>
           ) : null}
 
