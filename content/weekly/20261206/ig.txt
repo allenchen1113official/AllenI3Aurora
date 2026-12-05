@@ -1,0 +1,36 @@
+艾倫極光週報 第 2 週｜4,500 輛召回、17 個管制中心出狀況：系統出包教我的 3 件事
+2026/12/06（週日）｜本週主題：智慧交通｜精選自 11/29（日）–12/4（五） 艾倫極光日報
+
+4,500 輛召回、17 個管制中心出狀況——這週的智慧交通新聞，都在講「系統做大之後怎麼出包」。
+
+📌 本週 3 則
+✔️ Waymo 11 次誤入封閉高速公路車道，召回近 4,500 輛
+✔️ FAA 全國停飛：承包商指出是路由器不相容
+✔️ 日本擬修法，L4 自駕系統開發商也要負召回責任
+
+💡 艾倫啟發
+✔️ 升級比新建更容易出事
+→ 先寫退回方案，再動手
+✔️ 規模變大，責任跟著變大
+→ 誰查、誰修、誰說明，先講好
+
+✅ 本週行動
+花 30 分鐘寫一頁「出事怎麼辦」：
+徵兆／怎麼退回／打給誰
+📅 12/7（一）晚上前完成
+
+家裡的網路、手機備份也適用。
+先收藏，週一照著做；
+也分享給那位負責維護系統的朋友。
+
+📰 新聞來源
+1. Waymo 召回近 4,500 輛無人計程車：11 次誤入封閉高速公路車道（Law Commentary）
+🔗 https://www.lawcommentary.com/articles/waymo-recall-4500-robotaxis-freeway-safety
+2. 美國 FAA 全國停飛原因曝光：22 個航路管制中心有 17 個受波及（Local 3 News）
+🔗 https://www.local3news.com/regional-national/cause-of-faa-systems-failure-that-grounded-flights-nationwide-identified-contractor-says/article_194bc6e5-67cd-57e0-9cf9-ee66f381e067.html
+3. 日本擬修法：L4 自駕系統開發商也要負召回責任（新浪自動駕駛熱點小時報）
+🔗 https://k.sina.com.cn/article_7857201856_1d45362c001908wgnu.html
+
+艾倫極光週報 ALLEN I³ AURORA
+
+#艾倫極光週報 #智慧交通 #自駕車 #Waymo #ITS #系統升級 #風險管理 #專案管理 #艾倫報報 #AllenI3Aurora

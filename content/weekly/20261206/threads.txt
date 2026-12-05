@@ -1,0 +1,13 @@
+艾倫極光週報 第 2 週 2026/12/06｜智慧交通
+
+這週最有感的一則：美國 FAA 全國停飛，承包商說原因是兩種路由器不相容。不是被駭，是升級時出包。
+我做系統這麼久，最怕的也是「切換那一天」。
+所以我給自己一個功課：12/7（一）晚上前，花 30 分鐘替一個最不能停的系統寫好退回方案，寫清楚出事打給誰。
+你手上有哪個系統是能跑就不敢動的？
+
+🔗 https://www.lawcommentary.com/articles/waymo-recall-4500-robotaxis-freeway-safety
+🔗 來源：Local 3 News
+🔗 https://k.sina.com.cn/article_7857201856_1d45362c001908wgnu.html
+
+艾倫極光週報 ALLEN I³ AURORA
+#艾倫極光週報
