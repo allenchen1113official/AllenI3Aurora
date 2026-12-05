@@ -1,0 +1,8 @@
+Andrew Ng 給 Agent 工程師的 5 個建議：不看程式碼，信任從哪來？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/05
+🎧 節目來源：AI懶人報〈EP502 – Andrew Ng：AI 寫的程式碼我不看…〉
+
+Andrew Ng 說他幾乎不再手寫程式，連 AI 寫的程式碼也不逐段看。聽起來很危險？他的做法是把信任交給寫死在程式裡的沙盒、測試和防護網，權限不靠 prompt 拜託模型。程式碼少、出錯代價高的才派人看。最有感的是他提醒：聊天機器人是設計來幫你把事做完，不是幫你學會。你現在用 AI 的方式，是在省時間，還是在省掉自己學的機會？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261205#pn-ailanren-20261205
+#Podcast重點筆記
