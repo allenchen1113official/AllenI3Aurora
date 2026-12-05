@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T22:17:01+00:00",
+ "updatedAt": "2026-12-05T06:16:07+00:00",
  "items": [
   {
    "id": "caijing-20261205",
@@ -52,6 +52,60 @@
    "cards": {
     "fb": "assets/podnotes/caijing-20261205_FB.png",
     "ig": "assets/podnotes/caijing-20261205_IG.png"
+   },
+   "added": "20261205"
+  },
+  {
+   "id": "ailanren-20261205",
+   "code": "ailanren",
+   "show": "AI懶人報",
+   "title": "EP502 – Andrew Ng：AI 寫的程式碼我不看了，信任靠沙盒和測試｜史丹佛 AI Agent 課重點",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/4f9abc6e-ad8a-4c85-95fb-ed995b974fe7",
+   "published": "2026-12-05",
+   "date": "2026.12.05",
+   "duration": "15 分",
+   "category": "科技",
+   "headline": "Andrew Ng 給 Agent 工程師的 5 個建議：不看程式碼，信任從哪來？",
+   "language": "zh",
+   "summary": [
+    "做 agent 的方法要跟著專案階段換：早期快速做、用眼睛看，後期靠黃金測試集和回歸測試慢慢推。",
+    "不要先猜 agent 會壞在哪，先給簡單工具與 bash shell、放進沙盒跑，讓實際的失敗告訴你該修什麼。",
+    "先挑人做得到的任務，把人的每一步當標準答案，就能找出 agent 在哪一步走歪。",
+    "不逐段讀程式碼時，信任來自寫死在程式裡的沙盒、測試和防護網；程式碼少、代價高的才派人看。",
+    "懂取捨才指揮得動 AI；判斷題 AI 進步慢，聊天機器人幫你做完不等於幫你學會。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "上線與卡關的差別",
+      "note": "差別在團隊能否有紀律地做錯誤分析，並用 eval（固定測試題、每次改完打分數）推動開發。"
+     },
+     {
+      "cue": "跟著階段換做法",
+      "note": "早期快速做、用眼睛看；要上線就把看過的錯誤變成黃金測試集，再用 CI 回歸測試確保不退步。"
+     },
+     {
+      "cue": "不要先猜會壞哪",
+      "note": "先給簡單工具和 bash shell，放進沙盒跑，讓實際的失敗決定該花時間修哪一塊。"
+     },
+     {
+      "cue": "挑人做得到的任務",
+      "note": "把人做事的每一步寫下來當標準答案，agent 出錯時找出在哪一步和人分岔。"
+     },
+     {
+      "cue": "不看程式碼的信任",
+      "note": "信任來自測試、guardrail 和沙盒；權限寫進工具程式碼，不靠 prompt 拜託模型。程式碼少、代價高的才派人看。"
+     },
+     {
+      "cue": "判斷力留給人",
+      "note": "可驗證的任務 AI 進步快，判斷題進步慢；懂取捨才指揮得動 AI，學習也不能全交給聊天機器人。"
+     }
+    ],
+    "summary": "做 agent 靠階段化的測試與錯誤分析，信任靠防護網，判斷力要自己練。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/ailanren-20261205_FB.png",
+    "ig": "assets/podnotes/ailanren-20261205_IG.png"
    },
    "added": "20261205"
   },
