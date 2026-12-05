@@ -22,6 +22,26 @@
       }
     },
     {
+      "id": "cs_noon_20261205",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tw-whale-weekly_20261205",
       "topic": "tw-whale-weekly",
       "queueState": "draft",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261205",
+      "topic": "noon",
+      "date": "20261205",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-05T11:51:00+08:00",
+      "title": "給科技人的 5 大午間訊號：Nvidia 延後財報、OpenAI 營收疑慮，科技股為什麼一起下殺？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-caijing-20261205_20261205",
       "topic": "pn-caijing-20261205",
       "date": "20261205",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T01:13:58.679Z"
+  "generatedAt": "2026-12-05T03:58:45.974Z"
 }
