@@ -138,8 +138,9 @@ if (cur.date && cur.date !== targetDisp) {
       readMinutes: 3,
       items: 4,
       summary: prevSummary,
-      // 連結優先前一日的 Drive 原文（source），否則連該日站內日報頁。
-      link: cur.source || SITE_URL + "daily.html",
+      // 連結一律連站內日報頁 daily.html?d=（與週報／月報同版面）；Drive 原文留在 source。
+      link: SITE_URL + "daily.html?d=" + prevNo.slice(6),
+      source: cur.source || "",
     });
     writeFileSync(DA, JSON.stringify(list, null, 2) + "\n");
     console.log(`已將前一日艾倫極光日報（${cur.date}）移入 data/daily-archive.json：${prevNo}`);

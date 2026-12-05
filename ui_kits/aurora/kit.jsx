@@ -116,7 +116,7 @@ window.useHeatmapArchive = function (enabled) {
 /* ---------- 歷期台股盤前速報（歷期彙整用） ----------
    同源 data/prebrief-archive.json（今日關注動態的盤前速報每更新一日，前一日即
    移入此彙整）。於「歷期彙整」按需載入，併入 window.KIT.issues（依 no 去重），
-   以 kind「盤前速報」呈現；卡片點擊開啟該日完整速報（it.link），不走 ?issue=。 */
+   以 kind「盤前速報」呈現；卡片點擊開啟站內 prebrief.html?d=<YYYYMMDD>（it.link，與週報／月報同版面），不走 ?issue=。 */
 window.__prebriefArchive = null;
 window.__prebriefArchivePromise = null;
 window.loadPrebriefArchive = function () {
@@ -150,7 +150,7 @@ window.usePrebriefArchive = function (enabled) {
 /* ---------- 歷期艾倫極光日報（歷期彙整用） ----------
    同源 data/daily-archive.json（今日關注動態的艾倫極光日報每更新一日，前一日即
    移入此彙整）。於「歷期彙整」按需載入，併入 window.KIT.issues（依 no 去重），
-   以 kind「日報」呈現；卡片點擊開啟該日日報原文（it.link），不走 ?issue=。 */
+   以 kind「日報」呈現；卡片點擊開啟站內 daily.html?d=<YYYYMMDD>（it.link，與週報／月報同版面），不走 ?issue=。 */
 window.__dailyArchive = null;
 window.__dailyArchivePromise = null;
 window.loadDailyArchive = function () {

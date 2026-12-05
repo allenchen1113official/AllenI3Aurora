@@ -2,7 +2,7 @@
 // 執行：node --test scripts/update-daily.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseDailyMd, parseDaily, parseDailyMarkdown, pickDailySource, buildDailyJson, archiveEntry, upsertArchive, tagForTitle } from "./update-daily.mjs";
+import { parseDailyMd, parseDaily, parseDailyMarkdown, pickDailySource, buildDailyJson, archiveEntry, upsertArchive, tagForTitle, migrateArchive, missingDays, writeDayFile, pageLink } from "./update-daily.mjs";
 
 const MD = `# 艾倫極光日報 ALLEN I³ AURORA
 
@@ -85,7 +85,7 @@ test("歷期彙整：當日即寫入、同日重跑覆寫不重複、日期新�
   const daily = buildDailyJson(parseDailyMd(MD), "20261202", { source: "doc-link", updatedAt: "x" });
   assert.equal(daily.date, "2026.12.02"); assert.equal(daily.dateLabel, "2026/12/02（三）");
   const e = archiveEntry(daily);
-  assert.equal(e.no, "daily-20261202"); assert.equal(e.kind, "日報"); assert.equal(e.link, "doc-link"); assert.equal(e.items, 2);
+  assert.equal(e.no, "daily-20261202"); assert.equal(e.kind, "日報"); assert.equal(e.link, "https://allenchen1113official.github.io/AllenI3Aurora/daily.html?d=20261202"); assert.equal(e.source, "doc-link"); assert.equal(e.items, 2);
   assert.equal(e.subtitle, "義大利完成台維斯盃四連霸");
   const old = [{ no: "daily-20261201", kind: "日報", date: "2026.12.01" }, { no: "daily-20261130", kind: "日報", date: "2026.11.30" }];
   const a = upsertArchive(old, e);
@@ -99,4 +99,21 @@ test("歷期彙整：當日即寫入、同日重跑覆寫不重複、日期新�
 
 test("主題標籤對應", () => {
   assert.deepEqual(["智慧農業", "智慧家庭 / IoT", "無人機系統", "冰島旅行", "攝影", "薩克斯風", "網球"].map(tagForTitle), ["農業", "家庭", "無人機", "冰島", "攝影", "薩克斯風", "網球"]);
+});
+
+test("歷期卡片改連站內 daily.html?d=、每日完整內容檔與待補日期", async () => {
+  const m = migrateArchive([{ no: "daily-20261201", link: "https://docs.google.com/document/d/x/edit" }, { no: "42", link: "k" }]);
+  assert.equal(m.changed, true);
+  assert.deepEqual(m.list[0], { no: "daily-20261201", link: pageLink("20261201"), source: "https://docs.google.com/document/d/x/edit" });
+  assert.deepEqual(m.list[1], { no: "42", link: "k" });
+  assert.equal(migrateArchive(m.list).changed, false);
+  const arch = ["20261203", "20261202", "20260701", "20261204"].map((y) => ({ no: "daily-" + y }));
+  assert.deepEqual(missingDays(arch, ["20261202"], "20261204"), ["20261203"]); // 當日由主流程寫，不算待補
+  const { mkdtempSync, readFileSync } = await import("node:fs"); const { tmpdir } = await import("node:os");
+  const dir = mkdtempSync(tmpdir() + "/daily-");
+  const daily = buildDailyJson(parseDailyMd(MD), "20261202", { source: "doc-link", updatedAt: "a" });
+  assert.equal(writeDayFile(daily, dir), true);
+  assert.equal(JSON.parse(readFileSync(dir + "/20261202.json", "utf8")).sections.length, daily.sections.length);
+  assert.equal(writeDayFile(Object.assign({}, daily, { updatedAt: "b" }), dir), false); // 只有時間戳不同不重寫
+  assert.equal(writeDayFile({ date: "2026.12.02", sections: [] }, dir), false);
 });

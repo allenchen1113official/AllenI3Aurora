@@ -1,5 +1,18 @@
 [
   {
+    "no": "prebrief-20261204",
+    "kind": "盤前速報",
+    "date": "2026.12.04",
+    "tone": "insight",
+    "title": "台股盤前速報｜2026.12.04",
+    "desc": "台股量縮強彈，站回 42K…",
+    "cover": "https://drive.google.com/thumbnail?id=1xe--YG2fWjJ-q5iJtdS08tCoPC5C5332&sz=w1600",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261204",
+    "source": "https://drive.google.com/file/d/1BQx2OSmvCa3O2723zm0lVB3DSiY55G_e/view?usp=drivesdk",
+    "summary": "台股量縮強彈，站回 42K。，加權指數收 42,043.09 點，上漲 791.08 點、漲幅 1.92%，成交金額 7,592.34 億元，較前一日量縮逾 23%；櫃買指數收 324.92 點、大漲 4.50%，強度是加權的 2.3 倍。，近月台…",
+    "items": 6
+  },
+  {
     "no": "prebrief-20261203",
     "kind": "盤前速報",
     "date": "2026.12.03",
@@ -7,9 +20,10 @@
     "title": "台股盤前速報｜2026.12.03",
     "desc": "台積電獨撐，大盤漲千點後翻黑…",
     "cover": "https://drive.google.com/thumbnail?id=1Bhp1Z60w1L0wpwu8MBOr4oOXtm6w_Ktc&sz=w1600",
-    "link": "https://drive.google.com/file/d/1CVuRGQl9b1Rt95j7BwlKXNhu7D5pDAVh/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261203",
     "summary": "台積電獨撐，大盤漲千點後翻黑。上一交易日（12/02 週三）加權指數收 41,252.01 點、下跌 288.03 點（−0.69%），盤中高低震盪達 1,771 點，櫃買指數收 310.92 點、跌幅 2.06%，中小型股承壓遠重於權值股。三大法…",
-    "items": 1
+    "items": 1,
+    "source": "https://drive.google.com/file/d/1CVuRGQl9b1Rt95j7BwlKXNhu7D5pDAVh/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261202",
@@ -19,9 +33,10 @@
     "title": "台股盤前速報｜2026.12.02",
     "desc": "夜盤與費半都指向跳空開高…",
     "cover": "https://drive.google.com/thumbnail?id=1M4fIZ3M7DHo2uEnXOYrv4HyAZcTp74yC&sz=w1600",
-    "link": "https://drive.google.com/file/d/1XNnMsp-ag-2mcvfGZPmBhSWGLA5ylXEO/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261202",
     "summary": "夜盤與費半都指向跳空開高，但上影線仍在。台指期夜盤收 42,279 點、＋1.79%，費城半導體單日 ＋4.71%，台積電 ADR ＋3.54%，三者一致指向今日開高；但上一交易日（12/01 週二）盤中最高 42,291 點、終場只收 41,54…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1XNnMsp-ag-2mcvfGZPmBhSWGLA5ylXEO/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261201",
@@ -31,9 +46,10 @@
     "title": "台股盤前速報｜2026.12.01",
     "desc": "選後台股狂飆 1,811 點…",
     "cover": "https://drive.google.com/thumbnail?id=17OsQadwlrvpSjDymxbOcy_vzeIvZHn89&sz=w1600",
-    "link": "https://drive.google.com/file/d/1RLXXfWTxM5VwVtcQl19_nG7toGFOuVOf/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261201",
     "summary": "選後台股狂飆 1,811 點，夜盤卻倒跌。，一句話開盤觀點：九合一選後政治不確定性解除，台股上一交易日飆漲 1,811 點收復 4 萬 1，但同時段美股僅微漲、台指期夜盤倒跌 120 點，今日要分辨這是空單回補的一日行情還是 11 月殺盤已經見底。",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1RLXXfWTxM5VwVtcQl19_nG7toGFOuVOf/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261130",
@@ -43,9 +59,10 @@
     "title": "台股盤前速報｜2026.11.30",
     "desc": "美股大漲、台股夜盤卻收跌…",
     "cover": "https://drive.google.com/thumbnail?id=1vhMIsUl5YiaQkvdOFBfcCEl5lYyfaM4P&sz=w1600",
-    "link": "https://drive.google.com/file/d/1GtZuvdZCDXz6Ro-guM7uukuo0jUBJFUk/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261130",
     "summary": "美股大漲、台股夜盤卻收跌。，一句話開盤觀點：美股在感恩節後的半日交易全面收紅、費半單日彈 4.69%、台積電 ADR ＋3.21%，但台股上一交易日的夜盤因選前觀望反而收跌 197 點，今日就看指數往補漲收斂，還是被歷史新高的外資空單壓著走。，台股…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1GtZuvdZCDXz6Ro-guM7uukuo0jUBJFUk/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261127",
@@ -55,9 +72,10 @@
     "title": "台股盤前速報｜2026.11.27",
     "desc": "台股彈 956 點收復 39K…",
     "cover": "https://drive.google.com/thumbnail?id=1Can4dNmNijb3d3d0BW6Dcz0D5U6LWIbV&sz=w1600",
-    "link": "https://drive.google.com/file/d/1Ot2sOqsbb5j8iPapDSEpBoxtBNGzAQ-g/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261127",
     "summary": "台股彈 956 點收復 39K，但今日沒有美股收盤可參考。，上一交易日 11/26（週四）加權指數收 39,151.81 點，上漲 956.38 點、漲幅 2.50%，成交值 8,174.67 億元，櫃買指數收 289.84 點、大漲 5.03%，…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1Ot2sOqsbb5j8iPapDSEpBoxtBNGzAQ-g/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261126",
@@ -67,9 +85,10 @@
     "title": "台股盤前速報｜2026.11.26",
     "desc": "台股崩千九失守年線，美股 V 轉…",
     "cover": "https://drive.google.com/thumbnail?id=1jPztGmUf4cy7nXIeHsOr9chjosYDdBje&sz=w1600",
-    "link": "https://drive.google.com/file/d/1LbTmMOmXxTNT-npO3i2rr4MptKxH4w1-/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261126",
     "summary": "台股崩千九失守年線，美股 V 轉。，上一交易日加權指數收 38,195.43 點、下跌 1,926.92 點（−4.80%），摜破年線，成交 1 兆 1,882 億元，櫃買指數收 275.97 點（−5.89%）。，近月台指期日盤收 38,062 …",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1LbTmMOmXxTNT-npO3i2rr4MptKxH4w1-/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261125",
@@ -79,9 +98,10 @@
     "title": "台股盤前速報｜2026.11.25",
     "desc": "史上最大漲點，卻是今年最低量…",
     "cover": "https://drive.google.com/thumbnail?id=1Z8S5hSj-or4WasP5q3UQoBihmDJCSFzt&sz=w1600",
-    "link": "https://drive.google.com/file/d/1gysQzqUCQ85RXM0pfZzOypnMg7Wc-a5r/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261125",
     "summary": "史上最大漲點，卻是今年最低量。，上一交易日（11/24 週二）加權指數收 40,122.35 點、上漲 3,310.46 點（＋8.99%），寫下台股史上最大單日漲點，櫃買指數同步收 293.23 點、上漲 8.24%。，但這個漲幅是在成交值 4,…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1gysQzqUCQ85RXM0pfZzOypnMg7Wc-a5r/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261124",
@@ -91,9 +111,10 @@
     "title": "台股盤前速報｜2026.11.24",
     "desc": "黃仁勳回鍋輝達，費半單日飆 14.0…",
     "cover": "https://drive.google.com/thumbnail?id=1xL-hYuCBtzsktBuE-vBXTVbPQelvY5vH&sz=w1600",
-    "link": "https://drive.google.com/file/d/1lyU-RvjkeNHKOFQQj0GVYoHDP51mkaAr/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261124",
     "summary": "黃仁勳回鍋輝達，費半單日飆 14.03%。，今日最大分歧在於台股現貨能否消化這道逾 3,000 點的向上跳空，以及連 6 賣的外資是否由賣轉買。，上一交易日加權指數收 36,811.89 點、漲 778.60 點（+2.16%），成交 1.08 兆…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1lyU-RvjkeNHKOFQQj0GVYoHDP51mkaAr/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261123",
@@ -103,9 +124,10 @@
     "title": "台股盤前速報｜2026.11.23",
     "desc": "台股先崩，美股後補跌…",
     "cover": "https://drive.google.com/thumbnail?id=1fEbMSXIJps3fzpnGtnCvNQXGqVxKJqeJ&sz=w1600",
-    "link": "https://drive.google.com/file/d/1mDpx4CCqU5fInrphq7hC1UL9xTK5B1hj/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261123",
     "summary": "台股先崩，美股後補跌。，上一交易日（11/20 週五）加權指數收 36,033.29 點，重挫 2,393.60 點、跌幅 6.23%，是史上第三大單日跌點，櫃買指數同步收 263.31 點、跌 7.72%。，關鍵在時間差：台股 11/20 收盤之…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1mDpx4CCqU5fInrphq7hC1UL9xTK5B1hj/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261120",
@@ -115,9 +137,10 @@
     "title": "台股盤前速報｜2026.11.20",
     "desc": "台股開盤前重點速報",
     "cover": "/AllenI3Aurora/assets/prebrief/prebrief-card.png",
-    "link": "https://drive.google.com/drive/folders/1iZBp44qyPju8zsCU7kEjHrSeTKIRFk5H",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261120",
     "summary": "台股失守年線，限空令今上路。，今日最該注意的分歧是：金管會「限空令 2.0」自今日上路能否止血，還是台指期夜盤 −500 點才是真實方向。，上一交易日（11/19，週四）加權指數收 38,426.89 點、重挫 1,768.02 點、−4.40%，…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/drive/folders/1iZBp44qyPju8zsCU7kEjHrSeTKIRFk5H"
   },
   {
     "no": "prebrief-20261119",
@@ -127,9 +150,10 @@
     "title": "台股盤前速報｜2026.11.19",
     "desc": "夜盤失守 4 萬，現貨守住年線…",
     "cover": "https://drive.google.com/thumbnail?id=17uAhIhfLWCdOprDrEC7jJcUW4g6ynAAu&sz=w1600",
-    "link": "https://drive.google.com/file/d/1LRT0gcWYfeGCaPc106QEYHyMbgXlkhxS/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261119",
     "summary": "夜盤失守 4 萬，現貨守住年線。，一句話開盤觀點：台股盤中振盪 1,677 點後靠權值股守住 4 萬點與年線，台指期夜盤卻已失守 4 萬，今日分歧在於現貨補跌或夜盤回補。，上一交易日加權指數收 40,194.91 點、上漲 102.80 點（＋0.…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1LRT0gcWYfeGCaPc106QEYHyMbgXlkhxS/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261118",
@@ -139,9 +163,10 @@
     "title": "台股盤前速報｜2026.11.18",
     "desc": "輝達財報利多，夜盤沒跟上…",
     "cover": "https://drive.google.com/thumbnail?id=1-e27HN4USQFB81IY5tta5VRJvsLT3hxQ&sz=w1600",
-    "link": "https://drive.google.com/file/d/1VKw5l-IFiiGIWDjsXs52pkY2vZTOVu2j/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261118",
     "summary": "輝達財報利多，夜盤沒跟上。，輝達 FY2027 Q3 財報優於預期，但發布時點在台指期夜盤 05:00 收盤之後，這個時間差是今日開盤最大的分歧來源，而今日同時是 11 月台指期結算日。，上一交易日 2026/11/17（週二）加權指數收 40,0…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1VKw5l-IFiiGIWDjsXs52pkY2vZTOVu2j/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261117",
@@ -151,9 +176,10 @@
     "title": "台股盤前速報｜2026.11.17",
     "desc": "台股崩 6.03%，史上第二大跌點…",
     "cover": "https://drive.google.com/thumbnail?id=1Gd1FtsRS5_a0ALpz3eEPlSVPRXQiOBLU&sz=w1600",
-    "link": "https://drive.google.com/file/d/1WwZQejBZTbWuaLuhYlhbkxJ_eq1JMN7B/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261117",
     "summary": "台股崩 6.03%，史上第二大跌點。黃仁勳辭任與 Vera Rubin 遞延的雙重利空，讓 AI 供應鏈在上一交易日全面失守，而美股是在台股收盤之後才跟著補跌，今日分歧就在於台股究竟已經提前反映完畢，還是夜盤那 ＋0.38% 只是跌深反彈。，上一交…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1WwZQejBZTbWuaLuhYlhbkxJ_eq1JMN7B/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261116",
@@ -163,9 +189,10 @@
     "title": "台股盤前速報｜2026.11.16",
     "desc": "外資回頭買超但期貨空單同步加碼…",
     "cover": "https://drive.google.com/thumbnail?id=1SzGGawfq_HkbzpsID8gYJxk9CV3TkZjC&sz=w1600",
-    "link": "https://drive.google.com/file/d/1UCqpSwwqDl7UBAEy3FLMktcZkOzhLvMn/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261116",
     "summary": "外資回頭買超但期貨空單同步加碼。，外資現貨買超 288 億、台股一天收復 11/12 的跌點，但同一天外資台指期淨空單反而加碼到 10.09 萬口，今日分歧在於這是資金回流的起點還是反彈結束前的最後一根長紅。，上一交易日（11/13 週五）加權指數…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1UCqpSwwqDl7UBAEy3FLMktcZkOzhLvMn/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261113",
@@ -175,9 +202,10 @@
     "title": "台股盤前速報｜2026.11.13",
     "desc": "台股先跌，美股卻沒跟上…",
     "cover": "https://drive.google.com/thumbnail?id=1_66QCYJDq4lRHbjMbIEPErKMnLh7F4iF&sz=w1600",
-    "link": "https://drive.google.com/file/d/1-qf7MKA8-cYeIt_bnclL8PEIt3akfc8G/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261113",
     "summary": "台股先跌，美股卻沒跟上。，台股在美股開盤前已自行重挫 2.63%、失守 44,000 點，但黃仁勳辭任輝達執行長的衝擊只讓美股四大指數小跌 0.3～0.4%、費半僅跌 0.54%，今日分歧在於這是「已先行反映完畢的超跌」，還是「AI 領導真空下的第…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1-qf7MKA8-cYeIt_bnclL8PEIt3akfc8G/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261112",
@@ -187,9 +215,10 @@
     "title": "台股盤前速報｜2026.11.12",
     "desc": "指數大漲量卻縮，外資期貨仍壓空…",
     "cover": "https://drive.google.com/thumbnail?id=1UdrpYI19YVed_aLFRPDPoA95R6UxfkKB&sz=w1600",
-    "link": "https://drive.google.com/file/d/1-C9jVFpWbcZV3s4-IVr3L5dh3RWaASxf/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261112",
     "summary": "指數大漲量卻縮，外資期貨仍壓空。，今日分歧在於夜盤已先補到 44,606 的那 515 點，現貨要不要認。，上一交易日（11/11 週三）加權指數收 44,257.15 點、大漲 1,545.23 點（+3.62%），為史上第 6 大收盤漲點，櫃買…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1-C9jVFpWbcZV3s4-IVr3L5dh3RWaASxf/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261111",
@@ -199,9 +228,10 @@
     "title": "台股盤前速報｜2026.11.11",
     "desc": "台股補漲千點，夜盤先行回吐…",
     "cover": "https://drive.google.com/thumbnail?id=1HtOOPJ_NppM9n6A8HS0aR2UnoL4esrsY&sz=w1600",
-    "link": "https://drive.google.com/file/d/1iljlYKnlzrCuxsb69eaHtuUWXYsceZ3M/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261111",
     "summary": "台股補漲千點，夜盤先行回吐。，上一交易日（11/10）加權指數收 42,711.92 點、上漲 1,050.22 點（＋2.52%），成交金額 1 兆 333.9 億元，櫃買指數收 332.97 點（＋3.42%）。，11 月台指期日盤收 42,6…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1iljlYKnlzrCuxsb69eaHtuUWXYsceZ3M/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261110",
@@ -211,9 +241,10 @@
     "title": "台股盤前速報｜2026.11.10",
     "desc": "夜盤站回四萬二，外資空單創新高…",
     "cover": "https://drive.google.com/thumbnail?id=12NJqKcwfCvBOZO0h6awLtPxUlifK1c--&sz=w1600",
-    "link": "https://drive.google.com/file/d/19elkhLRGRIVnJLZll40B8-TtdFhqTIdu/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261110",
     "summary": "夜盤站回四萬二，外資空單創新高。，今日的分歧在於國安基金與限空令撐出的這根反彈棒，是內資順勢接棒的起點，還是外資把夜盤開高當成再一次調節的出口。，上一交易日（11/09，週一）加權指數收 41,661.70 點，上漲 1,960.06 點、漲幅 4…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/19elkhLRGRIVnJLZll40B8-TtdFhqTIdu/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261109",
@@ -223,9 +254,10 @@
     "title": "台股盤前速報｜2026.11.09",
     "desc": "國安基金今日進場，夜盤已站回 4 萬…",
     "cover": "https://drive.google.com/thumbnail?id=1Y9Aa8bV7xmdb1eJ9eLcvs7Xyu2qw6_KZ&sz=w1600",
-    "link": "https://drive.google.com/file/d/1k8ml-c4E_8CZ44v9KOi1sxL9SoiqAPjq/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261109",
     "summary": "國安基金今日進場，夜盤已站回 4 萬。，上一交易日（11/6 週五）加權指數收 39,701.64 點、重挫 1,873.08 點（−4.51%），盤中最大跌點 3,737.67 點，成交爆出 1 兆 2,461 億天量，為史上第 4 大收盤跌點；…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1k8ml-c4E_8CZ44v9KOi1sxL9SoiqAPjq/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261106",
@@ -235,9 +267,10 @@
     "title": "台股盤前速報｜2026.11.06",
     "desc": "費半收盤後才崩 12.25%…",
     "cover": "https://drive.google.com/thumbnail?id=1M_SMoIHJvBB3GISK6m1gRLq0aScAPPi2&sz=w1600",
-    "link": "https://drive.google.com/file/d/1S7P31X8HEOMahp88FPM2WqvgPAVPNLc_/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261106",
     "summary": "費半收盤後才崩 12.25%。台股上一交易日（11/5，週四）已先重挫 3.20%、收 41,574.72 點失守 42,000 關卡，櫃買指數更跌 6.41% 至 321.47 點。近月台指期日盤收 41,915 點（−2.98%），對現貨仍維持…",
-    "items": 1
+    "items": 1,
+    "source": "https://drive.google.com/file/d/1S7P31X8HEOMahp88FPM2WqvgPAVPNLc_/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261105",
@@ -247,9 +280,10 @@
     "title": "台股盤前速報｜2026.11.05",
     "desc": "震盪 1,885 點後的分歧盤…",
     "cover": "https://drive.google.com/thumbnail?id=1Y1NOfNAGCRuFhMrCtLMevsRTuUs0MuqR&sz=w1600",
-    "link": "https://drive.google.com/file/d/1Ge6A9MWrCdHAYx8toC-ps2jf5ssWbiFA/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261105",
     "summary": "震盪 1,885 點後的分歧盤。，上一交易日台股用 1,885 點的巨幅震盪，把盤中逾千點的跌幅收斂到 358 點作收，而上一美股交易日卻在民主黨期中選舉大勝後上演道瓊飆 1,569 點、費半反挫 3.13% 的極端分歧。，台股加權指數上一交易日（…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1Ge6A9MWrCdHAYx8toC-ps2jf5ssWbiFA/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261104",
@@ -259,9 +293,10 @@
     "title": "台股盤前速報｜2026.11.04",
     "desc": "反彈條件具備，賣壓尚未收手…",
     "cover": "https://drive.google.com/thumbnail?id=1fEEARurzUP6y9vJLgEh7bpiFhUk3LbiG&sz=w1600",
-    "link": "https://drive.google.com/file/d/18Vb-HALDiLYnU9vKUDFx_-ZZznN8F6qk/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261104",
     "summary": "反彈條件具備，賣壓尚未收手。，外資四個交易日賣超 3,621 億、台指期淨空單升至 9.18 萬口，但上一美股交易日費半勁揚 2.63%、夜盤台指期回升逾 400 點，今日的分歧在於落後補漲的技術性反彈能否壓過仍未收手的外資賣壓。，上一交易日（11…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/18Vb-HALDiLYnU9vKUDFx_-ZZznN8F6qk/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261103",
@@ -271,9 +306,10 @@
     "title": "台股盤前速報｜2026.11.03",
     "desc": "長下影線靠輪動撐住…",
     "cover": "https://drive.google.com/thumbnail?id=1cSxhbkDOXdMhuw3pBc_UWdSqrmUNS5E5&sz=w1600",
-    "link": "https://drive.google.com/file/d/1wvbESpvXPQg00d1SbM9nc5ZDbh1EnccI/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261103",
     "summary": "長下影線靠輪動撐住，不是 AI 主線止穩。，上一交易日（11/2 週一）加權指數收 44,920.14 點，跌 291.69 點（-0.65%），盤中最深殺 812 點後收斂成 521 點長下影線，成交 7,588.75 億元；櫃買指數收 369.…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1wvbESpvXPQg00d1SbM9nc5ZDbh1EnccI/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261102",
@@ -283,9 +319,10 @@
     "title": "台股盤前速報｜2026.11.02",
     "desc": "台股失守半年線，費半再崩七趴…",
     "cover": "https://drive.google.com/thumbnail?id=1OuiqC5_i4s3TplrrnH2tfYZxaaCdamvE&sz=w1600",
-    "link": "https://drive.google.com/file/d/1mQgMr_fERLd5ifE7bcfFJEKAFqTtjqM7/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261102",
     "summary": "台股失守半年線，費半再崩七趴。，一句話開盤觀點：台股已先跌 2.49% 失守半年線，但費半是在台股收盤之後才崩 7.20%，今日真正的分歧在於這是「已跌過頭的落後補跌」還是「尚未反映的第二隻腳」，台指期夜盤已先跌至 44,433 點。，台股方面，上…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1mQgMr_fERLd5ifE7bcfFJEKAFqTtjqM7/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261030",
@@ -295,9 +332,10 @@
     "title": "台股盤前速報｜2026.10.30",
     "desc": "資金沒離場，只是換邊站…",
     "cover": "https://drive.google.com/thumbnail?id=1god5BG_7FE2Fl0UmmPDUzR2I9US4xW4J&sz=w1600",
-    "link": "https://drive.google.com/file/d/1HdvdwofnyYyhVoou-Pz1amJ9pbTj25Sl/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261030",
     "summary": "資金沒離場，只是換邊站。，上一交易日（10/29 週四）加權指數收 46,368.33 點，跌 667.25 點、跌幅 1.42%，盤中最深跌 980 點，終場驚險守住 46,000 點；櫃買指數收 387.37 點、跌 1.83%。，三大法人合計…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1HdvdwofnyYyhVoou-Pz1amJ9pbTj25Sl/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261029",
@@ -307,9 +345,10 @@
     "title": "台股盤前速報｜2026.10.29",
     "desc": "價漲量縮強彈，空單幾乎沒減…",
     "cover": "https://drive.google.com/thumbnail?id=169gyE3AQxUz4-Ah2HaqleFQKEQBhnpBU&sz=w1600",
-    "link": "https://drive.google.com/file/d/1v-spr98BXLB_zr3nczPSP3nG7Xe95Pzy/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261029",
     "summary": "價漲量縮強彈，空單幾乎沒減。，上一交易日（10/28 週三）加權指數大漲 939.35 點、收 47,035.58 點（+2.04%），一口氣收復 47,000 點與季線，櫃買指數更衝 +4.06% 收 394.61 點。，但成交金額只有 7,22…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1v-spr98BXLB_zr3nczPSP3nG7Xe95Pzy/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261028",
@@ -319,9 +358,10 @@
     "title": "台股盤前速報｜2026.10.28",
     "desc": "投信撐盤外資續賣，開盤前分歧擴大…",
     "cover": "https://drive.google.com/thumbnail?id=1F-2fpfFtvckW8rmWFlO_9IqPJsAOIdT-&sz=w1600",
-    "link": "https://drive.google.com/file/d/1A21A6dQd7UVtQckIz93JofR1d9FWYkTo/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261028",
     "summary": "投信撐盤外資續賣，開盤前分歧擴大。，上一交易日（10/27 週二）加權指數收 46,096.23 點，上漲 54.80 點、漲幅 0.12%，全天振盪 908.78 點，成交 9,765.47 億元，驚險守住 4 萬 6 大關。，櫃買指數同日收 3…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1A21A6dQd7UVtQckIz93JofR1d9FWYkTo/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261027",
@@ -331,9 +371,10 @@
     "title": "台股盤前速報｜2026.10.27",
     "desc": "連休四天後重啟，台股今天要補的是 1…",
     "cover": "https://drive.google.com/thumbnail?id=184fAd-bwDctH3j4APGFDO8iRW1GwvFIY&sz=w1600",
-    "link": "https://drive.google.com/file/d/1n_LNyj_9KCgw_BAVvliueLKpwqf1ytSE/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261027",
     "summary": "連休四天後重啟，台股今天要補的是 10/22 費半 −6.7% 的跌，還是 10/26 費半 +2.82% 的彈？，・上一交易日 10/22 加權指數收 46,041.43 點，跌 1.81%，收在當日最低，・三大法人合計賣超 1,001.59 億…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1n_LNyj_9KCgw_BAVvliueLKpwqf1ytSE/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261022",
@@ -343,9 +384,10 @@
     "title": "台股盤前速報｜2026.10.22",
     "desc": "價格回來了，量能還沒跟上…",
     "cover": "https://drive.google.com/thumbnail?id=1wdquRdZwlOCxlFohVpeEDOG0x0vB_ODr&sz=w1600",
-    "link": "https://drive.google.com/file/d/1tu_yh1T_piIyFvbtmQdeyCiMgm34Ak_f/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261022",
     "summary": "價格回來了，量能還沒跟上。，加權上一交易日收 46,887.77（+1.28%），47K 盤中觸及未站穩，三大法人僅買超 5.68 億，自營商大賣 133.11 億，外資台指期淨空單仍有 86,072 口，塑膠 +6.52%、光電 +3.61%，網…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1tu_yh1T_piIyFvbtmQdeyCiMgm34Ak_f/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261021",
@@ -355,9 +397,10 @@
     "title": "台股盤前速報｜2026.10.21",
     "desc": "外資連10賣，台股回測季線…",
     "cover": "/AllenI3Aurora/assets/prebrief/prebrief-card.png",
-    "link": "https://drive.google.com/file/d/1oAjfbY3m5P6LzJbvuM5Hkx-X2ceo9htj/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261021",
     "summary": "外資連10賣，台股回測季線。，上一交易日（10/20 週二）加權指數收 46,292.93 點、跌 529.15 點（-1.13%），成交 7,586.84 億元；櫃買指數收 387.88 點（-1.57%）。，三大法人賣超 968.04 億元，其…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1oAjfbY3m5P6LzJbvuM5Hkx-X2ceo9htj/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261020",
@@ -367,9 +410,10 @@
     "title": "台股盤前速報｜2026.10.20",
     "desc": "外資空單未鬆，費半先止跌…",
     "cover": "/AllenI3Aurora/assets/prebrief/prebrief-card.png",
-    "link": "https://drive.google.com/file/d/1UmCsECewNBwARSqayZlNsTKH4GHGCab0/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261020",
     "summary": "外資空單未鬆，費半先止跌。，上一交易日（10/19 週一）加權指數收 46,822.08 點，跌 289.18 點（−0.61%），成交 8,251 億元，盤中一度重挫 941 點後守住季線；櫃買指數收 394.05 點，跌 6.21 點（−1.5…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1UmCsECewNBwARSqayZlNsTKH4GHGCab0/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261019",
@@ -379,9 +423,10 @@
     "title": "台股盤前速報｜2026.10.19",
     "desc": "台股撐住、費半崩了…",
     "cover": "/AllenI3Aurora/assets/prebrief/prebrief-card.png",
-    "link": "https://drive.google.com/file/d/1iZPD-vkvT15Zo3-0siJer4m19SJnibR6/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261019",
     "summary": "台股撐住、費半崩了，今天開盤看誰說話算話。，上一交易日（10/16 週五）加權指數收 47,111.26 點，漲 141.39 點、+0.30%，成交 9,359.59 億元；櫃買指數收 400.26 點、+0.85%。，三大法人卻同步調節，合計賣…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1iZPD-vkvT15Zo3-0siJer4m19SJnibR6/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261016",
@@ -391,9 +436,10 @@
     "title": "台股盤前速報｜2026.10.16",
     "desc": "基本面轉多，籌碼面空單創新高…",
     "cover": "https://drive.google.com/thumbnail?id=1rB7ueafe_SR_FeO2YAraRj0CRMB5db-_&sz=w1600",
-    "link": "https://drive.google.com/file/d/1h_kV0UPGOpd_ye0zercxsEgt8h2g65d0/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261016",
     "summary": "基本面轉多，籌碼面空單創新高。，上一交易日（10/15 週四）加權指數收 46,969.87 點，重挫 1,655.96 點、跌幅 3.41%，失守月線與 47,000 點，為史上第 6 大收盤跌點，成交金額 1 兆 3,197.7 億元。，櫃買指…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1h_kV0UPGOpd_ye0zercxsEgt8h2g65d0/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261015",
@@ -403,9 +449,10 @@
     "title": "台股盤前速報｜2026.10.15",
     "desc": "電子弱、傳產強，法說會定調…",
     "cover": "/AllenI3Aurora/assets/prebrief/prebrief-card.png",
-    "link": "https://drive.google.com/file/d/1Uv2gtZc6Vz2jtWc-my1ibj-6l-V-rADT/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261015",
     "summary": "電子弱、傳產強，法說會定調。，上一交易日（10/14 週三）加權指數收 48,625.83 點，上漲 284.52 點、漲幅 0.59%，成交 9,286.24 億元；櫃買指數收 420.13 點、上漲 1.40%。，三大法人合計賣超 153.97…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1Uv2gtZc6Vz2jtWc-my1ibj-6l-V-rADT/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20261014",
@@ -415,9 +462,10 @@
     "title": "台股盤前速報｜2026.10.14",
     "desc": "外資史上第三大賣超，但國際盤幾乎收平…",
     "cover": "/AllenI3Aurora/assets/prebrief/prebrief-card.png",
-    "link": "https://drive.google.com/file/d/1O96ZPE6jATmrXPLKMKA2egSmrSgmbo82/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20261014",
     "summary": "外資史上第三大賣超，但國際盤幾乎收平。，上一交易日（10/13 週二）加權指數收 48,341.31 點，下跌 960.65 點、跌幅 1.95%，成交金額 1 兆 1,250.06 億元，開盤 49,126.27 點即是全日最高點。，櫃買指數同步…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1O96ZPE6jATmrXPLKMKA2egSmrSgmbo82/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20260825",
@@ -427,9 +475,10 @@
     "title": "台股盤前速報｜2026.08.25",
     "desc": "量縮破季線，全場等輝達…",
     "cover": "/AllenI3Aurora/assets/prebrief/prebrief-card.png",
-    "link": "https://drive.google.com/file/d/1FKxjYAZLGKeFQir4bnrheI6MvJ8DNIlh/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20260825",
     "summary": "量縮破季線，全場等輝達。上一交易日（8/24 週一）加權指數收 44,762.32 點、跌 461.97 點（-1.02%），失守 45,000 點與季線，並收在當日最低附近。，成交金額僅 6,294 億元，創 4 月 7 日以來新低，市場在輝達財…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1FKxjYAZLGKeFQir4bnrheI6MvJ8DNIlh/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20260824",
@@ -439,9 +488,10 @@
     "title": "台股盤前速報｜2026.08.24",
     "desc": "美股收紅、費半收黑，台股今日看分歧…",
     "cover": "/AllenI3Aurora/assets/prebrief/prebrief-card.png",
-    "link": "https://drive.google.com/file/d/1r3vG5dZXXb24cCG2WSra5QQH9s2jrxEu/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20260824",
     "summary": "美股收紅、費半收黑，台股今日看分歧。，櫃買指數收 387.27 點、下跌 2.69 點（−0.69%），上市紅、上櫃黑，中小型股明顯落後大盤。，三大法人同步站買方，合計買超 331.06 億元，其中外資買超 283.05 億元、投信 18.78 億…",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1r3vG5dZXXb24cCG2WSra5QQH9s2jrxEu/view?usp=drivesdk"
   },
   {
     "no": "prebrief-20260821",
@@ -451,8 +501,9 @@
     "title": "台股盤前速報｜2026.08.21",
     "desc": "貨櫃三雄放量成軍，電子等費半給答案",
     "cover": "/AllenI3Aurora/assets/prebrief/prebrief-card.png",
-    "link": "https://drive.google.com/file/d/1vUsoq-XvovEfM2dGw0gvIFnWjXDhOk4V/view?usp=drivesdk",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html?d=20260821",
     "summary": "貨櫃三雄放量成軍，電子等費半給答案。加權指數昨收 44,933.74 點，上漲 214.39 點、漲幅 0.48%，量縮站回季線。外資現貨買超 73.18 億元，台指期淨空單卻增至 82,423 口，多空態度保留。類股方面油電燃氣、水泥、航運領漲。",
-    "items": 6
+    "items": 6,
+    "source": "https://drive.google.com/file/d/1vUsoq-XvovEfM2dGw0gvIFnWjXDhOk4V/view?usp=drivesdk"
   }
 ]
