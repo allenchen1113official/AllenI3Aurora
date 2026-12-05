@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261205_20261205",
+      "topic": "pn-ailanren-20261205",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-caijing-20261205_20261205",
       "topic": "pn-caijing-20261205",
       "queueState": "draft",
@@ -112,6 +132,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261205_20261205",
+      "topic": "pn-ailanren-20261205",
+      "date": "20261205",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-05T14:16:07+08:00",
+      "title": "Andrew Ng 給 Agent 工程師的 5 個建議：不看程式碼，信任從哪來？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-caijing-20261205_20261205",
       "topic": "pn-caijing-20261205",
       "date": "20261205",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T03:58:45.974Z"
+  "generatedAt": "2026-12-05T06:17:13.768Z"
 }
