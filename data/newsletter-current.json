@@ -3,10 +3,10 @@
     "kind": "日報",
     "tone": "illumination",
     "note": "每日速報",
-    "date": "2026.12.04",
+    "date": "2026.12.05",
     "title": "智慧農業",
-    "summary": "AGCO OutRun 自駕套件新增夜間作業，PTx Trimble 以軟體更新讓相容曳引機夜間自主整地、免加新硬體；澳洲新南威爾斯一次任務跨三天累計 47 小時，OutRun 已自主作業逾 30 萬英畝，目標 2030 年全作物週期自主化（12/…",
-    "link": "https://allenchen1113official.github.io/AllenI3Aurora/?issue=2026-12-04"
+    "summary": "Qualcomm 與 TYM 打造 AI 自駕曳引機，南韓農機商 TYM 採用 Qualcomm Dragonwing IQ10 作為次世代自駕曳引機核心運算平台，以多鏡頭與點雲辨識作業環境、在機上直接規劃路徑與作業；應用涵蓋自駕曳引機與割草車，尚…",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/?issue=2026-12-05"
   },
   "week": {
     "kind": "週報",
@@ -26,5 +26,5 @@
     "summary": "艾倫極光月報 社群文案 2026 年 11 月號，彙整 11/1–11/30。三平台文案各自撰寫；圖卡在 pilotone/。，艾倫極光月報 2026 年 11 月號 為什麼 11 月 252 則新聞，我只記住 5 個趨勢？給沒空天天追新聞的你，1…",
     "link": "https://allenchen1113official.github.io/AllenI3Aurora/?issue=2026-12-04"
   },
-  "updatedAt": "2026-12-04T22:41:14.216Z"
+  "updatedAt": "2026-12-05T01:27:18.820Z"
 }
