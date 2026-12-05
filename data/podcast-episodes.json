@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T22:18:36.474Z",
+ "updatedAt": "2026-12-05T04:00:21.218Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP501 – 微軟不再只押 OpenAI？微軟 AI 執行長談 Copilot 背後換誰當大腦｜Suleyman 訪談重點",
-   "date": "2026.12.04",
-   "duration": "10m",
+   "title": "EP502 – Andrew Ng：AI 寫的程式碼我不看了，信任靠沙盒和測試｜史丹佛 AI Agent 課重點",
+   "date": "2026.12.05",
+   "duration": "15m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/d2f37be9-0f9b-4b01-a48d-71680ec8872c",
-   "summary": "你每天在用的 Copilot，背後的大腦還是 OpenAI 嗎？微軟 AI 執行長 Mustafa Suleyman（DeepMind、Inflection AI 共同創辦人）在微軟 Ignite 2026 發表一批自家 MAI 模型時接受了 Forward Future 的訪談。這一集整理他講的重點：微軟和 OpenAI 原本是什麼關係、微軟現在「什麼模型都提供＋自己做便宜模型」的三層策略，以及 Microsoft 365 Copilot、GitHub Copilot 手上已經變了什麼。",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/4f9abc6e-ad8a-4c85-95fb-ed995b974fe7",
+   "summary": "同樣在做 AI agent，有的團隊做得出能上線的東西，有的一直卡在八成。Andrew Ng 在史丹佛 CS329Z（AI Agent 工程課）的爐邊對談裡說，兩邊最大的差別，是能不能有紀律地做錯誤分析、用 eval 推動開發。\nAndrew Ng（DeepLearning.AI 創辦人、Coursera 共同創辦人、史丹佛兼任教授）× 主持人 Diyi Yang（史丹佛電腦科學系助理教授、CS329Z 授課老師）。這一集整理他給做 agent 的工程師最具體的五個建議：",
    "status": "published",
    "source": "rss"
   },
