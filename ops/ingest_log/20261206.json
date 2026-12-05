@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-06",
+  "posts": [
+    {
+      "id": "cs_weekly_20261206",
+      "topic": "weekly",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_weekly_20261206",
+      "topic": "weekly",
+      "date": "20261206",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-06T07:52:45+08:00",
+      "title": "艾倫極光週報 第 2 週｜4,500 輛召回、17 個管制中心出狀況：系統出包教我的 3 件事",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-05T23:55:57.182Z"
+}
