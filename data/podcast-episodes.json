@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T09:30:14.775Z",
+ "updatedAt": "2026-12-06T05:39:12.593Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP502 – Andrew Ng：AI 寫的程式碼我不看了，信任靠沙盒和測試｜史丹佛 AI Agent 課重點",
-   "date": "2026.12.05",
-   "duration": "15m",
+   "title": "EP503 – 把頂尖業務裝進 AI Agent：Monaco 的 GTM Agent 怎麼做｜Mihail Eric 演講重點",
+   "date": "2026.12.06",
+   "duration": "10m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/4f9abc6e-ad8a-4c85-95fb-ed995b974fe7",
-   "summary": "同樣在做 AI agent，有的團隊做得出能上線的東西，有的一直卡在八成。Andrew Ng 在史丹佛 CS329Z（AI Agent 工程課）的爐邊對談裡說，兩邊最大的差別，是能不能有紀律地做錯誤分析、用 eval 推動開發。\nAndrew Ng（DeepLearning.AI 創辦人、Coursera 共同創辦人、史丹佛兼任教授）× 主持人 Diyi Yang（史丹佛電腦科學系助理教授、CS329Z 授課老師）。這一集整理他給做 agent 的工程師最具體的五個建議：",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/ee948617-b396-4911-b3ce-3e6dc40a1829",
+   "summary": "📚 同一套拆解方法用在一個人的自媒體：課程「拆解AI懶人報內容工廠」\nMonaco（美國 AI 業務平台新創，投資人包括 Founders Fund、Benchmark）的 AI 負責人 Mihail Eric（也是史丹佛大學講師），在舊金山 AI Engineer Code Summit 2026 講了「Building World-Class GTM into an Agent」：怎麼把世界級業務團隊的做法裝進 agent。這一集整理：\n・頂尖業務會什麼：知識、判斷、流程、應變",
    "status": "published",
    "source": "rss"
   },
