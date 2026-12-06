@@ -241,7 +241,7 @@ Actions 手動 **Run workflow** 下列任一支，綠燈即代表 `datastore.use
 | `FIREBASE_SERVICE_ACCOUNT 不是合法 JSON` | Secret 只貼了部分／多了引號 | 重新貼 JSON 全文 |
 | `取得 access token 失敗 … invalid_grant` | 金鑰已被刪除／停用，或系統時間偏差 | 重新建金鑰並更新 Secret |
 | `HTTP 400 … L12:5 …` | 規則語法錯誤（附行號） | 修 `firestore.rules`、版次 +1 後重新合併 |
-| 版次檢查步驟失敗 | 檔頭 `規則版次：rN` 未遞增 | 依 CLAUDE.md 規則 +1 並更新「最後更新」 |
+| 版次檢查步驟失敗 | 檔頭 `規則版次：rN` 未遞增 | 依 `.claude/rules/firestore-rules.md` 規則 +1 並更新「最後更新」 |
 | 規則部署成功但其他排程 403 | 金鑰帳戶缺 Cloud Datastore 使用者 | 6-1-1 方案 B 步驟 1 |
 
 

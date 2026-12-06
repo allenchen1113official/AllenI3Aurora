@@ -1,0 +1,14 @@
+---
+paths:
+  - "scripts/dailypick/**"
+  - "admin/dailypick.jsx"
+  - "dailypick.html"
+  - ".github/workflows/dailypick-queue.yml"
+  - "data/dailypick/**"
+  - "docs/DAILYPICK_SOP.md"
+  - "docs/DAILYPICK_MACMINI.md"
+---
+
+# 極光日報・每日來一股
+
+- 極光日報・每日來一股 分析順序（2026-11-24，SOP `docs/DAILYPICK_SOP.md`）：`dailypick-queue.yml`（台北交易日 16:47／17:23、06:13 補位、`history.json` 推送即觸發）→ `scripts/dailypick/update-queue.mjs`（純邏輯 `core.mjs`，證交所／櫃買 OpenAPI 收盤×已發行股數＝市值）寫 `data/dailypick/queue.json`＋`queue.csv`：順序＝後台指定（Firestore `aurora_dailypick/overrides` 的 `pin`，公開讀、管理者寫）→ 優先組（上市市值前 100＋上櫃前 50，依市值）→ 其餘上市櫃 4 碼普通股依市值；已分析（`data/dailypick/history.json`，Claude 排程 `trig_015VCDQcyY63P2AixT6a4St8`「極光日報・每日來一股（交易日 17:41）」台北週一至週五 17:41（綁定 Mac mini：需該電腦開機、Claude 桌面版與 Chrome 開著，以 Claude in Chrome 抓官方資料；週末或休市即結束；舊 trigger `trig_01AvzcAubP2YPje9PTMJ7JEA`／`trig_01VC1abuTATbeq5ZtLdr8i9y`／`trig_014g7ZgDMTzq5LY75tV9V7KG` 皆停用、不可補跑；`registry.mjs` 以此 ID 登記；Mac mini 桌面版本機排程的備援設定見 `docs/DAILYPICK_MACMINI.md`，兩者不可同時啟用以免一天分析兩檔）分析完追加）不重複、`skip` 排除、下市保留紀錄、新上市標 `isNew`。後台「每日來一股」（`admin/dailypick.jsx`、`admin/#dailypick`，掛 `window.DailyPickPanel`）看順序／分析紀錄／新增股票、指定下一檔與略過、下載 CSV。分析引擎在 StockAdvisor repo（私人）`daily_pick/`。測試 `node --test scripts/dailypick/dailypick.test.mjs`。**前台分析成果（2026-11-29）**：`focus-update.yml`（每 3 小時＋`history.json` 推送即觸發）先 fetch `content` 分支再跑 `scripts/dailypick/update-latest.mjs`（純邏輯 `latest-core.mjs`）→ 由 `history.json` 最新一筆＋PilotOne 送審包 `content/dailypick/<YYYYMMDD>/`（`fb.txt` 解析收盤、12 面向分數、分段重點、參考價位；圖卡用 content 分支 raw 網址，優先 `_publish/*.jpg`）寫 `data/dailypick/latest.json`（`latest`＋`history`），並同步 `data/focus.json` 的每日來一股卡片；送審包未到時只有分數／燈號摘要，下一輪補圖卡；同日資料夾不是同一檔代號不採用。前台 `dailypick.html`（綜合分數環、12 面向長條、分析重點、參考價位、圖卡、歷期清單、一鍵分享）。**不讀 StockAdvisor 私人 repo**；文案版型（`copywriter.py`）改動時同步調整 `parseFbCaption`。**分析紀錄自動補登（2026-12-03）**：排程多次只把送審包送進 content 分支、沒把 `history.json` 推上 main（前台後台停在上一檔）；`update-latest.mjs` 以 `missingRecords`／`recordFromCaption` 比對，送審包產出逾 45 分鐘仍無對應紀錄即依 `fb.txt` 補一筆（標 `backfilled`），`focus-update.yml` 一併提交並觸發 `dailypick-queue.yml`；`social-publish.yml` 偵測 `content/dailypick` 變動即觸發 `focus-update.yml`。測試 `node --test scripts/dailypick/latest.test.mjs`。

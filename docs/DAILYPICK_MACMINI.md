@@ -60,5 +60,5 @@
 
 ## 三、建好之後
 
-- 把本機排程的 ID 或名稱告訴 Claude，同步更新 `scripts/monitor/registry.mjs`、`docs/DAILYPICK_SOP.md` 與 `CLAUDE.md`。
+- 把本機排程的 ID 或名稱告訴 Claude，同步更新 `scripts/monitor/registry.mjs`、`docs/DAILYPICK_SOP.md` 與 `.claude/rules/dailypick.md`。
 - 目前分析順序第 1 位是 2330 台積電（11/24 雲端試跑停在第 3 步，沒有寫入紀錄）。
