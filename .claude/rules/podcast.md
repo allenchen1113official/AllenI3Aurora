@@ -1,0 +1,20 @@
+---
+paths:
+  - "scripts/podcast/**"
+  - "scripts/podnotes/**"
+  - "scripts/podcast-merge.test.mjs"
+  - "scripts/ytnotes/funasr_run.py"
+  - "scripts/ytnotes/test_podcast.py"
+  - "admin/podnotes.jsx"
+  - "podcast.html"
+  - ".github/workflows/podnotes.yml"
+  - "ui_kits/aurora/Dashboard.jsx"
+  - "aurora-data.js"
+  - "docs/PODCAST_WHISPER_SOP.md"
+  - "docs/PODNOTES_SOP.md"
+---
+
+# Podcast 節目系統、常聽 Podcast 重點筆記
+
+- Podcast 節目系統：本機 Whisper 轉錄（`scripts/podcast/transcribe.py`）→ 後台「Podcast 節目」編修逐字稿／繁中摘要／康乃爾筆記（`aurora_podcast_episodes`）→ 前台首頁「常聽 Podcast · 重點筆記」合併區塊依 show 分組、每個常聽節目各取最新一集（無集數者退回精簡連結卡），首頁只顯示合併清單第 1 則，其餘以「更多筆記」連到 `podcast.html`（全部清單；重用 `Dashboard.jsx` 匯出的 `window.AuroraPodcast` 合併邏輯與卡片，資料同樣讀 Firestore 覆蓋 KIT）；各常聽節目最新一集另由 `focus-update.yml`→`scripts/podcast/update-feeds.mjs` 每 3 小時抓官方 RSS（清單 `scripts/podcast/feeds.json`，純邏輯 `feeds-core.mjs`，測試 `node --test scripts/podcast/feeds.test.mjs`）寫 `data/podcast-episodes.json`，`aurora-data.js` 讀成 `AURORA.rssEpisodes` 與 KIT 集數合併（同節目取日期新者、同日後台編修優先；節目名互相包含視為同一節目），**未轉錄成功的集數不發布（2026-12-03）**：`Dashboard.jsx` 的 `epPublishable` 把只有 RSS 節目說明（source `rss`）的集數排除，首頁與 `podcast.html` 只顯示逐字稿筆記與後台編修的集數，當天那集還沒轉錄完就顯示上一集筆記、完全沒有筆記的節目退回連結卡（`rssEpisodes` 仍照抓，僅前台不顯示；測試 `node --test scripts/podcast-merge.test.mjs`），康乃爾筆記仍走 Whisper＋後台編修；新增常聽節目時記得在 feeds.json 補 RSS；康乃爾筆記可輸出 FB/IG 社群圖檔（`scripts/podcast/render_social_card.py`，比照熱力圖圖卡附品牌鎖定）；SOP 見 `docs/PODCAST_WHISPER_SOP.md`。
+- 常聽 Podcast 重點筆記（2026-11-24，SOP `docs/PODNOTES_SOP.md`；**全程在 GitHub Actions，不依賴 Mac mini**）：`podnotes.yml`（台北 10:17／13:47／20:17／22:47＋手動指定節目）→ `scripts/podnotes/pipeline.py`：讀 `scripts/podcast/feeds.json`＋後台「Podcast 重點筆記」啟用設定（`admin/podnotes.jsx`、`admin/#podnotes`；Firestore `aurora_podnotes/shows`），每節目取 36 小時內、同台北日最新 1 集（集數ID＝`<code>-<YYYYMMDD>`，選集沿用 `ytnotes.py` 的 `parse_rss`／`pick_episodes`）→ 下載 RSS 音檔 → 中文 FunASR（`scripts/ytnotes/funasr_run.py`；>20 分鐘切 10 分鐘段＋`--no-spk`＋逐句時間戳，避免記憶體不足）／英文或 feeds.json `asr: whisper`（中英夾雜，如 AI懶人報）用 faster-whisper；熱詞／替換規則 `scripts/podnotes/dict/` → 寫 Firestore `aurora_podcast_transcripts/<集數ID>`（**管理者唯讀、前端不可寫；公開 repo，逐字稿絕不進 repo、不印日誌**；`stage` transcribed→noted／failed，失敗重試 2 次）→ 有 Secret `ANTHROPIC_API_KEY` 才以 Claude API（`PODNOTES_MODEL`，預設 claude-sonnet-5-5；指令 `scripts/podnotes/prompt.md`）產校正清單、headline、摘要、康乃爾 4～6 列、三平台各自撰寫的文案，`make_package.py` 驗證（不過帶錯誤重寫最多 3 次）並產莫蘭迪藍圖卡（`THEMES["morandi-blue"]`）→ 送審包推 `content` 分支 `content/pn-<集數ID>/<YYYYMMDD>/`（ingest 主題家族 `pn`）、圖卡 `assets/podnotes/`、前台索引 `data/podnotes.json`（不含逐字稿）推 main。沒金鑰時只轉錄、加金鑰後下一輪補做筆記。前台 `aurora-data.js` 讀成 `AURORA.podNotes`（source `notes`），同節目同日 notes＞後台／內建＞RSS；`podcast.html` 另列「歷期重點筆記」，`?pn=<集數ID>#pn-<集數ID>` 展開該集圖卡。後台「手動新增」分頁（2026-11-29）可指定單一集（常聽節目從 RSS 挑／日期＋關鍵字、Apple Podcasts 單集連結、音檔網址）：寫 Firestore `aurora_podnotes/manual`（管理者寫、最多 30 筆），管線每輪優先處理、不看時間窗與啟用設定，解析結果回寫 `aurora_podnotes/manual_status`（前端不可寫），同節目同日另一集的集數ID 用 `<code>-2-<YYYYMMDD>`；「音檔網址」也接受單集網頁網址（常聽節目到 RSS 對出音檔與實際發布日期，其餘從網頁找音檔；`fetch_audio` 下載後檢查是否為網頁）；「儲存並立即處理」寫 `aurora_ops_requests` 請監控代理觸發 `podnotes.yml`（`registry.mjs` 已開放 dispatch）。**節目維護（2026-12-01）**：後台「啟用節目」分頁可新增／編輯／刪除節目，存同一份 `aurora_podnotes/shows`（每筆 `{code, enabled, removed?, show?, lang?, feed?, page?, tone?, asr?, maxLines?, term?}`；內建節目只存改動欄位、`removed` 可還原），優先於 feeds.json；合併規則三處一致——`admin/podnotes.jsx` 的 `mergeShows`、`scripts/podcast/feeds-core.mjs` 的 `mergeShows`（`update-feeds.mjs` 以公開 REST 讀取，首頁最新一集跟著變）、`pipeline.py` 的 `merge_feeds`（讀取端清洗欄位、網址限 http(s)），改欄位時三處與 `podnotes.test.mjs` 同步。Mac mini 本機路線（`ytnotes.py` 的 podscan、Claude 排程 `trig_01BHPcUndhA9rdPUWyxAELGW`）已停用、`podcast_feeds_url` 預設空字串。**排程補位（2026-12-03）**：`podnotes.yml` 的 cron 實測延後數小時（10:17 那輪常到下午才跑），`social-publish.yml` 常駐輪詢的 `podnotes_sync` 約每 10 分鐘查一次，時點過 8 分鐘（最多補到 200 分鐘內）而 `podnotes.yml` 自該時點起沒有任何執行就以 workflow_dispatch 觸發（純邏輯 `scripts/podnotes/slot.mjs`，`SLOTS` 須與 `podnotes.yml` 的 cron 一致，改時點兩處同改）。測試 `python3 -m unittest scripts/podnotes/test_pipeline.py scripts/podnotes/test_package.py scripts/ytnotes/test_podcast.py`＋`node --test scripts/podnotes/podnotes.test.mjs` scripts/podnotes/slot.test.mjs`。

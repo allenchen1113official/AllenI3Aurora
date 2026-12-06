@@ -1,0 +1,21 @@
+---
+paths:
+  - "scripts/mail/**"
+  - "scripts/subscribe-page.test.mjs"
+  - "subscriber-data.js"
+  - "ui_kits/aurora/Subscribe.jsx"
+  - "ui_kits/aurora/index.html"
+  - "index.html"
+  - "confirm.html"
+  - "manage.html"
+  - "privacy.html"
+  - ".github/workflows/subscriber-mail.yml"
+  - ".github/workflows/newsletter-send.yml"
+  - "admin/admin.jsx"
+  - "firebase/firestore.rules"
+  - "docs/SUBSCRIBER_SOP.md"
+---
+
+# 電子報訂閱與寄信
+
+- 電子報訂閱（Double Opt-in）：`aurora_subscribers` **doc id = 32 字元私密 token**（讀者信中連結的自助憑證；規則開放單筆 get、禁止 list）。前台 `subscriber-data.js`＋`Subscribe.jsx` 建立 `pending`→`subscriber-mail.yml` 每 10 分鐘執行 `scripts/mail/send-transactional.mjs` 寄確認信→`confirm.html` 轉 `confirmed`→歡迎信；`manage.html` 偏好中心（改節奏／退訂／復訂）；**不提供「輸入 Email 即退訂」**（會讓人退訂別人、探測名單）。本期電子報 `newsletter-send.yml` 手動觸發 `send-issue.mjs`（dry_run→test_to→正式；`aurora_campaigns/{期別}-{期號}` 記已寄名單，重跑不重複；草稿／未到時間的排程不寄）。版型 `scripts/mail/template.mjs`（Outlook 不支援漸層與 rgba，一律實色打底）。純邏輯在 `scripts/mail/core.mjs`，測試 `node --test scripts/mail/mail.test.mjs scripts/mail/rules-shape.test.mjs`（後者靜態比對前台／後台寫入 payload 與 `firestore.rules` 白名單，改規則或改寫入欄位時必跑——本環境無法起 Firestore 模擬器）。舊格式（doc id = email）由 worker 首次執行自動搬遷。**日報主題（2026-12-01）**：日報＝今日關注動態，讀者在訂閱頁／偏好中心勾選要收的主題，存 `aurora_subscribers.daily`（`prebrief` 台股盤前速報／`heatmap` 台股熱力圖／`radar` 台股選股雷達／`aurora` 艾倫極光日報／`pick` 每日來一股；無此欄位＝全收；日報開著至少要勾一項）；主題 key 在 `subscriber-data.js`、`scripts/mail/template.mjs`、`admin/admin.jsx`（`SUB_DAILY_DEFS`）、`firestore.rules`（`dailyShape`）四處須一致。寄送走 `newsletter-send.yml` 的 `kind`＝今日關注動態 → `scripts/mail/send-digest.mjs`（`core.mjs` 的 `runDigest`）：讀 `data/focus.json`，每人只收勾選的主題、每主題只寄比 `aurora_subscribers_meta/runner.digestLastSent` 新的內容，紀錄 `aurora_campaigns/今日關注-<台北YYYYMMDD>[-am|-pm]`。**自動寄送（2026-12-01）**：`social-publish.yml` 常駐輪詢每 2 分鐘跑 `scripts/mail/digest-auto.mjs`（`core.mjs` 的 `DIGEST_SLOTS`／`digestDecision`／`runDigestAuto`），台北 08:20（平日等當天盤前速報上線、最晚 08:50；補寄期限 11:00）與 21:15（補寄期限 23:30）各一輪，結果記 `aurora_subscribers_meta/runner.digestAuto`，失敗最多試 3 次；Repo Variable `DIGEST_AUTO=off` 停用；`newsletter-send.yml` 仍可手動寄（無 slot）。**日誌不可出現讀者 Email**（公開 repo）：所有寄信 worker 的 log 一律包 `core.mjs` 的 `maskedLog`、例外訊息過 `maskEmails`，新增寄信腳本比照（`mail.test.mjs` 會檢查）。**內部作業資訊不寄給讀者（2026-12-03）**：排程報告文末的「交付連結與檔案／寫入結果」（Drive 資料夾與 Artifact 連結、本機路徑、「本機 PDF 與圖卡已成功寫入」、檔案位元組數）只給 Allen 自己看；`scripts/mail/reader-safe.mjs` 兩道過濾——`update-focus.mjs` 擷取 desc／summary／重點前先 `cutInternalTail`（「交付…」標題起到文末捨去、其餘逐行濾），`core.mjs` 的 `focusItems` 寄信前再 `stripInternal`；新增會寄給讀者的內容來源時比照，關鍵字加在 `INTERNAL`。**同 Email 防呆（2026-12-02）**：一個 Email 只有一筆生效，去重一律在 worker 端（前台不能查名單）——確認信佇列把同 Email 的新訂閱併入較早的待確認或改寄「已在名單」、歡迎信佇列與每日 `dedupeConfirmed`（`runner.dedupeAt`）把後確認者標 `duplicate`、寄送名單過 `uniqueByEmail`；前台 `API.subscribe` 只用本機 token 擋同裝置重送（回傳 `existing`），後台手動新增先以 email 查詢（`subDupCheck`：訂閱中／待確認擋下、已退訂恢復原筆）。新增寄送路徑時名單一律過 `uniqueByEmail`。**週報信件（2026-12-02）**：`newsletter-send.yml` 的 `kind`＝週報改讀 `data/weekly.json`（艾倫極光週報；`core.mjs` 的 `selectWeekly`／`runWeekly`、`template.mjs` 的 `weeklyMail`，紀錄 `aurora_campaigns/週報-weekly-<期別日期>`），**自動寄送**：`social-publish.yml` 常駐輪詢每 2 分鐘跑 `scripts/mail/weekly-auto.mjs`（`core.mjs` 的 `weeklyAutoCandidate`／`runWeeklyAuto`）——台北 08:00–22:00、最新一期出刊 3 天內、且 PilotOne 貼文 `aurora_social_posts/cs_weekly_<送審資料夾>` 任一平台已發布（`postPublished`；weekly.json 早於人工核准就更新，所以以發布為準）才寄，每期一次、失敗最多 3 次，狀態 `aurora_subscribers_meta/runner.weeklyAuto`，Repo Variable `WEEKLY_AUTO=off` 停用；`newsletter-send.yml` 仍可手動寄／補寄舊期別；先前週報訂閱者收不到任何信（`runIssue` 只讀 `aurora_issues`，而週報已不存在那裡）。訂閱頁／偏好中心的週報說明為「每週六」。**寄信主機失敗與診斷（2026-12-02）**：確認信／歡迎信佇列主要由 `social-publish.yml` 常駐輪詢每 2 分鐘跑 `send-transactional.mjs`（`submail_once`；`subscriber-mail.yml` 的 cron 實測 3～8 小時才觸發，只當保險）；`adapters.mjs` 的 `createSmtpMailer` 連線逾時 15 秒、設定的埠連不上時自動改用其他標準埠（`smtpPlan`，只在連線階段換埠）；`core.mjs` 的 `isTransportError`（連不上／逾時／登入被拒）不扣收件人重試次數、不標 `failed`、中止該輪並讓執行紅燈，先前因此標 `failed` 者自動重新排入；`subscriber-mail.yml` 手動勾 `diagnose` 跑 `scripts/mail/smtp-check.mjs`（不寄信）。測試 `node --test scripts/mail/smtp.test.mjs`。**入口頁須載入訂閱資料層（2026-12-03）**：載入 `Subscribe.jsx` 的入口頁（根目錄 `index.html` 與 `ui_kits/aurora/index.html`）都要在 `aurora-data.js` 之後載入 `subscriber-data.js`，少了它 `window.AURORA_SUB` 不存在、訂閱頁顯示「訂閱服務尚未啟用」且無法送出（`ui_kits/aurora/index.html` 曾漏載）；兩個入口頁的 `<script>` 清單改動時同步，測試 `node --test scripts/subscribe-page.test.mjs`。個資告知頁 `privacy.html`。SOP 見 `docs/SUBSCRIBER_SOP.md`。
