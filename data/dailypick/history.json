@@ -9,5 +9,6 @@
  {"date": "2026-12-01", "code": "1303", "name": "南亞", "market": "TWSE", "industry": "塑膠工業", "score": 64.7, "light": "黃燈", "rating": "中性", "quality": 76.3, "timing": 59.5, "risk": 45.6, "coverage": 0.927, "action": "觀察", "folder": "daily_pick/20261201"},
  {"date": "2026-12-02", "code": "2882", "name": "國泰金", "market": "TWSE", "industry": "金融保險業", "score": 63.8, "light": "黃燈", "rating": "中性", "quality": 61.9, "timing": 59.8, "risk": 72.2, "coverage": 0.879, "action": "觀察", "folder": "daily_pick/20261202"},
  {"date": "2026-12-03", "code": "2383", "name": "台光電", "market": "TWSE", "industry": "電子零組件業", "score": 64.7, "light": "黃燈", "rating": "中性", "quality": 81.9, "timing": 55.7, "risk": 43.9, "coverage": 0.944, "action": "觀察", "folder": "daily_pick/20261203"},
- {"date": "2026-12-04", "code": "3037", "name": "欣興", "market": "TWSE", "industry": "電子零組件業", "score": 63.0, "light": "黃燈", "rating": "中性", "quality": 78.7, "timing": 52.6, "risk": 46.4, "coverage": 0.952, "action": "觀察", "folder": "daily_pick/20261204"}
+ {"date": "2026-12-04", "code": "3037", "name": "欣興", "market": "TWSE", "industry": "電子零組件業", "score": 63.0, "light": "黃燈", "rating": "中性", "quality": 78.7, "timing": 52.6, "risk": 46.4, "coverage": 0.952, "action": "觀察", "folder": "daily_pick/20261204"},
+ {"date": "2026-12-04", "code": "2891", "name": "中信金", "market": "TWSE", "industry": "金融保險", "score": 60.4, "light": "黃燈", "rating": "中性", "quality": 63, "timing": 49.2, "risk": 70.5, "coverage": 0.88, "action": "觀察", "folder": "daily_pick/20261206", "backfilled": true}
 ]
