@@ -1,15 +1,15 @@
 {
-  "ymd": "20261205",
-  "date": "2026.12.05",
-  "dateLabel": "2026/12/05（六）",
+  "ymd": "20261206",
+  "date": "2026.12.06",
+  "dateLabel": "2026/12/06（日）",
   "title": "艾倫極光午報",
   "subtitle": "AI・ITS・水資源・科技・財經",
-  "summary": "【午報】艾倫極光午報｜2026.12.05 Nvidia 因內部控制重大缺陷延後提交季報，加上黃仁勳承認晶片可能遭走私至中國，股價盤中重挫逾 8%，AI 龍頭的治理風險成為本週市場最大變數。",
+  "summary": "【午報】艾倫極光午報｜2026.12.06 OpenAI 與 Anthropic 罕見發布聯合聲明，證實 NSA 本週的加密警告正是源自兩家公司的研究發現：AI 已找出現行加密技術的數學弱點，兩家公司把自家系統升級提前到 2027 年上半年。後量子密碼遷移從長期規劃變成眼前的工作。",
   "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "Nvidia 因內部控制重大缺陷延後提交季報，加上黃仁勳承認晶片可能遭走私至中國，股價盤中重挫逾 8%，AI 龍頭的治理風險成為本週市場最大變數。",
-    "OpenAI 營收不如預期的疑慮擴散，引發科技股拋售，AI 投資從「拚算力」轉向「看營收」的檢驗期正式來臨。",
-    "NSA 敦促加速轉向後量子密碼、P-256 遭破解的未證實傳聞發酵，比特幣跌破 42,000 美元，資安與加密資產同步承壓。"
+    "OpenAI 與 Anthropic 罕見發布聯合聲明，證實 NSA 本週的加密警告正是源自兩家公司的研究發現：AI 已找出現行加密技術的數學弱點，兩家公司把自家系統升級提前到 2027 年上半年。後量子密碼遷移從長期規劃變成眼前的工作。",
+    "週五美股 AI 拋售加劇：Nvidia 重挫 7.8%，那斯達克跌 2.4%、S&P 500 跌 1.5%，抹去整週漲幅；Nvidia 又要求仁寶、華碩暫停部分 AI 伺服器出貨以加強出口審查，週一台股供應鏈承壓。",
+    "AI 號誌從試點走向擴大部署：韓國高陽市導入 AI 號誌後，消防與救護車行車時間縮短 62.1%；美國納許維爾再增 100 個光達智慧號誌路口。"
   ],
   "sections": [
     {
@@ -18,36 +18,36 @@
       "title": "AI",
       "items": [
         {
-          "title": "OpenAI 營收不如預期疑慮引爆科技股拋售",
-          "text": "市場擔心 OpenAI 未達營收目標，帶動科技股同步走弱；彭博另報導 OpenAI 已要求員工在 IPO 前把營收當成「北極星」目標。AI 估值邏輯正從願景轉向可驗證的獲利能力，相關供應鏈（記憶體、雲端、伺服器）短線波動加劇。",
+          "title": "OpenAI × Anthropic 聯合聲明：AI 已找出現行加密的數學弱點",
+          "text": "兩家公司 12/5 證實，測試未公開模型時發現廣泛用於銀行交易、私人通訊的加密技術存在數學層面的弱點，這也是 NSA 12/2 發出警告的原因；兩家公司表示目前沒有立即的公眾威脅，具體方法不公開，並把自家系統升級提前到 2027 年上半年。後量子密碼（PQC）不受這次發現影響，企業與公部門的密碼資產盤點應該提前進行。",
           "sources": [
             {
-              "name": "The Guardian",
-              "url": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off"
+              "name": "聯合新聞網",
+              "url": "https://udn.com/news/amp/story/6811/9922824"
             },
             {
-              "name": "Bloomberg",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-04/openai-tells-staff-to-target-revenue-as-north-star-before-ipo"
+              "name": "PBS NewsHour",
+              "url": "https://pbs.org/newshour/nation/tech-companies-back-u-s-call-to-upgrade-encryption-systems-as-cybersecurity-fears-mount"
             }
           ]
         },
         {
-          "title": "Anthropic Kaplan：只看預訓練損失值，管不住前沿 AI",
-          "text": "Anthropic 首席科學長 Jared Kaplan 公布自家損失曲線回應 OpenAI 提案，指出損失值反映不了強化學習帶來的能力躍升（如 o1、o3），且容易被操弄。他主張改用整體能力評估、規避監控能力、AI 加速 AI 研發程度等多重指標，這將影響未來 AI 監管的量測標準。",
+          "title": "OpenAI 廣告年化營收 30 億美元，但以「網購星期一」單日推估",
+          "text": "財務長 Sarah Friar 表示 ChatGPT 廣告年化營收已達 30 億美元、廣告主逾 10 萬家，但坦言這個數字是用 11/30 流量高峰單日推估的。報導也指出 OpenAI 新一輪募資的目標估值已下修至 1.25 兆美元，市場對 AI 營收品質的檢驗越來越嚴格。",
           "sources": [
             {
-              "name": "Anthropic Research",
-              "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+              "name": "聯合新聞網／經濟日報",
+              "url": "https://udn.com/news/story/6811/9922401"
             }
           ]
         },
         {
-          "title": "加州新規：2027 年起消費者可要求 AI 客服轉接真人",
-          "text": "加州將賦予消費者在 2027 年起要求從聊天機器人轉接人工客服的權利。對導入 AI 客服的企業與公部門而言，「人機協作、保留真人出口」將成為服務設計的合規要求。",
+          "title": "紐時：美國政府機構遭入侵事件涉中國與 AI 輔助",
+          "text": "《紐約時報》報導，美國政府機構的電腦入侵事件被指與中國有關，攻擊過程涉及 AI 輔助。加上本週的加密警訊，AI 同時成為攻擊與防禦工具，公部門資安防護的節奏需要跟上。",
           "sources": [
             {
-              "name": "Ars Technica",
-              "url": "https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/"
+              "name": "The New York Times",
+              "url": "https://www.nytimes.com/2026/12/04/us/politics/ai-china-computer-security.html"
             }
           ]
         }
@@ -59,26 +59,22 @@
       "title": "ITS 智慧型運輸",
       "items": [
         {
-          "title": "美眾議院下週表決禁止中國汽車，賓士、Volvo 獲豁免",
-          "text": "美國眾議院將於下週就禁止中國汽車進行表決，並為梅賽德斯-賓士與 Volvo 提供豁免。聯網車與車載軟體的供應鏈安全已成交通政策核心議題，車聯網（V2X）與車用資通訊廠商須提前盤點零組件來源。",
+          "title": "韓國高陽 AI 號誌上路：緊急車輛行車時間縮短 62.1%",
+          "text": "高陽市 4 月起在花井路 7 個路口導入即時 AI 號誌，尖峰延滯減少 7.57%，消防車與救護車行車時間從 11 分 16 秒縮短為 4 分 16 秒。明年將擴大到約 20 個路口，並獲國土交通部 AX Sprint 計畫支持，導入約 70 億韓元的 AI 路口與行人號誌系統，對國內緊急車輛優先號誌很有參考價值。",
           "sources": [
             {
-              "name": "Automotive News",
-              "url": "https://www.autonews.com/regulation-safety/an-house-vote-china-ban-1204/"
-            },
-            {
-              "name": "USA Today",
-              "url": "https://www.usatoday.com/story/cars/technology/2026/12/04/congress-cheap-chinese-car-ban/93073829007/"
+              "name": "Seoul Economic Daily",
+              "url": "https://en.sedaily.com/society/2026/12/02/goyang-turns-to-ai-signals-road-diets-to-cut-commutes-by-30"
             }
           ]
         },
         {
-          "title": "福建高速公路隧道火災釀 22 死",
-          "text": "據央視報導，福建省一處高速公路隧道發生火災，造成 22 人死亡。事件再度凸顯隧道火災偵測、通風排煙與即時疏散導引等交通控制系統的重要性，值得國內隧道管理單位對照檢視。",
+          "title": "納許維爾擴增 100 個光達＋AI 智慧號誌路口",
+          "text": "Ouster 的 BlueCity 系統用光達產生 3D 交通動態，可偵測約 500 英尺外的移動物體，依行人與車流即時調整號誌，例如替行動較慢的行人延長過街時間。光達不受光線影響且不拍攝人臉，是兼顧隱私的路口感知方案。",
           "sources": [
             {
-              "name": "Bloomberg",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-05/china-highway-tunnel-fire-kills-22-in-fujian-province-cctv-says"
+              "name": "CMU Safety21",
+              "url": "https://safety21.cmu.edu/2026/12/02/smarter-traffic-lights/"
             }
           ]
         }
@@ -90,12 +86,22 @@
       "title": "智慧水資源",
       "items": [
         {
-          "title": "Xylem Vue 開發水務 AI 代理，重大操作仍須人工核准",
-          "text": "Xylem Vue 於 12/1 宣布打造名為 Vue Harness 的編排與治理層，搭配 Smart Water Engine，讓生成式 AI 結合營運數據與水務人員經驗，擷取資訊、分析狀況並提出行動建議。高影響操作保留人工核准，兼顧資料主權、經驗傳承，並降低員工私用外部 AI 工具的風險。",
+          "title": "內政黑客松「水韌先知」：AI 預測污水進流量與尖峰",
+          "text": "內政部 12/2 公布 2026 內政黑客松結果，國土管理署下水道組與臺南市水利局等單位的「水韌先知」獲銅獎：整合污水廠內外部水情資料，用 AI 預測進流量與尖峰時段，協助提前安排抽水調度與緊急疏流。這是 AI 從水情預警延伸到下水道營運的實例。",
           "sources": [
             {
-              "name": "Water Online",
-              "url": "https://www.wateronline.com/doc/xylem-vue-is-developing-ai-agents-to-improve-decision-making-and-data-governance-for-water-operators-0001"
+              "name": "新華報導",
+              "url": "https://ccss3172.blogspot.com/2026/12/ai.html"
+            }
+          ]
+        },
+        {
+          "title": "農水署高雄創新中心獲公共工程金質獎，結合智慧灌溉與物聯網",
+          "text": "農田水利署高雄管理處的「高雄農田水利創新中心」獲第 26 屆公共工程金質獎建築類優等，核心為智慧灌溉、物聯網與科技展示，施工採 BIM 三維衝突檢討。中心將作為產官學合作基地，強化灌溉管理與氣候調適韌性。",
+          "sources": [
+            {
+              "name": "yam 蕃新聞",
+              "url": "https://n.yam.com/Article/20261203233563"
             }
           ]
         }
@@ -107,32 +113,32 @@
       "title": "科技",
       "items": [
         {
-          "title": "台積電亞利桑那再加碼 1,000 億美元，總投資達 2,650 億",
-          "text": "台積電在亞利桑那第五座晶圓廠動土典禮上宣布再投資 1,000 億美元；自 2020 年選定鳳凰城以來，投資規模已從 120 億美元擴大到 2,650 億美元。蘋果庫克、AMD 蘇姿丰、博通陳福陽、高通 Amon 出席，黃仁勳缺席。",
+          "title": "Nvidia 加強台灣 AI 伺服器出口審查，傳要求仁寶、華碩暫停出貨",
+          "text": "鉅亨網引述外媒報導，Nvidia 要求合作夥伴提供更多文件、逐批確認目的地與最終使用者，並要求仁寶、華碩暫停出貨搭載先進晶片的 AI 伺服器。報導估計出貨延誤時每季恐有 30 億至 40 億美元營收受影響，美國新規也把遠端算力租用納入管制。",
           "sources": [
             {
-              "name": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
+              "name": "鉅亨網",
+              "url": "https://news.cnyes.com/news/id/6681442"
             }
           ]
         },
         {
-          "title": "NSA 敦促轉向後量子密碼，Schneier 轉述「P-256 已被破解」未證實消息",
-          "text": "NSA 要求國家安全系統立即轉向後量子密碼（PQC），並先盤點金鑰交換、簽章與憑證演算法。Schneier 表示聽聞 P-256 遭破解但不知細節、認為不必恐慌；CISA 評估並非立即且廣泛的威脅，NIST 仍對 PQC 標準有信心。資訊單位宜啟動密碼資產盤點。",
+          "title": "DeepRoute.ai：三年內自駕車將大規模無人營運",
+          "text": "DeepRoute.ai 副總裁 Liu Xuan 在 Fortune 澳門會議表示，搭載其駕駛輔助系統的車輛已逾 60 萬輛（4 月時為 30 萬輛），Robotaxi 已在上海等 3 個中國城市營運，並洽談香港、阿聯酋與沙烏地。這比麥肯錫預估的 2040 年普及時程早了十年以上。",
           "sources": [
             {
-              "name": "Schneier on Security",
-              "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"
+              "name": "Fortune",
+              "url": "https://fortune.com/2026/12/04/driverless-cars-at-scale-coming-within-three-years"
             }
           ]
         },
         {
-          "title": "SK 海力士傳放棄紐約 450 億美元 NAND 廠計畫",
-          "text": "路透引述消息人士指出，SK 海力士放棄在紐約州北部興建 450 億美元 NAND 工廠的計畫。與台積電加碼形成對比，顯示美國半導體投資正向 AI 邏輯晶片集中。",
+          "title": "Chrome 明年 3 月起不再信任部分常用 HTTPS 憑證",
+          "text": "Ars Technica 報導，Chrome 將從 3 月起停止信任部分常用的 HTTPS 憑證。機關網站與對外服務應先確認憑證簽發來源，提早排定更換，避免使用者連線時出現警告。",
           "sources": [
             {
-              "name": "Reuters",
-              "url": "https://www.reuters.com/business/media-telecom/sk-hynix-drops-45-billion-nand-factory-plan-upstate-new-york-sources-2026-12-04/"
+              "name": "Ars Technica",
+              "url": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/"
             }
           ]
         }
@@ -144,44 +150,44 @@
       "title": "財經",
       "items": [
         {
-          "title": "Nvidia 延後提交季報、股價盤中重挫逾 8%",
-          "text": "Nvidia 因內部控制存在重大缺陷延後提交季度報告；黃仁勳在參議院作證時表示相信搭載其晶片的電腦正遭走私至中國。股價於美東週五上午約 10:40 下跌逾 8%，報 137.60 美元，每股跌 12.97 美元。",
+          "title": "週五美股 AI 拋售：Nvidia 跌 7.8%，那指重挫 2.4%",
+          "text": "S&P 500 跌 1.5% 收 7,297.07 點、道瓊跌 0.8% 收 50,760.79 點、那斯達克跌 2.4% 收 24,186.78 點，週五的跌幅抹去了整週漲幅。導火線包括 OpenAI 第四季營收落後內部目標的報導，以及 11 月非農就業減少 6,000 人（預估增加 9 萬）；10 年期美債殖利率從 5.07% 降至 5.01%。",
           "sources": [
             {
-              "name": "WSJ",
-              "url": "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645"
+              "name": "AP（WHEC 轉載）",
+              "url": "https://www.whec.com/ap-top-news/sharp-drops-for-nvidia-and-other-ai-stocks-wipe-out-wall-streets-gain-for-the-week/"
+            }
+          ]
+        },
+        {
+          "title": "台積電赴美投資說法分歧：川普稱 3,650 億、台積電稱仍 2,650 億美元",
+          "text": "川普 12/4 出席台積電亞利桑那擴廠動土典禮後表示，魏哲家宣布加碼 1,000 億美元，使投資總額增至 3,650 億美元；台積電方面則表示目前已宣布的金額仍為 2,650 億美元。投資數字以公司正式公告為準。",
+          "sources": [
+            {
+              "name": "聯合新聞網",
+              "url": "https://udn.com/news/story/6813/9922783"
+            }
+          ]
+        },
+        {
+          "title": "社群熱議（PTT 股票板）：股市、比特幣、黃金齊跌，散戶情緒轉空",
+          "text": "PTT 股票板〈股市.btc.黃金 都在跌？〉獲 84 推，〈2026/12/04 盤後閒聊〉推文數爆，另有〈台指期（空）一堆利空你還不敢空的嗎？〉與〈利空消息連發後的投資技巧〉等文，顯示週末散戶情緒偏空、普遍在找避險方式。以上為社群討論，不代表事實或市場方向。",
+          "sources": [
+            {
+              "name": "PTT〈股市.btc.黃金 都在跌？〉",
+              "url": "https://www.ptt.cc/bbs/Stock/M.1796443347.A.0CE.html"
             },
             {
-              "name": "Yahoo Finance",
-              "url": "https://ca.finance.yahoo.com/news/nvidia-shares-fall-almost-9-155100618.html"
-            }
-          ]
-        },
-        {
-          "title": "美國 11 月就業意外減少 6,000 人，失業率降至 4%",
-          "text": "美國 11 月非農就業減少 6,000 個職位，遠低於市場預期的增加 9 萬個；失業率由 10 月的 4.1% 降至 4%。勞動市場轉弱將牽動 Fed 後續利率路徑。",
-          "sources": [
-            {
-              "name": "CBS News",
-              "url": "https://www.cbsnews.com/news/november-jobs-report-us-hiring-unemployment-rate/"
-            }
-          ]
-        },
-        {
-          "title": "社群熱議（PTT 股票板）：黃仁勳閉門作證逐字稿爆文",
-          "text": "PTT 股票板〈[新聞] 黃仁勳眾院閉門作證逐字稿曝光！說不記…〉推文數達「爆」，〈台積電亞利桑那 P5 動土〉〈OpenAI 營收不如預期 甲骨文違約保障成…〉也有 40–55 推。網友焦點集中在 Nvidia 治理風波與台積電美國布局對台股的影響（以上為社群討論，非事實陳述）。",
-          "sources": [
-            {
-              "name": "PTT Stock",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1796432905.A.76E.html"
+              "name": "PTT〈盤後閒聊〉",
+              "url": "https://www.ptt.cc/bbs/Stock/M.1796364005.A.E68.html"
             }
           ]
         }
       ]
     }
   ],
-  "count": 12,
+  "count": 13,
   "disclaimer": "本文僅供資訊參考，非投資建議。",
-  "source": "https://docs.google.com/document/d/14IHi8H5zwcyX5iUBGvTV7rj9FxVqqXmO/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
-  "updatedAt": "2026-12-05T03:59:37.559Z"
+  "source": "https://docs.google.com/document/d/1azRcNuB2CGPfB3c8vgGtDOl7va_k9kAg/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+  "updatedAt": "2026-12-06T03:56:19.083Z"
 }

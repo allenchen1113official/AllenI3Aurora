@@ -1,5 +1,198 @@
 [
   {
+    "ymd": "20261206",
+    "date": "2026.12.06",
+    "dateLabel": "2026/12/06（日）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.06 OpenAI 與 Anthropic 罕見發布聯合聲明，證實 NSA 本週的加密警告正是源自兩家公司的研究發現：AI 已找出現行加密技術的數學弱點，兩家公司把自家系統升級提前到 2027 年上半年。後量子密碼遷移從長期規劃變成眼前的工作。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "OpenAI 與 Anthropic 罕見發布聯合聲明，證實 NSA 本週的加密警告正是源自兩家公司的研究發現：AI 已找出現行加密技術的數學弱點，兩家公司把自家系統升級提前到 2027 年上半年。後量子密碼遷移從長期規劃變成眼前的工作。",
+      "週五美股 AI 拋售加劇：Nvidia 重挫 7.8%，那斯達克跌 2.4%、S&P 500 跌 1.5%，抹去整週漲幅；Nvidia 又要求仁寶、華碩暫停部分 AI 伺服器出貨以加強出口審查，週一台股供應鏈承壓。",
+      "AI 號誌從試點走向擴大部署：韓國高陽市導入 AI 號誌後，消防與救護車行車時間縮短 62.1%；美國納許維爾再增 100 個光達智慧號誌路口。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "OpenAI × Anthropic 聯合聲明：AI 已找出現行加密的數學弱點",
+            "text": "兩家公司 12/5 證實，測試未公開模型時發現廣泛用於銀行交易、私人通訊的加密技術存在數學層面的弱點，這也是 NSA 12/2 發出警告的原因；兩家公司表示目前沒有立即的公眾威脅，具體方法不公開，並把自家系統升級提前到 2027 年上半年。後量子密碼（PQC）不受這次發現影響，企業與公部門的密碼資產盤點應該提前進行。",
+            "sources": [
+              {
+                "name": "聯合新聞網",
+                "url": "https://udn.com/news/amp/story/6811/9922824"
+              },
+              {
+                "name": "PBS NewsHour",
+                "url": "https://pbs.org/newshour/nation/tech-companies-back-u-s-call-to-upgrade-encryption-systems-as-cybersecurity-fears-mount"
+              }
+            ]
+          },
+          {
+            "title": "OpenAI 廣告年化營收 30 億美元，但以「網購星期一」單日推估",
+            "text": "財務長 Sarah Friar 表示 ChatGPT 廣告年化營收已達 30 億美元、廣告主逾 10 萬家，但坦言這個數字是用 11/30 流量高峰單日推估的。報導也指出 OpenAI 新一輪募資的目標估值已下修至 1.25 兆美元，市場對 AI 營收品質的檢驗越來越嚴格。",
+            "sources": [
+              {
+                "name": "聯合新聞網／經濟日報",
+                "url": "https://udn.com/news/story/6811/9922401"
+              }
+            ]
+          },
+          {
+            "title": "紐時：美國政府機構遭入侵事件涉中國與 AI 輔助",
+            "text": "《紐約時報》報導，美國政府機構的電腦入侵事件被指與中國有關，攻擊過程涉及 AI 輔助。加上本週的加密警訊，AI 同時成為攻擊與防禦工具，公部門資安防護的節奏需要跟上。",
+            "sources": [
+              {
+                "name": "The New York Times",
+                "url": "https://www.nytimes.com/2026/12/04/us/politics/ai-china-computer-security.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "韓國高陽 AI 號誌上路：緊急車輛行車時間縮短 62.1%",
+            "text": "高陽市 4 月起在花井路 7 個路口導入即時 AI 號誌，尖峰延滯減少 7.57%，消防車與救護車行車時間從 11 分 16 秒縮短為 4 分 16 秒。明年將擴大到約 20 個路口，並獲國土交通部 AX Sprint 計畫支持，導入約 70 億韓元的 AI 路口與行人號誌系統，對國內緊急車輛優先號誌很有參考價值。",
+            "sources": [
+              {
+                "name": "Seoul Economic Daily",
+                "url": "https://en.sedaily.com/society/2026/12/02/goyang-turns-to-ai-signals-road-diets-to-cut-commutes-by-30"
+              }
+            ]
+          },
+          {
+            "title": "納許維爾擴增 100 個光達＋AI 智慧號誌路口",
+            "text": "Ouster 的 BlueCity 系統用光達產生 3D 交通動態，可偵測約 500 英尺外的移動物體，依行人與車流即時調整號誌，例如替行動較慢的行人延長過街時間。光達不受光線影響且不拍攝人臉，是兼顧隱私的路口感知方案。",
+            "sources": [
+              {
+                "name": "CMU Safety21",
+                "url": "https://safety21.cmu.edu/2026/12/02/smarter-traffic-lights/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "內政黑客松「水韌先知」：AI 預測污水進流量與尖峰",
+            "text": "內政部 12/2 公布 2026 內政黑客松結果，國土管理署下水道組與臺南市水利局等單位的「水韌先知」獲銅獎：整合污水廠內外部水情資料，用 AI 預測進流量與尖峰時段，協助提前安排抽水調度與緊急疏流。這是 AI 從水情預警延伸到下水道營運的實例。",
+            "sources": [
+              {
+                "name": "新華報導",
+                "url": "https://ccss3172.blogspot.com/2026/12/ai.html"
+              }
+            ]
+          },
+          {
+            "title": "農水署高雄創新中心獲公共工程金質獎，結合智慧灌溉與物聯網",
+            "text": "農田水利署高雄管理處的「高雄農田水利創新中心」獲第 26 屆公共工程金質獎建築類優等，核心為智慧灌溉、物聯網與科技展示，施工採 BIM 三維衝突檢討。中心將作為產官學合作基地，強化灌溉管理與氣候調適韌性。",
+            "sources": [
+              {
+                "name": "yam 蕃新聞",
+                "url": "https://n.yam.com/Article/20261203233563"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "Nvidia 加強台灣 AI 伺服器出口審查，傳要求仁寶、華碩暫停出貨",
+            "text": "鉅亨網引述外媒報導，Nvidia 要求合作夥伴提供更多文件、逐批確認目的地與最終使用者，並要求仁寶、華碩暫停出貨搭載先進晶片的 AI 伺服器。報導估計出貨延誤時每季恐有 30 億至 40 億美元營收受影響，美國新規也把遠端算力租用納入管制。",
+            "sources": [
+              {
+                "name": "鉅亨網",
+                "url": "https://news.cnyes.com/news/id/6681442"
+              }
+            ]
+          },
+          {
+            "title": "DeepRoute.ai：三年內自駕車將大規模無人營運",
+            "text": "DeepRoute.ai 副總裁 Liu Xuan 在 Fortune 澳門會議表示，搭載其駕駛輔助系統的車輛已逾 60 萬輛（4 月時為 30 萬輛），Robotaxi 已在上海等 3 個中國城市營運，並洽談香港、阿聯酋與沙烏地。這比麥肯錫預估的 2040 年普及時程早了十年以上。",
+            "sources": [
+              {
+                "name": "Fortune",
+                "url": "https://fortune.com/2026/12/04/driverless-cars-at-scale-coming-within-three-years"
+              }
+            ]
+          },
+          {
+            "title": "Chrome 明年 3 月起不再信任部分常用 HTTPS 憑證",
+            "text": "Ars Technica 報導，Chrome 將從 3 月起停止信任部分常用的 HTTPS 憑證。機關網站與對外服務應先確認憑證簽發來源，提早排定更換，避免使用者連線時出現警告。",
+            "sources": [
+              {
+                "name": "Ars Technica",
+                "url": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "週五美股 AI 拋售：Nvidia 跌 7.8%，那指重挫 2.4%",
+            "text": "S&P 500 跌 1.5% 收 7,297.07 點、道瓊跌 0.8% 收 50,760.79 點、那斯達克跌 2.4% 收 24,186.78 點，週五的跌幅抹去了整週漲幅。導火線包括 OpenAI 第四季營收落後內部目標的報導，以及 11 月非農就業減少 6,000 人（預估增加 9 萬）；10 年期美債殖利率從 5.07% 降至 5.01%。",
+            "sources": [
+              {
+                "name": "AP（WHEC 轉載）",
+                "url": "https://www.whec.com/ap-top-news/sharp-drops-for-nvidia-and-other-ai-stocks-wipe-out-wall-streets-gain-for-the-week/"
+              }
+            ]
+          },
+          {
+            "title": "台積電赴美投資說法分歧：川普稱 3,650 億、台積電稱仍 2,650 億美元",
+            "text": "川普 12/4 出席台積電亞利桑那擴廠動土典禮後表示，魏哲家宣布加碼 1,000 億美元，使投資總額增至 3,650 億美元；台積電方面則表示目前已宣布的金額仍為 2,650 億美元。投資數字以公司正式公告為準。",
+            "sources": [
+              {
+                "name": "聯合新聞網",
+                "url": "https://udn.com/news/story/6813/9922783"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議（PTT 股票板）：股市、比特幣、黃金齊跌，散戶情緒轉空",
+            "text": "PTT 股票板〈股市.btc.黃金 都在跌？〉獲 84 推，〈2026/12/04 盤後閒聊〉推文數爆，另有〈台指期（空）一堆利空你還不敢空的嗎？〉與〈利空消息連發後的投資技巧〉等文，顯示週末散戶情緒偏空、普遍在找避險方式。以上為社群討論，不代表事實或市場方向。",
+            "sources": [
+              {
+                "name": "PTT〈股市.btc.黃金 都在跌？〉",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1796443347.A.0CE.html"
+              },
+              {
+                "name": "PTT〈盤後閒聊〉",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1796364005.A.E68.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1azRcNuB2CGPfB3c8vgGtDOl7va_k9kAg/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-06T03:56:19.083Z"
+  },
+  {
     "ymd": "20261205",
     "date": "2026.12.05",
     "dateLabel": "2026/12/05（六）",
