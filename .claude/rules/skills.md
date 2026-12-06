@@ -1,11 +1,12 @@
 ---
 paths:
   - "**/SKILL.md"
-  - "finance/*-skill/**"
-  - "podcast/*-skill/**"
+  - ".claude/skills/**"
 ---
 
 # Skill 建立、測試與 Google Drive 備份
+
+- **repo 內的位置**：專案 skill 一律放 `.claude/skills/<skill名>/`（`SKILL.md`＋`scripts/` 程式與範例檔＋`review/` 測試檢視頁、示範產出與還原說明），Claude Code 會自動發現、可用 `/<skill名>` 呼叫。新 skill 驗收後也放這裡。下方 Drive 備份的資料夾慣例不變。
 
 ## Skill 建立與測試流程（把可重複的產出流程打包成 skill 時照此做）
 1. **建立**：以 `skill-creator` skill 進行；形式比照 `taiex-heatmap` —— `SKILL.md`（觸發時機寫進 frontmatter description、執行步驟、產後驗證清單、已知環境限制）＋ `scripts/`（把本次調校好的程式原樣打包，並註明「照抄執行、不要重新設計」）。附 `episode/data` 範例檔供試跑。腳本要與 repo 解耦（輸出預設目前目錄、相依自動解決如字型自動下載）。
