@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-ailanren-20261206",
+  "date": "2026-12-06",
+  "title": "如何把頂尖業務裝進 AI Agent？Monaco 用 5 層骨架，重新聯絡回覆率破 30%",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261206#pn-ailanren-20261206",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_ailanren-20261206_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_ailanren-20261206_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_ailanren-20261206_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-06T14:03:51+08:00"
+}

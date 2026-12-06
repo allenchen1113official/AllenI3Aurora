@@ -1,0 +1,12 @@
+如何把頂尖業務裝進 AI Agent？Monaco 用 5 層骨架，重新聯絡回覆率破 30%
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/06
+🎧 節目來源：AI懶人報〈EP503 – 把頂尖業務裝進 AI Agent：Mona…〉
+
+最有感的一句：AI agent 做得對不對，不是工程師說了算，是最懂那一行的專家說了算。
+
+Monaco 的 Mihail Eric 講的是業務，但我覺得放哪行都成立。叫 AI 寫東西很容易，難的是你有沒有一套「什麼叫好」的標準。他們讓業務專家來訂評分標準，每一步還留下 trace。
+
+你現在用 AI 做事，是自己在把關，還是只看它寫得通不通順？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261206#pn-ailanren-20261206
+#Podcast重點筆記
