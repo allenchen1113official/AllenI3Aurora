@@ -18,6 +18,12 @@
 ## Skill 建立、測試與 Google Drive 備份
 - 把可重複的產出流程打包成 skill、或把 skill／二進位產出備份到 Drive 之前，先 Read `.claude/rules/skills.md` 照做。
 
+## Claude Code 自動化（`.claude/`）
+- **Hooks**（`.claude/settings.json`→`.claude/hooks/*.mjs`）：寫檔前擋金鑰／Token（公開 repo）；寫檔後檢查排程 cron 的台北註解、`firestore.rules` 版次、UTC「今天」寫法；收工前有未合併的程式變更就跑 Node 測試（改到 `.py` 另跑 Python 測試、裝了 oxlint 再跑 lint），失敗會擋下。改 hook 後跑 `node --test .claude/hooks/hooks.test.mjs`。
+- **Subagents**（`.claude/agents/`）：改 Firestore 規則或寫入欄位後用 `firestore-rules-reviewer`；改排程或輪詢後用 `workflow-schedule-reviewer`。兩者只審查不修改。
+- **Skills**（`.claude/skills/`）：圖卡與筆記類產出流程、設計系統。
+- **MCP**（`.mcp.json`）：`firebase`（限 Firestore；連的是正式資料，寫入與刪除前先向 Allen 確認）、`playwright`（改前台／後台畫面後開頁面檢查版面與 console 錯誤）。
+
 ## 專案概要
 - 純前端靜態網站（GitHub Pages），React 透過瀏覽器端 Babel standalone 載入，無建置步驟、無後端。
 - 資料層：Firestore（`aurora-data.js`）覆蓋 `kit.jsx` 內建預設；讀取失敗則保留內建值。
