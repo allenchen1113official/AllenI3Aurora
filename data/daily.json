@@ -1,12 +1,12 @@
 {
-  "date": "2026.12.06",
-  "dateLabel": "2026/12/06（日）",
-  "asOf": "2026.12.06",
+  "date": "2026.12.07",
+  "dateLabel": "2026/12/07（一）",
+  "asOf": "2026.12.07",
   "title": "艾倫極光日報",
   "subtitle": "每日科技與生活動態",
-  "summary": "【日報】艾倫極光日報｜2026.12.06 本週最值得關注的是「規則與落地」：FAA 超視距 Part 108 最終規則 12/7 到期、仍待白宮審查，結果將左右無人機配送與農噴的商業化節奏。同時，… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+  "summary": "【日報】艾倫極光日報｜2026.12.07 今天是美國 FAA Part 108 超視距（BVLOS）規則的國會期限，最終規則仍卡在白宮審查，將牽動無人機配送與農噴的商業化節奏。智慧家庭方面，Home Assistant 2026.12 把 Matter 車庫門、柵門納入支援；… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
   "hashtags": "#艾倫極光日報 #日報 #智慧農業 #智慧家庭 #無人機 #冰島旅行 #攝影 #薩克斯風 #網球 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
-  "focusNote": "本週最值得關注的是「規則與落地」：FAA 超視距 Part 108 最終規則 12/7 到期、仍待白宮審查，結果將左右無人機配送與農噴的商業化節奏。同時，AI 與自動化正從展示走向實用——Niqo 離線 AI 噴藥機、Lumo 遠端閥門與 Home Assistant 支援 Matter 1.5 開合裝置，都是可以直接用上的技術。",
+  "focusNote": "今天是美國 FAA Part 108 超視距（BVLOS）規則的國會期限，最終規則仍卡在白宮審查，將牽動無人機配送與農噴的商業化節奏。智慧家庭方面，Home Assistant 2026.12 把 Matter 車庫門、柵門納入支援；網球則有 12/9 開打的 Next Gen ATP Finals 值得關注。另外，放克薩克斯風傳奇 Maceo Parker 辭世，享壽 83 歲。",
   "sections": [
     {
       "tag": "農業",
@@ -14,19 +14,19 @@
       "title": "智慧農業",
       "items": [
         {
-          "text": "Lumo × Nelson 推出智慧閥門升級套件：可將既有 Nelson 1000 灌溉閥門改為遠端控制，加裝流量計並在漏水、堵塞與壓力異常時發出警示；Lumo 平台已在 250 座以上農場運作。",
-          "sourceName": "GrowinAgri",
+          "text": "Nelson × Lumo 智慧閥門套件：可將既有 2–4 吋灌溉閥升級為遠端控制，內建流量計即時回報水量與水壓，漏水、堵塞即發警報；Lumo 平台已在逾 250 座農場運作。",
+          "sourceName": "GrowInAgri Daily",
           "source": "https://growinagri.substack.com/p/3rd-december-2026-growinagri-daily"
         },
         {
-          "text": "Niqo 發表 Solo AI 精準噴藥系統：改裝一般曳引機即可以時速 7.5 公里精準噴藥，車載 AI 可完全離線運作；美國已開放訂購，2027 年 1 月出貨。",
-          "sourceName": "GrowinAgri",
+          "text": "Niqo Solo AI 噴藥系統：可加裝於一般曳引機的 AI 精準噴藥套件，時速最高 7.5 公里、可完全離線運作，美國已開放訂購，2027 年 1 月出貨。",
+          "sourceName": "GrowInAgri Daily",
           "source": "https://growinagri.substack.com/p/3rd-december-2026-growinagri-daily"
         },
         {
-          "text": "BioCentral Ag 推出 TriCore 微生物平台：結合固氮、保氮與土壤殘留修復三種功能，將於 12/7–10 芝加哥 ASTA 種子大會展出並尋求種子公司合作。",
-          "sourceName": "GrowinAgri",
-          "source": "https://growinagri.substack.com/p/3rd-december-2026-growinagri-daily"
+          "text": "愛達荷種子業者試用無人機：當地種子生產者測試以無人機施藥、放蟲、計算株數與預估產量；愛達荷州甜玉米、洋蔥、胡蘿蔔與豆類種子產量全美第一。",
+          "sourceName": "KTVB / Yahoo News",
+          "source": "https://yahoo.com/news/science/articles/inside-ag-seed-producers-look-004356816.html"
         }
       ]
     },
@@ -36,19 +36,19 @@
       "title": "智慧家庭 / IoT",
       "items": [
         {
-          "text": "Home Assistant 2026.12 正式版支援 Matter 1.5 開合裝置：Matter 1.5 的車庫門、大門與天窗可直接控制；延長線每個插座拆成獨立裝置，Matter 攝影機也能切換夜視模式。",
-          "sourceName": "Smart Home Centre",
-          "source": "https://yoursmarthomecentre.com/home-assistant-2026-12-matter-garage-doors-power-strips/"
+          "text": "Home Assistant 2026.12 支援 Matter 車庫門與大門：12/2 發布的新版支援 Matter 1.5 開合類裝置（車庫門、柵門、屋頂窗），Matter 攝影機可切換夜視模式。",
+          "sourceName": "Home Assistant",
+          "source": "https://www.home-assistant.io/blog/2026/12/02/release-202612/"
         },
         {
-          "text": "Apple HomeView 智慧顯示器大缺貨：11/13 上市的 US$299 HomeView 候補 8–10 週，多數新訂單延至 2027 年 2 月中下旬；第四代 Apple TV 4K 供貨同樣吃緊。",
-          "sourceName": "MacDailyNews",
-          "source": "https://macdailynews.com/2026/12/03/apples-smart-home-christmas-crunch-homeview-pushed-to-february-2027-as-apple-tv-4k-supply-tightens"
+          "text": "Apple Home Collection 再開放三款 LG 配件訂購：LG 智慧恆溫器（US$199.95）、泛光燈攝影機（US$399.95）與溫度感測器（US$39.95）開放下單，預計 12/14–18 到貨。",
+          "sourceName": "9to5Mac",
+          "source": "https://9to5mac.com/2026/12/04/three-new-apple-home-collection-accessories-now-available-to-order"
         },
         {
-          "text": "Google Home 秋季更新：Gemini for Home 擴大上線：12 月擴展至印度與巴西，回應速度最多快 20%，並以公開預覽推出 Google Wallet 數位家門鑰匙。",
-          "sourceName": "UnboxDaily",
-          "source": "https://unboxdailyhq.com/digital-home-keys-and-faster-gemini-arrive-in-google-home/"
+          "text": "HA 新版窗簾拖曳控制與多段按鍵觸發：窗簾對話框改為可直接拖曳的圖像控制；實體遙控器與壁掛開關支援雙擊、三擊、四擊及長按觸發自動化。",
+          "sourceName": "TechEnclave",
+          "source": "https://techenclave.com/news/items/home-assistant-2026-12-adds-drag-controls-for-blinds-and-multi-press-buttons"
         }
       ]
     },
@@ -58,19 +58,19 @@
       "title": "無人機系統",
       "items": [
         {
-          "text": "FAA 超視距（BVLOS）Part 108 最終規則面臨 12/7 法定期限：截至 12/1 規則仍在白宮 OIRA 審查、尚無公布日期；草案允許最重 1,320 磅無人機，並新增 Part 146 資料服務商規範。",
-          "sourceName": "DroneLife",
-          "source": "https://dronelife.com/2026/12/01/faa-bvlos-rule-december-7-deadline/"
-        },
-        {
-          "text": "瑞典無人機送 AED 救回心跳停止患者：西瑞典區域計畫讓 Everdrone 無人機與救護車同步出勤，鄰居取下 AED 並施行 CPR，成功讓患者恢復心跳。",
+          "text": "FAA Part 108 BVLOS 規則今日屆國會期限：國會要求的最終規則期限為 12 月 7 日，但截至 12/1 仍在白宮 OIRA 審查；同時 DJI 自 12/1 起停止支援 Inspire 2 等 11 款舊機。",
           "sourceName": "DroneXL",
           "source": "https://dronexl.co/2026/12/04/drone-news-faa-bvlos-deadline-aed-save-dji-ends-support/"
         },
         {
-          "text": "DJI 12/1 起停止支援 11 款舊產品：包括 Inspire 2、CrystalSky 螢幕、初代 DJI FPV 系統等，不再提供技術支援與維修，產品仍可使用。",
+          "text": "G20 邁阿密峰會禁飛令：FAA 公告 12/11–16 於北邁阿密 Doral 周邊 9 海里全天禁飛無人機，12/6–9 白天另有測試禁飛時段。",
           "sourceName": "DroneXL",
-          "source": "https://dronexl.co/2026/12/04/drone-news-faa-bvlos-deadline-aed-save-dji-ends-support/"
+          "source": "https://dronexl.co/2026/12/05/faa-g20-drone-ban-miami-doral-test-tfrs-start-sunday/"
+        },
+        {
+          "text": "量子磁力計無人機偵測沉船：QuantX Labs 在南澳以無人機搭載 SENTIO 量子磁力計，成功偵測已知沉船的磁場特徵，屬澳洲國防資助試驗。",
+          "sourceName": "DroneXL",
+          "source": "https://dronexl.co/2026/12/06/quantx-labs-sentio-quantum-magnetometer-drone-shipwreck/"
         }
       ]
     },
@@ -80,19 +80,19 @@
       "title": "冰島旅行",
       "items": [
         {
-          "text": "中部高地發布黃色強風警報：12/3 全日南至西南風 15–23 m/s、山區陣風更強，冰島氣象局建議勿前往中部高地。",
+          "text": "米湖 Dimmuborgir 聖誕小矮人洞穴開放：Yule Lads 洞穴 12/5 起開放，另於 12/6、12–13、19–20、22–23 日開放，門票 ISK 2,300，6 歲以下免費。",
+          "sourceName": "Iceland Review",
+          "source": "https://www.icelandreview.com/news/dimmuborgir-yule-lads-christmas-2026/"
+        },
+        {
+          "text": "中央高地黃色警報，自駕請先查路況：12/3 中央高地風速達 15–23 m/s、山區陣風更強，不建議前往；自駕前務必查看官方警報與道路狀況。",
           "sourceName": "Iceland Review",
           "source": "https://www.icelandreview.com/news/iceland-yellow-weather-alert-central-highlands-december-3-2026/"
         },
         {
-          "text": "12/1 起航空公司須向冰島提供旅客訂位資料：所有飛冰島的航空公司須將訂位紀錄交給警方與海關，用於風險評估與邊境管制。",
+          "text": "冰島、格陵蘭、法羅群島續簽觀光合作：三地政府續簽 Vestnorden 觀光合作協議，提升西北歐地區國際能見度並推動永續目的地發展。",
           "sourceName": "Iceland Review",
-          "source": "https://www.icelandreview.com/news/iceland-airlines-passenger-booking-data/"
-        },
-        {
-          "text": "12 月極光觀測指南：把握 12/5–13 新月週：雷克雅維克冬至日照僅約 4 小時 17 分；推薦 Þingvellir、Jökulsárlón 與 Mývatn，天氣比太陽活動更關鍵（指南 11/25 更新）。",
-          "sourceName": "Aurora Iceland",
-          "source": "https://www.aurora-iceland.com/blog/northern-lights-iceland-december-2026/"
+          "source": "https://www.icelandreview.com/news/west-nordic-countries-renew-tourism-partnership/"
         }
       ]
     },
@@ -102,19 +102,19 @@
       "title": "攝影",
       "items": [
         {
-          "text": "Nikon Z70 正式發表：4,100 萬畫素 APS-C、8K/60p N-RAW、約 120fps 連拍與 7.5 級機身防震；機身建議售價 US$2,199.95，12 月中出貨。",
-          "sourceName": "Nikon Rumors",
-          "source": "https://nikonrumors.com/2026/12/02/nikon-z70-aps-c-flagship-camera-officially-announced-pre-orders-now-open.aspx"
-        },
-        {
-          "text": "Canon 傳 2027 年推出「高階」APS-C 新機：據 Canon Rumors 報導，新機定位介於 EOS R10 與 R7 之間，可能於 2027 年 2 月 CP+ 亮相。",
+          "text": "Canon 傳 2027 年推「高階」APS-C 新系列：據報導 Canon 將推出定位更高階的 APS-C 無反相機產品線，預計 2027 年登場。",
           "sourceName": "Digital Camera World",
-          "source": "https://digitalcameraworld.com/cameras/mirrorless-cameras/canon-is-launching-a-new-upmarket-aps-c-camera-line-in-2027-report"
+          "source": "https://www.digitalcameraworld.com/cameras/mirrorless-cameras/canon-is-launching-a-new-upmarket-aps-c-camera-line-in-2027-report"
         },
         {
-          "text": "Sony 歐洲相機好康（12/3）：A7 IV 機身 €1,999（-29%）、Alpha 1 €5,099、ZV-E1 含 28-60mm 鏡頭 €2,299。",
-          "sourceName": "Sony Alpha Rumors",
-          "source": "https://sonyalpharumors.com/amazon-deals-2026-12-03"
+          "text": "2026 年度大眾最愛天氣照揭曉：Mahmudul Hasan 拍攝晨霧中如浪起伏的茶園山丘，獲選年度大眾最愛天氣攝影作品，值得學習晨霧光影構圖。",
+          "sourceName": "Digital Camera World",
+          "source": "https://www.digitalcameraworld.com/photography/awards-and-competitions/rolling-hills-rise-like-waves-through-the-dawn-mist-in-the-publics-favorite-weather-photograph-of-2026"
+        },
+        {
+          "text": "緬懷瑞士攝影大師 René Groebli：以蜜月中為妻子拍攝的系列成為經典，今年以 98 歲辭世，回顧其作品賞析。",
+          "sourceName": "Digital Camera World",
+          "source": "https://www.digitalcameraworld.com/photography/galleries-and-exhibitions/he-photographed-his-wife-on-their-honeymoon-and-created-a-classic-remembering-rene-groebli-who-died-this-year-aged-98"
         }
       ]
     },
@@ -124,17 +124,17 @@
       "title": "薩克斯風",
       "items": [
         {
-          "text": "放克薩克斯風傳奇 Maceo Parker 辭世，享壽 83 歲：20 歲加入 James Brown 樂團，並與 Prince、Keith Richards 等合作，個人專輯有《Roots Revisited》。",
-          "sourceName": "mxdwn Music",
-          "source": "https://music.mxdwn.com/2026/12/03/news/rip-maceo-parker-saxophonist-for-james-brown-prince-dead-at-83"
+          "text": "放克薩克斯風傳奇 Maceo Parker 辭世：曾為 James Brown 樂團定義放克薩克斯風聲音的 Maceo Parker 於 12/1 在北卡羅來納州 Raleigh 辭世，享壽 83 歲。",
+          "sourceName": "Grateful Web",
+          "source": "https://www.gratefulweb.com/articles/remembering-maceo-parker-the-saxophone-that-helped-define-funk/"
         },
         {
-          "text": "美國各地「薩克斯風聖誕」大合奏登場：12/5 沙加緬度與聖地牙哥演出，12/19 聖荷西、12/20 Nevada City 與拉斯維加斯青少年場接力。",
-          "sourceName": "Saxophone Christmas",
-          "source": "https://sjsaxmas.com/"
+          "text": "Sidney Hauser 首張專輯《Whirl》：薩克斯風手 Sidney Hauser 融合經典爵士與融合爵士，率四重奏在 KNKX 錄音室演出〈Sid's Blues〉等曲目。",
+          "sourceName": "KNKX",
+          "source": "https://www.knkx.org/podcast/studio-sessions/2026-12-04/sidney-hauser-debut-classic-jazz-fusion"
         },
         {
-          "text": "Jackiem Joyner 12/19 亞特蘭大演出：薩克斯風手 Jackiem Joyner 將於 Perfect Note Atlanta 演出，融合當代爵士、R&B 與靈魂樂。",
+          "text": "Jackiem Joyner 12/19 亞特蘭大演出：當代爵士薩克斯風手 Jackiem Joyner 將於 Perfect Note Atlanta 演出，融合爵士、R&B 與靈魂樂，票價 US$35–48。",
           "sourceName": "WCLK",
           "source": "https://www.wclk.com/2026-12-03/december-19-jackiem-joyner-brings-smooth-jazz-sophistication-to-perfect-note-atlanta"
         }
@@ -146,19 +146,19 @@
       "title": "網球",
       "items": [
         {
-          "text": "Next Gen ATP Finals 12/9–13 雷焦卡拉布里亞開打：睽違三屆重返義大利、室內地毯場地；西班牙 Landaluce 頭號種子，8 位 20 歲以下新星分兩組循環。",
-          "sourceName": "懂球帝",
-          "source": "https://m.dongqiudi.com/en/news/311804"
+          "text": "Next Gen ATP Finals 12/9 開打：新生代年終賽 12/9–13 移師義大利 Reggio Calabria，西班牙 Martin Landaluce 為頭號種子；歷屆已有 18 位球員晉身世界前十。",
+          "sourceName": "Tico Times",
+          "source": "https://ticotimes.net/2026/12/06/next-gen-atp-finals-top-10-players"
         },
         {
-          "text": "2026 ATP 年度獎項提名揭曉：年度突破獎提名 Blockx、Buse、Fery、Jodar；Edberg 運動家精神獎提名 Alcaraz、Monfils、Ruud、Wawrinka，12/14 起頒獎週揭曉。",
-          "sourceName": "ATP Tour",
-          "source": "https://www.atptour.com/en/news/atp-awards-2026-categories-nominees"
+          "text": "Alcaraz、Sinner、Zverev 連三年包辦年終前三：三人連續第三季年終排名前三，追平 Lendl、Connors、McEnroe 與三巨頭紀錄，Zverev 以年終球王作收。",
+          "sourceName": "Yahoo Sports",
+          "source": "https://sports.yahoo.com/tennis/articles/carlos-alcaraz-jannik-sinner-alexander-210000097.html"
         },
         {
-          "text": "2027 賽季賽程出爐：1/1 United Cup 揭幕、澳網 1/17–31；WTA 年終賽移師 Charlotte，WTA 1000 合辦賽事全面同酬。",
-          "sourceName": "Tennis Majors",
-          "source": "https://tennismajors.com/atp/atp-and-wta-2027-calendars-all-the-tournaments-and-dates-of-the-season-868131.html"
+          "text": "Isner：Alcaraz、Sinner 四年內超越 Djokovic 獎金：截至 11/30，Djokovic 生涯獎金約 1.97 億美元，Alcaraz 約 7,431 萬、Sinner 約 7,068 萬美元。",
+          "sourceName": "WiseVoter",
+          "source": "https://wisevoter.com/world/2026/12/06/isner-predicts-alcaraz-sinner-pass-djokovic-earnings"
         }
       ]
     }
@@ -186,17 +186,17 @@
     }
   ],
   "highlights": [
-    "Lumo × Nelson 推出智慧閥門升級套件",
-    "Home Assistant 2026.12 正式版支援 Matter 1.5 開合裝置",
-    "FAA 超視距（BVLOS）Part 108 最終規則面臨 12/7 法定期限",
-    "中部高地發布黃色強風警報"
+    "Nelson × Lumo 智慧閥門套件",
+    "Home Assistant 2026.12 支援 Matter 車庫門與大門",
+    "FAA Part 108 BVLOS 規則今日屆國會期限",
+    "米湖 Dimmuborgir 聖誕小矮人洞穴開放"
   ],
   "cover": {
     "title": "今日日報封面",
     "drive": "",
     "local": "assets/rabbit-reading.jpeg"
   },
-  "source": "https://docs.google.com/document/d/1R59tC_Yg5PKV2FtjlowarpsX_RFTomGAqABLiQeQBz0/edit?usp=drivesdk",
+  "source": "https://docs.google.com/document/d/1sNOhSxYbd8Di31aSpaeNoU-5CT00H4z8Yx2I3CIvhAU/edit?usp=drivesdk",
   "note": "每日日報彙整科技與生活動態，每則附原始來源連結。完整內容以 Google Drive 當日日報原文為準；本頁為一頁式彙整呈現。",
-  "updatedAt": "2026-12-05T23:12:12.755Z"
+  "updatedAt": "2026-12-06T23:14:50.890Z"
 }
