@@ -22,6 +22,26 @@
       }
     },
     {
+      "id": "cs_noon_20261206",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_weekly_20261206",
       "topic": "weekly",
       "queueState": "draft",
@@ -58,6 +78,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261206",
+      "topic": "noon",
+      "date": "20261206",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-06T11:50:40+08:00",
+      "title": "給科技人的 13 則午間必讀：AI 找出加密弱點、輝達重挫 7.8%，週一台股要注意什麼？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_weekly_20261206",
       "topic": "weekly",
       "date": "20261206",
@@ -72,5 +106,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-06T00:16:44.156Z"
+  "generatedAt": "2026-12-06T03:55:39.903Z"
 }
