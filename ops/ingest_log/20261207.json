@@ -102,6 +102,26 @@
       }
     },
     {
+      "id": "cs_stockradar_20261207",
+      "topic": "stockradar",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_dailypick_20261207",
       "topic": "dailypick",
       "queueState": "draft",
@@ -144,6 +164,26 @@
     {
       "id": "cs_pn-caijing-20261207_20261207",
       "topic": "pn-caijing-20261207",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-dcf-20261207_20261207",
+      "topic": "pn-dcf-20261207",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -288,6 +328,20 @@
       ]
     },
     {
+      "id": "cs_pn-dcf-20261207_20261207",
+      "topic": "pn-dcf-20261207",
+      "date": "20261207",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-07T23:07:57+08:00",
+      "title": "台股重挫該賣嗎？先看懂1個關鍵、降波動，再看3檔護城河股",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261207_20261207",
       "topic": "pn-yutinghao-20261207",
       "date": "20261207",
@@ -309,6 +363,20 @@
       "auto": false,
       "producedAt": "2026-12-07T20:00:19+08:00",
       "title": "台股失守年線怎麼辦？輝達風波下，3個週四前要盯的關鍵",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_stockradar_20261207",
+      "topic": "stockradar",
+      "date": "20261207",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-07T23:04:25+08:00",
+      "title": "今日關注動態｜台股選股雷達 2026/12/07（週一）",
       "channels": [
         "fb",
         "ig",
@@ -344,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T12:05:24.027Z"
+  "generatedAt": "2026-12-07T15:11:54.870Z"
 }
