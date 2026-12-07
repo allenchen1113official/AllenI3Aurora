@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-caijing-20261207",
+  "date": "2026-12-07",
+  "title": "明年房價還會跌嗎？專家拆解房市3大關鍵：股房同步、三高、都更",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=caijing-20261207#pn-caijing-20261207",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_caijing-20261207_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_caijing-20261207_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_caijing-20261207_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-07T19:51:29+08:00"
+}
