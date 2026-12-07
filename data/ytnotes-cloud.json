@@ -1,0 +1,55 @@
+{
+ "updatedAt": "2026-12-07T23:47:04+00:00",
+ "items": [
+  {
+   "id": "S402tNrNeg4",
+   "title": "美國國安局出手介入，美國政府意識到 AI 的嚴重性",
+   "author": "AI Explained",
+   "channelUrl": "https://www.youtube.com/channel/UCNJ1Ymd5yFuUPtn21xtRbbw",
+   "url": "https://www.youtube.com/watch?v=S402tNrNeg4",
+   "date": "2026-12-07",
+   "duration": "23 分 4 秒",
+   "category": "AI 應用",
+   "headline": "NSA 讓 AI 實驗室暫停密碼研究：3 大質疑看懂「智慧上限」之爭",
+   "thumbnail": "https://i.ytimg.com/vi/S402tNrNeg4/hqdefault.jpg",
+   "summary": [
+    "據報導，NSA 要求 Google、Anthropic、OpenAI 暫停敏感的密碼學研究",
+    "OpenAI 主張替超級智慧設能力上限，並以 perplexity 作為衡量指標",
+    "Anthropic 指出 perplexity 可被操弄，也可能把發展推向風險更高的 RL",
+    "Anthropic 內部模型與公開版差距很大，AI 進展的幅度難以預測",
+    "影片作者認為超級智慧是長期常態，各國與實驗室需要基本的互信"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "NSA 介入",
+      "note": "實驗室相信自己可能破解加密，NSA 要求暫停密碼研究，並擋下或撤回數個模型。"
+     },
+     {
+      "cue": "OpenAI 的上限",
+      "note": "超級智慧不該強過全人類總和，並以預訓練後的 perplexity 當門檻。"
+     },
+     {
+      "cue": "遞迴自我改進",
+      "note": "OpenAI、Anthropic 都主張要有人類監督；Dario 提議 60～90 天等待期，內部先行 14 天。"
+     },
+     {
+      "cue": "Anthropic 的質疑",
+      "note": "perplexity 可被操弄，卡預訓練會讓實驗室轉攻後訓練，另需能力、監控規避、自我改進等多重指標。"
+     },
+     {
+      "cue": "四種威脅模型",
+      "note": "進攻優勢、人為濫用、不可預測能力、未知的未知，大多需要一定的互信才能應對。"
+     }
+    ],
+    "summary": "各方開始討論如何限制 AI 能力與速度，但要落實仍有不少難題，也需要互信。"
+   },
+   "added": "20261208",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/S402tNrNeg4-20261208_FB.png",
+    "ig": "assets/ytnotes/S402tNrNeg4-20261208_IG.png"
+   }
+  }
+ ]
+}
