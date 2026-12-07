@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T02:41:17+00:00",
+ "updatedAt": "2026-12-07T07:33:03+00:00",
  "items": [
   {
    "id": "yutinghao-20261207",
@@ -52,6 +52,60 @@
    "cards": {
     "fb": "assets/podnotes/yutinghao-20261207_FB.png",
     "ig": "assets/podnotes/yutinghao-20261207_IG.png"
+   },
+   "added": "20261207"
+  },
+  {
+   "id": "acquired-20261207",
+   "code": "acquired",
+   "show": "Acquired",
+   "title": "LEGO",
+   "url": "https://www.acquired.fm/episodes/lego",
+   "published": "2026-12-07",
+   "date": "2026.12.07",
+   "duration": "4 小時 1 分",
+   "category": "商業",
+   "headline": "樂高為何靠一塊積木稱霸玩具業？3 個關鍵：模組化、品質、平台",
+   "language": "en",
+   "summary": [
+    "樂高前身是丹麥木匠作坊，1932 年轉做玩具，1916 年買下的小店成為起點",
+    "溜溜球熱潮退燒、債主上門，創辦人重組新公司並取名 Leg godt",
+    "1955 年「系統玩法」讓積木起飛，1958 年管狀專利讓積木真正互通",
+    "模組化讓固定成本攤在無數產品上，兼顧效率、創意與零售商信任",
+    "1970 年代創新停擺，1978 年 Kjeld 回歸並推出人偶，進入黃金年代"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "木匠起家",
+      "note": "1916 年買下木工坊；經濟大蕭條後 1932 年改做木製玩具，堅持品質。"
+     },
+     {
+      "cue": "溜溜球危機",
+      "note": "熱潮退燒、庫存堆積、債主上門；改組新公司並取名 Leg godt（玩得好）。"
+     },
+     {
+      "cue": "塑膠賭注",
+      "note": "1947 年買射出成型機，花費約等於全年獲利；兒子反對，積木初期賣不動。"
+     },
+     {
+      "cue": "系統玩法",
+      "note": "百貨採購想要能長期賣的系統；1955 年推出 Town Plan，銷量連年倍增。"
+     },
+     {
+      "cue": "管狀專利",
+      "note": "原積木底部中空易倒；Godtfred 五天內完成設計並申請專利，1958 年上市。"
+     },
+     {
+      "cue": "平台與人偶",
+      "note": "1970 年代停滯；1978 年 Kjeld 回歸，推出人偶與城堡、太空主題，進入黃金年代。"
+     }
+    ],
+    "summary": "樂高的力量不在單一玩具，而在能無限延伸的模組化積木系統。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/acquired-20261207_FB.png",
+    "ig": "assets/podnotes/acquired-20261207_IG.png"
    },
    "added": "20261207"
   },
