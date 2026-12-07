@@ -1,0 +1,91 @@
+name: 常看 YouTube 重點筆記（草稿→筆記→PilotOne）
+
+# 比照常聽 Podcast 重點筆記（podnotes.yml）：Mac mini 每天台北 06:00 後掃「常看頻道」並轉錄成草稿（Drive notes/youtube/_inbox/），
+# 本流程讀草稿 → Claude 校正與重點筆記（英文影片另給中文譯名與分段中文重點）→ 莫蘭迪靛圖卡＋三平台文案
+# → PilotOne 送審（content 分支，匯入後寄審核信，Allen 核准才發）→ 前台 data/ytnotes.json。
+# 逐字稿只寫 Firestore aurora_ytnotes_notes（管理者唯讀），不進 repo、不印在日誌。SOP：docs/YTNOTES_SOP.md
+# cron 常延後數小時：social-publish.yml 常駐輪詢的 ytnotes_sync 依 scripts/ytnotes/slot.mjs 補位（時點須一致）。
+on:
+  schedule:
+    - cron: "37 23 * * *"    # 台北每日 07:37（Mac mini 06:00 掃頻道、轉錄完的草稿）
+    - cron: "37 4 * * *"     # 台北每日 12:37
+    - cron: "37 10 * * *"    # 台北每日 18:37
+    - cron: "37 14 * * *"    # 台北每日 22:37
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "只處理這支影片 ID（收件匣須有它的草稿；失敗達上限也會再試；留空＝全部草稿）"
+        required: false
+        default: ""
+      force:
+        description: "已做過筆記也重做"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ytnotes
+  cancel-in-progress: false
+
+jobs:
+  ytnotes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - name: 取出 content 分支（PilotOne 送審包）
+        uses: actions/checkout@v6
+        with:
+          ref: content
+          path: _content
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: 安裝相依
+        run: |
+          python -m pip install -q --upgrade pip
+          pip install -q pillow google-cloud-firestore google-auth requests
+      - name: 管線測試
+        run: python -m unittest scripts/ytnotes/test_cloud_notes.py
+      - name: 草稿 → 筆記 → 送審包
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YTNOTES_MODEL: ${{ vars.YTNOTES_MODEL }}
+          PODNOTES_MODEL: ${{ vars.PODNOTES_MODEL }}
+          VIDEO: ${{ inputs.video }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: python scripts/ytnotes/cloud_notes.py run --content-dir _content --video "$VIDEO" $FORCE
+      # 成果暫存在 $RUNNER_TEMP/ytnotes/pending.json（含逐字稿，不進 repo）；兩個推送都成功才標記完成，失敗下一輪重做。
+      - name: 提交 PilotOne 送審包（content）
+        working-directory: _content
+        run: |
+          git config user.name "aurora-bot"
+          git config user.email "aurora-bot@users.noreply.github.com"
+          git add content
+          if git diff --cached --quiet; then echo "無新送審包"; exit 0; fi
+          git commit -q -m "content: 常看 YouTube 重點筆記"
+          for i in 1 2 3; do git pull -q --rebase origin content && git push -q origin HEAD:content && exit 0; sleep 5; done
+          exit 1
+      - name: 提交前台筆記與圖卡（main）
+        run: |
+          git config user.name "aurora-bot"
+          git config user.email "aurora-bot@users.noreply.github.com"
+          # data/ytnotes.json 也會被 focus-update.yml 重寫：不用文字 rebase，每次都對齊遠端最新版再重新併入（cloud_notes.py front，冪等）
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python scripts/ytnotes/cloud_notes.py front
+            git add data/ytnotes.json data/ytnotes-cloud.json assets/ytnotes
+            if git diff --cached --quiet; then echo "前台無變動"; exit 0; fi
+            git commit -q -m "chore(ytnotes): 常看 YouTube 重點筆記更新 [skip ci]"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
+      - name: 標記完成（Firestore aurora_ytnotes_notes＋aurora_ytnotes/noted → Mac mini 收尾收件匣）
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: python scripts/ytnotes/cloud_notes.py commit-state

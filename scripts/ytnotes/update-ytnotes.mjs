@@ -7,7 +7,8 @@
    社群圖卡：送審包 notes/youtube/<added>/pilotone/<影片ID>/YTNotes_<影片ID>_<added>_{FB,IG}.png
    下載到 assets/ytnotes/<影片ID>-<added>_{FB,IG}.png（已存在者不重抓；不再被引用的舊圖自動清除），
    各筆加上 cards: { fb, ig }（網站相對路徑），前台「社群圖卡」按鈕讀這個欄位。
-   純邏輯 slimIndex()／cardName()／attachCards()／staleCards() 供測試：node --test scripts/ytnotes/ytnotes.test.mjs
+   雲端管線（ytnotes.yml）寫進來的筆（source: "cloud"）重寫時保留（mergeCloud）。
+   純邏輯 slimIndex()／mergeCloud()／cardName()／attachCards()／staleCards() 供測試：node --test scripts/ytnotes/ytnotes.test.mjs
    ===================================================================== */
 import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync, unlinkSync, statSync } from "node:fs";
 import { dirname } from "node:path";
@@ -57,6 +58,22 @@ export function slimIndex(idx) {
     .sort((a, b) => (b.added + b.date).localeCompare(a.added + a.date))
     .slice(0, MAX_ITEMS);
   return { updatedAt: idx && idx.updatedAt ? str(idx.updatedAt, 40) : "", items };
+}
+
+/* 2026-12-07 起筆記也由雲端管線（ytnotes.yml → cloud_notes.py）寫進 data/ytnotes-cloud.json（正本）與 data/ytnotes.json（source: "cloud"），
+   Drive index.json 不會有這些筆。重寫前把雲端筆併回來（正本優先，其次現有檔案；兩邊同時推送時也不會遺失）：
+   同一支影片以 Drive 為準，其餘依新到舊、最多 MAX_ITEMS 筆。 */
+export const CLOUD = "data/ytnotes-cloud.json";   // 雲端筆記正本（只有 ytnotes.yml 寫）
+export function mergeCloud(slim, existing, cloudFile = null) {
+  const have = new Set(slim.items.map((x) => x.id));
+  const seen = new Set();
+  const cloud = [...(cloudFile && Array.isArray(cloudFile.items) ? cloudFile.items : []),
+    ...(existing && Array.isArray(existing.items) ? existing.items : [])]
+    .filter((x) => x && x.source === "cloud" && x.id && !have.has(x.id) && !seen.has(x.id) && seen.add(x.id));
+  const items = [...slim.items, ...cloud]
+    .sort((a, b) => (String(b.added) + String(b.date)).localeCompare(String(a.added) + String(a.date)))
+    .slice(0, MAX_ITEMS);
+  return { ...slim, items };
 }
 
 /* 下載缺少的社群圖卡；單張失敗只略過那張（下一輪再補），回傳本機現有圖卡檔名 Set */
@@ -109,7 +126,8 @@ async function main() {
     const f = yt && await child("index.json", yt.id, false);
     if (!f) keepExisting("Drive 尚無 notes/youtube/index.json");
     const res = await drive.files.get({ fileId: f.id, alt: "media", supportsAllDrives: true }, { responseType: "text" });
-    const slim = slimIndex(JSON.parse(typeof res.data === "string" ? res.data : JSON.stringify(res.data)));
+    const readJson = (p) => { try { return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null; } catch (e) { return null; } };
+    const slim = mergeCloud(slimIndex(JSON.parse(typeof res.data === "string" ? res.data : JSON.stringify(res.data))), readJson(OUT), readJson(CLOUD));
     const have = await syncCards(drive, list, esc, slim.items);
     const data = { ...slim, items: attachCards(slim.items, have) };
     const next = JSON.stringify(data, null, 1) + "\n";

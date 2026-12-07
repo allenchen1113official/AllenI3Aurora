@@ -18,8 +18,8 @@ export function latestSlot(nowMs, slots = SLOTS) {
 
 /* runs＝podnotes.yml 最近幾次執行的 created_at（ISO 字串）。該時點起已有執行就不觸發。
    時點過了 graceMin 分鐘才補位（讓準時的 cron 先跑）；超過 maxLateMin 就不補（留給下一個時點）。 */
-export function slotDecision(nowMs, runs, { graceMin = 8, maxLateMin = 200 } = {}) {
-  const slot = latestSlot(nowMs);
+export function slotDecision(nowMs, runs, { graceMin = 8, maxLateMin = 200, slots = SLOTS } = {}) {
+  const slot = latestSlot(nowMs, slots);
   const late = (nowMs - slot) / 60000;
   if (late < graceMin || late > maxLateMin) return { due: false, slot };
   const served = (runs || []).some((r) => { const ms = Date.parse(r); return Number.isFinite(ms) && ms >= slot; });

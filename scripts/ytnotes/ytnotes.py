@@ -62,6 +62,8 @@ CFG = {
     "cookies_from_browser": "",      # 例如 "chrome"：YouTube 要求登入驗證時才設
     # PilotOne「YouTube 轉錄 → 影片清單」按刪除的影片（Firestore aurora_ytnotes/removals，公開讀）；設 "" 停用
     "removals_url": "https://firestore.googleapis.com/v1/projects/alleni3aurora/databases/(default)/documents/aurora_ytnotes/removals",
+    # 雲端筆記管線（GitHub Actions ytnotes.yml，2026-12-07）做完筆記的影片（Firestore aurora_ytnotes/noted，公開讀）；設 "" 停用
+    "noted_url": "https://firestore.googleapis.com/v1/projects/alleni3aurora/databases/(default)/documents/aurora_ytnotes/noted",
     "scan_hour": 6,                  # 台北幾點後開始當天的頻道掃描
     "scan_latest": 5,                # 每個頻道看最新幾支
     "batch_max": 20,                 # 每次 run 最多處理幾支
@@ -588,6 +590,57 @@ def sync_remote_removals():
         log(f"後台刪除影片：{len(done)} 支已從佇列／收件匣移除（資料夾搬到 _inbox/_removed/）：", " ".join(done))
     if st != state:
         _atomic_write(REMOVALS_STATE(), json.dumps(st, ensure_ascii=False, indent=1))
+
+# ───────────────────────── 雲端筆記完成回收（2026-12-07） ─────────────────────────
+def parse_remote_noted(doc):
+    """aurora_ytnotes/noted 文件（REST JSON）→ {ID: {package, at, titleZh}}（不合法的 ID 略過）"""
+    items = _fs_value({"mapValue": {"fields": (doc or {}).get("fields") or {}}}).get("items") or []
+    out = {}
+    for it in items:
+        k = str(it.get("id") or "") if isinstance(it, dict) else ""
+        if REMOVAL_ID.match(k) and k not in REMOVAL_KEEP:
+            out[k] = {"package": str(it.get("package") or "")[:120], "at": str(it.get("at") or ""), "titleZh": str(it.get("titleZh") or "")[:160]}
+    return out
+
+def apply_noted(noted, busy_id=None):
+    """雲端已做完筆記、收件匣還是 drafted 的影片 → status.json 標 done（附送審包）、寫 note.json 的 title_zh（面板顯示中文標題）、
+    搬到 _inbox/_done/。_done 已有同名資料夾時只改狀態不搬。回傳處理的 ID。"""
+    done = []
+    for k, it in noted.items():
+        src = INBOX / k
+        if k == busy_id or not src.is_dir() or _read_json(src / "status.json").get("state") != "drafted":
+            continue
+        try:
+            (src / "status.json").write_text(json.dumps({"state": "done", "at": now_tpe().isoformat(timespec="seconds"),
+                                                         "package": it["package"], "by": "cloud"}, ensure_ascii=False), encoding="utf-8")
+            if it.get("titleZh") and not (src / "note.json").exists():
+                (src / "note.json").write_text(json.dumps({"title_zh": it["titleZh"]}, ensure_ascii=False), encoding="utf-8")
+            dest = INBOX / "_done" / k
+            if not dest.exists():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(src), str(dest))
+            done.append(k)
+        except OSError as e:
+            log("雲端筆記收尾失敗，下一輪再試：", k, e)
+    return done
+
+def sync_remote_noted():
+    """每次 run 開頭：讀雲端筆記完成清單，把收件匣對應草稿收尾。讀取失敗就維持現狀。"""
+    url = CFG.get("noted_url") or ""
+    if not url:
+        return
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "application/json"}), timeout=20) as r:
+            noted = parse_remote_noted(json.loads(r.read().decode("utf-8")))
+    except urllib.error.HTTPError as e:
+        if e.code != 404:                     # 404＝雲端管線還沒做完任何一支
+            log("讀取雲端筆記完成清單失敗，本輪略過：", e)
+        return
+    except Exception as e:
+        log("讀取雲端筆記完成清單失敗，本輪略過：", e); return
+    done = apply_noted(noted, busy_id=CUR.get("id"))
+    if done:
+        log(f"雲端筆記完成：{len(done)} 支草稿標為已送審並搬到 _inbox/_done/：", " ".join(done))
 
 # ───────────────────────── 頻道掃描 ─────────────────────────
 def channel_key(url):
@@ -1187,6 +1240,10 @@ def _run_batch():
         sync_remote_removals()
     except Exception as e:          # noqa: BLE001 — 刪除清單出錯不可中斷轉錄
         log("套用後台刪除清單失敗，本輪略過：", e)
+    try:
+        sync_remote_noted()
+    except Exception as e:          # noqa: BLE001 — 收尾出錯不可中斷轉錄
+        log("雲端筆記收尾失敗，本輪略過：", e)
     write_progress()
     q = read_queue()
     done = 0
@@ -1232,7 +1289,7 @@ def main():
     if a[0] == "add": cmd_add(a[1:])
     elif a[0] == "run": cmd_run()
     elif a[0] == "scan": cmd_scan()
-    elif a[0] == "videos": sync_remote_videos(); sync_remote_removals(); cmd_status()
+    elif a[0] == "videos": sync_remote_videos(); sync_remote_removals(); sync_remote_noted(); cmd_status()
     elif a[0] == "draft": [draft(u, force="--force" in a) for u in a[1:] if not u.startswith("--")]
     elif a[0] == "status": cmd_status()
     elif a[0] == "podscan": cmd_podscan(force=True); print(json.dumps(read_podq(), ensure_ascii=False, indent=1))

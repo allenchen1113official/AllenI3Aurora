@@ -112,3 +112,33 @@ test("社群圖卡：前台首頁與 ytnotes.html 都讀 cards 欄位、ytnotes.
   assert.match(wf, /git add -A assets\/ytnotes/);
   assert.match(wf, /git status --porcelain[^\n]*assets\/ytnotes/);
 });
+
+import { mergeCloud } from "./update-ytnotes.mjs";
+test("mergeCloud：Drive 索引重寫時保留雲端管線的筆（同 ID 以 Drive 為準、新到舊、上限）", () => {
+  const slim = { updatedAt: "x", items: [{ id: "drive1", added: "20261201", date: "2026-12-01" }, { id: "both", added: "20261202", date: "2026-12-02" }] };
+  const existing = { items: [
+    { id: "cloud1", added: "20261207", date: "2026-12-06", source: "cloud" },
+    { id: "both", added: "20261208", date: "2026-12-08", source: "cloud" },
+    { id: "old", added: "20261101", date: "2026-11-01" },              // 不是雲端筆：以 Drive 為準，不保留
+  ] };
+  const out = mergeCloud(slim, existing);
+  assert.deepEqual(out.items.map((x) => x.id), ["cloud1", "both", "drive1"]);
+  assert.equal(out.items.find((x) => x.id === "both").source, undefined);
+  assert.equal(mergeCloud(slim, null).items.length, 2);
+  // focus-update 拿到的舊 ytnotes.json 還沒有新筆 → 由 ytnotes-cloud.json 正本補回
+  assert.deepEqual(mergeCloud(slim, { items: [] }, { items: [{ id: "new1", added: "20261209", date: "2026-12-09", source: "cloud" }] }).items.map((x) => x.id),
+    ["new1", "both", "drive1"]);
+  const many = { items: Array.from({ length: MAX_ITEMS + 5 }, (_, i) => ({ id: `c${i}`, added: "20261207", date: "2026-12-07", source: "cloud" })) };
+  assert.equal(mergeCloud(slim, many).items.length, MAX_ITEMS);
+});
+
+test("雲端筆記：規則開 aurora_ytnotes_notes 管理者唯讀、前端不可寫；noted 由服務帳戶寫、引擎讀同一份", () => {
+  const rules = readFileSync(join(ROOT, "firebase/firestore.rules"), "utf8");
+  assert.match(rules, /match \/aurora_ytnotes_notes\/\{doc\} \{ allow read: if isOwner\(\); allow write: if false; \}/);
+  assert.doesNotMatch(rules, /doc == 'noted'/);                                         // 前端不可寫 noted
+  const py = readFileSync(join(ROOT, "scripts/ytnotes/cloud_notes.py"), "utf8");
+  assert.match(py, /COLL = "aurora_ytnotes_notes"/);
+  assert.match(py, /NOTED_DOC = \("aurora_ytnotes", "noted"\)/);
+  const eng = readFileSync(join(ROOT, "scripts/ytnotes/ytnotes.py"), "utf8");
+  assert.match(eng, /documents\/aurora_ytnotes\/noted"/);
+});
