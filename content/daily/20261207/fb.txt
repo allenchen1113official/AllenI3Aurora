@@ -1,0 +1,29 @@
+今日關注動態｜艾倫極光日報 2026/12/07（週一）
+
+📌 今日重點
+今天是美國 FAA Part 108 超視距（BVLOS）規則的國會期限，最終規則仍卡在白宮審查，將牽動無人機配送與農噴的商業化節奏。智慧家庭方面，Home Assistant 2026.12 把 Matter 車庫門、柵門納入支援；網球則有 12/9 開打的 Next Gen ATP Finals 值得關注。
+
+🌾 智慧農業：Nelson × Lumo 智慧閥門套件，既有灌溉閥升級遠端控制
+🔗 https://growinagri.substack.com/p/3rd-december-2026-growinagri-daily
+
+🏠 智慧家庭／IoT：Home Assistant 2026.12 支援 Matter 車庫門與大門
+🔗 https://www.home-assistant.io/blog/2026/12/02/release-202612/
+
+🚁 無人機系統：FAA Part 108 BVLOS 規則今日屆國會期限，仍在白宮審查
+🔗 https://dronexl.co/2026/12/04/drone-news-faa-bvlos-deadline-aed-save-dji-ends-support/
+
+🇮🇸 冰島旅行：米湖 Dimmuborgir 聖誕小矮人洞穴開放
+🔗 https://www.icelandreview.com/news/dimmuborgir-yule-lads-christmas-2026/
+
+📷 攝影：Canon 傳 2027 年推「高階」APS-C 新系列
+🔗 https://www.digitalcameraworld.com/cameras/mirrorless-cameras/canon-is-launching-a-new-upmarket-aps-c-camera-line-in-2027-report
+
+🎷 薩克斯風：放克薩克斯風傳奇 Maceo Parker 辭世，享壽 83 歲
+🔗 https://www.gratefulweb.com/articles/remembering-maceo-parker-the-saxophone-that-helped-define-funk/
+
+🎾 網球：Next Gen ATP Finals 12/9 在義大利 Reggio Calabria 開打
+🔗 https://ticotimes.net/2026/12/06/next-gen-atp-finals-top-10-players
+
+艾倫極光日報 ALLEN I³ AURORA
+
+#艾倫極光日報 #AllenI3Aurora
