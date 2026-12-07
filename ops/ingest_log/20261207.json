@@ -142,8 +142,48 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261207_20261207",
+      "topic": "pn-caijing-20261207",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261207_20261207",
       "topic": "pn-yutinghao-20261207",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261207_20261207",
+      "topic": "pn-zhaohua-20261207",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -234,6 +274,20 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261207_20261207",
+      "topic": "pn-caijing-20261207",
+      "date": "20261207",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-07T19:51:29+08:00",
+      "title": "明年房價還會跌嗎？專家拆解房市3大關鍵：股房同步、三高、都更",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261207_20261207",
       "topic": "pn-yutinghao-20261207",
       "date": "20261207",
@@ -241,6 +295,20 @@
       "auto": false,
       "producedAt": "2026-12-07T10:41:17+08:00",
       "title": "輝達跌出價值還是危機？3種情境、2大關鍵，看懂美股這波下殺",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261207_20261207",
+      "topic": "pn-zhaohua-20261207",
+      "date": "20261207",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-07T20:00:19+08:00",
+      "title": "台股失守年線怎麼辦？輝達風波下，3個週四前要盯的關鍵",
       "channels": [
         "fb",
         "ig",
@@ -276,5 +344,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T11:58:07.760Z"
+  "generatedAt": "2026-12-07T12:05:24.027Z"
 }
