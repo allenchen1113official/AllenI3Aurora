@@ -78,7 +78,8 @@ jobs:
           for i in 1 2 3 4; do
             git fetch -q origin main && git reset -q --hard origin/main
             python scripts/ytnotes/cloud_notes.py front
-            git add data/ytnotes.json data/ytnotes-cloud.json assets/ytnotes
+            # 本輪沒有新筆記時 front 不會產生 ytnotes-cloud.json：只 add 存在的路徑，避免 pathspec 錯誤
+            for f in data/ytnotes.json data/ytnotes-cloud.json assets/ytnotes; do [ -e "$f" ] && git add -- "$f"; done
             if git diff --cached --quiet; then echo "前台無變動"; exit 0; fi
             git commit -q -m "chore(ytnotes): 常看 YouTube 重點筆記更新 [skip ci]"
             git push -q origin HEAD:main && exit 0
