@@ -1,0 +1,12 @@
+NSA 讓 AI 實驗室暫停密碼研究：3 大質疑看懂「智慧上限」之爭
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/08
+📺 影片來源：AI Explained〈美國國安局出手介入，美國政府意識到 AI 的嚴重性〉（YouTube・2026-12-07・23 分 4 秒｜原標題：The NSA Steps In, as US Govt Grasps Seriousness of AI）
+
+① 據報導，NSA 要求 Google、Anthropic、OpenAI 暫停敏感的密碼學研究
+② OpenAI 主張替超級智慧設能力上限，並以 perplexity 作為衡量指標
+③ Anthropic 指出 perplexity 可被操弄，也可能把發展推向風險更高的 RL
+
+💡 一句話總結：各方開始討論如何限制 AI 能力與速度，但要落實仍有不少難題，也需要互信。
+
+原片：https://www.youtube.com/watch?v=S402tNrNeg4
+#YouTube重點筆記
