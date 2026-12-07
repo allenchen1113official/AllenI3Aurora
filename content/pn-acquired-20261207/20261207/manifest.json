@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-acquired-20261207",
+  "date": "2026-12-07",
+  "title": "樂高為何靠一塊積木稱霸玩具業？3 個關鍵：模組化、品質、平台",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=acquired-20261207#pn-acquired-20261207",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_acquired-20261207_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_acquired-20261207_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_acquired-20261207_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-07T15:33:03+08:00"
+}
