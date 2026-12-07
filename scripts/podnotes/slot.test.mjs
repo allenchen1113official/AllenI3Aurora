@@ -51,6 +51,6 @@ test("social-publish.yml：常駐輪詢有 podnotes_sync，且 push 路徑含 sl
   assert.match(sp, /podnotes_sync\(\) \{/);
   assert.match(sp, /node scripts\/podnotes\/slot\.mjs/);
   assert.match(sp, /gh workflow run podnotes\.yml --ref main/);
-  assert.match(sp, /progress_once; echo "::endgroup::"\n\s+podnotes_sync\n\s+submail_once/);
+  assert.match(sp, /progress_once; echo "::endgroup::"\n\s+podnotes_sync\n(?:\s+ytnotes_sync\n)?\s+submail_once/);
   assert.match(sp, /- "scripts\/podnotes\/slot\.mjs"/);
 });

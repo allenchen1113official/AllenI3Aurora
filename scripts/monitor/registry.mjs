@@ -34,6 +34,7 @@ export const WORKFLOWS = {
   "social-insights.yml":        { label: "社群成效同步",          category: "社群",     dispatch: true,  autoRetry: true, catchUp: true,  inputs: DRY_RUN },
   "youtube-sync.yml":           { label: "YouTube 頻道同步",      category: "資料同步", dispatch: true,  autoRetry: true, catchUp: true,  inputs: DRY_RUN },
   "podnotes.yml":               { label: "常聽 Podcast 重點筆記", category: "社群",     dispatch: true,  autoRetry: false },   // 後台「手動新增」儲存後請代理立即觸發
+  "ytnotes.yml":                { label: "常看 YouTube 重點筆記", category: "社群",     dispatch: true,  autoRetry: false },   // 2026-12-07 起取代 Claude 排程 trig_01FQDvHmuqhvUm1MbFNNq2D9
   "dailypick-queue.yml":        { label: "每日來一股 分析順序",   category: "資料同步", dispatch: true,  autoRetry: true, catchUp: true },
   "subscriber-mail.yml":        { label: "訂閱確認／歡迎信",      category: "電子報",   dispatch: true,  autoRetry: false, catchUp: true, inputs: DRY_RUN },
   "newsletter-send.yml":        { label: "寄送本期電子報",        category: "電子報",   dispatch: false, autoRetry: false,
@@ -95,7 +96,7 @@ export const CLAUDE_TASKS = [
   { id: "trig_018cCAAwpSA8wce1uVfd3PH2", name: "選股雷達｜FB＋IG＋Threads 發文", cron: "CRON_TZ=Asia/Taipei 0 23 * * 1-5",  check: "",           kind: "post", manual: true },
   // 不定時（cron 空字串）：Allen 帶股票代號手動觸發；產出推 content 分支 content/stock-<代號>/<YYYYMMDD>/ → PilotOne 審核
   { id: "trig_014UpfHCuU1p27Fg6aEE1LbE", name: "個股交易診斷｜PilotOne 送審",   cron: "",                                  check: "",           kind: "produce", onDemand: true },
-  { id: "trig_01FQDvHmuqhvUm1MbFNNq2D9", name: "常看 YouTube 重點筆記｜PilotOne 送審", cron: "CRON_TZ=Asia/Taipei 17 10,21 * * *", check: "",           kind: "post", manual: true },
+  // 常看 YouTube 重點筆記：2026-12-07 筆記與送審改由 GitHub Actions ytnotes.yml 處理（下載轉錄仍在 Mac mini），原 Claude 排程 trig_01FQDvHmuqhvUm1MbFNNq2D9 已停用
   // 常聽 Podcast 重點筆記：2026-11-24 改由 GitHub Actions podnotes.yml 處理（排程監控自動解析其 cron），原 Claude 排程 trig_01BHPcUndhA9rdPUWyxAELGW 已停用
   // 2026-11-24：極光日報・每日來一股（依 data/dailypick/queue.json 順序取下一檔 → StockAdvisor 12 面向評分＋莫蘭迪金圖卡＋三平台文案；分析完追加 data/dailypick/history.json）
   //   2026-11-25：改為綁定 Mac mini 的 Claude 排程 trig_015VCDQcyY63P2AixT6a4St8（台北交易日 17:41，排在 16:47／17:23 清單更新之後；

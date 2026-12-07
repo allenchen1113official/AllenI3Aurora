@@ -4,7 +4,24 @@
 
 影片在 Mac mini 本機下載、轉錄（免費、不上傳影片到任何 AI 服務）→ Claude 校正成逐字稿與重點筆記 → Obsidian 筆記＋Drive 純文字副本 → 品牌圖卡與 FB／IG／Threads 文案送 PilotOne 審核 → 首頁「常看 YouTube · 重點筆記」。
 
-## 架構
+## 2026-12-07 起：筆記與送審改在 GitHub Actions（比照常聽 Podcast 重點筆記）
+
+| 階段 | 在哪裡跑 | 說明 |
+|---|---|---|
+| 每天掃常看頻道、下載、轉錄 | Mac mini（不變） | `ytnotes.py`，台北 06:00 後當天第一次 run 掃後台「常看頻道」；YouTube 擋雲端主機，所以下載轉錄留在 Mac mini |
+| 校正、重點筆記、圖卡、文案、送審 | GitHub Actions `ytnotes.yml`（台北 07:37／12:37／18:37／22:37＋手動） | `scripts/ytnotes/cloud_notes.py`：以 `GDRIVE_SERVICE_ACCOUNT`（唯讀）讀 `_inbox/<影片ID>/` 中 `status.json`＝drafted 的草稿 → Claude API（`ANTHROPIC_API_KEY`；模型 Repo Variable `YTNOTES_MODEL`，未設沿用 `PODNOTES_MODEL`，再沒有用 claude-sonnet-5-5；指令 `scripts/ytnotes/prompt.md`）產校正清單、headline、摘要、康乃爾、hashtags；英文影片另給標題中文譯名與「分段中文重點」（逐字稿保留英文，不做全文翻譯）→ `make_package.py` 同一套驗證（不過帶錯誤重寫，最多 3 次）、莫蘭迪靛圖卡與三平台文案 |
+| PilotOne 送審 | `ytnotes.yml` 推 content 分支 `content/yt-<影片ID>/<YYYYMMDD>/` | `social-publish.yml` 匯入成草稿 `cs_yt-<影片ID>_<日期>`、寄審核信；Allen 核准才發 |
+| 前台 | `ytnotes.yml` 推 main：`data/ytnotes-cloud.json`（雲端筆正本，只有本流程寫）、`data/ytnotes.json`（`source: "cloud"`；推送衝突時 reset 後以 `cloud_notes.py front` 重新併入）、`assets/ytnotes/<影片ID>-<日期>_{FB,IG}.png` | `update-ytnotes.mjs`（focus-update）重寫索引時由正本補回雲端筆（`mergeCloud`），兩邊同時推送也不會遺失 |
+| 狀態與逐字稿 | Firestore `aurora_ytnotes_notes/<影片ID>`（管理者唯讀、前端不可寫） | stage noted／failed（失敗 2 次後停，手動指定該影片再試）；noted 在送審包與前台都推送成功後才寫（`cloud_notes.py commit-state`），推送失敗下一輪重做；逐字稿不進 repo、不印日誌 |
+| 收件匣收尾 | 公開文件 `aurora_ytnotes/noted`（只有 ID、送審包路徑、時間、中文譯名）→ Mac mini 每次 run 的 `sync_remote_noted()` | 把對應草稿 `status.json` 標 done（`by: cloud`、附送審包）、寫 `note.json` 的 `title_zh`、搬到 `_inbox/_done/`，PilotOne「YouTube 轉錄」面板顯示「已送審」 |
+| 排程補位 | `social-publish.yml` 常駐輪詢 `ytnotes_sync` | cron 常延後；時點過 8 分鐘（200 分鐘內）`ytnotes.yml` 還沒跑就觸發（`scripts/ytnotes/slot.mjs`，`SLOTS` 須與 cron 一致） |
+
+- 原 Claude 排程「常看 YouTube 重點筆記｜校正＋PilotOne 送審」（`trig_01FQDvHmuqhvUm1MbFNNq2D9`）停用，避免同一份草稿被做兩次。
+- 雲端不寫 Drive（服務帳戶唯讀），所以 Obsidian 筆記（`notes/*.md`）與 Drive `index.json` 不再更新；筆記正文、逐字稿與分段重點在 `aurora_ytnotes_notes`。
+- 手動處理單支：Actions →「常看 YouTube 重點筆記」→ Run workflow，`video` 填影片 ID（失敗達上限也會再試），`force` 重做已完成的。
+- 測試：`python3 -m unittest scripts/ytnotes/test_cloud_notes.py scripts/ytnotes/test_noted.py`、`node --test scripts/ytnotes/slot.test.mjs scripts/ytnotes/ytnotes.test.mjs`。
+
+## 架構（2026-12-06 以前；轉錄部分仍適用）
 
 | 階段 | 在哪裡跑 | 程式 |
 |---|---|---|

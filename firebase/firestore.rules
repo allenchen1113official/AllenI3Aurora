@@ -10,8 +10,8 @@ rules_version = '2';
 // 若要更換管理者 email，改下方 OWNER_EMAIL。
 // 未列出的其他 collection 一律拒絕（預設安全）。
 // ---------------------------------------------------------------------
-// 規則版次：r20
-// 最後更新：2026-12-01 12:38（台北，commit 時間）· r20 aurora_podnotes/shows 改為可存節目維護欄位（後台「啟用節目」新增／編輯／刪除：名稱、RSS、語言等；寫入條件不變，僅更新說明）
+// 規則版次：r21
+// 最後更新：2026-12-07 22:51（台北，commit 時間）· r21 新增 aurora_ytnotes_notes（常看 YouTube 重點筆記雲端管線的狀態與逐字稿：管理者唯讀、前端不可寫）；aurora_ytnotes/noted 由服務帳戶寫（前端仍不可寫，僅更新說明）
 // 版次規則：每次修改本檔，「規則版次」+1 並更新「最後更新」（部署 workflow 會檢查）。
 //   註：首行 rules_version = '2' 是 Firestore 規則「語法版本」，只接受 '1' 或 '2'，
 //       不可拿來遞增，改成 '3' 會導致整份規則部署失敗。
@@ -58,7 +58,11 @@ service cloud.firestore {
       allow write: if isOwner() && doc == 'removals'
         && request.resource.data.keys().hasOnly(['items', 'updatedAt'])
         && request.resource.data.items is list && request.resource.data.items.size() <= 200;
+      // noted＝雲端筆記管線（ytnotes.yml）做完筆記的影片 ID（{items:[{id,package,at,titleZh?}]}）；只由服務帳戶（Admin SDK）寫，
+      // Mac mini 的 ytnotes.py 以 REST 讀取後把收件匣草稿標成 done。前端不可寫（上面沒有開 noted）。
     }
+    // 常看 YouTube 重點筆記雲端管線的狀態、校正後逐字稿與分段重點：不公開，僅管理者可讀；由 ytnotes.yml 以服務帳戶寫入。
+    match /aurora_ytnotes_notes/{doc} { allow read: if isOwner(); allow write: if false; }
 
     // 常聽 Podcast 重點筆記的啟用節目（後台「Podcast 重點筆記」）：公開讀（Mac mini 的 ytnotes.py 以 REST 免登入讀取），
     // 僅管理者寫、只有 shows 一份文件、最多 30 個節目；每個節目存代碼、開關，以及後台新增／修改的節目欄位
