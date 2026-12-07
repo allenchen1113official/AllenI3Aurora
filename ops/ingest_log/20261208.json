@@ -20,6 +20,26 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_yt-S402tNrNeg4_20261208",
+      "topic": "yt-S402tNrNeg4",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -36,7 +56,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_yt-S402tNrNeg4_20261208",
+      "topic": "yt-S402tNrNeg4",
+      "date": "20261208",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-08T07:47:00+08:00",
+      "title": "NSA 讓 AI 實驗室暫停密碼研究：3 大質疑看懂「智慧上限」之爭",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-07T22:41:50.747Z"
+  "generatedAt": "2026-12-07T23:50:37.008Z"
 }
