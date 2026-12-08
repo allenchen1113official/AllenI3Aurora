@@ -122,6 +122,46 @@
       }
     },
     {
+      "id": "cs_yt-9oJySubZRSA_20261208",
+      "topic": "yt-9oJySubZRSA",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-9vM4p9NN0Ts_20261208",
+      "topic": "yt-9vM4p9NN0Ts",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-S402tNrNeg4_20261208",
       "topic": "yt-S402tNrNeg4",
       "queueState": "draft",
@@ -228,6 +268,34 @@
       ]
     },
     {
+      "id": "cs_yt-9oJySubZRSA_20261208",
+      "topic": "yt-9oJySubZRSA",
+      "date": "20261208",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-08T18:52:10+08:00",
+      "title": "Claude AI 新手 6 階段教學：從第一個提示詞到 AI 自己幹活",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_yt-9vM4p9NN0Ts_20261208",
+      "topic": "yt-9vM4p9NN0Ts",
+      "date": "20261208",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-08T18:51:29+08:00",
+      "title": "史丹佛 CS229：5 大要素看懂 LLM 如何從預訓練煉成 ChatGPT",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-S402tNrNeg4_20261208",
       "topic": "yt-S402tNrNeg4",
       "date": "20261208",
@@ -242,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T09:03:55.212Z"
+  "generatedAt": "2026-12-08T10:54:46.819Z"
 }
