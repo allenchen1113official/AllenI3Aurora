@@ -1,0 +1,26 @@
+給科技人的 5 大午間訊號：輝達延遲財報，為什麼牽動 AI 晶片股與台股？
+今日關注動態｜艾倫極光午報 2026/12/08
+
+午安！今天最大的訊號來自輝達：因董事會調查延遲提交 10-Q，並自認內控有重大缺失，晶片股承壓。台股受波及，國安基金早上喊話「沒有縮手」。另一邊，智慧交通與智慧水務的 AI 落地正在加速。
+
+🤖 AI：doubleAI 讓 DeepSeek 在 B200 上跑贏已發表的 GB300 設定
+🔗 https://www.doubleai.com/research/gb300-speed-on-b200-hardware
+
+🚦 智慧交通：浙江智慧交通博覽會 432 項新技術，橋梁檢測效率提升逾 5 倍
+🔗 https://www.news.cn/fortune/20261205/aaf7b2707dec4512b98b32a9bc90976a/c.html
+
+💧 智慧水務：首爾徵求大型水管漏水偵測技術，明年 1–4 月實測
+🔗 https://en.sedaily.com/society/2026/11/30/seoul-seeks-new-technology-to-detect-hidden-water-main-leaks
+
+💻 科技：Linux 核心 21 年漏洞，IPv6 封包可繞過防火牆（CVSS 9.1）
+🔗 https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/
+
+📈 財經：輝達延遲 10-Q、股價週五跌 7.8%，美股／台股晶片族群怎麼看？
+🔗 https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses
+
+你覺得輝達這波是短線雜音還是長線警訊？留言聊聊，覺得有用就分享給關心 AI 與投資的朋友！
+
+本文僅供資訊參考，非投資建議。
+艾倫極光報報 ALLEN I³ AURORA
+
+#艾倫極光午報 #AI
