@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261208_20261208",
+      "topic": "pn-ailanren-20261208",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261208_20261208",
       "topic": "pn-yutinghao-20261208",
       "queueState": "draft",
@@ -132,6 +152,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261208_20261208",
+      "topic": "pn-ailanren-20261208",
+      "date": "20261208",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-08T14:08:01+08:00",
+      "title": "Cloudflare 為何自己練模型？agent 的 LLM 呼叫從 5 次剩 1 次",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261208_20261208",
       "topic": "pn-yutinghao-20261208",
       "date": "20261208",
@@ -174,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T03:55:26.723Z"
+  "generatedAt": "2026-12-08T06:13:07.603Z"
 }
