@@ -122,8 +122,48 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261208_20261208",
+      "topic": "pn-caijing-20261208",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261208_20261208",
       "topic": "pn-yutinghao-20261208",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261208_20261208",
+      "topic": "pn-zhaohua-20261208",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -260,6 +300,20 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261208_20261208",
+      "topic": "pn-caijing-20261208",
+      "date": "20261208",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-08T20:40:53+08:00",
+      "title": "輝達連環爆：3 大風險＋3 個觀察重點，AI 股怎麼避雷？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261208_20261208",
       "topic": "pn-yutinghao-20261208",
       "date": "20261208",
@@ -267,6 +321,20 @@
       "auto": false,
       "producedAt": "2026-12-08T10:05:04+08:00",
       "title": "台股還要跌多久？從融資、國安基金、費半3個訊號看懂這波賣壓",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261208_20261208",
+      "topic": "pn-zhaohua-20261208",
+      "date": "20261208",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-08T20:49:39+08:00",
+      "title": "台股量縮等輝達財報！3 個原則看懂雲端資本支出砍 40% 的利空",
       "channels": [
         "fb",
         "ig",
@@ -344,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T11:59:48.172Z"
+  "generatedAt": "2026-12-08T12:57:31.256Z"
 }
