@@ -1,0 +1,8 @@
+Cloudflare 為何自己練模型？agent 的 LLM 呼叫從 5 次剩 1 次
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/08
+🎧 節目來源：AI懶人報〈EP505 – Cloudflare 為什麼變成 AI 實…〉
+
+這集最有感的一點：agent 不是每一步都需要大模型。Cloudflare 2023 年賭小又快的模型，後來模型越變越大，看起來押錯了，三年後 System 1 模型出現，又接回來。CI 除錯 demo 裡，工具先挑、PR 編號和 log 交給小模型處理，最後只叫一次大模型判斷，LLM 呼叫從 5 次變 1 次。以後做 agent，重點可能不是用多大的模型，而是哪些步驟根本不用想。你的 agent 有幾步是在浪費大模型？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261208#pn-ailanren-20261208
+#Podcast重點筆記

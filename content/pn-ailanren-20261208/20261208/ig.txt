@@ -1,0 +1,28 @@
+Cloudflare 為何自己練模型？agent 的 LLM 呼叫從 5 次剩 1 次
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/08（週二）
+
+🎧 節目來源：AI懶人報〈EP505 – Cloudflare 為什麼變成 AI 實驗室？自己訓練模型，讓 agent 少叫 LLM｜AI Engineer Code Summit 2026 演講重點〉（2026-12-08・10 分）
+
+Agent 每一步都叫大模型？可能在浪費 💸
+
+📌 Cloudflare 自己訓練小模型，把 LLM 呼叫從 5 次砍到 1 次
+
+✔️ 2023 年押小又快的模型，不是押錯，是太早
+✔️ System 1 模型：輸入跑一次就給決定
+✔️ Jev 不開源，所以自己做 Clef（決策）、Clairic（抽取）
+✔️ 40 個工具先挑 10 個，PR 編號、log 交給小模型
+✔️ 大模型只留給最後一次真正的判斷
+
+一句話：小的做雜事，大的做思考。
+
+📌 做 agent 的朋友先收藏
+📌 分享給正在燒 token 的工程師朋友
+
+完整內容在《AI懶人報》EP505。
+
+💡 一句話總結：Cloudflare 不是押錯而是太早，自己訓練小模型，讓大模型只做真正要想的事。
+
+📝 康乃爾筆記全文：個人檔案連結 → 艾倫報報「常聽 Podcast 重點筆記」
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AI #AIAgent #Cloudflare #WorkersAI #LLM #小模型 #Neolab #AI工程師 #艾倫極光報報 #Podcast重點筆記
