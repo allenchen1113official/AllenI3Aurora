@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-9cAkSBXcPUk",
+  "date": "2026-12-09",
+  "title": "Qwen 4 免費開源：3 個重點看懂 24GB 顯卡就能跑的 Engram 設計",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=9cAkSBXcPUk#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_9cAkSBXcPUk_20261209_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_9cAkSBXcPUk_20261209_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_9cAkSBXcPUk_20261209_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-09T07:50:38+08:00"
+}
