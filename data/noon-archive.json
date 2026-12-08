@@ -1,5 +1,188 @@
 [
   {
+    "ymd": "20261208",
+    "date": "2026.12.08",
+    "dateLabel": "2026/12/08（二）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.08 輝達（Nvidia）因董事會對黃仁勳的調查延遲提交第三季 10-Q，並自認財報內控有重大缺失，補交期限落在美東 12/9；晶片股承壓，美股期貨隨之走低。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "輝達（Nvidia）因董事會對黃仁勳的調查延遲提交第三季 10-Q，並自認財報內控有重大缺失，補交期限落在美東 12/9；晶片股承壓，美股期貨隨之走低。",
+      "台股受美股重挫波及，國安基金今早對外表示「全力維持股市穩定、沒有縮手」，PTT 股板對其剩餘銀彈議論熱烈。",
+      "基礎建設面，浙江智慧交通博覽會一次端出 432 項新技術，首爾則公開徵求大型水管漏水偵測技術，AI 正從雲端走進道路與管網。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "doubleAI：DeepSeek 在 B200 上跑出超越 GB300 已發表設定的推論速度",
+            "text": "doubleAI 表示其 Maxwell 工具將 DeepSeek-V4.1-Flash 在 NVIDIA B200 上的推論服務優化，在 AgentX 基準測試中超越所有已發表的 GB300 相關設定；百個以上並行代理時，每 GPU token 產出約為 vLLM 峰值的 3 倍。軟體優化能讓上一代硬體追上新一代，對 AI 算力採購與折舊策略是重要訊號。",
+            "sources": [
+              {
+                "name": "doubleAI Research",
+                "url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware"
+              }
+            ]
+          },
+          {
+            "title": "Meta 考慮推出類手機裝置，打造以 Muse AI 代理為核心的硬體生態",
+            "text": "據報導 Meta 正評估一款類似智慧型手機的裝置，作為 Muse AI 代理硬體生態的一環；同篇報導提到 OpenAI 正推進一筆 200 億美元融資並佈局家用硬體。AI 入口之爭正從 App 延伸到實體裝置。",
+            "sources": [
+              {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/technology/ai/articles/meta-looks-deepen-ai-hardware-224132386.html"
+              }
+            ]
+          },
+          {
+            "title": "彭博：AI 新雲服務商（neocloud）資料中心相關支出可望減少 40%",
+            "text": "彭博報導，專做 AI 算力出租的新雲業者在資料中心相關問題上的支出預計將減少 40%。AI 基礎設施成本結構若持續改善，將影響雲端定價與 GPU 租用市場。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-07/ai-computing-neoclouds-set-to-spend-40-less-on-data-center-woes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "浙江國際智慧交通產業博覽會：214 家企業、432 項新技術亮相",
+            "text": "第八屆浙江國際智慧交通產業博覽會展出路錐機器人（厘米級定位）、斜拉索檢修機器人等裝備；當地橋梁養護機器人檢測效率提升逾 5 倍，港口箱號識別準確率超過 99%。顯示 AI 已落地到道路養護、港口與無人小巴等運輸場景，值得 ITS 從業者對照國內需求。",
+            "sources": [
+              {
+                "name": "新華網",
+                "url": "https://www.news.cn/fortune/20261205/aaf7b2707dec4512b98b32a9bc90976a/c.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "首爾徵求大型水管漏水早期偵測技術，明年 1–4 月實地測試",
+            "text": "首爾市府 11/30 起徵求中大型自來水管漏水偵測技術提案，12/11 截止，將選出約 3 項技術，於明年 1–4 月實測準確度、成本與操作性，最佳者 5 月導入試辦。目的在於預防地面下陷並減少開挖與交通管制，是水務與道路管理跨域協作的案例。",
+            "sources": [
+              {
+                "name": "Seoul Economic Daily",
+                "url": "https://en.sedaily.com/society/2026/11/30/seoul-seeks-new-technology-to-detect-hidden-water-main-leaks"
+              }
+            ]
+          },
+          {
+            "title": "Resideo 推出 AI 水流監測關斷閥，可偵測每小時四滴的微漏",
+            "text": "Resideo 發表 First Alert L7，以渦輪與壓力感測結合 AI 偵測漏水並自動關閥，停電時電池可撐 24 小時，鎖定保險、物業與多戶住宅市場。用戶端智慧水表與自動關斷，正成為降低無收益水與保險理賠的工具。",
+            "sources": [
+              {
+                "name": "Investing.com",
+                "url": "https://za.investing.com/news/stock-market-news/resideo-launches-ai-water-monitor-with-microleak-detection-93CH-4581834"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "Linux 核心 21 年漏洞：構造 IPv6 封包可繞過狀態防火牆",
+            "text": "Orca Security 揭露 CVE-2026-139281（CVSS 9.1），影響啟用 IPv6 連線追蹤的 2.6.15 至 7.3.x 核心，可繞過 iptables／nftables 規則；RHEL 8 已修補，Debian 12/13 等仍受影響。管理伺服器與邊緣設備的團隊應盡快盤點、升級或在邊界丟棄 IPv6 分片。",
+            "sources": [
+              {
+                "name": "Orca Security",
+                "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/"
+              }
+            ]
+          },
+          {
+            "title": "美光退出行動 NAND，產能轉向 AI 資料中心企業級 SSD",
+            "text": "美光計畫把 3D NAND 產能從手機記憶體轉向 AI 資料中心 SSD，報導當時 MU 股價下跌 6.70%。記憶體供應鏈重心持續向 AI 傾斜，手機儲存供給與價格可能受影響。",
+            "sources": [
+              {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/technology/ai/articles/micron-technology-mu-leaves-mobile-171124866.html"
+              }
+            ]
+          },
+          {
+            "title": "Verizon 將以 65 億美元收購光纖寬頻業者 Fidium",
+            "text": "路透報導 Verizon 以 65 億美元收購光纖寬頻營運商 Fidium。電信商持續加碼固網光纖，為 AI 時代的家用與企業頻寬需求布局。",
+            "sources": [
+              {
+                "name": "Reuters",
+                "url": "https://www.reuters.com/world/verizon-acquire-fiber-optic-broadband-operator-fidium-65-billion-deal-2026-12-07/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "輝達延遲 10-Q 並自認內控重大缺失，股價週五跌 7.8%",
+            "text": "輝達表示因董事會對執行長黃仁勳的調查，第三季 10-Q 無法準時提交，並發現財報內控存在重大缺失，預計 12/9 前補交；這是 2006 年以來首次延遲季報，股價週五跌 7.8%。後續美股期貨亦因晶片股下跌走低，今明兩天的補交進度是 AI 供應鏈個股的關鍵觀察點。",
+            "sources": [
+              {
+                "name": "StockAnalysis",
+                "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses"
+              },
+              {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/markets/live/stock-market-today-nasdaq-sp-500-and-dow-slide-as-chip-stocks-fall-bitcoin-stabilizes-163018137.html"
+              }
+            ]
+          },
+          {
+            "title": "美股邁向近 23 小時交易，四分之三買方交易員反對",
+            "text": "自 12/6 起美股逐步轉向週日晚間 9 點至週五晚間 8 點（美東）的近 23 小時交易；夜盤交易量年增 249%，但仍不到總成交額 1%，BlackRock 研究指夜間價差約為一般時段 10 倍。台灣投資人可在本地白天交易美股，但流動性與價差風險要留意。",
+            "sources": [
+              {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-exchanges-now-trade-220000483.html"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：國安基金喊「沒有縮手」，PTT 股板質疑剩餘銀彈",
+            "text": "中央社報導國安基金表示受美股重挫影響仍將全力維持台股穩定，並否認「縮手」，但不便說明已動用金額（媒體估近新台幣 2,000 億元）。PTT 股板該轉貼文推噓兩極，鄉民多討論銀彈是否見底與擴大基金規模；以下為社群觀點，非事實陳述。",
+            "sources": [
+              {
+                "name": "PTT 股票板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1796700072.A.A80.html"
+              },
+              {
+                "name": "中央社",
+                "url": "https://www.cna.com.tw/news/afe/202612080032.aspx"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 12,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1MI8k2v_aFYN0kvWkYpmCdETAvmsoGhyP/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-08T03:45:17.103Z"
+  },
+  {
     "ymd": "20261207",
     "date": "2026.12.07",
     "dateLabel": "2026/12/07（一）",
