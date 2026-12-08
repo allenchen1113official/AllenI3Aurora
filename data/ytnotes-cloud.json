@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T23:47:04+00:00",
+ "updatedAt": "2026-12-08T10:52:14+00:00",
  "items": [
   {
    "id": "S402tNrNeg4",
@@ -49,6 +49,106 @@
    "cards": {
     "fb": "assets/ytnotes/S402tNrNeg4-20261208_FB.png",
     "ig": "assets/ytnotes/S402tNrNeg4-20261208_IG.png"
+   }
+  },
+  {
+   "id": "9oJySubZRSA",
+   "title": "Claude AI 新手終極指南",
+   "author": "Metics Media",
+   "channelUrl": "https://www.youtube.com/channel/UCuwpzP90g1LuGk6JUNms_AQ",
+   "url": "https://www.youtube.com/watch?v=9oJySubZRSA",
+   "date": "2026-08-10",
+   "duration": "1 小時 0 分",
+   "category": "AI 應用",
+   "headline": "Claude AI 新手 6 階段教學：從第一個提示詞到 AI 自己幹活",
+   "thumbnail": "https://i.ytimg.com/vi/9oJySubZRSA/hqdefault.jpg",
+   "summary": [
+    "把 Claude 的用法分成 6 階段：對話、餵資料、做成品、記住你、串接 App、離開時自己工作。",
+    "好提示詞三要素是情境、任務、格式；答案不滿意就追問修改，不要重開對話。",
+    "檔案分析、網路搜尋、深度研究和做 Excel／網頁，都能用一句話完成；深度研究與 Cowork 需付費方案。",
+    "Projects、記憶、連接器（MCP）與 Skills 讓 Claude 認得你的工作，並直接在你的工具裡做事。",
+    "Cowork 可排程自動工作；Claude Design 加 Claude Code 能把設計做成網站，還能產出自己的小工具。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "好提示詞怎麼寫",
+      "note": "給情境、任務、格式三部分；答案不對就回覆修改，把每個答案當初稿。"
+     },
+     {
+      "cue": "模型與用量",
+      "note": "日常用預設快速模型，重要或複雜的工作改用強模型、調高思考強度；用量會隨之消耗，額度用完會重置。"
+     },
+     {
+      "cue": "讓 Claude 認識你",
+      "note": "Projects 放知識檔與指令；個人指令與記憶跨對話生效；無痕對話不留記憶，也能匯入 ChatGPT 記憶。"
+     },
+     {
+      "cue": "連接器與 Skills",
+      "note": "連接器讓 Claude 讀寫行事曆、電郵平台等；Skills 是安裝一次、之後自動套用的做事說明書。"
+     },
+     {
+      "cue": "Cowork 與 Claude Code",
+      "note": "Cowork 只動你授權的資料夾，可排程；Claude Code 能做網站與可重複使用的工具，新手先用手動核准。"
+     }
+    ],
+    "summary": "由淺入深的 6 階段路徑，教你從對話一路升級到讓 Claude 自主工作、替你寫程式做工具。"
+   },
+   "added": "20261208",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/9oJySubZRSA-20261208_FB.png",
+    "ig": "assets/ytnotes/9oJySubZRSA-20261208_IG.png"
+   }
+  },
+  {
+   "id": "9vM4p9NN0Ts",
+   "title": "史丹佛 CS229 機器學習｜打造大型語言模型（LLM）",
+   "author": "Stanford Online",
+   "channelUrl": "https://www.youtube.com/channel/UCBa5G_ESCn8Yd4vw5U-gIcg",
+   "url": "https://www.youtube.com/watch?v=9vM4p9NN0Ts",
+   "date": "2024-08-27",
+   "duration": "1 小時 44 分",
+   "category": "AI 應用",
+   "headline": "史丹佛 CS229：5 大要素看懂 LLM 如何從預訓練煉成 ChatGPT",
+   "thumbnail": "https://i.ytimg.com/vi/9vM4p9NN0Ts/hqdefault.jpg",
+   "summary": [
+    "訓練 LLM 有五大要素：架構、損失與演算法、資料、評估、系統。講者認為業界真正吃重的是後三者",
+    "預訓練是用自迴歸方式預測下一個 token，以 perplexity 評估。資料清洗與去重工作量極大",
+    "Scaling laws 顯示算力、資料、參數與 loss 在對數座標呈線性，可用小模型外推大模型。Chinchilla 建議每參數約 20 個 token",
+    "後訓練先做 SFT，再用 RLHF 對齊人類偏好。DPO 比 PPO 簡單，效果相近，已是開源社群主流",
+    "人類標註又貴又不穩，LLM 當標註者便宜約 50 倍，與人類多數意見的一致率反而更高"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "LLM 訓練五要素",
+      "note": "架構、損失與演算法、資料、評估、系統。講者認為業界重心在資料、評估、系統，不在架構微調。"
+     },
+     {
+      "cue": "預訓練做什麼",
+      "note": "自迴歸語言模型預測下一個 token，用交叉熵訓練，等同最大化文字的對數似然；tokenizer 以 BPE 合併常見字元對。"
+     },
+     {
+      "cue": "Scaling laws 怎麼用",
+      "note": "在對數座標下，算力、資料、參數與 loss 呈線性，可先在小模型調參再外推；Chinchilla 建議每參數約 20 token。"
+     },
+     {
+      "cue": "SFT 與 RLHF",
+      "note": "SFT 只教模型格式與風格，資料量不必多；RLHF 改為最大化人類偏好，PPO 需獎勵模型，DPO 則直接優化偏好對。"
+     },
+     {
+      "cue": "如何評估助理型模型",
+      "note": "後訓練模型不能用 perplexity。可用 ChatBotArena 讓真人盲測，或以 LLM 當評審以降低成本。"
+     }
+    ],
+    "summary": "LLM 的成敗主要取決於資料、評估與系統，預訓練加後訓練（SFT、RLHF/DPO）才造就 ChatGPT 式助理。"
+   },
+   "added": "20261208",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/9vM4p9NN0Ts-20261208_FB.png",
+    "ig": "assets/ytnotes/9vM4p9NN0Ts-20261208_IG.png"
    }
   }
  ]
