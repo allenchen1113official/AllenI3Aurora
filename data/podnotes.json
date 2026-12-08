@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T02:05:04+00:00",
+ "updatedAt": "2026-12-08T06:08:01+00:00",
  "items": [
   {
    "id": "yutinghao-20261208",
@@ -52,6 +52,60 @@
    "cards": {
     "fb": "assets/podnotes/yutinghao-20261208_FB.png",
     "ig": "assets/podnotes/yutinghao-20261208_IG.png"
+   },
+   "added": "20261208"
+  },
+  {
+   "id": "ailanren-20261208",
+   "code": "ailanren",
+   "show": "AI懶人報",
+   "title": "EP505 – Cloudflare 為什麼變成 AI 實驗室？自己訓練模型，讓 agent 少叫 LLM｜AI Engineer Code Summit 2026 演講重點",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/e4979cae-6002-49fb-a66a-38e69c9f39fa",
+   "published": "2026-12-08",
+   "date": "2026.12.08",
+   "duration": "10 分",
+   "category": "科技",
+   "headline": "Cloudflare 為何自己練模型？agent 的 LLM 呼叫從 5 次剩 1 次",
+   "language": "zh",
+   "summary": [
+    "Cloudflare 2023 年押小又快的模型，後來模型變大，但他們說只是太早。",
+    "System 1 模型的做法：輸入跑一次就給決定，不必逐字生成。",
+    "Jev 不開源，Cloudflare 自己做出決策模型 Clef 與抽取模型 Clairic。",
+    "CI 除錯 demo：兩邊答案一樣，LLM 從呼叫 5 次變 1 次，快近兩倍。",
+    "大模型沒被拿掉：挑工具、抓值、讀 log 給小模型，判斷留給大模型。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "原本押什麼",
+      "note": "2023 年推 Workers AI，把 GPU 放進全球網路，賭小模型加低延遲會變重要。"
+     },
+     {
+      "cue": "押錯之後",
+      "note": "模型越變越大，生成要好幾秒，省幾毫秒沒人在意；2026 年 3 月改上 Kimi、GLM、DeepSeek。"
+     },
+     {
+      "cue": "System 1 模型",
+      "note": "輸入跑一次就給分類、選項或機率，不逐 token 生成，所以又快又省。"
+     },
+     {
+      "cue": "為何自己做",
+      "note": "Jev 不開源、不能放上自家網路；10 月 1 日發表開源的 Clef，10 月 19 日發表抽取模型 Clairic。"
+     },
+     {
+      "cue": "Clef 與 Clairic",
+      "note": "Clef 回答案加機率來做決定；Clairic 從文字抽欄位，信裡沒提到就回 no，不亂編。"
+     },
+     {
+      "cue": "agent 怎麼用",
+      "note": "CI 除錯 demo：40 個工具先挑 10 個、抓 PR 編號、讀 log，最後 LLM 只判斷一次。"
+     }
+    ],
+    "summary": "Cloudflare 不是押錯而是太早，自己訓練小模型，讓大模型只做真正要想的事。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/ailanren-20261208_FB.png",
+    "ig": "assets/podnotes/ailanren-20261208_IG.png"
    },
    "added": "20261208"
   },
