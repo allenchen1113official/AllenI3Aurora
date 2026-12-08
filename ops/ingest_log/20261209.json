@@ -20,6 +20,26 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_yt-9cAkSBXcPUk_20261209",
+      "topic": "yt-9cAkSBXcPUk",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -36,7 +56,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_yt-9cAkSBXcPUk_20261209",
+      "topic": "yt-9cAkSBXcPUk",
+      "date": "20261209",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-09T07:50:38+08:00",
+      "title": "Qwen 4 免費開源：3 個重點看懂 24GB 顯卡就能跑的 Engram 設計",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-08T22:59:59.152Z"
+  "generatedAt": "2026-12-08T23:56:25.962Z"
 }
