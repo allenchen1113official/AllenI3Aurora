@@ -1,0 +1,12 @@
+史丹佛 CS229：5 大要素看懂 LLM 如何從預訓練煉成 ChatGPT
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/08
+📺 影片來源：Stanford Online〈史丹佛 CS229 機器學習｜打造大型語言模型（LLM）〉
+
+① 訓練 LLM 有五大要素：架構、損失與演算法、資料、評估、系統。講者認為業界真正吃重的是後三者
+② 預訓練是用自迴歸方式預測下一個 token，以 perplexity 評估。資料清洗與去重工作量極大
+③ Scaling laws 顯示算力、資料、參數與 loss 在對數座標呈線性，可用小模型外推大模型。Chinchilla 建議每參數約 20 個 token
+
+💡 一句話總結：LLM 的成敗主要取決於資料、評估與系統，預訓練加後訓練（SFT、RLHF/DPO）才造就 ChatGPT 式助理。
+
+原片：https://www.youtube.com/watch?v=9vM4p9NN0Ts
+#YouTube重點筆記

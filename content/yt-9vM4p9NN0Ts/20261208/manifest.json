@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-9vM4p9NN0Ts",
+  "date": "2026-12-08",
+  "title": "史丹佛 CS229：5 大要素看懂 LLM 如何從預訓練煉成 ChatGPT",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=9vM4p9NN0Ts#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_9vM4p9NN0Ts_20261208_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_9vM4p9NN0Ts_20261208_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_9vM4p9NN0Ts_20261208_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-08T18:51:29+08:00"
+}

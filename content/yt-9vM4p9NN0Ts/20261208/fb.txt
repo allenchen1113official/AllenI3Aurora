@@ -1,0 +1,27 @@
+史丹佛 CS229：5 大要素看懂 LLM 如何從預訓練煉成 ChatGPT
+
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜今日關注動態｜常看 YouTube 重點筆記 2026/12/08（週二）
+
+📺 影片來源：Stanford Online〈史丹佛 CS229 機器學習｜打造大型語言模型（LLM）〉（YouTube・2024-08-27・1 小時 44 分｜原標題：Stanford CS229 I Machine Learning I Building Large Language Models (LLMs)）
+
+📌 重點摘要
+• 訓練 LLM 有五大要素：架構、損失與演算法、資料、評估、系統。講者認為業界真正吃重的是後三者
+• 預訓練是用自迴歸方式預測下一個 token，以 perplexity 評估。資料清洗與去重工作量極大
+• Scaling laws 顯示算力、資料、參數與 loss 在對數座標呈線性，可用小模型外推大模型。Chinchilla 建議每參數約 20 個 token
+• 後訓練先做 SFT，再用 RLHF 對齊人類偏好。DPO 比 PPO 簡單，效果相近，已是開源社群主流
+• 人類標註又貴又不穩，LLM 當標註者便宜約 50 倍，與人類多數意見的一致率反而更高
+
+📝 康乃爾筆記
+🔹 LLM 訓練五要素：架構、損失與演算法、資料、評估、系統。講者認為業界重心在資料、評估、系統，不在架構微調。
+🔹 預訓練做什麼：自迴歸語言模型預測下一個 token，用交叉熵訓練，等同最大化文字的對數似然；tokenizer 以 BPE 合併常見字元對。
+🔹 Scaling laws 怎麼用：在對數座標下，算力、資料、參數與 loss 呈線性，可先在小模型調參再外推；Chinchilla 建議每參數約 20 token。
+🔹 SFT 與 RLHF：SFT 只教模型格式與風格，資料量不必多；RLHF 改為最大化人類偏好，PPO 需獎勵模型，DPO 則直接優化偏好對。
+🔹 如何評估助理型模型：後訓練模型不能用 perplexity。可用 ChatBotArena 讓真人盲測，或以 LLM 當評審以降低成本。
+
+💡 一句話總結：LLM 的成敗主要取決於資料、評估與系統，預訓練加後訓練（SFT、RLHF/DPO）才造就 ChatGPT 式助理。
+
+🎬 原片：https://www.youtube.com/watch?v=9vM4p9NN0Ts
+
+以上為個人觀看後整理的重點筆記，非原片逐字轉載；完整內容請看原片並支持創作者。
+
+#AI #LLM #史丹佛 #RLHF #ScalingLaws #ChatGPT

@@ -1,0 +1,12 @@
+Claude AI 新手 6 階段教學：從第一個提示詞到 AI 自己幹活
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/08
+📺 影片來源：Metics Media〈Claude AI 新手終極指南〉（YouTube・2026-08-10・1 小時 0 分｜原標題：The Ultimate Beginner’s Guide to Claude AI）
+
+① 把 Claude 的用法分成 6 階段：對話、餵資料、做成品、記住你、串接 App、離開時自己工作。
+② 好提示詞三要素是情境、任務、格式；答案不滿意就追問修改，不要重開對話。
+③ 檔案分析、網路搜尋、深度研究和做 Excel／網頁，都能用一句話完成；深度研究與 Cowork 需付費方案。
+
+💡 一句話總結：由淺入深的 6 階段路徑，教你從對話一路升級到讓 Claude 自主工作、替你寫程式做工具。
+
+原片：https://www.youtube.com/watch?v=9oJySubZRSA
+#YouTube重點筆記

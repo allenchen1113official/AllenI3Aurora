@@ -1,0 +1,25 @@
+Claude AI 新手 6 階段教學：從第一個提示詞到 AI 自己幹活
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/08（週二）
+
+📺 影片來源：Metics Media〈Claude AI 新手終極指南〉（YouTube・2026-08-10・1 小時 0 分｜原標題：The Ultimate Beginner’s Guide to Claude AI）
+
+📌 重點摘要
+• 把 Claude 的用法分成 6 階段：對話、餵資料、做成品、記住你、串接 App、離開時自己工作。
+• 好提示詞三要素是情境、任務、格式；答案不滿意就追問修改，不要重開對話。
+• 檔案分析、網路搜尋、深度研究和做 Excel／網頁，都能用一句話完成；深度研究與 Cowork 需付費方案。
+• Projects、記憶、連接器（MCP）與 Skills 讓 Claude 認得你的工作，並直接在你的工具裡做事。
+• Cowork 可排程自動工作；Claude Design 加 Claude Code 能把設計做成網站，還能產出自己的小工具。
+
+📝 康乃爾筆記
+🔹 好提示詞怎麼寫：給情境、任務、格式三部分；答案不對就回覆修改，把每個答案當初稿。
+🔹 模型與用量：日常用預設快速模型，重要或複雜的工作改用強模型、調高思考強度；用量會隨之消耗，額度用完會重置。
+🔹 讓 Claude 認識你：Projects 放知識檔與指令；個人指令與記憶跨對話生效；無痕對話不留記憶，也能匯入 ChatGPT 記憶。
+🔹 連接器與 Skills：連接器讓 Claude 讀寫行事曆、電郵平台等；Skills 是安裝一次、之後自動套用的做事說明書。
+🔹 Cowork 與 Claude Code：Cowork 只動你授權的資料夾，可排程；Claude Code 能做網站與可重複使用的工具，新手先用手動核准。
+
+💡 一句話總結：由淺入深的 6 階段路徑，教你從對話一路升級到讓 Claude 自主工作、替你寫程式做工具。
+
+🎬 原片搜尋：Metics Media〈The Ultimate Beginner’s Guide to Claude AI〉（連結見 FB／Threads）
+以上為個人觀看後整理的重點筆記，非原片逐字轉載；完整內容請看原片並支持創作者。
+
+#Claude #AI教學 #Anthropic #ClaudeCode #AI工具 #艾倫極光報報 #YouTube重點筆記

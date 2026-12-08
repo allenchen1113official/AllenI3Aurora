@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-9oJySubZRSA",
+  "date": "2026-12-08",
+  "title": "Claude AI 新手 6 階段教學：從第一個提示詞到 AI 自己幹活",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=9oJySubZRSA#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_9oJySubZRSA_20261208_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_9oJySubZRSA_20261208_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_9oJySubZRSA_20261208_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-08T18:52:10+08:00"
+}
