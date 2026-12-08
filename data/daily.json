@@ -1,12 +1,12 @@
 {
-  "date": "2026.12.08",
-  "dateLabel": "2026/12/08（二）",
-  "asOf": "2026.12.08",
+  "date": "2026.12.09",
+  "dateLabel": "2026/12/09（三）",
+  "asOf": "2026.12.09",
   "title": "艾倫極光日報",
   "subtitle": "每日科技與生活動態",
-  "summary": "【日報】艾倫極光日報｜2026.12.08 AI 下田的效益與落差同時浮現：加拿大官方估算精準 AI 可大減除草劑，但農企採用率僅 4.5%；滴灌龍頭 Netafim 易主也顯示水資源科技仍是資本焦點。智慧家庭方面，Home Assistant 以安裝程式與 Marketplace 降低門檻；… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+  "summary": "【日報】艾倫極光日報｜2026.12.09 法規與資安成為科技落地的關鍵：FAA 錯過 Part 108 BVLOS 法定期限、規則仍卡在白宮審查；AGCO 精準農業部門遭網攻停工，凸顯聯網農機的資安風險。年末赴冰島請留意冰島航空 12/11 起的包機罷工與準點率下滑；網壇焦點 Next Gen ATP Finals 今日開打。 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
   "hashtags": "#艾倫極光日報 #日報 #智慧農業 #智慧家庭 #無人機 #冰島旅行 #攝影 #薩克斯風 #網球 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
-  "focusNote": "AI 下田的效益與落差同時浮現：加拿大官方估算精準 AI 可大減除草劑，但農企採用率僅 4.5%；滴灌龍頭 Netafim 易主也顯示水資源科技仍是資本焦點。智慧家庭方面，Home Assistant 以安裝程式與 Marketplace 降低門檻；本週網壇焦點轉向 12/9 開打的 Next Gen ATP Finals。",
+  "focusNote": "法規與資安成為科技落地的關鍵：FAA 錯過 Part 108 BVLOS 法定期限、規則仍卡在白宮審查；AGCO 精準農業部門遭網攻停工，凸顯聯網農機的資安風險。年末赴冰島請留意冰島航空 12/11 起的包機罷工與準點率下滑；網壇焦點 Next Gen ATP Finals 今日開打。",
   "sections": [
     {
       "tag": "農業",
@@ -14,19 +14,19 @@
       "title": "智慧農業",
       "items": [
         {
-          "text": "加拿大官方警告 AI 恐拉大大小農差距：加拿大環境部簡報指出精準 AI 可減少最多 90% 除草劑、25% 農場能源，但 2026 年第二季僅 4.5% 農企使用 AI（全產業約 19%）。",
-          "sourceName": "The Logic",
-          "source": "https://thelogic.co/news/artificial-intelligence-agriculture-inequality-environment-canada"
+          "text": "AGCO 精準農業部門 PTx 遭網攻停工：AGCO 於 11/15 偵測到 PTx 系統遭未授權入侵，部分廠區至 12/6 仍未恢復、客戶訂單延遲，公司預告第四季與全年營運恐受重大影響。",
+          "sourceName": "ISSSource",
+          "source": "https://www.isssource.com/attack-shuts-down-precision-agriculture-technology-maker/"
         },
         {
-          "text": "MatHolding 收購滴灌巨頭 Netafim 七成股權：以 12 億美元估值向 Orbia 收購 Netafim 70% 股權，預計 2027 年中完成；Netafim 2025 年營收 10.95 億美元。",
-          "sourceName": "GrowInAgri Daily",
-          "source": "https://growinagri.substack.com/p/7th-december-2026-growinagri-daily"
+          "text": "FarmSense 以翅拍頻率即時監測害蟲：FlightSensor 以翅膀振動頻率辨識害蟲並每小時回報，單機涵蓋 10–40 英畝、售價 US$159.95，12/8–10 於沙加緬度杏仁大會展出。",
+          "sourceName": "PR Newswire",
+          "source": "https://www.prnewswire.com/news-releases/farmsense-to-show-growers-how-real-time-pest-monitoring-can-help-avoid-unnecessary-sprays-at-the-2026-almond-conference-302959191.html"
         },
         {
-          "text": "AGRI 225 農噴無人機亮相：Agri Spray Drones 推出 22 加侖藥箱機型，雙葉輪泵最高每分鐘 60 公升，霧滴可調 10–500 微米，標配四噴頭。",
-          "sourceName": "iGrow News",
-          "source": "https://igrownews.com/agri-spray-drones-latest-news/"
+          "text": "內布拉斯加農業博覽會聚焦自駕農機：林肯市展場展出約 100 馬力級的 Sabanto 自駕拖拉機、PTx OutRun 自動穀物車與噴藥機視覺辨識技術。",
+          "sourceName": "1011 Now",
+          "source": "https://www.1011now.com/2026/12/08/agricultural-technology-display-nebraska-ag-expo/"
         }
       ]
     },
@@ -36,19 +36,19 @@
       "title": "智慧家庭 / IoT",
       "items": [
         {
-          "text": "Home Assistant 推出跨平台安裝程式 Beta：12/3 發布 Windows、macOS、Linux 桌面安裝程式，可自動下載、驗證並安裝 HA OS 至開發板、迷你電腦或虛擬機，社群測試兩週。",
-          "sourceName": "Matter Alpha",
-          "source": "https://www.matteralpha.com/news/home-assistant-installer-windows-mac-linux"
+          "text": "LG 室內攝影機以「低頭」保護隱私：Apple Home Collection 新成員：第一位家人到家時鏡頭自動向下停止監看，從家庭 App 查看時再抬起，售價 US$199.95，已開放訂購。",
+          "sourceName": "9to5Mac",
+          "source": "https://9to5mac.com/2026/12/08/lgs-new-apple-home-indoor-camera-does-something-clever-to-protect-your-privacy"
         },
         {
-          "text": "HA 新整合改走 Marketplace，Core 改邀請制：Home Assistant 不再接受第三方新整合進入 Core，開發者須透過內建 Marketplace 發布，既有整合持續支援。",
+          "text": "IKEA 三款 Matter 新燈具曝光：FCC 文件揭露 UNDERSEGEL 吸頂燈（9／18 吋、可調色溫）、SPEGELBLANKT 系列（含可換電池 USB-C 桌燈）與 KLOLANKE 可定址霓虹燈條，上市日未定。",
           "sourceName": "Matter Alpha",
-          "source": "https://www.matteralpha.com/news/home-assistant-new-integrations-marketplace-core-policy"
+          "source": "https://www.matteralpha.com/news/ikea-matter-lighting-leaks-undersegel-spegelblankt-klolanke"
         },
         {
-          "text": "Sonoff 首款 Matter over Thread 感測器：SenseGuard 動作感測器（US$24.90）與門窗感測器（US$22.90）按五下即可切換 Zigbee 3.0；實測斷線重連較慢、PIR 靈敏度無法經 Matter 調整。",
-          "sourceName": "Matter Alpha",
-          "source": "https://www.matteralpha.com/news/sonoff-senseguard-matter-thread-zigbee-sensors"
+          "text": "Gemini for Home 12 月起推向台灣：Google Home 秋季更新（11/17 發布）：Gemini for Home 12 月起陸續登台灣、印度、新加坡、南韓等地；Android 可用 Wallet 數位鑰匙開啟 Matter／Aliro 智慧鎖。",
+          "sourceName": "Thurrott",
+          "source": "https://www.thurrott.com/smart-tech/smart-home/google-home/344011/the-google-home-fall-2026-update-arrives"
         }
       ]
     },
@@ -58,19 +58,19 @@
       "title": "無人機系統",
       "items": [
         {
-          "text": "FBI：地方警方 7 月以來偵測 578 架無人機：美國 14 州地方警方執行 73 次反無人機任務，偵測 578 架、採取 32 次干預；目前僅 43 個機關完成認證。",
+          "text": "FAA 錯過 Part 108 BVLOS 法定期限：12/7 期限已過，最終規則在白宮 OIRA 審查已 150 天、累積約 3,100 則意見；逾期無罰則，現行豁免不受影響。",
           "sourceName": "DroneXL",
-          "source": "https://dronexl.co/2026/12/06/fbi-local-police-578-drones-detected-32-mitigated-since-july/"
+          "source": "https://dronexl.co/2026/12/07/faa-misses-part-108-deadline-white-house-review-150-days/"
         },
         {
-          "text": "東京大學用蠶蛾觸角讓無人機「聞味道」：Tello EDU 裝上兩支活體雄蠶蛾觸角、訊號放大 1,000 倍，每秒讀取 20 次並轉向費洛蒙來源，目前僅室內測試、觸角壽命數小時。",
+          "text": "Wing × DoorDash 2027 年擴展至 7 城：新增休士頓、底特律、堪薩斯城、費城、辛辛那提、奧蘭多與鳳凰城，餐廳到府平均飛行不到 4 分鐘。",
           "sourceName": "DroneXL",
-          "source": "https://dronexl.co/2026/12/06/tokyo-tello-drone-silk-moth-antennae-odor-sensing/"
+          "source": "https://dronexl.co/2026/12/07/wing-doordash-drone-delivery-seven-cities-detroit-kansas-city-2027/"
         },
         {
-          "text": "熱像無人機協助火場救出 3 人：科羅拉多州 Pueblo 警方以熱像畫面在 Lake Minnequa 蘆葦火場中找到受困 3 人與一隻鬆獅蜥，引導消防員救援。",
+          "text": "DJI 傳 12/19 中國第二波漲價：據門市人員，空拍機、Avata、Neo、Osmo Action 與部分 RS 穩定器將調漲，幅度未公布，主因半導體與記憶體成本上升；官方尚未公告。",
           "sourceName": "DroneXL",
-          "source": "https://dronexl.co/2026/12/06/pueblo-police-drone-thermal-lake-minnequa-fire-rescue/"
+          "source": "https://dronexl.co/2026/12/07/dji-second-price-increase-december-19-drones-avata-neo-osmo-action/"
         }
       ]
     },
@@ -80,19 +80,19 @@
       "title": "冰島旅行",
       "items": [
         {
-          "text": "冰島旅客微降，加拿大與中國客源成長：2025/11–2026/10 經凱夫拉維克離境國際旅客約 226 萬人次、年減 2.3%；美國仍居首（651,697），加拿大增 26.1%、中國增 17.8%。",
+          "text": "冰島航空 11 月載客減 4%、收益率增 10%：11 月載客 33.3 萬人次，赴冰島旅客 10.1 萬人次（年減 7%），準點率由 88.8% 降至 81.1%。",
           "sourceName": "Iceland Review",
-          "source": "https://www.icelandreview.com/news/iceland-tourism-2026-canada-china-growth/"
+          "source": "https://www.icelandreview.com/news/icelandair-november-2026-traffic-yield/"
         },
         {
-          "text": "雷克雅維克 11 月雨量創 1884 年來第六高：11 月降雨 169.5 毫米、近 1991–2020 均值兩倍；冬季自駕請留意濕滑與天候變化。",
+          "text": "西南冰島裂隙風險新地圖：冰島氣象局地圖顯示首都圈、Suðurnes 等活動裂隙穿越道路、電網與水源，含格林達維克；屬長期評估非預報，自駕前請查 Vegagerðin 路況。",
           "sourceName": "Iceland Review",
-          "source": "https://www.icelandreview.com/news/reykjavik-wettest-november-2026/"
+          "source": "https://www.icelandreview.com/news/southwest-iceland-fissure-risk-infrastructure/"
         },
         {
-          "text": "聖誕市集與 Árbær 露天博物館活動：Hafnarfjörður 聖誕村開放至 12/23；Árbær 露天博物館 12/13、12/20 下午 1–4 點有傳統葉子麵包與聖誕小矮人（11/9 發布）。",
-          "sourceName": "Reykjavik Excursions",
-          "source": "https://www.re.is/blog/christmas-in-iceland-what-to-see-and-do/"
+          "text": "冰島航空機師 12/11 起有限度罷工：罷工僅針對第三方包機、不含定期航線；12/4 曾因組員不足取消一班哥本哈根航班並延誤兩班，旅客請向航空公司確認訂位。",
+          "sourceName": "Iceland Review",
+          "source": "https://www.icelandreview.com/news/icelandair-crew-shortage-flight-disruption-december-2026/"
         }
       ]
     },
@@ -102,19 +102,19 @@
       "title": "攝影",
       "items": [
         {
-          "text": "免費相機維修手冊資料庫上線：Repair Cameras 收錄逾 1,000 份維修指南，涵蓋近 60 家廠牌、730 多款相機與鏡頭，適合老相機 DIY 修復。",
+          "text": "OM System PEN 開賣三天奪日本銷售冠軍：11/28 上市的復古 M43 小型無反，登上日本 Map Camera 11 月銷售排行第一。",
           "sourceName": "Digital Camera World",
-          "source": "https://www.digitalcameraworld.com/cameras/got-an-old-camera-you-want-to-fix-yourself-well-now-you-can-thanks-to-this-free-archive-of-over-1-000-repair-manuals"
+          "source": "https://www.digitalcameraworld.com/cameras/in-only-3-days-this-just-launched-retro-compact-mirrorless-broke-records-in-japan-and-the-2-seller-wasnt-even-close"
         },
         {
-          "text": "傳 OM System 將推專業旗艦 OM-1X：據 43 Rumors，OM-1X 將接棒 E-M1X 並搭配 M.Zuiko 10-50mm f/2 Pro，預計 2027 上半年登場，官方尚未證實。",
+          "text": "不靠 PS 的鳥群多重曝光：Getty 攝影師 Dan Kitwood 以機內多重曝光約 9 張疊合（EOS R5、1/4000 秒、f/3.2、ISO 200），入選 Getty 年度百大新聞照片。",
           "sourceName": "Digital Camera World",
-          "source": "https://www.digitalcameraworld.com/cameras/mirrorless-cameras/om-system-could-be-bringing-back-its-professional-grade-camera-and-i-couldnt-be-more-excited"
+          "source": "https://www.digitalcameraworld.com/photography/nature-and-wildlife-photography/this-mesmerizing-bird-photograph-isnt-a-photoshop-trick-and-its-one-of-the-top-shots-of-the-year"
         },
         {
-          "text": "Nikon 全片幅相機年末好康：Nikon Z8 降至 US$3,200（省 1,100）、Z7 II US$1,700（省 800）、Z6 III US$2,000（省 700）。",
-          "sourceName": "PetaPixel",
-          "source": "https://petapixel.com/2026/12/04/the-15-best-camera-deals-you-can-still-get/"
+          "text": "Leica Q3 43 Monochrom 開放預購：6,000 萬畫素全片幅黑白感光元件、APO-Summicron 43mm f/2，ISO 最高 200,000；美國 US$8,500、英國 £6,300。",
+          "sourceName": "Digital Camera World",
+          "source": "https://www.digitalcameraworld.com/cameras/mirrorless-cameras/leica-q3-43-monochrom-pre-orders-are-live-heres-where-to-secure-yours-in-the-us-or-the-uk"
         }
       ]
     },
@@ -124,19 +124,19 @@
       "title": "薩克斯風",
       "items": [
         {
-          "text": "樂壇齊悼 Maceo Parker：Bootsy Collins、George Clinton、Flea、Dave Koz 等音樂人發文緬懷，稱其為放克先驅、聲音與律動無可取代。",
-          "sourceName": "JamBase",
-          "source": "https://www.jambase.com/article/maceo-parker-tributes-musicians"
+          "text": "Stan Getz 1976 Keystone Corner 現場錄音出版：Resonance 發行 3LP，四重奏成員 Joanne Brackeen、Clint Houston、Billy Hart，João Gilberto 於第二場加入；CD 與數位版 12/4 上市。",
+          "sourceName": "UK Jazz News",
+          "source": "https://ukjazznews.com/stan-getz-the-sound-in-san-francisco-live-at-keystone-corner/"
         },
         {
-          "text": "Boney James 12/11–13 西雅圖演出：四度葛萊美提名的 Boney James 帶新專輯《A Simple Man》登上 Dimitriou's Jazz Alley，票價 US$103。",
-          "sourceName": "KNKX",
-          "source": "https://www.knkx.org/calendar/event/boney-james-live-december-11-13-03-09-2026-18-33-39"
+          "text": "Osimun 薩克斯風四重奏奪 Orpheus 大賽首獎：瑞士 Orpheus 室內樂大賽 11/21–22 於盧加諾舉行，Osimun 四重奏獲首獎 5,000 瑞士法郎，力壓多組弦樂團。",
+          "sourceName": "The Strad",
+          "source": "https://www.thestrad.com/news/results-announced-for-the-2026-orpheus-swiss-chamber-music-competition/22091.article"
         },
         {
-          "text": "Kenny Garrett 12/11 重返 SFJAZZ：2023 NEA 爵士大師、曾隨 Miles Davis 五年的 Kenny Garrett 於 Miner Auditorium 演出中音與高音薩克斯風，票價 US$35–95。",
-          "sourceName": "SFJAZZ",
-          "source": "https://www.sfjazz.org/tickets/productions/26-27/kenny-garrett/"
+          "text": "Carmichael × Hitchcock 12/16 倫敦雙薩克斯風：Matt Carmichael 與 Alex Hitchcock 偕鋼琴手 Finn Carter 登 Vortex Jazz Club；12/21 Luke Chakrabarti 於諾丁漢演出。",
+          "sourceName": "UK Jazz News",
+          "source": "https://ukjazznews.com/five-gigs-in-december-2026-a-personal-selection/"
         }
       ]
     },
@@ -146,19 +146,19 @@
       "title": "網球",
       "items": [
         {
-          "text": "Next Gen ATP Finals 分組出爐：紅組：Landaluce、Cina、Blanch、Schwaerzler；藍組：Kouame、Sakamoto、Kumstat、外卡 Basile；不敗冠軍可得 US$54 萬。",
-          "sourceName": "Crush and Rush News",
-          "source": "https://www.crushrushnews.com/2026/12/07/next-gen-atp-finals-2026/"
-        },
-        {
-          "text": "新生代年終賽 12/9–13 雷焦卡拉布里亞開打：室內硬地、五盤三勝且每盤搶四局，各組前二晉級四強，12/13 決賽。",
+          "text": "Next Gen ATP Finals 今日開打：12/9 雷焦卡拉布里亞：下午 Kouame 對 Basile、Sakamoto 對 Kumstat；晚間 Cina 對 Blanch、頭號種子 Landaluce 對 Schwaerzler。",
           "sourceName": "ATP Tour",
-          "source": "https://www.atptour.com/en/news/next-gen-atp-finals-2026-history-draw-schedule"
+          "source": "https://www.atptour.com/en/news/kouame-basile-landaluce-schwarzler-next-gen-atp-finals-2026-day-1-preview"
         },
         {
-          "text": "Alcaraz 帶傷進入短暫休賽季：台維斯盃決賽西班牙不敵義大利（義大利四連霸）；Alcaraz 左大腿與右膝不適，12/12 與 Fonseca 表演賽、12/27–30 六王大滿貫。",
-          "sourceName": "Gulf Today",
-          "source": "https://www.gulftoday.ae/sport/2026/12/03/carlos-alcaraz-digesting-difficult-davis-cup-defeat-entering-tennis-brief-offseason"
+          "text": "Rusedski：傷病恐讓雙雄難比 Djokovic 長青：指 Alcaraz、Sinner 已有重大傷病，最後一座大滿貫恐落在 35 歲前後；39 歲的 Djokovic 仍能打進大滿貫決賽。",
+          "sourceName": "Tennis365",
+          "source": "https://www.tennis365.com/tennis-news/carlos-alcaraz-jannik-sinner-probably-fall-short-novak-djokovic-key-area-greg-rusedski"
+        },
+        {
+          "text": "Etcheverry：雙雄水準已比肩三巨頭：讚 Alcaraz、Sinner 持續改造球技：Alcaraz 球路更多元，Sinner 正補強變化球路。",
+          "sourceName": "Tennis365",
+          "source": "https://www.tennis365.com/tennis-news/carlos-alcaraz-jannik-sinner-higher-level-federer-nadal-djokovic"
         }
       ]
     }
@@ -186,17 +186,17 @@
     }
   ],
   "highlights": [
-    "加拿大官方警告 AI 恐拉大大小農差距",
-    "Home Assistant 推出跨平台安裝程式 Beta",
-    "FBI",
-    "冰島旅客微降，加拿大與中國客源成長"
+    "AGCO 精準農業部門 PTx 遭網攻停工",
+    "LG 室內攝影機以「低頭」保護隱私",
+    "FAA 錯過 Part 108 BVLOS 法定期限",
+    "冰島航空 11 月載客減 4%、收益率增 10%"
   ],
   "cover": {
     "title": "今日日報封面",
     "drive": "",
     "local": "assets/rabbit-reading.jpeg"
   },
-  "source": "https://docs.google.com/document/d/1DicUiW77skkGDVqaARZiJ916oBRk9vdK1kNbPueWEao/edit?usp=drivesdk",
+  "source": "https://docs.google.com/document/d/11zvLWINQzV7MRlF-n_h6mNhxRXJsN2eE/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
   "note": "每日日報彙整科技與生活動態，每則附原始來源連結。完整內容以 Google Drive 當日日報原文為準；本頁為一頁式彙整呈現。",
-  "updatedAt": "2026-12-07T23:10:29.008Z"
+  "updatedAt": "2026-12-08T23:21:57.510Z"
 }
