@@ -1,6 +1,6 @@
 {
-  "date": "2026.12.07",
-  "dateLabel": "2026.12.07（最新）",
+  "date": "2026.12.08",
+  "dateLabel": "2026.12.08",
   "asOf": "2026.12.08",
   "taiex": {
     "name": "加權指數 TAIEX",
@@ -16,20 +16,20 @@
     "changePct": "-1.27%",
     "up": false
   },
-  "summary": "今天台股重挫！加權指數收 38,886 點，下跌 2,077 點（-5.07%），史上第4大跌點，成交值約 6,606 億元，並跌破年線。國安基金擴編議題卡關，加上輝達晶片出口管制消息，電子權值股與 AI 供應鏈全面走弱。，熱力圖上市前100大幾乎…",
+  "summary": "加權指數收 38,976.81 點，上漲 90.53 點（+0.23%）。權值龍頭台積電小跌 0.47%，但電腦周邊／品牌（+3.6%）、電子代工（+2.9%）與鋼鐵族群走強，電信與半導體偏弱。，焦點個股：研華 +8.10%、微星 +6.53%；欣…",
   "hashtags": "#台股 #台股熱力圖 #市值熱力圖 #上市 #上櫃 #台積電 #台光電 #群聯 #AI伺服器 #記憶體 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "listed": {
     "title": "上市 · TWSE",
     "subtitle": "市值前 100 大代表股",
     "local": "assets/heatmap/twse-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1FwLePm3ipoOE5kkM6rEzNgtFzgY1YKQe&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=12547mXCzfY4aMG8UOCqtAm5STLKe90M_&sz=w1600"
   },
   "otc": {
     "title": "上櫃 · TPEx",
     "subtitle": "市值前 50 大代表股",
     "local": "assets/heatmap/tpex-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1tLMeFwTh0vKooQzNpD-v2wkjj_l-eCoU&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1LCcyjZJbkU12JKaey0xGOhw5Icy1D9vx&sz=w1600"
   },
   "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。加權指數為證交所 2026/08/14 收盤資料（45,811.01、-0.46%），櫃買指數收 400.95（-1.27%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20260814）當日產出，資料僅供參考，不構成投資建議。",
-  "updatedAt": "2026-12-08T06:59:06.644Z"
+  "updatedAt": "2026-12-08T14:56:52.859Z"
 }

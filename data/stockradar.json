@@ -1,9 +1,9 @@
 {
-  "date": "2026.12.07",
-  "dateLabel": "2026.12.07（最新）",
+  "date": "2026.12.08",
+  "dateLabel": "2026.12.08",
   "asOf": "2026.12.08",
-  "desc": "今日 TOP 10：敬鵬(2355)…",
-  "summary": "今日 TOP 10：敬鵬(2355)、盟立(2464)、允強(2034)、長榮(2603)、中華資安(7765)、世芯-KY(3661)、晶碩(6491)、萊德光電-KY(7717)、健鼎(3044)、定穎投控(3715)，・10 檔全數收跌，定穎…",
+  "desc": "今日 TOP10：2355 敬鵬…",
+  "summary": "今日 TOP10：2355 敬鵬、2464 盟立、2034 允強、2603 長榮、7765 中華資安、3661 世芯-KY、6491 晶碩、7717 萊德光電-KY、3044 健鼎、3715 定穎投控，・10 檔中 7 檔收漲、3 檔收跌；漲幅前二…",
   "hashtags": "#台股 #台股分析 #技術分析 #基本面分析 #投資理財 #KD指標 #均線 #籌碼分析 #選股雷達 #艾倫報報 #AllenI3Aurora",
   "signals": [
     {
@@ -36,8 +36,8 @@
     {
       "code": "2355",
       "name": "敬鵬",
-      "changePct": "-8.97%",
-      "up": false,
+      "changePct": "+0.90%",
+      "up": true,
       "signals": [
         "ma",
         "eps"
@@ -46,8 +46,8 @@
     {
       "code": "2464",
       "name": "盟立",
-      "changePct": "-6.15%",
-      "up": false,
+      "changePct": "+0.30%",
+      "up": true,
       "signals": [
         "eps"
       ]
@@ -55,14 +55,14 @@
     {
       "code": "2034",
       "name": "允強",
-      "changePct": "-1.85%",
-      "up": false,
+      "changePct": "+1.65%",
+      "up": true,
       "signals": []
     },
     {
       "code": "2603",
       "name": "長榮",
-      "changePct": "-2.44%",
+      "changePct": "-0.19%",
       "up": false,
       "signals": [
         "ma",
@@ -72,17 +72,18 @@
     {
       "code": "7765",
       "name": "中華資安",
-      "changePct": "-5.18%",
+      "changePct": "-4.81%",
       "up": false,
       "signals": [
+        "ma",
         "om"
       ]
     },
     {
       "code": "3661",
       "name": "世芯-KY",
-      "changePct": "-3.20%",
-      "up": false,
+      "changePct": "+1.59%",
+      "up": true,
       "signals": [
         "om"
       ]
@@ -90,8 +91,8 @@
     {
       "code": "6491",
       "name": "晶碩",
-      "changePct": "-2.66%",
-      "up": false,
+      "changePct": "+4.51%",
+      "up": true,
       "signals": [
         "om"
       ]
@@ -99,9 +100,10 @@
     {
       "code": "7717",
       "name": "萊德光電-KY",
-      "changePct": "-0.75%",
-      "up": false,
+      "changePct": "+5.30%",
+      "up": true,
       "signals": [
+        "gc",
         "om",
         "rev",
         "eps"
@@ -110,8 +112,8 @@
     {
       "code": "3044",
       "name": "健鼎",
-      "changePct": "-7.38%",
-      "up": false,
+      "changePct": "+1.78%",
+      "up": true,
       "signals": [
         "om",
         "rev",
@@ -121,7 +123,7 @@
     {
       "code": "3715",
       "name": "定穎投控",
-      "changePct": "-9.06%",
+      "changePct": "-0.69%",
       "up": false,
       "signals": [
         "rev"
@@ -132,9 +134,9 @@
     "title": "TOP 10 訊號雷達",
     "subtitle": "技術面轉強名單 · 依綜合訊號強度排序",
     "local": "assets/stockradar/stockradar-ig.png",
-    "drive": "https://drive.google.com/thumbnail?id=1zoFebb-x-BGbbHJNGbQuv_CTiyRfl0Fb&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1MF3tvZ2DmNjrM6XHPVCNnhWUzY7_0NHm&sz=w1600"
   },
-  "source": "https://drive.google.com/file/d/14NCtv-2_6OI9IG2959xomOBwH7VxvMB5/view?usp=drivesdk",
+  "source": "https://drive.google.com/file/d/1FndovqxtwFKnbraZM7gjfJyBMQ8Sdemp/view?usp=drivesdk",
   "note": "本報表所有數據皆為技術面與公開財務資訊之客觀整理，僅供研究參考，不構成任何投資建議或買賣邀約。過去表現不代表未來績效，投資人應自行判斷產業前景、公司體質與市場風險，並自負盈虧。資料日期為 2026.08.14（TOP10 排行與技術指標採最近可得交易日 2026.08.13 收盤資料）。",
-  "updatedAt": "2026-12-08T06:59:10.076Z"
+  "updatedAt": "2026-12-08T14:56:55.308Z"
 }
