@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261208",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261208_20261208",
       "topic": "pn-yutinghao-20261208",
       "queueState": "draft",
@@ -98,6 +118,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261208",
+      "topic": "noon",
+      "date": "20261208",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-08T11:51:00+08:00",
+      "title": "給科技人的 5 大午間訊號：輝達延遲財報，為什麼牽動 AI 晶片股與台股？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261208_20261208",
       "topic": "pn-yutinghao-20261208",
       "date": "20261208",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T02:07:18.658Z"
+  "generatedAt": "2026-12-08T03:55:26.723Z"
 }
