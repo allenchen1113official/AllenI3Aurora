@@ -175,6 +175,13 @@ const videoUrl = (url) => { const k = videoKey(url); return !k ? "" : /\/shorts\
 const YTV_ST = { unsaved: ["未儲存", "var(--illumination)"], waiting: ["等待 Mac mini 讀取", "var(--text-3)"], queued: ["排隊中", "var(--intelligence)"],
   processing: ["轉錄中", "var(--illumination)"], drafted: ["草稿完成・等筆記排程", "var(--intelligence)"], done: ["已送審", "var(--success)"], stale: ["無進度紀錄・可能已完成", "var(--text-4)"], failed: ["失敗", "var(--danger)"] };
 
+/* 前台筆記索引（data/ytnotes.json）→ { 影片ID: { title, author } }：已產出筆記＝已送審 */
+function ytvNotedMap(j) {
+  const m = {};
+  ((j && j.items) || []).forEach((x) => { if (x && x.id) m[x.id] = { title: x.title || "", author: x.author || "" }; });
+  return m;
+}
+
 function NoteVideos({ box, flash, setErr }) {
   const [items, setItems] = useState(null);
   const [saved, setSaved] = useState("[]");
@@ -192,6 +199,12 @@ function NoteVideos({ box, flash, setErr }) {
   }, []);
   useEffect(() => { load(); }, [load]);
   useEffect(() => db.collection("aurora_ops").doc("ytnotes_progress").onSnapshot((d) => setProg(d.exists ? d.data() : {}), () => setProg({})), []);
+  /* 進度面板只保留近 14 天／20 筆已送審；更早完成的影片改從前台筆記索引 data/ytnotes.json 認定「已送審」並補標題 */
+  const [noted, setNoted] = useState({});
+  useEffect(() => {
+    fetch("/AllenI3Aurora/data/ytnotes.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      .then((j) => setNoted(ytvNotedMap(j)));
+  }, []);
 
   const dirty = items != null && JSON.stringify(items) !== saved;
   const savedKeys = new Set(JSON.parse(saved).map((x) => videoKey(x.url)));
@@ -232,6 +245,7 @@ function NoteVideos({ box, flash, setErr }) {
     const k = videoKey(x.url), p = pmap[k];
     if (p && YTV_ST[p.state]) return p.state;
     if (!savedKeys.has(k)) return "unsaved";
+    if (noted[k]) return "done";
     if (fails[k]) return "failed";
     return Date.now() - Date.parse(x.addedAt || "") > 2 * 86400e3 ? "stale" : "waiting"; // 進度面板只留近 14 天／20 筆已送審
   };
@@ -243,7 +257,7 @@ function NoteVideos({ box, flash, setErr }) {
     <div>
       <div style={{ ...box, color: "var(--text-3)", fontSize: 13, lineHeight: 1.8 }}>
         在這裡貼<b style={{ color: "var(--text-1)" }}>單支 YouTube 影片</b>網址，Mac mini 的 <code>ytnotes.py</code> 每 15 分鐘執行時會讀這份清單並排入轉錄佇列 →
-        草稿完成後由 Claude 筆記排程（台北 10:17／21:17）校正、產圖卡與三平台文案 → 每支影片一筆 PilotOne 草稿待審。
+        草稿完成後由雲端筆記排程（GitHub Actions，台北 07:37／12:37／18:37／22:37）校正、產圖卡與三平台文案 → 每支影片一筆 PilotOne 草稿待審。
         這裡指定的影片不受 180 分鐘長度限制；做過的影片不會重複處理。還在排隊、尚未開始的影片，從清單移除並儲存即可撤回。
         {syncAge != null && syncAge > 15 ? <div style={{ marginTop: 6, color: "var(--illumination)" }}>⚠ 轉錄進度已 {Math.round(syncAge)} 分鐘沒同步，下方狀態可能不是最新（看「PilotOne 中控台 → YouTube 轉錄」）。</div> : null}
       </div>
@@ -270,7 +284,7 @@ function NoteVideos({ box, flash, setErr }) {
       {!items.length ? <div style={{ ...box, color: "var(--text-3)" }}>清單是空的。貼上影片網址加入後按「儲存變更」。</div>
         : <div style={{ display: "grid", gap: 8, marginBottom: 14 }}>
           {items.map((x, i) => {
-            const k = videoKey(x.url), p = pmap[k] || {}, st = stateOf(x), [label, color] = YTV_ST[st];
+            const k = videoKey(x.url), p = { ...(noted[k] || {}), ...(pmap[k] || {}) }, st = stateOf(x), [label, color] = YTV_ST[st];
             const errMsg = st === "failed" ? (p.error || (fails[k] || {}).error || "") : "";
             return (
               <div key={k} style={{ ...box, marginBottom: 0, display: "flex", gap: 12, alignItems: "flex-start", flexWrap: "wrap" }}>

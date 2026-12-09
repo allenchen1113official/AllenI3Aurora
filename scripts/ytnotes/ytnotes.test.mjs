@@ -142,3 +142,14 @@ test("雲端筆記：規則開 aurora_ytnotes_notes 管理者唯讀、前端不�
   const eng = readFileSync(join(ROOT, "scripts/ytnotes/ytnotes.py"), "utf8");
   assert.match(eng, /documents\/aurora_ytnotes\/noted"/);
 });
+
+test("筆記影片：進度面板已淘汰的舊影片，從前台筆記索引認定已送審並補標題", () => {
+  const panel = readFileSync(join(ROOT, "admin/youtube.jsx"), "utf8");
+  const src = panel.match(/function ytvNotedMap\(j\) \{[\s\S]*?\n\}/)[0];
+  const ytvNotedMap = new Function(src + "; return ytvNotedMap;")();
+  const m = ytvNotedMap({ items: [{ id: "LokQyLFPUOA", title: "幫你的智慧家庭儀表板打分數", author: "Everything Smart Home" }, {}] });
+  assert.deepEqual(m, { LokQyLFPUOA: { title: "幫你的智慧家庭儀表板打分數", author: "Everything Smart Home" } });
+  assert.deepEqual(ytvNotedMap(null), {});
+  assert.match(panel, /if \(noted\[k\]\) return "done";/, "無進度紀錄但已有筆記者標為已送審");
+  assert.match(panel, /fetch\("\/AllenI3Aurora\/data\/ytnotes\.json"/);
+});
