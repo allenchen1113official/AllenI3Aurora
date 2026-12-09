@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-gooaye-20261209",
+  "date": "2026-12-09",
+  "title": "供應鏈遭查會怎樣？3個觀察點看ODM風險與資金控管",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=gooaye-20261209#pn-gooaye-20261209",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_gooaye-20261209_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_gooaye-20261209_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_gooaye-20261209_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-09T21:02:42+08:00"
+}

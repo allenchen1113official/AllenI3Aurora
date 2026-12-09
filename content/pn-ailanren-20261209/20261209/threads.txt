@@ -1,0 +1,8 @@
+Agent 加了路由反而變慢？Jev 決策模型的 6 個放法與 3 種決定
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/09
+🎧 節目來源：AI懶人報〈EP506 – 別讓 Agent 每一步都叫大模型：Jev…〉
+
+最反直覺的一點：LangChain 幫 agent 加了路由想變快，A/B 測試結果有路由那組反而比較慢。原因不是小模型太慢，而是「決定這題交給誰」本身又叫了一次大模型，要等它一個字一個字生出來。Sydney Runkle 的看法是，harness 裡很多步驟只是在做決定，不需要生成文字，換成 Jev 這種決策模型，回答案加機率就好，信心不夠再退回大模型。你現在的 agent 裡，有幾步其實只是在「做選擇題」？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261209#pn-ailanren-20261209
+#Podcast重點筆記

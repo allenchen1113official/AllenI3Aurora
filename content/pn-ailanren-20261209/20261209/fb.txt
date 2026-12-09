@@ -1,0 +1,28 @@
+Agent 加了路由反而變慢？Jev 決策模型的 6 個放法與 3 種決定
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜今日關注動態｜常聽 Podcast 重點筆記 2026/12/09（週三）
+
+🎧 節目來源：AI懶人報〈EP506 – 別讓 Agent 每一步都叫大模型：Jev 決策模型放進 harness 的六個地方｜LangChain 演講重點〉（2026-12-09・9 分）
+
+幫 Agent 加了路由想讓它變快，結果 LangChain 自己做 A/B 測試，有路由的那組反而比較慢？
+慢的不是小模型，而是「決定交給誰」的那一次大模型呼叫。
+
+AI懶人報 EP506 整理 LangChain 的 Sydney Runkle 在舊金山聚會的分享，核心是：Agent harness 裡很多步驟，其實只是在做決定，不需要每次都叫大模型。
+
+1️⃣ harness 是 agent 迴圈外面那一層：選模型、挑工具、擋危險指令、判斷做完沒、偵測卡住。
+2️⃣ Jev 是 TypeSafe AI 的決策模型，不生成文字，給它狀態加問題，直接回答案與機率，官方寫的回應時間是 70–500 毫秒。
+3️⃣ 三種決定都能交給它：選哪一個（路由、工具搜尋）、能不能做（auto mode、護欄）、做到了沒（rubric、卡住偵測）。
+4️⃣ 想用得準：把模糊問題拆成小問題，信心分數的門檻依代價設定，設完一定要測。
+5️⃣ 原則是預設便宜、例外才用最強模型：Browserbase 早期測試，單一動作中位數延遲從 1.97 秒降到 0.46 秒，信心低於 0.7 就退回大模型。
+
+你的 agent 裡，哪一步其實不需要叫大模型？留言告訴我 👇
+
+非投資建議
+
+💡 一句話總結：harness 裡許多步驟只是在做決定，交給決策模型 Jev 處理，低信心再退回大模型，agent 就能變快。
+
+📝 康乃爾筆記全文：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261209#pn-ailanren-20261209
+🎧 收聽原節目：https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/082f19bd-f4a0-4250-8ebf-7fe283458f6a
+
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AIAgent #LangChain #Jev #決策模型 #AgentHarness #LLM #TypeSafeAI #Browserbase
