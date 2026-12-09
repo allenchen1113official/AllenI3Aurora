@@ -142,6 +142,26 @@
       }
     },
     {
+      "id": "cs_industryflow_20261209",
+      "topic": "industryflow",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261209_20261209",
       "topic": "pn-ailanren-20261209",
       "queueState": "draft",
@@ -306,6 +326,20 @@
       ]
     },
     {
+      "id": "cs_industryflow_20261209",
+      "topic": "industryflow",
+      "date": "20261209",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-10T01:25:09+08:00",
+      "title": "極光日報・產業資金動能｜文化創意業居冠 2026/12/09",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_noon_20261209",
       "topic": "noon",
       "date": "20261209",
@@ -446,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-09T17:33:34.649Z"
+  "generatedAt": "2026-12-09T19:43:30.689Z"
 }
