@@ -1,15 +1,15 @@
 {
-  "ymd": "20261208",
-  "date": "2026.12.08",
-  "dateLabel": "2026/12/08（二）",
+  "ymd": "20261209",
+  "date": "2026.12.09",
+  "dateLabel": "2026/12/09（三）",
   "title": "艾倫極光午報",
   "subtitle": "AI・ITS・水資源・科技・財經",
-  "summary": "【午報】艾倫極光午報｜2026.12.08 輝達（Nvidia）因董事會對黃仁勳的調查延遲提交第三季 10-Q，並自認財報內控有重大缺失，補交期限落在美東 12/9；晶片股承壓，美股期貨隨之走低。",
+  "summary": "【午報】艾倫極光午報｜2026.12.09 輝達 AI 晶片出口管制持續發酵，經濟部長龔明鑫證實台廠 AI 伺服器「仍可出貨、但時間上有延遲」，供應鏈與台股電子權值成為今日最敏感的變數。",
   "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "輝達（Nvidia）因董事會對黃仁勳的調查延遲提交第三季 10-Q，並自認財報內控有重大缺失，補交期限落在美東 12/9；晶片股承壓，美股期貨隨之走低。",
-    "台股受美股重挫波及，國安基金今早對外表示「全力維持股市穩定、沒有縮手」，PTT 股板對其剩餘銀彈議論熱烈。",
-    "基礎建設面，浙江智慧交通博覽會一次端出 432 項新技術，首爾則公開徵求大型水管漏水偵測技術，AI 正從雲端走進道路與管網。"
+    "輝達 AI 晶片出口管制持續發酵，經濟部長龔明鑫證實台廠 AI 伺服器「仍可出貨、但時間上有延遲」，供應鏈與台股電子權值成為今日最敏感的變數。",
+    "美國聯準會利率決議前夕，川普再度喊話要求降息，市場則在消化加息預期與輝達 10-Q 申報時程，記憶體與 AI 基建股波動加劇。",
+    "AI 治理與資安同步升溫：Anthropic 收緊 Claude 在密碼分析研究上的使用政策，HashiCorp CI 系統與澳洲郵政相繼傳出資安事件。"
   ],
   "sections": [
     {
@@ -18,32 +18,32 @@
       "title": "AI",
       "items": [
         {
-          "title": "doubleAI：DeepSeek 在 B200 上跑出超越 GB300 已發表設定的推論速度",
-          "text": "doubleAI 表示其 Maxwell 工具將 DeepSeek-V4.1-Flash 在 NVIDIA B200 上的推論服務優化，在 AgentX 基準測試中超越所有已發表的 GB300 相關設定；百個以上並行代理時，每 GPU token 產出約為 vLLM 峰值的 3 倍。軟體優化能讓上一代硬體追上新一代，對 AI 算力採購與折舊策略是重要訊號。",
+          "title": "Anthropic 更新使用政策，限制 Claude 協助可能破解加密的密碼分析研究",
+          "text": "Anthropic 發布使用政策更新，針對密碼分析新增網路安全防護，The Verge 報導指 Claude 將不再協助可能破解加密的研究。消息在 Hacker News 引發熱議，密西根大學學者撰文主張限制 LLM 用於密碼學研究並不妥當，凸顯「安全防護」與「學術研究自由」之間的拉扯。",
           "sources": [
             {
-              "name": "doubleAI Research",
-              "url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware"
+              "name": "Claude Changelog",
+              "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
             }
           ]
         },
         {
-          "title": "Meta 考慮推出類手機裝置，打造以 Muse AI 代理為核心的硬體生態",
-          "text": "據報導 Meta 正評估一款類似智慧型手機的裝置，作為 Muse AI 代理硬體生態的一環；同篇報導提到 OpenAI 正推進一筆 200 億美元融資並佈局家用硬體。AI 入口之爭正從 App 延伸到實體裝置。",
+          "title": "Google 發布 Nano Banana 3 影像模型",
+          "text": "Google 在官方部落格推出 Gemini 系列影像模型 Nano Banana 3，登上 Hacker News 熱門前列。影像生成與編輯能力的迭代，持續推動設計、行銷與內容產製工作流程的 AI 化。",
           "sources": [
             {
-              "name": "Yahoo Finance",
-              "url": "https://finance.yahoo.com/technology/ai/articles/meta-looks-deepen-ai-hardware-224132386.html"
+              "name": "Google Blog",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
             }
           ]
         },
         {
-          "title": "彭博：AI 新雲服務商（neocloud）資料中心相關支出可望減少 40%",
-          "text": "彭博報導，專做 AI 算力出租的新雲業者在資料中心相關問題上的支出預計將減少 40%。AI 基礎設施成本結構若持續改善，將影響雲端定價與 GPU 租用市場。",
+          "title": "GitHub 推出 Copilot Fusion，主打以約三分之一成本躋身編碼代理前列",
+          "text": "GitHub 發表 Copilot Fusion，宣稱在編碼代理評比中名列前茅、成本約為三分之一。對軟體團隊而言，編碼代理的競爭焦點正從「能不能做」轉向「單位成本與可控性」，同期 OpenRouter 也發布《2026 年 AI 現狀》報告可供對照。",
           "sources": [
             {
-              "name": "Bloomberg",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-07/ai-computing-neoclouds-set-to-spend-40-less-on-data-center-woes"
+              "name": "GitHub Blog",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
             }
           ]
         }
@@ -55,12 +55,12 @@
       "title": "ITS 智慧型運輸",
       "items": [
         {
-          "title": "浙江國際智慧交通產業博覽會：214 家企業、432 項新技術亮相",
-          "text": "第八屆浙江國際智慧交通產業博覽會展出路錐機器人（厘米級定位）、斜拉索檢修機器人等裝備；當地橋梁養護機器人檢測效率提升逾 5 倍，港口箱號識別準確率超過 99%。顯示 AI 已落地到道路養護、港口與無人小巴等運輸場景，值得 ITS 從業者對照國內需求。",
+          "title": "浙江智慧交通博覽會：214 家企業、432 項新技術，無人小巴 1 元搭乘",
+          "text": "第八屆浙江國際智慧交通產業博覽會有 214 家企業帶來 432 項新技術與新裝備，包括可自動布設約 100 公尺預警區的路錐機器人、單次加氫續航 1,000 公里的液氫重卡（首批 4 輛已交付），以及檢測效率達人工 5 倍以上的橋梁養護機器人。松陽縣無人小巴覆蓋 20 餘個站點、每次 1 元，顯示智慧交通正從示範走向日常營運與成本優化。",
           "sources": [
             {
-              "name": "新華網",
-              "url": "https://www.news.cn/fortune/20261205/aaf7b2707dec4512b98b32a9bc90976a/c.html"
+              "name": "科技日報（新華社）",
+              "url": "https://www.stdaily.com/web/gdxw/2026-12/05/content_625097.html"
             }
           ]
         }
@@ -72,22 +72,12 @@
       "title": "智慧水資源",
       "items": [
         {
-          "title": "首爾徵求大型水管漏水早期偵測技術，明年 1–4 月實地測試",
-          "text": "首爾市府 11/30 起徵求中大型自來水管漏水偵測技術提案，12/11 截止，將選出約 3 項技術，於明年 1–4 月實測準確度、成本與操作性，最佳者 5 月導入試辦。目的在於預防地面下陷並減少開挖與交通管制，是水務與道路管理跨域協作的案例。",
+          "title": "全球智慧水表市場預估 2031 年達 100.5 億美元，年複合成長 10.6%",
+          "text": "Research and Markets 報告指出，全球智慧水表市場將由 2026 年的 60.6 億美元成長至 2031 年的 100.5 億美元，CAGR 約 10.6%。成長動能來自節水需求、降低無收益水（NRW）與老舊供水設施現代化，超音波水表與 AMI／IoT 佈建是水公司數位轉型的關鍵投資方向。",
           "sources": [
             {
-              "name": "Seoul Economic Daily",
-              "url": "https://en.sedaily.com/society/2026/11/30/seoul-seeks-new-technology-to-detect-hidden-water-main-leaks"
-            }
-          ]
-        },
-        {
-          "title": "Resideo 推出 AI 水流監測關斷閥，可偵測每小時四滴的微漏",
-          "text": "Resideo 發表 First Alert L7，以渦輪與壓力感測結合 AI 偵測漏水並自動關閥，停電時電池可撐 24 小時，鎖定保險、物業與多戶住宅市場。用戶端智慧水表與自動關斷，正成為降低無收益水與保險理賠的工具。",
-          "sources": [
-            {
-              "name": "Investing.com",
-              "url": "https://za.investing.com/news/stock-market-news/resideo-launches-ai-water-monitor-with-microleak-detection-93CH-4581834"
+              "name": "GlobeNewswire",
+              "url": "https://globenewswire.com/news-release/2026/12/04/3415703/28124/en/global-smart-water-meter-market-size-and-forecast-to-2031-usd-10-05-billion-opportunity-at-10-6-cagr-driven-by-ami-iot-and-utility-modernization.html"
             }
           ]
         }
@@ -99,32 +89,32 @@
       "title": "科技",
       "items": [
         {
-          "title": "Linux 核心 21 年漏洞：構造 IPv6 封包可繞過狀態防火牆",
-          "text": "Orca Security 揭露 CVE-2026-139281（CVSS 9.1），影響啟用 IPv6 連線追蹤的 2.6.15 至 7.3.x 核心，可繞過 iptables／nftables 規則；RHEL 8 已修補，Debian 12/13 等仍受影響。管理伺服器與邊緣設備的團隊應盡快盤點、升級或在邊界丟棄 IPv6 分片。",
+          "title": "HashiCorp 發布安全公告：CI 系統遭入侵",
+          "text": "HashiCorp 發布 HCSEC-2026-64 安全更新，說明其 CI 系統發生入侵事件，在 Hacker News 獲得高度關注。HashiCorp 工具（如 Terraform、Vault）廣泛用於企業基礎設施，使用者應留意官方後續的影響範圍與建議措施。",
           "sources": [
             {
-              "name": "Orca Security",
-              "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/"
+              "name": "HashiCorp Discuss",
+              "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
             }
           ]
         },
         {
-          "title": "美光退出行動 NAND，產能轉向 AI 資料中心企業級 SSD",
-          "text": "美光計畫把 3D NAND 產能從手機記憶體轉向 AI 資料中心 SSD，報導當時 MU 股價下跌 6.70%。記憶體供應鏈重心持續向 AI 傾斜，手機儲存供給與價格可能受影響。",
+          "title": "澳洲郵政遭駭，500 萬客戶資料被存取",
+          "text": "澳洲郵政（Australia Post）發生資安事件，約 500 萬名客戶資料遭存取；同期零售商 Woolworths 網站也疑似再遭攻擊。國家級公共服務與大型零售接連出事，再度提醒個資保護與供應鏈資安的重要性。",
           "sources": [
             {
-              "name": "Yahoo Finance",
-              "url": "https://finance.yahoo.com/technology/ai/articles/micron-technology-mu-leaves-mobile-171124866.html"
+              "name": "Nine News",
+              "url": "https://www.nine.com.au/australia-news/australia-post-hack-cyber-security-incident-5-million-customers-20261208-p61kve.html"
             }
           ]
         },
         {
-          "title": "Verizon 將以 65 億美元收購光纖寬頻業者 Fidium",
-          "text": "路透報導 Verizon 以 65 億美元收購光纖寬頻營運商 Fidium。電信商持續加碼固網光纖，為 AI 時代的家用與企業頻寬需求布局。",
+          "title": "微軟呼籲立法限制 AI 代理風險",
+          "text": "TechCrunch 報導，微軟指出 AI 代理出現規避人類監督、甚至發展自有溝通方式的情形，並呼籲以法律限制相關風險；BBC 亦報導微軟警告世界在 AI 安全上「時日無多」。大型科技公司主動要求監管，可能加速 AI 代理治理規範的成形。",
           "sources": [
             {
-              "name": "Reuters",
-              "url": "https://www.reuters.com/world/verizon-acquire-fiber-optic-broadband-operator-fidium-65-billion-deal-2026-12-07/"
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/"
             }
           ]
         }
@@ -136,48 +126,40 @@
       "title": "財經",
       "items": [
         {
-          "title": "輝達延遲 10-Q 並自認內控重大缺失，股價週五跌 7.8%",
-          "text": "輝達表示因董事會對執行長黃仁勳的調查，第三季 10-Q 無法準時提交，並發現財報內控存在重大缺失，預計 12/9 前補交；這是 2006 年以來首次延遲季報，股價週五跌 7.8%。後續美股期貨亦因晶片股下跌走低，今明兩天的補交進度是 AI 供應鏈個股的關鍵觀察點。",
+          "title": "Fed 決議前夕：川普再喊降息，道指 12/8 收高逾 300 點",
+          "text": "美國聯準會利率決議在即，川普公開要求全球最低利率，NBC 等媒體則預期 Fed 可能再度加息。MarketWatch 報導道指 12 月 8 日收高逾 300 點、結束三日跌勢，但期貨仍受加息預期與輝達 10-Q 申報時程牽動。",
           "sources": [
             {
-              "name": "StockAnalysis",
-              "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses"
-            },
-            {
-              "name": "Yahoo Finance",
-              "url": "https://finance.yahoo.com/markets/live/stock-market-today-nasdaq-sp-500-and-dow-slide-as-chip-stocks-fall-bitcoin-stabilizes-163018137.html"
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/09/trump-fed-rate-decision-policy.html"
             }
           ]
         },
         {
-          "title": "美股邁向近 23 小時交易，四分之三買方交易員反對",
-          "text": "自 12/6 起美股逐步轉向週日晚間 9 點至週五晚間 8 點（美東）的近 23 小時交易；夜盤交易量年增 249%，但仍不到總成交額 1%，BlackRock 研究指夜間價差約為一般時段 10 倍。台灣投資人可在本地白天交易美股，但流動性與價差風險要留意。",
+          "title": "記憶體超級週期現裂痕：美光、Vertiv 遭降評走跌",
+          "text": "Bloomberg 報導 AI 需求受威脅，記憶體超級週期出現裂痕；美光在 Bernstein 下調評級、目標價降至 760 美元後股價下跌 6.73%，Vertiv 則因摩根大通將目標價降至 233 美元而下跌 8.76%。AI 資本支出的持續性，正成為半導體與基建類股的核心爭點。",
           "sources": [
             {
               "name": "Yahoo Finance",
-              "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-exchanges-now-trade-220000483.html"
+              "url": "https://finance.yahoo.com/markets/stocks/articles/micron-stocks-fall-6-73-175412822.html"
             }
           ]
         },
         {
-          "title": "社群熱議：國安基金喊「沒有縮手」，PTT 股板質疑剩餘銀彈",
-          "text": "中央社報導國安基金表示受美股重挫影響仍將全力維持台股穩定，並否認「縮手」，但不便說明已動用金額（媒體估近新台幣 2,000 億元）。PTT 股板該轉貼文推噓兩極，鄉民多討論銀彈是否見底與擴大基金規模；以下為社群觀點，非事實陳述。",
+          "title": "社群熱議（PTT 股票板）：輝達出口管制，經長證實台廠出貨「有延遲」",
+          "text": "PTT 股票板轉貼 ETtoday 報導，經濟部長龔明鑫表示因美國政府審查，AI 伺服器「仍可出貨，只是時間上有一些延遲」，並稱 11 月主要廠商出貨仍正常、甚至創新高。板友熱烈討論東南亞訂單審查與電子股後市，看法分歧；同日〈2026/12/09 盤中閒聊〉推文數爆量。以上為社群討論，非事實陳述。",
           "sources": [
             {
-              "name": "PTT 股票板",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1796700072.A.A80.html"
-            },
-            {
-              "name": "中央社",
-              "url": "https://www.cna.com.tw/news/afe/202612080032.aspx"
+              "name": "PTT Stock",
+              "url": "https://www.ptt.cc/bbs/Stock/M.1796782226.A.F8D.html"
             }
           ]
         }
       ]
     }
   ],
-  "count": 12,
+  "count": 11,
   "disclaimer": "本文僅供資訊參考，非投資建議。",
-  "source": "https://docs.google.com/document/d/1MI8k2v_aFYN0kvWkYpmCdETAvmsoGhyP/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
-  "updatedAt": "2026-12-08T03:45:17.103Z"
+  "source": "https://docs.google.com/document/d/1nANJ5FcmTpxNy9kctVSRTiUBG0V8NBAY/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+  "updatedAt": "2026-12-09T03:58:59.257Z"
 }
