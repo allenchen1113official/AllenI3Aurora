@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T09:25:53.704Z",
+ "updatedAt": "2026-12-09T10:55:50.334Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP505 – Cloudflare 為什麼變成 AI 實驗室？自己訓練模型，讓 agent 少叫 LLM｜AI Engineer Code Summit 2026 演講重點",
-   "date": "2026.12.08",
-   "duration": "11m",
+   "title": "EP506 – 別讓 Agent 每一步都叫大模型：Jev 決策模型放進 harness 的六個地方｜LangChain 演講重點",
+   "date": "2026.12.09",
+   "duration": "10m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/e4979cae-6002-49fb-a66a-38e69c9f39fa",
-   "summary": "你的 agent 是不是每一步都丟給大模型，又慢又貴？Cloudflare 的 AI 平台產品經理 Michelle Chen 在 AI Engineer Code Summit 2026 的演講裡，講了一家做 CDN 起家的公司，為什麼最後自己訓練模型、變成一個 Neolab（自己做研究、自己訓練模型的新一代 AI 實驗室）。這一集整理她講的重點，還有這些模型放進 agent 之後差在哪裡。\n・2023 年 Cloudflare 推出 Workers AI，當時押的是「模型會變小、網路延遲會變重要」",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/082f19bd-f4a0-4250-8ebf-7fe283458f6a",
+   "summary": "你幫 agent 加了一個路由，想讓它變快，結果 LangChain 自己做 A/B 測試，有路由的那一組反而比較慢——慢的就是負責「做決定」的那一次大模型呼叫。\nLangChain 開源團隊產品經理 Sydney Runkle，在舊金山 LangChain 聚會（與 TypeSafe AI 合辦）講「Building Agent Harnesses with Jev: Where Decision Models Fit」。這一集整理：",
    "status": "published",
    "source": "rss"
   },
