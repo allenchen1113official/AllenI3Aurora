@@ -104,7 +104,7 @@
     {
       "id": "cs_stockradar_20261209",
       "topic": "stockradar",
-      "queueState": "rejected",
+      "queueState": "draft",
       "fb": {
         "state": "draft",
         "url": null,
@@ -393,9 +393,9 @@
       "id": "cs_stockradar_20261209",
       "topic": "stockradar",
       "date": "20261209",
-      "status": "created",
+      "status": "updated",
       "auto": false,
-      "producedAt": "2026-12-10T00:12:53+08:00",
+      "producedAt": "2026-12-10T01:26:55+08:00",
       "title": "今日關注動態｜台股選股雷達 2026/12/09（週三）",
       "channels": [
         "fb",
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-09T17:26:29.743Z"
+  "generatedAt": "2026-12-09T17:33:34.649Z"
 }
