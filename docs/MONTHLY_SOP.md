@@ -72,6 +72,7 @@ Drive `newsletter/month/<執行日 YYYYMMDD>/`：
 - `data/monthly.json`：`focus-update.yml` → `scripts/monthly/update-monthly.mjs`（純邏輯 `site-core.mjs`）讀 content 分支 `content/monthly/<YYYYMMDD>/manifest.json` 的 `site` 區塊產生；送審包匯入後由 `social-publish.yml` 立即觸發，另有每 3 小時排程保底。與 PilotOne 是否核准無關。
 - `monthly.html`（`?m=<YYYYMM>` 指定期別）：月度趨勢、週報回顧與行動覆盤、艾倫月度啟發、下月行動方案、下月觀察、社群圖卡、歷期月報清單。
 - 「歷期彙整」月報分頁列出各期（點擊開 `monthly.html`）；「本期報報」月報分頁顯示最新一期。
+- 首頁側欄「本月報報」卡（`ui_kits/aurora/kit.jsx` 的 `MonthlyTeaser`／純函式 `monthlyTeaser`，2026-12-09）比照週報卡讀 `data/monthly.json`，**不寫死期別**：最新一期出刊當天起 3 天顯示「本月報報已出刊・第 N 期」＋該期連結；其餘時間顯示「本月報報即將發送・第 N+1 期・MM/01 07:00 發送（M 月號）」，按鈕連到最新一期。期別依月份遞增。測試 `scripts/monthly/teaser.test.mjs`。
 - 月報各期一律是透過 PilotOne 發布的艾倫極光月報；後台 `aurora_issues` 與內建預設的舊手動月報前台不再列出（`?issue=` 深連結仍可開）。
 - 測試：`node --test scripts/monthly/site.test.mjs scripts/issue-daily.test.mjs`。
 

@@ -375,9 +375,62 @@ function WeeklyTeaser() {
   React.useEffect(() => { let on = true; window.loadWeeklyLatest().then((l) => { if (on) { setLatest(l); setLoaded(true); } }); return () => { on = false; }; }, []);
   const t = weeklyTeaser(latest);
   return (
-    <div style={{ marginTop: "auto", padding: 14, borderRadius: "var(--radius-lg)", background: "linear-gradient(160deg, var(--intelligence-soft), transparent)", border: "1px solid var(--border)" }}>
+    <div style={{ padding: 14, borderRadius: "var(--radius-lg)", background: "linear-gradient(160deg, var(--intelligence-soft), transparent)", border: "1px solid var(--border)" }}>
       <div style={{ fontSize: 12, color: "var(--text-3)", marginBottom: 8 }}>{t.label}</div>
       <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--text-1)", fontSize: 14, marginBottom: 4 }}>{loaded ? t.title : "艾倫極光週報"}</div>
+      <div style={{ fontSize: 11.5, color: "var(--text-3)", lineHeight: 1.45, marginBottom: 10, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{t.sub}</div>
+      <Button size="sm" block iconRight={<Icons.arrow size={15} />} onClick={() => { window.location.href = t.href; }}>{t.cta}</Button>
+    </div>
+  );
+}
+
+/* ---------- 側欄「本月報報」卡（艾倫極光月報，2026-12-09） ----------
+   比照週報卡：讀同源 data/monthly.json（focus-update.yml → update-monthly.mjs 每期自動更新），不寫死期別：
+   · 最新一期出刊當天起 3 天 →「本月報報已出刊」＋該期連結（monthly.html?m=<YYYYMM>）
+   · 其餘時間 →「本月報報即將發送」＋下一期期別與發送日（每月 1 日 07:00），按鈕連到最新一期
+   期別依月份遞增（下一期涵蓋發送日的前一個月）。日期一律台北時間。
+   monthlyTeaser 為純函式，測試 scripts/monthly/teaser.test.mjs 直接取這一段執行（勿在標記內寫 JSX）。 */
+/* monthly-teaser:start */
+function monthlyTeaser(latest, nowMs) {
+  const DAY = 86400000, WD = "日一二三四五六";
+  const tp = new Date((nowMs == null ? Date.now() : nowMs) + 8 * 3600 * 1000);            // 台北時間（取 UTC 欄位）
+  const today = Date.UTC(tp.getUTCFullYear(), tp.getUTCMonth(), tp.getUTCDate());
+  const md = (ms) => { const d = new Date(ms); return String(d.getUTCMonth() + 1).padStart(2, "0") + "/" + String(d.getUTCDate()).padStart(2, "0") + "（" + WD[d.getUTCDay()] + "）"; };
+  const first = (ms, add) => { const d = new Date(ms); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + add, 1); };
+  let next = tp.getUTCDate() === 1 ? today : first(today, 1);                              // 今天起（含）最近的每月 1 日
+  const m = latest && /^\d{6}$/.test(String(latest.month || "")) ? String(latest.month) : "";
+  const y = m && /^\d{8}$/.test(String(latest.runDate || "")) && Number.isInteger(latest.no) ? String(latest.runDate) : "";
+  const BASE = "/AllenI3Aurora/monthly.html";
+  if (!y) return { state: "upcoming", label: "本月報報即將發送", title: "艾倫極光月報", sub: md(next) + " 07:00 發送", cta: "看月報", href: BASE };
+  const run = Date.UTC(+y.slice(0, 4), +y.slice(4, 6) - 1, +y.slice(6, 8));
+  const href = BASE + "?m=" + m;
+  if (today >= run && today - run <= 2 * DAY)
+    return { state: "published", no: latest.no, label: "本月報報已出刊", title: "月報 · 第 " + latest.no + " 期", sub: String(latest.headline || latest.label || ""), cta: "立即閱讀", href };
+  const covered = Date.UTC(+m.slice(0, 4), +m.slice(4, 6) - 1, 1);                       // 最新一期涵蓋的月份
+  if (next <= run || next <= first(covered, 1)) next = Math.max(first(run, 1), first(covered, 2));
+  const c = new Date(first(next, -1));                                                     // 下一期涵蓋的月份
+  const months = (c.getUTCFullYear() - +m.slice(0, 4)) * 12 + (c.getUTCMonth() + 1 - +m.slice(4, 6));
+  const no = latest.no + Math.max(1, months);
+  return { state: "upcoming", no, label: "本月報報即將發送", title: "月報 · 第 " + no + " 期", sub: md(next) + " 07:00 發送（" + (c.getUTCMonth() + 1) + " 月號）", cta: "預覽上一期（第 " + latest.no + " 期）", href };
+}
+/* monthly-teaser:end */
+window.monthlyTeaser = monthlyTeaser;
+window.__monthlyLatestPromise = null;
+window.loadMonthlyLatest = function () {
+  if (!window.__monthlyLatestPromise)
+    window.__monthlyLatestPromise = fetch("/AllenI3Aurora/data/monthly.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null))
+      .then((d) => (d && d.latest) || null).catch(() => null);
+  return window.__monthlyLatestPromise;
+};
+function MonthlyTeaser() {
+  const [latest, setLatest] = React.useState(null);
+  const [loaded, setLoaded] = React.useState(false);
+  React.useEffect(() => { let on = true; window.loadMonthlyLatest().then((l) => { if (on) { setLatest(l); setLoaded(true); } }); return () => { on = false; }; }, []);
+  const t = monthlyTeaser(latest);
+  return (
+    <div style={{ padding: 14, borderRadius: "var(--radius-lg)", background: "linear-gradient(160deg, var(--insight-soft), transparent)", border: "1px solid var(--border)" }}>
+      <div style={{ fontSize: 12, color: "var(--text-3)", marginBottom: 8 }}>{t.label}</div>
+      <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--text-1)", fontSize: 14, marginBottom: 4 }}>{loaded ? t.title : "艾倫極光月報"}</div>
       <div style={{ fontSize: 11.5, color: "var(--text-3)", lineHeight: 1.45, marginBottom: 10, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{t.sub}</div>
       <Button size="sm" block iconRight={<Icons.arrow size={15} />} onClick={() => { window.location.href = t.href; }}>{t.cta}</Button>
     </div>
@@ -388,13 +441,45 @@ function WeeklyTeaser() {
    網址集中在 SUPPORT_URL，換帳號只改這一行。外部連結一律新分頁＋noopener。 */
 const SUPPORT_URL = "https://buymeacoffee.com/allenchen1n";
 window.SUPPORT_URL = SUPPORT_URL;
+/* 品牌咖啡杯 icon（2026-12-09）：極光漸層（青綠→藍→紫）杯身、笑臉與腮紅、金色愛心蒸氣，hover 時蒸氣飄動。
+   gradient id 用 useId 避免側欄與手機抽屜同時渲染時撞號。 */
+function AuroraCoffeeIcon({ size = 30, hover = false }) {
+  const uid = "acup" + String(React.useId ? React.useId() : Math.random()).replace(/[^a-zA-Z0-9]/g, "");
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false" style={{ flex: "none", overflow: "visible", transition: "transform var(--dur)", transform: hover ? "translateY(-1px) rotate(-6deg)" : "none" }}>
+      <defs>
+        <linearGradient id={uid + "c"} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#3DDC97" /><stop offset=".4" stopColor="#2DD4BF" /><stop offset=".72" stopColor="#4F7BF0" /><stop offset="1" stopColor="#7C3AED" />
+        </linearGradient>
+        <linearGradient id={uid + "s"} x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#FFC24B" /><stop offset="1" stopColor="#F06C9B" />
+        </linearGradient>
+      </defs>
+      <g style={{ transition: "transform .6s var(--ease-soft, ease)", transform: hover ? "translateY(-3px)" : "none" }}>
+        <path d="M20 13c-2.2-2.4 2.2-4.2 0-7" fill="none" stroke={"url(#" + uid + "s)"} strokeWidth="2.2" strokeLinecap="round" opacity=".9" />
+        <path d="M28.5 11.6c-1.3-1.4-3.3-.2-2.6 1.5.4 1 2.6 2.6 2.6 2.6s2.2-1.6 2.6-2.6c.7-1.7-1.3-2.9-2.6-1.5z" fill="#F06C9B" />
+      </g>
+      <path d="M36 23.5h2.2a5 5 0 0 1 0 10H35" fill="none" stroke={"url(#" + uid + "c)"} strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M9 20h28v11a12 12 0 0 1-12 12h-4A12 12 0 0 1 9 31z" fill={"url(#" + uid + "c)"} />
+      <path d="M9 20h28" stroke="#F4F6FB" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="17.5" cy="29" r="1.9" fill="#0B1020" />
+      <circle cx="28.5" cy="29" r="1.9" fill="#0B1020" />
+      <circle cx="18.1" cy="28.4" r=".6" fill="#fff" />
+      <circle cx="29.1" cy="28.4" r=".6" fill="#fff" />
+      <path d="M20.6 32.2q2.4 2.4 4.8 0" fill="none" stroke="#0B1020" strokeWidth="1.7" strokeLinecap="round" />
+      <ellipse cx="14.2" cy="32.6" rx="2.2" ry="1.3" fill="#F06C9B" opacity=".55" />
+      <ellipse cx="31.8" cy="32.6" rx="2.2" ry="1.3" fill="#F06C9B" opacity=".55" />
+      <path d="M12 46h22" stroke="#8B7CF6" strokeOpacity=".45" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
 function SupportLink() {
   const [hover, setHover] = React.useState(false);
   return (
     <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" aria-label="Buy Me a Coffee：請艾倫喝杯咖啡（另開新分頁）"
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
-      style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "9px 12px", borderRadius: "var(--radius-md)", border: "1px solid " + (hover ? "var(--illumination)" : "var(--border)"), background: hover ? "var(--illumination-soft)" : "transparent", color: hover ? "var(--text-1)" : "var(--text-2)", textDecoration: "none", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 13, transition: "all var(--dur)" }}>
-      <span aria-hidden="true" style={{ fontSize: 15, lineHeight: 1 }}>☕</span>
+      style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, padding: "7px 12px", borderRadius: "var(--radius-md)", border: "1px solid " + (hover ? "var(--border-aurora)" : "var(--border)"), background: hover ? "var(--aurora-gradient-soft)" : "transparent", color: hover ? "var(--text-1)" : "var(--text-2)", textDecoration: "none", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 13, transition: "all var(--dur)" }}>
+      <AuroraCoffeeIcon size={30} hover={hover} />
       <span>Buy Me a Coffee</span>
     </a>
   );
@@ -424,7 +509,10 @@ function Sidebar({ active, onNav }) {
           );
         })}
       </nav>
-      <WeeklyTeaser />
+      <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
+        <WeeklyTeaser />
+        <MonthlyTeaser />
+      </div>
       <SupportLink />
       <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px" }}>
         <Avatar src="../../assets/avatar.jpg" name="Allen Chen" size="sm" ring />
