@@ -104,7 +104,7 @@
     {
       "id": "cs_stockradar_20261209",
       "topic": "stockradar",
-      "queueState": "draft",
+      "queueState": "rejected",
       "fb": {
         "state": "draft",
         "url": null,
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-09T16:17:47.932Z"
+  "generatedAt": "2026-12-09T17:26:29.743Z"
 }
