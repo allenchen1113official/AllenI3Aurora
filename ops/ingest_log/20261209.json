@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261209",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261209_20261209",
       "topic": "pn-yutinghao-20261209",
       "queueState": "draft",
@@ -98,6 +118,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261209",
+      "topic": "noon",
+      "date": "20261209",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-09T11:51:08+08:00",
+      "title": "5 大領域午間必讀：輝達出口管制延遲出貨、Fed 決議前夕，給科技人與投資人的 3 個關鍵訊號｜艾倫極光午報 2026/12/09",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261209_20261209",
       "topic": "pn-yutinghao-20261209",
       "date": "20261209",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-09T02:42:41.346Z"
+  "generatedAt": "2026-12-09T03:58:17.651Z"
 }
