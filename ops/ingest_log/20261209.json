@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_dailypick_20261209",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261209_20261209",
       "topic": "pn-yutinghao-20261209",
       "queueState": "draft",
@@ -131,6 +151,20 @@
       "auto": false,
       "producedAt": "2026-12-09T08:09:53+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/09（週三）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_dailypick_20261209",
+      "topic": "dailypick",
+      "date": "20261209",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-09T18:49:50+08:00",
+      "title": "極光日報・每日來一股｜南亞科 2408 12 面向健檢 2026/12/09",
       "channels": [
         "fb",
         "ig",
@@ -208,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-09T09:00:34.294Z"
+  "generatedAt": "2026-12-09T10:54:38.565Z"
 }
