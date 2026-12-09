@@ -122,8 +122,88 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261209_20261209",
+      "topic": "pn-ailanren-20261209",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-caijing-20261209_20261209",
+      "topic": "pn-caijing-20261209",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-gooaye-20261209_20261209",
+      "topic": "pn-gooaye-20261209",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261209_20261209",
       "topic": "pn-yutinghao-20261209",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261209_20261209",
+      "topic": "pn-zhaohua-20261209",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -220,6 +300,48 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261209_20261209",
+      "topic": "pn-ailanren-20261209",
+      "date": "20261209",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-09T20:51:39+08:00",
+      "title": "Agent 加了路由反而變慢？Jev 決策模型的 6 個放法與 3 種決定",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-caijing-20261209_20261209",
+      "topic": "pn-caijing-20261209",
+      "date": "20261209",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-09T20:37:19+08:00",
+      "title": "台股跌3500點後打底完成了嗎？3個關鍵看4萬2能否突破",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-gooaye-20261209_20261209",
+      "topic": "pn-gooaye-20261209",
+      "date": "20261209",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-09T21:02:42+08:00",
+      "title": "供應鏈遭查會怎樣？3個觀察點看ODM風險與資金控管",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261209_20261209",
       "topic": "pn-yutinghao-20261209",
       "date": "20261209",
@@ -227,6 +349,20 @@
       "auto": false,
       "producedAt": "2026-12-09T10:40:21+08:00",
       "title": "輝達連五跌，台股還有救？3 個關鍵看懂出口管制、通膨與升息壓力",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261209_20261209",
+      "topic": "pn-zhaohua-20261209",
+      "date": "20261209",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-09T20:45:56+08:00",
+      "title": "量縮到5200億怎麼辦？3個等待期心法：降槓桿、顧身心、做公益",
       "channels": [
         "fb",
         "ig",
@@ -276,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-09T11:59:01.881Z"
+  "generatedAt": "2026-12-09T13:03:54.861Z"
 }
