@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_pn-yutinghao-20261209_20261209",
+      "topic": "pn-yutinghao-20261209",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-9cAkSBXcPUk_20261209",
       "topic": "yt-9cAkSBXcPUk",
       "queueState": "draft",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_pn-yutinghao-20261209_20261209",
+      "topic": "pn-yutinghao-20261209",
+      "date": "20261209",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-09T10:40:21+08:00",
+      "title": "輝達連五跌，台股還有救？3 個關鍵看懂出口管制、通膨與升息壓力",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261209",
       "topic": "tsm-prebrief",
       "date": "20261209",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-09T00:10:59.868Z"
+  "generatedAt": "2026-12-09T02:42:41.346Z"
 }
