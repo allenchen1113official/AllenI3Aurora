@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-10",
+  "posts": [
+    {
+      "id": "cs_pn-yutinghao-20261210_20261210",
+      "topic": "pn-yutinghao-20261210",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_pn-yutinghao-20261210_20261210",
+      "topic": "pn-yutinghao-20261210",
+      "date": "20261210",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-10T03:34:46+08:00",
+      "title": "輝達連五跌！3 大觀察：出口管制、台灣出口超車日本、通膨壓力",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-09T19:37:25.524Z"
+}
