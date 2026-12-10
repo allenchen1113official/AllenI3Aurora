@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261210_20261210",
+      "topic": "pn-ailanren-20261210",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261210_20261210",
       "topic": "pn-yutinghao-20261210",
       "queueState": "draft",
@@ -112,6 +132,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261210_20261210",
+      "topic": "pn-ailanren-20261210",
+      "date": "20261210",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-10T13:27:44+08:00",
+      "title": "多開 Agent 為什麼反而更差？史丹佛課堂 5 個重點一次看懂",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261210_20261210",
       "topic": "pn-yutinghao-20261210",
       "date": "20261210",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-10T03:36:13.743Z"
+  "generatedAt": "2026-12-10T05:29:06.347Z"
 }
