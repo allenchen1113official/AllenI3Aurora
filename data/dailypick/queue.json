@@ -1,27 +1,19 @@
 {
  "date": "2026-12-10",
  "asof": "2026-12-10",
- "updatedAt": "2026-12-10T10:21:00.936Z",
+ "updatedAt": "2026-12-10T15:23:27.415Z",
  "rule": "指定下一檔 → 優先組（上市市值前 100＋上櫃市值前 50，依市值）→ 其餘上市櫃普通股（依市值）；已分析不重複、略過者排除",
  "counts": {
   "total": 1990,
   "tier1": 150,
-  "done": 14,
-  "pending": 1975,
-  "tier1Pending": 136,
+  "done": 15,
+  "pending": 1974,
+  "tier1Pending": 135,
   "skipped": 0,
   "delisted": 1,
   "newToday": 0
  },
  "next": [
-  {
-   "code": "2382",
-   "name": "廣達",
-   "market": "TWSE",
-   "tier": 1,
-   "rank": 12,
-   "pinned": 0
-  },
   {
    "code": "2303",
    "name": "聯電",
@@ -93,6 +85,14 @@
    "tier": 1,
    "rank": 23,
    "pinned": 0
+  },
+  {
+   "code": "2884",
+   "name": "玉山金",
+   "market": "TWSE",
+   "tier": 1,
+   "rank": 24,
+   "pinned": 0
   }
  ],
  "newToday": [],
@@ -108,7 +108,7 @@
 {"code":"2882","name":"國泰金","market":"TWSE","industry":"金融保險","mcap":13730,"close":93.6,"tier":1,"marketRank":9,"status":"done","pinned":0,"analyzedAt":"2026-12-02","score":63.8,"light":"黃燈","rating":"中性","folder":"daily_pick/20261202","addedAt":"2026-11-24","isNew":false,"listed":"2001-12-31","rank":9},
 {"code":"2412","name":"中華電","market":"TWSE","industry":"通信網路業","mcap":12955,"close":167,"tier":1,"marketRank":10,"status":"done","pinned":0,"analyzedAt":"2026-12-07","score":69.4,"light":"黃燈","rating":"中性","folder":"daily_pick/20261207","addedAt":"2026-11-24","isNew":false,"listed":"2000-10-27","rank":10},
 {"code":"2891","name":"中信金","market":"TWSE","industry":"金融保險","mcap":11884,"close":60.4,"tier":1,"marketRank":11,"status":"done","pinned":0,"analyzedAt":"2026-12-04","score":60.4,"light":"黃燈","rating":"中性","folder":"daily_pick/20261206","addedAt":"2026-11-24","isNew":false,"listed":"2002-05-17","rank":11},
-{"code":"2382","name":"廣達","market":"TWSE","industry":"電腦及週邊設備業","mcap":11029,"close":268.5,"tier":1,"marketRank":12,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1999-01-08","rank":12},
+{"code":"2382","name":"廣達","market":"TWSE","industry":"電腦及週邊設備業","mcap":11029,"close":268.5,"tier":1,"marketRank":12,"status":"done","pinned":0,"analyzedAt":"2026-12-10","score":61.4,"light":"黃燈","rating":"中性","folder":"daily_pick/20261210","addedAt":"2026-11-24","isNew":false,"listed":"1999-01-08","rank":12},
 {"code":"3037","name":"欣興","market":"TWSE","industry":"電子零組件業","mcap":11014,"close":670,"tier":1,"marketRank":13,"status":"done","pinned":0,"analyzedAt":"2026-12-04","score":63,"light":"黃燈","rating":"中性","folder":"daily_pick/20261204","addedAt":"2026-11-24","isNew":false,"listed":"2002-08-26","rank":13},
 {"code":"2303","name":"聯電","market":"TWSE","industry":"半導體業","mcap":10873,"close":86.5,"tier":1,"marketRank":14,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1985-07-16","rank":14},
 {"code":"2408","name":"南亞科","market":"TWSE","industry":"半導體業","mcap":10851,"close":314.5,"tier":1,"marketRank":15,"status":"done","pinned":0,"analyzedAt":"2026-12-09","score":63.9,"light":"黃燈","rating":"中性","folder":"daily_pick/20261209","addedAt":"2026-11-24","isNew":false,"listed":"2000-08-17","rank":15},
