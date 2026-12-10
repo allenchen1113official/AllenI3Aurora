@@ -1,6 +1,60 @@
 {
- "updatedAt": "2026-12-08T23:50:42+00:00",
+ "updatedAt": "2026-12-10T23:50:05+00:00",
  "items": [
+  {
+   "id": "BsfkD3cw1fU",
+   "title": "NVIDIA 的 AI 讓遊戲物理模擬快得驚人",
+   "author": "Two Minute Papers",
+   "channelUrl": "https://www.youtube.com/channel/UCbfYPyITQ-7l4upoX8nvctg",
+   "url": "https://www.youtube.com/watch?v=BsfkD3cw1fU",
+   "date": "2026-12-10",
+   "duration": "7 分 50 秒",
+   "category": "科技",
+   "headline": "NVIDIA NeDO 如何只改 1 個步驟，讓布料模擬衝上 20fps？",
+   "thumbnail": "https://i.ytimg.com/vi/BsfkD3cw1fU/hqdefault.jpg",
+   "summary": [
+    "NVIDIA 與大連理工大學提出 NeDO，只用少量資料訓練，布料模擬就能超過每秒 20 幀。",
+    "做法是保留傳統物理模擬迴圈，只用小型神經網路取代最慢的優化更新步驟。",
+    "沒看過的情境也能處理，包含多層衣物、塑性、撕裂、斷裂與體積彈性體。",
+    "訓練只需一張上一代消費級 GPU、約 98 分鐘，模型權重與原始碼公開。",
+    "發布幾天內，社群已移植出 WebGPU、Blender 外掛、Apple Silicon 與手機 AR 版本。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "舊方法的問題",
+      "note": "ContourCraft 約每秒 1 幀且會穿模；Cloth Transformer 約 15 幀，但結果更怪。"
+     },
+     {
+      "cue": "NeDO 的表現",
+      "note": "超過 20fps，能處理多層衣物、塑性、撕裂、斷裂等沒訓練過的情境。"
+     },
+     {
+      "cue": "極端測試",
+      "note": "被壓扁的茶壺能彈回；極端拉伸與收斂參考解幾乎一致，且快 15 倍。"
+     },
+     {
+      "cue": "核心原理",
+      "note": "保留物理迴圈，只用小網路取代優化更新步驟，再由傳統安全檢查把關。"
+     },
+     {
+      "cue": "為何能泛化",
+      "note": "網路只讀頂點梯度與最近幾步記憶，不看質量與材質，所以簡單衣物訓練也能通用。"
+     },
+     {
+      "cue": "開放與成本",
+      "note": "一張消費級 GPU 訓練 98 分鐘；權重與程式碼公開，社群已移植多個平台。"
+     }
+    ],
+    "summary": "NeDO 只替換模擬迴圈中最慢的一步，就以極低訓練成本換來快速又穩定的物理模擬。"
+   },
+   "added": "20261211",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/BsfkD3cw1fU-20261211_FB.png",
+    "ig": "assets/ytnotes/BsfkD3cw1fU-20261211_IG.png"
+   }
+  },
   {
    "id": "9cAkSBXcPUk",
    "title": "這個免費 AI 讓 AI 訂閱顯得荒謬可笑",
