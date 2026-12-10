@@ -2,6 +2,26 @@
   "date": "2026-12-10",
   "posts": [
     {
+      "id": "cs_txf-flash_20261210",
+      "topic": "txf-flash",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tsm-prebrief_20261210",
       "topic": "tsm-prebrief",
       "queueState": "draft",
@@ -172,7 +192,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_txf-flash_20261210",
+      "topic": "txf-flash",
+      "date": "20261210",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-10T16:56:38+08:00",
+      "title": "外資台指淨空單增 2,538 口至 100,001 口、小台散戶多空比回升至 -11.16%：給期貨交易人的 3 個籌碼訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-10T05:29:06.347Z"
+  "generatedAt": "2026-12-10T09:02:47.005Z"
 }
