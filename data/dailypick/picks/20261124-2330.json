@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-24",
+  "dateLabel": "2026.11.24",
+  "basis": "11/24（週二）",
+  "code": "2330",
+  "name": "台積電",
+  "market": "TWSE",
+  "industry": "半導體業",
+  "score": 69.9,
+  "light": "黃燈",
+  "rating": "中性",
+  "tone": "yellow",
+  "quality": 84.4,
+  "timing": 53.8,
+  "risk": 64.5,
+  "coverage": 0.937,
+  "action": "觀察",
+  "id": "20261124-2330",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261124-2330",
+  "headline": "台積電2330健檢69.9分：基本面最強、資金與市場面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 2230,
+  "chgPct": "+9.85%",
+  "strongest": {
+    "name": "基本面",
+    "score": 94
+  },
+  "weakest": {
+    "name": "資金與市場面",
+    "score": 29
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 94
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 46.6
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 54.5
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 84
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 76.3
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 63.2
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 29
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 73.4
+    },
+    {
+      "code": "D09",
+      "name": "公司治理面",
+      "score": 85.6
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 76
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 54.6
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 75.4
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 94,
+      "points": [
+        "10月營收 5868.9 億元，年增 59.7%、月增 14.66%",
+        "單季 EPS 29.43 元（去年同季 17.44 元）、累計 78.75 元",
+        "單季毛利率 66.41%（上季 67.72%、去年同季 59.45%）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 46.6,
+      "points": [
+        "近 5 日外資 -51,088 張、投信 +3,326 張、自營商 +17,600 張",
+        "千張大戶 84.42% → 84.14%；融資 34,862 → 31,287 張（20 日 -10.3%）"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 54.5,
+      "points": [
+        "月線 2249.75、季線 2385.67；均線糾結；RSI 47.52",
+        "個股 -7.1%／大盤 -13.0%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 63.2,
+      "points": [
+        "本益比 22.7 倍、淨值比 8.26 倍、殖利率 0.99%",
+        "合理價 2,732.9＝本益比法 2,794.5（近四季 EPS 98.26 × 一年本益比中位數 28.4）×70% ＋ 淨值比法 2,589.1（每股淨值 × 一年淨值比中位數 9.59）×30%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 29.0 分：加權指數 40,122；MA20 41,959、MA60 45,494；20 日 -13.0%",
+        "風險面 73.4 分（越高越安全）：近一年最大回撤 -22.63%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 2730,
+    "entryLow": 2120,
+    "entryHigh": 2230,
+    "stop": 1990,
+    "tp1": 2715,
+    "target": 2730
+  },
+  "indicators": "共 113 項指標：官方資料重算 66 項、AI 依公開資訊評估 37 項（圖卡標 ◇）、資料未取得 10 項（不當 0 分）。資料完整度 94%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261124/_publish/2330_FB_1200x630_20261124.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261124/_publish/2330_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261124.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261124/_publish/2330_IG_2_D01-D04_1080x1350_20261124.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261124/_publish/2330_IG_3_D05-D08_1080x1350_20261124.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261124/_publish/2330_IG_4_D09-D12_1080x1350_20261124.jpg"
+    }
+  ],
+  "summary": "台積電（2330）12 面向健檢：綜合 69.9 分、黃燈・中性，模型判讀「觀察」；品質 84.4／時機 53.8／安全 64.5；最強 基本面 94.0 分、最弱 資金與市場面 29.0 分；資料基準 11/24（週二）收盤，非投資建議。",
+  "hashtags": "#台積電 #2330 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+}

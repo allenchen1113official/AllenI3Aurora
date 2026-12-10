@@ -89,7 +89,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json data/dailypick/history.json data/weekly.json data/monthly.json data/noon.json data/noon-archive.json data/prebrief assets/ytnotes)" ]]; then
+          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json data/dailypick/history.json data/dailypick/picks data/weekly.json data/monthly.json data/noon.json data/noon-archive.json data/prebrief assets/ytnotes)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A assets/ytnotes 2>/dev/null || true
@@ -100,6 +100,7 @@ jobs:
             git add data/monthly.json 2>/dev/null || true
             git add data/noon.json data/noon-archive.json 2>/dev/null || true
             git add data/prebrief 2>/dev/null || true
+            git add data/dailypick/picks 2>/dev/null || true
             git commit -m "chore(newsletter): 自動更新今日關注動態與本期報報 [skip ci]"
             # 這些都是整份重產的檔案：rebase 衝突時以本次產出為準（-X theirs＝正在重放的本次 commit）。
             ok=""

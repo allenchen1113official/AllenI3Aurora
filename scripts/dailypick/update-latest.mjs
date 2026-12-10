@@ -11,9 +11,10 @@
    content 分支讀不到時只用 history.json 的摘要；任何失敗都不覆寫既有檔案。
    送審包已在 content 分支、history.json 卻缺該筆（排程沒推上來）時，依 fb.txt 自動補登。
    ===================================================================== */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { buildLatest, focusItem, insertFocus, CONTENT_ROOT, missingRecords, appendHistoryText } from "./latest-core.mjs";
+import { buildLatest, buildPick, pickId, PICK_ID_RE, focusItem, insertFocus, CONTENT_ROOT, missingRecords, appendHistoryText } from "./latest-core.mjs";
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -22,6 +23,7 @@ const HISTORY = arg("--history", "data/dailypick/history.json");
 const OUT = arg("--out", "data/dailypick/latest.json");
 const FOCUS = arg("--focus", "data/focus.json");
 const QUEUE = arg("--queue", "data/dailypick/queue.json");
+const PICKS = arg("--picks", "data/dailypick/picks");   // 歷期每一檔的完整成果（dailypick.html?id=）
 const REPO = process.env.GITHUB_REPOSITORY || "allenchen1113official/AllenI3Aurora";
 
 function taipeiYmd(date = new Date()) {
@@ -75,6 +77,25 @@ if (!prev || stable(prev) !== stable(data)) {
   writeFileSync(OUT, JSON.stringify(data, null, 2) + "\n");
   console.log(`已寫入 ${OUT}：${data.latest.dateLabel} ${data.latest.code} ${data.latest.name} ${data.latest.score} 分（圖卡 ${data.latest.cards.length} 張、歷期 ${data.count} 檔）`);
 } else console.log(`${OUT} 無變動。`);
+
+// 歷期每一檔：data/dailypick/picks/<id>.json（歷期彙整「每日來一股」分頁 → dailypick.html?id=）。
+// 送審包暫時讀不到時，不把已有圖卡的檔案蓋成空的。
+try {
+  mkdirSync(PICKS, { recursive: true });
+  let wrote = 0;
+  for (const r of history) {
+    if (!r || !r.code || !PICK_ID_RE.test(pickId(r))) continue;
+    const pick = buildPick(r, { tree, readText, repo: REPO, ref: "content" });
+    const file = join(PICKS, `${pick.id}.json`);
+    let old = null;
+    try { old = JSON.parse(readFileSync(file, "utf8")); } catch { old = null; }
+    if (old && (old.cards || []).length && !pick.cards.length) continue;
+    if (old && JSON.stringify(old) === JSON.stringify(pick)) continue;
+    writeFileSync(file, JSON.stringify(pick, null, 2) + "\n");
+    wrote++;
+  }
+  if (wrote) console.log(`已寫入 ${PICKS}/ 共 ${wrote} 檔。`);
+} catch (e) { console.error(`寫入歷期每一檔失敗（略過）：${e.message}`); }
 
 // 首頁「今日關注動態」：就地同步每日來一股卡片（update-focus.mjs 重寫 focus.json 時也會帶入）。
 try {
