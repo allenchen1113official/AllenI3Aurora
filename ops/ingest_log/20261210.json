@@ -144,10 +144,10 @@
     {
       "id": "cs_industryflow_20261210",
       "topic": "industryflow",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1EFvrwgewF/?mibextid=wwXIfr",
         "error": null
       },
       "ig": {
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-10T16:25:50.193Z"
+  "generatedAt": "2026-12-10T17:00:57.542Z"
 }
