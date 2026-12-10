@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T02:19:25.900Z",
+ "updatedAt": "2026-12-10T05:54:12.040Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP506 – 別讓 Agent 每一步都叫大模型：Jev 決策模型放進 harness 的六個地方｜LangChain 演講重點",
-   "date": "2026.12.09",
-   "duration": "10m",
+   "title": "EP507 – 多開 Agent 反而更差？史丹佛 CS329Z：多 Agent 什麼時候有用、什麼時候變差",
+   "date": "2026.12.10",
+   "duration": "15m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/082f19bd-f4a0-4250-8ebf-7fe283458f6a",
-   "summary": "你幫 agent 加了一個路由，想讓它變快，結果 LangChain 自己做 A/B 測試，有路由的那一組反而比較慢——慢的就是負責「做決定」的那一次大模型呼叫。\nLangChain 開源團隊產品經理 Sydney Runkle，在舊金山 LangChain 聚會（與 TypeSafe AI 合辦）講「Building Agent Harnesses with Jev: Where Decision Models Fit」。這一集整理：",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/8b542822-1880-4532-b1ed-1a1d49ead11e",
+   "summary": "你叫 Claude Code 開三個 subagent，想說快三倍，結果兩個改到同一個檔案互相蓋掉，寫測試的那一個以為 API 已經改好了。多開 agent 不是免費的。\n史丹佛 CS329Z（AI Agent 工程課）第八堂，由史丹佛 NLP 博士生、DSPy 核心貢獻者 Michael Ryan 主講「多 Agent 系統」。這一集整理：\n・什麼才叫多 agent：好幾個 agent 各自做決定、一起完成同一個任務；一個 agent 同時呼叫好幾個工具還是單一 agent",
    "status": "published",
    "source": "rss"
   },
