@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261210",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261210_20261210",
       "topic": "pn-yutinghao-20261210",
       "queueState": "draft",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261210",
+      "topic": "noon",
+      "date": "20261210",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-10T11:34:33+08:00",
+      "title": "7 則午間必讀：Fed 升息一碼後，給科技人與投資人的 3 個關鍵訊號是什麼？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261210_20261210",
       "topic": "pn-yutinghao-20261210",
       "date": "20261210",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-10T00:12:14.744Z"
+  "generatedAt": "2026-12-10T03:36:13.743Z"
 }
