@@ -48,6 +48,8 @@ export const privacyUrl = SITE + "privacy.html";
 /** 贊助連結 Buy Me a Coffee：須與 ui_kits/aurora/kit.jsx、support-link.js 的 SUPPORT_URL 一致（scripts/support-link.test.mjs 比對）。
     只放在讀者已確認訂閱後的信（歡迎信、各期電子報、今日關注動態）；確認信／已在名單通知不放。 */
 export const SUPPORT_URL = "https://buymeacoffee.com/allenchen1n";
+/** 品牌咖啡杯 icon（PNG，信件相容；與首頁 AuroraCoffeeIcon、assets/bmc-cup.svg 同款，2026-12-10）。 */
+export const SUPPORT_ICON = SITE + "assets/bmc-cup.png";
 export const supportText = "喜歡這封信？請艾倫喝杯咖啡：" + SUPPORT_URL;
 
 export function esc(s) {
@@ -126,7 +128,7 @@ export function shell(o) {
       <div style="border-top:1px solid ${C.line};padding-top:18px;font-family:${FONT_BODY};font-size:12px;line-height:1.7;color:${C.text4};">
         ${footerNote ? esc(footerNote) + "<br>" : ""}
         洞察世界．累積智慧．點亮未來。<br>
-        ${support ? `喜歡這封信？<a href="${esc(SUPPORT_URL)}" style="color:${C.illumination};font-weight:700;">☕ 請艾倫喝杯咖啡（Buy Me a Coffee）</a><br>` : ""}
+        ${support ? `喜歡這封信？<a href="${esc(SUPPORT_URL)}" style="color:${C.illumination};font-weight:700;text-decoration:none;"><img src="${esc(SUPPORT_ICON)}" width="22" height="22" alt="☕" style="display:inline-block;vertical-align:middle;border:0;margin:0 4px 2px 0;">請艾倫喝杯咖啡（Buy Me a Coffee）</a><br>` : ""}
         ${manage ? `<a href="${esc(manage)}" style="color:${C.link};">管理訂閱</a> · <a href="${esc(manage)}" style="color:${C.link};">退訂</a> · ` : ""}<a href="${esc(privacyUrl)}" style="color:${C.link};">隱私權政策</a> · <a href="${esc(SITE)}" style="color:${C.link};">艾倫報報</a>
       </div>
     </td></tr>

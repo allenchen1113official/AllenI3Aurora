@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { SUPPORT_URL, confirmMail, welcomeMail, duplicateMail, issueMail, digestMail } from "./mail/template.mjs";
+import { SUPPORT_URL, SUPPORT_ICON, SITE, confirmMail, welcomeMail, duplicateMail, issueMail, digestMail } from "./mail/template.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
@@ -31,7 +31,7 @@ test("頁尾腳本：新分頁＋noopener noreferrer、不用 innerHTML", () => 
 
 test("頁尾腳本在假 DOM 上只掛一次，連結正確", async () => {
   const made = [];
-  const el = (tag) => ({ tag, style: {}, children: [], attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, appendChild(c) { this.children.push(c); } });
+  const el = (tag) => ({ tag, style: {}, children: [], attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener() {}, appendChild(c) { this.children.push(c); } });
   const wrap = el("div");
   const doc = { readyState: "complete", getElementById: (id) => made.find((x) => x.id === id) || null, querySelector: () => wrap, body: el("body"),
     createElement: (t) => { const e = el(t); made.push(e); return e; }, addEventListener() {} };
@@ -42,6 +42,8 @@ test("頁尾腳本在假 DOM 上只掛一次，連結正確", async () => {
   const a = wrap.children[0].children.find((c) => c.tag === "a");
   assert.equal(a.href, SUPPORT_URL);
   assert.equal(win.SUPPORT_URL, SUPPORT_URL);
+  const img = a.children.find((c) => c.tag === "img");
+  assert.equal(img && img.src, "/AllenI3Aurora/assets/bmc-cup.svg");
 });
 
 test("信件：歡迎信／各期電子報／今日關注動態有贊助連結（HTML 與純文字），確認信與已在名單通知沒有", () => {
@@ -51,6 +53,15 @@ test("信件：歡迎信／各期電子報／今日關注動態有贊助連結�
     issueMail({ kind: "週報", no: "27", date: "2026.10.17", title: "測試" }, [{ t: "lead", text: "內文" }], "tok_x"),
     digestMail([{ label: "艾倫極光日報", date: "2026.12.02", title: "標題", summary: "摘要", link: "https://example.com/" }], "tok_x", "20261202"),
   ];
-  for (const m of yes) { assert.ok(m.html.includes(SUPPORT_URL)); assert.ok(m.text.includes(SUPPORT_URL)); }
+  for (const m of yes) { assert.ok(m.html.includes(SUPPORT_URL)); assert.ok(m.text.includes(SUPPORT_URL)); assert.ok(m.html.includes(SUPPORT_ICON)); assert.ok(!m.html.includes("☕ 請艾倫")); }
   for (const m of [confirmMail(rec), duplicateMail(rec, "tok_y")]) { assert.ok(!m.html.includes("buymeacoffee")); assert.ok(!m.text.includes("buymeacoffee")); }
+});
+
+test("品牌咖啡杯 icon：首頁 AuroraCoffeeIcon、assets/bmc-cup.svg 同款，信件用同站 PNG", () => {
+  const CUP = "M9 20h28v11a12 12 0 0 1-12 12h-4A12 12 0 0 1 9 31z";
+  const HEART = "M28.5 11.6c-1.3-1.4-3.3-.2-2.6 1.5.4 1 2.6 2.6 2.6 2.6s2.2-1.6 2.6-2.6c.7-1.7-1.3-2.9-2.6-1.5z";
+  for (const f of ["ui_kits/aurora/kit.jsx", "assets/bmc-cup.svg"]) { assert.ok(read(f).includes(CUP), f); assert.ok(read(f).includes(HEART), f); }
+  assert.equal(SUPPORT_ICON, SITE + "assets/bmc-cup.png");
+  const png = readFileSync(new URL("assets/bmc-cup.png", root));
+  assert.equal(png.subarray(1, 4).toString(), "PNG");
 });

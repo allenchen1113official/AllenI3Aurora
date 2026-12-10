@@ -17,11 +17,16 @@
     var a = document.createElement("a");
     a.href = SUPPORT_URL; a.target = "_blank"; a.rel = "noopener noreferrer";
     a.setAttribute("aria-label", "Buy Me a Coffee：請艾倫喝杯咖啡（另開新分頁）");
-    a.style.cssText = "display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:var(--radius-md, 14px);border:1px solid var(--illumination, #FFC24B);background:var(--illumination-soft, rgba(255,194,75,.15));color:var(--text-1, #F4F6FB);text-decoration:none;font-family:var(--font-display, system-ui);font-weight:700;white-space:nowrap;";
-    var cup = document.createElement("span");
-    cup.setAttribute("aria-hidden", "true"); cup.textContent = "☕";
+    a.style.cssText = "display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border-radius:var(--radius-md, 14px);border:1px solid var(--border-aurora, rgba(45,212,191,.40));background:var(--aurora-gradient-soft, linear-gradient(115deg, rgba(61,220,151,.22) 0%, rgba(45,212,191,.18) 40%, rgba(124,58,237,.24) 100%));color:var(--text-1, #F4F6FB);text-decoration:none;font-family:var(--font-display, system-ui);font-weight:700;white-space:nowrap;";
+    // 品牌咖啡杯 icon（2026-12-10，與首頁側欄 AuroraCoffeeIcon 同款）：assets/bmc-cup.svg
+    var cup = document.createElement("img");
+    cup.src = "/AllenI3Aurora/assets/bmc-cup.svg"; cup.alt = ""; cup.width = 26; cup.height = 26;
+    cup.setAttribute("aria-hidden", "true");
+    cup.style.cssText = "display:block;flex:none;transition:transform .25s;";
     var label = document.createElement("span");
     label.textContent = "Buy Me a Coffee";
+    a.addEventListener("mouseenter", function () { cup.style.transform = "translateY(-1px) rotate(-6deg)"; });
+    a.addEventListener("mouseleave", function () { cup.style.transform = "none"; });
     a.appendChild(cup); a.appendChild(label);
     f.appendChild(note); f.appendChild(a);
     host.appendChild(f);
