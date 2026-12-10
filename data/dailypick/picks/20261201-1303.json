@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-01",
+  "dateLabel": "2026.12.01",
+  "basis": "12/1（週二）",
+  "code": "1303",
+  "name": "南亞",
+  "market": "TWSE",
+  "industry": "塑膠工業",
+  "score": 64.7,
+  "light": "黃燈",
+  "rating": "中性",
+  "tone": "yellow",
+  "quality": 76.3,
+  "timing": 59.5,
+  "risk": 45.6,
+  "coverage": 0.927,
+  "action": "觀察",
+  "id": "20261201-1303",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261201-1303",
+  "headline": "南亞1303健檢64.7分：6 個面向達 70 分｜品質與走勢為何同步轉強？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 267,
+  "chgPct": "+3.09%",
+  "strongest": {
+    "name": "基本面",
+    "score": 77.3
+  },
+  "weakest": {
+    "name": "風險面",
+    "score": 44.5
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 77.3
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 49.8
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 76.9
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 74.3
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 72.4
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 47.3
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 49.9
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 44.5
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 76.7
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 62.1
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 76.4
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 77.3,
+      "points": [
+        "10月營收 349.42 億元，年增 64.59%、月增 1.51%",
+        "單季 EPS 4.9 元（去年同季 0.41 元）、累計 10.07 元",
+        "單季毛利率 24.48%（上季 18.92%、去年同季 8.29%）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 49.8,
+      "points": [
+        "近 5 日外資 -15,732 張、投信 +16,125 張、自營商 +2,612 張",
+        "千張大戶 83.57% → 82.62%；融資 46,460 → 37,309 張（20 日 -19.7%）"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 76.9,
+      "points": [
+        "月線 258.18、季線 265.79；均線糾結；RSI 51.4",
+        "個股 -1.5%／大盤 -4.1%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 47.3,
+      "points": [
+        "本益比 24.98 倍、淨值比 3.97 倍、殖利率 0.3%",
+        "合理價 334.3＝本益比法 519.0（近四季 EPS 10.69 × 一年本益比中位數 48.5）×50% ＋ 淨值比法 149.6（每股淨值 × 一年淨值比中位數 2.23）×50%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 49.9 分：加權指數 41,540；MA20 40,583、MA60 44,963；20 日 -4.1%",
+        "風險面 44.5 分（越高越安全）：近一年最大回撤 -40.97%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 334,
+    "entryLow": 266,
+    "entryHigh": 267,
+    "stop": 230.5,
+    "tp1": 340.5,
+    "target": 351
+  },
+  "indicators": "共 101 項指標：官方資料重算 63 項、AI 依公開資訊評估 24 項（圖卡標 ◇）、資料未取得 14 項（不當 0 分）。資料完整度 93%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261201/_publish/1303_FB_1200x630_20261201.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261201/_publish/1303_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261201.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261201/_publish/1303_IG_2_D01-D04_1080x1350_20261201.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261201/_publish/1303_IG_3_D05-D08_1080x1350_20261201.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261201/_publish/1303_IG_4_D09-D12_1080x1350_20261201.jpg"
+    }
+  ],
+  "summary": "南亞（1303）12 面向健檢：綜合 64.7 分、黃燈・中性，模型判讀「觀察」；品質 76.3／時機 59.5／安全 45.6；最強 基本面 77.3 分、最弱 風險面 44.5 分；資料基準 12/1（週二）收盤，非投資建議。",
+  "hashtags": "#南亞 #1303 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+}

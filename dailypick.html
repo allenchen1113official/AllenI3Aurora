@@ -112,6 +112,7 @@
   <div class="badges">
     <span class="badge tag">個股 · INTELLIGENCE</span>
     <span class="badge" id="b-date">12 面向健檢</span>
+    <span class="badge" id="b-hist" hidden>歷期</span>
     <span class="badge">100 分制</span>
   </div>
 
@@ -171,6 +172,9 @@
 (function () {
   var SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
   var PAGE = SITE + "dailypick.html";
+  // 歷期單檔（歷期彙整「每日來一股」分頁）：dailypick.html?id=<送審包 YYYYMMDD>-<代號>，讀 data/dailypick/picks/<id>.json。
+  var PICK_ID = (function () { try { var v = new URLSearchParams(location.search).get("id") || ""; return /^\d{8}-[0-9A-Z]{4,6}$/.test(v) ? v : ""; } catch (e) { return ""; } })();
+  if (PICK_ID) PAGE = PAGE + "?id=" + PICK_ID;
   var TITLE = "極光日報・每日來一股 · 12 面向個股健檢 — 艾倫報報";
   var DEFAULT_SHARE = {
     summary: "極光日報・每日來一股：每個交易日盤後 1 檔台股，12 面向、100 分制逐項評分，綜合分數、燈號、最強與最弱面向一次看。非投資建議。",
@@ -252,8 +256,10 @@
     document.getElementById("hist-s").textContent = "已分析 " + list.length + " 檔 · 不重複";
     var rows = list.map(function (r) {
       var cover = safeUrl(r.cover);
+      var cur = r.id && r.id === CUR_ID;
+      var nm = r.id ? '<a href="?id=' + esc(r.id) + '" style="text-decoration:none' + (cur ? ';color:var(--brand)' : '') + '">' + esc(r.name) + "</a>" : esc(r.name);
       return '<tr class="lt-' + esc(r.tone || "gray") + '"><td class="n" style="width:auto;white-space:nowrap">' + esc(r.dateLabel) + '</td>' +
-        '<td class="nm">' + esc(r.name) + "<small>" + esc(r.code) + (r.industry ? " · " + esc(r.industry) : "") + "</small></td>" +
+        '<td class="nm">' + nm + "<small>" + esc(r.code) + (r.industry ? " · " + esc(r.industry) : "") + "</small></td>" +
         '<td><span class="dot"></span>' + esc(r.light) + "・" + esc(r.rating) + "</td>" +
         '<td class="hide-sm">' + esc(r.action) + "</td>" +
         '<td class="sc">' + f1(r.score) + "</td>" +
@@ -329,8 +335,15 @@
   }
 
 
-  function apply(d) {
-    var l = d.latest;
+  var CUR_ID = "";
+  function apply(d, pick) {
+    var l = pick || d.latest;
+    CUR_ID = l.id || "";
+    if (pick && d.latest && pick.id !== d.latest.id) {
+      document.getElementById("b-hist").hidden = false;
+      document.title = l.name + " " + l.code + " · " + l.dateLabel + " — 極光日報・每日來一股";
+    }
+    if (pick && !(pick.cards || []).length) document.getElementById("cards-empty").textContent = "這一期沒有送審圖卡。";
     document.getElementById("b-date").textContent = l.dateLabel + " · 12 面向健檢";
     if (l.headline) document.getElementById("dek").textContent = l.headline;
     renderHero(l); renderDims(l); renderSecs(l); renderLevels(l); renderCards(l); renderHistory(d);
@@ -338,12 +351,20 @@
 
   var wired = false;
   function wire(s) { if (!wired) { wired = true; wireShare(s); } }
-  fetch("/AllenI3Aurora/data/dailypick/latest.json", { cache: "no-store" })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) {
+  var getJson = function (u) { return fetch(u, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+  Promise.all([getJson("/AllenI3Aurora/data/dailypick/latest.json"), PICK_ID ? getJson("/AllenI3Aurora/data/dailypick/picks/" + PICK_ID + ".json") : null])
+    .then(function (res) {
+      var j = res[0], pick = res[1];
+      // 單檔頁讀不到完整成果時，退回歷期清單中的摘要（分數、燈號、判讀）。
+      if (PICK_ID && !(pick && pick.code) && j && Array.isArray(j.history)) {
+        pick = j.history.filter(function (h) { return h && h.id === PICK_ID; })[0] || null;
+        if (pick) pick = Object.assign({}, pick, { cards: [] });
+      }
       if (j && j.latest && j.latest.code) {
-        apply(j);
-        wire({ summary: j.latest.summary || DEFAULT_SHARE.summary, hashtags: j.latest.hashtags || DEFAULT_SHARE.hashtags });
+        var l = (pick && pick.code) ? pick : null;
+        apply(j, l);
+        var cur = l || j.latest;
+        wire({ summary: cur.summary || DEFAULT_SHARE.summary, hashtags: cur.hashtags || DEFAULT_SHARE.hashtags });
       } else { show("cards-empty", true); wire(DEFAULT_SHARE); }
     })
     .catch(function () { show("cards-empty", true); wire(DEFAULT_SHARE); });

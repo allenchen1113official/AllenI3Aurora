@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-25",
+  "dateLabel": "2026.11.25",
+  "basis": "11/25（週三）",
+  "code": "2454",
+  "name": "聯發科",
+  "market": "TWSE",
+  "industry": "半導體業",
+  "score": 51.9,
+  "light": "橘燈",
+  "rating": "偏弱",
+  "tone": "orange",
+  "quality": 65.3,
+  "timing": 40.8,
+  "risk": 39.3,
+  "coverage": 0.903,
+  "action": "暫避",
+  "id": "20261125-2454",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261125-2454",
+  "headline": "聯發科2454健檢51.9分：公司治理面最強、估值面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 3645,
+  "chgPct": "-10.00%",
+  "strongest": {
+    "name": "公司治理面",
+    "score": 81.1
+  },
+  "weakest": {
+    "name": "估值面",
+    "score": 27
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 52.3
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 35.2
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 49.8
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 73.3
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 63.8
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 27
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 33
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 40.9
+    },
+    {
+      "code": "D09",
+      "name": "公司治理面",
+      "score": 81.1
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 65.9
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 48.4
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 39.7
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 52.3,
+      "points": [
+        "10月營收 550.26 億元，年增 5.76%、月增 -0.67%",
+        "單季 EPS 17.5 元（去年同季 15.84 元）、累計 47.94 元",
+        "單季毛利率 46.32%（上季 46.2%、去年同季 46.53%）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 35.2,
+      "points": [
+        "近 5 日外資 -8,978 張、投信 +1,556 張、自營商 +408 張",
+        "千張大戶 62.49% → 61.27%；"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 49.8,
+      "points": [
+        "月線 3785.5、季線 4295.5；均線糾結；RSI 44.91",
+        "個股 -13.9%／大盤 -18.8%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 27,
+      "points": [
+        "本益比 58.63 倍、淨值比 12.51 倍、殖利率 1.47%",
+        "合理價 3,505.9＝本益比法 3,382.6（近四季 EPS 62.34 × 一年本益比中位數 54.3）×70% ＋ 淨值比法 3,793.6（每股淨值 × 一年淨值比中位數 13.02）×30%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 33.0 分：加權指數 38,195；MA20 41,517、MA60 45,367；20 日 -18.8%",
+        "風險面 40.9 分（越高越安全）：近一年最大回撤 -36.61%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 3505,
+    "entryLow": 3335,
+    "entryHigh": 3645,
+    "stop": 3085,
+    "tp1": 4765,
+    "target": 3375
+  },
+  "indicators": "共 113 項指標：官方資料重算 61 項、AI 依公開資訊評估 37 項（圖卡標 ◇）、資料未取得 15 項（不當 0 分）。資料完整度 90%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261125/_publish/2454_FB_1200x630_20261125.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261125/_publish/2454_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261125.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261125/_publish/2454_IG_2_D01-D04_1080x1350_20261125.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261125/_publish/2454_IG_3_D05-D08_1080x1350_20261125.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261125/_publish/2454_IG_4_D09-D12_1080x1350_20261125.jpg"
+    }
+  ],
+  "summary": "聯發科（2454）12 面向健檢：綜合 51.9 分、橘燈・偏弱，模型判讀「暫避」；品質 65.3／時機 40.8／安全 39.3；最強 公司治理面 81.1 分、最弱 估值面 27.0 分；資料基準 11/25（週三）收盤，非投資建議。",
+  "hashtags": "#聯發科 #2454 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+}

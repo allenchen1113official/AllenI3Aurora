@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-27",
+  "dateLabel": "2026.11.27",
+  "basis": "11/27（週五）",
+  "code": "2881",
+  "name": "富邦金",
+  "market": "TWSE",
+  "industry": "金融保險業",
+  "score": 61.5,
+  "light": "黃燈",
+  "rating": "中性",
+  "tone": "yellow",
+  "quality": 62,
+  "timing": 52,
+  "risk": 71,
+  "coverage": 0.854,
+  "action": "觀察",
+  "id": "20261128-2881",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261128-2881",
+  "headline": "富邦金2881健檢61.5分：交易策略與投資適配面最強、資金與市場面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 140,
+  "chgPct": "+1.08%",
+  "strongest": {
+    "name": "交易策略與投資適配面",
+    "score": 85.7
+  },
+  "weakest": {
+    "name": "資金與市場面",
+    "score": 32.2
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 65.4
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 56.7
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 50
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 61
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 59.8
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 53.3
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 32.2
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 80.7
+    },
+    {
+      "code": "D09",
+      "name": "公司治理面",
+      "score": 78.7
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 42.6
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 58.8
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 85.7
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 65.4,
+      "points": [
+        "10月營收 123.51 億元，年增 -83.37%、月增 -36.56%",
+        "單季 EPS 4.27 元（去年同季 -2.22 元）、累計 6.67 元",
+        "年化 ROE 17.49%、ROA 1.47%（金融業不計毛利率）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 56.7,
+      "points": [
+        "近 5 日外資 +7,355 張、投信 -10,950 張、自營商 +2,707 張",
+        "千張大戶 84.7% → 84.7%；融資 5,155 → 5,382 張（20 日 +4.4%）"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 50,
+      "points": [
+        "月線 148.95、季線 151.96；均線糾結；RSI 43.14",
+        "個股 -13.3%／大盤 -13.1%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 53.3,
+      "points": [
+        "本益比 13.08 倍、淨值比 1.72 倍、殖利率 3.04%",
+        "合理價 170.0＝本益比法 239.9（近四季 EPS 19.35 × 一年本益比中位數 12.4）×30% ＋ 淨值比法 140.0（每股淨值 × 一年淨值比中位數 1.72）×70%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 32.2 分：加權指數 39,308；MA20 40,861、MA60 45,136；20 日 -13.1%",
+        "風險面 80.7 分（越高越安全）：近一年最大回撤 -19.44%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 169.5,
+    "entryLow": 137.5,
+    "entryHigh": 140,
+    "stop": 126,
+    "tp1": 168,
+    "target": 172.5
+  },
+  "indicators": "共 117 項指標：官方資料重算 68 項、AI 依公開資訊評估 34 項（圖卡標 ◇）、資料未取得 15 項（不當 0 分）。資料完整度 85%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261128/_publish/2881_FB_1200x630_20261128.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261128/_publish/2881_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261128.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261128/_publish/2881_IG_2_D01-D04_1080x1350_20261128.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261128/_publish/2881_IG_3_D05-D08_1080x1350_20261128.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261128/_publish/2881_IG_4_D09-D12_1080x1350_20261128.jpg"
+    }
+  ],
+  "summary": "富邦金（2881）12 面向健檢：綜合 61.5 分、黃燈・中性，模型判讀「觀察」；最強 交易策略與投資適配面 85.7 分、最弱 資金與市場面 32.2 分；資料基準 11/27（週五）收盤，非投資建議。",
+  "hashtags": "#富邦金 #2881 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+}

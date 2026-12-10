@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { recordFromCaption, missingRecords, appendHistoryText, pkgYmd, parseFbCaption, buildLatest, focusItem, insertFocus, pickCards, lightTone, mdWeek, summaryOf, PAGE_URL } from "./latest-core.mjs";
+import { recordFromCaption, missingRecords, appendHistoryText, pkgYmd, parseFbCaption, buildLatest, focusItem, insertFocus, pickCards, lightTone, mdWeek, summaryOf, PAGE_URL, buildPick, pickId, pickUrl, PICK_ID_RE } from "./latest-core.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -152,6 +152,23 @@ test("update-latest.mjs：實跑（無 content 分支）寫 latest.json 並同�
   const before = readFileSync(join(dir, "data/dailypick/latest.json"), "utf8");
   assert.match(run(), /無變動/);                                                              // 內容相同不重寫
   assert.equal(readFileSync(join(dir, "data/dailypick/latest.json"), "utf8"), before);
+  // 歷期每一檔：data/dailypick/picks/<id>.json（無送審包 → 只有摘要）
+  const pick = JSON.parse(readFileSync(join(dir, "data/dailypick/picks", pickId(HIST[0]) + ".json"), "utf8"));
+  assert.equal(pick.code, HIST[0].code); assert.deepEqual(pick.cards, []);
+});
+
+test("buildPick／pickId：歷期單檔完整成果、id 與站內連結", () => {
+  const r = HIST.find((h) => h.code === "2308");
+  assert.equal(pickId(r), "20261127-2308"); assert.match(pickId(r), PICK_ID_RE);
+  assert.equal(pickUrl("20261127-2308"), PAGE_URL + "?id=20261127-2308");
+  assert.equal(pickId({ date: "2026-11-27", code: "2881", folder: "daily_pick/20261128" }), "20261128-2881");   // 以送審包資料夾為準
+  const p = buildPick(r, { tree: TREE, readText, repo: "o/r" });
+  assert.equal(p.id, "20261127-2308"); assert.equal(p.link, PAGE_URL + "?id=20261127-2308");
+  assert.equal(p.cards.length, 3); assert.equal(p.dims.length, 4); assert.match(p.summary, /非投資建議/);
+  const d = buildLatest({ history: HIST, tree: TREE, readText, repo: "o/r" });
+  assert.deepEqual(d.latest, p);                                   // latest 與單檔同形
+  assert.deepEqual(d.history.map((h) => h.id), d.history.map((h) => pickId(HIST.find((x) => x.code === h.code))));
+  assert.ok(d.history.every((h) => h.link === pickUrl(h.id)));
 });
 
 test("同一基準日多檔（假日加跑／補推）：最新＝產出資料夾最晚的一檔，圖卡依 folder 找送審包", () => {

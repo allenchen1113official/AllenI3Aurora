@@ -187,6 +187,53 @@ export function appendHistoryText(text, records) {
   return body + sep + records.map(line).join(",\n") + "\n]\n";
 }
 
+/* ── 歷期每一檔的獨立頁（2026-12-10，歷期彙整「每日來一股」分頁） ─────────────
+   每檔一個 id＝<送審包資料夾 YYYYMMDD>-<代號>（同一基準日多檔時仍唯一），
+   完整成果寫 data/dailypick/picks/<id>.json（與 latest.json 的 latest 同形），
+   前台 dailypick.html?id=<id> 讀取；歷期彙整卡片連到該頁。 */
+export const pickId = (r) => `${pkgYmd(r)}-${String((r && r.code) || "")}`;
+export const pickUrl = (id) => `${PAGE_URL}?id=${encodeURIComponent(id)}`;
+export const PICK_ID_RE = /^\d{8}-[0-9A-Z]{4,6}$/;
+
+/* 某檔的送審包（圖卡）；送審包必須是同一檔（避免補產出時日期資料夾與分析紀錄對不上）。 */
+export function pickPkg(r, { tree = [], readText = () => "", repo = "allenchen1113official/AllenI3Aurora", ref = "content" } = {}) {
+  const ymd = pkgYmd(r);
+  let manifest = null;
+  try { const t = readText(`${CONTENT_ROOT}/${ymd}/manifest.json`); manifest = t ? JSON.parse(t) : null; } catch { manifest = null; }
+  const cards = pickCards({ ymd, tree, manifest, repo, ref }).filter((c) => decodeURIComponent(c.url).includes(`/${r.code}_`));
+  return { ymd, cards };
+}
+
+/* 分析紀錄的摘要欄位。 */
+export function pickBase(r) {
+  return {
+    date: String(r.date), dateLabel: dotDate(r.date), basis: mdWeek(r.date),
+    code: String(r.code), name: String(r.name || ""), market: String(r.market || ""), industry: String(r.industry || ""),
+    score: num(r.score), light: String(r.light || ""), rating: String(r.rating || ""), tone: lightTone(r.light),
+    quality: num(r.quality), timing: num(r.timing), risk: num(r.risk),
+    coverage: num(r.coverage), action: String(r.action || ""),
+  };
+}
+
+/* 某檔的完整成果（摘要＋送審包 fb.txt 解析的面向分數、分段重點、參考價位＋圖卡）。
+   送審包未到時面向／重點／圖卡留空。 */
+export function buildPick(r, { tree = [], readText = () => "", repo = "allenchen1113official/AllenI3Aurora", ref = "content" } = {}) {
+  const p = pickPkg(r, { tree, readText, repo, ref });
+  let cap = parseFbCaption("");
+  if (p.cards.length) { try { cap = parseFbCaption(readText(`${CONTENT_ROOT}/${p.ymd}/fb.txt`)); } catch { /* 留空 */ } }
+  const id = pickId(r);
+  const l = Object.assign(pickBase(r), {
+    id, link: pickUrl(id),
+    headline: cap.headline, close: cap.close, chgPct: cap.chgPct,
+    strongest: cap.strongest, weakest: cap.weakest,
+    dims: cap.dims, sections: cap.sections, levels: cap.levels, indicators: cap.indicators,
+    cards: p.cards,
+  });
+  l.summary = summaryOf(l);
+  l.hashtags = `#${l.name} #${l.code} #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報`;
+  return l;
+}
+
 /* 組出 data/dailypick/latest.json。
    history：history.json 陣列；tree：content 分支 content/dailypick/ 下的檔案路徑；
    readText(path)：讀 content 分支檔案內容（讀不到回傳空字串）。 */
@@ -199,36 +246,12 @@ export function buildLatest({ history, tree = [], readText = () => "", repo = "a
     .map(({ r }) => r);
   if (!rows.length) return null;
 
-  const pkg = (r) => {
-    const ymd = pkgYmd(r);
-    let manifest = null;
-    try { const t = readText(`${CONTENT_ROOT}/${ymd}/manifest.json`); manifest = t ? JSON.parse(t) : null; } catch { manifest = null; }
-    // 送審包必須是同一檔（避免補產出時日期資料夾與分析紀錄對不上）。
-    const cards = pickCards({ ymd, tree, manifest, repo, ref }).filter((c) => decodeURIComponent(c.url).includes(`/${r.code}_`));
-    return { ymd, cards };
-  };
-  const base = (r) => ({
-    date: String(r.date), dateLabel: dotDate(r.date), basis: mdWeek(r.date),
-    code: String(r.code), name: String(r.name || ""), market: String(r.market || ""), industry: String(r.industry || ""),
-    score: num(r.score), light: String(r.light || ""), rating: String(r.rating || ""), tone: lightTone(r.light),
-    quality: num(r.quality), timing: num(r.timing), risk: num(r.risk),
-    coverage: num(r.coverage), action: String(r.action || ""),
-  });
+  const latest = buildPick(rows[0], { tree, readText, repo, ref });
 
-  const top = rows[0];
-  const p = pkg(top);
-  let cap = parseFbCaption("");
-  if (p.cards.length) { try { cap = parseFbCaption(readText(`${CONTENT_ROOT}/${p.ymd}/fb.txt`)); } catch { /* 留空 */ } }
-  const latest = Object.assign(base(top), {
-    headline: cap.headline, close: cap.close, chgPct: cap.chgPct,
-    strongest: cap.strongest, weakest: cap.weakest,
-    dims: cap.dims, sections: cap.sections, levels: cap.levels, indicators: cap.indicators,
-    cards: p.cards,
+  const hist = rows.map((r) => {
+    const b = pickBase(r); const c = pickPkg(r, { tree, readText, repo, ref }).cards; const id = pickId(r);
+    return Object.assign(b, { id, link: pickUrl(id), cover: (c.find((x) => x.kind === "fb") || c[0] || {}).url || "" });
   });
-  latest.summary = summaryOf(latest);
-  latest.hashtags = `#${latest.name} #${latest.code} #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報`;
-
-  const hist = rows.map((r) => { const b = base(r); const c = pkg(r).cards; return Object.assign(b, { cover: (c.find((x) => x.kind === "fb") || c[0] || {}).url || "" }); });
   return { latest, history: hist, count: hist.length, page: PAGE_URL, updatedAt: now.toISOString() };
 }
 

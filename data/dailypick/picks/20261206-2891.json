@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-04",
+  "dateLabel": "2026.12.04",
+  "basis": "12/4（週五）",
+  "code": "2891",
+  "name": "中信金",
+  "market": "TWSE",
+  "industry": "金融保險",
+  "score": 60.4,
+  "light": "黃燈",
+  "rating": "中性",
+  "tone": "yellow",
+  "quality": 63,
+  "timing": 49.2,
+  "risk": 70.5,
+  "coverage": 0.88,
+  "action": "觀察",
+  "id": "20261206-2891",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261206-2891",
+  "headline": "中信金2891健檢60.4分：交易策略與投資適配面最強、技術面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 63.6,
+  "chgPct": "-2.45%",
+  "strongest": {
+    "name": "交易策略與投資適配面",
+    "score": 88.6
+  },
+  "weakest": {
+    "name": "技術面",
+    "score": 34.6
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 53
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 40.9
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 34.6
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 71.7
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 56.8
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 64.2
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 55.4
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 74.3
+    },
+    {
+      "code": "D09",
+      "name": "公司治理面",
+      "score": 61
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 78.1
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 64.3
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 88.6
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 53,
+      "points": [
+        "10月營收 176.33 億元，年增 -35.41%、月增 -17.34%",
+        "單季 EPS 1.22 元（去年同季 1.61 元）、累計 3.18 元",
+        "年化 ROE 13.53%、ROA 0.86%（金融業不計毛利率）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 40.9,
+      "points": [
+        "近 5 日外資 +32,174 張、投信 -71,685 張、自營商 +102 張",
+        "千張大戶 79.6% → 79.54%；融資 2,517 → 4,427 張（20 日 +75.9%）"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 34.6,
+      "points": [
+        "月線 70.82、季線 70.81；均線糾結；RSI 36.78",
+        "個股 -13.4%／大盤 +3.2%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 64.2,
+      "points": [
+        "本益比 15.44 倍、淨值比 1.76 倍、殖利率 3.93%",
+        "合理價 76.1＝本益比法 77.7（近四季 EPS 5.18 × 一年本益比中位數 15.0）×30% ＋ 淨值比法 75.3（每股淨值 × 一年淨值比中位數 2.08）×70%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 55.4 分：加權指數 40,963；MA20 40,585、MA60 44,724；20 日 +3.2%",
+        "風險面 74.3 分（越高越安全）：近一年最大回撤 -19.19%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 76,
+    "entryLow": 60.3,
+    "entryHigh": 63.6,
+    "stop": 57,
+    "tp1": 76.9,
+    "target": 84.6
+  },
+  "indicators": "共 117 項指標：官方資料重算 66 項、AI 依公開資訊評估 36 項（圖卡標 ◇）、資料未取得 15 項（不當 0 分）。資料完整度 88%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261206/2891_FB_1200x630_20261206.png"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261206/2891_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261206.png"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261206/2891_IG_2_D01-D04_1080x1350_20261206.png"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261206/2891_IG_3_D05-D08_1080x1350_20261206.png"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261206/2891_IG_4_D09-D12_1080x1350_20261206.png"
+    }
+  ],
+  "summary": "中信金（2891）12 面向健檢：綜合 60.4 分、黃燈・中性，模型判讀「觀察」；品質 63.0／時機 49.2／安全 70.5；最強 交易策略與投資適配面 88.6 分、最弱 技術面 34.6 分；資料基準 12/4（週五）收盤，非投資建議。",
+  "hashtags": "#中信金 #2891 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+}

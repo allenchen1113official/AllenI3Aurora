@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-26",
+  "dateLabel": "2026.11.26",
+  "basis": "11/26（週四）",
+  "code": "2317",
+  "name": "鴻海",
+  "market": "TWSE",
+  "industry": "其他電子業",
+  "score": 62.6,
+  "light": "黃燈",
+  "rating": "中性",
+  "tone": "yellow",
+  "quality": 65.4,
+  "timing": 57.9,
+  "risk": 57,
+  "coverage": 0.919,
+  "action": "觀察",
+  "id": "20261126-2317",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261126-2317",
+  "headline": "鴻海2317健檢62.6分：交易策略面最強、資金市場面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 216.5,
+  "chgPct": "+4.84%",
+  "strongest": {
+    "name": "交易策略與投資適配面",
+    "score": 94.4
+  },
+  "weakest": {
+    "name": "資金與市場面",
+    "score": 35.7
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 45.7
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 50.5
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 49.8
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 80.4
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 70.1
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 82.6
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 35.7
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 62.3
+    },
+    {
+      "code": "D09",
+      "name": "公司治理面",
+      "score": 79.2
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 72.9
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 59.7
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 94.4
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 45.7,
+      "points": [
+        "10月營收 13053.2 億元，年增 45.73%、月增 12.66%",
+        "單季 EPS 5.51 元（去年同季 4.15 元）、累計 13.35 元",
+        "單季毛利率 6.02%（上季 6.12%、去年同季 6.35%）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 50.5,
+      "points": [
+        "近 5 日外資 -46,333 張、投信 +3,717 張、自營商 +4,459 張",
+        "千張大戶 66.3% → 66.6%；融資 56,004 → 49,500 張（20 日 -11.6%）"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 49.8,
+      "points": [
+        "月線 229.47、季線 242.78；空頭排列；RSI 42.89",
+        "個股 -12.7%／大盤 -15.6%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 82.6,
+      "points": [
+        "本益比 13.1 倍、淨值比 1.54 倍、殖利率 3.31%",
+        "合理價 271.8＝本益比法 275.1（近四季 EPS 16.58 × 一年本益比中位數 16.6）×70% ＋ 淨值比法 264.3（每股淨值 × 一年淨值比中位數 1.88）×30%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 35.7 分：加權指數 39,152；MA20 41,157、MA60 45,253；20 日 -15.6%",
+        "風險面 62.3 分（越高越安全）：近一年最大回撤 -33.33%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 271.5,
+    "entryLow": 212.5,
+    "entryHigh": 216.5,
+    "stop": 202,
+    "tp1": 245.5,
+    "target": 305.5
+  },
+  "indicators": "共 113 項指標：官方資料重算 65 項、AI 依公開資訊評估 34 項（圖卡標 ◇）、資料未取得 14 項（不當 0 分）。資料完整度 92%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261126/_publish/2317_FB_1200x630_20261126.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261126/_publish/2317_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261126.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261126/_publish/2317_IG_2_D01-D04_1080x1350_20261126.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261126/_publish/2317_IG_3_D05-D08_1080x1350_20261126.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261126/_publish/2317_IG_4_D09-D12_1080x1350_20261126.jpg"
+    }
+  ],
+  "summary": "鴻海（2317）12 面向健檢：綜合 62.6 分、黃燈・中性，模型判讀「觀察」；最強 交易策略與投資適配面 94.4 分、最弱 資金與市場面 35.7 分；資料基準 11/26（週四）收盤，非投資建議。",
+  "hashtags": "#鴻海 #2317 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+}

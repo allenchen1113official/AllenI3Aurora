@@ -147,6 +147,53 @@ window.usePrebriefArchive = function (enabled) {
   return ready;
 };
 
+/* ---------- 歷期極光日報・每日來一股（歷期彙整用，2026-12-10） ----------
+   同源 data/dailypick/latest.json 的 history（focus-update.yml 依分析紀錄 history.json
+   自動更新）。於「歷期彙整」按需載入，併入 window.KIT.issues（依 no 去重），以 kind
+   「每日來一股」呈現；卡片點擊開啟站內 dailypick.html?id=<送審包 YYYYMMDD>-<代號>（it.link）。 */
+function dailyPickIssue(h) {
+  if (!h || !h.id || !h.code) return null;
+  const f1 = (n) => (typeof n === "number" && isFinite(n) ? n.toFixed(1) : "—");
+  return {
+    no: "dailypick-" + h.id, kind: "每日來一股", date: h.dateLabel || "", tone: "intelligence",
+    title: "每日來一股｜" + (h.name || "") + " " + h.code + "　綜合 " + f1(h.score) + " 分",
+    subtitle: [h.industry, (h.light || "") + (h.rating ? "・" + h.rating : ""), h.action ? "模型判讀：" + h.action : ""].filter(Boolean).join(" · "),
+    cover: h.cover || "https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg",
+    light: h.light || "", rating: h.rating || "", score: h.score,
+    link: h.link || ("https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=" + encodeURIComponent(h.id)),
+  };
+}
+window.dailyPickIssue = dailyPickIssue;
+window.__dailyPickArchive = null;
+window.__dailyPickArchivePromise = null;
+window.loadDailyPickArchive = function () {
+  if (window.__dailyPickArchive) return Promise.resolve(window.__dailyPickArchive);
+  if (window.__dailyPickArchivePromise) return window.__dailyPickArchivePromise;
+  window.__dailyPickArchivePromise = fetch("/AllenI3Aurora/data/dailypick/latest.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      const picks = (d && Array.isArray(d.history) ? d.history : []).map(dailyPickIssue).filter(Boolean);
+      const list = (window.KIT.issues = window.KIT.issues || []);
+      const seen = new Set(list.map((i) => String(i.no)));
+      for (const p of picks) { if (!seen.has(String(p.no))) { list.push(p); seen.add(String(p.no)); } }
+      window.__dailyPickArchive = picks;
+      return picks;
+    })
+    .catch(() => (window.__dailyPickArchive = []));
+  return window.__dailyPickArchivePromise;
+};
+window.useDailyPickArchive = function (enabled) {
+  const on = enabled !== false;
+  const [ready, setReady] = React.useState(!!window.__dailyPickArchive);
+  React.useEffect(() => {
+    if (!on) return;
+    let alive = true;
+    window.loadDailyPickArchive().then(() => { if (alive) setReady(true); });
+    return () => { alive = false; };
+  }, [on]);
+  return ready;
+};
+
 /* ---------- 歷期艾倫極光日報（歷期彙整用） ----------
    同源 data/daily-archive.json（今日關注動態的艾倫極光日報每更新一日，前一日即
    移入此彙整）。於「歷期彙整」按需載入，併入 window.KIT.issues（依 no 去重），
