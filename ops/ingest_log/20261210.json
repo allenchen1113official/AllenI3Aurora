@@ -156,8 +156,8 @@
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/G08zQIvYd",
         "error": null
       }
     },
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-10T17:08:02.936Z"
+  "generatedAt": "2026-12-10T17:15:12.990Z"
 }
