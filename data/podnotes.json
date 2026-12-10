@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T19:34:46+00:00",
+ "updatedAt": "2026-12-10T05:27:44+00:00",
  "items": [
   {
    "id": "yutinghao-20261210",
@@ -52,6 +52,60 @@
    "cards": {
     "fb": "assets/podnotes/yutinghao-20261210_FB.png",
     "ig": "assets/podnotes/yutinghao-20261210_IG.png"
+   },
+   "added": "20261210"
+  },
+  {
+   "id": "ailanren-20261210",
+   "code": "ailanren",
+   "show": "AI懶人報",
+   "title": "EP507 – 多開 Agent 反而更差？史丹佛 CS329Z：多 Agent 什麼時候有用、什麼時候變差",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/8b542822-1880-4532-b1ed-1a1d49ead11e",
+   "published": "2026-12-10",
+   "date": "2026.12.10",
+   "duration": "15 分",
+   "category": "AI",
+   "headline": "多開 Agent 為什麼反而更差？史丹佛課堂 5 個重點一次看懂",
+   "language": "zh",
+   "summary": [
+    "多 agent 是好幾個 agent 各自做決定、共同完成一個任務；單一 agent 呼叫多個工具不算。",
+    "適合多開的情況：工作能平行、需要分開的 context、需要專業分工，共同點是工作切得開。",
+    "多開要付五筆帳：協調開銷、交接遺失、錯誤累積、互相衝突、工程複雜度。",
+    "實驗中，財報分析有主管的組法好 80%，步驟相接的規劃任務最多掉 70%。",
+    "實務做法是先把一個 agent 做到最好，再一次加一個，每次比對分數與成本。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "什麼才叫多 agent",
+      "note": "好幾個 agent 各自決定下一步、完成同一個任務，每個都有自己的 context。一個 agent 呼叫多個工具仍是單一 agent。"
+     },
+     {
+      "cue": "什麼時候賺到",
+      "note": "工作可平行（如 Anthropic 的研究功能）、需要分開的 context（如 code review）、需要專業分工。共同點是切得開。"
+     },
+     {
+      "cue": "要付的五筆帳",
+      "note": "協調開銷、交接時資訊遺失、錯誤往後傳、互相衝突、工程複雜度。Anthropic 多 agent 系統的 token 約是一般聊天的 15 倍。"
+     },
+     {
+      "cue": "實驗怎麼變差",
+      "note": "財報分析有主管的組法好 80%；一步接一步的規劃最多掉 70%；CooperBench 兩個 agent 合作成功率平均低三成。"
+     },
+     {
+      "cue": "用一個還是多個",
+      "note": "步驟相接、改同一塊、單一已達標，就用一個；能平行、資訊切得開、各自負責一份，才試多個。"
+     },
+     {
+      "cue": "怎麼開始",
+      "note": "先把一個 agent 做到最好並備好評分，再一次加一個；分數沒變好就拿掉。待辦清單與 worktree 可減少打架。"
+     }
+    ],
+    "summary": "多開 agent 不是免費的，先把一個做到最好，再一次加一個並看分數與成本。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/ailanren-20261210_FB.png",
+    "ig": "assets/podnotes/ailanren-20261210_IG.png"
    },
    "added": "20261210"
   },
@@ -3181,60 +3235,6 @@
    "cards": {
     "fb": "assets/podnotes/yutinghao-20261125_FB.png",
     "ig": "assets/podnotes/yutinghao-20261125_IG.png"
-   },
-   "added": "20261125"
-  },
-  {
-   "id": "ailanren-20261125",
-   "code": "ailanren",
-   "show": "AI懶人報",
-   "title": "EP492 – Claude Code 的 Code Mode：是什麼、什麼時候該開、怎麼用",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/78789eba-1e73-478a-8baf-5b8bdcd4e1ea",
-   "published": "2026-11-25",
-   "date": "2026.11.25",
-   "duration": "5 分",
-   "category": "科技",
-   "headline": "Claude Code 的 Code Mode 值得開嗎？終端機重度用戶的 5 個用法",
-   "language": "zh",
-   "summary": [
-    "Code Mode 讓 Claude 寫一段程式在裡面篩完資料，只把答案帶回 context",
-    "社群實測：開場 context 少約 2 萬 token，大任務讀入的 token 少七成",
-    "但有快取折扣，多數實測帳單只省一到兩成；簡單任務還可能更慢",
-    "目前只能在終端機用，需 v2.1.323 以上；危險指令要寫成 ask／deny 規則",
-    "工具呼叫多、常撞用量上限的人可以試；以小問題為主的人可先等等"
-   ],
-   "cornell": {
-    "rows": [
-     {
-      "cue": "Code Mode 是什麼",
-      "note": "Claude 改寫一段 JavaScript，把工具當函式呼叫，在程式內篩完，只回傳答案。"
-     },
-     {
-      "cue": "REPL 與變數",
-      "note": "程式跑在常駐的 REPL，變數會保留；大 log 讀一次後可連續追問，不用重讀。"
-     },
-     {
-      "cue": "到底省多少",
-      "note": "開場少約 2 萬 token，大任務讀入少七成；但有快取折扣，帳單多半只省一到兩成。"
-     },
-     {
-      "cue": "什麼時候反而慢",
-      "note": "逐一檢查大量連結慢了四倍；簡單問題也常多慢幾秒，因為要先寫好程式。"
-     },
-     {
-      "cue": "限制與安全",
-      "note": "僅限終端機；Auto Mode 只審整段程式，git push、刪檔等寫成 ask／deny 規則。"
-     },
-     {
-      "cue": "怎麼開、怎麼用",
-      "note": "版本 2.1.323 以上，啟動前設環境變數為 1，或寫進 settings.json；任務要講清楚回報內容。"
-     }
-    ],
-    "summary": "Code Mode 適合工具呼叫多的終端機重度使用者，小任務可先等等。"
-   },
-   "cards": {
-    "fb": "assets/podnotes/ailanren-20261125_FB.png",
-    "ig": "assets/podnotes/ailanren-20261125_IG.png"
    },
    "added": "20261125"
   }
