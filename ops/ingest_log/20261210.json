@@ -142,8 +142,68 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261210_20261210",
+      "topic": "pn-caijing-20261210",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-dcf-20261210_20261210",
+      "topic": "pn-dcf-20261210",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261210_20261210",
       "topic": "pn-yutinghao-20261210",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261210_20261210",
+      "topic": "pn-zhaohua-20261210",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -234,6 +294,34 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261210_20261210",
+      "topic": "pn-caijing-20261210",
+      "date": "20261210",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-10T20:39:20+08:00",
+      "title": "股市跌1萬點為何是好事？3個角度看擠泡沫對存股族的啟示",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-dcf-20261210_20261210",
+      "topic": "pn-dcf-20261210",
+      "date": "20261210",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-10T20:52:13+08:00",
+      "title": "台積電守不守得住2000？3種套牢解法與現金7成布局",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261210_20261210",
       "topic": "pn-yutinghao-20261210",
       "date": "20261210",
@@ -241,6 +329,20 @@
       "auto": false,
       "producedAt": "2026-12-10T03:34:46+08:00",
       "title": "輝達連五跌！3 大觀察：出口管制、台灣出口超車日本、通膨壓力",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261210_20261210",
+      "topic": "pn-zhaohua-20261210",
+      "date": "20261210",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-10T20:47:18+08:00",
+      "title": "輝達10Q交了、升息落地：悶盤該看哪3件事？",
       "channels": [
         "fb",
         "ig",
@@ -276,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-10T12:03:20.650Z"
+  "generatedAt": "2026-12-10T12:53:35.593Z"
 }
