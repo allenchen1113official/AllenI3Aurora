@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Buy Me a Coffee">
+  <!-- 品牌咖啡杯 icon：須與 ui_kits/aurora/kit.jsx 的 AuroraCoffeeIcon 同款（scripts/support-link.test.mjs 比對杯身路徑）。PNG 版 bmc-cup.png 供電子報信件使用。 -->
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3DDC97"/><stop offset=".4" stop-color="#2DD4BF"/><stop offset=".72" stop-color="#4F7BF0"/><stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="s" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFC24B"/><stop offset="1" stop-color="#F06C9B"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 13c-2.2-2.4 2.2-4.2 0-7" fill="none" stroke="url(#s)" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
+  <path d="M28.5 11.6c-1.3-1.4-3.3-.2-2.6 1.5.4 1 2.6 2.6 2.6 2.6s2.2-1.6 2.6-2.6c.7-1.7-1.3-2.9-2.6-1.5z" fill="#F06C9B"/>
+  <path d="M36 23.5h2.2a5 5 0 0 1 0 10H35" fill="none" stroke="url(#c)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M9 20h28v11a12 12 0 0 1-12 12h-4A12 12 0 0 1 9 31z" fill="url(#c)"/>
+  <path d="M9 20h28" stroke="#F4F6FB" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="17.5" cy="29" r="1.9" fill="#0B1020"/>
+  <circle cx="28.5" cy="29" r="1.9" fill="#0B1020"/>
+  <circle cx="18.1" cy="28.4" r=".6" fill="#fff"/>
+  <circle cx="29.1" cy="28.4" r=".6" fill="#fff"/>
+  <path d="M20.6 32.2q2.4 2.4 4.8 0" fill="none" stroke="#0B1020" stroke-width="1.7" stroke-linecap="round"/>
+  <ellipse cx="14.2" cy="32.6" rx="2.2" ry="1.3" fill="#F06C9B" opacity=".55"/>
+  <ellipse cx="31.8" cy="32.6" rx="2.2" ry="1.3" fill="#F06C9B" opacity=".55"/>
+  <path d="M12 46h22" stroke="#8B7CF6" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+</svg>
