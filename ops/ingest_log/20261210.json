@@ -309,9 +309,9 @@
       "id": "cs_industryflow_20261210",
       "topic": "industryflow",
       "date": "20261210",
-      "status": "created",
+      "status": "updated",
       "auto": false,
-      "producedAt": "2026-12-10T20:00:50+08:00",
+      "producedAt": "2026-12-11T00:22:55+08:00",
       "title": "極光日報・產業資金動能｜生技醫療業居冠 2026/12/10",
       "channels": [
         "fb",
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-10T15:13:25.152Z"
+  "generatedAt": "2026-12-10T16:25:50.193Z"
 }
