@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-caijing-20261210",
+  "date": "2026-12-10",
+  "title": "股市跌1萬點為何是好事？3個角度看擠泡沫對存股族的啟示",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=caijing-20261210#pn-caijing-20261210",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_caijing-20261210_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_caijing-20261210_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_caijing-20261210_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-10T20:39:20+08:00"
+}
