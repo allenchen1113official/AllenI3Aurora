@@ -1,84 +1,84 @@
 {
   "latest": {
-    "date": "2026-12-09",
-    "dateLabel": "2026.12.09",
-    "basis": "12/9（週三）",
-    "code": "2408",
-    "name": "南亞科",
+    "date": "2026-12-10",
+    "dateLabel": "2026.12.10",
+    "basis": "12/10（週四）",
+    "code": "2382",
+    "name": "廣達",
     "market": "TWSE",
-    "industry": "半導體業",
-    "score": 63.9,
+    "industry": "電腦及週邊設備業",
+    "score": 61.4,
     "light": "黃燈",
     "rating": "中性",
     "tone": "yellow",
-    "quality": 75.2,
-    "timing": 55.6,
-    "risk": 45.8,
-    "coverage": 0.92,
+    "quality": 62.8,
+    "timing": 60.5,
+    "risk": 46.9,
+    "coverage": 0.91,
     "action": "觀察",
-    "id": "20261209-2408",
-    "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261209-2408",
-    "headline": "南亞科2408健檢63.9分：基本面 94 分、技術面僅 43 分｜該等什麼訊號？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
-    "close": 314.5,
-    "chgPct": "-4.26%",
+    "id": "20261210-2382",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261210-2382",
+    "headline": "廣達2382健檢61.4分：交易策略與投資適配面最強、資金與市場面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+    "close": 268,
+    "chgPct": "-0.19%",
     "strongest": {
-      "name": "基本面",
-      "score": 94.5
+      "name": "交易策略與投資適配面",
+      "score": 91.5
     },
     "weakest": {
       "name": "資金與市場面",
-      "score": 30.3
+      "score": 17.1
     },
     "dims": [
       {
         "code": "D01",
         "name": "基本面",
-        "score": 94.5
+        "score": 52.2
       },
       {
         "code": "D02",
         "name": "籌碼面",
-        "score": 50.3
+        "score": 68.8
       },
       {
         "code": "D03",
         "name": "技術面",
-        "score": 42.6
+        "score": 49.5
       },
       {
         "code": "D04",
         "name": "產業面",
-        "score": 75.9
+        "score": 77.3
       },
       {
         "code": "D05",
         "name": "消息面",
-        "score": 62.8
+        "score": 64.2
       },
       {
         "code": "D06",
         "name": "估值面",
-        "score": 90
+        "score": 85.8
       },
       {
         "code": "D07",
         "name": "資金與市場面",
-        "score": 30.3
+        "score": 17.1
       },
       {
         "code": "D08",
         "name": "風險面",
-        "score": 49.7
+        "score": 54.4
       },
       {
         "code": "D09",
         "name": "公司治理面",
-        "score": 90
+        "score": 84
       },
       {
         "code": "D10",
         "name": "成長動能面",
-        "score": 54.1
+        "score": 57
       },
       {
         "code": "D11",
@@ -88,92 +88,113 @@
       {
         "code": "D12",
         "name": "交易策略與投資適配面",
-        "score": 69.2
+        "score": 91.5
       }
     ],
     "sections": [
       {
         "title": "基本面",
-        "score": 94.5,
+        "score": 52.2,
         "points": [
-          "11月營收 473.28 億元，年增 365.43%、月增 1.83%",
-          "單季 EPS 25.4 元（去年同季 0.5 元）、累計 49.28 元",
-          "單季毛利率 85.67%（上季 79.49%、去年同季 18.45%）"
+          "11月營收 3702.44 億元，年增 91.88%、月增 4.81%",
+          "單季 EPS 7.08 元（去年同季 4.26 元）、累計 20.03 元",
+          "單季毛利率 4.75%（上季 5.02%、去年同季 6.85%）"
         ]
       },
       {
         "title": "籌碼面",
-        "score": 50.3,
+        "score": 68.8,
         "points": [
-          "近 5 日外資 -6,791 張、投信 -3,209 張、自營商 -258 張",
-          "千張大戶 77.85% → 77.87%；融資 53,696 → 37,123 張（20 日 -30.9%）"
+          "近 5 日外資 +2,783 張、投信 +38 張、自營商 +592 張",
+          "千張大戶 81.32% → 81.28%；"
         ]
       },
       {
         "title": "技術面",
-        "score": 42.6,
+        "score": 49.5,
         "points": [
-          "月線 328.02、季線 421.21；空頭排列；RSI 41.6",
-          "個股 -20.2%／大盤 -12.7%"
+          "月線 269.15、季線 305.32；空頭排列；RSI 42.75",
+          "個股 -3.8%／大盤 -9.8%"
         ]
       },
       {
         "title": "估值面",
-        "score": 90,
+        "score": 85.8,
         "points": [
-          "本益比 6.2 倍、淨值比 2.64 倍、殖利率 0.43%",
-          "合理價 1,145.0＝本益比法 1,386.5（近四季 EPS 52.86 × 一年本益比中位數 26.2）×70% ＋ 淨值比法 581.3（每股淨值 × 一年淨值比中位數 4.88）×30%"
+          "本益比 10.93 倍、淨值比 3.19 倍、殖利率 5.82%",
+          "合理價 410.1＝本益比法 399.3（近四季 EPS 25.78 × 一年本益比中位數 15.5）×70% ＋ 淨值比法 435.2（每股淨值 × 一年淨值比中位數 5.18）×30%"
         ]
       },
       {
         "title": "市場與風險",
         "score": null,
         "points": [
-          "資金與市場面 30.3 分：加權指數 38,633；MA20 39,978、MA60 44,305；20 日 -12.7%",
-          "風險面 49.7 分（越高越安全）：近一年最大回撤 -51.29%"
+          "資金與市場面 17.1 分：加權指數 38,880；MA20 39,767、MA60 44,171；20 日 -9.8%",
+          "風險面 54.4 分（越高越安全）：近一年最大回撤 -39.57%"
         ]
       }
     ],
     "levels": {
-      "fair": 1140,
-      "entryLow": 284,
-      "entryHigh": 314.5,
-      "stop": 253,
-      "tp1": 437.5,
-      "target": 1140
+      "fair": 410,
+      "entryLow": 253,
+      "entryHigh": 268,
+      "stop": 245.5,
+      "tp1": 313.5,
+      "target": 459.5
     },
-    "indicators": "共 113 項指標：官方資料重算 65 項、AI 依公開資訊評估 33 項（圖卡標 ◇）、資料未取得 15 項（不當 0 分）。資料完整度 92%。",
+    "indicators": "共 113 項指標：官方資料重算 59 項、AI 依公開資訊評估 39 項（圖卡標 ◇）、資料未取得 15 項（不當 0 分）。資料完整度 91%。",
     "cards": [
       {
         "kind": "fb",
         "label": "總覽（FB 版）",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261209/_publish/2408_FB_1200x630_20261209.jpg"
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261210/_publish/2382_FB_1200x630_20261210.jpg"
       },
       {
         "kind": "ig",
         "label": "總覽",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261209/_publish/2408_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261209.jpg"
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261210/_publish/2382_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261210.jpg"
       },
       {
         "kind": "ig",
         "label": "D01～D04 逐項指標",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261209/_publish/2408_IG_2_D01-D04_1080x1350_20261209.jpg"
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261210/_publish/2382_IG_2_D01-D04_1080x1350_20261210.jpg"
       },
       {
         "kind": "ig",
         "label": "D05～D08 逐項指標",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261209/_publish/2408_IG_3_D05-D08_1080x1350_20261209.jpg"
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261210/_publish/2382_IG_3_D05-D08_1080x1350_20261210.jpg"
       },
       {
         "kind": "ig",
         "label": "D09～D12 逐項指標",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261209/_publish/2408_IG_4_D09-D12_1080x1350_20261209.jpg"
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261210/_publish/2382_IG_4_D09-D12_1080x1350_20261210.jpg"
       }
     ],
-    "summary": "南亞科（2408）12 面向健檢：綜合 63.9 分、黃燈・中性，模型判讀「觀察」；品質 75.2／時機 55.6／安全 45.8；最強 基本面 94.5 分、最弱 資金與市場面 30.3 分；資料基準 12/9（週三）收盤，非投資建議。",
-    "hashtags": "#南亞科 #2408 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+    "summary": "廣達（2382）12 面向健檢：綜合 61.4 分、黃燈・中性，模型判讀「觀察」；最強 交易策略與投資適配面 91.5 分、最弱 資金與市場面 17.1 分；資料基準 12/10（週四）收盤，非投資建議。",
+    "hashtags": "#廣達 #2382 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
   },
   "history": [
+    {
+      "date": "2026-12-10",
+      "dateLabel": "2026.12.10",
+      "basis": "12/10（週四）",
+      "code": "2382",
+      "name": "廣達",
+      "market": "TWSE",
+      "industry": "電腦及週邊設備業",
+      "score": 61.4,
+      "light": "黃燈",
+      "rating": "中性",
+      "tone": "yellow",
+      "quality": 62.8,
+      "timing": 60.5,
+      "risk": 46.9,
+      "coverage": 0.91,
+      "action": "觀察",
+      "id": "20261210-2382",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261210-2382",
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261210/_publish/2382_FB_1200x630_20261210.jpg"
+    },
     {
       "date": "2026-12-09",
       "dateLabel": "2026.12.09",
@@ -469,7 +490,7 @@
       "cover": ""
     }
   ],
-  "count": 14,
+  "count": 15,
   "page": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html",
-  "updatedAt": "2026-12-10T07:32:13.070Z"
+  "updatedAt": "2026-12-10T15:22:05.177Z"
 }

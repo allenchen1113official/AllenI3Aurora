@@ -1,9 +1,9 @@
 {
-  "date": "2026.12.09",
-  "dateLabel": "2026.12.09（最新）",
+  "date": "2026.12.10",
+  "dateLabel": "2026.12.10",
   "asOf": "2026.12.10",
-  "desc": "・健鼎亮燈漲停（+9.99%）…",
-  "summary": "・健鼎亮燈漲停（+9.99%），中華資安大漲 7.24%。，・均線多頭排列：中華資安、敬鵬、長榮。，・基本面三項近4季多數達標（營益率、營收、EPS）：健鼎、萊德光電-KY。，・本期 10 檔皆未出現 KD 黃金交叉。，【五項訊號說明】，KD黃金交…",
+  "desc": "台股選股雷達 TOP 10 排行（2…",
+  "summary": "台股選股雷達 TOP 10 排行（2026-12-10 星期四），今日 TOP 10：東洋(4105)、盟立(2464)、正新(2105)、中華資安(7765)、台玻(1802)、敬鵬(2355)、長榮(2603)、世芯-KY(3661)、萊德光電…",
   "hashtags": "#台股 #台股分析 #技術分析 #基本面分析 #投資理財 #KD指標 #均線 #籌碼分析 #選股雷達 #艾倫報報 #AllenI3Aurora",
   "signals": [
     {
@@ -34,96 +34,87 @@
   ],
   "top10": [
     {
-      "code": "2464",
-      "name": "盟立",
-      "changePct": "+1.78%",
+      "code": "4105",
+      "name": "東洋",
+      "changePct": "",
       "up": true,
       "signals": [
-        "eps"
+        "gc",
+        "ma"
       ]
+    },
+    {
+      "code": "2464",
+      "name": "盟立",
+      "changePct": "",
+      "up": true,
+      "signals": []
+    },
+    {
+      "code": "2105",
+      "name": "正新",
+      "changePct": "",
+      "up": true,
+      "signals": []
     },
     {
       "code": "7765",
       "name": "中華資安",
-      "changePct": "+7.24%",
+      "changePct": "",
       "up": true,
       "signals": [
-        "ma",
-        "om"
+        "gc",
+        "ma"
       ]
+    },
+    {
+      "code": "1802",
+      "name": "台玻",
+      "changePct": "+9.86%",
+      "up": true,
+      "signals": []
     },
     {
       "code": "2355",
       "name": "敬鵬",
-      "changePct": "-3.11%",
-      "up": false,
+      "changePct": "+1.22%",
+      "up": true,
       "signals": [
-        "ma",
-        "eps"
+        "ma"
       ]
     },
     {
       "code": "2603",
       "name": "長榮",
-      "changePct": "+1.35%",
+      "changePct": "",
       "up": true,
       "signals": [
-        "ma",
-        "om"
-      ]
-    },
-    {
-      "code": "2105",
-      "name": "正新",
-      "changePct": "-0.85%",
-      "up": false,
-      "signals": []
-    },
-    {
-      "code": "2609",
-      "name": "陽明",
-      "changePct": "-0.17%",
-      "up": false,
-      "signals": []
-    },
-    {
-      "code": "3044",
-      "name": "健鼎",
-      "changePct": "+9.99%",
-      "up": true,
-      "signals": [
-        "om",
-        "rev",
-        "eps"
-      ]
-    },
-    {
-      "code": "6491",
-      "name": "晶碩",
-      "changePct": "-0.39%",
-      "up": false,
-      "signals": [
-        "om"
-      ]
-    },
-    {
-      "code": "7717",
-      "name": "萊德光電-KY",
-      "changePct": "-2.16%",
-      "up": false,
-      "signals": [
-        "om",
-        "rev",
-        "eps"
+        "ma"
       ]
     },
     {
       "code": "3661",
       "name": "世芯-KY",
-      "changePct": "-2.41%",
-      "up": false,
+      "changePct": "",
+      "up": true,
+      "signals": []
+    },
+    {
+      "code": "7717",
+      "name": "萊德光電-KY",
+      "changePct": "+6.76%",
+      "up": true,
       "signals": [
-        "om"
+        "gc"
+      ]
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "changePct": "",
+      "up": true,
+      "signals": [
+        "ma"
       ]
     }
   ],
@@ -131,9 +122,9 @@
     "title": "TOP 10 訊號雷達",
     "subtitle": "技術面轉強名單 · 依綜合訊號強度排序",
     "local": "assets/stockradar/stockradar-ig.png",
-    "drive": "https://drive.google.com/thumbnail?id=1JTB6lygSTUyNm7KKypFpf2WPyXdlX9pL&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1WyTrTJnrc6lpTMGI749IN8JlJ3ZXxFu2&sz=w1600"
   },
-  "source": "https://drive.google.com/file/d/1xcrn6h6h84EE0Nsu5GehERG3HQq5znWk/view?usp=drivesdk",
+  "source": "https://drive.google.com/file/d/1trpo7qQNueN77NyzPHyTfJVGC8hQNpep/view?usp=drivesdk",
   "note": "本報表所有數據皆為技術面與公開財務資訊之客觀整理，僅供研究參考，不構成任何投資建議或買賣邀約。過去表現不代表未來績效，投資人應自行判斷產業前景、公司體質與市場風險，並自負盈虧。資料日期為 2026.08.14（TOP10 排行與技術指標採最近可得交易日 2026.08.13 收盤資料）。",
-  "updatedAt": "2026-12-10T10:52:06.720Z"
+  "updatedAt": "2026-12-10T15:22:16.441Z"
 }
