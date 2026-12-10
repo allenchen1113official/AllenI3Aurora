@@ -67,4 +67,4 @@
 - workflow 把 `history.json` 一併提交，並觸發 `dailypick-queue.yml` 重排（後台已分析／下一檔跟著更新）。執行摘要會有「已依送審包自動補登」警告。
 - `social-publish.yml` 匯入後偵測 `content/dailypick` 有變動即觸發 `focus-update.yml`（與週報／午報共用 `weekly_sync`），圖卡不必等 3 小時。
 - `coverage` 取文案「資料完整度 N%」（整數百分比），比排程原始值少小數位；`copywriter.py` 版型改動時同步調整 `recordFromCaption` 與 `parseFbCaption`。
-- 根因（排程那一輪為何沒推 `history.json`）仍須看 Mac mini 排程的執行紀錄；補登只是讓網站不再卡住。
+- 根因（2026-12-10 查明）：Mac mini 推送代理 `official.allen.dailypick-sync` 的 launchd 直接執行 Google Drive 內的 `dp_sync.sh`，macOS 不讓背景程式讀 `~/Library/CloudStorage`，所以只有手動執行 install.sh 時才推送（12/6 起完全停擺）。StockAdvisor PR #12 改成 launchd 跑本機副本、install.sh 以 launchd 試跑驗證，讀不到 Drive 時提示給 `/bin/bash` 完整磁碟取用權限；代理恢復後 `daily_pick.record` 會以正式紀錄取代補登紀錄。補登仍保留，作為代理故障時的保險。
