@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "topic": "industryflow",
+  "date": "2026-12-10",
+  "title": "極光日報・產業資金動能｜生技醫療業居冠 2026/12/10",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "FB_1200x630_20261210.png",
+        "IG_1_IMS排行_1080x1350_20261210.png",
+        "IG_2_資金熱力圖_1080x1350_20261210.png",
+        "IG_3_輪動象限_1080x1350_20261210.png",
+        "IG_4_法人與主題_1080x1350_20261210.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "IG_1_IMS排行_1080x1350_20261210.png",
+        "IG_2_資金熱力圖_1080x1350_20261210.png",
+        "IG_3_輪動象限_1080x1350_20261210.png",
+        "IG_4_法人與主題_1080x1350_20261210.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "IG_1_IMS排行_1080x1350_20261210.png",
+        "IG_2_資金熱力圖_1080x1350_20261210.png",
+        "IG_3_輪動象限_1080x1350_20261210.png",
+        "IG_4_法人與主題_1080x1350_20261210.png"
+      ]
+    }
+  },
+  "producedBy": "icmm-launchd-2000",
+  "producedAt": "2026-12-10T20:00:50+08:00"
+}
