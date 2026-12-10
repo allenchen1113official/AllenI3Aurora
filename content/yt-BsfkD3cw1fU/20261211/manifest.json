@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-BsfkD3cw1fU",
+  "date": "2026-12-11",
+  "title": "NVIDIA NeDO 如何只改 1 個步驟，讓布料模擬衝上 20fps？",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=BsfkD3cw1fU#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_BsfkD3cw1fU_20261211_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_BsfkD3cw1fU_20261211_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_BsfkD3cw1fU_20261211_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-11T07:50:02+08:00"
+}

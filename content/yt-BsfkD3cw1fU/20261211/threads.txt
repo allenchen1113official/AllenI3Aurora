@@ -1,0 +1,12 @@
+NVIDIA NeDO 如何只改 1 個步驟，讓布料模擬衝上 20fps？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/11
+📺 影片來源：Two Minute Papers〈NVIDIA 的 AI 讓遊戲物理模擬快得驚人〉（YouTube・2026-12-10・7 分 50 秒｜原標題：NVIDIA's AI Just Made Game Physics Insanely Fast）
+
+① NVIDIA 與大連理工大學提出 NeDO，只用少量資料訓練，布料模擬就能超過每秒 20 幀。
+② 做法是保留傳統物理模擬迴圈，只用小型神經網路取代最慢的優化更新步驟。
+③ 沒看過的情境也能處理，包含多層衣物、塑性、撕裂、斷裂與體積彈性體。
+
+💡 一句話總結：NeDO 只替換模擬迴圈中最慢的一步，就以極低訓練成本換來快速又穩定的物理模擬。
+
+原片：https://www.youtube.com/watch?v=BsfkD3cw1fU
+#YouTube重點筆記
