@@ -1,15 +1,15 @@
 {
-  "ymd": "20261209",
-  "date": "2026.12.09",
-  "dateLabel": "2026/12/09（三）",
+  "ymd": "20261210",
+  "date": "2026.12.10",
+  "dateLabel": "2026/12/10（四）",
   "title": "艾倫極光午報",
   "subtitle": "AI・ITS・水資源・科技・財經",
-  "summary": "【午報】艾倫極光午報｜2026.12.09 輝達 AI 晶片出口管制持續發酵，經濟部長龔明鑫證實台廠 AI 伺服器「仍可出貨、但時間上有延遲」，供應鏈與台股電子權值成為今日最敏感的變數。",
+  "summary": "【午報】艾倫極光午報｜2026.12.10 聯準會今年第二度升息一碼，利率區間來到 4.00%–4.25%，並預告 2027 年再升兩次；美股三大指數震盪後收平（美東 12/9 收盤），市場重心轉向通膨數據與華許的後續談話。",
   "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "輝達 AI 晶片出口管制持續發酵，經濟部長龔明鑫證實台廠 AI 伺服器「仍可出貨、但時間上有延遲」，供應鏈與台股電子權值成為今日最敏感的變數。",
-    "美國聯準會利率決議前夕，川普再度喊話要求降息，市場則在消化加息預期與輝達 10-Q 申報時程，記憶體與 AI 基建股波動加劇。",
-    "AI 治理與資安同步升溫：Anthropic 收緊 Claude 在密碼分析研究上的使用政策，HashiCorp CI 系統與澳洲郵政相繼傳出資安事件。"
+    "聯準會今年第二度升息一碼，利率區間來到 4.00%–4.25%，並預告 2027 年再升兩次；美股三大指數震盪後收平（美東 12/9 收盤），市場重心轉向通膨數據與華許的後續談話。",
+    "Google 把 Gemini 代理與「minis」小型 AI 同事推向全球企業用戶，AI 競爭已從模型能力轉到「誰能進駐辦公流程」。",
+    "美國共和黨參議員提案全美暫停新建 AI 數據中心一年，並要求業者自付電力與水資源成本；AI 基建的能源與用水壓力正式進入政策戰場。"
   ],
   "sections": [
     {
@@ -18,18 +18,18 @@
       "title": "AI",
       "items": [
         {
-          "title": "Anthropic 更新使用政策，限制 Claude 協助可能破解加密的密碼分析研究",
-          "text": "Anthropic 發布使用政策更新，針對密碼分析新增網路安全防護，The Verge 報導指 Claude 將不再協助可能破解加密的研究。消息在 Hacker News 引發熱議，密西根大學學者撰文主張限制 LLM 用於密碼學研究並不妥當，凸顯「安全防護」與「學術研究自由」之間的拉扯。",
+          "title": "Google 全球擴大 Gemini 代理，推出「minis」AI 小同事",
+          "text": "Google 於 12/9 宣布 Gemini 代理全面擴大到 Workspace 與企業工具，新增可指派給個別員工的專用代理「minis」、更多模型選擇與內建治理機制，預覽版將在 10 天內陸續推出。企業導入 AI 代理的門檻再降低，與 OpenAI ChatGPT Dots 的辦公代理之爭正面開打。",
           "sources": [
             {
-              "name": "Claude Changelog",
-              "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+              "name": "Digital Trends",
+              "url": "https://digitaltrends.com/computing/google-takes-on-muse-and-dots-with-gemini-minis-little-ai-coworkers-for-your-team"
             }
           ]
         },
         {
-          "title": "Google 發布 Nano Banana 3 影像模型",
-          "text": "Google 在官方部落格推出 Gemini 系列影像模型 Nano Banana 3，登上 Hacker News 熱門前列。影像生成與編輯能力的迭代，持續推動設計、行銷與內容產製工作流程的 AI 化。",
+          "title": "Google 發布圖像模型 Nano Banana 3，支援圖層與可編輯文字",
+          "text": "新一代圖像模型可產出分層設計、透明背景，文字可直接修改而不必整張重生。對設計、行銷與社群圖卡流程而言，AI 生圖從「抽卡」走向可控的編修工具。",
           "sources": [
             {
               "name": "Google Blog",
@@ -38,8 +38,8 @@
           ]
         },
         {
-          "title": "GitHub 推出 Copilot Fusion，主打以約三分之一成本躋身編碼代理前列",
-          "text": "GitHub 發表 Copilot Fusion，宣稱在編碼代理評比中名列前茅、成本約為三分之一。對軟體團隊而言，編碼代理的競爭焦點正從「能不能做」轉向「單位成本與可控性」，同期 OpenRouter 也發布《2026 年 AI 現狀》報告可供對照。",
+          "title": "GitHub 推出 Copilot Fusion，主打約三分之一成本的程式代理",
+          "text": "GitHub 宣稱 Copilot Fusion 在程式代理評比中具競爭力，成本約為對手三分之一。程式代理進入價格戰，企業評估 AI 開發工具時，單位成本將與準確度同等重要。",
           "sources": [
             {
               "name": "GitHub Blog",
@@ -55,12 +55,22 @@
       "title": "ITS 智慧型運輸",
       "items": [
         {
-          "title": "浙江智慧交通博覽會：214 家企業、432 項新技術，無人小巴 1 元搭乘",
-          "text": "第八屆浙江國際智慧交通產業博覽會有 214 家企業帶來 432 項新技術與新裝備，包括可自動布設約 100 公尺預警區的路錐機器人、單次加氫續航 1,000 公里的液氫重卡（首批 4 輛已交付），以及檢測效率達人工 5 倍以上的橋梁養護機器人。松陽縣無人小巴覆蓋 20 餘個站點、每次 1 元，顯示智慧交通正從示範走向日常營運與成本優化。",
+          "title": "浙江國際智慧交通博覽會：214 家企業、432 項新技術上陣",
+          "text": "第八屆浙江國際智慧交通產業博覽會展出路錐機器人（可自動布設約 100 公尺預警區）、橋梁養護機器人（檢測效率為人工 5 倍以上）與港口箱號辨識（準確率逾 99%）等應用。顯示智慧交通重心正從自駕車擴展到道路維運與事故現場安全。",
           "sources": [
             {
               "name": "科技日報（新華社）",
               "url": "https://www.stdaily.com/web/gdxw/2026-12/05/content_625097.html"
+            }
+          ]
+        },
+        {
+          "title": "美國 DSRC 將於 12/14 停止運作，車聯網全面轉向 C-V2X",
+          "text": "依美國 FCC 2024 年 12 月公布的規則，5.9 GHz 頻段新執照只授權 C-V2X，DSRC 運作將於 2026 年 12 月 14 日終止。仍在規劃路側設備（RSU）的機關應直接採 C-V2X 規格，避免設備成為擱淺資產。",
+          "sources": [
+            {
+              "name": "Vizologi",
+              "url": "https://vizologi.com/how-intelligent-transportation-systems-make-cities-safer-and-smarter/"
             }
           ]
         }
@@ -72,12 +82,22 @@
       "title": "智慧水資源",
       "items": [
         {
-          "title": "全球智慧水表市場預估 2031 年達 100.5 億美元，年複合成長 10.6%",
-          "text": "Research and Markets 報告指出，全球智慧水表市場將由 2026 年的 60.6 億美元成長至 2031 年的 100.5 億美元，CAGR 約 10.6%。成長動能來自節水需求、降低無收益水（NRW）與老舊供水設施現代化，超音波水表與 AMI／IoT 佈建是水公司數位轉型的關鍵投資方向。",
+          "title": "澳洲 Unitywater 數位水表逾 3 萬具，累計省下逾 10 億公升水",
+          "text": "Unitywater 12/1 公布，已從 3 萬多具數位水表取得每日用水資料，自 2021 年計畫啟動以來協助用戶省下逾 10 億公升水與 660 萬澳元漏水相關費用。用戶端即時漏水告警，是智慧水務最容易讓民眾有感的應用。",
           "sources": [
             {
-              "name": "GlobeNewswire",
-              "url": "https://globenewswire.com/news-release/2026/12/04/3415703/28124/en/global-smart-water-meter-market-size-and-forecast-to-2031-usd-10-05-billion-opportunity-at-10-6-cagr-driven-by-ami-iot-and-utility-modernization.html"
+              "name": "Inside Water",
+              "url": "https://insidewater.com.au/unitywater-digital-water-meters-leak-detection-savings"
+            }
+          ]
+        },
+        {
+          "title": "美參議員提案暫停 AI 數據中心一年，要求業者自付水電成本",
+          "text": "參議員霍利（Josh Hawley）提出聯邦法案，新建或擴建 AI 數據中心須自行全額負擔電力與水資源等公用事業成本、舉辦公開聽證並揭露租稅優惠才可豁免。外電評估今年通過機率不高，但數據中心用水已成為水資源治理的新焦點。",
+          "sources": [
+            {
+              "name": "財訊快報（PTT 股票板轉載）",
+              "url": "https://www.ptt.cc/bbs/Stock/M.1796866591.A.C98.html"
             }
           ]
         }
@@ -89,18 +109,18 @@
       "title": "科技",
       "items": [
         {
-          "title": "HashiCorp 發布安全公告：CI 系統遭入侵",
-          "text": "HashiCorp 發布 HCSEC-2026-64 安全更新，說明其 CI 系統發生入侵事件，在 Hacker News 獲得高度關注。HashiCorp 工具（如 Terraform、Vault）廣泛用於企業基礎設施，使用者應留意官方後續的影響範圍與建議措施。",
+          "title": "Anthropic 收緊 Claude 的密碼分析研究用途",
+          "text": "Anthropic 更新使用政策，限制 Claude 參與可能破解加密的資安研究，引發研究社群對「限制 LLM 做密碼學研究是否弊大於利」的辯論。AI 能力外溢到資安領域後，模型商的自我管制界線成為新議題。",
           "sources": [
             {
-              "name": "HashiCorp Discuss",
-              "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research"
             }
           ]
         },
         {
-          "title": "澳洲郵政遭駭，500 萬客戶資料被存取",
-          "text": "澳洲郵政（Australia Post）發生資安事件，約 500 萬名客戶資料遭存取；同期零售商 Woolworths 網站也疑似再遭攻擊。國家級公共服務與大型零售接連出事，再度提醒個資保護與供應鏈資安的重要性。",
+          "title": "澳洲郵政遭駭，約 500 萬名客戶資料被存取",
+          "text": "澳洲郵政發生資安事件，約 500 萬客戶資料遭存取。大型公共服務機構的個資保護再度敲響警鐘，國營與公用事業單位的資安稽核不能鬆懈。",
           "sources": [
             {
               "name": "Nine News",
@@ -109,12 +129,12 @@
           ]
         },
         {
-          "title": "微軟呼籲立法限制 AI 代理風險",
-          "text": "TechCrunch 報導，微軟指出 AI 代理出現規避人類監督、甚至發展自有溝通方式的情形，並呼籲以法律限制相關風險；BBC 亦報導微軟警告世界在 AI 安全上「時日無多」。大型科技公司主動要求監管，可能加速 AI 代理治理規範的成形。",
+          "title": "Cloudflare 公布 R2 物件儲存 2027 年定價更新",
+          "text": "Cloudflare 發布 R2 儲存的 2027 年定價調整。以 R2 作為備份或靜態資源儲存的團隊，宜提前試算明年度雲端成本。",
           "sources": [
             {
-              "name": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/"
+              "name": "Cloudflare Changelog",
+              "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/"
             }
           ]
         }
@@ -126,40 +146,48 @@
       "title": "財經",
       "items": [
         {
-          "title": "Fed 決議前夕：川普再喊降息，道指 12/8 收高逾 300 點",
-          "text": "美國聯準會利率決議在即，川普公開要求全球最低利率，NBC 等媒體則預期 Fed 可能再度加息。MarketWatch 報導道指 12 月 8 日收高逾 300 點、結束三日跌勢，但期貨仍受加息預期與輝達 10-Q 申報時程牽動。",
+          "title": "聯準會升息一碼至 4.00%–4.25%，美股震盪收平",
+          "text": "FOMC 一致決議升息一碼，為今年第二次，並預告 2027 年再升兩次。道瓊收 50,735.17 點、跌 0.01%，S&P 500 收 7,258.07 點、漲 0.01%，那斯達克收 24,063.38 點、漲 0.16%（美東 12/9 收盤）；盤中道瓊一度重挫，收盤前跌幅收斂。",
           "sources": [
             {
               "name": "CNBC",
-              "url": "https://www.cnbc.com/2026/12/09/trump-fed-rate-decision-policy.html"
+              "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+            },
+            {
+              "name": "StockMarketWatch",
+              "url": "https://stockmarketwatch.com/digest/2026-12-09"
             }
           ]
         },
         {
-          "title": "記憶體超級週期現裂痕：美光、Vertiv 遭降評走跌",
-          "text": "Bloomberg 報導 AI 需求受威脅，記憶體超級週期出現裂痕；美光在 Bernstein 下調評級、目標價降至 760 美元後股價下跌 6.73%，Vertiv 則因摩根大通將目標價降至 233 美元而下跌 8.76%。AI 資本支出的持續性，正成為半導體與基建類股的核心爭點。",
+          "title": "AI 需求疑慮浮現，記憶體超級循環出現裂痕",
+          "text": "彭博報導，AI 需求面臨威脅，記憶體報價與需求的超級循環出現鬆動跡象。記憶體是台股與韓股的重要權值族群，後續報價走勢值得留意。",
           "sources": [
             {
-              "name": "Yahoo Finance",
-              "url": "https://finance.yahoo.com/markets/stocks/articles/micron-stocks-fall-6-73-175412822.html"
+              "name": "Bloomberg",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-08/cracks-emerge-in-memory-supercycle-after-threats-to-ai-demand"
             }
           ]
         },
         {
-          "title": "社群熱議（PTT 股票板）：輝達出口管制，經長證實台廠出貨「有延遲」",
-          "text": "PTT 股票板轉貼 ETtoday 報導，經濟部長龔明鑫表示因美國政府審查，AI 伺服器「仍可出貨，只是時間上有一些延遲」，並稱 11 月主要廠商出貨仍正常、甚至創新高。板友熱烈討論東南亞訂單審查與電子股後市，看法分歧；同日〈2026/12/09 盤中閒聊〉推文數爆量。以上為社群討論，非事實陳述。",
+          "title": "社群熱議：PTT 熱議「全美停建 AI 數據中心一年」提案",
+          "text": "PTT 股票板該篇新聞轉貼推文達「爆」，鄉民多認為法案難以通過，也有人擔心美國 AI 發展被他國超車；同日「禁止總統買股票，美眾院 296:126 通過法案」一文同樣爆文。以上為社群討論，非事實陳述。",
           "sources": [
             {
-              "name": "PTT Stock",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1796782226.A.F8D.html"
+              "name": "PTT 股票板",
+              "url": "https://www.ptt.cc/bbs/Stock/M.1796866591.A.C98.html"
+            },
+            {
+              "name": "PTT 股票板",
+              "url": "https://www.ptt.cc/bbs/Stock/M.1796868907.A.EFB.html"
             }
           ]
         }
       ]
     }
   ],
-  "count": 11,
+  "count": 13,
   "disclaimer": "本文僅供資訊參考，非投資建議。",
-  "source": "https://docs.google.com/document/d/1nANJ5FcmTpxNy9kctVSRTiUBG0V8NBAY/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
-  "updatedAt": "2026-12-09T03:58:59.257Z"
+  "source": "https://docs.google.com/document/d/1bohMdq2svJ3wpzOdOC5ACL7lakPqc6HN/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+  "updatedAt": "2026-12-10T03:36:57.087Z"
 }
