@@ -20,6 +20,26 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_yt-BsfkD3cw1fU_20261211",
+      "topic": "yt-BsfkD3cw1fU",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -36,7 +56,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_yt-BsfkD3cw1fU_20261211",
+      "topic": "yt-BsfkD3cw1fU",
+      "date": "20261211",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-11T07:50:02+08:00",
+      "title": "NVIDIA NeDO 如何只改 1 個步驟，讓布料模擬衝上 20fps？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-10T23:00:30.018Z"
+  "generatedAt": "2026-12-10T23:55:37.530Z"
 }
