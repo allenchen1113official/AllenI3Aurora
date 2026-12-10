@@ -22,6 +22,26 @@
       }
     },
     {
+      "id": "cs_daily_20261210",
+      "topic": "daily",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261210_20261210",
       "topic": "pn-yutinghao-20261210",
       "queueState": "draft",
@@ -43,6 +63,20 @@
     }
   ],
   "lastIngest": [
+    {
+      "id": "cs_daily_20261210",
+      "topic": "daily",
+      "date": "20261210",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-10T08:08:32+08:00",
+      "title": "今日關注動態｜艾倫極光日報 2026/12/10（週四）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
     {
       "id": "cs_pn-yutinghao-20261210_20261210",
       "topic": "pn-yutinghao-20261210",
@@ -72,5 +106,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-09T23:15:06.319Z"
+  "generatedAt": "2026-12-10T00:12:14.744Z"
 }
