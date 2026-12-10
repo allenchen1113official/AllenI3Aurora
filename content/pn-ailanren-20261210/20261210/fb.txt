@@ -1,0 +1,25 @@
+多開 Agent 為什麼反而更差？史丹佛課堂 5 個重點一次看懂
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜今日關注動態｜常聽 Podcast 重點筆記 2026/12/10（週四）
+
+🎧 節目來源：AI懶人報〈EP507 – 多開 Agent 反而更差？史丹佛 CS329Z：多 Agent 什麼時候有用、什麼時候變差〉（2026-12-10・15 分）
+
+你叫 Claude Code 開三個 subagent，想說會快三倍，結果兩個改到同一個檔案、互相蓋掉，寫測試的那個還以為 API 已經改好了……你中過招嗎？
+
+史丹佛 CS329Z（AI Agent 工程課）第八堂在講「多 Agent 系統」，AI懶人報 EP507 幫你整理成 5 個重點：
+
+1️⃣ 什麼才算多 agent：好幾個 agent 各自做決定、一起完成同一個任務。一個 agent 同時叫好幾個工具，還是單一 agent。
+2️⃣ 賺到的時候：工作可以平行、需要分開的 context（像 code review）、需要專業分工。
+3️⃣ 要付的帳：協調開銷、交接時資訊遺失、錯誤往後傳、互相衝突、工程複雜度。Anthropic 公布多 agent 系統的 token 約是一般聊天的 15 倍。
+4️⃣ 實驗很現實：Google 研究裡，財報分析有主管的組法好了 80%，但一步接一步的規劃任務最多掉 70%；CooperBench 中兩個 agent 合作的成功率平均低三成。
+5️⃣ 判斷方法：步驟相接、改同一塊、一個已達標，就用一個 agent；能平行、資訊切得開、各自負責一份，才試多個。先把一個做到最好，再一次加一個。
+
+你平常用 AI 寫程式，是習慣多開 agent，還是一個一個來？留言分享你的經驗！
+
+💡 一句話總結：多開 agent 不是免費的，先把一個做到最好，再一次加一個並看分數與成本。
+
+📝 康乃爾筆記全文：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261210#pn-ailanren-20261210
+🎧 收聽原節目：https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/8b542822-1880-4532-b1ed-1a1d49ead11e
+
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AIAgent #多Agent #ClaudeCode #Subagent #史丹佛 #CS329Z #AI工具 #DSPy

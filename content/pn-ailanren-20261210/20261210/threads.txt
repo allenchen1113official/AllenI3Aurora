@@ -1,0 +1,8 @@
+多開 Agent 為什麼反而更差？史丹佛課堂 5 個重點一次看懂
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/10
+🎧 節目來源：AI懶人報〈EP507 – 多開 Agent 反而更差？史丹佛 CS3…〉
+
+我以前也覺得 agent 開越多越快，這集聽完才發現完全反過來。史丹佛課堂的重點是：只要工作是一步接一步、或要改同一塊東西，多開 agent 只會互相打架，還多燒好幾倍 token。反而是財報這種能分頭讀再合併的任務，有主管的組法好了 80%。所以不是比誰開得多，而是先問工作切不切得開。你上次多開 agent，是變快還是變亂？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261210#pn-ailanren-20261210
+#Podcast重點筆記
