@@ -44,20 +44,20 @@
     {
       "id": "cs_daily_20261211",
       "topic": "daily",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1c1KrPS37U/",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg0N_0KzFJX/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/GdHj_LIgn",
         "error": null
       }
     },
@@ -423,5 +423,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-11T16:58:07.465Z"
+  "generatedAt": "2026-12-11T17:05:12.006Z"
 }
