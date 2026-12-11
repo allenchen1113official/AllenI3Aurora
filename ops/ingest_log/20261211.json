@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261211",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261211_20261211",
       "topic": "pn-yutinghao-20261211",
       "queueState": "draft",
@@ -98,6 +118,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261211",
+      "topic": "noon",
+      "date": "20261211",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-11T11:34:44+08:00",
+      "title": "13 則午間必讀：道瓊重挫 1,586 點，AI 新雲股為什麼先倒？給投資人與科技人的 5 大領域快讀",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261211_20261211",
       "topic": "pn-yutinghao-20261211",
       "date": "20261211",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-11T02:40:14.963Z"
+  "generatedAt": "2026-12-11T03:37:29.727Z"
 }
