@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T03:38:47.168Z",
+ "updatedAt": "2026-12-11T07:45:46.447Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP507 – 多開 Agent 反而更差？史丹佛 CS329Z：多 Agent 什麼時候有用、什麼時候變差",
-   "date": "2026.12.10",
-   "duration": "15m",
+   "title": "EP508 – Sam Altman 訪談：未來越來越難預測，OpenAI 為什麼要替 AI 設上限",
+   "date": "2026.12.11",
+   "duration": "10m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/8b542822-1880-4532-b1ed-1a1d49ead11e",
-   "summary": "你叫 Claude Code 開三個 subagent，想說快三倍，結果兩個改到同一個檔案互相蓋掉，寫測試的那一個以為 API 已經改好了。多開 agent 不是免費的。\n史丹佛 CS329Z（AI Agent 工程課）第八堂，由史丹佛 NLP 博士生、DSPy 核心貢獻者 Michael Ryan 主講「多 Agent 系統」。這一集整理：\n・什麼才叫多 agent：好幾個 agent 各自做決定、一起完成同一個任務；一個 agent 同時呼叫好幾個工具還是單一 agent",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/635fc70f-106e-43cd-8034-563ce737fef6",
+   "summary": "做出 ChatGPT 的人，自己也說看不清三年後。OpenAI 執行長 Sam Altman 在 a16z 的訪談裡說：2000 年可以很準地預測 2020 年，現在他對 2029 年已經沒有把握。他還說，我們已經站在奇點的前夕，而活在奇點裡最怪的感受，是時間變得很怪：機器用機器的速度在發明，人還是用人的速度在適應。\n這一集整理他在訪談裡講的重點：\n・奇點是什麼：科技進步快到某個程度，之後會發生什麼，沒辦法用過去的經驗去推\n・下一代模型最大的不同：給它大量算力和資料回饋，能自己做出新的發現",
    "status": "published",
    "source": "rss"
   },
