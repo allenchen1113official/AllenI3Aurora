@@ -2,6 +2,26 @@
   "date": "2026-12-11",
   "posts": [
     {
+      "id": "cs_txf-flash_20261211",
+      "topic": "txf-flash",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tsm-prebrief_20261211",
       "topic": "tsm-prebrief",
       "queueState": "draft",
@@ -194,6 +214,20 @@
       ]
     },
     {
+      "id": "cs_txf-flash_20261211",
+      "topic": "txf-flash",
+      "date": "20261211",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-11T16:56:30+08:00",
+      "title": "加權重挫 2,065.73 點、微台散戶多空比升至 +50.51%：給期貨交易人的 3 個籌碼訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-BsfkD3cw1fU_20261211",
       "topic": "yt-BsfkD3cw1fU",
       "date": "20261211",
@@ -208,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-11T05:56:45.503Z"
+  "generatedAt": "2026-12-11T09:02:49.232Z"
 }
