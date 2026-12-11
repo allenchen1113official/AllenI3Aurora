@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261211_20261211",
+      "topic": "pn-ailanren-20261211",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261211_20261211",
       "topic": "pn-yutinghao-20261211",
       "queueState": "draft",
@@ -132,6 +152,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261211_20261211",
+      "topic": "pn-ailanren-20261211",
+      "date": "20261211",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-11T13:55:41+08:00",
+      "title": "連 OpenAI CEO 都看不清 2029：3 個重點看懂他為何要替 AI 設上限",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261211_20261211",
       "topic": "pn-yutinghao-20261211",
       "date": "20261211",
@@ -174,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-11T03:37:29.727Z"
+  "generatedAt": "2026-12-11T05:56:45.503Z"
 }
