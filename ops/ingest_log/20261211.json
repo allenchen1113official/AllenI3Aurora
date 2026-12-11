@@ -4,10 +4,10 @@
     {
       "id": "cs_txf-flash_20261211",
       "topic": "txf-flash",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1AKYzuX3y4/",
         "error": null
       },
       "ig": {
@@ -423,5 +423,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-11T17:33:31.760Z"
+  "generatedAt": "2026-12-11T17:40:40.800Z"
 }
