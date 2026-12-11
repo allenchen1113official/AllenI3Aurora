@@ -1,6 +1,60 @@
 {
- "updatedAt": "2026-12-10T12:52:13+00:00",
+ "updatedAt": "2026-12-11T02:39:12+00:00",
  "items": [
+  {
+   "id": "yutinghao-20261211",
+   "code": "yutinghao",
+   "show": "游庭皓的財經皓角",
+   "title": "2026/12/11(五)輝達跌回原形 老黃救不了股價?AI殺估值 下一步殺獲利?【早晨財經速解讀】",
+   "url": "https://soundcloud.com/l9j0totnyhgh/2026-12-11-ai",
+   "published": "2026-12-11",
+   "date": "2026.12.11",
+   "duration": "38 分",
+   "category": "理財",
+   "headline": "輝達漲幅回吐！3個關鍵看懂 AI 估值回檔為何燒到融資與電力",
+   "language": "zh",
+   "summary": [
+    "美股單日重挫，輝達跌約5.5%，Nscale因融資問題暫停資料中心建設，市場開始擔心缺錢。",
+    "黃仁勳聽證書面資料道歉，坦承部分晶片遭轉運，還提到台灣一家客戶踩到出口管制風險，並改以保留設備所有權的模式供貨。",
+    "講者認為這是融資與供給受限，不是AI需求消失；資本支出預估被下修，但仍在成長。",
+    "韓國出口暴增多半靠記憶體漲價，台灣則靠AI伺服器的實際出貨，兩者含金量不同。",
+    "電力是下一個瓶頸，張忠謀缺電論與經濟部說法的分歧，主要是時間尺度不同。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "美股為何大跌",
+      "note": "四大指數同步重挫，輝達跌約5.5%，Nscale暫停西維吉尼亞資料中心，融資壓力浮現。"
+     },
+     {
+      "cue": "價值股vs成長股",
+      "note": "今年羅素1000價值股漲約23%，成長股跌約7.7%，差距約31.5個百分點，逼近1979年來最大。"
+     },
+     {
+      "cue": "黃仁勳聽證重點",
+      "note": "道歉、承認晶片部分遭轉運，台灣一家客戶踩出口管制線，改保留設備所有權，並提高安全主管層級。"
+     },
+     {
+      "cue": "AI債務風暴",
+      "note": "neocloud借不到錢最先受衝擊；巨頭仍持續發債。講者認為是供給受限，並非需求崩潰。"
+     },
+     {
+      "cue": "台灣vs韓國",
+      "note": "韓國記憶體出口額暴增但出貨量僅小幅成長，主要是漲價；台灣靠AI伺服器出貨，基本面較紮實。"
+     },
+     {
+      "cue": "電力瓶頸",
+      "note": "資料中心用電預估大幅成長，電網建設跟不上；缺電之爭在於現在不缺，還是未來五到十年會缺。"
+     }
+    ],
+    "summary": "AI估值回檔已從題材傳導到融資與電力，講者視為供給受限的洗牌，不是需求消失。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/yutinghao-20261211_FB.png",
+    "ig": "assets/podnotes/yutinghao-20261211_IG.png"
+   },
+   "added": "20261211"
+  },
   {
    "id": "zhaohua-20261210",
    "code": "zhaohua",
@@ -3181,60 +3235,6 @@
    "cards": {
     "fb": "assets/podnotes/caijing-20261126_FB.png",
     "ig": "assets/podnotes/caijing-20261126_IG.png"
-   },
-   "added": "20261126"
-  },
-  {
-   "id": "ailanren-20261126",
-   "code": "ailanren",
-   "show": "AI懶人報",
-   "title": "EP493 – Claude Code 新指令 /ship：寫完一個指令送上線，AI 自己審、自己修，哪些能放心交給它",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/477450bd-ae87-4a31-aa61-8adacba5e9fb",
-   "published": "2026-11-26",
-   "date": "2026.11.26",
-   "duration": "4 分",
-   "category": "科技",
-   "headline": "Claude Code /ship 怎麼用？4步驟、3風險、3道守門規則",
-   "language": "zh",
-   "summary": [
-    "/ship 一個指令就能開 PR、自己審查，並盯著 PR 修到測試通過",
-    "最後的合併由人按；Claude 自己跑時會擋掉合併與批准類指令",
-    "測試失敗、衝突、改名、改錯字這類瑣事，可放心交給它",
-    "三個風險：連新檔案一起 commit、用你的帳號動作、自動合併讓程式沒人看過就上線",
-    "守門靠規則：至少一人批准、新 commit 讓舊批准失效、團隊版設手動觸發與花費上限"
-   ],
-   "cornell": {
-    "rows": [
-     {
-      "cue": "/ship 的四步",
-      "note": "commit 並推上 GitHub 開 PR、用 code review 審查、看守 PR 最長 7 天修到通過，最後通知你合併。"
-     },
-     {
-      "cue": "怎麼開",
-      "note": "Claude Code 更新到最新版、GitHub CLI（gh）先登入，只能在終端機執行；要離開自動做，得切 Auto Mode。"
-     },
-     {
-      "cue": "不會啟動的情況",
-      "note": "Bypass Permissions 模式與原生 Windows 不會啟動看守；看守期間視窗要開著、電腦不能睡、branch 不能切走。"
-     },
-     {
-      "cue": "團隊版 Claude Ship",
-      "note": "Team／Enterprise 專用、只支援 GitHub，由三個雲端 Agent 組成，按 token 另外計費。"
-     },
-     {
-      "cue": "可放心交給它",
-      "note": "測試紅燈、與主線衝突、同事要求的小修改，每次推送都會留言說明改了什麼、怎麼還原。"
-     },
-     {
-      "cue": "三個風險與守門",
-      "note": "風險是整包 commit、用你的帳號動作、自動合併。守門靠 GitHub 規則、手動觸發加花費上限、批准只給判斷。"
-     }
-    ],
-    "summary": "AI 能把送件補件跑完，但最後簽名合併的仍應是人。"
-   },
-   "cards": {
-    "fb": "assets/podnotes/ailanren-20261126_FB.png",
-    "ig": "assets/podnotes/ailanren-20261126_IG.png"
    },
    "added": "20261126"
   }
