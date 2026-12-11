@@ -24,10 +24,10 @@
     {
       "id": "cs_tsm-prebrief_20261211",
       "topic": "tsm-prebrief",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1E3wYsTA9v/",
         "error": null
       },
       "ig": {
@@ -423,5 +423,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-11T16:15:42.626Z"
+  "generatedAt": "2026-12-11T16:51:01.660Z"
 }
