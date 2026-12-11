@@ -82,6 +82,46 @@
       }
     },
     {
+      "id": "cs_heatmap_20261211",
+      "topic": "heatmap",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_industryflow_20261211",
+      "topic": "industryflow",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261211_20261211",
       "topic": "pn-ailanren-20261211",
       "queueState": "draft",
@@ -169,6 +209,34 @@
       ]
     },
     {
+      "id": "cs_heatmap_20261211",
+      "topic": "heatmap",
+      "date": "20261211",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-11T19:56:31+08:00",
+      "title": "今日關注動態｜台股熱力圖．上市／上櫃 2026/12/11（週五）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_industryflow_20261211",
+      "topic": "industryflow",
+      "date": "20261211",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-11T20:01:00+08:00",
+      "title": "極光日報・產業資金動能｜生技醫療業居冠 2026/12/11",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_noon_20261211",
       "topic": "noon",
       "date": "20261211",
@@ -253,5 +321,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-11T10:52:07.550Z"
+  "generatedAt": "2026-12-11T12:04:32.218Z"
 }
