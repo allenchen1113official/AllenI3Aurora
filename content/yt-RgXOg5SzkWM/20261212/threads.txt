@@ -1,0 +1,12 @@
+Anthropic 新人第一課：Jack Clark 點出 3 個「不正常」的關鍵
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/12
+📺 影片來源：Anthropic〈歡迎來到 Anthropic〉（YouTube・2026-12-11・8 分 45 秒｜原標題：Welcome to Anthropic）
+
+① 新員工入職第一課，共同創辦人 Jack Clark 強調 Anthropic 不是一般公司。
+② AI 模型更像是「培養」出來的，公司對其內部運作並未完全理解。
+③ 模型變聰明後，會冒出沒特意訓練的能力，例如 Mythos 的資安能力。
+
+💡 一句話總結：Anthropic 做的是自己也尚未完全理解的技術，所以要誠實說出風險、保持樂觀但心存敬畏。
+
+原片：https://www.youtube.com/watch?v=RgXOg5SzkWM
+#YouTube重點筆記

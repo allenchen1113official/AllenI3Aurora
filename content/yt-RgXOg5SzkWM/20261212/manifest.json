@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-RgXOg5SzkWM",
+  "date": "2026-12-12",
+  "title": "Anthropic 新人第一課：Jack Clark 點出 3 個「不正常」的關鍵",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=RgXOg5SzkWM#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_RgXOg5SzkWM_20261212_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_RgXOg5SzkWM_20261212_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_RgXOg5SzkWM_20261212_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-12T07:51:19+08:00"
+}

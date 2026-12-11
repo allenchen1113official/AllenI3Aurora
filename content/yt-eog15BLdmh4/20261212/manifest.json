@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-eog15BLdmh4",
+  "date": "2026-12-12",
+  "title": "AI 能把百年科學壓進 10 年？3 個重點看 Claude 如何發現新基因家族",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=eog15BLdmh4#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_eog15BLdmh4_20261212_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_eog15BLdmh4_20261212_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_eog15BLdmh4_20261212_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-12T07:50:58+08:00"
+}
