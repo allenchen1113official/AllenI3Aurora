@@ -1,15 +1,15 @@
 {
-  "ymd": "20261210",
-  "date": "2026.12.10",
-  "dateLabel": "2026/12/10（四）",
+  "ymd": "20261211",
+  "date": "2026.12.11",
+  "dateLabel": "2026/12/11（五）",
   "title": "艾倫極光午報",
   "subtitle": "AI・ITS・水資源・科技・財經",
-  "summary": "【午報】艾倫極光午報｜2026.12.10 聯準會今年第二度升息一碼，利率區間來到 4.00%–4.25%，並預告 2027 年再升兩次；美股三大指數震盪後收平（美東 12/9 收盤），市場重心轉向通膨數據與華許的後續談話。",
+  "summary": "【午報】艾倫極光午報｜2026.12.11 美股正規盤重挫：道瓊（美東 12/10 收盤）跌 1,586.58 點（-3.13%），S&P 500 跌 2.91%、那斯達克跌 3.03%。聯準會釋出鷹派訊號，加上 Nscale 因融資問題暫停為 Anthropic 興建的資料中心，…",
   "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "聯準會今年第二度升息一碼，利率區間來到 4.00%–4.25%，並預告 2027 年再升兩次；美股三大指數震盪後收平（美東 12/9 收盤），市場重心轉向通膨數據與華許的後續談話。",
-    "Google 把 Gemini 代理與「minis」小型 AI 同事推向全球企業用戶，AI 競爭已從模型能力轉到「誰能進駐辦公流程」。",
-    "美國共和黨參議員提案全美暫停新建 AI 數據中心一年，並要求業者自付電力與水資源成本；AI 基建的能源與用水壓力正式進入政策戰場。"
+    "美股正規盤重挫：道瓊（美東 12/10 收盤）跌 1,586.58 點（-3.13%），S&P 500 跌 2.91%、那斯達克跌 3.03%。聯準會釋出鷹派訊號，加上 Nscale 因融資問題暫停為 Anthropic 興建的資料中心，AI 與新雲概念股帶頭下殺。",
+    "AI 產業同時面對政治與資本兩頭壓力：Anthropic 執行長 Dario Amodei 獲選《時代》年度人物，DeepSeek 傳擬以 2,500 億美元估值在上海 IPO；另一邊，輝達宣布新防護措施防晶片轉運中國，國會仍不買單。",
+    "基礎設施訊號：美國 5.9 GHz 頻段 DSRC 將於 12/14 停止運作、全面轉向 C-V2X；台水把 AI 從淨水加藥擴展到原水水質預警，智慧水務走向平台化。"
   ],
   "sections": [
     {
@@ -18,32 +18,36 @@
       "title": "AI",
       "items": [
         {
-          "title": "Google 全球擴大 Gemini 代理，推出「minis」AI 小同事",
-          "text": "Google 於 12/9 宣布 Gemini 代理全面擴大到 Workspace 與企業工具，新增可指派給個別員工的專用代理「minis」、更多模型選擇與內建治理機制，預覽版將在 10 天內陸續推出。企業導入 AI 代理的門檻再降低，與 OpenAI ChatGPT Dots 的辦公代理之爭正面開打。",
+          "title": "Dario Amodei 獲選《時代》年度人物，預測市場押錯",
+          "text": "Anthropic 執行長 Amodei 獲選 2026 年《時代》年度人物，CNBC 報導預測市場的押注並未猜中。AI 公司領導人登上年度人物，反映 AI 安全與治理已成為全球公共議題，而非單純的科技新聞。",
           "sources": [
             {
-              "name": "Digital Trends",
-              "url": "https://digitaltrends.com/computing/google-takes-on-muse-and-dots-with-gemini-minis-little-ai-coworkers-for-your-team"
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/10/time-person-year-dario-amodei-prediction-markets.html"
             }
           ]
         },
         {
-          "title": "Google 發布圖像模型 Nano Banana 3，支援圖層與可編輯文字",
-          "text": "新一代圖像模型可產出分層設計、透明背景，文字可直接修改而不必整張重生。對設計、行銷與社群圖卡流程而言，AI 生圖從「抽卡」走向可控的編修工具。",
+          "title": "DeepSeek 傳擬在上海 IPO，尋求 2,500 億美元估值",
+          "text": "Hacker News 熱門文章轉述，DeepSeek 擬於上海掛牌並尋求約 2,500 億美元估值。若成真，將是中國 AI 模型公司首度以如此規模進入資本市場，與美國 AI 股修正形成對照；目前屬媒體報導，尚待公司正式證實。",
           "sources": [
             {
-              "name": "Google Blog",
-              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+              "name": "maccus.fr",
+              "url": "https://maccus.fr/en/deepseek-ipo-250-billion/"
             }
           ]
         },
         {
-          "title": "GitHub 推出 Copilot Fusion，主打約三分之一成本的程式代理",
-          "text": "GitHub 宣稱 Copilot Fusion 在程式代理評比中具競爭力，成本約為對手三分之一。程式代理進入價格戰，企業評估 AI 開發工具時，單位成本將與準確度同等重要。",
+          "title": "輝達宣布新防護措施防晶片轉運中國，議員仍抨擊有漏洞",
+          "text": "黃仁勳宣布新的晶片安全措施，防止 AI 晶片被轉運至中國；但閉門出席國會簡報後，多名議員仍批評防護存在漏洞。彭博另報導美國限制措施出台後，輝達晶片在中國黑市價格上漲。出口管制仍是 AI 晶片供應鏈最大的變數。",
           "sources": [
             {
-              "name": "GitHub Blog",
-              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/economy/2026/12/11/nvidias-huang-announces-new-safeguards-to-prevent-chip-transfers-to-china"
+            },
+            {
+              "name": "Reuters",
+              "url": "https://www.reuters.com/business/us-lawmakers-grill-nvidia-ceo-classified-intelligence-briefing-2026-12-10/"
             }
           ]
         }
@@ -55,22 +59,26 @@
       "title": "ITS 智慧型運輸",
       "items": [
         {
-          "title": "浙江國際智慧交通博覽會：214 家企業、432 項新技術上陣",
-          "text": "第八屆浙江國際智慧交通產業博覽會展出路錐機器人（可自動布設約 100 公尺預警區）、橋梁養護機器人（檢測效率為人工 5 倍以上）與港口箱號辨識（準確率逾 99%）等應用。顯示智慧交通重心正從自駕車擴展到道路維運與事故現場安全。",
+          "title": "美國 DSRC 12/14 正式落幕，車聯網全面轉向 C-V2X",
+          "text": "依 FCC 規定，5.9 GHz 頻段（5895–5925 MHz）的 DSRC 電台須在 2026 年 12 月 14 日前停止運作，之後 ITS 車聯網通訊只能採用 C-V2X。對路側設備（RSU）採購與車廠規格是明確的時間點，各地交通單位的新案應直接指定 C-V2X。",
           "sources": [
             {
-              "name": "科技日報（新華社）",
-              "url": "https://www.stdaily.com/web/gdxw/2026-12/05/content_625097.html"
+              "name": "eCFR 47 CFR Part 90 Subpart M",
+              "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-90/subpart-M"
+            },
+            {
+              "name": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2024/12/13/2024-28980/use-of-the-5850-5925-ghz-band"
             }
           ]
         },
         {
-          "title": "美國 DSRC 將於 12/14 停止運作，車聯網全面轉向 C-V2X",
-          "text": "依美國 FCC 2024 年 12 月公布的規則，5.9 GHz 頻段新執照只授權 C-V2X，DSRC 運作將於 2026 年 12 月 14 日終止。仍在規劃路側設備（RSU）的機關應直接採 C-V2X 規格，避免設備成為擱淺資產。",
+          "title": "浙江智慧交通博覽會：214 家企業、432 項新技術，路錐機器人上路",
+          "text": "第八屆浙江國際智慧交通產業博覽會展出可自行布設約 100 公尺上游過渡區的路錐機器人，以及續航 1,000 公里的液氫重卡。施工與事故現場的人工布設是高風險作業，無人化設備正在形成新的採購市場。",
           "sources": [
             {
-              "name": "Vizologi",
-              "url": "https://vizologi.com/how-intelligent-transportation-systems-make-cities-safer-and-smarter/"
+              "name": "科技日報／新華社",
+              "url": "https://www.stdaily.com/web/gdxw/2026-12/05/content_625097.html"
             }
           ]
         }
@@ -82,22 +90,22 @@
       "title": "智慧水資源",
       "items": [
         {
-          "title": "澳洲 Unitywater 數位水表逾 3 萬具，累計省下逾 10 億公升水",
-          "text": "Unitywater 12/1 公布，已從 3 萬多具數位水表取得每日用水資料，自 2021 年計畫啟動以來協助用戶省下逾 10 億公升水與 660 萬澳元漏水相關費用。用戶端即時漏水告警，是智慧水務最容易讓民眾有感的應用。",
+          "title": "台水導入 AI 推動智慧水務：從生物監測到原水水質預警",
+          "text": "台灣自來水公司資訊處長在 2026 數位政府高峰會分享，台水以台灣蜆、養魚箱搭配 AI 分析，建立 24 小時原水水質異常預警，補足人工巡查的時間空窗；AI 應用也延伸到加藥、漏水與設備維護。這是國內公用事業把 AI 落地到第一線營運的具體案例。",
           "sources": [
             {
-              "name": "Inside Water",
-              "url": "https://insidewater.com.au/unitywater-digital-water-meters-leak-detection-savings"
+              "name": "iThome",
+              "url": "https://www.ithome.com.tw/news/178714"
             }
           ]
         },
         {
-          "title": "美參議員提案暫停 AI 數據中心一年，要求業者自付水電成本",
-          "text": "參議員霍利（Josh Hawley）提出聯邦法案，新建或擴建 AI 數據中心須自行全額負擔電力與水資源等公用事業成本、舉辦公開聽證並揭露租稅優惠才可豁免。外電評估今年通過機率不高，但數據中心用水已成為水資源治理的新焦點。",
+          "title": "肯亞首都奈洛比若降雨不足，2027 年 4 月前恐面臨水源枯竭",
+          "text": "BBC 報導奈洛比水源告急，若雨量不足，最快 2027 年 4 月前供水可能見底。氣候變遷下的水源調度與漏損管理，正是智慧水務投資的核心動機。",
           "sources": [
             {
-              "name": "財訊快報（PTT 股票板轉載）",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1796866591.A.C98.html"
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cvn0d7yn1n02o"
             }
           ]
         }
@@ -109,32 +117,36 @@
       "title": "科技",
       "items": [
         {
-          "title": "Anthropic 收緊 Claude 的密碼分析研究用途",
-          "text": "Anthropic 更新使用政策，限制 Claude 參與可能破解加密的資安研究，引發研究社群對「限制 LLM 做密碼學研究是否弊大於利」的辯論。AI 能力外溢到資安領域後，模型商的自我管制界線成為新議題。",
+          "title": "Windows 嚴重漏洞遭數十個攻擊者大規模利用",
+          "text": "Ars Technica 報導，一個 Windows 嚴重漏洞正被數十個攻擊團體大規模利用。企業與機關的 IT 單位應優先確認修補狀態。",
           "sources": [
             {
-              "name": "The Verge",
-              "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research"
+              "name": "Ars Technica",
+              "url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/"
             }
           ]
         },
         {
-          "title": "澳洲郵政遭駭，約 500 萬名客戶資料被存取",
-          "text": "澳洲郵政發生資安事件，約 500 萬客戶資料遭存取。大型公共服務機構的個資保護再度敲響警鐘，國營與公用事業單位的資安稽核不能鬆懈。",
+          "title": "新加坡樟宜機場遭駭，170 萬名乘客資料被竊",
+          "text": "交通樞紐成為資安攻擊目標，170 萬名乘客資料外洩。機場、捷運等運輸系統的資料保護，已是 ITS 營運不可分割的一環。",
           "sources": [
             {
-              "name": "Nine News",
-              "url": "https://www.nine.com.au/australia-news/australia-post-hack-cyber-security-incident-5-million-customers-20261208-p61kve.html"
+              "name": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cmde1j27l2r8o"
             }
           ]
         },
         {
-          "title": "Cloudflare 公布 R2 物件儲存 2027 年定價更新",
-          "text": "Cloudflare 發布 R2 儲存的 2027 年定價調整。以 R2 作為備份或靜態資源儲存的團隊，宜提前試算明年度雲端成本。",
+          "title": "經濟學人：AI 已削弱支撐數位經濟的密碼學",
+          "text": "經濟學人指出 AI 正在削弱數位經濟賴以運作的密碼學防線；阮一峰本週科技週刊第 423 期也以「密碼學發生了什麼事」為題。資安從「漏洞修補」走向「加密基礎重新評估」。",
           "sources": [
             {
-              "name": "Cloudflare Changelog",
-              "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/"
+              "name": "The Economist",
+              "url": "https://www.economist.com/science-and-technology/2026/12/10/ai-has-weakened-the-cryptography-underpinning-the-digital-economy"
+            },
+            {
+              "name": "阮一峰的網絡日誌",
+              "url": "https://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html"
             }
           ]
         }
@@ -146,40 +158,36 @@
       "title": "財經",
       "items": [
         {
-          "title": "聯準會升息一碼至 4.00%–4.25%，美股震盪收平",
-          "text": "FOMC 一致決議升息一碼，為今年第二次，並預告 2027 年再升兩次。道瓊收 50,735.17 點、跌 0.01%，S&P 500 收 7,258.07 點、漲 0.01%，那斯達克收 24,063.38 點、漲 0.16%（美東 12/9 收盤）；盤中道瓊一度重挫，收盤前跌幅收斂。",
+          "title": "美股三大指數重挫近 3%，道瓊跌 1,586 點",
+          "text": "道瓊收 49,148.59 點、跌 1,586.58 點（-3.13%）；S&P 500 收 7,046.57 點、跌 2.91%；那斯達克收 23,334.34 點、跌 3.03%（皆為美東 12/10 收盤）。個股方面輝達跌 5.51%、AMD 跌 6.94%（美東 12/10 收盤），博通逆勢上漲。主因是聯準會鷹派訊號與 AI 融資疑慮。",
           "sources": [
             {
-              "name": "CNBC",
-              "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
-            },
-            {
-              "name": "StockMarketWatch",
-              "url": "https://stockmarketwatch.com/digest/2026-12-09"
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/markets/article/nvidia-leads-chip-stocks-lower-as-market-digests-ai-financing-concerns-hawkish-fed-signals-211135027.html"
             }
           ]
         },
         {
-          "title": "AI 需求疑慮浮現，記憶體超級循環出現裂痕",
-          "text": "彭博報導，AI 需求面臨威脅，記憶體報價與需求的超級循環出現鬆動跡象。記憶體是台股與韓股的重要權值族群，後續報價走勢值得留意。",
+          "title": "Nscale 暫停 Anthropic 資料中心專案，德州電網再延後 18 個 AI 專案",
+          "text": "英國新雲業者 Nscale 因融資問題暫停為 Anthropic 興建的資料中心，引發 AI 股拋售；同日德州電網在州長要求的審查中推遲 18 個 AI 專案。AI 基建的瓶頸正從晶片轉向資金與電力。",
           "sources": [
+            {
+              "name": "WSJ",
+              "url": "https://www.wsj.com/finance/stocks/nscales-data-center-pause-sparks-ai-selloff-f60cd0c3"
+            },
             {
               "name": "Bloomberg",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-08/cracks-emerge-in-memory-supercycle-after-threats-to-ai-demand"
+              "url": "https://www.bloomberg.com/news/articles/2026-12-10/texas-grid-postpones-18-ai-projects-in-abbott-mandated-audit"
             }
           ]
         },
         {
-          "title": "社群熱議：PTT 熱議「全美停建 AI 數據中心一年」提案",
-          "text": "PTT 股票板該篇新聞轉貼推文達「爆」，鄉民多認為法案難以通過，也有人擔心美國 AI 發展被他國超車；同日「禁止總統買股票，美眾院 296:126 通過法案」一文同樣爆文。以上為社群討論，非事實陳述。",
+          "title": "社群熱議：PTT 股票板開「-5% 黑特區」，〈需要那麼恐慌嗎？〉引討論",
+          "text": "PTT 股票板今日出現〈[閒聊] 2026/12/11 -5% 黑特區〉討論串（推文數 87），另有〈[心得] 需要那麼恐慌嗎？一切只是過程〉與轉貼〈Nscale 考慮出售旗艦數據中心，IPO 計劃延〉等文。以上為社群熱議，反映散戶情緒，不代表實際指數漲跌。",
           "sources": [
             {
               "name": "PTT 股票板",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1796866591.A.C98.html"
-            },
-            {
-              "name": "PTT 股票板",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1796868907.A.EFB.html"
+              "url": "https://www.ptt.cc/bbs/Stock/M.1796954386.A.102.html"
             }
           ]
         }
@@ -188,6 +196,6 @@
   ],
   "count": 13,
   "disclaimer": "本文僅供資訊參考，非投資建議。",
-  "source": "https://docs.google.com/document/d/1bohMdq2svJ3wpzOdOC5ACL7lakPqc6HN/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
-  "updatedAt": "2026-12-10T03:36:57.087Z"
+  "source": "https://docs.google.com/document/d/1NfEPiO6smRtdHeqhiqiuTX99Hrs0v2tu/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+  "updatedAt": "2026-12-11T03:38:16.578Z"
 }
