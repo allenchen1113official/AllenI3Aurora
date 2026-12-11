@@ -142,8 +142,48 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261211_20261211",
+      "topic": "pn-caijing-20261211",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261211_20261211",
       "topic": "pn-yutinghao-20261211",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261211_20261211",
+      "topic": "pn-zhaohua-20261211",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -265,6 +305,20 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261211_20261211",
+      "topic": "pn-caijing-20261211",
+      "date": "20261211",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-11T20:41:25+08:00",
+      "title": "台股一週重挫4149點，該加碼還是出清？3個觀察重點",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261211_20261211",
       "topic": "pn-yutinghao-20261211",
       "date": "20261211",
@@ -272,6 +326,20 @@
       "auto": false,
       "producedAt": "2026-12-11T10:39:12+08:00",
       "title": "輝達漲幅回吐！3個關鍵看懂 AI 估值回檔為何燒到融資與電力",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261211_20261211",
+      "topic": "pn-zhaohua-20261211",
+      "date": "20261211",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-11T20:46:04+08:00",
+      "title": "Nscale停建、輝達只租不售、台積缺工：3個訊號看懂融資疑雲",
       "channels": [
         "fb",
         "ig",
@@ -321,5 +389,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-11T12:04:32.218Z"
+  "generatedAt": "2026-12-11T12:47:56.317Z"
 }
