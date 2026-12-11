@@ -1,6 +1,106 @@
 {
- "updatedAt": "2026-12-04T10:19:36+08:00",
+ "updatedAt": "2026-12-11T23:51:24+00:00",
  "items": [
+  {
+   "id": "eog15BLdmh4",
+   "title": "AI 能幫我們發現什麼？",
+   "author": "Anthropic",
+   "channelUrl": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+   "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
+   "date": "2026-12-11",
+   "duration": "36 分 5 秒",
+   "category": "AI 應用",
+   "headline": "AI 能把百年科學壓進 10 年？3 個重點看 Claude 如何發現新基因家族",
+   "thumbnail": "https://i.ytimg.com/vi/eog15BLdmh4/hqdefault.jpg",
+   "summary": [
+    "盤尼西林的故事顯示：重大突破常來自不起眼的偶然觀察，且要等十年後才被看見。",
+    "Anthropic 認為，頂尖科學家搭配強大 AI，有機會把百年科學進展壓縮到約十年。",
+    "團隊用「教授＋研究生」多代理人系統挖掘 DNA 資料庫，約 21 小時就浮現異常的新基因家族。",
+    "重播實驗上千次，舊模型約 5% 能重現發現，新模型約 95%；功能仍待實驗室驗證。",
+    "研究者認為 Claude 的好奇與驚喜並非表面模仿，但是否真有感受仍無解。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "盤尼西林啟示",
+      "note": "弗萊明偶然發現黴菌殺菌，論文沒人在意，十年後才被別的團隊接手，最終拯救無數生命。"
+     },
+     {
+      "cue": "壓縮的 21 世紀",
+      "note": "Dario 的構想：頂尖科學家加強大 AI，把百年科學進展壓縮到約十年，攻克癌症、阿茲海默症等。"
+     },
+     {
+      "cue": "為何選分子生物學",
+      "note": "DNA 序列資料庫龐大且持續增長，人工挖掘一個基因可能要一個博士學程，AI 可大規模平行處理。"
+     },
+     {
+      "cue": "代理人團隊怎麼運作",
+      "note": "協調者、教授拆解任務，數百上千個研究生代理人寫程式、查文獻，有問題再回報給研究員 Matt。"
+     },
+     {
+      "cue": "驚呼與重現",
+      "note": "Claude 在推理中驚嘆「flank is spectacular」，重播上千次都能重現；人工查證後確認新穎。"
+     }
+    ],
+    "summary": "AI 代理人已能在生物資料中發現新系統，但這只是早期成果，還需實驗驗證與全社群合作。"
+   },
+   "added": "20261212",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/eog15BLdmh4-20261212_FB.png",
+    "ig": "assets/ytnotes/eog15BLdmh4-20261212_IG.png"
+   }
+  },
+  {
+   "id": "RgXOg5SzkWM",
+   "title": "歡迎來到 Anthropic",
+   "author": "Anthropic",
+   "channelUrl": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+   "url": "https://www.youtube.com/watch?v=RgXOg5SzkWM",
+   "date": "2026-12-11",
+   "duration": "8 分 45 秒",
+   "category": "科技",
+   "headline": "Anthropic 新人第一課：Jack Clark 點出 3 個「不正常」的關鍵",
+   "thumbnail": "https://i.ytimg.com/vi/RgXOg5SzkWM/hqdefault.jpg",
+   "summary": [
+    "新員工入職第一課，共同創辦人 Jack Clark 強調 Anthropic 不是一般公司。",
+    "AI 模型更像是「培養」出來的，公司對其內部運作並未完全理解。",
+    "模型變聰明後，會冒出沒特意訓練的能力，例如 Mythos 的資安能力。",
+    "面對風險要誠實說出口，這個做法後來也影響了業界的測試與揭露。",
+    "核心心態是「技術樂觀＋適度恐懼」，歷史看的是結果，不是努力。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "為何「不正常」？",
+      "note": "這項技術前所未有；團隊在打造模型的同時，還在摸索它究竟是什麼，更像培養而非組裝。"
+     },
+     {
+      "cue": "情境感知",
+      "note": "指 AI 知道自己是 AI。Jack 以波音比喻：飛機出廠時不會自稱是飛機，但模型會。"
+     },
+     {
+      "cue": "意外湧現的能力",
+      "note": "Mythos 並非刻意針對資安訓練，只是整體更聰明，結果資安能力也大幅提升。"
+     },
+     {
+      "cue": "誠實面對風險",
+      "note": "2023 年發現模型可能在 2025 年協助製造生物武器，Dario 向參議院說明，其他公司隨後也公布測試。"
+     },
+     {
+      "cue": "樂觀與恐懼",
+      "note": "技術能幫人類解決大問題，但不完全理解就該保持敬畏；要誠實、對組織有道德期待。"
+     }
+    ],
+    "summary": "Anthropic 做的是自己也尚未完全理解的技術，所以要誠實說出風險、保持樂觀但心存敬畏。"
+   },
+   "added": "20261212",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/RgXOg5SzkWM-20261212_FB.png",
+    "ig": "assets/ytnotes/RgXOg5SzkWM-20261212_IG.png"
+   }
+  },
   {
    "id": "BsfkD3cw1fU",
    "title": "NVIDIA 的 AI 讓遊戲物理模擬快得驚人",
