@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_pn-yutinghao-20261211_20261211",
+      "topic": "pn-yutinghao-20261211",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-BsfkD3cw1fU_20261211",
       "topic": "yt-BsfkD3cw1fU",
       "queueState": "draft",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_pn-yutinghao-20261211_20261211",
+      "topic": "pn-yutinghao-20261211",
+      "date": "20261211",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-11T10:39:12+08:00",
+      "title": "輝達漲幅回吐！3個關鍵看懂 AI 估值回檔為何燒到融資與電力",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261211",
       "topic": "tsm-prebrief",
       "date": "20261211",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-11T00:17:07.974Z"
+  "generatedAt": "2026-12-11T02:40:14.963Z"
 }
