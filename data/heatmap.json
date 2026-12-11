@@ -1,6 +1,6 @@
 {
-  "date": "2026.12.10",
-  "dateLabel": "2026.12.10（最新）",
+  "date": "2026.12.11",
+  "dateLabel": "2026.12.11",
   "asOf": "2026.12.11",
   "taiex": {
     "name": "加權指數 TAIEX",
@@ -16,20 +16,20 @@
     "changePct": "-1.27%",
     "up": false
   },
-  "summary": "12/10 加權指數收38,880.12點，漲246.83點（+0.64%），成交5,825億元；開高一度衝上39,600點後漲幅收斂，上漲868家、下跌153家。，聯發科 +5.27% 接棒撐盤，台積電 -0.24%（除息日翻黑），鴻海 -1.1…",
+  "summary": "加權指數收 36,814.39 點，重挫 2,065.73 點（-5.31%），創史上第6大收盤跌點。電子權值與千金股領跌，PCB、載板、散熱重災區；電信、食品等內需類股相對抗跌。，權值股：台積電 -4.74%、聯發科 -8.17%、台達電 -8.…",
   "hashtags": "#台股 #台股熱力圖 #市值熱力圖 #上市 #上櫃 #台積電 #台光電 #群聯 #AI伺服器 #記憶體 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "listed": {
     "title": "上市 · TWSE",
     "subtitle": "市值前 100 大代表股",
     "local": "assets/heatmap/twse-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=17V1ZvUgMJPWnNlOltgTlNsMrKGh84UvG&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=18ccFg1O9TpCEr1S_olMjkhnhVHiDxTMs&sz=w1600"
   },
   "otc": {
     "title": "上櫃 · TPEx",
     "subtitle": "市值前 50 大代表股",
     "local": "assets/heatmap/tpex-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=19AJgaJqs65keaBh-D7YCpE_ty-1OhY2D&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1VhhjQN1A5Xc17mr0wbHw-3aiVqYE_RKY&sz=w1600"
   },
   "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。加權指數為證交所 2026/08/14 收盤資料（45,811.01、-0.46%），櫃買指數收 400.95（-1.27%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20260814）當日產出，資料僅供參考，不構成投資建議。",
-  "updatedAt": "2026-12-11T08:52:00.352Z"
+  "updatedAt": "2026-12-11T10:53:01.923Z"
 }

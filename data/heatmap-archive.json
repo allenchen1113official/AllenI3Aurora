@@ -1,5 +1,18 @@
 [
   {
+    "no": "heatmap-20261210",
+    "kind": "熱力圖",
+    "date": "2026.12.10",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.10",
+    "cover": "https://drive.google.com/thumbnail?id=17V1ZvUgMJPWnNlOltgTlNsMrKGh84UvG&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=17V1ZvUgMJPWnNlOltgTlNsMrKGh84UvG&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=17V1ZvUgMJPWnNlOltgTlNsMrKGh84UvG&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=19AJgaJqs65keaBh-D7YCpE_ty-1OhY2D&sz=w1600",
+    "summary": "12/10 加權指數收38,880.12點，漲246.83點（+0.64%），成交5,825億元；開高一度衝上39,600點後漲幅收斂，上漲868家、下跌153家。，聯發科 +5.27% 接棒撐盤，台積電 -0.24%（除息日翻黑），鴻海 -1.1…",
+    "items": 2
+  },
+  {
     "no": "heatmap-20261209",
     "kind": "熱力圖",
     "date": "2026.12.09",
