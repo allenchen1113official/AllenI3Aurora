@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-12",
+  "posts": [
+    {
+      "id": "cs_yt-RgXOg5SzkWM_20261212",
+      "topic": "yt-RgXOg5SzkWM",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-eog15BLdmh4_20261212",
+      "topic": "yt-eog15BLdmh4",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_yt-eog15BLdmh4_20261212",
+      "topic": "yt-eog15BLdmh4",
+      "date": "20261212",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-12T07:50:58+08:00",
+      "title": "AI 能把百年科學壓進 10 年？3 個重點看 Claude 如何發現新基因家族",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_yt-RgXOg5SzkWM_20261212",
+      "topic": "yt-RgXOg5SzkWM",
+      "date": "20261212",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-12T07:51:19+08:00",
+      "title": "Anthropic 新人第一課：Jack Clark 點出 3 個「不正常」的關鍵",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-11T23:51:58.124Z"
+}
