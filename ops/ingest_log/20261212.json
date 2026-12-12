@@ -36,18 +36,18 @@
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/GCGsNV-7u",
         "error": null
       }
     },
     {
       "id": "cs_tw-whale-weekly_20261212",
       "topic": "tw-whale-weekly",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1D6iWJv2K9/",
         "error": null
       },
       "ig": {
@@ -253,5 +253,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-12T15:25:14.718Z"
+  "generatedAt": "2026-12-12T15:32:24.785Z"
 }
