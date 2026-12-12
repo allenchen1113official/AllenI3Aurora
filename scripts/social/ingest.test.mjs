@@ -158,6 +158,23 @@ test("主題家族 stock-<代號>：個股交易診斷，同日多檔各自一�
   assert.equal(doc.source.manifestPath, "content/stock-6274/20261116/manifest.json");
 });
 
+test("主題家族 fin-<子代碼>：理財專題，草稿待審、不可自動發布", () => {
+  assert.equal(topicInfo("fin-defensive").label, "理財專題 defensive");
+  assert.equal(topicInfo("fin-defensive").family, "fin");
+  assert.equal(topicInfo("fin-Defensive"), null);
+  assert.equal(topicInfo("fin-"), null);
+  assert.equal(topicInfo("fin-../x"), null);
+  const f = { topic: "fin-defensive", ymd: "20261116" };
+  const m = { ...goodManifest(), topic: "fin-defensive", title: "台股防禦股健檢 2026/11/16", autoPublish: false, verified: true };
+  const v = validateManifest(m, f, fileSet());
+  assert.equal(v.ok, true, v.errors.join());
+  assert.equal(isAutoPublish({ ...m, autoPublish: true }), false);
+  const doc = buildPost(m, f, v.channels, { urlOf: (x) => "https://x/" + x, auto: false, nowIso: "2026-11-16T10:00:00Z" });
+  assert.equal(doc.queueState, "draft");
+  assert.equal(doc.hub.category, "理財");
+  assert.match(doc.note, /理財專題 defensive/);
+});
+
 test("manifest.link 帶入 FB 連結，非 https 會被擋下", () => {
   const folder = { topic: "yt-abc123", ymd: "20261124" };
   const files = { has: (n) => ["fb.txt", "ig.txt", "c.png"].includes(n), text: () => "標題 2026/11/24 #AI" };
