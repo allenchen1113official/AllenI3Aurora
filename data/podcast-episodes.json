@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T02:07:38.994Z",
+ "updatedAt": "2026-12-12T07:48:54.784Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP508 – Sam Altman 訪談：未來越來越難預測，OpenAI 為什麼要替 AI 設上限",
-   "date": "2026.12.11",
-   "duration": "10m",
+   "title": "EP509 – AI 越用越累？4,000 位工程師的調查：效率變高，卻從沒這麼累過｜AI Engineer Code Summit 2026 演講重點",
+   "date": "2026.12.12",
+   "duration": "9m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/635fc70f-106e-43cd-8034-563ce737fef6",
-   "summary": "做出 ChatGPT 的人，自己也說看不清三年後。OpenAI 執行長 Sam Altman 在 a16z 的訪談裡說：2000 年可以很準地預測 2020 年，現在他對 2029 年已經沒有把握。他還說，我們已經站在奇點的前夕，而活在奇點裡最怪的感受，是時間變得很怪：機器用機器的速度在發明，人還是用人的速度在適應。\n這一集整理他在訪談裡講的重點：\n・奇點是什麼：科技進步快到某個程度，之後會發生什麼，沒辦法用過去的經驗去推\n・下一代模型最大的不同：給它大量算力和資料回饋，能自己做出新的發現",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/5218e0e8-cb1b-4e2a-b8eb-bcdf2037e403",
+   "summary": "效率變高了，卻從來沒有這麼累過。說好五點收工，五點半還在打「再一次就好」——如果你每天用 Claude Code、Cursor，這種感覺可能很熟悉。\nSyntax 共同主持人、Sentry 執行製作人 Scott Tolinski，在 AI Engineer Code Summit 2026（舊金山）的演講「I'm more productive, but I've never felt so tired.」。他做了一份 5 題的開發者調查，回覆超過 4,000 份、自由填答超過 1,000 則。這一集整理：",
    "status": "published",
    "source": "rss"
   },
@@ -69,12 +69,12 @@
   },
   {
    "show": "股癌 Gooaye",
-   "title": "EP721 | 🌵",
-   "date": "2026.12.09",
-   "duration": "51m",
+   "title": "EP722 | 🦦",
+   "date": "2026.12.12",
+   "duration": "52m",
    "tone": "insight",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/840da0e7-17d5-4437-a7f4-fbd900c181a7",
-   "summary": "爸，我看看就好",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/8787d9d0-f781-4f17-8260-a4db2c62a89f",
+   "summary": "這就是乞點",
    "status": "published",
    "source": "rss"
   },
