@@ -169,6 +169,15 @@
       ]
     },
     {
+      "id": "cs_fin-defensive_20261212",
+      "topic": "fin-defensive",
+      "date": "20261212",
+      "status": "invalid",
+      "errors": [
+        "未知的主題代碼「fin-defensive」"
+      ]
+    },
+    {
       "id": "cs_noon_20261212",
       "topic": "noon",
       "date": "20261212",
@@ -253,5 +262,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-12T15:39:31.330Z"
+  "generatedAt": "2026-12-12T16:00:40.020Z"
 }
