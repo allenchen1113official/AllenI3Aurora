@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261212_20261212",
+      "topic": "pn-ailanren-20261212",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-RgXOg5SzkWM_20261212",
       "topic": "yt-RgXOg5SzkWM",
       "queueState": "draft",
@@ -112,6 +132,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261212_20261212",
+      "topic": "pn-ailanren-20261212",
+      "date": "20261212",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-12T13:55:35+08:00",
+      "title": "為什麼 AI 越用越累？4,000 位開發者調查：52% 收工後還停不下來",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-eog15BLdmh4_20261212",
       "topic": "yt-eog15BLdmh4",
       "date": "20261212",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-12T03:40:25.156Z"
+  "generatedAt": "2026-12-12T06:02:49.109Z"
 }
