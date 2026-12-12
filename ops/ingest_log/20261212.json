@@ -22,6 +22,26 @@
       }
     },
     {
+      "id": "cs_noon_20261212",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-RgXOg5SzkWM_20261212",
       "topic": "yt-RgXOg5SzkWM",
       "queueState": "draft",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261212",
+      "topic": "noon",
+      "date": "20261212",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-12T11:34:42+08:00",
+      "title": "13 則午間必讀：Fed 升息後美股為什麼週五反彈？給科技人的 AI×交通×水務×財經速覽",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-eog15BLdmh4_20261212",
       "topic": "yt-eog15BLdmh4",
       "date": "20261212",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-12T00:13:13.802Z"
+  "generatedAt": "2026-12-12T03:40:25.156Z"
 }
