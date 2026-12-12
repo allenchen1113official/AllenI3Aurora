@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-13",
+  "posts": [
+    {
+      "id": "cs_weekly_20261213",
+      "topic": "weekly",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_weekly_20261213",
+      "topic": "weekly",
+      "date": "20261213",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-13T07:53:48+08:00",
+      "title": "艾倫極光週報 第 3 週｜BVLOS 規則卡 150 天、電池新規 1/7 上路：無人機的 3 堂課",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-12T23:55:22.063Z"
+}
