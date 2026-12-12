@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_pn-gooaye-20261212_20261212",
+      "topic": "pn-gooaye-20261212",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-RgXOg5SzkWM_20261212",
       "topic": "yt-RgXOg5SzkWM",
       "queueState": "draft",
@@ -146,6 +166,20 @@
       ]
     },
     {
+      "id": "cs_pn-gooaye-20261212_20261212",
+      "topic": "pn-gooaye-20261212",
+      "date": "20261212",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-12T15:27:48+08:00",
+      "title": "回檔怎麼扛？股癌 EP722 談 3 件事：心態、Nscale、零組件砍單",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-eog15BLdmh4_20261212",
       "topic": "yt-eog15BLdmh4",
       "date": "20261212",
@@ -174,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-12T06:02:49.109Z"
+  "generatedAt": "2026-12-12T07:35:06.441Z"
 }
