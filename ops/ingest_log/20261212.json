@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_tw-whale-weekly_20261212",
+      "topic": "tw-whale-weekly",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261212_20261212",
       "topic": "pn-ailanren-20261212",
       "queueState": "draft",
@@ -180,6 +200,20 @@
       ]
     },
     {
+      "id": "cs_tw-whale-weekly_20261212",
+      "topic": "tw-whale-weekly",
+      "date": "20261212",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-12T16:53:00+08:00",
+      "title": "3 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-eog15BLdmh4_20261212",
       "topic": "yt-eog15BLdmh4",
       "date": "20261212",
@@ -208,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-12T07:35:06.441Z"
+  "generatedAt": "2026-12-12T08:57:08.133Z"
 }
