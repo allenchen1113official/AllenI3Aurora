@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_fin-defensive_20261212",
+      "topic": "fin-defensive",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261212_20261212",
       "topic": "pn-ailanren-20261212",
       "queueState": "draft",
@@ -172,9 +192,14 @@
       "id": "cs_fin-defensive_20261212",
       "topic": "fin-defensive",
       "date": "20261212",
-      "status": "invalid",
-      "errors": [
-        "未知的主題代碼「fin-defensive」"
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-13T00:00:00+08:00",
+      "title": "台股 10 次重挫，這 3 檔為什麼撐得住？6 檔防禦股實測評分 2026/12/12",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
       ]
     },
     {
@@ -262,5 +287,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-12T16:00:40.020Z"
+  "generatedAt": "2026-12-12T19:32:01.193Z"
 }
