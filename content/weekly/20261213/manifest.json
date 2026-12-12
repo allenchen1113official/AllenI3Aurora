@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "topic": "weekly",
+  "date": "2026-12-13",
+  "title": "艾倫極光週報 第 3 週｜BVLOS 規則卡 150 天、電池新規 1/7 上路：無人機的 3 堂課",
+  "autoPublish": false,
+  "verified": true,
+  "site": {
+    "no": 3,
+    "runDate": "20261213",
+    "date": "2026-12-13",
+    "theme": "UAV",
+    "headline": "BVLOS 規則卡 150 天、電池新規 1/7 上路：無人機的 3 堂課",
+    "range": "12/6（日）–12/11（五）",
+    "weekStart": "2026-12-06",
+    "weekEnd": "2026-12-11",
+    "rangeShort": "12/6–12/11",
+    "news": [
+      {
+        "title": "FAA 錯過 12/7 法定期限，BVLOS 規則卡在白宮審查 150 天",
+        "why": "國會要求的超視距最終規則仍未公布，累積約 3,100 則意見；逾期沒有罰則，業者只能繼續靠豁免與個案核准飛超視距，商業化時程難以排定。",
+        "cause": "報導引述交通部官員說法：延後是刻意的，避免把現在的技術鎖進一套要用幾十年的規則。",
+        "date": "2026-12-09",
+        "sourceName": "DroneXL",
+        "source": "https://dronexl.co/2026/12/07/faa-misses-part-108-deadline-white-house-review-150-days/"
+      },
+      {
+        "title": "美國聯邦新規：無人機電池、馬達等 10 類零組件納入來源限制",
+        "why": "聯邦採購安全委員會暫行規則 2027/1/7 生效，連沒有韌體的電池也納管；聯邦機關與用聯邦經費的警消單位，採購前都得先查零組件來源。",
+        "cause": "官方指出國內電池與馬達產能有限、過度依賴外國供應商，屬經濟與供應鏈安全風險。",
+        "date": "2026-12-10",
+        "sourceName": "DRONELIFE",
+        "source": "https://dronelife.com/2026/12/08/federal-drone-battery-restrictions/"
+      },
+      {
+        "title": "Wing × DoorDash 宣布 2027 年無人機外送擴展到 7 個美國城市",
+        "why": "新增休士頓、底特律、費城、鳳凰城等 7 城；超視距新法還沒定案，業者已把無人機外送從試點推向多城營運，送小物件最快以分鐘計。",
+        "cause": "兩家公司表示，每週無人機配送量在短短幾個月內成長超過一倍。",
+        "date": "2026-12-09",
+        "sourceName": "DroneXL",
+        "source": "https://dronexl.co/2026/12/07/wing-doordash-drone-delivery-seven-cities-detroit-kansas-city-2027/"
+      }
+    ],
+    "insights": [
+      {
+        "title": "規則還沒來，計畫不能停",
+        "think": "BVLOS 規則逾期沒罰則，官方說是刻意放慢；Wing 照樣擴到 7 城。如果是我做決策，不會把專案時程綁在法規公布日，而是先用現有核准跑出營運數據。",
+        "opportunity": "我在交通專案看過太多「等法規」等到預算過期。風險是規則一出就得大改；機會是現在累積的飛行與安全紀錄，正是將來申請與說服主管機關的籌碼。",
+        "advice": "我建議把專案拆成「現行規定能做的」和「等新法才能做的」兩條線。這樣進度不被卡住，規則公布時手上已有實績，可以直接銜接。"
+      },
+      {
+        "title": "一顆電池，也是供應鏈風險",
+        "think": "連沒有韌體的電池都納管，理由不是資安，而是供應太集中。換我決策，會先問自己：如果某個零件明天買不到，這套系統還能撐多久？",
+        "opportunity": "很多團隊只盤點軟體與主機，電池、馬達這類耗材常被當小事。風險是新規生效後採購或維修卡關；機會是及早備好替代來源的團隊，投標時更有競爭力。",
+        "advice": "我建議手上有無人機或 IoT 設備的人，先做一張零組件來源清單。因為規則生效前調整最便宜，預期能避免標案或維修時突然斷料。"
+      }
+    ],
+    "action": {
+      "title": "花 30 分鐘，盤點 1 套設備的 5 個關鍵零件",
+      "goal": "清楚知道一套常用設備的關鍵零件從哪來、斷料時有沒有替代品。",
+      "steps": [
+        "挑 1 套最常用的設備，無人機、路由器或智慧家電都可以",
+        "列出 5 個關鍵零件或耗材，寫下品牌與產地",
+        "逐項標註有沒有替代品，沒有的就圈起來"
+      ],
+      "owner": "你自己（找 1 位同事一起看）",
+      "when": "12/14（一）晚上前",
+      "metric": "完成 1 張 5 列清單，至少標出 1 個沒有替代品的零件",
+      "review": "12/20（日）回頭看：清單完成了嗎？圈起來的零件找到替代了嗎？能不能套用到第二套設備？"
+    },
+    "hashtags": [
+      "#艾倫極光週報",
+      "#UAV",
+      "#無人機",
+      "#BVLOS",
+      "#FAA",
+      "#供應鏈",
+      "#無人機外送",
+      "#智慧交通",
+      "#艾倫報報",
+      "#AllenI3Aurora"
+    ],
+    "cards": [
+      "AuroraWeekly_Cover_2026-12-13.png",
+      "AuroraWeekly_News_2026-12-13.png",
+      "AuroraWeekly_Insight1_2026-12-13.png",
+      "AuroraWeekly_Insight2_2026-12-13.png",
+      "AuroraWeekly_Action_2026-12-13.png"
+    ],
+    "fbCard": "AuroraWeekly_FB_2026-12-13.png"
+  },
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "AuroraWeekly_FB_2026-12-13.png",
+        "AuroraWeekly_News_2026-12-13.png",
+        "AuroraWeekly_Insight1_2026-12-13.png",
+        "AuroraWeekly_Insight2_2026-12-13.png",
+        "AuroraWeekly_Action_2026-12-13.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "AuroraWeekly_Cover_2026-12-13.png",
+        "AuroraWeekly_News_2026-12-13.png",
+        "AuroraWeekly_Insight1_2026-12-13.png",
+        "AuroraWeekly_Insight2_2026-12-13.png",
+        "AuroraWeekly_Action_2026-12-13.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "AuroraWeekly_Cover_2026-12-13.png"
+      ]
+    }
+  },
+  "producedBy": "艾倫極光週報排程",
+  "producedAt": "2026-12-13T07:53:48+08:00"
+}
