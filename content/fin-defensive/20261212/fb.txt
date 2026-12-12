@@ -1,0 +1,139 @@
+台股 10 次重挫，這 3 檔為什麼撐得住？6 檔防禦股實測評分，寫給怕大跌的存股族 🛡️
+
+艾倫報報 2026/12/12｜資料至 12/11（週五）收盤
+
+10/6 到 12/11，加權指數從 49,822 點跌到 36,814 點，回檔 26.1%，其中單日跌 3% 以上的「重挫日」就有 10 天。
+艾倫報報把讀者最常問的 6 檔「防禦股」放進同一把尺，用這 10 天的真實表現來打分數。
+
+📊 評分方式（滿分 100）
+重挫日抗跌 30＋波動與 Beta 20＋殖利率 20＋基本面 20＋評價 10
+
+🥇 大統益（1232）77 分｜適合防禦
+・10 個重挫日平均只跌 0.46%，10/6 起反而漲 15.0%
+・11 月營收 25.87 億元、年增 41.98%；前三季 EPS 8.03 元
+・殖利率 4.09%、本益比 16.84 倍（證交所 12/11）
+・要留意：食用油成本跟著黃豆等原物料走
+
+🥈 中華電（2412）76 分｜適合防禦
+・6 檔裡唯一在重挫日「平均收紅」的：+0.37%，10 天中有 4 天上漲
+・Beta −0.07、年化波動 18.5%，6 檔最穩
+・11 月營收 233.44 億元、年增 8.8%
+・要留意：本益比 30.92 倍、殖利率 3.09%，防守強但價格不便宜
+
+🥉 元大台灣高息低波（00713）71 分｜適合防禦
+・最大回檔 −12.6%，不到加權指數 −27.7% 的一半
+・近 4 次配息 0.78＋0.78＋1.00＋1.25＝3.81 元，以 12/11 收盤 59.10 元計約 6.45%
+・前 5 大成分股：台灣大、統一、第一金、統一超、遠傳（11/24 資料）
+・經理費 0.3%、保管費 0.035%（玩股網，12/7 頁面）
+・要留意：重挫日平均仍跌 1.70%，不是不會跌，是跌得比較少
+
+4️⃣ 鈊象（3293）60 分｜部分防禦
+・10/6 起 +0.6% 守住，但重挫日平均 −2.20%，12/11 單日跌 4.03%
+・11 月營收年增 20.43%，前三季 EPS 35.24 元；殖利率約 4.59%
+・單一產業、個股風險集中，適合當衛星部位
+
+5️⃣ 大國鋼（8415）57 分｜強勢，但不是防禦股
+・10/6 起大漲 44.4%，11 月營收年增 60.37%（公司說明為美國扣件需求暢旺）
+・年化波動 47.3%，跟大盤幾乎一樣大，11/17 單日漲停
+・這是外銷景氣股的強勢，不是防禦性
+
+6️⃣ 凱基台灣 TOP50（009816）18 分｜不適合防禦
+・重挫日平均 −4.51%，幾乎等於加權指數的 −4.65%，Beta 0.98
+・不配息，台積電權重約四成
+・長期定期定額的市值型核心，但大跌時不會幫你擋
+
+✅ 一句話結論
+想在大跌時睡得著：大統益、中華電、00713 這 3 檔較適合；鈊象可小量搭配；大國鋼與 009816 請別當成避險工具。
+
+🌎 如果還是想買美股
+可參考低 Beta 的必需消費、醫療與公用事業：可口可樂 KO（殖利率 2.22%、Beta 0.26）、寶僑 PG（2.52%、0.36）、嬌生 JNJ（1.88%、0.20），或 ETF：XLU 公用事業（費用率 0.08%，SSGA 官網 10/27）、USMV 美股低波動（殖利率 1.41%、費用率 0.15%，12/11 收盤）。
+台灣投資人透過複委託領美股股利，會先被預扣 30% 稅，還要加上美元匯率波動。
+
+📎 資料來源
+・加權指數每日收盤（證交所）：https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261101&response=json
+・中華電每日收盤（證交所）：https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=2412&response=json
+・大統益每日收盤（證交所）：https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261211&stockNo=1232&response=json
+・中華電本益比與殖利率（證交所）：https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20261211&stockNo=2412&response=json
+・大統益本益比與殖利率（證交所）：https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20261211&stockNo=1232&response=json
+・00713 基金資料與配息（證交所 ETFortune）：https://www.twse.com.tw/zh/ETFortune/etfInfo/00713
+・009816 基金資料（證交所 ETFortune）：https://www.twse.com.tw/zh/ETFortune/etfInfo/009816
+・鈊象歷史股價：https://pro.stockalarm.io/quote/3293.TWO/historical-prices
+・大國鋼歷史股價：https://pro.stockalarm.io/quote/8415.TWO/historical-prices
+・中華電 11 月營收（TechNews）：https://finance.technews.tw/2026/12/10/cht-2412-202611-financial-report/
+・大統益 11 月營收（Win 投資）：https://winvest.tw/News/Detail/100179
+・大國鋼 11 月營收（Win 投資）：https://winvest.tw/News/Detail/100053
+・鈊象 11 月營收（Win 投資）：https://winvest.tw/News/Detail/99458
+・00713 費用（玩股網）：https://www.wantgoo.com/stock/etf/00713/profile
+・XLU 費用率（SSGA 官網）：https://www.ssga.com/us/en/intermediary/etfs/state-street-utilities-select-sector-spdr-etf-xlu
+・美股資料（stockanalysis）：https://stockanalysis.com/stocks/ko/ 、https://stockanalysis.com/stocks/pg/ 、https://stockanalysis.com/stocks/jnj/ 、https://stockanalysis.com/etf/XLU 、https://stockanalysis.com/etf/USMV
+
+※ Beta 與波動以 2026/10/1–12/11 共 48 個交易日計算，期間短，只代表這一波行情；上櫃股也以加權指數比較。以上為資料整理與研究分享，非投資建議，過去表現不代表未來報酬，請依自身風險承受度判斷。
+
+— 艾倫報報 ALLEN I³ AURORA
+
+#防禦股 #台股大跌 #存股 #高股息 #中華電 #大統益 #00713 #鈊象 #大國鋼 #009816 #美股 #艾倫報報 #ALLENI3AURORA
+
+---
+
+## Instagram
+
+台股 10 次重挫，這 3 檔為什麼撐得住？6 檔防禦股實測評分，寫給怕大跌的存股族 🛡️
+
+艾倫報報 2026/12/12
+10/6–12/11 加權指數回檔 26.1%，單日跌 3% 以上有 10 天。
+用這 10 天的真實表現，幫 6 檔「防禦股」打分數👇
+
+🥇 大統益 1232｜77 分
+重挫日平均 −0.46%｜10/6 起 +15.0%｜殖利率 4.09%
+🥈 中華電 2412｜76 分
+重挫日平均 +0.37%（唯一收紅）｜Beta −0.07
+🥉 00713 元大高息低波｜71 分
+最大回檔 −12.6%｜近 4 次配息合計 3.81 元
+4️⃣ 鈊象 3293｜60 分｜部分防禦
+5️⃣ 大國鋼 8415｜57 分｜強勢但波動大，不是防禦股
+6️⃣ 009816 凱基 TOP50｜18 分｜跟大盤同步跌
+
+✅ 怕大跌想睡得著：大統益、中華電、00713
+🌎 想買美股可參考：KO、PG、JNJ、XLU、USMV（股利預扣 30% 稅＋匯率風險）
+
+👉 往右滑看「重挫日實測」與「美股防禦名單」
+💬 你的防禦部位放了哪一檔？留言告訴我
+
+資料期間：2026/10/1–12/11（週五）收盤
+📎 資料來源：證交所、證交所 ETFortune、stockalarm、TechNews、Win 投資、stockanalysis（完整連結見個人檔案）
+※ 數據整理與研究分享，非投資建議
+
+— 艾倫報報 ALLEN I³ AURORA
+
+#防禦股 #台股大跌 #存股 #存股族 #高股息 #高股息ETF #中華電 #大統益 #00713 #鈊象 #大國鋼 #009816 #美股投資 #理財 #艾倫報報 #ALLENI3AURORA
+
+---
+
+## Threads
+
+台股 10 次重挫，這 3 檔為什麼撐得住？🛡️
+
+10/6 起加權跌 26.1%，單日跌 3% 以上有 10 天。我把 6 檔防禦股拿來實測：
+
+1️⃣ 大統益 77 分：重挫日平均只跌 0.46%，10/6 起還漲 15%
+2️⃣ 中華電 76 分：重挫日平均 +0.37%，唯一收紅
+3️⃣ 00713 71 分：最大回檔 −12.6%，不到大盤一半
+4️⃣ 鈊象 60 分：守住但單日也會跌 4%
+5️⃣ 大國鋼 57 分：漲 44% 很強，但波動跟大盤一樣大
+6️⃣ 009816 18 分：重挫日平均 −4.51%，幾乎跟大盤同步
+
+結論：想防守看前 3 檔；009816 是長期核心，不是避險。
+
+你現在的防禦部位放哪一檔？💬
+（非投資建議｜艾倫報報 ALLEN I³ AURORA 2026/12/12）
+
+— 第一則回覆 —
+📎 資料來源（2026/10/1–12/11 收盤）
+加權指數：https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261101&response=json
+中華電：https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20261211&stockNo=2412&response=json
+大統益：https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20261211&stockNo=1232&response=json
+00713：https://www.twse.com.tw/zh/ETFortune/etfInfo/00713
+009816：https://www.twse.com.tw/zh/ETFortune/etfInfo/009816
+鈊象：https://pro.stockalarm.io/quote/3293.TWO/historical-prices
+大國鋼：https://pro.stockalarm.io/quote/8415.TWO/historical-prices
+Beta 與波動以 48 個交易日計算，只代表這波行情。

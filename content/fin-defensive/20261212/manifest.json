@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "topic": "fin-defensive",
+ "date": "2026-12-12",
+ "title": "台股 10 次重挫，這 3 檔為什麼撐得住？6 檔防禦股實測評分 2026/12/12",
+ "autoPublish": false,
+ "verified": false,
+ "platforms": {
+  "fb": {
+   "caption": "fb.txt",
+   "images": [
+    "防禦股健檢_FB_1200x630_20261211.png",
+    "防禦股健檢_重挫日實測_1080x1350_20261211.png",
+    "防禦股健檢_美股參考_1080x1350_20261211.png"
+   ]
+  },
+  "ig": {
+   "caption": "ig.txt",
+   "images": [
+    "防禦股健檢_IG_1080x1350_20261211.png",
+    "防禦股健檢_重挫日實測_1080x1350_20261211.png",
+    "防禦股健檢_美股參考_1080x1350_20261211.png"
+   ]
+  },
+  "threads": {
+   "caption": "threads.txt",
+   "images": [
+    "防禦股健檢_Threads_1080x1350_20261211.png",
+    "防禦股健檢_重挫日實測_1080x1350_20261211.png"
+   ]
+  }
+ },
+ "producedBy": "claude-thread-defensive-stocks",
+ "producedAt": "2026-12-13T00:00:00+08:00"
+}
