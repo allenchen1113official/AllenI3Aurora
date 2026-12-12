@@ -1,0 +1,8 @@
+為什麼 AI 越用越累？4,000 位開發者調查：52% 收工後還停不下來
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/12
+🎧 節目來源：AI懶人報〈EP509 – AI 越用越累？4,000 位工程師的調查…〉
+
+最有感的一點：停不下來，不是自制力問題。每次 prompt 的結果都不一定，像開戰利品箱，總覺得下一次就成了。調查裡 52% 的開發者會超時工作，還有 314 人同時跑 5 個以上 agent，每個都在問你問題，一整天都在做決定。Scott Tolinski 的結論是：別硬撐，靠系統，例如少開幾個 agent、休息時間不查進度。你下班後會再 prompt 一次嗎？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261212#pn-ailanren-20261212
+#Podcast重點筆記
