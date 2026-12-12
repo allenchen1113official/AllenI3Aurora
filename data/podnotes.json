@@ -1,6 +1,60 @@
 {
- "updatedAt": "2026-12-11T12:46:04+00:00",
+ "updatedAt": "2026-12-12T05:55:35+00:00",
  "items": [
+  {
+   "id": "ailanren-20261212",
+   "code": "ailanren",
+   "show": "AI懶人報",
+   "title": "EP509 – AI 越用越累？4,000 位工程師的調查：效率變高，卻從沒這麼累過｜AI Engineer Code Summit 2026 演講重點",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/5218e0e8-cb1b-4e2a-b8eb-bcdf2037e403",
+   "published": "2026-12-12",
+   "date": "2026.12.12",
+   "duration": "9 分",
+   "category": "科技",
+   "headline": "為什麼 AI 越用越累？4,000 位開發者調查：52% 收工後還停不下來",
+   "language": "zh",
+   "summary": [
+    "調查回覆逾 4,000 份，52% 的人會超過原定收工時間還在 prompt。",
+    "停不下來像開戰利品箱：不是每次都中，但隨時可能中。",
+    "71% 覺得 AI 做得到，所以得產出更多；314 人同時跑 5 個以上 agent，決策疲勞跟著來。",
+    "63% 覺得寫程式能力退化，但講者認為忘掉的技巧很多本來就不重要。",
+    "走出來靠系統而非自制力：守住習慣、真的出門、少開 agent、休息不查 agent。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "這份調查是什麼",
+      "note": "Scott Tolinski 做 5 題問卷，回覆超過 4,000 份，自由填答超過 1,000 則，主題是 AI coding 對心理健康的影響。"
+     },
+     {
+      "cue": "為什麼停不下來",
+      "note": "52% 會超時 prompt。每次結果不一定，像戰利品箱的可變獎勵，總覺得下一次就成了。"
+     },
+     {
+      "cue": "壓力從哪來",
+      "note": "71% 覺得 AI 讓事情變可能，所以必須產出更多。壓力來自老闆、股東、同事與社群上的曬成果。"
+     },
+     {
+      "cue": "多開 agent 的代價",
+      "note": "314 人通常同時跑 5 個以上 agent。每個都回頭問問題，一整天都在做決定，形成決策疲勞。"
+     },
+     {
+      "cue": "能力在退化？",
+      "note": "63% 覺得退化，只有 120 人說變強。他以神經可塑性解釋，並認為忘掉的技巧多半本來就不重要。"
+     },
+     {
+      "cue": "怎麼走出來",
+      "note": "靠系統：守住好習慣、真的離開螢幕出門、少開幾個 agent、休息時間不掏手機查 agent。"
+     }
+    ],
+    "summary": "AI 讓效率變高也讓人更累，解法是建立系統，不是硬撐自制力。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/ailanren-20261212_FB.png",
+    "ig": "assets/podnotes/ailanren-20261212_IG.png"
+   },
+   "added": "20261212"
+  },
   {
    "id": "zhaohua-20261211",
    "code": "zhaohua",
@@ -3181,60 +3235,6 @@
    "cards": {
     "fb": "assets/podnotes/caijing-20261127_FB.png",
     "ig": "assets/podnotes/caijing-20261127_IG.png"
-   },
-   "added": "20261127"
-  },
-  {
-   "id": "ailanren-20261127",
-   "code": "ailanren",
-   "show": "AI懶人報",
-   "title": "EP494 – 我把自媒體當成軟體開發：一個人帶 AI agent 團隊，搬進最前沿工程師的方法",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/3b96427e-2296-4013-8cc3-c3327316444c",
-   "published": "2026-11-27",
-   "date": "2026.11.27",
-   "duration": "10 分",
-   "category": "科技",
-   "headline": "5個心法：一個人帶AI agent做自媒體，6萬粉絲怎麼守住品質？",
-   "language": "zh",
-   "summary": [
-    "AI 產量爆炸後，真正的難題是品質怎麼守，不是怎麼做得更快。",
-    "把自媒體當軟體開發：主持人當 tech lead，agent 負責寫、審、檢查。",
-    "寫的和審的要分開，檢查分四層，人最後只看成品與證據。",
-    "AI 犯過的錯要寫進 skill 變成檢查，流程才會越跑越好。",
-    "人只守收不回來的單向門，迴圈穩定之後才談自動化。"
-   ],
-   "cornell": {
-    "rows": [
-     {
-      "cue": "核心問題",
-      "note": "AI 一天能做十支影片，只有油門沒有煞車，就會變成狂噴垃圾的大炮。"
-     },
-     {
-      "cue": "Tech Lead 流程",
-      "note": "從 Brief 開始，agent 開發、自動檢查、AI 互審，人決定要不要發布，再看資料回頭改流程。"
-     },
-     {
-      "cue": "寫的與審的分開",
-      "note": "規則清單只交給審稿 agent，寫稿 agent 專心寫，來回修改不需要人介入。"
-     },
-     {
-      "cue": "四層驗證",
-      "note": "程式檢查、看圖檢查、多個 AI reviewer，最後才是人。越便宜穩定的越放前面。"
-     },
-     {
-      "cue": "流程自己變好",
-      "note": "每次糾正 agent 都寫成會重複執行的檢查或 skill，同樣的錯不用說第二次。"
-     },
-     {
-      "cue": "單向門與自動化",
-      "note": "發布收不回來，只有人能核可。迴圈品質穩定後才自動化，並追蹤 24 小時、3 天、7 天成效。"
-     }
-    ],
-    "summary": "把自媒體當軟體開發，用五個工程師 mindset 讓 AI agent 的產量與品質一起提升。"
-   },
-   "cards": {
-    "fb": "assets/podnotes/ailanren-20261127_FB.png",
-    "ig": "assets/podnotes/ailanren-20261127_IG.png"
    },
    "added": "20261127"
   }
