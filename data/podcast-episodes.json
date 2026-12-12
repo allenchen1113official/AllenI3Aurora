@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T07:48:54.784Z",
+ "updatedAt": "2026-12-12T17:25:30.961Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP509 – AI 越用越累？4,000 位工程師的調查：效率變高，卻從沒這麼累過｜AI Engineer Code Summit 2026 演講重點",
+   "title": "EP510 – GPT-6.3 Astra：OpenAI 真的回來了？寫 code、persistent mode、該不該換",
    "date": "2026.12.12",
-   "duration": "9m",
+   "duration": "7m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/5218e0e8-cb1b-4e2a-b8eb-bcdf2037e403",
-   "summary": "效率變高了，卻從來沒有這麼累過。說好五點收工，五點半還在打「再一次就好」——如果你每天用 Claude Code、Cursor，這種感覺可能很熟悉。\nSyntax 共同主持人、Sentry 執行製作人 Scott Tolinski，在 AI Engineer Code Summit 2026（舊金山）的演講「I'm more productive, but I've never felt so tired.」。他做了一份 5 題的開發者調查，回覆超過 4,000 份、自由填答超過 1,000 則。這一集整理：",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/71a93b20-3fbd-4c8c-a7bc-2de38397982b",
+   "summary": "OpenAI 發表 GPT-6.3 Astra。發表影片底下讚數最多的兩個工程師問題：會不會做到一半停下來？額度會不會一下就燒完？這一集照順序回答：寫 code 跟 Fable 5.2 打平、價格一樣，但同一件事用掉的 token 少很多；新的 persistent mode 能自己跑好幾個小時；開之前要注意的地方；聽得懂聲音、看得懂影片；還有怎麼用、誰該換。",
    "status": "published",
    "source": "rss"
   },
