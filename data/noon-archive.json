@@ -1,5 +1,218 @@
 [
   {
+    "ymd": "20261212",
+    "date": "2026.12.12",
+    "dateLabel": "2026/12/12（六）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.12 OpenAI 推出 GPT-6.3 Astra，原生支援音訊與影片，並新增可連續運作超過 24 小時的 Persistent 模式；同一天華爾街日報報導 OpenAI 第四季產品收入落後目標 42%，新模型與獲利壓力同時出現。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "OpenAI 推出 GPT-6.3 Astra，原生支援音訊與影片，並新增可連續運作超過 24 小時的 Persistent 模式；同一天華爾街日報報導 OpenAI 第四季產品收入落後目標 42%，新模型與獲利壓力同時出現。",
+      "聯準會升息一碼至 4.00–4.25%，加上 11 月 CPI 年增 3.7%，美股週四三大指數重挫約 3%（美東 12/10 收盤）；週五晶片股反彈，那斯達克收漲 1.09%、S&P 500 收漲 0.28%（美東 12/11 收盤）。",
+      "自駕安全有了保險業的數據：Swiss Re 分析 Waymo 約 2.207 億英里全自動駕駛里程，財損理賠比人類駕駛少 93.7%，人身理賠少 95.2%。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "OpenAI 發表 GPT-6.3 Astra：原生音視訊＋24 小時持久模式",
+            "text": "GPT-6.3 Astra 已在 ChatGPT、Codex 與 API 上線，API 價格不變（每百萬 token 輸入 8 美元、輸出 40 美元），速度提升 25%。首次原生處理音訊與影片，LVBench 長影片問答準確率 90.6%；新的 Persistent 模式可在 Codex 與 Responses API 自主運作數小時，甚至超過 24 小時。Artificial Analysis 評估其每項任務成本約低 4 倍，綜合得分僅比 Claude Fable 5.2 低 1 分，模型價格戰持續升溫。",
+            "sources": [
+              {
+                "name": "VentureBeat",
+                "url": "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode"
+              },
+              {
+                "name": "Artificial Analysis",
+                "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+              }
+            ]
+          },
+          {
+            "title": "WSJ：OpenAI 第四季產品收入落後目標 42%",
+            "text": "據華爾街日報報導，OpenAI 11 月對主要客戶的銷售額大幅下降，第四季產品收入落後目標 42%。這是在 AI 基礎建設融資疑慮升溫時出現的消息，市場會更仔細檢視 AI 公司的營收能否撐起高額資本支出。另據路透社，OpenAI 已在中國大陸設立首家子公司。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-11/openai-misses-product-revenue-goal-by-42-wsj-says"
+              },
+              {
+                "name": "Reuters",
+                "url": "https://www.reuters.com/world/china/openai-sets-up-first-mainland-china-subsidiary-2026-12-11/"
+              }
+            ]
+          },
+          {
+            "title": "經濟學人：AI 已削弱支撐數位經濟的密碼學",
+            "text": "經濟學人指出 AI 能力提升已衝擊現行密碼學的安全假設；阮一峰《科技愛好者週刊》第 423 期也以「密碼學發生了什麼事」為題，Hacker News 上同時出現密碼學研究人員的聯合聲明。對金融、政府與關鍵基礎設施而言，加密升級的時程可能需要提前。",
+            "sources": [
+              {
+                "name": "The Economist",
+                "url": "https://www.economist.com/science-and-technology/2026/12/10/ai-has-weakened-the-cryptography-underpinning-the-digital-economy"
+              },
+              {
+                "name": "阮一峰的網絡日誌",
+                "url": "https://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "Swiss Re 理賠數據：Waymo 財損理賠少 93.7%、人身理賠少 95.2%",
+            "text": "再保險公司 Swiss Re 於 12/10 發布研究，分析 Waymo 在亞特蘭大、奧斯汀、洛杉磯、鳳凰城與舊金山灣區約 2.207 億英里的全自動駕駛里程，並與同郵遞區號的人類駕駛比較。以保險理賠而非事故通報作為基準，讓自駕安全有了第三方、可量化的評估，對自駕法規與保險定價都是重要參考。",
+            "sources": [
+              {
+                "name": "Swiss Re",
+                "url": "https://www.swissre.com/reinsurance/insights/waymo-safety.html"
+              }
+            ]
+          },
+          {
+            "title": "美國禁止中國聯網車輛立法受阻，賓士成焦點",
+            "text": "報導指出，國會有 534 名議員支持禁止中國汽車（聯網車軟硬體）的法案，但一名參議員阻擋了表決，賓士等與中國供應鏈相關的車廠也成為討論焦點。聯網車的資料安全與供應鏈規範，將直接影響 V2X 與車聯網產業布局。",
+            "sources": [
+              {
+                "name": "The Autopian",
+                "url": "https://www.theautopian.com/534-members-of-congress-support-the-chinese-car-ban-one-senator-stopped-it/"
+              },
+              {
+                "name": "USA Today",
+                "url": "https://www.usatoday.com/story/cars/news/2026/12/11/chinese-car-ban-senate-rand-paul-mercedes/93194055007/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "印度與孟加拉恆河水條約即將到期，續約仍無進展",
+            "text": "BBC 報導，印度與孟加拉 1996 年簽訂、為期 30 年的恆河水分配條約即將到期，兩國至今仍未談出續約方案。跨國河川的分水機制關係下游數千萬人的灌溉與民生用水，條約若出現空窗，區域水資源治理的不確定性會升高。",
+            "sources": [
+              {
+                "name": "BBC",
+                "url": "https://www.bbc.co.uk/news/articles/cm62p1xjx365o?at_medium=RSS&at_campaign=rss"
+              }
+            ]
+          },
+          {
+            "title": "台水 AI 聲紋檢漏＋智慧淨水：漏水率目標 2031 年前低於 10%（延續關注）",
+            "text": "台水與工研院合作建立地下漏水聲紋資料庫，把老師傅的聽漏經驗轉成 AI 模型；淨水場也導入 AI 加藥建議，並以內網或單機部署避免核心供水系統暴露於外網。漏水率已從 2013 年的 19.55% 降至 2024 年的 11.99%。",
+            "sources": [
+              {
+                "name": "iThome",
+                "url": "https://www.ithome.com.tw/news/178714"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "Discord 將放棄 Electron，改推 Rust 打造的新客戶端",
+            "text": "Discord 宣布桌面客戶端將告別 Electron，改用以 Rust 為基礎的新架構。大型應用從網頁技術殼轉向原生效能，記憶體與耗電可望改善，也可能帶動其他 Electron 應用重新評估技術路線。",
+            "sources": [
+              {
+                "name": "Ars Technica",
+                "url": "https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client/"
+              }
+            ]
+          },
+          {
+            "title": "PostHog 公開遭攻擊經過與應對措施",
+            "text": "產品分析平台 PostHog 發文說明 12 月遭受攻擊的經過與處置，登上 Hacker News 熱門。SaaS 平台握有大量客戶行為資料，透明的事故報告可以作為其他團隊檢視自家應變流程的範本。",
+            "sources": [
+              {
+                "name": "PostHog",
+                "url": "https://posthog.com/blog/posthog-attack-dec-2026"
+              }
+            ]
+          },
+          {
+            "title": "馬里蘭州失業金系統遭網攻，州長宣布緊急狀態",
+            "text": "馬里蘭州因失業給付入口網站遭網路攻擊宣布進入緊急狀態，衛報報導美國政府網站也受到影響。公部門系統成為攻擊目標，再次凸顯關鍵服務的資安韌性與備援的重要性。",
+            "sources": [
+              {
+                "name": "WBAL-TV",
+                "url": "https://www.wbaltv.com/article/maryland-unemployment-portal-cyberattack-governor-responds/74675403"
+              },
+              {
+                "name": "The Guardian",
+                "url": "https://www.theguardian.com/us-news/2026/dec/11/maryland-ai-emergency-wes-moore"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "Fed 升息一碼後美股劇烈震盪：週四重挫約 3%，週五科技股反彈",
+            "text": "聯準會升息一碼至 4.00–4.25%，並預估 2027 年再升息兩次；11 月 CPI 年增 3.7%。週四道瓊跌 3.1% 收 49,148.59、那斯達克跌 3% 收 23,334.34、S&P 500 跌 2.91% 收 7,046.57（美東 12/10 收盤）。週五晶片股反彈，那斯達克漲 1.09% 收 23,587.96、S&P 500 漲 0.28% 收 7,066.17，道瓊跌 0.31% 收 48,993.88，美光漲逾 6%（美東 12/11 收盤），但三大指數全週仍收黑。",
+            "sources": [
+              {
+                "name": "CNBC",
+                "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html"
+              },
+              {
+                "name": "Nasdaq",
+                "url": "https://www.nasdaq.com/articles/stock-market-news-dec-11-2026"
+              },
+              {
+                "name": "TradingKey",
+                "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262346289-nasdaq-rebounds-as-micron-meta-spacex-rally-tradingkey"
+              }
+            ]
+          },
+          {
+            "title": "比特幣跌勢未止，斯卡拉穆奇：可能下探 3 萬美元出頭",
+            "text": "SkyBridge 創辦人斯卡拉穆奇表示，比特幣這波下跌可能延伸至 3 萬美元出頭。在升息與風險資產修正的環境下，加密資產的波動仍大，相關部位需留意風險控管。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-11/scaramucci-says-bitcoin-rout-may-deepen-into-the-low-30-000s"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：PTT 股板熱議 OpenAI 收入落後目標（60 推）",
+            "text": "PTT 股票板〈[新聞] OpenAI 11月對主要客戶銷售額大幅下降〉今早獲 60 推，鄉民討論 OpenAI 與 Claude、Gemini 等模型的競爭，也有人認為週五 AI 股上漲只是「跌深反彈」；〈2026/12/11 盤後閒聊〉推文數達「爆」。以上為社群熱議，不代表事實陳述。",
+            "sources": [
+              {
+                "name": "PTT 股票板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1797039403.A.789.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/17SWTEWiCyJIlo0Pzx8XKY3kCkDj21yeU/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-12T03:41:00.800Z"
+  },
+  {
     "ymd": "20261211",
     "date": "2026.12.11",
     "dateLabel": "2026/12/11（五）",
