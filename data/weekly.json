@@ -1,91 +1,175 @@
 {
-  "updatedAt": "2026-12-05T23:56:34.730Z",
-  "count": 2,
+  "updatedAt": "2026-12-12T23:55:56.576Z",
+  "count": 3,
   "latest": {
-    "no": 2,
-    "runDate": "20261206",
-    "date": "2026.12.06",
-    "dateLabel": "2026/12/06（日）",
-    "theme": "智慧交通",
-    "headline": "4,500 輛召回、17 個管制中心出狀況：系統出包教我的 3 件事",
-    "range": "11/29（日）–12/4（五）",
-    "rangeShort": "11/29–12/4",
+    "no": 3,
+    "runDate": "20261213",
+    "date": "2026.12.13",
+    "dateLabel": "2026/12/13（日）",
+    "theme": "UAV",
+    "headline": "BVLOS 規則卡 150 天、電池新規 1/7 上路：無人機的 3 堂課",
+    "range": "12/6（日）–12/11（五）",
+    "rangeShort": "12/6–12/11",
     "news": [
       {
-        "title": "Waymo 召回近 4,500 輛無人計程車：11 次誤入封閉高速公路車道",
-        "why": "加州 11/11 下令暫停 Waymo 高速公路測試與載客，Waymo 11/19 向美國提交召回，未造成碰撞或傷亡。自駕車規模一大，施工封閉這類臨時路況就成了安全破口。",
-        "cause": "報導指出是第五、六代自駕系統反覆出現的軟體缺陷，永久修正仍在開發中。",
-        "date": "2026-11-29",
-        "sourceName": "Law Commentary",
-        "source": "https://www.lawcommentary.com/articles/waymo-recall-4500-robotaxis-freeway-safety"
+        "title": "FAA 錯過 12/7 法定期限，BVLOS 規則卡在白宮審查 150 天",
+        "why": "國會要求的超視距最終規則仍未公布，累積約 3,100 則意見；逾期沒有罰則，業者只能繼續靠豁免與個案核准飛超視距，商業化時程難以排定。",
+        "cause": "報導引述交通部官員說法：延後是刻意的，避免把現在的技術鎖進一套要用幾十年的規則。",
+        "date": "2026-12-09",
+        "sourceName": "DroneXL",
+        "source": "https://dronexl.co/2026/12/07/faa-misses-part-108-deadline-white-house-review-150-days/"
       },
       {
-        "title": "美國 FAA 全國停飛原因曝光：22 個航路管制中心有 17 個受波及",
-        "why": "11/13 的故障讓網路每 4 至 5 秒湧入約 1,000 次連線嘗試，航班大規模停擺。一次設備汰換就能癱瘓全國運輸，提醒所有關鍵系統：汰換升級也是高風險時刻。",
-        "cause": "承包商 L3Harris 指出兩種路由器不相容，線路由銅線改光纖後惡化；FAA 尚未獨立證實。",
-        "date": "2026-12-02",
-        "sourceName": "Local 3 News",
-        "source": "https://www.local3news.com/regional-national/cause-of-faa-systems-failure-that-grounded-flights-nationwide-identified-contractor-says/article_194bc6e5-67cd-57e0-9cf9-ee66f381e067.html"
+        "title": "美國聯邦新規：無人機電池、馬達等 10 類零組件納入來源限制",
+        "why": "聯邦採購安全委員會暫行規則 2027/1/7 生效，連沒有韌體的電池也納管；聯邦機關與用聯邦經費的警消單位，採購前都得先查零組件來源。",
+        "cause": "官方指出國內電池與馬達產能有限、過度依賴外國供應商，屬經濟與供應鏈安全風險。",
+        "date": "2026-12-10",
+        "sourceName": "DRONELIFE",
+        "source": "https://dronelife.com/2026/12/08/federal-drone-battery-restrictions/"
       },
       {
-        "title": "日本擬修法：L4 自駕系統開發商也要負召回責任",
-        "why": "日本國土交通省計畫 2027 年 1 月向國會提出《道路交通法》修正案，把召回責任從整車廠延伸到智駕系統開發方。寫軟體的人，開始要為上路後的問題負責。",
-        "cause": "報導指出整車與智駕系統常由不同企業開發，出問題時車廠難以快速查明原因並修正。",
-        "date": "2026-12-02",
-        "sourceName": "新浪自動駕駛熱點小時報",
-        "source": "https://k.sina.com.cn/article_7857201856_1d45362c001908wgnu.html"
+        "title": "Wing × DoorDash 宣布 2027 年無人機外送擴展到 7 個美國城市",
+        "why": "新增休士頓、底特律、費城、鳳凰城等 7 城；超視距新法還沒定案，業者已把無人機外送從試點推向多城營運，送小物件最快以分鐘計。",
+        "cause": "兩家公司表示，每週無人機配送量在短短幾個月內成長超過一倍。",
+        "date": "2026-12-09",
+        "sourceName": "DroneXL",
+        "source": "https://dronexl.co/2026/12/07/wing-doordash-drone-delivery-seven-cities-detroit-kansas-city-2027/"
       }
     ],
     "insights": [
       {
-        "title": "升級比新建更容易出事",
-        "think": "FAA 這次不是被駭，是換線路、換設備時兩種路由器合不來。老系統跑得穩，常常是因為沒人動它。如果是我負責這種案子，我會把「切換那一天」當成整個專案最危險的時刻來規劃。",
-        "opportunity": "我做交通系統這些年，最怕的也是汰換期：新舊設備並存、文件對不上。風險是一次切換拖垮全線；機會是把相容性測試與退回舊版的演練做成標準流程，下次就不用靠運氣。",
-        "advice": "我建議任何系統升級前，先寫好「退回方案」並實際演練一次。因為出事時沒人有空翻文件；演練過，停擺時間能大幅縮短，團隊也才敢放心換新。"
+        "title": "規則還沒來，計畫不能停",
+        "think": "BVLOS 規則逾期沒罰則，官方說是刻意放慢；Wing 照樣擴到 7 城。如果是我做決策，不會把專案時程綁在法規公布日，而是先用現有核准跑出營運數據。",
+        "opportunity": "我在交通專案看過太多「等法規」等到預算過期。風險是規則一出就得大改；機會是現在累積的飛行與安全紀錄，正是將來申請與說服主管機關的籌碼。",
+        "advice": "我建議把專案拆成「現行規定能做的」和「等新法才能做的」兩條線。這樣進度不被卡住，規則公布時手上已有實績，可以直接銜接。"
       },
       {
-        "title": "規模變大，責任跟著變大",
-        "think": "Waymo 車一多，11 次誤闖封閉車道就變成近 4,500 輛的召回；日本乾脆修法，要寫系統的人一起扛。換我做決策，我會在產品放量之前先問清楚：出事時誰查、誰修、誰負責。",
-        "opportunity": "問題是很多專案的責任切在合約上，卻切不到現場，出包時容易互踢皮球。風險是等法規來了才補，成本最高；機會是先把責任、紀錄與通報窗口講清楚的團隊，更容易被託付大案子。",
-        "advice": "我建議每個上線的系統都列一張「出事聯絡單」：誰判斷、誰修、誰對外說明。因為臨時路況、軟體缺陷不會事先通知；單子在手，反應時間與責任歸屬都清楚。"
+        "title": "一顆電池，也是供應鏈風險",
+        "think": "連沒有韌體的電池都納管，理由不是資安，而是供應太集中。換我決策，會先問自己：如果某個零件明天買不到，這套系統還能撐多久？",
+        "opportunity": "很多團隊只盤點軟體與主機，電池、馬達這類耗材常被當小事。風險是新規生效後採購或維修卡關；機會是及早備好替代來源的團隊，投標時更有競爭力。",
+        "advice": "我建議手上有無人機或 IoT 設備的人，先做一張零組件來源清單。因為規則生效前調整最便宜，預期能避免標案或維修時突然斷料。"
       }
     ],
     "action": {
-      "title": "花 30 分鐘，為手上 1 個系統寫好退回方案與聯絡單",
-      "goal": "手上最重要的一個系統，出事時知道怎麼退回、該找誰。",
+      "title": "花 30 分鐘，盤點 1 套設備的 5 個關鍵零件",
+      "goal": "清楚知道一套常用設備的關鍵零件從哪來、斷料時有沒有替代品。",
       "steps": [
-        "選出 1 個你最不能停擺的系統或服務，寫下它下一次更新的時間",
-        "列出 3 件事：出事徵兆、怎麼退回上一版、第一通電話打給誰",
-        "把清單存成一頁，傳給 1 位同事或家人請他看一遍"
+        "挑 1 套最常用的設備，無人機、路由器或智慧家電都可以",
+        "列出 5 個關鍵零件或耗材，寫下品牌與產地",
+        "逐項標註有沒有替代品，沒有的就圈起來"
       ],
-      "owner": "你自己＋1 位同事或家人",
-      "when": "12/7（一）晚上前",
-      "metric": "完成 1 頁清單：含 3 個欄位，且至少 1 個人看過並回覆",
-      "review": "12/13（日）回頭看：清單寫完了嗎？有沒有發現原本沒人負責的缺口？這個做法能不能複製到第二個系統？"
+      "owner": "你自己（找 1 位同事一起看）",
+      "when": "12/14（一）晚上前",
+      "metric": "完成 1 張 5 列清單，至少標出 1 個沒有替代品的零件",
+      "review": "12/20（日）回頭看：清單完成了嗎？圈起來的零件找到替代了嗎？能不能套用到第二套設備？"
     },
     "hashtags": [
       "#艾倫極光週報",
+      "#UAV",
+      "#無人機",
+      "#BVLOS",
+      "#FAA",
+      "#供應鏈",
+      "#無人機外送",
       "#智慧交通",
-      "#自駕車",
-      "#Waymo",
-      "#ITS",
-      "#系統升級",
-      "#風險管理",
-      "#專案管理",
       "#艾倫報報",
       "#AllenI3Aurora"
     ],
     "cards": [
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_Cover_2026-12-06.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_News_2026-12-06.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_Insight1_2026-12-06.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_Insight2_2026-12-06.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_Action_2026-12-06.jpg"
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_Cover_2026-12-13.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_News_2026-12-13.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_Insight1_2026-12-13.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_Insight2_2026-12-13.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_Action_2026-12-13.jpg"
     ],
-    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261206/_publish/AuroraWeekly_FB_2026-12-06.jpg",
-    "folder": "20261206"
+    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_FB_2026-12-13.jpg",
+    "folder": "20261213"
   },
   "history": [
+    {
+      "no": 3,
+      "runDate": "20261213",
+      "date": "2026.12.13",
+      "dateLabel": "2026/12/13（日）",
+      "theme": "UAV",
+      "headline": "BVLOS 規則卡 150 天、電池新規 1/7 上路：無人機的 3 堂課",
+      "range": "12/6（日）–12/11（五）",
+      "rangeShort": "12/6–12/11",
+      "news": [
+        {
+          "title": "FAA 錯過 12/7 法定期限，BVLOS 規則卡在白宮審查 150 天",
+          "why": "國會要求的超視距最終規則仍未公布，累積約 3,100 則意見；逾期沒有罰則，業者只能繼續靠豁免與個案核准飛超視距，商業化時程難以排定。",
+          "cause": "報導引述交通部官員說法：延後是刻意的，避免把現在的技術鎖進一套要用幾十年的規則。",
+          "date": "2026-12-09",
+          "sourceName": "DroneXL",
+          "source": "https://dronexl.co/2026/12/07/faa-misses-part-108-deadline-white-house-review-150-days/"
+        },
+        {
+          "title": "美國聯邦新規：無人機電池、馬達等 10 類零組件納入來源限制",
+          "why": "聯邦採購安全委員會暫行規則 2027/1/7 生效，連沒有韌體的電池也納管；聯邦機關與用聯邦經費的警消單位，採購前都得先查零組件來源。",
+          "cause": "官方指出國內電池與馬達產能有限、過度依賴外國供應商，屬經濟與供應鏈安全風險。",
+          "date": "2026-12-10",
+          "sourceName": "DRONELIFE",
+          "source": "https://dronelife.com/2026/12/08/federal-drone-battery-restrictions/"
+        },
+        {
+          "title": "Wing × DoorDash 宣布 2027 年無人機外送擴展到 7 個美國城市",
+          "why": "新增休士頓、底特律、費城、鳳凰城等 7 城；超視距新法還沒定案，業者已把無人機外送從試點推向多城營運，送小物件最快以分鐘計。",
+          "cause": "兩家公司表示，每週無人機配送量在短短幾個月內成長超過一倍。",
+          "date": "2026-12-09",
+          "sourceName": "DroneXL",
+          "source": "https://dronexl.co/2026/12/07/wing-doordash-drone-delivery-seven-cities-detroit-kansas-city-2027/"
+        }
+      ],
+      "insights": [
+        {
+          "title": "規則還沒來，計畫不能停",
+          "think": "BVLOS 規則逾期沒罰則，官方說是刻意放慢；Wing 照樣擴到 7 城。如果是我做決策，不會把專案時程綁在法規公布日，而是先用現有核准跑出營運數據。",
+          "opportunity": "我在交通專案看過太多「等法規」等到預算過期。風險是規則一出就得大改；機會是現在累積的飛行與安全紀錄，正是將來申請與說服主管機關的籌碼。",
+          "advice": "我建議把專案拆成「現行規定能做的」和「等新法才能做的」兩條線。這樣進度不被卡住，規則公布時手上已有實績，可以直接銜接。"
+        },
+        {
+          "title": "一顆電池，也是供應鏈風險",
+          "think": "連沒有韌體的電池都納管，理由不是資安，而是供應太集中。換我決策，會先問自己：如果某個零件明天買不到，這套系統還能撐多久？",
+          "opportunity": "很多團隊只盤點軟體與主機，電池、馬達這類耗材常被當小事。風險是新規生效後採購或維修卡關；機會是及早備好替代來源的團隊，投標時更有競爭力。",
+          "advice": "我建議手上有無人機或 IoT 設備的人，先做一張零組件來源清單。因為規則生效前調整最便宜，預期能避免標案或維修時突然斷料。"
+        }
+      ],
+      "action": {
+        "title": "花 30 分鐘，盤點 1 套設備的 5 個關鍵零件",
+        "goal": "清楚知道一套常用設備的關鍵零件從哪來、斷料時有沒有替代品。",
+        "steps": [
+          "挑 1 套最常用的設備，無人機、路由器或智慧家電都可以",
+          "列出 5 個關鍵零件或耗材，寫下品牌與產地",
+          "逐項標註有沒有替代品，沒有的就圈起來"
+        ],
+        "owner": "你自己（找 1 位同事一起看）",
+        "when": "12/14（一）晚上前",
+        "metric": "完成 1 張 5 列清單，至少標出 1 個沒有替代品的零件",
+        "review": "12/20（日）回頭看：清單完成了嗎？圈起來的零件找到替代了嗎？能不能套用到第二套設備？"
+      },
+      "hashtags": [
+        "#艾倫極光週報",
+        "#UAV",
+        "#無人機",
+        "#BVLOS",
+        "#FAA",
+        "#供應鏈",
+        "#無人機外送",
+        "#智慧交通",
+        "#艾倫報報",
+        "#AllenI3Aurora"
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_Cover_2026-12-13.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_News_2026-12-13.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_Insight1_2026-12-13.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_Insight2_2026-12-13.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_Action_2026-12-13.jpg"
+      ],
+      "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_FB_2026-12-13.jpg",
+      "folder": "20261213"
+    },
     {
       "no": 2,
       "runDate": "20261206",
@@ -255,6 +339,20 @@
     }
   ],
   "archive": [
+    {
+      "no": "weekly-20261213",
+      "kind": "週報",
+      "date": "2026.12.13",
+      "tone": "insight",
+      "title": "艾倫極光週報 第 3 週｜BVLOS 規則卡 150 天、電池新規 1/7 上路：無人機的 3 堂課",
+      "subtitle": "本週主題：UAV・12/6–12/11 日報精選",
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_FB_2026-12-13.jpg",
+      "author": "Allen Chen 主編",
+      "readMinutes": 4,
+      "items": 3,
+      "summary": "看新聞 → 想問題 → 找機會 → 提建言 → 做行動：FAA 錯過 12/7 法定期限，BVLOS 規則卡在白宮審查 150 天；美國聯邦新規：無人機電池、馬達等 10 類零組件納入來源限制；Wing × DoorDash 宣布 2027 年無人機外送擴展到 7 個美國城市。行動方案：花 30 分鐘，盤點 1 套設備的 5 個關鍵零件",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/weekly.html?wk=20261213"
+    },
     {
       "no": "weekly-20261206",
       "kind": "週報",
