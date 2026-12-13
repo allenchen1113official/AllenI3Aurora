@@ -64,10 +64,10 @@
     {
       "id": "cs_pn-ailanren-20261213_20261213",
       "topic": "pn-ailanren-20261213",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1FS4yL78QK/",
         "error": null
       },
       "ig": {
@@ -140,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T05:51:49.515Z"
+  "generatedAt": "2026-12-13T09:35:41.270Z"
 }
