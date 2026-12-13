@@ -1,12 +1,12 @@
 {
-  "date": "2026.12.13",
-  "dateLabel": "2026/12/13（日）",
-  "asOf": "2026.12.13",
+  "date": "2026.12.14",
+  "dateLabel": "2026/12/14（一）",
+  "asOf": "2026.12.14",
   "title": "艾倫極光日報",
   "subtitle": "每日科技與生活動態",
-  "summary": "【日報】艾倫極光日報｜2026.12.13 本週最值得關注的是「新一代相機與平台同步升級」：Nikon Z70 與 Fujifilm X-T6 同週發表、12 月中下旬上市，Home Assistant 也跟上 Matter 1.5 的車庫門與閘門支援。無人機方面，FAA 再度錯過 Part 108 BVLOS 法定期限，… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+  "summary": "【日報】艾倫極光日報｜2026.12.14 監管與標準是本週主軸：美國 FAA 錯過 Part 108 視距外飛行規則期限，歐洲則已核發城市醫療物流授權，兩地步調明顯拉開。智慧家庭方面，Matter 1.5 車庫門支援落地，Gemini for Home 12/15 起在台灣開放早期體驗；… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
   "hashtags": "#艾倫極光日報 #日報 #智慧農業 #智慧家庭 #無人機 #冰島旅行 #攝影 #薩克斯風 #網球 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
-  "focusNote": "本週最值得關注的是「新一代相機與平台同步升級」：Nikon Z70 與 Fujifilm X-T6 同週發表、12 月中下旬上市，Home Assistant 也跟上 Matter 1.5 的車庫門與閘門支援。無人機方面，FAA 再度錯過 Part 108 BVLOS 法定期限，商用超視距飛行仍待白宮放行；Next Gen ATP Finals 今天在義大利決賽，可留意新科冠軍。",
+  "focusNote": "監管與標準是本週主軸：美國 FAA 錯過 Part 108 視距外飛行規則期限，歐洲則已核發城市醫療物流授權，兩地步調明顯拉開。智慧家庭方面，Matter 1.5 車庫門支援落地，Gemini for Home 12/15 起在台灣開放早期體驗；攝影圈則因 Fujifilm X-T6 與 Nikon Z70 同週發表而升溫。",
   "sections": [
     {
       "tag": "農業",
@@ -14,19 +14,19 @@
       "title": "智慧農業",
       "items": [
         {
-          "text": "敘利亞推智慧農業試驗：敘利亞農業科研總署（GCSAR）在 2026–2030 國家農業策略下，測試 AI、土壤感測器與自動灌溉，以因應嚴重缺水。",
-          "sourceName": "AF.NET / SANA",
+          "text": "敘利亞試行 AI 與土壤感測對抗缺水：敘利亞農業科研總局（GCSAR）在 2026–2030 國家策略下測試 AI、土壤感測器與自動灌溉，以因應嚴重缺水與氣候變遷（12/5）。",
+          "sourceName": "AF.NET／SANA",
           "source": "https://af.net/realtime/syria-gcsar-tests-smart-farming-tools-under-2026-2030-agricultural-strategy/"
         },
         {
-          "text": "葡萄採收機器人視覺模型 MAG-YOLO：最新農業 AI 週報指出，輕量多屬性視覺模型 MAG-YOLO 已整合進葡萄選擇性採收機器人，巴西大型農場也用無人機加深度學習監測雜草。（11/23–12/1）",
-          "sourceName": "AI Agent Store 農業週報",
-          "source": "https://aiagentstore.ai/ai-agent-news/topic/agriculture-food/2026-12-01/detailed"
+          "text": "農業 AI 週報：機器視覺採收與無人機除草監測：11/23–12/1 期間的焦點包括選擇性採收的機器人視覺，以及巴西大型農場以無人機加深度學習監測雜草。",
+          "sourceName": "AI Agent Store",
+          "source": "https://aiagentstore.ai/ai-agent-news/topic/agriculture-food/2026-12-01"
         },
         {
-          "text": "Pivot Bio 擴大種子固氮處理：12/5 農業商務週報：Pivot Bio 介紹種子包衣式生物固氮技術，並計畫於 2027 年擴大播種箱處理方案，協助減少化學氮肥。",
-          "sourceName": "This Week in Agribusiness",
-          "source": "https://www.beefmagazine.com/market-news/this-week-in-agribusiness-dec-5-2026"
+          "text": "杜拜世界農業科技峰會：14 家新創亮相：14 家主打可擴展方案的新創在 12 月杜拜 World Agri-Tech 峰會登場，鎖定中東、非洲與南亞等氣候壓力地區。",
+          "sourceName": "AgTechNavigator",
+          "source": "https://agtechnavigator.com/Tech/AI/"
         }
       ]
     },
@@ -36,19 +36,19 @@
       "title": "智慧家庭 / IoT",
       "items": [
         {
-          "text": "Home Assistant 2026.12 支援 Matter 車庫門與閘門：12/2 發布的年度最後一版加入 Matter 1.5 Closure 裝置類型，車庫門、閘門與天窗可直接以 Cover 控制，Home Assistant Cloud 也正式更名為 Home Assistant Link。",
+          "text": "Home Assistant 2026.12 支援 Matter 車庫門與柵門：12/2 發布的新版支援 Matter 1.5 Closures 裝置類型（車庫門、柵門、天窗），多插座裝置也能拆成個別子裝置管理。",
           "sourceName": "Matter Alpha",
           "source": "https://www.matteralpha.com/news/home-assistant-2026-12-expands-matter-support-to-garage-doors-and-gates"
         },
         {
-          "text": "Google Home 12 月大更新：Google 推出標示 12/9 的 Google Home 更新，涵蓋 Gemini 助理、Home App 與智慧裝置，使用者可用語音更新名稱、預設媒體 App 與溫度顯示設定。",
-          "sourceName": "GoogleWatchBlog",
-          "source": "https://www.googlewatchblog.de/2026/12/google-home-grosses-update-bringt-sehr-umfangreiche-neuerungen-auf-die-smart-home-plattform-und-die-app/"
+          "text": "Home Assistant Cloud 正式更名為 Link：同一版本起，Home Assistant Cloud 改名為 Home Assistant Link，服務內容不變；新版也重新設計了窗簾／捲門的控制介面。",
+          "sourceName": "Home Assistant",
+          "source": "https://www.home-assistant.io/blog/2026/12/02/release-202612/"
         },
         {
-          "text": "Gemini for Home 12 月起擴及台灣：Google Home 秋季更新宣布，Gemini for Home 自 12 月起陸續推向台灣、印度、新加坡、南韓、巴西與哥倫比亞。",
-          "sourceName": "Thurrott",
-          "source": "https://www.thurrott.com/?p=344011"
+          "text": "Google Home 12/9 更新：Gemini 12/15 起登台：Google 錢包「住家鑰匙」全面推出、Nest 溫控器顯示預估節省金額；Gemini for Home 早期體驗 12/15 起擴及台灣等六國。",
+          "sourceName": "Jetstream",
+          "source": "https://jetstream.blog/en/whats-new-in-google-home-20261209/"
         }
       ]
     },
@@ -58,19 +58,19 @@
       "title": "無人機系統",
       "items": [
         {
-          "text": "FAA 錯過 Part 108 BVLOS 法定期限：FAA 未能在 12/7 國會期限前發布超視距（BVLOS）飛行最終規則，草案仍在白宮 OIRA 審查，業界呼籲盡速公布。",
-          "sourceName": "AVweb",
-          "source": "https://avweb.com/aviation-news/faa-misses-congressional-part-108-deadline/"
-        },
-        {
-          "text": "DJI 停止支援 Inspire 2 等 11 項產品：DJI 自 12/1 起停止 Inspire 2、DJI FPV 系統等 11 項舊產品的諮詢、技術支援與維修，Phantom 4 RTK 將於 12/31 跟進。",
+          "text": "FAA 錯過 12/7 的 Part 108 BVLOS 最終規則期限：國會給 FAA 的 16 個月期限已過，最終規則尚無公布日期，2027 年初的視距外飛行仍須依現行豁免申請。",
           "sourceName": "UAV Coach",
-          "source": "https://uavcoach.com/dji-inspire-2-end-of-support/"
+          "source": "https://uavcoach.com/faa-misses-part-108-deadline/"
         },
         {
-          "text": "瑞典無人機送 AED 救回一命：無人機週報報導，瑞典一架無人機運送自動體外心臟去顫器（AED）成功協助搶救患者，展現緊急醫療無人機的價值。",
-          "sourceName": "DroneXL",
-          "source": "https://dronexl.co/2026/12/04/drone-news-faa-bvlos-deadline-aed-save-dji-ends-support/"
+          "text": "Part 108 仍卡在白宮審查，業界呼籲確定性：規則自 7 月送交白宮管理預算局（OIRA）至今未放行，AUVSI 等產業團體發表聲明要求盡快提供可預期的監管框架。",
+          "sourceName": "The Drone U",
+          "source": "https://www.thedroneu.com/blog/faa-part-108-bvlos-deadline-passes-final-rule-still-at-oira-auvsi/"
+        },
+        {
+          "text": "Speedbird 取得歐盟首張城市醫療物流 SAIL III 授權：葡萄牙民航局依 EASA SORA 2.5 架構核發授權，允許 Speedbird 在人口稠密區進行商業無人機醫療物流（12/1）。",
+          "sourceName": "Autonomy Global",
+          "source": "https://www.autonomyglobal.co/speedbird-achieves-historic-regulatory-first-for-commercial-drone-logistics-in-the-european-union/"
         }
       ]
     },
@@ -80,19 +80,19 @@
       "title": "冰島旅行",
       "items": [
         {
-          "text": "11 月外籍旅客出境 14.3 萬人次：冰島觀光局 12/10 公布，11 月經凱夫拉維克機場出境的外籍旅客約 14.3 萬人次，年增 0.5%；1–11 月累計約 214 萬人次。",
-          "sourceName": "冰島觀光局 Ferðamálastofa",
+          "text": "11 月外國旅客出境 14.3 萬人次：冰島觀光局 12/10 公布 11 月經凱夫拉維克離境的外國旅客約 14.3 萬人次，可作為冬季旅遊熱度參考。",
+          "sourceName": "冰島觀光局",
           "source": "https://www.ferdamalastofa.is/en/news"
         },
         {
-          "text": "耶誕跨年行程與接駁時刻：Icelandia 公布 2026 年節時刻：12/26–30 接駁照常營運，12 月有雷克雅維克耶誕漫步，12/31 可參加跨年營火與新年傳統之旅。",
-          "sourceName": "Icelandia",
-          "source": "https://www.icelandia.com/newsroom"
-        },
-        {
-          "text": "日內瓦–雷克雅維克航線 12/19 復航：凱夫拉維克機場冬季航線表顯示，日內瓦至雷克雅維克季節航線將於 12/19 恢復，每週 3 班，冬季前往更方便。",
+          "text": "日內瓦—雷克雅維克航線 12/19 復航：季節性直航 12/19 恢復、每週三班，凱夫拉維克機場 2026 下半年新增與擴充多條國際航線。",
           "sourceName": "Travel And Tour World",
           "source": "https://www.travelandtourworld.com/news/article/couf39t6161t/"
+        },
+        {
+          "text": "Icelandia 公布聖誕跨年班表與節慶行程：12/26–30 接駁照常營運，12 月推出雷克雅維克聖誕散步，12/31 可參加城市跨年篝火與新年傳統之旅。",
+          "sourceName": "Icelandia",
+          "source": "https://www.icelandia.com/newsroom"
         }
       ]
     },
@@ -102,19 +102,19 @@
       "title": "攝影",
       "items": [
         {
-          "text": "Nikon Z70：41MP APS-C 旗艦：Nikon 發表 Z70，搭載新 41MP 背照式 DX 感光元件與 EXPEED 7、首度內建機身防手震，機身售價 2,199.95 美元，12 月中旬上市。",
-          "sourceName": "PetaPixel",
-          "source": "https://petapixel.com/2026/12/02/the-nikon-z70-brings-high-resolution-and-high-speed-to-aps-C-photographers/"
-        },
-        {
-          "text": "Fujifilm X-T6 開啟第六代 X 系列：富士在 X Summit Paris 發表 X-T6，40.2MP X-Trans CMOS 6 HR 感光元件與 X-Processor 6，強化對焦並支援 8K 錄影，12/17 起出貨，售價 2,099.95 美元。",
+          "text": "Fujifilm X-T6 發表：40.2MP 第六代 X-Trans：12/2 發表的 X-T6 搭載 X-Trans CMOS 6 HR 與 X-Processor 6，支援 8K/30p，機身 2,099.95 美元，12/17 出貨。",
           "sourceName": "Daily Camera News",
           "source": "https://www.dailycameranews.com/2026/12/fujifilm-x-t6-announced-specs-price-release-date/"
         },
         {
-          "text": "Adorama 2026 年終器材回顧：Adorama 12/8 整理 2026 年底新相機、器材與業界新聞，包含 Godox A2 手機閃光燈、Nikon 韌體更新等重點，適合年終選購參考。",
-          "sourceName": "Adorama",
-          "source": "https://www.adorama.com/alc/2026-wrap-up/"
+          "text": "Nikon Z70：首款高畫素 DX 旗艦：Nikon 隔天推出 Z70，是首款高畫素 DX 無反、也是首款具機身防震的 DX 機，機身 2,199.95 美元，與 X-T6 正面交鋒。",
+          "sourceName": "RedShark News",
+          "source": "https://www.redsharknews.com/fujifilm-x-t6-vs-nikon-z70-aps-c-camera-comparison"
+        },
+        {
+          "text": "DPReview 年度大獎週逐日揭曉：12 月罕見一週連發三台相機與多支新鏡，DPReview 同步以逐日方式公布 2026 年度大獎。",
+          "sourceName": "DPReview",
+          "source": "https://www.dpreview.com/?p=684886"
         }
       ]
     },
@@ -124,19 +124,19 @@
       "title": "薩克斯風",
       "items": [
         {
-          "text": "Yamaha 數位薩克斯風 YDS-152／122 上市：Yamaha 新款數位薩克斯風 YDS-152 與 YDS-122 於 12/3 發售，適合居家靜音練習與入門學習。",
+          "text": "放克薩克斯風傳奇 Maceo Parker 辭世，享壽 83 歲：曾在 James Brown〈Papa's Got a Brand New Bag〉〈Cold Sweat〉留下經典聲響的 Maceo Parker 於 12/2 公布辭世。",
+          "sourceName": "WUNC",
+          "source": "https://www.wunc.org/2026-12-02/maceo-parker-saxophone-james-browns-funk-dies"
+        },
+        {
+          "text": "Yamaha 數位薩克斯風 YDS-152／YDS-122 上市：Yamaha 兩款新數位薩克斯風排定 12/3 發售，適合夜間靜音練習與入門玩家。",
           "sourceName": "Sound House",
           "source": "https://www.soundhouse.co.jp/en/news/detail?NewsNo=24149"
         },
         {
-          "text": "Dave Koz 合作 Clapton 推出〈Silent Night〉：薩克斯風名家 Dave Koz 與歌手 ALYA、吉他傳奇 Eric Clapton 合作的〈Silent Night (reimagined)〉於 12/4 發行，是耶誕季合奏賞析好素材。",
+          "text": "Dave Koz 攜手 Eric Clapton 重新詮釋〈Silent Night〉：薩克斯風手 Dave Koz 與 ALYA、Eric Clapton 合作的〈Silent Night (reimagined)〉於 12/4 發行，適合當作聖誕合奏參考。",
           "sourceName": "All About Jazz",
           "source": "https://www.allaboutjazz.com/news/?in_entity=4396"
-        },
-        {
-          "text": "Coltrane 百年紀念音樂會：新英格蘭音樂院爵士大樂團 12/10 於 Jordan Hall 與薩克斯風名家 Jerry Bergonzi 合演 John Coltrane 百年紀念音樂會。",
-          "sourceName": "All About Jazz",
-          "source": "https://www.allaboutjazz.com/news/?in_entity=8559"
         }
       ]
     },
@@ -146,19 +146,19 @@
       "title": "網球",
       "items": [
         {
-          "text": "Next Gen ATP Finals 今日決賽：20 歲以下年終賽 12/9–13 移師義大利 Reggio Calabria，Landaluce 為頭號種子，17 歲 Kouame 成為賽史最年輕參賽者。",
-          "sourceName": "ATP Tour",
-          "source": "https://www.atptour.com/en/news/next-gen-atp-finals-2026-scouting-report"
-        },
-        {
-          "text": "Alcaraz 休賽季表演賽行程：Alcaraz 12/12 在聖保羅與 Fonseca 進行表演賽，耶誕後再赴利雅德參加 12/27–30 的 Six Kings Slam，備戰 2027 澳網。",
-          "sourceName": "Tennis365",
-          "source": "https://www.tennis365.com/tennis-news/carlos-alcarazs-plans-before-2027-australian-open-exhibition-events"
-        },
-        {
-          "text": "ATP 2028 年起球員總收入逾 3.5 億美元：ATP 於 11/20 公布 OneVision 計畫：2028 年起獎金池增至 5,000 萬美元，並設 2,500 萬美元年終排名獎金與退休金，前 100 名年收預估至少 110 萬美元。（11/20 消息）",
-          "sourceName": "AP / TSN",
+          "text": "ATP 公布 2028 年起逾 3.5 億美元薪酬計畫：年終會議通過新方案：前 100 名年收入預估至少 110 萬美元，前 250 名至少 25 萬美元，並設球員退休金。",
+          "sourceName": "TSN",
           "source": "https://www.tsn.ca/tennis/article/atp-tour-unveils-expanded-compensation-plan-that-will-benefit-the-top-250-players/"
+        },
+        {
+          "text": "Next Gen ATP Finals：Landaluce 全勝晉級四強：12/9–13 在義大利雷焦卡拉布里亞舉行，頭號種子 Landaluce 小組賽零失盤，與 Kumstat 雙雙刷新小組賽最少失局紀錄。",
+          "sourceName": "ATP Tour",
+          "source": "https://www.atptour.com/es/news/landaluce-games-cedidos-fase-de-grupos-next-gen-atp-finals-2026"
+        },
+        {
+          "text": "Alcaraz 直落二擊敗 Zverev 首奪年終總決賽：Alcaraz 以 6-2、7-6(6) 勝出、全勝封王（11/22），休養四個多月的腕傷後強勢回歸，與 Sinner 積分差距縮至 350 分。",
+          "sourceName": "ATP Tour",
+          "source": "https://www.atptour.com/en/news/alcaraz-zverev-nitto-atp-finals-2026-sunday"
         }
       ]
     }
@@ -186,17 +186,17 @@
     }
   ],
   "highlights": [
-    "敘利亞推智慧農業試驗",
-    "Home Assistant 2026.12 支援 Matter 車庫門與閘門",
-    "FAA 錯過 Part 108 BVLOS 法定期限",
-    "11 月外籍旅客出境 14.3 萬人次"
+    "敘利亞試行 AI 與土壤感測對抗缺水",
+    "Home Assistant 2026.12 支援 Matter 車庫門與柵門",
+    "FAA 錯過 12/7 的 Part 108 BVLOS 最終規則期限",
+    "11 月外國旅客出境 14.3 萬人次"
   ],
   "cover": {
     "title": "今日日報封面",
     "drive": "",
     "local": "assets/rabbit-reading.jpeg"
   },
-  "source": "https://docs.google.com/document/d/1Ilp4qgfRvZdsFk3S4cIm5PEwAAetbk9kATeboBgz93c/edit?usp=drivesdk",
+  "source": "https://docs.google.com/document/d/1gA5QfiyJF6Ss39KgH2rs0BcFQjjsYDklZ77hg3GY3Jw/edit?usp=drivesdk",
   "note": "每日日報彙整科技與生活動態，每則附原始來源連結。完整內容以 Google Drive 當日日報原文為準；本頁為一頁式彙整呈現。",
-  "updatedAt": "2026-12-12T23:11:35.359Z"
+  "updatedAt": "2026-12-13T23:10:52.946Z"
 }
