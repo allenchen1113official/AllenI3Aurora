@@ -1,5 +1,202 @@
 [
   {
+    "ymd": "20261213",
+    "date": "2026.12.13",
+    "dateLabel": "2026/12/13（日）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.13 AI 進入「可驗證」階段：OpenAI 的廣義黎曼假設證明通過 Lean 形式化檢查，但 WSJ 同時報導其收入成長大幅放緩，技術突破與商業壓力並存。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "AI 進入「可驗證」階段：OpenAI 的廣義黎曼假設證明通過 Lean 形式化檢查，但 WSJ 同時報導其收入成長大幅放緩，技術突破與商業壓力並存。",
+      "美國 5.9 GHz 頻段的 DSRC 依 FCC 規則須在明天（美國時間 12/14）停止運作，V2X 正式全面轉向 C-V2X；同時中國召見美國車企回應聯網車安全法案，車聯網成為地緣科技戰前線。",
+      "美股本週重挫：美東 12/10 收盤 S&P 500 單日跌 2.9%，輝達跌至 2026 年低點，PTT 股板熱議輝達商業模式轉型，多數推文偏空。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "OpenAI 廣義黎曼假設證明通過 Lean 檢查，另發 Schanuel、abc 猜想預印本",
+            "text": "麻省理工網站公布 OpenAI 對廣義黎曼假設（GRH）的證明已通過 Lean 定理證明器的形式化檢查；OpenAI 同步在 GitHub 公開 Schanuel 猜想與 abc 猜想的證明預印本。形式化驗證讓 AI 數學成果不再只能靠人工審查，若後兩篇也經得起檢驗，將是 AI 推理能力的里程碑。",
+            "sources": [
+              {
+                "name": "MIT Math – ERH",
+                "url": "https://math.mit.edu/~drew/erh/"
+              },
+              {
+                "name": "OpenAI math 預印本（abc 猜想）",
+                "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+              }
+            ]
+          },
+          {
+            "title": "WSJ：OpenAI 收入成長大幅放緩，高度押注新模型發表",
+            "text": "華爾街日報取得的財務資料顯示 OpenAI 收入成長明顯減速，公司前景相當程度取決於新模型能否帶動營收。這呼應市場對 AI 資本支出回收的疑慮，也牽動整條 AI 供應鏈的估值。",
+            "sources": [
+              {
+                "name": "WSJ",
+                "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98"
+              }
+            ]
+          },
+          {
+            "title": "經濟學人：AI 削弱了支撐數位經濟的密碼學",
+            "text": "經濟學人指出 AI 已讓支撐線上支付與通訊的密碼學基礎變得脆弱；阮一峰《科技愛好者週刊》第 423 期也以「密碼學發生了什麼事」為題。對資訊管理與關鍵基礎設施單位來說，加密演算法盤點與升級計畫應提前排入。",
+            "sources": [
+              {
+                "name": "The Economist",
+                "url": "https://www.economist.com/science-and-technology/2026/12/10/ai-has-weakened-the-cryptography-underpinning-the-digital-economy"
+              },
+              {
+                "name": "阮一峰週刊 423 期",
+                "url": "https://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "美國 DSRC 明日走入歷史，5.9 GHz V2X 全面轉向 C-V2X",
+            "text": "依美國聯邦法規（47 CFR Part 90 Subpart M），DSRC 站台須在 2026 年 12 月 14 日前停止於 5895–5925 MHz 運作，此後 ITS 頻段只允許 C-V2X。各地交通單位的路側設備（RSU）若仍為 DSRC 須完成汰換，這也是台灣 ITS 規劃在 V2X 技術選型上的重要參考。",
+            "sources": [
+              {
+                "name": "eCFR 47 CFR Part 90 Subpart M",
+                "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-90/subpart-M"
+              }
+            ]
+          },
+          {
+            "title": "中國就美國聯網車安全法案召見通用等美國車企",
+            "text": "CNBC 報導，針對美國國會擬議限制中國聯網汽車的安全法案，中國召見通用汽車等美國車企並警告勿破壞貿易關係。聯網車的資料與通訊安全已從技術議題升級為貿易籌碼，車聯網供應鏈的合規風險升高。",
+            "sources": [
+              {
+                "name": "CNBC",
+                "url": "https://www.cnbc.com/2026/12/12/china-summons-us-automakers-over-connected-vehicle-security-bill.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "洛杉磯水電局發現「惡意」活動，改提供臨時繳費服務",
+            "text": "彭博報導，洛杉磯水電局（LADWP）偵測到惡意活動後提供臨時帳單繳費方式。同期美國多州政府網站也因異常網路活動暫停服務，水務客服與計費系統的資安韌性值得國內水務單位借鏡。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-12/ladwp-offers-interim-bill-pay-after-malicious-activity-spotted"
+              }
+            ]
+          },
+          {
+            "title": "台水以 AI 聲紋找漏水，漏水率由 19.55% 降至 11.99%（延續關注）",
+            "text": "iThome 報導，台水與工研院建立地下漏水聲紋資料庫，把老師傅的聽漏經驗轉成 AI 模型，並用 AI 輔助淨水加藥；漏水率已從 2013 年的 19.55% 降到 2024 年的 11.99%，目標 2031 年前低於 10%。台水刻意不讓 AI 直連供水控制系統，模型在內網或單機環境運作，是關鍵基礎設施導入 AI 的務實做法。",
+            "sources": [
+              {
+                "name": "iThome",
+                "url": "https://www.ithome.com.tw/news/178714"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "Home Assistant 2026.12.2 發布重要安全更新",
+            "text": "智慧家庭平台 Home Assistant 釋出 2026.12.2 版，官方定位為重要安全更新。自架 Home Assistant 的使用者應盡快升級，並檢查是否有對外開放的連線埠。",
+            "sources": [
+              {
+                "name": "Home Assistant Blog",
+                "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/"
+              }
+            ]
+          },
+          {
+            "title": "RISC-V ISA 手冊獲批為 ISO/IEC 26791 國際標準",
+            "text": "RISC-V 國際基金會宣布 RISC-V 指令集手冊正式成為 ISO/IEC 26791 國際標準。開放指令集取得國際標準地位，有利於政府採購與車用、物聯網晶片採用。",
+            "sources": [
+              {
+                "name": "RISC-V International",
+                "url": "https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/"
+              }
+            ]
+          },
+          {
+            "title": "Discord 將捨棄 Electron，改推 Rust 打造的新客戶端",
+            "text": "Ars Technica 報導 Discord 將以 Rust 開發的新桌面客戶端取代 Electron 架構。大型應用離開 Electron，反映業界對效能與記憶體用量的重新重視。",
+            "sources": [
+              {
+                "name": "Ars Technica",
+                "url": "https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "美股本週重挫：美東 12/10 收盤 S&P 500 跌 2.9%",
+            "text": "美東 12/10 收盤，S&P 500 跌 211.50 點（-2.9%）至 7,046.57，道瓊跌 1,586.58 點（-3.1%）至 49,148.59，那斯達克跌 729.04 點（-3%）至 23,334.34，近 95% 成分股下跌。《財富》雜誌分析這波拋售與聯準會加息、需要製造負財富效應壓抑通膨有關；彭博也指銀行股暴跌是市場與經濟的警訊。",
+            "sources": [
+              {
+                "name": "La Nación（AP 數據）",
+                "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12102026-nid10122026/"
+              },
+              {
+                "name": "Fortune",
+                "url": "https://fortune.com/2026/12/12/fed-rate-hikes-stock-market-selloff-ai-consumer-spending-inflation-target-cuts/"
+              }
+            ]
+          },
+          {
+            "title": "輝達股價跌至 2026 年低點，10 月以來市值蒸發近 2.8 兆美元",
+            "text": "雅虎財經報導輝達股價跌至今年低點，自 10 月以來市值蒸發近 2.8 兆美元；黃仁勳國會作證後政治壓力未減。輝達是台股 AI 供應鏈的風向球，後續走勢牽動伺服器與半導體族群。",
+            "sources": [
+              {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-hits-2026-low-190000488.html"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：PTT 股板「輝達商業模式會走向台積電？」推文爆量",
+            "text": "PTT 股板〈[標的] NVDA輝達未來商業模式參考台積？〉推文數達「爆」，原 PO 認為輝達對海外雲端業者改採保留設備所有權的合規模式，可能更像台積電。推文多數偏空，擔憂折舊轉由輝達自行吸收、本益比下修與政治風險（社群熱議，非事實陳述）。",
+            "sources": [
+              {
+                "name": "PTT 股票板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1797080992.A.095.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1j08tJ6beHA-4IcZcQiMZWia_GiSvxKzT/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-13T03:39:08.190Z"
+  },
+  {
     "ymd": "20261212",
     "date": "2026.12.12",
     "dateLabel": "2026/12/12（六）",
