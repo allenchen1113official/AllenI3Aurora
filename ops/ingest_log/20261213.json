@@ -44,10 +44,10 @@
     {
       "id": "cs_dailypick_20261213",
       "topic": "dailypick",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1PkpyZB8bi/",
         "error": null
       },
       "ig": {
@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T10:52:28.600Z"
+  "generatedAt": "2026-12-13T10:59:30.152Z"
 }
