@@ -60,6 +60,26 @@
         "url": "https://www.threads.com/share/HyT5AuwdA",
         "error": null
       }
+    },
+    {
+      "id": "cs_pn-ailanren-20261213_20261213",
+      "topic": "pn-ailanren-20261213",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -92,6 +112,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261213_20261213",
+      "topic": "pn-ailanren-20261213",
+      "date": "20261213",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-13T13:51:17+08:00",
+      "title": "Nano Banana 3 實測：只改一個地方、分5層圖層，做圖的人怎麼省時間",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_weekly_20261213",
       "topic": "weekly",
       "date": "20261213",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T03:52:40.054Z"
+  "generatedAt": "2026-12-13T05:51:49.515Z"
 }
