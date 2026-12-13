@@ -24,20 +24,20 @@
     {
       "id": "cs_weekly_20261213",
       "topic": "weekly",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1ADMTsPw1M/",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg30nTwgXbl/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/HyT5AuwdA",
         "error": null
       }
     }
@@ -72,5 +72,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T02:20:32.082Z"
+  "generatedAt": "2026-12-13T02:42:01.591Z"
 }
