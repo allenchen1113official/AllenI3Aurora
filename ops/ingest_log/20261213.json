@@ -22,6 +22,26 @@
       }
     },
     {
+      "id": "cs_noon_20261213",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_weekly_20261213",
       "topic": "weekly",
       "queueState": "done",
@@ -58,6 +78,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261213",
+      "topic": "noon",
+      "date": "20261213",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-13T11:34:38+08:00",
+      "title": "13 則週日午間必讀：AI 證明數學猜想、DSRC 明日退場，為什麼科技人與投資人都該盯緊？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_weekly_20261213",
       "topic": "weekly",
       "date": "20261213",
@@ -72,5 +106,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T02:42:01.591Z"
+  "generatedAt": "2026-12-13T03:38:27.405Z"
 }
