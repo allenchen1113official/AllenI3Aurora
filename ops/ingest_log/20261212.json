@@ -151,13 +151,13 @@
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg4lQ-6TmPQ/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/Gei2eixke",
         "error": null
       }
     }
@@ -287,5 +287,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T09:42:40.417Z"
+  "generatedAt": "2026-12-13T09:49:40.440Z"
 }
