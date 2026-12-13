@@ -4,15 +4,15 @@
     {
       "id": "cs_daily_20261213",
       "topic": "daily",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1A33suYPp4/",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg3xh3ZT1sF/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
         "error": null
       },
       "th": {
@@ -72,5 +72,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T00:16:38.852Z"
+  "generatedAt": "2026-12-13T02:13:25.807Z"
 }
