@@ -124,20 +124,20 @@
     {
       "id": "cs_yt-RgXOg5SzkWM_20261212",
       "topic": "yt-RgXOg5SzkWM",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1AGB6eUJqQ/",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg4oNBPTmRL/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/BpvVNp0x3y",
         "error": null
       }
     },
@@ -287,5 +287,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T09:49:40.440Z"
+  "generatedAt": "2026-12-13T10:10:35.410Z"
 }
