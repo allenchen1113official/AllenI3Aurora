@@ -64,15 +64,15 @@
     {
       "id": "cs_fin-defensive_20261212",
       "topic": "fin-defensive",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1FdZbDFZ28/",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg32qWNgfEa/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
         "error": null
       },
       "th": {
@@ -287,5 +287,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-12T19:32:01.193Z"
+  "generatedAt": "2026-12-13T02:56:15.121Z"
 }
