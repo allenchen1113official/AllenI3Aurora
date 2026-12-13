@@ -1,0 +1,26 @@
+13 則週日午間必讀：AI 證明數學猜想、DSRC 明日退場，為什麼科技人與投資人都該盯緊？
+今日關注動態｜艾倫極光午報 2026/12/13
+
+AI 走到「可驗證」的新階段，OpenAI 的廣義黎曼假設證明通過 Lean 形式化檢查；但 WSJ 也揭露它的收入成長大幅放緩。智慧交通這邊，美國 DSRC 明天正式退場，V2X 全面轉 C-V2X。美股則在美東 12/10 收盤 S&P 500 單日重挫 2.9%，台股 AI 供應鏈下週要繃緊神經。
+
+🤖 AI：OpenAI 廣義黎曼假設證明通過 Lean 檢查
+🔗 https://math.mit.edu/~drew/erh/
+
+🚦 智慧交通：美國 DSRC 12/14 退場，5.9 GHz 全面轉向 C-V2X
+🔗 https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-90/subpart-M
+
+💧 智慧水務：台水 AI 聲紋找漏水，漏水率降至 11.99%
+🔗 https://www.ithome.com.tw/news/178714
+
+💻 科技：Home Assistant 2026.12.2 重要安全更新，智慧家庭玩家快升級
+🔗 https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/
+
+📈 財經：輝達跌至 2026 年低點，10 月以來市值蒸發近 2.8 兆美元
+🔗 https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-hits-2026-low-190000488.html
+
+完整 13 則與來源，收藏起來慢慢看 📌 覺得有用就分享給朋友！
+
+本文僅供資訊參考，非投資建議。
+艾倫極光報報 ALLEN I³ AURORA
+
+#艾倫極光午報 #AI #人工智慧 #智慧交通 #ITS #CV2X #智慧水務 #智慧家庭 #科技新聞 #財經 #美股 #台股
