@@ -144,10 +144,10 @@
     {
       "id": "cs_yt-eog15BLdmh4_20261212",
       "topic": "yt-eog15BLdmh4",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1CqmNAuwJ4/",
         "error": null
       },
       "ig": {
@@ -287,5 +287,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T03:03:23.390Z"
+  "generatedAt": "2026-12-13T09:42:40.417Z"
 }
