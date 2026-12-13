@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_dailypick_20261213",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_weekly_20261213",
       "topic": "weekly",
       "queueState": "done",
@@ -98,6 +118,20 @@
       ]
     },
     {
+      "id": "cs_dailypick_20261213",
+      "topic": "dailypick",
+      "date": "20261213",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-13T18:50:03+08:00",
+      "title": "極光日報・每日來一股｜智邦 2345 12 面向健檢 2026/12/13",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_noon_20261213",
       "topic": "noon",
       "date": "20261213",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T09:42:40.417Z"
+  "generatedAt": "2026-12-13T10:52:28.600Z"
 }
