@@ -8,7 +8,7 @@
 | 後台設定 | Firestore `aurora_dailypick/overrides` | `pin`（指定下一檔，依序）、`skip`（不分析）；公開讀、管理者寫 |
 | 後台頁 | `admin/#dailypick`（`admin/dailypick.jsx`） | 分析順序／分析紀錄／新增股票、指定與略過、下載 CSV |
 | 更新程式 | `scripts/dailypick/update-queue.mjs`（純邏輯 `core.mjs`） | 測試 `node --test scripts/dailypick/dailypick.test.mjs` |
-| 分析引擎 | StockAdvisor repo `daily_pick/`、`skills/aurora-daily-pick/SKILL.md` | Claude 排程 `trig_015VCDQcyY63P2AixT6a4St8`「極光日報・每日來一股（交易日 17:41）」（台北週一至週五 17:41，綁定 Mac mini、用其 Chrome 抓官方資料；舊 trigger 皆已停用；本機排程備援設定見 `docs/DAILYPICK_MACMINI.md`，不可與此排程同時啟用） |
+| 分析引擎 | StockAdvisor repo `daily_pick/`、`skills/aurora-daily-pick/SKILL.md` | Claude 排程 `trig_01JMUAXono7JQPPdog2D9byy`「極光日報・每日來一股（每日 17:41）」＋`trig_01Ry179YweYhjcFnzmriGQao`「PilotOne 送審（每日 18:49）」（2026-12-09 移入 Claude 專案後的新 ID；舊 `trig_015VCDQcyY63P2AixT6a4St8` 已停用）（台北每日 17:41，綁定 Mac mini、用其 Chrome 抓官方資料；舊 trigger 皆已停用；本機排程備援設定見 `docs/DAILYPICK_MACMINI.md`，不可與此排程同時啟用） |
 
 ## 順序規則
 1. 後台「指定下一檔」（依指定順序）
@@ -21,7 +21,7 @@
 
 ## 每日流程（台北時間）
 - 16:47 `dailypick-queue.yml` 重算清單；17:23 再算一次（套用 16:47 後才儲存的後台指定／略過）；06:13 補位；監控代理丟棄時自動補跑
-- 17:41 Claude 排程 `trig_015VCDQcyY63P2AixT6a4St8`（交易日；StockAdvisor `python3 -m daily_pick.pick`）以 GitHub API 讀 `queue.json` 取第一檔待分析（能連到 Firestore 時再套一次後台設定；雲端環境通常連不到，所以後台設定請 17:20 前儲存）→ 分析 → `python3 -m daily_pick.record` 追加 `history.json` 推送 main → 觸發本 workflow 立即重排
+- 17:41 Claude 排程 `trig_01JMUAXono7JQPPdog2D9byy`（每日，非交易日以最近交易日資料；StockAdvisor `python3 -m daily_pick.pick`）以 GitHub API 讀 `queue.json` 取第一檔待分析（能連到 Firestore 時再套一次後台設定；雲端環境通常連不到，所以後台設定請 17:20 前儲存）→ 分析 → `python3 -m daily_pick.record` 追加 `history.json` 推送 main → 觸發本 workflow 立即重排
 - 資料量不足（上市 < 700 或上櫃 < 500 檔有市值）時不覆寫清單
 
 ## history.json 格式
@@ -68,3 +68,9 @@
 - `social-publish.yml` 匯入後偵測 `content/dailypick` 有變動即觸發 `focus-update.yml`（與週報／午報共用 `weekly_sync`），圖卡不必等 3 小時。
 - `coverage` 取文案「資料完整度 N%」（整數百分比），比排程原始值少小數位；`copywriter.py` 版型改動時同步調整 `recordFromCaption` 與 `parseFbCaption`。
 - 根因（2026-12-10 查明）：Mac mini 推送代理 `official.allen.dailypick-sync` 的 launchd 直接執行 Google Drive 內的 `dp_sync.sh`，macOS 不讓背景程式讀 `~/Library/CloudStorage`，所以只有手動執行 install.sh 時才推送（12/6 起完全停擺）。StockAdvisor PR #12 改成 launchd 跑本機副本、install.sh 以 launchd 試跑驗證，讀不到 Drive 時提示給 `/bin/bash` 完整磁碟取用權限；代理恢復後 `daily_pick.record` 會以正式紀錄取代補登紀錄。補登仍保留，作為代理故障時的保險。
+
+## 2026-12-13 修復紀錄
+
+- **PilotOne 送審被擋**：12/11、12/12 的送審包在匯入時被判 invalid（「文案未包含當日日期」）。資料基準日早於送審包日期時，文案只寫了資料基準日。StockAdvisor PR #15 讓兩個日期不同時，文案寫成「YYYY/MM/DD（週X）發布｜資料基準：…」；`latest-core.mjs` 的 `資料基準` 解析不受影響。
+- **12/11 誤判休市**：週五正常交易日卻用 12/10 的資料分析。SKILL.md 補上交易日判斷規則：週一至週五預設為交易日，要有休市公告，或 17:30 後重抓仍無當日資料，才當成休市。
+- **AllenI3Aurora 推送失敗**：12/11 起推送代理的 `history.json` rebase 都和網站補登衝突。StockAdvisor PR #14 改成每輪對齊遠端最新、重做登錄，並取代 backfilled 紀錄。

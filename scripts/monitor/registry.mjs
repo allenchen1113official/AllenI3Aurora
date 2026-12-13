@@ -102,7 +102,10 @@ export const CLAUDE_TASKS = [
   //   2026-11-25：改為綁定 Mac mini 的 Claude 排程 trig_015VCDQcyY63P2AixT6a4St8（台北交易日 17:41，排在 16:47／17:23 清單更新之後；
   //   執行時需 Mac mini 開機、Claude 桌面版與 Chrome 開著，才能用 Claude in Chrome 抓公開資訊觀測站等官方資料）。
   //   舊 trigger（trig_01AvzcAubP2YPje9PTMJ7JEA／trig_01VC1abuTATbeq5ZtLdr8i9y／trig_014g7ZgDMTzq5LY75tV9V7KG）一律停用、不可補跑。
-  { id: "trig_015VCDQcyY63P2AixT6a4St8", name: "極光日報・每日來一股", cron: "CRON_TZ=Asia/Taipei 41 17 * * 1-5", check: "",           kind: "produce" },
+  //   2026-12-09：排程移入 Claude 專案後換新 ID（舊 trig_015VCDQcyY63P2AixT6a4St8、trig_01P1b5rjdgbrTVauwgcGTAnn 顯示 moved_to_project、已停用），
+  //   改為每天 17:41 分析（不限交易日）＋18:49 PilotOne 送審包，兩者都綁定 Mac mini；推送由 Mac mini launchd official.allen.dailypick-sync 處理。
+  { id: "trig_01JMUAXono7JQPPdog2D9byy", name: "極光日報・每日來一股",              cron: "CRON_TZ=Asia/Taipei 41 17 * * *",   check: "",           kind: "produce" },
+  { id: "trig_01Ry179YweYhjcFnzmriGQao", name: "每日來一股｜PilotOne 送審",         cron: "CRON_TZ=Asia/Taipei 49 18 * * *",   check: "",           kind: "post", manual: true },
   // 艾倫極光週報（2026-12-02）：每週六 07:49 彙整上週日～週五日報 → Drive newsletter/week/<YYYYMMDD>/pilotone/（主題 weekly），綁定 Mac mini；SOP docs/WEEKLY_SOP.md
   { id: "trig_01Fc8rbze7tsazyhjvcGASYq", name: "艾倫極光週報｜PilotOne 送審",   cron: "CRON_TZ=Asia/Taipei 49 7 * * 6",   check: "",           kind: "post", manual: true },
   // 艾倫極光月報（2026-12-04）：每月 1 日 06:43 彙整上個月日報／午報／週報 → Drive newsletter/month/<YYYYMMDD>/pilotone/（主題 monthly），綁定 Mac mini；SOP docs/MONTHLY_SOP.md
