@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-11",
+  "dateLabel": "2026.12.11",
+  "basis": "12/11（週五）",
+  "code": "2345",
+  "name": "智邦",
+  "market": "TWSE",
+  "industry": "通信網路業",
+  "score": 58.5,
+  "light": "黃燈",
+  "rating": "中性",
+  "tone": "yellow",
+  "quality": 68.8,
+  "timing": 55.9,
+  "risk": 31.6,
+  "coverage": 0.94,
+  "action": "觀察",
+  "id": "20261213-2345",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261213-2345",
+  "headline": "智邦2345健檢58.5分：成長動能面最強、資金與市場面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 1535,
+  "chgPct": "-8.90%",
+  "strongest": {
+    "name": "成長動能面",
+    "score": 76.9
+  },
+  "weakest": {
+    "name": "資金與市場面",
+    "score": 28.6
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 58.4
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 48.7
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 61.5
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 74.5
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 65.5
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 67.6
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 28.6
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 32.3
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 76.9
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 50.3
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 74.5
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 58.4,
+      "points": [
+        "11月營收 465.99 億元，年增 106.6%、月增 4.34%",
+        "單季 EPS 23.39 元（去年同季 14 元）、累計 58.09 元",
+        "單季毛利率 17.62%（上季 19.7%、去年同季 17.16%）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 48.7,
+      "points": [
+        "近 5 日外資 -4,410 張、投信 +5,152 張、自營商 -112 張",
+        "千張大戶 57.85% → 57.95%；融資 2,681 → 1,953 張（20 日 -27.2%）"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 61.5,
+      "points": [
+        "月線 1509.5、季線 1701.33；均線糾結；RSI 48.17",
+        "個股 +1.0%／大盤 -15.7%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 67.6,
+      "points": [
+        "本益比 21.02 倍、淨值比 10.46 倍、殖利率 0.98%",
+        "合理價 2,361.8＝本益比法 2,375.3（近四季 EPS 73.04 × 一年本益比中位數 32.5）×70% ＋ 淨值比法 2,330.4（每股淨值 × 一年淨值比中位數 15.88）×30%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 28.6 分：加權指數 36,814；MA20 39,424、MA60 44,015；20 日 -15.7%",
+        "風險面 32.3 分（越高越安全）：近一年最大回撤 -55.27%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 2360,
+    "entryLow": 1300,
+    "entryHigh": 1535,
+    "stop": 1190,
+    "tp1": 2225,
+    "target": 2655
+  },
+  "indicators": "共 113 項指標：官方資料重算 65 項、AI 依公開資訊評估 35 項（圖卡標 ◇）、資料未取得 13 項（不當 0 分）。資料完整度 94%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261213/_publish/2345_FB_1200x630_20261213.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261213/_publish/2345_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261213.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261213/_publish/2345_IG_2_D01-D04_1080x1350_20261213.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261213/_publish/2345_IG_3_D05-D08_1080x1350_20261213.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261213/_publish/2345_IG_4_D09-D12_1080x1350_20261213.jpg"
+    }
+  ],
+  "summary": "智邦（2345）12 面向健檢：綜合 58.5 分、黃燈・中性，模型判讀「觀察」；品質 68.8／時機 55.9／安全 31.6；最強 成長動能面 76.9 分、最弱 資金與市場面 28.6 分；資料基準 12/11（週五）收盤，非投資建議。",
+  "hashtags": "#智邦 #2345 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+}
