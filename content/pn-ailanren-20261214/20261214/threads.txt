@@ -1,0 +1,8 @@
+刪掉 90% harness，Agent 為何更省？分數同為 70%、每題成本差 3 美元
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/14
+🎧 節目來源：AI懶人報〈EP512 – 刪掉 90% 的 harness，Agen…〉
+
+大家都在幫 agent 加工具、加規則，Google DeepMind 的 Philipp Schmid 卻把 harness 刪掉九成，只留一個 bash。約 350 題測四種 harness，分數都在 70% 左右，每題成本卻從 2.33 到 5.33 美元。最反直覺的是：只看準確率，根本看不出差別。你的 agent 現在是越加越重，還是你有想過該刪哪一層？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261214#pn-ailanren-20261214
+#Podcast重點筆記

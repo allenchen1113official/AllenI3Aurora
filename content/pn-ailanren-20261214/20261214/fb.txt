@@ -1,0 +1,26 @@
+刪掉 90% harness，Agent 為何更省？分數同為 70%、每題成本差 3 美元
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜今日關注動態｜常聽 Podcast 重點筆記 2026/12/14（週一）
+
+🎧 節目來源：AI懶人報〈EP512 – 刪掉 90% 的 harness，Agent 反而更好？Google DeepMind 工程師的實驗｜AI Engineer 演講重點〉（2026-12-14・8 分）
+
+你的 agent 是不是有十幾個工具，system prompt 還寫滿「一定要」「絕對不要」？
+Google DeepMind 的 Philipp Schmid 反過來，把自己的 harness 刪掉九成，只留一個 bash 工具。
+
+AI懶人報 EP512 整理這場 AI Engineer Code Summit 演講，重點有四個：
+1️⃣ 模型後訓練時只看最後的分數，沒人規定它非用哪個工具，很多專用工具只是讓它繞路。
+2️⃣ 一個 bash 加上很短的 system prompt，就能取代讀檔、改檔、subagent、計畫與記憶這些工具。
+3️⃣ 約 350 題測四種 harness，分數都在 70% 左右，每題成本卻從 2.33 美元到 5.33 美元。
+4️⃣ 越強的模型越會在一次 bash 呼叫裡串多個指令，所以除了準確率，也要開始測 token 效率。
+
+每個新模型出來，都值得重測一次你的工具和 system prompt。
+
+你的 agent harness 裡，哪一層你最想先刪掉？留言聊聊 👇
+
+💡 一句話總結：模型越強，harness 越該精簡；只看準確率看不出成本差異。
+
+📝 康乃爾筆記全文：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261214#pn-ailanren-20261214
+🎧 收聽原節目：https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/3e7df70f-a44e-4708-8a4c-65f8cd90839b
+
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AIAgent #Harness #GoogleDeepMind #Gemini #Bash #TokenEfficiency #AIEngineer #MCP
