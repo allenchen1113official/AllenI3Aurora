@@ -1,5 +1,194 @@
 [
   {
+    "ymd": "20261214",
+    "date": "2026.12.14",
+    "dateLabel": "2026/12/14（一）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.14 OpenAI 推出旗艦模型 GPT-6.3 Astra，Anthropic 執行長 Amodei 同時呼籲為 AI 自我改進「設限速」，前沿模型競賽與安全治理同步升溫。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "OpenAI 推出旗艦模型 GPT-6.3 Astra，Anthropic 執行長 Amodei 同時呼籲為 AI 自我改進「設限速」，前沿模型競賽與安全治理同步升溫。",
+      "Azure 全球服務中斷，印度 IndiGo 因微軟服務異常取消約一成航班，雲端單點故障已直接衝擊運輸營運。",
+      "六大外資喊台積電目標價 3,088–4,410 元，PTT 鄉民卻質疑「邊喊邊賣」；美股本週焦點是甲骨文、美光財報。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "OpenAI 推出 GPT-6.3 Astra：原生影音感知、可連續運作 24 小時",
+            "text": "OpenAI 於 12/11 推出旗艦模型 GPT-6.3 Astra，主打原生音訊與影片感知、最長 24 小時持續運作模式，Plus／Pro／Business 方案額度提高至 3 倍，API 標準定價不變。獵豹移動董事長傅盛稱 5 分鐘就生成網頁版遊戲原型，顯示代理式開發門檻再降，軟體與內容產業分工將重新洗牌。",
+            "sources": [
+              {
+                "name": "經濟日報",
+                "url": "https://money.udn.com/money/story/5603/9937166"
+              }
+            ]
+          },
+          {
+            "title": "Anthropic 執行長 Amodei 上《60 Minutes》：主張由政府為 AI 自我改進「限速」",
+            "text": "Amodei 表示 AI 系統的運作方式仍未被完全理解，業界需高度重視安全；他主張讓 AI 自我改進速度降到人類跟得上的程度、由政府機構設定上限，但反對全面禁止，並提到可能需要類似冷戰核武協議的中美 AI 安全規範。這代表 AI 監管討論正從「要不要管」走向「怎麼管」。",
+            "sources": [
+              {
+                "name": "CBS News",
+                "url": "https://www.cbsnews.com/news/9-takeaways-anthropic-ceo-dario-amodeis-60-minutes-interview/"
+              }
+            ]
+          },
+          {
+            "title": "研究估算：AI 每 15 天產出的文字量，相當於整個公開網際網路",
+            "text": "sid.ai 的研究比較 LLM 輸出與人類既有文字總量，估算 AI 約每 15 天就寫出一個「公開網際網路」的量。對搜尋、內容平台與模型訓練資料品質而言，「合成內容稀釋真實資料」將是長期議題。",
+            "sources": [
+              {
+                "name": "sid.ai",
+                "url": "https://www.sid.ai/research/llm-output-vs-human-text"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "Tesla Cybercab 邁阿密路口遭皮卡撞擊，警方：皮卡不當左轉",
+            "text": "邁阿密警方表示，Cybercab 於週日在西北第七大道與第 19 街路口依車道正常左轉時，遭一輛不當左轉的皮卡撞上，無人受傷。無人駕駛車隊上路後，與人類駕駛混流的路口衝突處理、事故責任判定與資料公開，將是 ITS 管理的實務重點。",
+            "sources": [
+              {
+                "name": "NBC 6 South Florida",
+                "url": "https://www.nbcmiami.com/news/local/cybercab-and-pickup-truck-collided-in-miami-police-say/3900002/"
+              }
+            ]
+          },
+          {
+            "title": "紐約 PATH 號誌故障打亂週末通勤，列車已恢復服務",
+            "text": "連接紐約與紐澤西的 PATH 列車因號誌系統問題，週末改採調整班表行駛，現已恢復。軌道號誌是運輸系統的關鍵基礎設施，老舊號誌汰換與故障應變機制仍是都會軌道營運的痛點。",
+            "sources": [
+              {
+                "name": "Gothamist",
+                "url": "https://gothamist.com/news/path-trains-running-on-a-modified-schedule-after-signal-issues-disrupted-weekend-travel"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "英國泰晤士水務救助方案恐將債務計入政府帳目",
+            "text": "彭博報導，泰晤士水務（Thames Water）的救助計畫可能讓其債務被計入英國政府資產負債表。水務公司財務體質與管網投資缺口，正從企業問題演變為公共財政問題，也凸顯智慧水務投資的融資模式需要重新設計。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-14/thames-water-rescue-plan-risks-putting-debt-on-uk-books"
+              }
+            ]
+          },
+          {
+            "title": "Xylem Vue 開發水務 AI 代理，強調資料治理由水公司掌握（延續關注）",
+            "text": "Xylem Vue 推出 AI 代理協調與治理層「Vue Harness」，搭配其 Smart Water Engine，讓 AI 在水務操作決策中可被追溯，同時讓水公司保有資料與決策控制權。面對人力退休潮與基礎設施老化，「可解釋、可治理」是水務導入 AI 的前提。",
+            "sources": [
+              {
+                "name": "Water Online",
+                "url": "https://www.wateronline.com/doc/xylem-vue-is-developing-ai-agents-to-improve-decision-making-and-data-governance-for-water-operators-0001"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "Azure 全球服務中斷，IndiGo 取消約 10% 航班",
+            "text": "微軟 Azure 發生全球性服務中斷，印度最大航空公司 IndiGo 因此取消約一成航班。關鍵營運系統集中於單一雲端，一旦中斷即外溢到實體交通，多雲備援與降級運作計畫的重要性再度浮現。",
+            "sources": [
+              {
+                "name": "Azure 狀態頁",
+                "url": "https://azure.status.microsoft/en-us/status"
+              },
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-s-indigo-cancels-flights-amid-microsoft-services-outage"
+              }
+            ]
+          },
+          {
+            "title": "Dropbear SSH 時序洩漏漏洞（CVE-2026-146431）可提取 ECDSA 私鑰",
+            "text": "輕量 SSH 實作 Dropbear 被揭露時序側通道漏洞，攻擊者可能藉此推導出 ECDSA 私鑰。Dropbear 廣泛用於路由器與嵌入式／IoT 設備，智慧家庭與場域設備管理者應盡快確認韌體版本並更新。",
+            "sources": [
+              {
+                "name": "NVD",
+                "url": "https://nvd.nist.gov/vuln/detail/cve-2026-146431"
+              }
+            ]
+          },
+          {
+            "title": "WSJ：用「一毫秒測試」阻止輝達 AI 晶片流入中國",
+            "text": "《華爾街日報》報導一項以網路延遲判斷晶片實際所在位置的「一毫秒測試」，用來防堵輝達 AI 晶片轉運到中國。出口管制正從文件審查走向技術手段驗證，將影響 AI 伺服器供應鏈與雲端業者的合規成本。",
+            "sources": [
+              {
+                "name": "WSJ",
+                "url": "https://www.wsj.com/tech/the-one-millisecond-test-designed-to-keep-nvidia-ai-chips-out-of-china-e1d9080f"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "美股期貨週日走高，市場等待甲骨文、美光財報",
+            "text": "Barron's 報導，美股期貨週日晚間上漲，投資人等待本週甲骨文與美光財報，以檢驗 AI 資料中心需求與記憶體景氣。此為期貨盤中動向（美股夜盤時段），不代表正規盤收盤結果。",
+            "sources": [
+              {
+                "name": "Barron's",
+                "url": "https://www.barrons.com/articles/stock-futures-sunday-trading-4ad67214"
+              }
+            ]
+          },
+          {
+            "title": "阿斯利康傳將以約 105 億美元收購罕見病藥廠 Rhythm",
+            "text": "彭博引述《華爾街日報》，阿斯利康接近以約 105 億美元收購 Rhythm Pharmaceuticals；同日 Expro 也宣布以 35 億美元收購 Baker Hughes 海底業務。年底大型併購仍活躍，生技與能源設備是資金重新配置的方向。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-14/astrazeneca-nears-10-5-billion-deal-for-rhythm-wsj-reports"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議｜六大外資喊台積電目標價 3,088–4,410 元，PTT 鄉民：「你先買」",
+            "text": "PTT 股票板轉貼報導，摩根大通、花旗、高盛、瑞銀、麥格理、摩根士丹利預估台積電目標價落在 3,088 至 4,410 元，並預期 2027 年營收年增 35%–40%。該文推文逾 70 則，多數鄉民質疑外資「一邊喊多、一邊賣超」，反映散戶對外資報告的信任度偏低（社群熱議，非事實陳述）。",
+            "sources": [
+              {
+                "name": "PTT 股票板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1797212180.A.F48.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1VQ2nMqDiJaA0S0LHj2ZXSbPa_vkrUeTf/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-14T03:54:22.752Z"
+  },
+  {
     "ymd": "20261213",
     "date": "2026.12.13",
     "dateLabel": "2026/12/13（日）",
