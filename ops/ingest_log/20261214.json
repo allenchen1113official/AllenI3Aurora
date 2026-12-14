@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261214",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261214_20261214",
       "topic": "pn-yutinghao-20261214",
       "queueState": "draft",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261214",
+      "topic": "noon",
+      "date": "20261214",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-14T11:34:39+08:00",
+      "title": "13 則午間必讀：Azure 一斷、航班就停，為什麼雲端風險會牽動你的 AI 與台股布局？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261214_20261214",
       "topic": "pn-yutinghao-20261214",
       "date": "20261214",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-14T02:42:31.605Z"
+  "generatedAt": "2026-12-14T03:53:44.361Z"
 }
