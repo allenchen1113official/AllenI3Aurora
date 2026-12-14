@@ -1,5 +1,18 @@
 [
   {
+    "no": "heatmap-20261211",
+    "kind": "熱力圖",
+    "date": "2026.12.11",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.11",
+    "cover": "https://drive.google.com/thumbnail?id=18ccFg1O9TpCEr1S_olMjkhnhVHiDxTMs&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=18ccFg1O9TpCEr1S_olMjkhnhVHiDxTMs&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=18ccFg1O9TpCEr1S_olMjkhnhVHiDxTMs&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=1VhhjQN1A5Xc17mr0wbHw-3aiVqYE_RKY&sz=w1600",
+    "summary": "加權指數收 36,814.39 點，重挫 2,065.73 點（-5.31%），創史上第6大收盤跌點。電子權值與千金股領跌，PCB、載板、散熱重災區；電信、食品等內需類股相對抗跌。，權值股：台積電 -4.74%、聯發科 -8.17%、台達電 -8.…",
+    "items": 2
+  },
+  {
     "no": "heatmap-20261210",
     "kind": "熱力圖",
     "date": "2026.12.10",

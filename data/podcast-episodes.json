@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T03:54:48.360Z",
+ "updatedAt": "2026-12-14T10:14:19.596Z",
  "items": [
   {
    "show": "財經一路發",
@@ -14,23 +14,23 @@
   },
   {
    "show": "兆華與股惑仔",
-   "title": "EP1243｜還是怕融資困難這題！Nscale停建資料中心，輝達只租不售策略，台積電缺工缺料，未來半年停滯難免，如何應對？操盤手 黃豐凱",
-   "date": "2026.12.11",
-   "duration": "34m",
+   "title": "EP1244｜美股反彈我們彈不動，內資在沖資安和生技，大家都缺錢，利率走向成為股市扭轉的關鍵工具？央行也要升息？ft.型男股神 陳威良",
+   "date": "2026.12.14",
+   "duration": "40m",
    "tone": "intelligence",
-   "url": "https://player.soundon.fm/p/91be014b-9f55-4bf3-a910-b232eda82d11/episodes/2f68b59d-5e62-4019-a5ee-a0d6c4875e50",
-   "summary": "還是怕融資困難這題！Nscale停建資料中心，輝達只租不售策略，台積電缺工缺料，未來半年停滯難免，如何應對？",
+   "url": "https://player.soundon.fm/p/91be014b-9f55-4bf3-a910-b232eda82d11/episodes/7382ffae-1134-4d78-ac58-3f6a0a569a45",
+   "summary": "美股反彈我們彈不動，內資在沖資安和生技，大家都缺錢，利率走向成為股市扭轉的關鍵工具？央行也要升息？\n期貨交易新選擇！主動式ETF期貨 12/14 正式登場！\n📣 ETF 家族再添新成員！期交所於 12 月 14 日推出首批「主動式 ETF 期貨」，結合主動式 ETF 的選股特色與期貨多空交易機制，提供投資人更多元的交易選擇與風險管理工具！\n✨ 首批上市 2 檔主動式 ETF 期貨\n🔹 主動統一台股增長 ETF 期貨（00981A）\n🔹 主動復華未來 50 ETF 期貨（00991A）",
    "status": "published",
    "source": "rss"
   },
   {
    "show": "AI懶人報",
-   "title": "EP511 – Google Nano Banana 3 實測：只改一個地方，繁中海報、分圖層、透明背景一次看",
-   "date": "2026.12.13",
-   "duration": "7m",
+   "title": "EP512 – 刪掉 90% 的 harness，Agent 反而更好？Google DeepMind 工程師的實驗｜AI Engineer 演講重點",
+   "date": "2026.12.14",
+   "duration": "8m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/72b0298b-b41c-478d-a5e4-5b61250d70ce",
-   "summary": "・選取：點一下、圈一下或用講的，只改畫面裡的一個東西\n・分圖層：背景、物件、文字分開，被擋住的地方會自己補出來\n・透明背景：Gemini 直接下載透明 PNG\n・文字：繁中標題寫得準，可以指定字型、色碼；背景小招牌的字還是會亂寫，交出去前放大檢查\n・品牌一致：一次最多 14 張參考圖\n・官方評測：改圖四項都贏 Nano Banana 2.1 和 GPT-Image-2.5，套畫風 2.1 比較高\n・Gemini：18 歲以上免費可用，額度每 5 小時恢復、直到每週上限；免費下載 1K、付費 2K",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/3e7df70f-a44e-4708-8a4c-65f8cd90839b",
+   "summary": "你的 agent 有十幾個工具、system prompt 寫滿「一定要」跟「絕對不要」？Google DeepMind 的 Philipp Schmid 反過來，把自己的 harness 刪到只剩一個 bash 工具——準確率差不多，花的 token 跟錢反而少很多。\n這一集整理他在 AI Engineer Code Summit 2026 的演講「I deleted 90% of my harness (And It Got Better)」：",
    "status": "published",
    "source": "rss"
   },
