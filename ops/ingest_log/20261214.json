@@ -4,20 +4,20 @@
     {
       "id": "cs_txf-flash_20261214",
       "topic": "txf-flash",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1FYcYs71ow/",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg7oTgilN7T/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/BiM2_oEvYd",
         "error": null
       }
     },
@@ -378,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-14T14:04:08.379Z"
+  "generatedAt": "2026-12-14T14:11:19.182Z"
 }
