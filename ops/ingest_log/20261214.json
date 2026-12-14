@@ -84,20 +84,20 @@
     {
       "id": "cs_heatmap_20261214",
       "topic": "heatmap",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1XgB9diMQJ/",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg7qG6OFGvg/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/F7zzsEgao",
         "error": null
       }
     },
@@ -116,8 +116,8 @@
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/EOeA0hObM",
         "error": null
       }
     },
@@ -378,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-14T14:18:28.785Z"
+  "generatedAt": "2026-12-14T14:25:40.135Z"
 }
