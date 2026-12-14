@@ -1,6 +1,56 @@
 {
- "updatedAt": "2026-12-04T10:19:36+08:00",
+ "updatedAt": "2026-12-14T23:57:29+00:00",
  "items": [
+  {
+   "id": "pcAHBLaR3jY",
+   "title": "DeepMind 的 AI 正在做我一直希望 AI 能做的事",
+   "author": "Two Minute Papers",
+   "channelUrl": "https://www.youtube.com/channel/UCbfYPyITQ-7l4upoX8nvctg",
+   "url": "https://www.youtube.com/watch?v=pcAHBLaR3jY",
+   "date": "2026-12-14",
+   "duration": "6 分 3 秒",
+   "category": "AI 應用",
+   "headline": "DeepMind AlphaFold Kinome 如何從 372 個激酶嫌犯中找出真兇？",
+   "thumbnail": "https://i.ytimg.com/vi/pcAHBLaR3jY/hqdefault.jpg",
+   "summary": [
+    "人體蛋白質上的磷酸標籤，超過 95% 不知道是哪種激酶加上去的",
+    "DeepMind 推出 AlphaFold Kinome（AFK），預測是哪個激酶下的手",
+    "關鍵做法是把視野拉遠，看激酶如何抓住蛋白質，而非只看標籤附近",
+    "已公開橫跨六種生物逾 1.5 億筆預測，學術研究者可免費查詢",
+    "限制：只判斷「可能」而非「實際」，且略過酪胺酸激酶"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "問題是什麼",
+      "note": "激酶替蛋白質加磷酸標籤下指令，但超過 95% 的標籤無人知道是誰加的"
+     },
+     {
+      "cue": "為何重要",
+      "note": "激酶失靈會讓細胞過度增生，與癌症有關；已有 94 種 FDA 核准藥物針對失靈激酶"
+     },
+     {
+      "cue": "AFK 怎麼做",
+      "note": "對 372 種人類激酶逐一比對，把視野拉遠看抓握蛋白質的方式，不只看標籤周圍"
+     },
+     {
+      "cue": "成果與資料庫",
+      "note": "六種生物逾 1.5 億筆預填預測，學術界可免費搜尋，研究由數月縮短到數天"
+     },
+     {
+      "cue": "限制",
+      "note": "只能判斷激酶有沒有可能加標籤，不代表實際發生；略過酪胺酸激酶"
+     }
+    ],
+    "summary": "AFK 用 AlphaFold 技術預測哪個激酶加了磷酸標籤，為癌症等藥物研發加速，但仍有限制。"
+   },
+   "added": "20261215",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/pcAHBLaR3jY-20261215_FB.png",
+    "ig": "assets/ytnotes/pcAHBLaR3jY-20261215_IG.png"
+   }
+  },
   {
    "id": "eog15BLdmh4",
    "title": "AI 能幫我們發現什麼？",
