@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_dailypick_20261214",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261214_20261214",
       "topic": "pn-yutinghao-20261214",
       "queueState": "draft",
@@ -111,6 +131,20 @@
       "auto": false,
       "producedAt": "2026-12-14T08:10:20+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/14（週一）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_dailypick_20261214",
+      "topic": "dailypick",
+      "date": "20261214",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-14T18:49:57+08:00",
+      "title": "極光日報・每日來一股｜元大金 2885 12 面向健檢 2026/12/14",
       "channels": [
         "fb",
         "ig",
@@ -174,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-14T09:01:57.657Z"
+  "generatedAt": "2026-12-14T10:56:56.911Z"
 }
