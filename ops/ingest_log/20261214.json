@@ -4,20 +4,20 @@
     {
       "id": "cs_tsm-prebrief_20261214",
       "topic": "tsm-prebrief",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1CgL7k7B3c/",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg6I7dqziMY/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/ERKWMaSD0",
         "error": null
       }
     },
@@ -72,5 +72,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-14T00:12:53.982Z"
+  "generatedAt": "2026-12-14T00:19:57.899Z"
 }
