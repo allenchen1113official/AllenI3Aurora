@@ -182,6 +182,26 @@
       }
     },
     {
+      "id": "cs_pn-dcf-20261214_20261214",
+      "topic": "pn-dcf-20261214",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261214_20261214",
       "topic": "pn-yutinghao-20261214",
       "queueState": "done",
@@ -322,6 +342,20 @@
       ]
     },
     {
+      "id": "cs_pn-dcf-20261214_20261214",
+      "topic": "pn-dcf-20261214",
+      "date": "20261214",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-14T23:08:53+08:00",
+      "title": "AI完美風暴要慌嗎？3個關鍵看懂聯發科上看7000的邏輯",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261214_20261214",
       "topic": "pn-yutinghao-20261214",
       "date": "20261214",
@@ -378,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-14T14:40:15.512Z"
+  "generatedAt": "2026-12-14T15:16:23.721Z"
 }
