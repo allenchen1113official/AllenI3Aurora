@@ -124,20 +124,20 @@
     {
       "id": "cs_industryflow_20261214",
       "topic": "industryflow",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1JuQBmPDA3/",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg7qiMIlGvg/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/FgQXM9o7-",
         "error": null
       }
     },
@@ -164,10 +164,10 @@
     {
       "id": "cs_pn-caijing-20261214_20261214",
       "topic": "pn-caijing-20261214",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1A9zNTuK71/",
         "error": null
       },
       "ig": {
@@ -204,20 +204,20 @@
     {
       "id": "cs_pn-zhaohua-20261214_20261214",
       "topic": "pn-zhaohua-20261214",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1EHRo5GsPW/",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg7q9WZziAu/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/F3mThlu3U",
         "error": null
       }
     }
@@ -378,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-14T14:25:40.135Z"
+  "generatedAt": "2026-12-14T14:32:59.319Z"
 }
