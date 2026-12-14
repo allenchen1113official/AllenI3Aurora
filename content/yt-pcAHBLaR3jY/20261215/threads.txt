@@ -1,0 +1,12 @@
+DeepMind AlphaFold Kinome 如何從 372 個激酶嫌犯中找出真兇？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/15
+📺 影片來源：Two Minute Papers〈DeepMind 的 AI 正在做我一直希望 AI 能做的事〉（YouTube・2026-12-14・6 分 3 秒｜原標題：DeepMind's AI Is Doing What I Always Hoped AI Would Do）
+
+① 人體蛋白質上的磷酸標籤，超過 95% 不知道是哪種激酶加上去的
+② DeepMind 推出 AlphaFold Kinome（AFK），預測是哪個激酶下的手
+③ 關鍵做法是把視野拉遠，看激酶如何抓住蛋白質，而非只看標籤附近
+
+💡 一句話總結：AFK 用 AlphaFold 技術預測哪個激酶加了磷酸標籤，為癌症等藥物研發加速，但仍有限制。
+
+原片：https://www.youtube.com/watch?v=pcAHBLaR3jY
+#YouTube重點筆記

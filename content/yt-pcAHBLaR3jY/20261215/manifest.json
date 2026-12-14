@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-pcAHBLaR3jY",
+  "date": "2026-12-15",
+  "title": "DeepMind AlphaFold Kinome 如何從 372 個激酶嫌犯中找出真兇？",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=pcAHBLaR3jY#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_pcAHBLaR3jY_20261215_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_pcAHBLaR3jY_20261215_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_pcAHBLaR3jY_20261215_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-15T07:57:25+08:00"
+}
