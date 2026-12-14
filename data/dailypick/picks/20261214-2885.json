@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-14",
+  "dateLabel": "2026.12.14",
+  "basis": "12/14（週一）",
+  "code": "2885",
+  "name": "元大金",
+  "market": "TWSE",
+  "industry": "金融保險",
+  "score": 63.5,
+  "light": "黃燈",
+  "rating": "中性",
+  "tone": "yellow",
+  "quality": 73.7,
+  "timing": 47.9,
+  "risk": 63.8,
+  "coverage": 0.89,
+  "action": "觀察",
+  "id": "20261214-2885",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261214-2885",
+  "headline": "元大金2885健檢63.5分：基本面 81 分、技術面僅 28 分｜該等什麼訊號？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 58,
+  "chgPct": "-2.36%",
+  "strongest": {
+    "name": "交易策略與投資適配面",
+    "score": 86
+  },
+  "weakest": {
+    "name": "資金與市場面",
+    "score": 20.7
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 81.1
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 49.2
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 27.6
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 61.8
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 57.8
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 70.9
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 20.7
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 74.6
+    },
+    {
+      "code": "D09",
+      "name": "公司治理面",
+      "score": 83.3
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 61.7
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 50.3
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 86
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 81.1,
+      "points": [
+        "10月營收 128.8 億元，年增 3.02%、月增 -13.72%",
+        "單季 EPS 1.32 元（去年同季 0.91 元）、累計 3.96 元",
+        "年化 ROE 19.44%、ROA 1.54%（金融業不計毛利率）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 49.2,
+      "points": [
+        "近 5 日外資 -9,210 張、投信 +3,034 張、自營商 +4,001 張",
+        "千張大戶 80.6% → 80.48%；"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 27.6,
+      "points": [
+        "月線 62.77、季線 67.74；均線糾結；RSI 34.55",
+        "個股 -15.6%／大盤 -9.8%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 70.9,
+      "points": [
+        "本益比 12.42 倍、淨值比 1.97 倍、殖利率 3.79%",
+        "合理價 68.7＝本益比法 80.1（近四季 EPS 4.83 × 一年本益比中位數 16.6）×30% ＋ 淨值比法 63.9（每股淨值 × 一年淨值比中位數 2.17）×70%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 20.7 分：加權指數 37,028；MA20 39,224、MA60 43,868；20 日 -9.8%",
+        "風險面 74.6 分（越高越安全）：近一年最大回撤 -20.98%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 68.7,
+    "entryLow": 55.3,
+    "entryHigh": 58,
+    "stop": 52.6,
+    "tp1": 68.8,
+    "target": 77.3
+  },
+  "indicators": "共 117 項指標：官方資料重算 64 項、AI 依公開資訊評估 38 項（圖卡標 ◇）、資料未取得 15 項（不當 0 分）。資料完整度 89%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261214/_publish/2885_FB_1200x630_20261214.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261214/_publish/2885_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261214.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261214/_publish/2885_IG_2_D01-D04_1080x1350_20261214.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261214/_publish/2885_IG_3_D05-D08_1080x1350_20261214.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261214/_publish/2885_IG_4_D09-D12_1080x1350_20261214.jpg"
+    }
+  ],
+  "summary": "元大金（2885）12 面向健檢：綜合 63.5 分、黃燈・中性，模型判讀「觀察」；最強 交易策略與投資適配面 86.0 分、最弱 資金與市場面 20.7 分；資料基準 12/14（週一）收盤，非投資建議。",
+  "hashtags": "#元大金 #2885 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+}
