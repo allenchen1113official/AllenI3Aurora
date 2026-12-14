@@ -142,8 +142,68 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261214_20261214",
+      "topic": "pn-ailanren-20261214",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-caijing-20261214_20261214",
+      "topic": "pn-caijing-20261214",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261214_20261214",
       "topic": "pn-yutinghao-20261214",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261214_20261214",
+      "topic": "pn-zhaohua-20261214",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -234,6 +294,34 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261214_20261214",
+      "topic": "pn-ailanren-20261214",
+      "date": "20261214",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-14T20:39:41+08:00",
+      "title": "刪掉 90% harness，Agent 為何更省？分數同為 70%、每題成本差 3 美元",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-caijing-20261214_20261214",
+      "topic": "pn-caijing-20261214",
+      "date": "20261214",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-14T20:31:55+08:00",
+      "title": "指數沒破底、個股先破底？3個重點看懂資安股為何逆勢走強",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261214_20261214",
       "topic": "pn-yutinghao-20261214",
       "date": "20261214",
@@ -241,6 +329,20 @@
       "auto": false,
       "producedAt": "2026-12-14T10:39:20+08:00",
       "title": "聯準會重啟購債是救命水還是杯水車薪？3大壓抑美股原因一次看",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261214_20261214",
+      "topic": "pn-zhaohua-20261214",
+      "date": "20261214",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-14T20:36:17+08:00",
+      "title": "台股為何彈不動？3個觀察：內資沖資安、資金轉生技、央行升息",
       "channels": [
         "fb",
         "ig",
@@ -276,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-14T12:08:35.201Z"
+  "generatedAt": "2026-12-14T12:44:21.977Z"
 }
