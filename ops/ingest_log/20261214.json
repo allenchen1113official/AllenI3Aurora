@@ -40,6 +40,26 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_pn-yutinghao-20261214_20261214",
+      "topic": "pn-yutinghao-20261214",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -51,6 +71,20 @@
       "auto": false,
       "producedAt": "2026-12-14T08:10:20+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/14（週一）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-yutinghao-20261214_20261214",
+      "topic": "pn-yutinghao-20261214",
+      "date": "20261214",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-14T10:39:20+08:00",
+      "title": "聯準會重啟購債是救命水還是杯水車薪？3大壓抑美股原因一次看",
       "channels": [
         "fb",
         "ig",
@@ -72,5 +106,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-14T00:19:57.899Z"
+  "generatedAt": "2026-12-14T02:42:31.605Z"
 }
