@@ -184,10 +184,10 @@
     {
       "id": "cs_pn-dcf-20261214_20261214",
       "topic": "pn-dcf-20261214",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1AMDUK6BEi/",
         "error": null
       },
       "ig": {
@@ -412,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-14T15:16:23.721Z"
+  "generatedAt": "2026-12-14T15:23:39.251Z"
 }
