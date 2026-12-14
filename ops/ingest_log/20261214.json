@@ -64,10 +64,10 @@
     {
       "id": "cs_noon_20261214",
       "topic": "noon",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1A1y4MHEQx/",
         "error": null
       },
       "ig": {
@@ -378,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-14T12:44:21.977Z"
+  "generatedAt": "2026-12-14T13:49:31.723Z"
 }
