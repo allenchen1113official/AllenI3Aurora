@@ -421,6 +421,46 @@ export function loopActive(wf, now = Date.now()) {
   });
 }
 
+/* ---------------- Firestore 每日配額（2026-12-15） ----------------
+   Spark 方案：每日 5 萬次讀取／2 萬次寫入，用完後所有讀寫回 RESOURCE_EXHAUSTED（gRPC code 8），
+   直到美西午夜（America/Los_Angeles 00:00＝台北 16:00，夏令 15:00）重置。 */
+export function isQuotaError(e) {
+  if (e && (e.code === 8 || e.code === "resource-exhausted")) return true;
+  const s = `${(e && e.message) || (typeof e === "string" ? e : "")}`;
+  return /RESOURCE_EXHAUSTED|resource-exhausted|quota exceeded/i.test(s);
+}
+export function nextQuotaReset(now = Date.now()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", hourCycle: "h23" })
+    .formatToParts(new Date(now)).map((x) => [x.type, +x.value]));
+  for (const off of [7, 8]) {
+    const t = Date.UTC(p.year, p.month - 1, p.day + 1, off);
+    const h = +new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(new Date(t));
+    if (h === 0) return t;
+  }
+  return Date.UTC(p.year, p.month - 1, p.day + 1, 8);
+}
+/* q：{ checked（本輪 Firestore 讀寫有成功）, exhausted, error } → 告警項目 */
+export function evaluateQuota(q, now = Date.now()) {
+  const reset = nextQuotaReset(now);
+  if (q && q.exhausted) {
+    return { status: "fail", reset,
+      reason: `Firestore 今日免費配額已用完（${String(q.error || "RESOURCE_EXHAUSTED").slice(0, 80)}），所有讀寫暫停，預計 ${fmtTpe(reset)}（台北）重置` };
+  }
+  if (q && q.checked) return { status: "ok", reset, reason: "Firestore 讀寫正常" };
+  return { status: "idle", reset, reason: "本輪未連線 Firestore" };
+}
+export function quotaMessage(ev, { runUrl = "", consoleUrl = "" } = {}) {
+  const lines = [
+    "⚠️ 艾倫報報 Firestore 每日配額已用完",
+    ev.reason,
+    "影響：PilotOne 發文、訂閱確認信、後台各頁、前台 Firebase 資料（改用內建預設）在重置前都無法讀寫。",
+    consoleUrl ? `用量：${consoleUrl}` : "",
+    runUrl ? `監控代理：${runUrl}` : "",
+  ].filter(Boolean);
+  return { subject: "【艾倫報報】Firestore 每日配額已用完", text: lines.join("\n"),
+    html: lines.map((l) => `<p>${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/(https:\/\/\S+)/g, '<a href="$1">$1</a>')}</p>`).join("") };
+}
+
 /* ---------------- 整體彙整 ---------------- */
 /* snap：{ workflows:[{file,name,state,crons,runs,html}], data:{ "data/x.json": {json|null, err} }, claudeAgent?: 巡檢報告（已 normalize） } */
 export function evaluateAll(snap, now = Date.now()) {

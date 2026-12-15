@@ -51,6 +51,10 @@ function errText(ex) {
     }
     return `權限不足：登入身分正確（${who}），但 Firestore 尚未套用本專案的安全規則。請至 Firebase Console → Firestore Database → 規則，貼上 firebase/firestore.rules 全文並「發布」（或執行 firebase deploy --only firestore:rules）。`;
   }
+  // 2026-12-15：Spark 方案每日免費配額用完時，所有讀寫都回 resource-exhausted，直到美西午夜（台北 15:00／16:00）重置
+  if (code === "resource-exhausted" || /RESOURCE_EXHAUSTED|quota exceeded/i.test(raw)) {
+    return "Firestore 今日免費配額已用完（resource-exhausted），讀寫暫停到台北 16:00（夏令 15:00）重置；期間後台顯示的是舊資料，排程監控已另以 Issue／LINE／Email 通知。用量見 Firebase Console → Firestore → 用量。";
+  }
   return raw;
 }
 
