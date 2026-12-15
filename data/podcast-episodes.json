@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T11:36:49.588Z",
+ "updatedAt": "2026-12-15T15:04:42.687Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP513 – Muse 能幫你做什麼？10 個腦洞用法＋別的 AI 做不到的事",
+   "title": "EP514 – DeepSeek 做得出來，晶片為什麼做不出來？｜Bloomberg 解析中國 AI 卡在哪",
    "date": "2026.12.15",
    "duration": "9m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/eb8c7ad8-ecde-4e5e-85c5-b4f1b845bbab",
-   "summary": "Meta 的 AI 助理 Muse 12 月 10 日在台灣開放了。它能幫你做什麼？哪些事是一般聊天 AI 做不到的？這一集一次講完：只有 Muse 做得到的五件事、今天在台灣就能交代的五招（每一招都把那一句話唸給你聽），還有國外最狂的五個用法，每一個都告訴你台灣能不能用。\n這一集的重點：\n・只有 Muse：接在 IG、臉書上（收藏、Marketplace）、有自己的雲端電腦、會主動找你、一句話做出小 App（Spaces）、現在幾乎免費",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/604ff33f-db20-45b5-8a9c-4026148de8fa",
+   "summary": "同一個國家，做得出 DeepSeek 這種又便宜又好用的模型，卻做不出跟輝達同等級的晶片。Bloomberg Originals 的紀錄短片，把 AI 這條產業鏈一層一層拆開，看中國到底卡在哪裡，以及台灣站在這條鏈的哪個位置。\n這一集整理 Bloomberg 片中的重點：\n・AI 像五層蛋糕：能源、晶片、基礎設施、模型、應用。模型這層 DeepSeek 追得很近，差距最大的是晶片\n・Epoch AI 估計：輝達每做出 100 份算力，華為不到 4 份",
    "status": "published",
    "source": "rss"
   },
