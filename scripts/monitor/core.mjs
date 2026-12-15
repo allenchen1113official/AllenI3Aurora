@@ -184,8 +184,10 @@ function graceFor(interval) {
 
 /* wf: { file, state, crons:[{expr,note}], runs:[slimRun…]（新→舊） }
    回傳 { status, reasons[], lastRun, lastDone, lastSuccess, successRate, consecutiveFailures,
-          avgDuration, prevExpected, nextExpected, missed, retry:{eligible, runId, why} } */
-export function evaluateWorkflow(wf, now = Date.now()) {
+          avgDuration, prevExpected, nextExpected, missed, retry:{eligible, runId, why} }
+   ctx.coveredBy：此 workflow 的工作已由另一支常駐 workflow 代為執行（policy.coveredBy），
+                  傳入 { file, active } —— active 時不計漏跑、不補跑（2026-12-15）。 */
+export function evaluateWorkflow(wf, now = Date.now(), ctx = {}) {
   const pol = policyFor(wf.file);
   const runs = [...(wf.runs || [])].sort((a, b) => toMs(b.created) - toMs(a.created));
   const reasons = [];
@@ -248,7 +250,12 @@ export function evaluateWorkflow(wf, now = Date.now()) {
     lastCover = cover[0] ? toMs(cover[0].created) : NaN;
     const grace = graceFor(interval);
     const from = Number.isFinite(lastCover) ? lastCover + 2 * MIN : (runs.length ? toMs(runs[runs.length - 1].created) : NaN);
-    if (Number.isFinite(from)) missed = firesBetween(crons, from, now - grace).length;
+    // 有一輪正在執行（常駐輪詢 5.5 小時、TAIEX 盤中常駐）時，期間的排程本來就會被 concurrency 排隊／取代，不算漏跑（2026-12-15）
+    const covered = !!(ctx.coveredBy && ctx.coveredBy.active);
+    // 卡住的執行不算：排隊超過 1 小時、或開始超過 6 小時（GitHub job 上限）仍未結束，照常計漏跑
+    const liveRun = running && (running.status === "in_progress"
+      ? now - toMs(running.started) <= 6 * HOUR : now - toMs(running.created) <= HOUR);
+    if (Number.isFinite(from) && !liveRun && !covered) missed = firesBetween(crons, from, now - grace).length;
     const frequent = interval <= 30 * MIN;
     if (missed) {
       const lvl = frequent ? (missed >= 12 ? "fail" : missed >= 3 ? "warn" : "") : (missed >= 2 ? "fail" : "warn");
@@ -258,6 +265,7 @@ export function evaluateWorkflow(wf, now = Date.now()) {
     // 補跑資格（代理用）：以 workflow_dispatch 補上被 GitHub 丟棄的排程（dispatch 事件不受排程節流影響）
     const overdue = frequent ? (Number.isFinite(lastCover) && now - lastCover > Math.max(25 * MIN, 2 * interval)) : missed >= 1;
     if (!pol.catchUp) catchUp.why = "此排程不自動補跑";
+    else if (covered) catchUp.why = `已由 ${ctx.coveredBy.file} 常駐輪詢代為執行`;
     else if (!overdue) catchUp.why = "排程正常";
     else if (running) catchUp.why = "已有執行中";
     else if (retry.eligible) catchUp.why = "改走自動重試";
@@ -275,6 +283,7 @@ export function evaluateWorkflow(wf, now = Date.now()) {
     if (status === "running") reasons.push(`執行中（${ago(toMs(running.started), now)}開始）`);
     else if (status === "idle") reasons.push(crons.length ? "等待下次排程" : "僅手動／push 觸發");
     else if (lastDone) reasons.push(`最近一次成功 ${ago(toMs(lastDone.updated), now)}`);
+    if (ctx.coveredBy && ctx.coveredBy.active) reasons.push(`由 ${ctx.coveredBy.file} 常駐輪詢每 2 分鐘代為處理`);
   }
 
   return {
@@ -399,12 +408,27 @@ export function evaluateClaudeTask(task, checks, now = Date.now(), report = null
   return { status, reason, prevExpected: prev, nextExpected: next, agent: null };
 }
 
+/* 常駐輪詢 workflow 是否仍在運作：只認排程／dispatch 觸發的輪次——有一輪執行中（6 小時內開始），
+   或剛結束（30 分鐘內）且跑了 1 小時以上的常駐輪次（自我接力之間的空檔）。
+   push、dry_run、單輪模式跑不到 1 小時，不算代管；workflow 停用時一律不算。 */
+export function loopActive(wf, now = Date.now()) {
+  if (!wf || !Array.isArray(wf.runs) || (wf.state && wf.state !== "active")) return false;
+  return wf.runs.some((r) => {
+    if (r.event !== "schedule" && r.event !== "workflow_dispatch") return false;
+    if (r.status === "in_progress") return now - toMs(r.started) <= 6 * HOUR;
+    if (r.status !== "completed") return false;
+    return runDuration(r) >= 3600 && now - toMs(r.updated) <= 30 * MIN;
+  });
+}
+
 /* ---------------- 整體彙整 ---------------- */
 /* snap：{ workflows:[{file,name,state,crons,runs,html}], data:{ "data/x.json": {json|null, err} }, claudeAgent?: 巡檢報告（已 normalize） } */
 export function evaluateAll(snap, now = Date.now()) {
+  const byFile = new Map((snap.workflows || []).map((w) => [w.file, w]));
   const workflows = (snap.workflows || []).map((w) => {
     const pol = policyFor(w.file);
-    return { ...w, label: pol.label || w.name || w.file, category: pol.category, policy: pol, eval: evaluateWorkflow(w, now) };
+    const ctx = pol.coveredBy ? { coveredBy: { file: pol.coveredBy, active: loopActive(byFile.get(pol.coveredBy), now) } } : {};
+    return { ...w, label: pol.label || w.name || w.file, category: pol.category, policy: pol, eval: evaluateWorkflow(w, now, ctx) };
   });
   const data = snap.data || {};
   const checks = DATA_CHECKS.map((chk) => {

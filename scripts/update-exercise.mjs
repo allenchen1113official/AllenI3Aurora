@@ -19,6 +19,7 @@
    ===================================================================== */
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { openStore, cooldownLeft, afterRateLimit, afterSuccess, hasToken, isRateLimited, isAuthError } from "./garmin-session.mjs";
 
 const OUT = "data/exercise.json";
 const EMAIL = process.env.GARMIN_EMAIL;
@@ -26,7 +27,7 @@ const PASSWORD = process.env.GARMIN_PASSWORD;
 
 /* 保留現有檔案、不覆蓋成空值後結束（與 TAIEX 相同的降級策略）。 */
 function keepExisting(reason) {
-  console.error(reason + " → 維持現有 " + OUT + " 不變。");
+  console.log("::warning::" + reason + " → 維持現有 " + OUT + " 不變。");
   process.exit(0);
 }
 
@@ -79,14 +80,40 @@ async function main() {
     keepExisting("無法載入 garmin-connect 套件：" + e.message);
   }
 
-  let activities = [];
+  // 登入狀態（Token＋429 冷卻）存 Firestore；未設定服務帳戶時退回每輪帳密登入（見 garmin-session.mjs）
+  let store = null, state = {};
   try {
-    const client = new GarminConnect({ username: EMAIL, password: PASSWORD });
-    await client.login();
-    // 取最近 40 筆活動，足以涵蓋本週與上週。
-    activities = await client.getActivities(0, 40);
-    if (!Array.isArray(activities)) activities = [];
+    store = await openStore(process.env.FIREBASE_SERVICE_ACCOUNT);
+    if (store) state = await store.load();
   } catch (e) {
+    console.log("::warning::讀取 Garmin 登入狀態失敗（改為帳密登入）：" + e.message);
+    store = null; state = {};
+  }
+  const left = cooldownLeft(state);
+  if (left) keepExisting(`Garmin 限流冷卻中（還有 ${Math.ceil(left / 60000)} 分鐘，上次錯誤：${state.lastError || "429"}）`);
+
+  let activities = [];
+  const client = new GarminConnect({ username: EMAIL, password: PASSWORD });
+  // 取最近 40 筆活動，足以涵蓋本週與上週。
+  const fetchActs = async () => { const a = await client.getActivities(0, 40); return Array.isArray(a) ? a : []; };
+  try {
+    let done = false;
+    if (hasToken(state)) {
+      client.loadToken(state.oauth1, state.oauth2);
+      try { activities = await fetchActs(); done = true; console.log("以既有 Token 取得活動（未走 SSO 登入）"); }
+      catch (e) { if (!isAuthError(e)) throw e; console.log("既有 Token 失效，改用帳密登入：" + e.message); }
+    }
+    if (!done) { await client.login(); activities = await fetchActs(); }
+    if (store) {
+      try { await store.save(afterSuccess(client.exportToken())); }
+      catch (e) { console.log("::warning::儲存 Garmin Token 失敗（下輪會重新登入）：" + e.message); }
+    }
+  } catch (e) {
+    if (isRateLimited(e) && store) {
+      const next = afterRateLimit(state, Date.now(), e.message);
+      try { await store.save(next); } catch { /* 下輪再記 */ }
+      keepExisting(`Garmin 限流（429），暫停 ${next.cooldownHours} 小時再試：${e.message}`);
+    }
     keepExisting("Garmin 登入或抓取失敗：" + e.message);
   }
 

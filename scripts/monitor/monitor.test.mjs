@@ -255,3 +255,43 @@ test("Agent 報告：電腦離線時代理本身標示注意；無報告時為�
   assert.equal(core.agentFreshness(rep, now).status, "warn");
   assert.equal(core.agentFreshness(null, now).status, "unknown");
 });
+
+test("健康度：有一輪執行中（常駐輪詢）時期間的排程不算漏跑（2026-12-15）", () => {
+  const wf = { file: "social-publish.yml", state: "active", crons: [{ expr: "7,37 * * * *" }],
+    runs: [run({ at: "2026-12-14T21:17:00Z", status: "in_progress", conclusion: null, event: "workflow_dispatch" })] };
+  const ev = core.evaluateWorkflow(wf, T("2026-12-15T00:40:00Z"));
+  assert.equal(ev.missed, 0);
+  assert.ok(!ev.reasons.some((r) => /未見執行/.test(r)));
+});
+
+test("健康度：coveredBy 的常駐輪詢運作中 → 不計漏跑、不補跑；停擺時照常判斷（2026-12-15）", () => {
+  const now = T("2026-12-15T00:40:00Z");
+  const sub = { file: "subscriber-mail.yml", name: "x", state: "active", crons: [{ expr: "*/10 * * * *" }],
+    runs: [run({ at: "2026-12-14T11:03:00Z" })] };
+  const loop = { file: "social-publish.yml", name: "y", state: "active", crons: [{ expr: "7,37 * * * *" }],
+    runs: [run({ at: "2026-12-14T21:17:00Z", status: "in_progress", conclusion: null, event: "workflow_dispatch" })] };
+  const a = core.evaluateAll({ workflows: [sub, loop] }, now).workflows.find((w) => w.file === "subscriber-mail.yml").eval;
+  assert.equal(a.missed, 0);
+  assert.equal(a.catchUp.eligible, false);
+  assert.equal(a.status, "ok");
+  const stale = { ...loop, runs: [run({ at: "2026-12-14T08:00:00Z" })] };
+  const b = core.evaluateAll({ workflows: [sub, stale] }, now).workflows.find((w) => w.file === "subscriber-mail.yml").eval;
+  assert.ok(b.missed > 0);
+  assert.equal(b.catchUp.eligible, true);
+});
+
+test("loopActive：只認常駐輪次；push／單輪與停用不算代管；卡住的執行照常計漏跑（2026-12-15 審查修正）", () => {
+  const now = T("2026-12-15T00:40:00Z");
+  const loop = (runs, state = "active") => ({ file: "social-publish.yml", state, runs });
+  const ip = run({ at: "2026-12-14T21:17:00Z", status: "in_progress", conclusion: null, event: "workflow_dispatch" });
+  assert.equal(core.loopActive(loop([ip]), now), true);
+  assert.equal(core.loopActive(loop([ip], "disabled_manually"), now), false);
+  const push = { ...run({ at: "2026-12-15T00:30:00Z", event: "push" }), updated: "2026-12-15T00:32:00Z" };
+  assert.equal(core.loopActive(loop([push]), now), false);
+  const longDone = { ...run({ at: "2026-12-14T19:00:00Z", event: "workflow_dispatch", conclusion: "failure" }), started: "2026-12-14T19:00:00Z", updated: "2026-12-15T00:30:00Z" };
+  assert.equal(core.loopActive(loop([longDone]), now), true, "常駐輪次剛結束（失敗也算，寄信不受發文失敗影響）");
+  const stuck = { ...run({ at: "2026-12-14T10:00:00Z", status: "queued", conclusion: null }) };
+  const ev = core.evaluateWorkflow({ file: "annuli-update.yml", state: "active", crons: [{ expr: "0 17 * * *" }],
+    runs: [stuck, run({ at: "2026-12-13T17:05:00Z" })] }, now);
+  assert.ok(ev.missed >= 1, "排隊超過 1 小時的執行不壓掉漏跑");
+});

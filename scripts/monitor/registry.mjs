@@ -14,6 +14,7 @@
      catchUp    GitHub 延遲／丟棄排程時，監控代理以 workflow_dispatch 補跑（只用於冪等、可重複執行的工作）
      inputs     後台可帶入的 workflow_dispatch 參數白名單（其他參數一律丟棄）
      confirm    "strong"＝後台需輸入 workflow 名稱才可送出（影響正式環境的動作）
+     coveredBy  工作已由另一支常駐 workflow 代為執行；該 workflow 運作中時不計漏跑、不補跑
    ===================================================================== */
 
 export const REPO = { owner: "allenchen1113official", repo: "AllenI3Aurora", branch: "main" };
@@ -36,7 +37,9 @@ export const WORKFLOWS = {
   "podnotes.yml":               { label: "常聽 Podcast 重點筆記", category: "社群",     dispatch: true,  autoRetry: false },   // 後台「手動新增」儲存後請代理立即觸發
   "ytnotes.yml":                { label: "常看 YouTube 重點筆記", category: "社群",     dispatch: true,  autoRetry: false },   // 2026-12-07 起取代 Claude 排程 trig_01FQDvHmuqhvUm1MbFNNq2D9
   "dailypick-queue.yml":        { label: "每日來一股 分析順序",   category: "資料同步", dispatch: true,  autoRetry: true, catchUp: true },
-  "subscriber-mail.yml":        { label: "訂閱確認／歡迎信",      category: "電子報",   dispatch: true,  autoRetry: false, catchUp: true, inputs: DRY_RUN },
+  // 2026-12-02 起 social-publish.yml 常駐輪詢每 2 分鐘處理同一佇列；本 workflow 的 */10 cron 只是保險，常駐輪詢在跑時不計漏跑
+  "subscriber-mail.yml":        { label: "訂閱確認／歡迎信",      category: "電子報",   dispatch: true,  autoRetry: false, catchUp: true, inputs: DRY_RUN,
+                                  coveredBy: "social-publish.yml" },
   "newsletter-send.yml":        { label: "寄送本期電子報",        category: "電子報",   dispatch: false, autoRetry: false,
                                   reason: "寄信不可逆，請到 GitHub Actions 頁依 dry_run → test_to → 正式 的順序手動執行。" },
   "firestore-rules-deploy.yml": { label: "Firestore 規則部署",    category: "維運",     dispatch: true,  autoRetry: false, confirm: "strong" },
@@ -75,7 +78,8 @@ export const DATA_CHECKS = [
     source: "exercise-update（需 GARMIN_* Secrets）" },
   { key: "dailypick",  label: "每日來一股 分析順序", file: "data/dailypick/queue.json",  type: "age",  field: "updatedAt", warnHours: 30, failHours: 80,
     source: "dailypick-queue 16:47（週一至週五）" },
-  { key: "youtube",    label: "YouTube 頻道快照",   file: "data/youtube.json",            type: "age",  field: "updatedAt", warnHours: 14, failHours: 38,
+  // sync-channel.mjs 內容無變動時最多 20 小時才刷新 updatedAt（避免每輪都提交），每日兩輪 → 正常最舊約 24 小時（2026-12-15 放寬）
+  { key: "youtube",    label: "YouTube 頻道快照",   file: "data/youtube.json",            type: "age",  field: "updatedAt", warnHours: 30, failHours: 54,
     source: "youtube-sync 06:23／18:23（需 YT_* Secrets）" },
 ];
 
