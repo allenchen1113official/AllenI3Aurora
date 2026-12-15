@@ -184,19 +184,19 @@
     {
       "id": "cs_pn-caijing-20261215_20261215",
       "topic": "pn-caijing-20261215",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T15:15:21.090Z"
+  "generatedAt": "2026-12-15T15:22:44.616Z"
 }
