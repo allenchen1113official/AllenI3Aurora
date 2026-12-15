@@ -102,6 +102,46 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261215_20261215",
+      "topic": "pn-ailanren-20261215",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-caijing-20261215_20261215",
+      "topic": "pn-caijing-20261215",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261215_20261215",
       "topic": "pn-yutinghao-20261215",
       "queueState": "draft",
@@ -144,10 +184,10 @@
     {
       "id": "cs_yt-pcAHBLaR3jY_20261215",
       "topic": "yt-pcAHBLaR3jY",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1CC1FTefcQ/",
         "error": null
       },
       "ig": {
@@ -199,6 +239,34 @@
       "auto": false,
       "producedAt": "2026-12-15T11:34:30+08:00",
       "title": "給科技人與投資人的 5 個午間訊號：台股一度重挫千點，AI 代理戰為什麼反而全面升溫？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-ailanren-20261215_20261215",
+      "topic": "pn-ailanren-20261215",
+      "date": "20261215",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-15T19:50:20+08:00",
+      "title": "Muse 台灣開放！5 件別的 AI 做不到的事，加 5 招今天就能用",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-caijing-20261215_20261215",
+      "topic": "pn-caijing-20261215",
+      "date": "20261215",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-15T19:47:45+08:00",
+      "title": "2027台灣考驗：3個關鍵看懂這波回檔是泡沫還是重新定價",
       "channels": [
         "fb",
         "ig",
@@ -276,5 +344,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T10:54:54.770Z"
+  "generatedAt": "2026-12-15T11:52:51.333Z"
 }
