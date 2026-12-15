@@ -295,3 +295,21 @@ test("loopActive：只認常駐輪次；push／單輪與停用不算代管；卡
     runs: [stuck, run({ at: "2026-12-13T17:05:00Z" })] }, now);
   assert.ok(ev.missed >= 1, "排隊超過 1 小時的執行不壓掉漏跑");
 });
+
+test("Firestore 配額：辨識 RESOURCE_EXHAUSTED、算出美西午夜重置（台北 16:00／夏令 15:00）、告警訊息（2026-12-15）", () => {
+  assert.ok(core.isQuotaError(new Error("8 RESOURCE_EXHAUSTED: Quota exceeded.")));
+  assert.ok(core.isQuotaError({ code: 8, message: "" }));
+  assert.ok(core.isQuotaError({ code: "resource-exhausted", message: "x" }));
+  assert.ok(!core.isQuotaError(new Error("7 PERMISSION_DENIED")));
+  assert.equal(core.fmtTpe(core.nextQuotaReset(T("2026-12-15T01:00:00Z"))), "12/15（二）16:00");
+  assert.equal(core.fmtTpe(core.nextQuotaReset(T("2026-12-15T08:30:00Z"))), "12/16（三）16:00");
+  assert.equal(core.fmtTpe(core.nextQuotaReset(T("2026-07-01T10:00:00Z"))), "07/02（四）15:00");
+  const bad = core.evaluateQuota({ exhausted: true, error: "8 RESOURCE_EXHAUSTED: Quota exceeded." }, T("2026-12-15T01:00:00Z"));
+  assert.equal(bad.status, "fail");
+  assert.match(bad.reason, /16:00/);
+  assert.equal(core.evaluateQuota({ checked: true }).status, "ok");
+  assert.equal(core.evaluateQuota({}).status, "idle");
+  const m = core.quotaMessage(bad, { consoleUrl: "https://console.firebase.google.com/x" });
+  assert.match(m.subject, /配額/);
+  assert.match(m.html, /<a href="https:\/\/console\.firebase\.google\.com\/x">/);
+});

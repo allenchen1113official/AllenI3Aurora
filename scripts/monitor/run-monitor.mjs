@@ -20,6 +20,8 @@
      MONITOR_ISSUES=off                 關閉 Issue 告警
      MONITOR_AUTOHEAL=off               關閉自動重試與補跑
      MONITOR_DUMP=路徑                  另把快照寫成本機 JSON（除錯用）
+     LINE_CHANNEL_TOKEN／LINE_USER_ID、SMTP_*／MAIL_FROM／PILOTONE_NOTIFY_EMAIL
+                                        （選用）Firestore 每日配額用完時，除了開 Issue 另以 LINE／Email 通知（2026-12-15）
    ===================================================================== */
 import { readFileSync, readdirSync, existsSync, appendFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -42,6 +44,10 @@ const ISSUE_LABEL = "schedule-monitor";
 const RUNS_PER_WF = 15;
 
 const log = (...a) => console.log(...a);
+const QUOTA_KEY = "firestore:quota";
+const FS_CONSOLE = `https://console.firebase.google.com/project/alleni3aurora/firestore/usage`;
+const fsQuota = { checked: false, exhausted: false, error: "" }; // 本輪 Firestore 讀寫結果（配額偵測）
+const noteFs = (e) => { if (core.isQuotaError(e)) { fsQuota.exhausted = true; fsQuota.error = String((e && e.message) || e).slice(0, 160); } };
 const actions = []; // 本輪採取的動作（寫入 agent 日誌）
 const act = (kind, file, ok, detail) => { actions.push({ at: new Date().toISOString(), kind, file, ok, detail: String(detail || "").slice(0, 300) }); log(`${ok ? "✔" : "✖"} [${kind}] ${file} ${detail || ""}`); };
 
@@ -143,6 +149,7 @@ async function processRequests(db, snap) {
   const files = snap.workflows.map((w) => w.file);
   const col = db.collection(REQ_COLL);
   const qs = await col.where("state", "in", ["queued", "dispatched", "running"]).get();
+  fsQuota.checked = true;
   const reqs = qs.docs.map((d) => ({ ref: d.ref, id: d.id, ...d.data() }))
     .sort((a, b) => String(a.requestedAt).localeCompare(String(b.requestedAt)));
   const linked = new Set(reqs.filter((r) => r.runId).map((r) => r.runId));
@@ -262,6 +269,55 @@ async function alerts(result) {
   }
 }
 
+/* ---------------- Firestore 每日配額告警（2026-12-15） ----------------
+   配額用完時快照寫不進去、後台也讀不到，所以改走 GitHub Issue＋LINE＋Email。
+   Issue 只開一張（key firestore:quota），開單當下才發 LINE／Email（同一次用完只通知一次）；
+   恢復讀寫後留言並關閉。 */
+async function sendLine(text) {
+  const r = await fetch("https://api.line.me/v2/bot/message/push", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${env("LINE_CHANNEL_TOKEN")}` },
+    body: JSON.stringify({ to: env("LINE_USER_ID"), messages: [{ type: "text", text: text.slice(0, 4900) }] }),
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`);
+}
+async function notifyQuota(ev) {
+  const msg = core.quotaMessage(ev, { runUrl: RUN_URL, consoleUrl: FS_CONSOLE });
+  if (env("LINE_CHANNEL_TOKEN") && env("LINE_USER_ID")) {
+    try { await sendLine(msg.text); act("notify", QUOTA_KEY, true, "LINE 已通知"); } catch (e) { act("notify", QUOTA_KEY, false, `LINE：${e.message}`); }
+  }
+  if (env("SMTP_HOST") && env("SMTP_USER")) {
+    try {
+      const { createSmtpMailer } = await import("../mail/adapters.mjs");
+      await createSmtpMailer().send({ to: env("PILOTONE_NOTIFY_EMAIL") || "allenchen1113.official@gmail.com", subject: msg.subject, html: msg.html, text: msg.text });
+      act("notify", QUOTA_KEY, true, "Email 已通知");
+    } catch (e) { act("notify", QUOTA_KEY, false, `Email：${e.message}`); }
+  }
+}
+async function quotaAlert() {
+  const ev = core.evaluateQuota(fsQuota, Date.now());
+  log(`Firestore 配額：${ev.reason}`);
+  if (ev.status === "fail") log(`::error::${ev.reason}`);
+  if (DRY || !ISSUES_ON || ev.status === "idle") return;
+  const open = await gh("GET", `/issues?state=open&labels=${ISSUE_LABEL}&per_page=100`);
+  const existing = (open || []).find((i) => (i.body || "").includes(`<!-- monitor-key:${QUOTA_KEY} -->`));
+  if (ev.status === "fail" && !existing) {
+    try { await gh("POST", "/labels", { name: ISSUE_LABEL, color: "d93f0b", description: "排程監控代理自動開立" }); } catch { /* 已存在 */ }
+    await gh("POST", "/issues", {
+      title: "[排程監控] Firestore 每日配額已用完", labels: [ISSUE_LABEL],
+      body: [`監控代理於 ${core.fmtTpe(Date.now())}（台北）偵測到 Firestore 回 RESOURCE_EXHAUSTED：`, "", `- ${ev.reason}`,
+        "- 影響：PilotOne 發文、訂閱確認信、後台各頁、Garmin Token、前台 Firebase 資料（改用內建預設）在重置前都無法讀寫",
+        "", `用量：${FS_CONSOLE}`, RUN_URL ? `代理執行：${RUN_URL}` : "", "", "恢復讀寫後本 Issue 會自動關閉。", `<!-- monitor-key:${QUOTA_KEY} -->`].join("\n"),
+    });
+    act("issue", QUOTA_KEY, true, "開立告警");
+    await notifyQuota(ev);
+  } else if (ev.status === "ok" && existing) {
+    await gh("POST", `/issues/${existing.number}/comments`, { body: `✅ ${core.fmtTpe(Date.now())}（台北）Firestore 讀寫已恢復。` });
+    await gh("PATCH", `/issues/${existing.number}`, { state: "closed", state_reason: "completed" });
+    act("issue", QUOTA_KEY, true, `關閉 #${existing.number}`);
+  }
+}
+
 /* ---------------- 輸出 ---------------- */
 function summary(result) {
   const icon = { ok: "🟢", running: "🔵", warn: "🟡", fail: "🔴", disabled: "⛔", idle: "⚪", unknown: "⚪" };
@@ -317,7 +373,7 @@ async function main() {
   const snap = await collect();
   const db = await openFirestore().catch((e) => { log(`::warning::Firestore 初始化失敗：${e.message}`); return null; });
   let touched = new Set();
-  try { touched = await processRequests(db, snap); } catch (e) { log(`::warning::處理後台請求失敗：${e.message}`); }
+  try { touched = await processRequests(db, snap); } catch (e) { noteFs(e); log(`::warning::處理後台請求失敗：${e.message}`); }
   // 剛觸發過的 workflow 重新抓一次紀錄，讓評估與快照看得到新的一筆
   for (const f of touched) {
     const w = snap.workflows.find((x) => x.file === f);
@@ -327,7 +383,9 @@ async function main() {
   await heal(result, touched);
   try { await alerts(result); } catch (e) { log(`::warning::Issue 告警失敗：${e.message}`); }
   summary(result);
-  try { await writeSnapshot(db, snap, result, startedAt); } catch (e) { log(`::warning::寫入快照失敗：${e.message}`); }
+  try { await writeSnapshot(db, snap, result, startedAt); } catch (e) { noteFs(e); fsQuota.checked = false; log(`::warning::寫入快照失敗：${e.message}`); }
+  // 配額告警放在快照之後：讀取正常但寫入配額用完也抓得到
+  if (db) try { await quotaAlert(); } catch (e) { log(`::warning::配額告警失敗：${e.message}`); }
   if (result.overall === "fail") log("::notice::有排程異常，詳見上表與後台監控頁。");
 }
 
