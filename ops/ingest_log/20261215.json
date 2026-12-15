@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_dailypick_20261215",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261215_20261215",
       "topic": "pn-yutinghao-20261215",
       "queueState": "draft",
@@ -151,6 +171,20 @@
       "auto": false,
       "producedAt": "2026-12-15T08:08:39+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/15（週二）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_dailypick_20261215",
+      "topic": "dailypick",
+      "date": "20261215",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-15T18:50:08+08:00",
+      "title": "極光日報・每日來一股｜緯穎 6669 12 面向健檢 2026/12/15",
       "channels": [
         "fb",
         "ig",
@@ -242,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T10:18:27.215Z"
+  "generatedAt": "2026-12-15T10:54:54.770Z"
 }
