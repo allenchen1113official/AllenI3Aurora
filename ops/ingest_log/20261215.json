@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261215",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-pcAHBLaR3jY_20261215",
       "topic": "yt-pcAHBLaR3jY",
       "queueState": "draft",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261215",
+      "topic": "noon",
+      "date": "20261215",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-15T11:34:30+08:00",
+      "title": "給科技人與投資人的 5 個午間訊號：台股一度重挫千點，AI 代理戰為什麼反而全面升溫？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261215",
       "topic": "tsm-prebrief",
       "date": "20261215",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T00:16:52.636Z"
+  "generatedAt": "2026-12-15T08:04:47.244Z"
 }
