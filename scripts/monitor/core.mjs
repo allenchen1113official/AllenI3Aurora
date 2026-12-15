@@ -252,7 +252,10 @@ export function evaluateWorkflow(wf, now = Date.now(), ctx = {}) {
     const from = Number.isFinite(lastCover) ? lastCover + 2 * MIN : (runs.length ? toMs(runs[runs.length - 1].created) : NaN);
     // 有一輪正在執行（常駐輪詢 5.5 小時、TAIEX 盤中常駐）時，期間的排程本來就會被 concurrency 排隊／取代，不算漏跑（2026-12-15）
     const covered = !!(ctx.coveredBy && ctx.coveredBy.active);
-    if (Number.isFinite(from) && !running && !covered) missed = firesBetween(crons, from, now - grace).length;
+    // 卡住的執行不算：排隊超過 1 小時、或開始超過 6 小時（GitHub job 上限）仍未結束，照常計漏跑
+    const liveRun = running && (running.status === "in_progress"
+      ? now - toMs(running.started) <= 6 * HOUR : now - toMs(running.created) <= HOUR);
+    if (Number.isFinite(from) && !liveRun && !covered) missed = firesBetween(crons, from, now - grace).length;
     const frequent = interval <= 30 * MIN;
     if (missed) {
       const lvl = frequent ? (missed >= 12 ? "fail" : missed >= 3 ? "warn" : "") : (missed >= 2 ? "fail" : "warn");
@@ -405,10 +408,17 @@ export function evaluateClaudeTask(task, checks, now = Date.now(), report = null
   return { status, reason, prevExpected: prev, nextExpected: next, agent: null };
 }
 
-/* 常駐輪詢 workflow 是否仍在運作：有一輪執行中，或 6 小時內有一輪開始（自我接力之間的空檔） */
+/* 常駐輪詢 workflow 是否仍在運作：只認排程／dispatch 觸發的輪次——有一輪執行中（6 小時內開始），
+   或剛結束（30 分鐘內）且跑了 1 小時以上的常駐輪次（自我接力之間的空檔）。
+   push、dry_run、單輪模式跑不到 1 小時，不算代管；workflow 停用時一律不算。 */
 export function loopActive(wf, now = Date.now()) {
-  if (!wf || !Array.isArray(wf.runs)) return false;
-  return wf.runs.some((r) => ["in_progress", "queued", "waiting", "pending"].includes(r.status) || now - toMs(r.created) <= 6 * HOUR);
+  if (!wf || !Array.isArray(wf.runs) || (wf.state && wf.state !== "active")) return false;
+  return wf.runs.some((r) => {
+    if (r.event !== "schedule" && r.event !== "workflow_dispatch") return false;
+    if (r.status === "in_progress") return now - toMs(r.started) <= 6 * HOUR;
+    if (r.status !== "completed") return false;
+    return runDuration(r) >= 3600 && now - toMs(r.updated) <= 30 * MIN;
+  });
 }
 
 /* ---------------- 整體彙整 ---------------- */
