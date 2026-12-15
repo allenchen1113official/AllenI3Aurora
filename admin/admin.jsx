@@ -2164,6 +2164,15 @@ function SocBadge({ r }) {
 /* Facebook 貼文樣式預覽（照片貼文：連結併入內文，與排程器送出內容一致）
    白底（同 Facebook 淺色模式），文字加深：主文 #1C1E21 墨黑（對比約 16:1，比純黑柔和）、次要 #4B4F56；
    中文字體 Noto Sans TC 優先、內文字重 500，白底不開灰階抗鋸齒以免筆畫變細。 */
+/* Facebook 預覽是白底卡片，全站 ::selection（半透明青＋近白字）在白底上幾乎看不見。
+   改用 Facebook 淺色介面同款的藍色選取：淺藍底＋深色字，反白後仍清楚可讀。 */
+(function injectFbpSelectionCss() {
+  if (typeof document === "undefined" || document.getElementById("soc-fbp-css")) return;
+  const st = document.createElement("style");
+  st.id = "soc-fbp-css";
+  st.textContent = ".soc-fbp ::selection, .soc-fbp::selection { background: #B4D5FE; color: #050505; }";
+  document.head.appendChild(st);
+})();
 const FBP = { bg: "#FFFFFF", line: "#CED0D4", text: "#1C1E21", sub: "#4B4F56", faint: "#606770", card: "#F0F2F5" };
 /* 預覽用圖：與排程器 scripts/social/core.mjs imagesFor() 相同——頻道自己的 imageUrls 優先，
    其次貼文層 imageUrls，最後退回單張 imageUrl。Claude 排程素材的 imageUrl 只是縮圖（第一張），
@@ -2273,7 +2282,7 @@ function SocFbPreview({ p }) {
   const isPhoto = imgs.length > 0;
   const text = isPhoto ? [p.fb.caption, p.fb.link].filter(Boolean).join("\n\n") : p.fb.caption;
   return (
-    <div style={{ background: FBP.bg, color: FBP.text, borderRadius: 12, width: "100%", maxWidth: 500, overflow: "hidden", border: "1px solid " + FBP.line, fontFamily: "'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif", WebkitFontSmoothing: "auto", textRendering: "optimizeLegibility", boxShadow: "0 4px 18px rgba(0,0,0,.35)" }}>
+    <div className="soc-fbp" style={{ background: FBP.bg, color: FBP.text, borderRadius: 12, width: "100%", maxWidth: 500, overflow: "hidden", border: "1px solid " + FBP.line, fontFamily: "'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif", WebkitFontSmoothing: "auto", textRendering: "optimizeLegibility", boxShadow: "0 4px 18px rgba(0,0,0,.35)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 16px 10px" }}>
         <img src={SOC_SITE_BASE + "assets/avatar.jpg"} alt="" style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover", background: FBP.card }} />
         <div>
