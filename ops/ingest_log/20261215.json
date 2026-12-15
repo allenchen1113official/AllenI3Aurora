@@ -102,6 +102,26 @@
       }
     },
     {
+      "id": "cs_pn-zhaohua-20261215_20261215",
+      "topic": "pn-zhaohua-20261215",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-pcAHBLaR3jY_20261215",
       "topic": "yt-pcAHBLaR3jY",
       "queueState": "draft",
@@ -166,6 +186,20 @@
       ]
     },
     {
+      "id": "cs_pn-zhaohua-20261215_20261215",
+      "topic": "pn-zhaohua-20261215",
+      "date": "20261215",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-15T18:11:06+08:00",
+      "title": "台股回測前低：4 大壓力＋3 招持股調整，高波動股太重怎麼辦？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261215",
       "topic": "tsm-prebrief",
       "date": "20261215",
@@ -208,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T08:59:18.996Z"
+  "generatedAt": "2026-12-15T10:18:27.215Z"
 }
