@@ -1,6 +1,59 @@
 {
- "updatedAt": "2026-12-14T15:08:53+00:00",
+ "updatedAt": "2026-12-15T08:12:34+00:00",
  "items": [
+  {
+   "id": "yutinghao-20261215",
+   "code": "yutinghao",
+   "show": "游庭皓的財經皓角",
+   "title": "2026/12/15(二)甲骨文止血 AI缺錢不缺訂單?反彈無力!美股再探底?【早晨財經速解讀】",
+   "url": "https://soundcloud.com/l9j0totnyhgh/2026-12-15-ai",
+   "published": "2026-12-15",
+   "date": "2026.12.15",
+   "duration": "32 分",
+   "category": "理財",
+   "headline": "甲骨文財報 3 大警訊：AI 不缺訂單，為什麼缺的是錢？",
+   "language": "zh",
+   "summary": [
+    "甲骨文營收、雲端成長都亮眼，但資本支出大增、自由現金流缺口擴大，成長代價偏高。",
+    "借款膨脹到約 1350 億美元，票面利率約 8.65%，5 年期 CDS 升至 396 基點。",
+    "節目認為這輪最大衝擊點不是美中科技戰，而是流動性與 AI 能否轉化為實質營收。",
+    "雲端業者資本支出增速預估放緩，中國有大量 token 用於短劇，北京開始提醒避免一窩蜂投資。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "美股現況",
+      "note": "標普500 跌破 7000 點，量能悲觀；資金轉進防禦股，必需消費類股估值被墊高。"
+     },
+     {
+      "cue": "甲骨文財報",
+      "note": "營收年增約 38%，雲端基礎建設年增 146%；但單季資本支出約 308 億，自由現金流缺口約 244 億美元。"
+     },
+     {
+      "cue": "融資風險",
+      "note": "借款約 1350 億美元、票面利率約 8.65%，CDS 由 150 升到 396 基點，信用評級逼近垃圾債。"
+     },
+     {
+      "cue": "流動性與聯準會",
+      "note": "紐約聯準銀行買短債屬準備金管理，不等於 QE；市場仍缺新的資金活水。"
+     },
+     {
+      "cue": "美中科技戰",
+      "note": "晶片管制影響部分訂單，北京態度趨軟；節目認為主要衝擊仍是流動性，明年期中選舉添變數。"
+     },
+     {
+      "cue": "AI 算力用途",
+      "note": "美國多用於程式開發；中國大量 token 花在短劇，官方已加強監管並提醒避免無序投資。"
+     }
+    ],
+    "summary": "AI 需求還在，但缺的是錢與獲利轉化，市場正在檢驗成長的代價。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/yutinghao-20261215_FB.png",
+    "ig": "assets/podnotes/yutinghao-20261215_IG.png"
+   },
+   "added": "20261215"
+  },
   {
    "id": "zhaohua-20261214",
    "code": "zhaohua",
@@ -3182,60 +3235,6 @@
     "ig": "assets/podnotes/caijing-20261130_IG.png"
    },
    "added": "20261130"
-  },
-  {
-   "id": "ailanren-20261129",
-   "code": "ailanren",
-   "show": "AI懶人報",
-   "title": "EP496 – prompt 改到第十版還是不穩？史丹佛 CS329Z 教你最佳化 AI Agent（GEPA、GRPO）",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/a4244cef-a961-46ed-9d0d-71ebdbf48c96",
-   "published": "2026-11-29",
-   "date": "2026.11.29",
-   "duration": "17 分",
-   "category": "科技",
-   "headline": "prompt 改到第十版還不穩？史丹佛課教你 5 步判斷調 prompt 或調權重",
-   "language": "zh",
-   "summary": [
-    "要做最佳化得有系統、資料、評分三樣東西，最常缺的是評分",
-    "先改 prompt：挑範例、挑指令，或用 GEPA 讓模型讀自己的錯誤",
-    "prompt 不夠才動權重：SFT、GRPO、on-policy distillation 各有取捨",
-    "只能用 API、常重跑、試一次很貴選 prompt；小模型沒反應、prompt 太長選權重",
-    "agent 也能當最佳化器，但評分這一關仍要自己顧"
-   ],
-   "cornell": {
-    "rows": [
-     {
-      "cue": "值不值得最佳化",
-      "note": "需有系統、資料、評分三樣；最常缺評分。模型變強後，仍要靠 eval 補上「最後一哩」的要求。"
-     },
-     {
-      "cue": "改 prompt 三招",
-      "note": "自己做題留下做對的範例；OPRO 用指令加分數讓模型寫新句；MIPROv2 範例與指令一起挑。"
-     },
-     {
-      "cue": "GEPA 怎麼運作",
-      "note": "讀完整執行過程、寫檢討再改 prompt；每題表現最好的版本都保留，並能拼接各版本最好的步驟。"
-     },
-     {
-      "cue": "動權重三法",
-      "note": "SFT 照老師示範抄；GRPO 同題多做、跟組內平均比；on-policy distillation 學生做、老師逐字回饋。"
-     },
-     {
-      "cue": "兩條路怎麼選",
-      "note": "只能用 API、常重跑、試一次很貴選 prompt；小模型沒反應、要換便宜模型、規則塞太長選權重。"
-     },
-     {
-      "cue": "agent 當最佳化器",
-      "note": "Darwin Gödel Machine 改自己的程式碼；autoresearch 一晚跑上百次實驗。評分仍要人來顧。"
-     }
-    ],
-    "summary": "最佳化誰都能做，先備好評分，再依成本與限制選調 prompt 或權重。"
-   },
-   "cards": {
-    "fb": "assets/podnotes/ailanren-20261129_FB.png",
-    "ig": "assets/podnotes/ailanren-20261129_IG.png"
-   },
-   "added": "20261129"
   }
  ]
 }
