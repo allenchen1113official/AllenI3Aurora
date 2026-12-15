@@ -5,6 +5,8 @@ name: 更新運動資料 Garmin
 # 需在 Repo Settings → Secrets and variables → Actions 設定：
 #   GARMIN_EMAIL、GARMIN_PASSWORD
 # 未設定時腳本會維持現有 data/exercise.json 不變（不會失敗）。
+# 2026-12-15：每輪帳密登入讓 Garmin 自 12/10 起一律回 429。改為 Token 存 Firestore 重用（FIREBASE_SERVICE_ACCOUNT），
+#             遇 429 冷卻 6→12→24→48 小時（scripts/garmin-session.mjs）。
 # 註：GitHub 排程以 UTC 計；台北 = UTC+8。
 on:
   schedule:
@@ -15,6 +17,7 @@ on:
     paths:
       - ".github/workflows/exercise-update.yml"
       - "scripts/update-exercise.mjs"
+      - "scripts/garmin-session.mjs"
   workflow_dispatch: {}
 
 # 避免多個排程重疊執行造成 push 衝突。
@@ -34,11 +37,15 @@ jobs:
         with:
           node-version: 24
       - name: 安裝相依套件
-        run: npm install --no-save garmin-connect
+        run: npm install --no-save --no-audit --no-fund garmin-connect firebase-admin@13
+      - name: 行為測試
+        run: node --test scripts/garmin-session.test.mjs
       - name: 抓取並更新 data/exercise.json
         env:
           GARMIN_EMAIL: ${{ secrets.GARMIN_EMAIL }}
           GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
+          # 登入 Token 與 429 冷卻存 Firestore aurora_social_secrets/garmin（2026-12-15）；未設定時每輪帳密登入
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: node scripts/update-exercise.mjs
       - name: 有變動才提交
         run: |

@@ -21,6 +21,8 @@ name: 社群自動發文（Facebook／Instagram／Threads／YouTube／Podcast）
 #   - 每 2 分鐘檢查一次「週報 · 艾倫極光週報」自動寄送（scripts/mail/weekly-auto.mjs，2026-12-02）：最新一期出刊 3 天內、
 #     PilotOne 那筆週報貼文已發布才寄給訂週報的讀者，每期一次。Repo Variable WEEKLY_AUTO=off 可停用。
 #     月報 · 艾倫極光月報比照辦理（scripts/mail/monthly-auto.mjs，2026-12-04）：出刊 7 天內、PilotOne 已發布才寄，MONTHLY_AUTO=off 可停用。
+#   - 每 15 分鐘以 workflow_dispatch 喚醒排程監控代理（schedule-monitor.yml，2026-12-15）：其 */5 cron 實測一天只觸發
+#     約 2 次（12/14 18:12 後 14 小時未跑），補跑／自動重試／告警全部失靈；dispatch 不受排程節流。MONITOR_KICK=off 可停用。
 #   - 跑滿約 5.5 小時後以 workflow_dispatch 自我接力（GITHUB_TOKEN 觸發 workflow_dispatch 是 GitHub 允許的例外），
 #     concurrency 讓新的一輪排隊到這一輪結束後立即接手，全天不中斷；下列 cron 與監控代理補跑只是保險。
 #   - push 觸發與 dry_run 只跑單輪（不常駐）。
@@ -136,6 +138,7 @@ jobs:
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
           MAIL_REPLY_TO: ${{ secrets.MAIL_REPLY_TO }}
           DIGEST_AUTO: ${{ vars.DIGEST_AUTO }}
+          MONITOR_KICK: ${{ vars.MONITOR_KICK }}
           WEEKLY_AUTO: ${{ vars.WEEKLY_AUTO }}
           MONTHLY_AUTO: ${{ vars.MONTHLY_AUTO }}
           PILOTONE_NOTIFY_EMAIL: ${{ secrets.PILOTONE_NOTIFY_EMAIL }}
@@ -163,6 +166,7 @@ jobs:
           LOOP_SECONDS: "19800"       # 常駐 5.5 小時
           PUBLISH_EVERY: "120"        # 發文每 2 分鐘
           INGEST_EVERY: "360"         # Drive 橋接＋匯入每 6 分鐘
+          MONITOR_EVERY: "900"        # 喚醒排程監控代理每 15 分鐘
         run: |
           if [[ "$HAS_CONTENT" == "1" ]]; then
             for d in .content; do
@@ -312,6 +316,16 @@ jobs:
             else echo "::warning::觸發 ytnotes.yml 失敗（$(tpe)），下一輪再試"; fi
           }
 
+          # 排程監控代理心跳（2026-12-15）：schedule-monitor.yml 的 */5 cron 被 GitHub 嚴重節流（一天約 2 次），
+          # 補跑與告警全部停擺；改由常駐輪詢每 15 分鐘以 workflow_dispatch 喚醒（不受節流）。cron 仍保留當保險。
+          last_kick=0
+          monitor_kick() {
+            [[ "$SOCIAL_DRY_RUN" == "1" || "${MONITOR_KICK:-}" == "off" ]] && return 0
+            (( $(date +%s) - last_kick >= MONITOR_EVERY )) || return 0
+            if gh workflow run schedule-monitor.yml --ref main -R "$GITHUB_REPOSITORY"; then last_kick=$(date +%s)
+            else last_kick=$(( $(date +%s) - MONITOR_EVERY + 300 )); echo "::warning::喚醒排程監控代理失敗（$(tpe)），約 5 分鐘後再試"; fi
+          }
+
           publish_fail=0
           publish_once() {
             if node scripts/social/publish-social-posts.mjs; then publish_fail=0
@@ -342,6 +356,7 @@ jobs:
             dailypick_sync
             digest_once
             weekly_mail_once
+            monitor_kick
             (( $(date +%s) - start >= LOOP_SECONDS )) && break
             sleep "$PUBLISH_EVERY"
           done

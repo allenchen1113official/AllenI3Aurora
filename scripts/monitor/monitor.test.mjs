@@ -255,3 +255,27 @@ test("Agent 報告：電腦離線時代理本身標示注意；無報告時為�
   assert.equal(core.agentFreshness(rep, now).status, "warn");
   assert.equal(core.agentFreshness(null, now).status, "unknown");
 });
+
+test("健康度：有一輪執行中（常駐輪詢）時期間的排程不算漏跑（2026-12-15）", () => {
+  const wf = { file: "social-publish.yml", state: "active", crons: [{ expr: "7,37 * * * *" }],
+    runs: [run({ at: "2026-12-14T21:17:00Z", status: "in_progress", conclusion: null, event: "workflow_dispatch" })] };
+  const ev = core.evaluateWorkflow(wf, T("2026-12-15T00:40:00Z"));
+  assert.equal(ev.missed, 0);
+  assert.ok(!ev.reasons.some((r) => /未見執行/.test(r)));
+});
+
+test("健康度：coveredBy 的常駐輪詢運作中 → 不計漏跑、不補跑；停擺時照常判斷（2026-12-15）", () => {
+  const now = T("2026-12-15T00:40:00Z");
+  const sub = { file: "subscriber-mail.yml", name: "x", state: "active", crons: [{ expr: "*/10 * * * *" }],
+    runs: [run({ at: "2026-12-14T11:03:00Z" })] };
+  const loop = { file: "social-publish.yml", name: "y", state: "active", crons: [{ expr: "7,37 * * * *" }],
+    runs: [run({ at: "2026-12-14T21:17:00Z", status: "in_progress", conclusion: null, event: "workflow_dispatch" })] };
+  const a = core.evaluateAll({ workflows: [sub, loop] }, now).workflows.find((w) => w.file === "subscriber-mail.yml").eval;
+  assert.equal(a.missed, 0);
+  assert.equal(a.catchUp.eligible, false);
+  assert.equal(a.status, "ok");
+  const stale = { ...loop, runs: [run({ at: "2026-12-14T08:00:00Z" })] };
+  const b = core.evaluateAll({ workflows: [sub, stale] }, now).workflows.find((w) => w.file === "subscriber-mail.yml").eval;
+  assert.ok(b.missed > 0);
+  assert.equal(b.catchUp.eligible, true);
+});
