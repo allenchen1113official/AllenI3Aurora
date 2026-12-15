@@ -4,6 +4,26 @@
     {
       "id": "cs_tsm-prebrief_20261215",
       "topic": "tsm-prebrief",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/19KVm95SGp/",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg8r65XTg3-/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/share/Mwban1EnE",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-pcAHBLaR3jY_20261215",
+      "topic": "yt-pcAHBLaR3jY",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -36,7 +56,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_yt-pcAHBLaR3jY_20261215",
+      "topic": "yt-pcAHBLaR3jY",
+      "date": "20261215",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-15T07:57:25+08:00",
+      "title": "DeepMind AlphaFold Kinome 如何從 372 個激酶嫌犯中找出真兇？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-14T22:57:28.433Z"
+  "generatedAt": "2026-12-15T00:01:10.885Z"
 }
