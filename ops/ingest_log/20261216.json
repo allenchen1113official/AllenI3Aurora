@@ -20,6 +20,26 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_yt-OvlxQGTuwow_20261216",
+      "topic": "yt-OvlxQGTuwow",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -36,7 +56,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_yt-OvlxQGTuwow_20261216",
+      "topic": "yt-OvlxQGTuwow",
+      "date": "20261216",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-16T07:52:18+08:00",
+      "title": "GPT 6.3 Astra 變強了，卻有近 30% 該停手時沒停",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-15T22:37:34.562Z"
+  "generatedAt": "2026-12-15T23:55:51.647Z"
 }
