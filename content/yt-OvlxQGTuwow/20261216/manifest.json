@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-OvlxQGTuwow",
+  "date": "2026-12-16",
+  "title": "GPT 6.3 Astra 變強了，卻有近 30% 該停手時沒停",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=OvlxQGTuwow#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_OvlxQGTuwow_20261216_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_OvlxQGTuwow_20261216_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_OvlxQGTuwow_20261216_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-16T07:52:18+08:00"
+}
