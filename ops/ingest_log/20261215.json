@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_pn-yutinghao-20261215_20261215",
+      "topic": "pn-yutinghao-20261215",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-pcAHBLaR3jY_20261215",
       "topic": "yt-pcAHBLaR3jY",
       "queueState": "draft",
@@ -112,6 +132,20 @@
       ]
     },
     {
+      "id": "cs_pn-yutinghao-20261215_20261215",
+      "topic": "pn-yutinghao-20261215",
+      "date": "20261215",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-15T16:12:34+08:00",
+      "title": "甲骨文財報 3 大警訊：AI 不缺訂單，為什麼缺的是錢？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261215",
       "topic": "tsm-prebrief",
       "date": "20261215",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T08:04:47.244Z"
+  "generatedAt": "2026-12-15T08:19:13.020Z"
 }
