@@ -1,15 +1,15 @@
 {
-  "ymd": "20261214",
-  "date": "2026.12.14",
-  "dateLabel": "2026/12/14（一）",
+  "ymd": "20261215",
+  "date": "2026.12.15",
+  "dateLabel": "2026/12/15（二）",
   "title": "艾倫極光午報",
   "subtitle": "AI・ITS・水資源・科技・財經",
-  "summary": "【午報】艾倫極光午報｜2026.12.14 OpenAI 推出旗艦模型 GPT-6.3 Astra，Anthropic 執行長 Amodei 同時呼籲為 AI 自我改進「設限速」，前沿模型競賽與安全治理同步升溫。",
+  "summary": "【午報】艾倫極光午報｜2026.12.15 美股 12/14 正規盤開高走低，S&P 500 收 6,984.58 點、跌 1.15%（美東 12/14 收盤），台股今早跟跌，加權指數盤中一度重挫 1,047 點、失守 36,000 點，台積電一度跌破 2,000 元。",
   "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "OpenAI 推出旗艦模型 GPT-6.3 Astra，Anthropic 執行長 Amodei 同時呼籲為 AI 自我改進「設限速」，前沿模型競賽與安全治理同步升溫。",
-    "Azure 全球服務中斷，印度 IndiGo 因微軟服務異常取消約一成航班，雲端單點故障已直接衝擊運輸營運。",
-    "六大外資喊台積電目標價 3,088–4,410 元，PTT 鄉民卻質疑「邊喊邊賣」；美股本週焦點是甲骨文、美光財報。"
+    "美股 12/14 正規盤開高走低，S&P 500 收 6,984.58 點、跌 1.15%（美東 12/14 收盤），台股今早跟跌，加權指數盤中一度重挫 1,047 點、失守 36,000 點，台積電一度跌破 2,000 元。",
+    "甲骨文財報營收年增 38%、雲端營收年增 80%，雙雙優於預期；Cloudflare 也宣布與美國 AI 公司簽下 7 年逾 86 億美元合約，AI 基礎建設需求數字仍強，市場情緒卻偏空。",
+    "Google 推出 Gemini 代理與 Gemini Live 大升級，AI 從「回答問題」走向「替你跑腿」；央行 12/17 理監事會前，PTT 熱議升息半碼的可能性。"
   ],
   "sections": [
     {
@@ -18,32 +18,36 @@
       "title": "AI",
       "items": [
         {
-          "title": "OpenAI 推出 GPT-6.3 Astra：原生影音感知、可連續運作 24 小時",
-          "text": "OpenAI 於 12/11 推出旗艦模型 GPT-6.3 Astra，主打原生音訊與影片感知、最長 24 小時持續運作模式，Plus／Pro／Business 方案額度提高至 3 倍，API 標準定價不變。獵豹移動董事長傅盛稱 5 分鐘就生成網頁版遊戲原型，顯示代理式開發門檻再降，軟體與內容產業分工將重新洗牌。",
+          "title": "Google 推出 Gemini 代理，Gemini Live 迎來「史上最大升級」",
+          "text": "Google 在 Gemini App 新增「Agent」分頁，可每天早上整理重要郵件與待辦，也能代使用者打電話詢價、跨 Google 與第三方服務執行任務，首波在美國、加拿大、澳洲、南韓推出。Gemini Live 同步升級，可在語音對話中並行處理多項任務，掛斷或鎖屏後仍在背景完成工作，免費於 Android 與 iOS 全球推出、支援 70 多種語言。個人 AI 代理的競爭，已從模型能力轉向「誰能真正幫你把事辦完」。",
           "sources": [
             {
-              "name": "經濟日報",
-              "url": "https://money.udn.com/money/story/5603/9937166"
+              "name": "Google 官方部落格",
+              "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
+            },
+            {
+              "name": "SiliconANGLE",
+              "url": "https://siliconangle.com/2026/12/14/google-releases-new-gemini-agent-major-gemini-live-upgrade/"
             }
           ]
         },
         {
-          "title": "Anthropic 執行長 Amodei 上《60 Minutes》：主張由政府為 AI 自我改進「限速」",
-          "text": "Amodei 表示 AI 系統的運作方式仍未被完全理解，業界需高度重視安全；他主張讓 AI 自我改進速度降到人類跟得上的程度、由政府機構設定上限，但反對全面禁止，並提到可能需要類似冷戰核武協議的中美 AI 安全規範。這代表 AI 監管討論正從「要不要管」走向「怎麼管」。",
+          "title": "Cloudflare 與美國 AI 公司簽 7 年逾 86 億美元合約，其中 79 億美元是 CPU 運算",
+          "text": "Cloudflare 向美國證管會申報，將與一家未具名的美國 AI 公司簽訂 7 年、逾 86 億美元協議，包含 79 億美元 CPU 運算基礎設施合約，以及逾 7.5 億美元雲端服務額度。Cloudflare 估計未來 5 年 AI 代理數量將是人類上網人數的 1,000 倍；代理式工作流程大量吃 CPU，AI 算力需求正從 GPU 擴散到通用運算與邊緣網路。",
           "sources": [
             {
-              "name": "CBS News",
-              "url": "https://www.cbsnews.com/news/9-takeaways-anthropic-ceo-dario-amodeis-60-minutes-interview/"
+              "name": "Cloudflare 8-K（SEC）",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm"
             }
           ]
         },
         {
-          "title": "研究估算：AI 每 15 天產出的文字量，相當於整個公開網際網路",
-          "text": "sid.ai 的研究比較 LLM 輸出與人類既有文字總量，估算 AI 約每 15 天就寫出一個「公開網際網路」的量。對搜尋、內容平台與模型訓練資料品質而言，「合成內容稀釋真實資料」將是長期議題。",
+          "title": "英國 CMA 調查 Meta 封鎖 WhatsApp 上的競爭 AI 代理",
+          "text": "英國競爭及市場管理局（CMA）調查 Meta 是否限制第三方 AI 代理透過 WhatsApp 觸及用戶，同時讓自家 Meta AI 與 Muse 取得顯著入口，並表示傾向採取臨時措施，要求 Meta 在調查期間恢復競爭者原有的使用條件。歐盟 6 月已對同類行為下達臨時措施；通訊軟體正成為 AI 代理的關鍵入口，平台開放與否將是 2027 年監管焦點。",
           "sources": [
             {
-              "name": "sid.ai",
-              "url": "https://www.sid.ai/research/llm-output-vs-human-text"
+              "name": "GOV.UK（CMA 新聞稿）",
+              "url": "https://gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp"
             }
           ]
         }
@@ -55,22 +59,22 @@
       "title": "ITS 智慧型運輸",
       "items": [
         {
-          "title": "Tesla Cybercab 邁阿密路口遭皮卡撞擊，警方：皮卡不當左轉",
-          "text": "邁阿密警方表示，Cybercab 於週日在西北第七大道與第 19 街路口依車道正常左轉時，遭一輛不當左轉的皮卡撞上，無人受傷。無人駕駛車隊上路後，與人類駕駛混流的路口衝突處理、事故責任判定與資料公開，將是 ITS 管理的實務重點。",
+          "title": "Rivian 發表 Uber 專屬無人計程車 D2，2028 年起在舊金山、邁阿密上路",
+          "text": "Rivian 以 R2 平台打造專用 Robotaxi「D2」，光達整合進車頂前緣，車窗顯示乘客姓名縮寫方便辨識，將獨家在 Uber 平台營運；首波規劃 1 萬輛，長期目標最多 5 萬輛、擴及 25 個城市，Uber 也因里程碑達成再撥付 2.5 億美元投資。專為共乘營運設計的車輛，代表自駕產業從「改裝測試車」走向「營運導向的車隊設計」。",
           "sources": [
             {
-              "name": "NBC 6 South Florida",
-              "url": "https://www.nbcmiami.com/news/local/cybercab-and-pickup-truck-collided-in-miami-police-say/3900002/"
+              "name": "Electrek",
+              "url": "https://electrek.co/2026/12/09/rivian-unveils-d2-its-lidar-equipped-uber-set-to-debut-in-2028/"
             }
           ]
         },
         {
-          "title": "紐約 PATH 號誌故障打亂週末通勤，列車已恢復服務",
-          "text": "連接紐約與紐澤西的 PATH 列車因號誌系統問題，週末改採調整班表行駛，現已恢復。軌道號誌是運輸系統的關鍵基礎設施，老舊號誌汰換與故障應變機制仍是都會軌道營運的痛點。",
+          "title": "Kodiak 在德州啟動 IKEA 每日無人駕駛貨運，自駕卡車 2026 年回顧",
+          "text": "Trucking Info 年度回顧指出，Kodiak 12 月宣布在達拉斯—休士頓間為 IKEA 執行每日無人駕駛配送，另在二疊紀盆地部署 37 輛卡車、累計約 30 萬英里無人駕駛里程。幹線物流是自駕最先商轉的場景之一，路側設施、車輛檢驗與場站銜接將是 ITS 下一步要補齊的環節。",
           "sources": [
             {
-              "name": "Gothamist",
-              "url": "https://gothamist.com/news/path-trains-running-on-a-modified-schedule-after-signal-issues-disrupted-weekend-travel"
+              "name": "Trucking Info",
+              "url": "https://truckinginfo.com/articles/how-autonomous-trucking-advanced-in-2026"
             }
           ]
         }
@@ -82,22 +86,22 @@
       "title": "智慧水資源",
       "items": [
         {
-          "title": "英國泰晤士水務救助方案恐將債務計入政府帳目",
-          "text": "彭博報導，泰晤士水務（Thames Water）的救助計畫可能讓其債務被計入英國政府資產負債表。水務公司財務體質與管網投資缺口，正從企業問題演變為公共財政問題，也凸顯智慧水務投資的融資模式需要重新設計。",
+          "title": "美國 Central Alabama Water 評估近 7,000 萬美元智慧水表計畫",
+          "text": "Central Alabama Water 董事會 12/11 聽取顧問簡報，提議 4 年內把約 21.5 萬具人工抄表水表換成先進讀表基礎設施（AMI），可自動回傳用水資料、提早發現漏水並減少現場抄表，但董事會尚未核准經費，預計 2027 年 5 月再議。AMI 效益明確，資金與費率衝擊仍是水公司數位化的最大門檻。",
           "sources": [
             {
-              "name": "Bloomberg",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-14/thames-water-rescue-plan-risks-putting-debt-on-uk-books"
+              "name": "ABC 33/40",
+              "url": "https://abc3340.com/news/local/central-alabama-water-weighs-smart-meter-plan-with-nearly-70m-installation-estimate"
             }
           ]
         },
         {
-          "title": "Xylem Vue 開發水務 AI 代理，強調資料治理由水公司掌握（延續關注）",
-          "text": "Xylem Vue 推出 AI 代理協調與治理層「Vue Harness」，搭配其 Smart Water Engine，讓 AI 在水務操作決策中可被追溯，同時讓水公司保有資料與決策控制權。面對人力退休潮與基礎設施老化，「可解釋、可治理」是水務導入 AI 的前提。",
+          "title": "Metron 收購 H2O Degree，把漏水偵測從大樓總表延伸到每一戶",
+          "text": "智慧水表業者 Metron 收購 H2O Degree，納入無線分表與住宅、公寓逐戶漏水偵測能力。水資源管理的資料顆粒度正從「整棟樓一個數字」走向「每戶即時監測」，有助於縮短漏水發現時間並落實用水計費公平。",
           "sources": [
             {
-              "name": "Water Online",
-              "url": "https://www.wateronline.com/doc/xylem-vue-is-developing-ai-agents-to-improve-decision-making-and-data-governance-for-water-operators-0001"
+              "name": "Smart Water Utilities USA",
+              "url": "https://www.usa.smart-water-utilities.com/"
             }
           ]
         }
@@ -109,36 +113,22 @@
       "title": "科技",
       "items": [
         {
-          "title": "Azure 全球服務中斷，IndiGo 取消約 10% 航班",
-          "text": "微軟 Azure 發生全球性服務中斷，印度最大航空公司 IndiGo 因此取消約一成航班。關鍵營運系統集中於單一雲端，一旦中斷即外溢到實體交通，多雲備援與降級運作計畫的重要性再度浮現。",
+          "title": "Discord 將捨棄 Electron，改推以 Rust 打造的新版客戶端",
+          "text": "Ars Technica 報導，Discord 準備以 Rust 為基礎的新客戶端取代長期使用的 Electron 架構。大型桌面應用重新重視記憶體用量與效能，Rust 從系統層逐步擴散到一般消費級應用。",
           "sources": [
             {
-              "name": "Azure 狀態頁",
-              "url": "https://azure.status.microsoft/en-us/status"
-            },
-            {
-              "name": "Bloomberg",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-s-indigo-cancels-flights-amid-microsoft-services-outage"
+              "name": "Ars Technica",
+              "url": "https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client/"
             }
           ]
         },
         {
-          "title": "Dropbear SSH 時序洩漏漏洞（CVE-2026-146431）可提取 ECDSA 私鑰",
-          "text": "輕量 SSH 實作 Dropbear 被揭露時序側通道漏洞，攻擊者可能藉此推導出 ECDSA 私鑰。Dropbear 廣泛用於路由器與嵌入式／IoT 設備，智慧家庭與場域設備管理者應盡快確認韌體版本並更新。",
+          "title": "S-Transistors 石墨烯超導電晶體試產線晶圓良率達 99.86%",
+          "text": "Quantum Computing Report 報導，S-Transistors 公布石墨烯基超導電晶體在試產線上的晶圓良率達 99.86%。新材料元件能否量產的關鍵在良率，這項數字若能在更大規模維持，將有助於量子與低溫運算元件走出實驗室。",
           "sources": [
             {
-              "name": "NVD",
-              "url": "https://nvd.nist.gov/vuln/detail/cve-2026-146431"
-            }
-          ]
-        },
-        {
-          "title": "WSJ：用「一毫秒測試」阻止輝達 AI 晶片流入中國",
-          "text": "《華爾街日報》報導一項以網路延遲判斷晶片實際所在位置的「一毫秒測試」，用來防堵輝達 AI 晶片轉運到中國。出口管制正從文件審查走向技術手段驗證，將影響 AI 伺服器供應鏈與雲端業者的合規成本。",
-          "sources": [
-            {
-              "name": "WSJ",
-              "url": "https://www.wsj.com/tech/the-one-millisecond-test-designed-to-keep-nvidia-ai-chips-out-of-china-e1d9080f"
+              "name": "Quantum Computing Report",
+              "url": "https://quantumcomputingreport.com/s-transistors-reports-99-86-pilot-line-wafer-yield-for-graphene-based-superconducting-transistors/"
             }
           ]
         }
@@ -150,40 +140,44 @@
       "title": "財經",
       "items": [
         {
-          "title": "美股期貨週日走高，市場等待甲骨文、美光財報",
-          "text": "Barron's 報導，美股期貨週日晚間上漲，投資人等待本週甲骨文與美光財報，以檢驗 AI 資料中心需求與記憶體景氣。此為期貨盤中動向（美股夜盤時段），不代表正規盤收盤結果。",
+          "title": "美股開高走低、S&P 500 跌破 7,000 點；甲骨文財報優於預期",
+          "text": "美股 12/14 早盤一度上漲近 1% 後翻黑，S&P 500 收 6,984.58 點跌 1.15%、道瓊收 48,499.55 點跌 1.01%、那斯達克收 23,308.75 點跌 1.18%（美東 12/14 收盤）。甲骨文盤後公布財季營收 221 億美元、年增 38%，雲端營收 143 億美元、年增 80%，調整後每股盈餘 2.04 美元優於預期 1.89 美元，股價於延長交易時段走高；不過自由現金流仍為負值，資本支出與負債壓力是市場的疑慮所在。",
           "sources": [
             {
-              "name": "Barron's",
-              "url": "https://www.barrons.com/articles/stock-futures-sunday-trading-4ad67214"
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html"
+            },
+            {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212215163.html"
             }
           ]
         },
         {
-          "title": "阿斯利康傳將以約 105 億美元收購罕見病藥廠 Rhythm",
-          "text": "彭博引述《華爾街日報》，阿斯利康接近以約 105 億美元收購 Rhythm Pharmaceuticals；同日 Expro 也宣布以 35 億美元收購 Baker Hughes 海底業務。年底大型併購仍活躍，生技與能源設備是資金重新配置的方向。",
+          "title": "台股盤中一度重挫逾千點，台積電早盤一度跌破 2,000 元",
+          "text": "加權指數今早開低 467 點，盤中一度下探 35,980.87 點、跌 1,047.30 點；截至 11:11 報 36,244.35 點，跌 783.82 點（-2.12%），成交約 3,719 億元。台積電、聯發科、台達電等權值股同步走弱，IC 載板與 HDI 電路板族群跌幅居前。",
           "sources": [
             {
-              "name": "Bloomberg",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-14/astrazeneca-nears-10-5-billion-deal-for-rhythm-wsj-reports"
+              "name": "優分析",
+              "url": "https://uanalyze.com.tw/articles/7989363575"
             }
           ]
         },
         {
-          "title": "社群熱議｜六大外資喊台積電目標價 3,088–4,410 元，PTT 鄉民：「你先買」",
-          "text": "PTT 股票板轉貼報導，摩根大通、花旗、高盛、瑞銀、麥格理、摩根士丹利預估台積電目標價落在 3,088 至 4,410 元，並預期 2027 年營收年增 35%–40%。該文推文逾 70 則，多數鄉民質疑外資「一邊喊多、一邊賣超」，反映散戶對外資報告的信任度偏低（社群熱議，非事實陳述）。",
+          "title": "社群熱議｜央行 12/17 理監事會前，PTT 鄉民押「升息半碼」",
+          "text": "PTT 股票板轉貼《工商時報》報導：11 月 CPI 年增 2.53%、已連 7 個月高於 2% 警戒線，加上 Fed 已升息 1 碼，央行升息壓力升高，金融業普遍預期若升也頂多半碼。該文推文數「爆」，鄉民多以「斑馬（半碼）」調侃，也有人認為不升息恐加劇資金外流（社群熱議，非事實陳述）。",
           "sources": [
             {
               "name": "PTT 股票板",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1797212180.A.F48.html"
+              "url": "https://www.ptt.cc/bbs/Stock/M.1797293788.A.191.html"
             }
           ]
         }
       ]
     }
   ],
-  "count": 13,
+  "count": 12,
   "disclaimer": "本文僅供資訊參考，非投資建議。",
-  "source": "https://docs.google.com/document/d/1VQ2nMqDiJaA0S0LHj2ZXSbPa_vkrUeTf/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
-  "updatedAt": "2026-12-14T03:54:22.752Z"
+  "source": "https://docs.google.com/document/d/1926wqbxg0aAQP7JhQxQ8ETKh6LDy-Q3i/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+  "updatedAt": "2026-12-15T03:44:57.750Z"
 }

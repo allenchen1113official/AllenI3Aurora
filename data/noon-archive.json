@@ -1,5 +1,188 @@
 [
   {
+    "ymd": "20261215",
+    "date": "2026.12.15",
+    "dateLabel": "2026/12/15（二）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.15 美股 12/14 正規盤開高走低，S&P 500 收 6,984.58 點、跌 1.15%（美東 12/14 收盤），台股今早跟跌，加權指數盤中一度重挫 1,047 點、失守 36,000 點，台積電一度跌破 2,000 元。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "美股 12/14 正規盤開高走低，S&P 500 收 6,984.58 點、跌 1.15%（美東 12/14 收盤），台股今早跟跌，加權指數盤中一度重挫 1,047 點、失守 36,000 點，台積電一度跌破 2,000 元。",
+      "甲骨文財報營收年增 38%、雲端營收年增 80%，雙雙優於預期；Cloudflare 也宣布與美國 AI 公司簽下 7 年逾 86 億美元合約，AI 基礎建設需求數字仍強，市場情緒卻偏空。",
+      "Google 推出 Gemini 代理與 Gemini Live 大升級，AI 從「回答問題」走向「替你跑腿」；央行 12/17 理監事會前，PTT 熱議升息半碼的可能性。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "Google 推出 Gemini 代理，Gemini Live 迎來「史上最大升級」",
+            "text": "Google 在 Gemini App 新增「Agent」分頁，可每天早上整理重要郵件與待辦，也能代使用者打電話詢價、跨 Google 與第三方服務執行任務，首波在美國、加拿大、澳洲、南韓推出。Gemini Live 同步升級，可在語音對話中並行處理多項任務，掛斷或鎖屏後仍在背景完成工作，免費於 Android 與 iOS 全球推出、支援 70 多種語言。個人 AI 代理的競爭，已從模型能力轉向「誰能真正幫你把事辦完」。",
+            "sources": [
+              {
+                "name": "Google 官方部落格",
+                "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
+              },
+              {
+                "name": "SiliconANGLE",
+                "url": "https://siliconangle.com/2026/12/14/google-releases-new-gemini-agent-major-gemini-live-upgrade/"
+              }
+            ]
+          },
+          {
+            "title": "Cloudflare 與美國 AI 公司簽 7 年逾 86 億美元合約，其中 79 億美元是 CPU 運算",
+            "text": "Cloudflare 向美國證管會申報，將與一家未具名的美國 AI 公司簽訂 7 年、逾 86 億美元協議，包含 79 億美元 CPU 運算基礎設施合約，以及逾 7.5 億美元雲端服務額度。Cloudflare 估計未來 5 年 AI 代理數量將是人類上網人數的 1,000 倍；代理式工作流程大量吃 CPU，AI 算力需求正從 GPU 擴散到通用運算與邊緣網路。",
+            "sources": [
+              {
+                "name": "Cloudflare 8-K（SEC）",
+                "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm"
+              }
+            ]
+          },
+          {
+            "title": "英國 CMA 調查 Meta 封鎖 WhatsApp 上的競爭 AI 代理",
+            "text": "英國競爭及市場管理局（CMA）調查 Meta 是否限制第三方 AI 代理透過 WhatsApp 觸及用戶，同時讓自家 Meta AI 與 Muse 取得顯著入口，並表示傾向採取臨時措施，要求 Meta 在調查期間恢復競爭者原有的使用條件。歐盟 6 月已對同類行為下達臨時措施；通訊軟體正成為 AI 代理的關鍵入口，平台開放與否將是 2027 年監管焦點。",
+            "sources": [
+              {
+                "name": "GOV.UK（CMA 新聞稿）",
+                "url": "https://gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "Rivian 發表 Uber 專屬無人計程車 D2，2028 年起在舊金山、邁阿密上路",
+            "text": "Rivian 以 R2 平台打造專用 Robotaxi「D2」，光達整合進車頂前緣，車窗顯示乘客姓名縮寫方便辨識，將獨家在 Uber 平台營運；首波規劃 1 萬輛，長期目標最多 5 萬輛、擴及 25 個城市，Uber 也因里程碑達成再撥付 2.5 億美元投資。專為共乘營運設計的車輛，代表自駕產業從「改裝測試車」走向「營運導向的車隊設計」。",
+            "sources": [
+              {
+                "name": "Electrek",
+                "url": "https://electrek.co/2026/12/09/rivian-unveils-d2-its-lidar-equipped-uber-set-to-debut-in-2028/"
+              }
+            ]
+          },
+          {
+            "title": "Kodiak 在德州啟動 IKEA 每日無人駕駛貨運，自駕卡車 2026 年回顧",
+            "text": "Trucking Info 年度回顧指出，Kodiak 12 月宣布在達拉斯—休士頓間為 IKEA 執行每日無人駕駛配送，另在二疊紀盆地部署 37 輛卡車、累計約 30 萬英里無人駕駛里程。幹線物流是自駕最先商轉的場景之一，路側設施、車輛檢驗與場站銜接將是 ITS 下一步要補齊的環節。",
+            "sources": [
+              {
+                "name": "Trucking Info",
+                "url": "https://truckinginfo.com/articles/how-autonomous-trucking-advanced-in-2026"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "美國 Central Alabama Water 評估近 7,000 萬美元智慧水表計畫",
+            "text": "Central Alabama Water 董事會 12/11 聽取顧問簡報，提議 4 年內把約 21.5 萬具人工抄表水表換成先進讀表基礎設施（AMI），可自動回傳用水資料、提早發現漏水並減少現場抄表，但董事會尚未核准經費，預計 2027 年 5 月再議。AMI 效益明確，資金與費率衝擊仍是水公司數位化的最大門檻。",
+            "sources": [
+              {
+                "name": "ABC 33/40",
+                "url": "https://abc3340.com/news/local/central-alabama-water-weighs-smart-meter-plan-with-nearly-70m-installation-estimate"
+              }
+            ]
+          },
+          {
+            "title": "Metron 收購 H2O Degree，把漏水偵測從大樓總表延伸到每一戶",
+            "text": "智慧水表業者 Metron 收購 H2O Degree，納入無線分表與住宅、公寓逐戶漏水偵測能力。水資源管理的資料顆粒度正從「整棟樓一個數字」走向「每戶即時監測」，有助於縮短漏水發現時間並落實用水計費公平。",
+            "sources": [
+              {
+                "name": "Smart Water Utilities USA",
+                "url": "https://www.usa.smart-water-utilities.com/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "Discord 將捨棄 Electron，改推以 Rust 打造的新版客戶端",
+            "text": "Ars Technica 報導，Discord 準備以 Rust 為基礎的新客戶端取代長期使用的 Electron 架構。大型桌面應用重新重視記憶體用量與效能，Rust 從系統層逐步擴散到一般消費級應用。",
+            "sources": [
+              {
+                "name": "Ars Technica",
+                "url": "https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client/"
+              }
+            ]
+          },
+          {
+            "title": "S-Transistors 石墨烯超導電晶體試產線晶圓良率達 99.86%",
+            "text": "Quantum Computing Report 報導，S-Transistors 公布石墨烯基超導電晶體在試產線上的晶圓良率達 99.86%。新材料元件能否量產的關鍵在良率，這項數字若能在更大規模維持，將有助於量子與低溫運算元件走出實驗室。",
+            "sources": [
+              {
+                "name": "Quantum Computing Report",
+                "url": "https://quantumcomputingreport.com/s-transistors-reports-99-86-pilot-line-wafer-yield-for-graphene-based-superconducting-transistors/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "美股開高走低、S&P 500 跌破 7,000 點；甲骨文財報優於預期",
+            "text": "美股 12/14 早盤一度上漲近 1% 後翻黑，S&P 500 收 6,984.58 點跌 1.15%、道瓊收 48,499.55 點跌 1.01%、那斯達克收 23,308.75 點跌 1.18%（美東 12/14 收盤）。甲骨文盤後公布財季營收 221 億美元、年增 38%，雲端營收 143 億美元、年增 80%，調整後每股盈餘 2.04 美元優於預期 1.89 美元，股價於延長交易時段走高；不過自由現金流仍為負值，資本支出與負債壓力是市場的疑慮所在。",
+            "sources": [
+              {
+                "name": "CNBC",
+                "url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html"
+              },
+              {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212215163.html"
+              }
+            ]
+          },
+          {
+            "title": "台股盤中一度重挫逾千點，台積電早盤一度跌破 2,000 元",
+            "text": "加權指數今早開低 467 點，盤中一度下探 35,980.87 點、跌 1,047.30 點；截至 11:11 報 36,244.35 點，跌 783.82 點（-2.12%），成交約 3,719 億元。台積電、聯發科、台達電等權值股同步走弱，IC 載板與 HDI 電路板族群跌幅居前。",
+            "sources": [
+              {
+                "name": "優分析",
+                "url": "https://uanalyze.com.tw/articles/7989363575"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議｜央行 12/17 理監事會前，PTT 鄉民押「升息半碼」",
+            "text": "PTT 股票板轉貼《工商時報》報導：11 月 CPI 年增 2.53%、已連 7 個月高於 2% 警戒線，加上 Fed 已升息 1 碼，央行升息壓力升高，金融業普遍預期若升也頂多半碼。該文推文數「爆」，鄉民多以「斑馬（半碼）」調侃，也有人認為不升息恐加劇資金外流（社群熱議，非事實陳述）。",
+            "sources": [
+              {
+                "name": "PTT 股票板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1797293788.A.191.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 12,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1926wqbxg0aAQP7JhQxQ8ETKh6LDy-Q3i/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-15T03:44:57.750Z"
+  },
+  {
     "ymd": "20261214",
     "date": "2026.12.14",
     "dateLabel": "2026/12/14（一）",
