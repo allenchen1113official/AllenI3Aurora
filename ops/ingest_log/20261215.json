@@ -122,6 +122,26 @@
       }
     },
     {
+      "id": "cs_industryflow_20261215",
+      "topic": "industryflow",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261215_20261215",
       "topic": "pn-ailanren-20261215",
       "queueState": "draft",
@@ -266,6 +286,20 @@
       ]
     },
     {
+      "id": "cs_industryflow_20261215",
+      "topic": "industryflow",
+      "date": "20261215",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-15T20:01:30+08:00",
+      "title": "極光日報・產業資金動能｜資訊服務業居冠 2026/12/15",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_noon_20261215",
       "topic": "noon",
       "date": "20261215",
@@ -378,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T12:00:19.517Z"
+  "generatedAt": "2026-12-15T12:07:57.353Z"
 }
