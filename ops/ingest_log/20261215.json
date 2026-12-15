@@ -196,18 +196,18 @@
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/E9D9nDqGI",
         "error": null
       }
     },
     {
       "id": "cs_pn-zhaohua-20261215_20261215",
       "topic": "pn-zhaohua-20261215",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/share/p/1CtoFj4uLL/",
         "error": null
       },
       "ig": {
@@ -412,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T12:29:56.762Z"
+  "generatedAt": "2026-12-15T12:44:33.604Z"
 }
