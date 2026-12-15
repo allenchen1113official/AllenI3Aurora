@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-yutinghao-20261215",
+  "date": "2026-12-15",
+  "title": "甲骨文財報 3 大警訊：AI 不缺訂單，為什麼缺的是錢？",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=yutinghao-20261215#pn-yutinghao-20261215",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_yutinghao-20261215_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_yutinghao-20261215_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_yutinghao-20261215_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-15T16:12:34+08:00"
+}
