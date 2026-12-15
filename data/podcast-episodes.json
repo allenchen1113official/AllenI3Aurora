@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T10:05:49.351Z",
+ "updatedAt": "2026-12-15T10:56:19.824Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP512 – 刪掉 90% 的 harness，Agent 反而更好？Google DeepMind 工程師的實驗｜AI Engineer 演講重點",
-   "date": "2026.12.14",
-   "duration": "8m",
+   "title": "EP513 – Muse 能幫你做什麼？10 個腦洞用法＋別的 AI 做不到的事",
+   "date": "2026.12.15",
+   "duration": "9m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/3e7df70f-a44e-4708-8a4c-65f8cd90839b",
-   "summary": "你的 agent 有十幾個工具、system prompt 寫滿「一定要」跟「絕對不要」？Google DeepMind 的 Philipp Schmid 反過來，把自己的 harness 刪到只剩一個 bash 工具——準確率差不多，花的 token 跟錢反而少很多。\n這一集整理他在 AI Engineer Code Summit 2026 的演講「I deleted 90% of my harness (And It Got Better)」：",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/eb8c7ad8-ecde-4e5e-85c5-b4f1b845bbab",
+   "summary": "Meta 的 AI 助理 Muse 12 月 10 日在台灣開放了。它能幫你做什麼？哪些事是一般聊天 AI 做不到的？這一集一次講完：只有 Muse 做得到的五件事、今天在台灣就能交代的五招（每一招都把那一句話唸給你聽），還有國外最狂的五個用法，每一個都告訴你台灣能不能用。\n這一集的重點：\n・只有 Muse：接在 IG、臉書上（收藏、Marketplace）、有自己的雲端電腦、會主動找你、一句話做出小 App（Spaces）、現在幾乎免費",
    "status": "published",
    "source": "rss"
   },
