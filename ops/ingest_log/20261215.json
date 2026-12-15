@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_heatmap_20261215",
+      "topic": "heatmap",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_dailypick_20261215",
       "topic": "dailypick",
       "queueState": "draft",
@@ -191,13 +211,13 @@
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dg99zJUzdSK/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/share/ITeDCPGv5",
         "error": null
       }
     }
@@ -225,6 +245,20 @@
       "auto": false,
       "producedAt": "2026-12-15T18:50:08+08:00",
       "title": "極光日報・每日來一股｜緯穎 6669 12 面向健檢 2026/12/15",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_heatmap_20261215",
+      "topic": "heatmap",
+      "date": "20261215",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-15T19:56:48+08:00",
+      "title": "今日關注動態｜台股熱力圖．上市／上櫃 2026/12/15（週二）",
       "channels": [
         "fb",
         "ig",
@@ -344,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T11:52:51.333Z"
+  "generatedAt": "2026-12-15T12:00:19.517Z"
 }
