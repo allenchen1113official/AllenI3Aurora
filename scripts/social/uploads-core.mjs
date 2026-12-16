@@ -71,3 +71,18 @@ export function resolvePatch(post, urls) {
   }
   return Object.keys(patch).length ? patch : null;
 }
+
+/* 託管失敗的上傳：引用它、且還在等待送出（approved）的頻道改成 failed，讓後台失敗清單與紅燈看得到。
+   回傳要 update 的欄位（含重算後的 queueState 由呼叫端補），沒有受影響頻道回傳 null。 */
+export function failPatch(post, failed) {
+  const patch = {};
+  for (const ch of IMG_CH) {
+    const c = post && post[ch];
+    if (!c || !c.enabled || c.state !== "approved" || !Array.isArray(c.imageUrls)) continue;
+    const bad = c.imageUrls.map(uploadIdOf).find((id) => id && failed[id] !== undefined);
+    if (!bad) continue;
+    patch[ch + ".state"] = "failed";
+    patch[ch + ".error"] = `上傳的圖片託管失敗（${failed[bad] || "原因不明"}），未發布。請到「建立內容」換圖後重新核准。`;
+  }
+  return Object.keys(patch).length ? patch : null;
+}

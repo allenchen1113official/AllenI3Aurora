@@ -1,7 +1,7 @@
 /* 「新增社群貼文」上傳圖託管：node --test scripts/social/uploads.test.mjs */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { decodeUpload, uploadPath, rawUrl, refsOf, resolvePatch, taipeiYmd } from "./uploads-core.mjs";
+import { decodeUpload, uploadPath, rawUrl, refsOf, resolvePatch, taipeiYmd, failPatch } from "./uploads-core.mjs";
 import { planPost, hasPendingUpload } from "./core.mjs";
 
 const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]).toString("base64");
@@ -37,4 +37,19 @@ test("core：佔位未換掉的頻道等待，其他頻道照常", () => {
   const plan = planPost(post, now, { graphs: { fb: {}, ig: {} } });
   assert.equal(plan.ig, "wait");
   assert.notEqual(plan.fb, "wait");
+});
+
+test("core：佔位未換掉時仍可取消（cancel 不被擋）", () => {
+  const now = Date.parse("2026-12-16T01:00:00Z");
+  const post = { queueState: "pending", scheduledAt: "2026-12-16T03:00:00Z",
+    ig: { enabled: true, state: "cancel_requested", caption: "hi", imageUrls: ["p1up:abcdef1"] } };
+  assert.equal(planPost(post, now, { graphs: { ig: {} } }).ig, "cancel");
+});
+
+test("failPatch：託管失敗 → 引用它的 approved 頻道改 failed，其他不動", () => {
+  const post = { fb: { enabled: true, state: "approved", imageUrls: ["https://x"] }, ig: { enabled: true, state: "approved", imageUrls: ["p1up:bad0001"] }, th: { enabled: true, state: "published", imageUrls: ["p1up:bad0001"] } };
+  const p = failPatch(post, { bad0001: "轉檔失敗" });
+  assert.deepEqual(Object.keys(p).sort(), ["ig.error", "ig.state"]);
+  assert.equal(p["ig.state"], "failed");
+  assert.equal(failPatch(post, {}), null);
 });
