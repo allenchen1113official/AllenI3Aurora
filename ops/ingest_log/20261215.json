@@ -84,21 +84,21 @@
     {
       "id": "cs_heatmap_20261215",
       "topic": "heatmap",
-      "queueState": "pending",
+      "queueState": "draft",
       "fb": {
-        "state": "approved",
+        "state": "draft",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "approved",
+        "state": "draft",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "approved",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
     },
     {
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-16T08:00:09.825Z"
+  "generatedAt": "2026-12-16T08:07:26.429Z"
 }
