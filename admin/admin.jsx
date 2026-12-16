@@ -2543,7 +2543,7 @@ function SocialPanel() {
   };
   const setF = (k, v) => setSel((s) => ({ ...s, [k]: v }));
   const setFb = (k, v) => setSel((s) => ({ ...s, fb: { ...s.fb, [k]: v } }));
-  /* 核准後「返回審核列表」：回到列表並切到「待審核」，方便接著審下一則 */
+  /* 「返回審核列表」：回到列表並切到「待審核」，方便接著審下一則；核准／退回成功後也自動呼叫 */
   const backToReview = () => { setSel(null); setErr(""); setFilter("review"); load(); };
 
   const st = sel ? socFbState(sel) : "draft";
@@ -2605,9 +2605,9 @@ function SocialPanel() {
         Object.assign(upd, { [ch + ".state"]: "approved", [ch + ".attempts"]: 0, [ch + ".error"]: null }, ch === "pc" ? {} : { [ch + ".containerId"]: null });
       }
       await db.collection(SOC_COLL).doc(id).update(upd);
-      setSel((s) => ({ ...s, scheduledAt: iso, queueState: "pending", fb: { ...s.fb, state: "approved", attempts: 0, error: null } }));
       const kicked = await socRequestPublishRun(who);
-      await load(); flash(msg + (kicked ? "（已請排程器約 5 分鐘內執行）" : ""));
+      // 審核送出成功：直接導回審核列表（待審核），提示訊息顯示在列表上方
+      backToReview(); flash(msg + (kicked ? "（已請排程器約 5 分鐘內執行）" : ""));
     } catch (ex) { setErr("核准失敗：" + errText(ex)); }
     setBusy(false);
   };
@@ -2666,7 +2666,7 @@ function SocialPanel() {
     setBusy(true);
     try {
       await db.collection(SOC_COLL).doc(sel.id).update({ queueState: "rejected", "fb.state": "draft", note, updatedAt: new Date().toISOString() });
-      await load(); setSel(null); flash("已退回");
+      backToReview(); flash("已退回");
     } catch (ex) { setErr("退回失敗：" + errText(ex)); }
     setBusy(false);
   };
