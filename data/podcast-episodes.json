@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T15:04:42.687Z",
+ "updatedAt": "2026-12-16T03:59:12.284Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,23 +25,23 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP514 – DeepSeek 做得出來，晶片為什麼做不出來？｜Bloomberg 解析中國 AI 卡在哪",
-   "date": "2026.12.15",
-   "duration": "9m",
+   "title": "EP515 – ChatGPT Skydive 能幫你做什麼？用講的叫 AI 操作電腦｜台灣能不能用、國外最狂用法",
+   "date": "2026.12.16",
+   "duration": "8m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/604ff33f-db20-45b5-8a9c-4026148de8fa",
-   "summary": "同一個國家，做得出 DeepSeek 這種又便宜又好用的模型，卻做不出跟輝達同等級的晶片。Bloomberg Originals 的紀錄短片，把 AI 這條產業鏈一層一層拆開，看中國到底卡在哪裡，以及台灣站在這條鏈的哪個位置。\n這一集整理 Bloomberg 片中的重點：\n・AI 像五層蛋糕：能源、晶片、基礎設施、模型、應用。模型這層 DeepSeek 追得很近，差距最大的是晶片\n・Epoch AI 估計：輝達每做出 100 份算力，華為不到 4 份",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/e3d0303e-cc43-4a42-bebf-bb0b918a0085",
+   "summary": "OpenAI 新推出的 ChatGPT Skydive，讓你用講的叫 ChatGPT 直接操作 Mac：改行事曆、排信件、把網頁上的數字抄進表格、教你用沒學過的軟體。這一集講它能幫你做什麼、國外的人拿它做了哪些最狂的事，還有台灣現在能不能用。\n・它跟以前差在哪：以前是截圖、想一想、點一下的慢動作；現在像朋友坐在旁邊，你講一句它就點下去。官方測試同一件事從平均 11 分鐘變 2 分鐘左右",
    "status": "published",
    "source": "rss"
   },
   {
    "show": "游庭皓的財經皓角",
-   "title": "2026/12/15(二)甲骨文止血 AI缺錢不缺訂單?反彈無力!美股再探底?【早晨財經速解讀】",
-   "date": "2026.12.15",
-   "duration": "32m",
+   "title": "2026/12/16(三)輝達破底危機!緩跌要人命?外資大撤退 內資沒信心 央行如何接招?【早晨財經速解讀】",
+   "date": "2026.12.16",
+   "duration": "35m",
    "tone": "insight",
-   "url": "https://soundcloud.com/l9j0totnyhgh/2026-12-15-ai",
-   "summary": "主題：甲骨文止血 AI缺錢不缺訂單?反彈無力!美股再探底?",
+   "url": "https://soundcloud.com/l9j0totnyhgh/2026-12-16",
+   "summary": "主題：輝達破底危機!緩跌要人命?外資大撤退 內資沒信心 央行如何接招?",
    "status": "published",
    "source": "rss"
   },
@@ -86,17 +86,6 @@
    "tone": "intelligence",
    "url": "https://open.firstory.fm/story/cmxe5d24w003p01zk6m75a4yn",
    "summary": "FUNTE ×《進擊的巨人》官方授權升降桌、洞洞板開賣中\n首批各限量 500 組 👉\n◼︎ 冰絲桌墊｜熱昇華印刷・完整保留原畫筆觸\n◼︎ OLED 面板｜Logo 輪播・久坐提醒・站立統計\n◼︎ 搭載旗艦款 Prime 4 三節升降桌・雙馬達電機\n◼︎ 豐富配件・磁吸 / 掛式置物盒、掛鉤\n◼︎ 巨人限定包裝・收藏送禮都風光\n(00:00) 獻出你的桌面\n(03:57) 個人品牌 vs 擤鼻涕\n(19:32) 響應 OCF 募款！\n(27:27) 電子報產業與 Substack 的競合張力",
-   "status": "published",
-   "source": "rss"
-  },
-  {
-   "show": "鈔錢部署",
-   "title": "聯發科上看7000真假？ AI完美風暴是過度恐慌？陳慧明欽點台積電、聯發科安心長抱  盧燕俐 ft.陳慧明",
-   "date": "2026.12.14",
-   "duration": "22m",
-   "tone": "insight",
-   "url": "https://player.soundon.fm/p/3066dd74-f792-49dd-a506-4c6997f2dc8c/episodes/a50ff1e5-c4ee-458d-85cd-9221598c6c7e",
-   "summary": "投資界喊AI完美風暴來襲，這是真利空、還是市場過度恐慌？陳慧明解析4大風險，並分享聯發科上看7000的可能性，還有台積電、聯發科的核心觀察指標，以及為何值得長抱。\n來賓：香港聚芯資本管理合夥人 #陳慧明\n🎬2026/12/14錄影 📺2026/12/14首播",
    "status": "published",
    "source": "rss"
   }

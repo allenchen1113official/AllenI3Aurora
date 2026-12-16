@@ -1,5 +1,194 @@
 [
   {
+    "ymd": "20261216",
+    "date": "2026.12.16",
+    "dateLabel": "2026/12/16（三）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.16 美股修正擴大：道瓊 12/15 重挫 786 點、收 47,713.51，今年漲幅全數抹去；輝達收 119.22 美元、跌 3.56%，創 2025 年 5 月以來收盤低點（美東 12/15 收盤）。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "美股修正擴大：道瓊 12/15 重挫 786 點、收 47,713.51，今年漲幅全數抹去；輝達收 119.22 美元、跌 3.56%，創 2025 年 5 月以來收盤低點（美東 12/15 收盤）。",
+      "AI 模型走向「專用化」：Google 推出只回傳選項機率的決策模型 Gemini Decision 2，延遲壓到 120–170 毫秒、每百萬輸入 token 0.10 美元。",
+      "輔助駕駛同日兩大進展：歐盟成員國投票批准特斯拉輔助駕駛在歐洲推行；comma.ai 發布開源的 openpilot 1.0，支援 335 款車型。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "Google 發布 Gemini Decision 2：不生成文字、直接給答案機率",
+            "text": "Gemini Decision 2 針對固定問題，對文字、圖片、音訊、影片或 PDF 直接回傳各選項機率，在 Artificial Analysis Decision Index 以 79 分並列第一。延遲 120–170 毫秒、輸出 token 免費，適合大量分類、審核與流程判斷，是企業自動化值得評估的新工具。",
+            "sources": [
+              {
+                "name": "Google Blog",
+                "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+              }
+            ]
+          },
+          {
+            "title": "估值 200 億美元的 AI 新創 Mercor 遭駭，OpenAI 與 Google 受波及",
+            "text": "Mercor 是替大型模型公司提供人力與訓練資料的新創，遭駭消息顯示 AI 供應鏈的資安風險已延伸到資料與外包環節。對導入 AI 的組織而言，供應商資安稽核要納入評估。",
+            "sources": [
+              {
+                "name": "Forbes",
+                "url": "https://www.forbes.com/sites/richardnieva/2026/12/15/mercor-hack-google-openai/"
+              }
+            ]
+          },
+          {
+            "title": "Google 發布音樂生成模型 Lyria 4，強調更多創作控制",
+            "text": "Google 推出 Lyria 4，主打讓創作者對生成音樂有更細緻的掌控。生成式 AI 從文字、影像持續往音樂專業工作流程延伸，版權與創作者分潤議題也會跟著升溫。",
+            "sources": [
+              {
+                "name": "Ars Technica",
+                "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "歐盟成員國投票批准特斯拉輔助駕駛在歐洲推行",
+            "text": "據路透報導，特斯拉 12/15 表示歐盟成員國已投票批准其輔助駕駛功能在歐洲大陸推行。這是歐洲對車廠級輔助駕駛的重要監管訊號，後續的功能範圍與附帶條件仍待官方細節。",
+            "sources": [
+              {
+                "name": "Yahoo Finance（路透）",
+                "url": "https://ca.finance.yahoo.com/news/eu-countries-approve-tesla-assisted-104022085.html"
+              }
+            ]
+          },
+          {
+            "title": "comma.ai 發布開源 openpilot 1.0，單一端到端模型控制轉向與油門煞車",
+            "text": "openpilot 1.0 首次以同一個端到端模型同時控制方向盤、油門與煞車，訓練資料來自 1,000 萬分鐘人類駕駛，支援 335 款車型並開源。這讓既有車輛可透過升級取得進階輔助駕駛，也提供 ITS 研究可檢視的開源基準。",
+            "sources": [
+              {
+                "name": "comma.ai Blog",
+                "url": "https://blog.comma.ai/openpilot1.0/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "美國 Central Alabama Water 評估智慧水表計畫，安裝費用估近 7,000 萬美元",
+            "text": "該水公司 12 月董事會聽取智慧水表規劃：讀表頻率將從每月提高，可提早偵測異常用水與漏水，並以簡訊或電郵在數日內通知用戶。不過資金尚未到位、對水費影響也還沒估算，顯示 AMI 的效益與財務負擔需同時評估。",
+            "sources": [
+              {
+                "name": "ABC 33/40",
+                "url": "https://abc3340.com/news/local/central-alabama-water-weighs-smart-meter-plan-with-nearly-70m-installation-estimate"
+              }
+            ]
+          },
+          {
+            "title": "台水曾文淨水場 AI 整合控制，預計 2027 年 1 月全面自動控制（延續關注）",
+            "text": "台水在日出水量 13 萬噸的曾文淨水場導入 AI 精準加藥、抽水機智慧排程與能源管理，預估可降低 15% 電力、10%–12% 碳排及約 15% 加藥量。距離 2027 年 1 月全面自動控制只剩約半個月，後續成效與推廣到寶山、鯉魚潭、湖山淨水場的進度值得追蹤。",
+            "sources": [
+              {
+                "name": "iThome",
+                "url": "https://www.ithome.com.tw/news/176908"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "台積電選定德州 226 億美元晶圓廠廠址",
+            "text": "彭博報導台積電已為德州一座 226 億美元的晶片廠選定廠址。台積電美國布局從亞利桑那延伸到德州，牽動供應鏈與設備商的在地化需求。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-16/tsmc-picks-site-for-22-6-billion-chipmaking-plant-in-texas"
+              }
+            ]
+          },
+          {
+            "title": "Cloudflare 拿下 86 億美元 AI 合約，史上最大",
+            "text": "Cloudflare 宣布取得 86 億美元的 AI 交易，為公司史上規模最大的合約。邊緣網路與推論服務正成為雲端業者爭奪 AI 需求的新戰場。",
+            "sources": [
+              {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/video/why-cloudflares-86b-ai-deal-will-be-good-for-them-141033939.html"
+              }
+            ]
+          },
+          {
+            "title": "AI 資料中心推升硬體價格，維基百科營運方硬體成本漲至三倍",
+            "text": "維基媒體基金會指出，AI 資料中心搶購硬體，使其伺服器等硬體成本漲到三倍。AI 擴張的成本外溢正衝擊非營利與中小型 IT 單位的採購預算。",
+            "sources": [
+              {
+                "name": "Ars Technica",
+                "url": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "道瓊重挫 786 點抹去今年漲幅，輝達創 2025 年 5 月以來低點",
+            "text": "道瓊跌 1.62% 收 47,713.51，標普 500 跌 1.3% 收 6,893.46，那斯達克跌 0.87% 收 23,106.43；輝達跌 3.56% 收 119.22 美元（以上皆美東 12/15 收盤）。甲骨文財報亮眼也未能撐盤，核心 PPI 偏熱加深利率疑慮，標普 11 大類股全數收黑。",
+            "sources": [
+              {
+                "name": "CNN（ABC17）",
+                "url": "https://abc17news.com/money/cnn-business-consumer/2026/12/15/the-dow-just-wiped-out-its-2026-gains/"
+              },
+              {
+                "name": "Unbiased Headlines",
+                "url": "https://unbiasedheadlines.com/article/dow-falls-786-points-to-erase-2026-gains-as-nvidia-closes-at-lowest-level-since"
+              }
+            ]
+          },
+          {
+            "title": "中國 10 年期公債殖利率跌破 1.5%",
+            "text": "彭博報導，市場押注中國人民銀行進一步寬鬆，帶動中國 10 年期公債殖利率跌破 1.5%。亞洲股市日前也跌至 8 個月低點，資金避險情緒明顯。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-16/china-s-10-year-bond-yield-drops-below-1-5-on-pboc-easing-bets"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：PTT 股板討論「台股兩個月市值蒸發近 50 兆」",
+            "text": "PTT 股票板今日的 [新聞] 文章以「台股短短二個月市值蒸發近 50 兆元」為題引發討論，另有 [心得] 文談散戶資訊過載。此為社群熱議，反映散戶面對修正的焦慮情緒，非事實陳述。",
+            "sources": [
+              {
+                "name": "PTT Stock",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1797391654.A.6BE.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1sA171UrxZtPYd1hQWnPOzxOY1TDXkktJ/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-16T03:58:38.694Z"
+  },
+  {
     "ymd": "20261215",
     "date": "2026.12.15",
     "dateLabel": "2026/12/15（二）",
