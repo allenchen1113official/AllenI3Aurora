@@ -84,15 +84,15 @@
     {
       "id": "cs_heatmap_20261215",
       "topic": "heatmap",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116316301524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhAjwyKm5rI/",
         "error": null
       },
       "th": {
@@ -104,15 +104,15 @@
     {
       "id": "cs_stockradar_20261215",
       "topic": "stockradar",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116317069524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhAj6P-j7LY/",
         "error": null
       },
       "th": {
@@ -144,15 +144,15 @@
     {
       "id": "cs_industryflow_20261215",
       "topic": "industryflow",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116316667524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhAj1dTISV-/",
         "error": null
       },
       "th": {
@@ -164,15 +164,15 @@
     {
       "id": "cs_pn-ailanren-20261215_20261215",
       "topic": "pn-ailanren-20261215",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116316925524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhAj3WGjVxm/",
         "error": null
       },
       "th": {
@@ -184,15 +184,15 @@
     {
       "id": "cs_pn-caijing-20261215_20261215",
       "topic": "pn-caijing-20261215",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116237329524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhAj4iSFaYn/",
         "error": null
       },
       "th": {
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-16T08:50:16.729Z"
+  "generatedAt": "2026-12-16T12:09:36.050Z"
 }
