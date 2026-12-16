@@ -142,6 +142,106 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261216_20261216",
+      "topic": "pn-ailanren-20261216",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-caijing-20261216_20261216",
+      "topic": "pn-caijing-20261216",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-gooaye-20261216_20261216",
+      "topic": "pn-gooaye-20261216",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-yutinghao-20261216_20261216",
+      "topic": "pn-yutinghao-20261216",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261216_20261216",
+      "topic": "pn-zhaohua-20261216",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-OvlxQGTuwow_20261216",
       "topic": "yt-OvlxQGTuwow",
       "queueState": "draft",
@@ -234,6 +334,76 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261216_20261216",
+      "topic": "pn-ailanren-20261216",
+      "date": "20261216",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-16T20:47:36+08:00",
+      "title": "用講的叫 ChatGPT 操作 Mac：5 個日常用法、台灣 Pro 能用嗎？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-caijing-20261216_20261216",
+      "topic": "pn-caijing-20261216",
+      "date": "20261216",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-16T20:38:21+08:00",
+      "title": "現階段為何不該怕利空？3個重點看懂台股急殺後的反彈",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-gooaye-20261216_20261216",
+      "topic": "pn-gooaye-20261216",
+      "date": "20261216",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-16T21:02:08+08:00",
+      "title": "巴菲特遺囑讓人意外？股癌從財富傳承聊到3個盤面觀察",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-yutinghao-20261216_20261216",
+      "topic": "pn-yutinghao-20261216",
+      "date": "20261216",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-16T20:54:06+08:00",
+      "title": "輝達跌破120美元：3個流動性警訊，為什麼緩跌比暴跌更難受？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261216_20261216",
+      "topic": "pn-zhaohua-20261216",
+      "date": "20261216",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-16T20:43:42+08:00",
+      "title": "破底V轉2099點！看懂3個訊號，右側短打、左側慢接怎麼做？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261216",
       "topic": "tsm-prebrief",
       "date": "20261216",
@@ -276,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-16T12:02:37.968Z"
+  "generatedAt": "2026-12-16T13:08:30.876Z"
 }
