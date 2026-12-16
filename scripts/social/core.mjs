@@ -66,6 +66,12 @@ export function imagesFor(post, ch) {
   return pick.map((u) => String(u || "").trim()).filter(Boolean).slice(0, MAX_IMAGES[ch] || 10);
 }
 
+/* 「新增社群貼文」編輯器上傳的圖先寫成 p1up:<上傳id> 佔位，排程器 stage-uploads.mjs 推上 content 分支後換成 https 網址 */
+export const UPLOAD_REF_PREFIX = "p1up:";
+export function hasPendingUpload(post, ch) {
+  return imagesFor(post, ch).some((u) => u.startsWith(UPLOAD_REF_PREFIX));
+}
+
 const iso = (ms) => new Date(ms).toISOString();
 const parseTime = (v) => {
   if (!v) return NaN;
@@ -400,6 +406,8 @@ export function planPost(post, now, { graphs = {}, paused = [] } = {}) {
   plan.pc = planPodcast(post, now);
   if (plan.pc === "publish_now" && !graphs.pc) plan.pc = "unconfigured";
   for (const ch of paused) if (!IDLE.includes(plan[ch])) plan[ch] = "wait";
+  // 「新增社群貼文」上傳的圖（p1up:<id>）尚未由 stage-uploads.mjs 託管成 https 網址 → 該頻道先等待
+  for (const ch of ["fb", "ig", "th"]) if (!IDLE.includes(plan[ch]) && hasPendingUpload(post, ch)) plan[ch] = "wait";
   return plan;
 }
 

@@ -34,11 +34,23 @@
   /* PilotOne 產品殼 */
   .p1-nav button { position: relative; }
   .p1-nav button[data-on="1"]::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--aurora-gradient); }
+  /* 窄螢幕：左側導覽改為頂部橫向捲動、隱藏說明卡（新增貼文頁手機好操作） */
+  @media (max-width: 760px) {
+    .p1-shell { flex-direction: column !important; gap: 12px !important; padding: 12px 12px !important; }
+    .p1-nav { width: 100% !important; flex-direction: row !important; overflow-x: auto; position: static !important; padding-bottom: 2px; }
+    .p1-nav button { flex: none; white-space: nowrap; padding: 8px 12px !important; }
+    .p1-nav button > div + div, .p1-about { display: none !important; }
+    .p1-nav button[data-on="1"]::before { top: auto; bottom: 0; left: 10px; right: 10px; width: auto; height: 3px; }
+    .p1-top { padding: 10px 12px !important; gap: 8px !important; }
+    .p1-email, .p1-hide-sm { display: none !important; }
+  }
 </style>
 </head>
 <body class="aurora-bg">
 <div id="root"></div>
 <script type="text/babel" src="../admin.jsx" data-presets="react"></script>
 <script type="text/babel" src="../content-hub.jsx" data-presets="react"></script>
+<script src="../pickers-config.js"></script>
+<script type="text/babel" src="../social-composer.jsx" data-presets="react"></script>
 </body>
 </html>

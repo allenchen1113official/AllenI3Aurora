@@ -2980,12 +2980,13 @@ const VLOG_NAV = "__vlog"; // Vlog 影片系列（admin/vlog.jsx）
 const YT_NAV = "__youtube"; // YouTube 頻道（admin/youtube.jsx）
 const PN_NAV = "__podnotes"; // Podcast 重點筆記（admin/podnotes.jsx）
 const DP_NAV = "__dailypick"; // 極光日報・每日來一股 分析順序（admin/dailypick.jsx）
+const SC_NAV = "__compose"; // 新增社群貼文（admin/social-composer.jsx）：FB／IG／Threads 三平台編輯器
 function Console({ user }) {
-  const [active, setActive] = useState(() => (location.hash === "#monitor" ? MON_NAV : location.hash === "#vlog" ? VLOG_NAV : location.hash === "#youtube" ? YT_NAV : location.hash === "#podnotes" ? PN_NAV : location.hash === "#dailypick" ? DP_NAV : NL_NAV));
+  const [active, setActive] = useState(() => (location.hash === "#monitor" ? MON_NAV : location.hash === "#vlog" ? VLOG_NAV : location.hash === "#youtube" ? YT_NAV : location.hash === "#podnotes" ? PN_NAV : location.hash === "#dailypick" ? DP_NAV : location.hash === "#compose" ? SC_NAV : NL_NAV));
   const sec = SECTIONS.find((s) => s.id === active);
   const HubPanel = window.ContentHubPanel; // admin/content-hub.jsx 於本檔之後載入
   const MonPanel = window.ScheduleMonitorPanel; // admin/schedule-monitor.jsx 於本檔之後載入
-  const NAV = [{ id: NL_NAV, label: "電子報" }, { id: HUB_NAV, label: "PilotOne 中控台" }, { id: SOC_NAV, label: "PilotOne 審核" }, { id: PC_NAV, label: "Podcast 節目" }, { id: PN_NAV, label: "Podcast 重點筆記" }, { id: VLOG_NAV, label: "Vlog 影片系列" }, { id: YT_NAV, label: "YouTube 頻道" }, { id: DP_NAV, label: "每日來一股" }, { id: SUB_NAV, label: "訂閱用戶" }, { id: CAMP_NAV, label: "寄送紀錄" }, { id: MON_NAV, label: "排程監控" }, ...SECTIONS, { id: WEALTH_NAV, label: "財富自由指數" }];
+  const NAV = [{ id: NL_NAV, label: "電子報" }, { id: SC_NAV, label: "新增社群貼文" }, { id: HUB_NAV, label: "PilotOne 中控台" }, { id: SOC_NAV, label: "PilotOne 審核" }, { id: PC_NAV, label: "Podcast 節目" }, { id: PN_NAV, label: "Podcast 重點筆記" }, { id: VLOG_NAV, label: "Vlog 影片系列" }, { id: YT_NAV, label: "YouTube 頻道" }, { id: DP_NAV, label: "每日來一股" }, { id: SUB_NAV, label: "訂閱用戶" }, { id: CAMP_NAV, label: "寄送紀錄" }, { id: MON_NAV, label: "排程監控" }, ...SECTIONS, { id: WEALTH_NAV, label: "財富自由指數" }];
   return (
     <div>
       <header style={{ borderBottom: "1px solid var(--border)", background: "var(--night-850)", position: "sticky", top: 0, zIndex: 20 }}>
@@ -3004,7 +3005,7 @@ function Console({ user }) {
           {NAV.map((s) => {
             const on = s.id === active;
             return (
-              <button key={s.id} onClick={() => { setActive(s.id); try { history.replaceState(null, "", s.id === MON_NAV ? "#monitor" : s.id === VLOG_NAV ? "#vlog" : s.id === YT_NAV ? "#youtube" : s.id === PN_NAV ? "#podnotes" : s.id === DP_NAV ? "#dailypick" : location.pathname); } catch {} }}
+              <button key={s.id} onClick={() => { setActive(s.id); try { history.replaceState(null, "", s.id === MON_NAV ? "#monitor" : s.id === VLOG_NAV ? "#vlog" : s.id === YT_NAV ? "#youtube" : s.id === PN_NAV ? "#podnotes" : s.id === DP_NAV ? "#dailypick" : s.id === SC_NAV ? "#compose" : location.pathname); } catch {} }}
                 style={{ textAlign: "left", cursor: "pointer", padding: "10px 12px", borderRadius: "var(--radius-md)", fontSize: 14, fontFamily: "var(--font-display)", fontWeight: 700,
                   border: "1px solid " + (on ? "var(--border-aurora)" : "transparent"), background: on ? "var(--brand-soft)" : "transparent", color: on ? "var(--text-1)" : "var(--text-3)" }}>
                 {s.label}
@@ -3021,6 +3022,7 @@ function Console({ user }) {
           {active === NL_NAV ? <NewsletterPanel />
             : active === HUB_NAV ? (HubPanel ? <HubPanel /> : <div style={{ color: "var(--text-3)" }}>載入中…</div>)
             : active === SOC_NAV ? <SocialPanel />
+            : active === SC_NAV ? (window.SocialComposerPanel ? <window.SocialComposerPanel onReview={() => { setActive(SOC_NAV); try { history.replaceState(null, "", location.pathname); } catch {} }} /> : <div style={{ color: "var(--text-3)" }}>載入中…</div>)
             : active === PC_NAV ? <PodcastPanel />
             : active === VLOG_NAV ? (window.VlogPanel ? <window.VlogPanel /> : <div style={{ color: "var(--text-3)" }}>載入中…</div>)
             : active === YT_NAV ? (window.YouTubePanel ? <window.YouTubePanel /> : <div style={{ color: "var(--text-3)" }}>載入中…</div>)
@@ -3040,28 +3042,29 @@ function Console({ user }) {
 /* ---------- PilotOne 產品殼（admin/pilotone/index.html） ----------
    同一份後台元件，只露出與社群發文相關的兩個面板，並以 PilotOne 品牌包裝。 */
 const P1_VIEWS = [
+  { id: SC_NAV, label: "新增貼文", hint: "FB · IG · Threads 一次發" },
   { id: HUB_NAV, label: "中控台", hint: "儀表板 · 日曆 · 建立 · 內容庫 · 平台" },
   { id: SOC_NAV, label: "發文審核", hint: "核准／排程／撤回" },
 ];
 function PilotOneConsole({ user }) {
-  const initial = location.hash === "#review" ? SOC_NAV : HUB_NAV;
+  const initial = location.hash === "#review" ? SOC_NAV : location.hash === "#compose" ? SC_NAV : HUB_NAV;
   const [active, setActive] = useState(initial);
   const HubPanel = window.ContentHubPanel;
-  const go = (id) => { setActive(id); try { history.replaceState(null, "", id === SOC_NAV ? "#review" : "#hub"); } catch {} };
-  useEffect(() => { document.title = (active === SOC_NAV ? "發文審核" : "中控台") + " · PilotOne — 艾倫報報"; }, [active]);
+  const go = (id) => { setActive(id); try { history.replaceState(null, "", id === SOC_NAV ? "#review" : id === SC_NAV ? "#compose" : "#hub"); } catch {} };
+  useEffect(() => { document.title = (active === SOC_NAV ? "發文審核" : active === SC_NAV ? "新增貼文" : "中控台") + " · PilotOne — 艾倫報報"; }, [active]);
   return (
     <div>
       <header style={{ borderBottom: "1px solid var(--border)", background: "var(--night-850)", position: "sticky", top: 0, zIndex: 20 }}>
-        <div style={{ ...wrap, display: "flex", alignItems: "center", gap: 14, padding: "12px 20px" }}>
+        <div className="p1-top" style={{ ...wrap, display: "flex", alignItems: "center", gap: 14, padding: "12px 20px" }}>
           <PilotOneLogo size={38} />
           <div style={{ flex: 1 }} />
-          <div style={{ color: "var(--text-3)", fontSize: 11.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 220 }}>{user.email}</div>
-          <a className="ad-btn ghost" href="/AllenI3Aurora/admin/" title="艾倫報報 · 後台管理（電子報、Podcast、訂閱…）">後台管理</a>
-          <a className="ad-btn ghost" href="/AllenI3Aurora/" target="_blank" rel="noopener">前往網站 ↗</a>
+          <div className="p1-email" style={{ color: "var(--text-3)", fontSize: 11.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 220 }}>{user.email}</div>
+          <a className="ad-btn ghost p1-hide-sm" href="/AllenI3Aurora/admin/" title="艾倫報報 · 後台管理（電子報、Podcast、訂閱…）">後台管理</a>
+          <a className="ad-btn ghost p1-hide-sm" href="/AllenI3Aurora/" target="_blank" rel="noopener">前往網站 ↗</a>
           <button className="ad-btn" onClick={() => auth.signOut()}>登出</button>
         </div>
       </header>
-      <div style={{ ...wrap, display: "flex", gap: 22, padding: "22px 20px", alignItems: "flex-start" }}>
+      <div className="p1-shell" style={{ ...wrap, display: "flex", gap: 22, padding: "22px 20px", alignItems: "flex-start" }}>
         <nav className="p1-nav" style={{ width: 176, flex: "none", display: "flex", flexDirection: "column", gap: 4, position: "sticky", top: 82 }}>
           {P1_VIEWS.map((v) => {
             const on = v.id === active;
@@ -3074,14 +3077,15 @@ function PilotOneConsole({ user }) {
               </button>
             );
           })}
-          <div style={{ marginTop: 14, padding: "10px 12px", borderRadius: "var(--radius-md)", background: "var(--aurora-gradient-soft)", border: "1px solid var(--border-subtle)", color: "var(--text-3)", fontSize: 11, lineHeight: 1.6 }}>
+          <div className="p1-about" style={{ marginTop: 14, padding: "10px 12px", borderRadius: "var(--radius-md)", background: "var(--aurora-gradient-soft)", border: "1px solid var(--border-subtle)", color: "var(--text-3)", fontSize: 11, lineHeight: 1.6 }}>
             <div style={{ color: "var(--text-2)", fontWeight: 700, fontFamily: "var(--font-display)" }}>PilotOne 是什麼</div>
             一份主稿 → FB／IG／Threads 各自微調 → 審核排程 → 排程器自動發布並回收成效。
           </div>
-          <div style={{ marginTop: 10, color: "var(--text-4)", fontSize: 10.5, lineHeight: 1.6 }}>{PILOTONE.byline}</div>
+          <div className="p1-about" style={{ marginTop: 10, color: "var(--text-4)", fontSize: 10.5, lineHeight: 1.6 }}>{PILOTONE.byline}</div>
         </nav>
         <main style={{ flex: 1, minWidth: 0 }}>
           {active === SOC_NAV ? <SocialPanel />
+            : active === SC_NAV ? (window.SocialComposerPanel ? <window.SocialComposerPanel onReview={() => go(SOC_NAV)} /> : <div style={{ color: "var(--text-3)" }}>載入中…</div>)
             : (HubPanel ? <HubPanel /> : <div style={{ color: "var(--text-3)" }}>載入中…</div>)}
         </main>
       </div>
