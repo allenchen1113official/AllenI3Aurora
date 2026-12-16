@@ -2076,6 +2076,7 @@ function PodcastPanel() {
 const SOC_NAV = "__social";
 const SOC_COLL = "aurora_social_posts";
 const SOC_META_DOC = "aurora_social_meta/runner";
+const SOC_SETTINGS_DOC = "aurora_social_meta/publish_settings"; // 各平台自動發布開關（排程器每輪讀取）
 const SOC_NATIVE_MIN_MIN = 20; // 與 core.mjs FB_NATIVE_MIN_LEAD_MS 一致
 
 /* 核准後請排程監控代理立即觸發 social-publish.yml（寫 aurora_ops_requests 佇列，欄位須符合 firestore.rules 的
@@ -2374,6 +2375,19 @@ function socManualFileName(post, ch, i, url) {
   const m = /\.(png|jpe?g|webp|gif)(?:[?#]|$)/i.exec(String(url || ""));
   return base + "_" + ch.toUpperCase() + "_" + String(i + 1).padStart(2, "0") + "." + (m ? m[1].toLowerCase().replace("jpeg", "jpg") : "jpg");
 }
+/* 各平台自動發布開關（aurora_social_meta/publish_settings 的 auto.{fb,ig,th}）：與 core.mjs 的 autoOffChannels 一致——
+   只有明確設為 false 才算關閉；寫入時三個欄位都寫成布林值（符合 firestore.rules 的 validPublishSettings） */
+const SOC_AUTO_CH = ["fb", "ig", "th"];
+function socAutoOff(settings) {
+  const a = settings && typeof settings === "object" && settings.auto && typeof settings.auto === "object" ? settings.auto : {};
+  return SOC_AUTO_CH.filter((ch) => a[ch] === false);
+}
+function socAutoPayload(settings, ch, on, who, nowIso) {
+  const off = socAutoOff(settings);
+  const auto = {};
+  for (const c of SOC_AUTO_CH) auto[c] = c === ch ? !!on : !off.includes(c);
+  return { auto, updatedAt: nowIso, updatedBy: String(who || "") };
+}
 /* soc-manual:end */
 
 /* 下載圖卡：先抓成 blob 再存檔（跨網域的 <a download> 會被瀏覽器忽略）；抓不到就開新分頁讓使用者另存 */
@@ -2401,8 +2415,44 @@ const SOC_MANUAL_OPEN = {
   ig: { label: "開啟 Instagram ↗", url: "https://www.instagram.com/" },
   th: { label: "開啟 Threads ↗", url: "https://www.threads.com/" },
 };
+/* 自動發布開關（審核列表與審核頁共用）：關閉的平台排程器不發，改用下方「手動發布模式」 */
+const SOC_AUTO_LABEL = { fb: "Facebook 粉專", ig: "Instagram", th: "Threads" };
+function SocAutoSwitches({ settings, busy, canEdit, onToggle, compact }) {
+  const off = socAutoOff(settings);
+  return (
+    <div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
+        <div style={{ fontWeight: 800, color: "var(--text-1)", fontFamily: "var(--font-display)" }}>自動發布設定</div>
+        {settings && settings.updatedAt ? <span style={{ color: "var(--text-4)", fontSize: 11, fontFamily: "var(--font-mono)" }}>更新 {fmtLocal(settings.updatedAt)}</span> : null}
+      </div>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+        {SOC_AUTO_CH.map((ch) => {
+          const on = !off.includes(ch);
+          return (
+            <button key={ch} className="ad-btn ghost" disabled={busy || !canEdit || settings == null} onClick={() => onToggle(ch, !on)}
+              title={on ? "目前由排程器自動發布，按一下改為手動發布" : "目前只能手動發布，按一下恢復自動發布"}
+              style={{ padding: "6px 12px", fontSize: 12.5, display: "inline-flex", gap: 8, alignItems: "center",
+                borderColor: on ? "var(--border-aurora)" : "var(--border)", background: on ? "var(--brand-soft)" : "transparent",
+                color: on ? "var(--text-1)" : "var(--text-4)" }}>
+              <span aria-hidden="true" style={{ width: 26, height: 14, borderRadius: 7, position: "relative", flex: "none",
+                background: on ? "var(--success)" : "var(--night-700)", border: "1px solid var(--border-strong)" }}>
+                <span style={{ position: "absolute", top: 1, left: on ? 13 : 1, width: 10, height: 10, borderRadius: 5, background: "var(--text-1)" }} />
+              </span>
+              {SOC_AUTO_LABEL[ch]}・{on ? "自動" : "手動"}
+            </button>
+          );
+        })}
+      </div>
+      {compact ? null : (
+        <div style={{ color: "var(--text-4)", fontSize: 11.5, lineHeight: 1.7, marginTop: 8 }}>
+          關閉的平台，核准後排程器不會送出（貼文停在「已核准」等你），請用審核頁的「手動發布模式」複製文案、下載圖卡，發完按「標記已手動發布」。Token 有問題的平台關閉後，排程器也不再為它亮紅燈。已交給 Meta 原生排程的 FB 貼文仍會照時間發出。
+        </div>
+      )}
+    </div>
+  );
+}
 /* 手動發布區塊（審核頁右欄）：每個啟用的平台一列——複製文案、下載圖卡、開平台、貼文連結（選填）、標記已手動發布 */
-function SocManualPublish({ p, busy, onCopy, onDownload, onMark, onUndo }) {
+function SocManualPublish({ p, busy, onCopy, onDownload, onMark, onUndo, autoOff = [] }) {
   const [urls, setUrls] = useState({});
   const chans = SOC_MANUAL_CH.filter((ch) => p && p[ch] && p[ch].enabled);
   if (!chans.length || p.queueState === "rejected") return null;
@@ -2422,7 +2472,7 @@ function SocManualPublish({ p, busy, onCopy, onDownload, onMark, onUndo }) {
         return (
           <div key={ch} style={row}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
-              <span style={{ fontWeight: 800, color: "var(--text-2)", fontSize: 13.5 }}>{SOC_MANUAL_LABEL[ch]}</span>
+              <span style={{ fontWeight: 800, color: "var(--text-2)", fontSize: 13.5 }}>{SOC_MANUAL_LABEL[ch]}{autoOff.includes(ch) && !done ? <span style={{ marginLeft: 8, fontSize: 11.5, fontWeight: 700, color: "var(--illumination)" }}>自動發布已關閉・請手動發布</span> : null}</span>
               <span style={{ fontSize: 11.5, color: done ? "var(--success)" : st === "failed" ? "var(--danger)" : "var(--text-4)" }}>
                 {done ? (c.manual ? "已發布（手動標記）" : "已發布") : (st === "processing" ? "處理中" : SOC_FB_META[st] ? SOC_FB_META[st].label : st)}・{text.length} 字・{imgs.length} 張圖
               </span>
@@ -2454,6 +2504,7 @@ function SocManualPublish({ p, busy, onCopy, onDownload, onMark, onUndo }) {
 function SocialPanel() {
   const [list, setList] = useState(null);
   const [meta, setMeta] = useState(null);
+  const [pubSet, setPubSet] = useState(null); // 各平台自動發布開關
   const [sel, setSel] = useState(null);
   const [filter, setFilter] = useState("review");
   const [when, setWhen] = useState(""); // datetime-local
@@ -2473,6 +2524,7 @@ function SocialPanel() {
       setList(rows);
     } catch (ex) { setErr("讀取失敗：" + errText(ex)); setList([]); }
     try { const m = await db.doc(SOC_META_DOC).get(); setMeta(m.exists ? m.data() : {}); } catch (ex) { setMeta({}); }
+    try { const s = await db.doc(SOC_SETTINGS_DOC).get(); setPubSet(s.exists ? s.data() : {}); } catch (ex) { setPubSet({}); }
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -2682,6 +2734,20 @@ function SocialPanel() {
     setBusy(false);
   };
 
+  /* 切換某平台自動發布：寫 aurora_social_meta/publish_settings（排程器下一輪起生效，約 2 分鐘內） */
+  const toggleAuto = async (ch, on) => {
+    if (!on && !window.confirm(`關閉 ${SOC_AUTO_LABEL[ch]} 自動發布？\n之後核准的貼文排程器不會送到 ${SOC_AUTO_LABEL[ch]}，需在審核頁用「手動發布模式」發文並標記。`)) return;
+    setBusy(true); setErr("");
+    try {
+      const doc = socAutoPayload(pubSet, ch, on, who, new Date().toISOString());
+      await db.doc(SOC_SETTINGS_DOC).set(doc);
+      setPubSet(doc);
+      flash(`${SOC_AUTO_LABEL[ch]} 已改為${on ? "自動發布" : "手動發布"} ✓（排程器下一輪起生效）`);
+    } catch (ex) { setErr("自動發布設定儲存失敗：" + errText(ex)); }
+    setBusy(false);
+  };
+  const autoOff = socAutoOff(pubSet);
+
   const box = { background: "var(--night-800)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 16, marginBottom: 14 };
   const ownerBanner = !isOwnerUser ? (
     <div style={{ ...box, borderColor: "var(--danger)", color: "var(--danger)", fontSize: 13, lineHeight: 1.7 }}>
@@ -2724,6 +2790,7 @@ function SocialPanel() {
         </div>
         {ownerBanner}
         {health}
+        {isOwnerUser ? <div style={box}><SocAutoSwitches settings={pubSet} busy={busy} canEdit={isOwnerUser} onToggle={toggleAuto} /></div> : null}
         {err && <div style={{ color: "var(--danger)", fontSize: 13, marginBottom: 12 }}>{err}</div>}
         {toast && <div style={{ color: "var(--success)", fontSize: 13, marginBottom: 12 }}>{toast}</div>}
         <div style={{ display: "flex", gap: 6, marginBottom: 14, flexWrap: "wrap" }}>
@@ -2854,6 +2921,8 @@ function SocialPanel() {
             </div>
           ) : null}
 
+          {isOwnerUser && !sel.__new ? <div style={box}><SocAutoSwitches settings={pubSet} busy={busy} canEdit={isOwnerUser} onToggle={toggleAuto} compact /></div> : null}
+
           {isOwnerUser && (editable || sel.__new) ? (
             <div style={box}>
               <div style={{ fontWeight: 800, color: "var(--text-1)", fontFamily: "var(--font-display)", marginBottom: 10 }}>核准並排程</div>
@@ -2873,7 +2942,7 @@ function SocialPanel() {
 
           {isOwnerUser && !sel.__new && sel.queueState !== "rejected" && SOC_MANUAL_CH.some((ch) => sel[ch] && sel[ch].enabled) ? (
             <div style={box}>
-              <SocManualPublish p={sel} busy={busy} onCopy={manualCopy} onDownload={manualDownload} onMark={manualMark} onUndo={manualUndo} />
+              <SocManualPublish p={sel} busy={busy} onCopy={manualCopy} onDownload={manualDownload} onMark={manualMark} onUndo={manualUndo} autoOff={autoOff} />
             </div>
           ) : null}
 
