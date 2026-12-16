@@ -1014,6 +1014,46 @@
     );
   }
 
+  /* ILLUMINATION・啟發之光：艾倫著作電子書（書名、副標、免費線上閱讀與友善大字版連結）。 */
+  function AuthorBooks() {
+    const K = window.KIT, I = window.Icons;
+    const books = (K.books || []).filter((b) => b && b.title);
+    if (!books.length) return null;
+    return (
+      <div>
+        <SectionHeader kicker="ILLUMINATION・啟發之光" title="艾倫著作 · 智慧閱讀與心靈成長" style={{ marginBottom: "var(--space-4)" }} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          {books.map((b, i) => (
+            <Card key={i} accent="illumination" padding="var(--space-5)">
+              <div style={{ display: "flex", gap: 16, alignItems: "flex-start", flexWrap: "wrap" }}>
+                <span style={{ width: 56, height: 72, flex: "none", borderRadius: 10, background: "var(--illumination-gradient)", color: "var(--text-on-accent)", display: "grid", placeItems: "center", boxShadow: "var(--glow-illumination)" }}><I.book size={26} /></span>
+                <div style={{ flex: 1, minWidth: 200 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                    <Badge tone="illumination">電子書</Badge>
+                    <ToneDot tone="illumination" />
+                  </div>
+                  <div style={{ fontFamily: "var(--font-display)", fontWeight: 900, color: "var(--text-1)", fontSize: "var(--text-xl)", lineHeight: 1.25 }}>《{b.title}》</div>
+                  {b.subtitle ? <div style={{ color: "var(--text-2)", fontSize: "var(--text-md)", marginTop: 4, lineHeight: 1.45 }}>{b.subtitle}</div> : null}
+                  <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
+                    {(b.links || []).filter((l) => l && l.url).map((l, j) => (
+                      <a key={j} href={l.url} target="_blank" rel="noopener noreferrer" title={l.desc || l.label}
+                        style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "9px 16px", borderRadius: 999, textDecoration: "none", fontWeight: 700, fontSize: 14,
+                          background: l.primary ? "var(--illumination-gradient)" : "var(--illumination-soft)",
+                          color: l.primary ? "var(--text-on-accent)" : "var(--illumination)",
+                          border: l.primary ? "none" : "1px solid var(--illumination)" }}>
+                        {l.primary ? "📘 " : "🔍 "}{l.label}<I.ext size={14} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   function Dashboard() {
     const K = window.KIT, I = window.Icons;
     const taiex = useTaiexLive();
@@ -1127,6 +1167,9 @@
                   : <div key={i}>{node}</div>;
               })}
             </div>
+
+            <div style={{ height: 24 }} />
+            <AuthorBooks />
 
             <div style={{ height: 24 }} />
             <SectionHeader kicker="ILLUMINATION · 啟發" title="待讀 · 進行中"

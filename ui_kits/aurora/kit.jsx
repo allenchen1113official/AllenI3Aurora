@@ -259,6 +259,17 @@ window.KIT = {
     { title: "The Almanack of Naval Ravikant", src: "Kindle", pct: 45 },
     { title: "台股籌碼面實戰：三大法人解讀", src: "PDF", pct: 12 },
   ],
+  /* 艾倫著作（首頁「ILLUMINATION・啟發之光」區塊）：電子書書名、副標與閱讀連結。 */
+  books: [
+    {
+      title: "先勝而後持盈保泰",
+      subtitle: "中年大叔用孫子兵法打贏台股、邁向財富自由",
+      links: [
+        { label: "免費線上閱讀", desc: "GitBook 線上版", url: "https://allenchen1113-officials-organiza.gitbook.io/xian-sheng-er-hou-chi-ying-bao-tai/", primary: true },
+        { label: "友善大字版", desc: "大字體、易讀版網站", url: "https://claude.ai/artifact/4JLWMNGfNhoPSyYvu1gvjS" },
+      ],
+    },
+  ],
   /* 常聽 Podcast 清單（後台 aurora_podcasts 覆蓋內建預設）。
      首頁「常聽 Podcast · 重點筆記」合併區塊逐一與 podcastEpisodes 依 show 配對：
      有最新一集者顯示摘要卡＋康乃爾筆記圖卡，尚無集數者以此清單的精簡連結卡呈現。
