@@ -22,7 +22,7 @@ export function reviewItems(results) {
 export const NOTIFY_WINDOW_MS = 48 * 3600 * 1000;  // 只看最近 48 小時內有異動的貼文（控制 Firestore 讀取量）
 export const SETTLE_MS = 3 * 60 * 1000;            // 後台人工建立的貼文：最後一次儲存滿 3 分鐘才通知（避免還在編修）
 export const LEDGER_KEEP_MS = 14 * 24 * 3600 * 1000;
-const SOURCE_LABEL = { hub: "中控台建立內容", copy: "中控台建立內容", issue: "電子報送審", vlog: "Vlog 影片系列", manual: "手動新增貼文" };
+const SOURCE_LABEL = { hub: "中控台建立內容", copy: "中控台建立內容", issue: "電子報送審", vlog: "Vlog 影片系列", manual: "手動新增貼文", composer: "新增社群貼文" };
 
 const taipeiYmd = (iso) => {
   const t = Date.parse(iso || "");

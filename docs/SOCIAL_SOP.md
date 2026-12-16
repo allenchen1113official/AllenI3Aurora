@@ -410,6 +410,30 @@ PilotOne 審核（admin/pilotone/#review）── 核准 ──→ aurora_ops_re
 
 測試：`node --test scripts/social/bridge.test.mjs`（Drive 橋接、審核通知、粉專名稱防呆）。
 
+## 九之五、新增社群貼文（三平台編輯器，2026-12-16 起）
+
+入口：後台左側「新增社群貼文」（`admin/#compose`）或 PilotOne「新增貼文」（`admin/pilotone/#compose`），程式在 `admin/social-composer.jsx`。
+
+- **一份文案發 FB／IG／Threads**：可勾「逐平台微調文案」改寫單一平台；每張圖可個別指定要發哪些平台；即時預覽三平台樣貌（字數、IG 30 個 Hashtag、IG 圖片比例 4:5～1.91:1 都會檢查，比例不符可按「IG 補邊」自動補白邊另存一張給 IG）。
+- **發布方式**：直接發布（核准＋請監控代理立即觸發排程器，約 2～5 分鐘送出）、排程發布（台北時間）、送交審核（寄 PilotOne 待審核通知）。寫入 `aurora_social_posts`，`source.type = "composer"`，之後可在內容庫／審核頁編修。
+- **自動發布開關**：在「PilotOne 審核 → 自動發布設定」關掉的平台（例如 IG Token 修好前），照樣核准但排程器不送；送出後畫面提供「手動發布套件」（複製文案、下載圖、開啟平台），貼完到審核頁「標記已手動發布」。
+- **手機**：寬度 < 1000px 改「編輯／預覽」切換；< 640px 底部固定操作列、可直接拍照。手機上「本機／相簿」也能從「檔案」App 的 Google Drive、OneDrive 選圖（不需下方設定）。
+- **圖片怎麼變成公開網址**：瀏覽器端縮圖（最長邊 1600）轉 JPEG → base64 存 `aurora_social_uploads`（規則 r23：管理者只能新增 pending、讀、刪）→ 貼文先放 `p1up:<id>` 佔位 → `social-publish.yml` 每輪發文前跑 `scripts/social/stage-uploads.mjs`，推上 `content` 分支 `content/_uploads/<台北YYYYMMDD>/<id>.jpg`，換成 raw.githubusercontent.com 固定網址並刪掉 base64。佔位沒換掉前 `core.mjs` 讓該平台等待，不會把佔位送給 Meta。測試 `node --test scripts/social/uploads.test.mjs`。注意：常駐輪詢在 job 啟動時就固定程式，合併後要等目前那輪結束、下一輪啟動才會託管。
+
+### 一次性設定：Google Drive 挑圖
+
+1. Google Cloud Console 選 Firebase 專案 **alleni3aurora** → 「API 和服務 → 程式庫」啟用 **Google Picker API** 與 **Google Drive API**。
+2. 「憑證」→ 建立 **OAuth 2.0 用戶端 ID**（網頁應用程式），「已授權的 JavaScript 來源」填 `https://allenchen1113official.github.io`。OAuth 同意畫面若是「測試中」，把自己的 Gmail 加進測試使用者。
+3. 「憑證」裡 Firebase 自動建立的 Browser key（firebase-config.js 那把）若有「API 限制」，把 Google Picker API 加進允許清單；或另建一把只允許 Picker API 的金鑰填進 `apiKey`。
+4. 把用戶端 ID 填進 `admin/pickers-config.js` 的 `google.clientId`（公開值，可提交）。權限範圍只用 `drive.file`：只讀得到你在挑選器裡選的檔案。
+
+### 一次性設定：OneDrive 挑圖
+
+1. https://entra.microsoft.com →「應用程式註冊 → 新增註冊」，支援的帳戶類型選「任何組織目錄中的帳戶及個人 Microsoft 帳戶」（或只選個人帳戶）。
+2. 「驗證 → 新增平台 → 單一頁面應用程式（SPA）」，重新導向 URI 填 `https://allenchen1113official.github.io/AllenI3Aurora/admin/blank.html`。
+3. 「API 權限」不必另外設定：個人 OneDrive 挑選器以 `OneDrive.ReadWrite` 範圍登入，第一次使用會跳 Microsoft 同意畫面，按接受即可。
+4. 把「應用程式（用戶端）識別碼」填進 `admin/pickers-config.js` 的 `onedrive.clientId`。不需要任何用戶端密碼。
+
 ## 十、測試
 
 YouTube 客戶端（token 換發、可續傳上傳、錯誤分類）：`node --test scripts/social/youtube.test.mjs`。

@@ -113,7 +113,7 @@ jobs:
           node-version: 24
       - name: 行為測試
         run: |
-          node --test scripts/mail/mail.test.mjs scripts/social/publish.test.mjs scripts/social/youtube.test.mjs scripts/social/podcast.test.mjs scripts/social/ingest.test.mjs scripts/social/bridge.test.mjs scripts/podcast/show-feed.test.mjs scripts/ytnotes/progress.test.mjs scripts/podnotes/slot.test.mjs scripts/ytnotes/slot.test.mjs
+          node --test scripts/mail/mail.test.mjs scripts/social/publish.test.mjs scripts/social/youtube.test.mjs scripts/social/podcast.test.mjs scripts/social/ingest.test.mjs scripts/social/bridge.test.mjs scripts/social/uploads.test.mjs scripts/podcast/show-feed.test.mjs scripts/ytnotes/progress.test.mjs scripts/podnotes/slot.test.mjs scripts/ytnotes/slot.test.mjs
           python3 -m unittest scripts/ytnotes/test_progress.py scripts/ytnotes/test_channels.py scripts/ytnotes/test_podcast.py
       - name: 安裝 firebase-admin、sharp、googleapis、nodemailer
         run: npm install --no-save --no-audit --no-fund firebase-admin@13 sharp@0.34 googleapis@144 nodemailer@6
@@ -326,8 +326,19 @@ jobs:
             else last_kick=$(( $(date +%s) - MONITOR_EVERY + 300 )); echo "::warning::喚醒排程監控代理失敗（$(tpe)），約 5 分鐘後再試"; fi
           }
 
+          # 「新增社群貼文」上傳圖託管（2026-12-16）：後台編輯器把本機／Google Drive／OneDrive 的圖存成
+          # aurora_social_uploads（base64），這裡推上 content 分支 content/_uploads/ 換成固定網址，
+          # 再把貼文的 p1up:<id> 佔位換掉（沒換掉前 core.mjs 讓該頻道等待）。沒有待託管的上傳時只做兩次小查詢。
+          uploads_once() {
+            [[ "$HAS_CONTENT" == "1" ]] || return 0
+            git -C .content fetch -q origin content && git -C .content reset -q --hard origin/content \
+              || echo "::warning::content 分支同步失敗，沿用本機版本"
+            node scripts/social/stage-uploads.mjs .content || echo "::warning::上傳圖託管失敗（$(tpe)），下一輪再試"
+          }
+
           publish_fail=0
           publish_once() {
+            uploads_once
             if node scripts/social/publish-social-posts.mjs; then publish_fail=0
             else publish_fail=$((publish_fail+1)); echo "::warning::發文排程失敗（$(tpe)，連續 $publish_fail 次），下一輪再試"; fi
             feed_once
