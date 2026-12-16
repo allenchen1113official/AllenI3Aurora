@@ -6,6 +6,7 @@ paths:
   - "scripts/update-issues.mjs"
   - "scripts/prebrief/**"
   - "scripts/noon/**"
+  - "scripts/heatmap/**"
   - "scripts/issue-daily.test.mjs"
   - "scripts/admin-daily.test.mjs"
   - ".github/workflows/focus-update.yml"
@@ -29,3 +30,4 @@ paths:
 - 本期報報（`ui_kits/aurora/NewsletterIssue.jsx` 的 `CadenceOverview`，2026-12-02）：「日報」分頁列出每日發布的所有日報＝今日關注動態全部項目（`dailyDigest` 純函式讀同源 `data/focus.json`，每則一張卡：標籤／日期／摘要／閱讀全文；頁面開著每 10 分鐘重讀；當日尚未發布的項目標「顯示上一期」；focus.json 讀不到才退回 `data/newsletter-current.json` 的單張摘要卡）。今日關注動態新增項目時這裡自動跟著多一則。「週報」分頁讀同源 `data/weekly.json` 的 `latest`（`weeklyCurrent`，「閱讀全文」連 `weekly.html?wk=<期別日期>`；讀不到退回 `newsletter-current.json`，其週報 link 同樣指向 `weekly.html`）；「月報」分頁讀同源 `data/monthly.json` 的 `latest`（`monthlyCurrent`，「閱讀全文」連 `monthly.html?m=<YYYYMM>`；讀不到退回 `newsletter-current.json`）。測試 `node --test scripts/issue-daily.test.mjs`。
 - 後台電子報「日報」分頁（2026-12-02）：`admin/admin.jsx` 的 `NewsletterPanel` 在「日報」篩選下，除 `aurora_issues` 的日報外，另列「透過 PilotOne 發布的日報」＝`aurora_social_posts` 中主題屬今日關注動態六則（`NL_P1_DAILY`：`tsm-prebrief`／`heatmap`／`stockradar`／`dailypick`／`daily`／`noon`，與前台日報分頁一致）且 FB／IG／Threads 任一平台已發布者（純函式 `pilotOneDaily`，日期新到舊、附各平台貼文連結、唯讀）；日報計數含這些則數。今日關注動態新增主題時同步加進 `NL_P1_DAILY`。測試 `node --test scripts/admin-daily.test.mjs`。
 - 艾倫極光午報上網站（2026-12-02）：`focus-update.yml` → `scripts/noon/update-noon.mjs`（純邏輯 `noon-core.mjs`；**須排在 `update-focus.mjs` 之前**）讀 Drive `newsletter/noon/<YYYYMMDD>/艾倫極光午報_<YYYYMMDD>.md`（台北今日或最近一期）→ `data/noon.json`（最新一期：午間重點＋各主題新聞，每則標題／內文／多個來源）＋`data/noon-archive.json`（近 30 期完整內容）；前台 `noon.html`（`?d=<YYYYMMDD>` 看歷期，一律 DOM API 建節點）；`update-focus.mjs` 讀 `data/noon.json` 把「午報」卡片排在「日報」之後（今日關注動態第六則，本期報報日報分頁自動多一則）。`social-publish.yml` 匯入後偵測 `content/noon` 有變動即觸發 `focus-update.yml`（與週報共用 `weekly_sync`）。午報**不屬於電子報日報的五個訂閱主題**，`focusItems` 會略過、不會寄出；要寄需四處加主題 key。排程監控 `DATA_CHECKS.noon`（readyAt 18:00）。測試 `node --test scripts/noon/noon.test.mjs`。
+- 熱力圖完成通知信（2026-12-16）：`focus-update.yml` 在 `update-focus.mjs` 之後執行 `scripts/heatmap/notify-heatmap.mjs`，`data/heatmap.json` 的 date＝台北今天、上市／上櫃 Drive 圖都已接上、且 `notified.date` 不是今天時，以電子報 SMTP Secrets 寄一封艾倫報報品牌（`mail/template.mjs` 的 `shell`）的完成通知給 `PILOTONE_NOTIFY_EMAIL`，寄成功才寫 `notified` 隨同提交（失敗下一輪重試）。用來取代 Claude 排程預設的英文完成信。純邏輯 `scripts/heatmap/notify-core.mjs`，測試 `node --test scripts/heatmap/notify.test.mjs`。

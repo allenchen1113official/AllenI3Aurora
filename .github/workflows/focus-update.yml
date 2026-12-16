@@ -54,7 +54,7 @@ jobs:
         with:
           node-version: 24
       - name: 安裝相依套件
-        run: npm install --no-save googleapis
+        run: npm install --no-save googleapis nodemailer@6
       - name: 更新每日來一股分析成果 data/dailypick/latest.json（分析紀錄＋content 分支送審包）
         run: |
           git fetch --depth 1 origin content:refs/remotes/origin/content || echo "content 分支讀不到，只用分析紀錄摘要"
@@ -71,6 +71,15 @@ jobs:
         env:
           GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
         run: node scripts/update-focus.mjs
+      - name: 熱力圖上線 → 寄艾倫報報品牌完成通知給 Allen（當日一次；寄成功才在 heatmap.json 記 notified，隨下方一起提交）
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          PILOTONE_NOTIFY_EMAIL: ${{ secrets.PILOTONE_NOTIFY_EMAIL }}
+        run: node scripts/heatmap/notify-heatmap.mjs
       - name: 盤前速報完整報告 → data/prebrief/<YYYYMMDD>.json（prebrief.html?d= 讀取；歷期卡片改連站內）
         env:
           GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}

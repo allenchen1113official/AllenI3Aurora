@@ -111,6 +111,10 @@ curl -sL "$API/<fileId>?alt=media&key=$GDRIVE_API_KEY" -o assets/heatmap/twse-he
 > `desc` 為選填：首頁「今日關注動態」熱力圖卡的約 10–15 字簡述，`rotate-heatmap.mjs`
 > 會一併同步 `data/focus.json` 該則的 `desc／summary／meta`；未提供則沿用舊 `desc`。
 
+## 完成通知信（2026-12-16）
+
+熱力圖接上前台後，`focus-update.yml` 會寄一封艾倫報報品牌的完成通知（三步驟進度、今日盤勢一句話、上市／上櫃兩張圖、前台／PilotOne／雲端資料夾連結）給 Allen，每個交易日一次。邏輯見 `scripts/heatmap/notify-core.mjs`；收件人為 Secret `PILOTONE_NOTIFY_EMAIL`（未設定則寄 `SMTP_USER`）。
+
 ## 相關檔案
 
 - `scripts/rotate-heatmap.mjs` —— 換日＋歸檔的可重複執行腳本（本排程呼叫）。
