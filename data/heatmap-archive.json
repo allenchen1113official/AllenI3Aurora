@@ -1,5 +1,18 @@
 [
   {
+    "no": "heatmap-20261215",
+    "kind": "熱力圖",
+    "date": "2026.12.15",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.15",
+    "cover": "https://drive.google.com/thumbnail?id=1EpXq5J53P-wNUNz3Wc4v8XDpEHLG-X8X&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1EpXq5J53P-wNUNz3Wc4v8XDpEHLG-X8X&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=1EpXq5J53P-wNUNz3Wc4v8XDpEHLG-X8X&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=1rHn0Rvce8kjhD0NWRitOoqm3MeIY6k2v&sz=w1600",
+    "summary": "資料：Yahoo奇摩股市 2026/12/15 收盤價自行計算漲跌幅；上市前100檔中 98 檔已查證，新光金(2888)、三商壽(2867)退回類股平均示意。，加權指數收 36,102.06 點，下跌 926.11 點（-2.50%）。上市前10…",
+    "items": 2
+  },
+  {
     "no": "heatmap-20261214",
     "kind": "熱力圖",
     "date": "2026.12.14",
