@@ -26,6 +26,7 @@ import { dirname } from "node:path";
 import { focusItem as dailypickFocusItem, insertFocus } from "./dailypick/latest-core.mjs";
 import { noonFocusItem, insertNoonFocus } from "./noon/noon-core.mjs";
 import { cutInternalTail } from "./mail/reader-safe.mjs";
+import { parseTaiex, parseTpex, buildNote } from "./heatmap/index-parse.mjs";
 
 const OUT = "data/focus.json";
 const SA = process.env.GDRIVE_SERVICE_ACCOUNT;
@@ -487,6 +488,21 @@ async function main() {
           cur.otc = Object.assign({ title: "上櫃 · TPEx", subtitle: "市值前 50 大代表股", local: "assets/heatmap/tpex-heatmap-fb.png" }, cur.otc || {});
           if (fListed) cur.listed.drive = driveThumb(fListed);
           if (fOtc) cur.otc.drive = driveThumb(fOtc);
+          // 加權／櫃買指數與備註（2026-12-16）：從當日 SocialPost_Listed／OTC 文案解析；
+          // 取不到就清空（前台該卡自動隱藏），不再沿用舊值或 08/14 範例值。
+          try {
+            const fOtcTxt = files.find((x) => /SocialPost.*(OTC|TPEx|上櫃).*\.txt$/i.test(x.name));
+            let otcText = "";
+            if (fOtcTxt) { try { otcText = await readText(fOtcTxt.id); } catch { otcText = ""; } }
+            const tx = parseTaiex(rawText) || parseTaiex(otcText);
+            const tp = parseTpex(otcText) || parseTpex(rawText);
+            const blank = { index: "", change: "", changePct: "", up: true };
+            cur.taiex = { name: "加權指數 TAIEX", ...(tx || blank) };
+            cur.tpex = { name: "櫃買指數 TPEx", ...(tp || blank) };
+            cur.indexDate = newDate;
+            cur.note = buildNote(dateYmd, tx, tp);
+            console.log(`熱力圖指數：加權 ${tx ? tx.index + " " + tx.changePct : "（文案取不到）"}／櫃買 ${tp ? tp.index + " " + tp.changePct : "（文案取不到）"}`);
+          } catch (e) { console.error("解析熱力圖指數失敗（略過）：", e.message); }
           cur.updatedAt = new Date().toISOString();
           writeFileSync(HM, JSON.stringify(cur, null, 2) + "\n");
           console.log("已更新 data/heatmap.json（Drive 最新熱力圖）");
