@@ -3,11 +3,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { nextQueueState, planPost, CHANNELS } from "./core.mjs";
+import { nextQueueState, planPost, CHANNELS, autoOffChannels, AUTO_CHANNELS } from "./core.mjs";
 
 const src = readFileSync(new URL("../../admin/admin.jsx", import.meta.url), "utf8");
 const body = src.split("/* soc-manual:start */")[1].split("/* soc-manual:end */")[0];
-const M = new Function(body + "; return { SOC_MANUAL_CH, SOC_MANUAL_FROM, SOC_Q_CHANNELS, SOC_Q_ACTIVE, socQueueState, socManualText, socManualBlock, socManualUrl, socManualPatch, socManualUndoPatch, socManualFileName };")();
+const M = new Function(body + "; return { SOC_MANUAL_CH, SOC_MANUAL_FROM, SOC_Q_CHANNELS, SOC_Q_ACTIVE, socQueueState, socManualText, socManualBlock, socManualUrl, socManualPatch, socManualUndoPatch, socManualFileName, SOC_AUTO_CH, socAutoOff, socAutoPayload };")();
 
 const NOW = Date.parse("2026-12-05T15:00:00Z");
 const post = (o = {}) => ({
@@ -106,4 +106,45 @@ test("下載檔名：貼文代號＋平台＋序號，副檔名取自網址", ()
   assert.equal(M.socManualFileName({ id: "cs_x" }, "fb", 9, "https://a.b/c.PNG?x=1"), "cs_x_FB_10.png");
   assert.equal(M.socManualFileName({ title: "週報 第 2 期／AI" }, "th", 0, "https://a.b/c"), "週報_第_2_期_AI_TH_01.jpg");
   assert.equal(M.socManualFileName({}, "fb", 0, "https://a.b/c.jpeg"), "post_FB_01.jpg");
+});
+
+/* ---- 各平台自動發布開關（2026-12-16） ---- */
+test("自動發布開關：後台 socAutoOff 與排程器 autoOffChannels 判讀一致（只有明確 false 才關閉）", () => {
+  assert.deepEqual(M.SOC_AUTO_CH, AUTO_CHANNELS);
+  const cases = [null, undefined, {}, { auto: null }, { auto: "x" }, { auto: {} }, { auto: { ig: false } },
+    { auto: { fb: true, ig: false, th: true } }, { auto: { fb: false, ig: false, th: false } }, { auto: { ig: 0, th: "false" } }];
+  for (const c of cases) assert.deepEqual(M.socAutoOff(c), autoOffChannels(c), JSON.stringify(c));
+  assert.deepEqual(autoOffChannels({ auto: { ig: false } }), ["ig"]);
+  assert.deepEqual(autoOffChannels(null), []);
+});
+
+test("自動發布開關：寫入 payload 三平台皆為布林值，只改指定平台", () => {
+  const d = M.socAutoPayload({}, "ig", false, "a@b", "2026-12-16T03:00:00Z");
+  assert.deepEqual(d, { auto: { fb: true, ig: false, th: true }, updatedAt: "2026-12-16T03:00:00Z", updatedBy: "a@b" });
+  const d2 = M.socAutoPayload(d, "th", false, "", "t");
+  assert.deepEqual(d2.auto, { fb: true, ig: false, th: false });
+  assert.deepEqual(M.socAutoPayload(d2, "ig", true, null, "t").auto, { fb: true, ig: true, th: false });
+});
+
+test("自動發布關閉的平台：排程器當成暫停，已核准的貼文該平台等待、其他平台照常發", () => {
+  const p = post();
+  const plan = planPost(p, NOW, { graphs: { fb: {}, ig: {}, th: {} }, paused: autoOffChannels({ auto: { ig: false } }) });
+  assert.equal(plan.ig, "wait");
+  assert.equal(plan.fb, "publish_now");
+  assert.notEqual(plan.th, "wait");
+  // IG 手動標記後即結案
+  const done = { ...p, fb: { ...p.fb, state: "published" }, th: { ...p.th, state: "published" }, ig: { ...p.ig, state: "published", manual: true } };
+  assert.equal(nextQueueState(done), "done");
+});
+
+test("firestore.rules：publish_settings 允許管理者寫入，欄位與前端 payload 一致", () => {
+  const rules = readFileSync(new URL("../../firebase/firestore.rules", import.meta.url), "utf8");
+  const blk = rules.split("match /aurora_social_meta/publish_settings")[1].split("}")[0];
+  assert.match(blk, /isOwner\(\)/);
+  assert.match(blk, /hasOnly\(\['auto', 'updatedAt', 'updatedBy'\]\)/);
+  assert.match(blk, /auto\.keys\(\)\.hasOnly\(\['fb', 'ig', 'th'\]\)/);
+  assert.deepEqual(Object.keys(M.socAutoPayload({}, "fb", true, "x", "t")).sort(), ["auto", "updatedAt", "updatedBy"]);
+  assert.ok(src.includes('const SOC_SETTINGS_DOC = "aurora_social_meta/publish_settings"'));
+  const pub = readFileSync(new URL("./publish-social-posts.mjs", import.meta.url), "utf8");
+  assert.ok(pub.includes('const SETTINGS_DOC = "aurora_social_meta/publish_settings"'));
 });

@@ -130,10 +130,10 @@ const hubWhen = (r) => HUB_LIVE.map((ch) => r[ch] && r[ch].enabled && r[ch].publ
 function hubChannelHealth(meta, ch) {
   if (!meta || !meta.lastRunAt) return { ran: false };
   const c = meta.channels && meta.channels[ch];
-  if (c) return { ran: true, configured: !!c.configured, ok: !!c.ok, name: c.name, error: c.error, expiresAt: c.expiresAt || null };
+  if (c) return { ran: true, configured: !!c.configured, ok: !!c.ok, name: c.name, error: c.error, expiresAt: c.expiresAt || null, auto: c.auto !== false };
   return ch === "fb" ? { ran: true, configured: true, ok: !!meta.tokenOk, name: meta.pageName, error: meta.tokenError } : { ran: true, configured: false };
 }
-const healthTag = (h) => !h.ran ? ["draft", "尚未執行"] : !h.configured ? ["rejected", "尚未設定"] : h.ok ? ["published", "已連線"] : ["failed", "需重新授權"];
+const healthTag = (h) => !h.ran ? ["draft", "尚未執行"] : h.auto === false && !h.ok ? ["draft", "手動發布中"] : !h.configured ? ["rejected", "尚未設定"] : h.ok ? ["published", h.auto === false ? "已連線・手動發布" : "已連線"] : ["failed", "需重新授權"];
 
 /* 台北時間（UTC+8）日期工具 */
 const DAY = 86400000, TP = 8 * 3600000;

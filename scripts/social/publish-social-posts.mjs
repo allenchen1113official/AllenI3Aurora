@@ -28,7 +28,7 @@
      META_GRAPH_VERSION        選填，預設 v25.0
      SOCIAL_DRY_RUN            '1' 時只列出將執行的動作，不呼叫發文 API、不改資料
    ===================================================================== */
-import { runOnce, createFbGraph, createIgGraph, createThreadsGraph, LOCK_STALE_MS, isAuthError, CHANNEL_LABEL , fbNameMismatch } from "./core.mjs";
+import { runOnce, createFbGraph, createIgGraph, createThreadsGraph, LOCK_STALE_MS, isAuthError, CHANNEL_LABEL , fbNameMismatch, autoOffChannels } from "./core.mjs";
 import { threadsToken, instagramToken } from "./threads-token.mjs";
 import { createYouTubeClient } from "./youtube.mjs";
 import { createPodcastClient } from "./podcast.mjs";
@@ -36,6 +36,7 @@ import { writeFileSync } from "node:fs";
 
 const COLL = "aurora_social_posts";
 const META_DOC = "aurora_social_meta/runner";
+const SETTINGS_DOC = "aurora_social_meta/publish_settings"; // 各平台自動發布開關（PilotOne 審核頁設定）
 const RUNNER = `gha-${process.env.GITHUB_RUN_ID || "local"}`;
 
 const env = (name) => (process.env[name] || "").trim();
@@ -87,6 +88,12 @@ async function main() {
     async update(id, patch) { await col.doc(id).update(patch); },
   };
 
+  /* 各平台自動發布開關：關閉的平台本輪不發（貼文保持原狀態，改用手動發布模式結案），也不因其 Token 問題亮紅燈 */
+  let autoOff = [];
+  try { const s = await db.doc(SETTINGS_DOC).get(); autoOff = autoOffChannels(s.exists ? s.data() : null); }
+  catch (e) { console.log(`::warning::讀取自動發布開關失敗，本輪視為全部開啟：${e.message}`); }
+  if (autoOff.length) console.log(`自動發布已關閉：${autoOff.map((ch) => CHANNEL_LABEL[ch]).join("、")}（請用 PilotOne 手動發布模式）`);
+
   /* 各平台客戶端與 Token 檢查：失效的平台本輪暫停（貼文保持 pending），其他平台照常 */
   const clients = {};
   const health = {};
@@ -129,16 +136,16 @@ async function main() {
   const expectName = env("META_PAGE_EXPECT_NAME") || "艾倫報報";
   const fbMismatch = fbNameMismatch(health.fb, expectName);
   if (fbMismatch) { health.fb = { ...health.fb, ok: false, error: fbMismatch }; console.log(`::warning::${fbMismatch}`); }
-  const paused = Object.keys(health).filter((ch) => !health[ch].ok);
+  const paused = [...new Set([...Object.keys(health).filter((ch) => !health[ch].ok), ...autoOff])];
   const { fb: graph, ...graphs } = clients;
 
   let summary = { total: 0, results: [], authFailed: false, authChannels: [], failed: 0 };
-  if (paused.length < Object.keys(clients).length) summary = await runOnce({ store, graph, graphs, paused, dryRun });
+  if (Object.keys(clients).some((ch) => !paused.includes(ch))) summary = await runOnce({ store, graph, graphs, paused, dryRun });
   for (const ch of summary.authChannels) if (health[ch]) health[ch] = { ...health[ch], ok: false, error: health[ch].error || "發文時 Token／權限遭拒" };
 
   if (!dryRun) {
     const chMeta = (ch) => ({ configured: configured[ch], ok: configured[ch] ? !!(health[ch] && health[ch].ok) : null,
-      name: (health[ch] && health[ch].name) || null, error: (health[ch] && health[ch].error) || null });
+      name: (health[ch] && health[ch].name) || null, error: (health[ch] && health[ch].error) || null, auto: !autoOff.includes(ch) });
     await db.doc(META_DOC).set({
       lastRunAt: new Date().toISOString(),
       runId: RUNNER,
@@ -156,15 +163,16 @@ async function main() {
       processed: summary.total,
       actions: summary.results.map((r) => `${r.id}:${r.action}${r.error ? "!" : ""}`).slice(0, 50),
       failed: summary.failed,
+      autoOff,
     }, { merge: true });
   }
 
   if (summary.feedChanged && !dryRun && env("PODCAST_FEED_FLAG")) writeFileSync(env("PODCAST_FEED_FLAG"), new Date().toISOString() + "\n");
   console.log(`本輪處理 ${summary.total} 筆；不可重試失敗 ${summary.failed} 筆${dryRun ? "（DRY-RUN）" : ""}`);
-  for (const ch of Object.keys(health)) console.log(`  ${CHANNEL_LABEL[ch]}: ${health[ch].ok ? "● 正常 " + (health[ch].name || "") : "✕ " + health[ch].error}`);
+  for (const ch of Object.keys(health)) console.log(`  ${CHANNEL_LABEL[ch]}: ${health[ch].ok ? "● 正常 " + (health[ch].name || "") : "✕ " + health[ch].error}${autoOff.includes(ch) ? "（自動發布已關閉）" : ""}`);
   if (igToken && igToken.expiresAt) console.log(`  Instagram Token 到期：${igToken.expiresAt}${igToken.refreshError ? `（續期失敗：${igToken.refreshError}）` : ""}`);
   if (thToken && thToken.expiresAt) console.log(`  Threads Token 到期：${thToken.expiresAt}${thToken.refreshError ? `（續期失敗：${thToken.refreshError}）` : ""}`);
-  const bad = Object.keys(health).filter((ch) => !health[ch].ok);
+  const bad = Object.keys(health).filter((ch) => !health[ch].ok && !autoOff.includes(ch)); // 已關閉自動發布的平台不算失敗
   if (bad.length) {
     console.log(`::error::${bad.map((ch) => CHANNEL_LABEL[ch]).join("、")} 的 Token 或權限有問題，這些平台本輪暫停。請依 docs/SOCIAL_SOP.md 更新對應 Secrets。`);
     process.exitCode = 1;

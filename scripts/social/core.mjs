@@ -46,6 +46,15 @@ export const CONTAINER_CHANNELS = ["ig", "th"];
 export const NATIVE_CHANNELS = ["fb", "yt"];
 export const CHANNEL_LABEL = { fb: "Facebook 粉專", ig: "Instagram", th: "Threads", yt: "YouTube", pc: "Podcast" };
 
+/* 各平台自動發布開關（2026-12-16）：Firestore aurora_social_meta/publish_settings 的 auto.{fb,ig,th}，
+   由「PilotOne 審核」列表頁設定。明確設為 false 的平台，排程器當成暫停（貼文該平台保持原狀態等待），
+   改由手動發布模式「標記已手動發布」結案；文件不存在或欄位缺漏＝開啟（維持原行為）。 */
+export const AUTO_CHANNELS = ["fb", "ig", "th"];
+export function autoOffChannels(settings) {
+  const a = settings && typeof settings === "object" && settings.auto && typeof settings.auto === "object" ? settings.auto : {};
+  return AUTO_CHANNELS.filter((ch) => a[ch] === false);
+}
+
 /* 多圖：頻道自己的 imageUrls 優先，其次貼文層 imageUrls，最後退回單張 imageUrl（舊資料相容）。
    FB 多圖貼文、IG 輪播最多 10 張，Threads 輪播最多 20 張。 */
 export const MAX_IMAGES = { fb: 10, ig: 10, th: 20 };

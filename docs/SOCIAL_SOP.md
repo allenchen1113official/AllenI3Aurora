@@ -391,6 +391,12 @@ PilotOne 審核（admin/pilotone/#review）── 核准 ──→ aurora_ops_re
 
 標記後該平台寫成 `published`（`<平台>.manual = true`、`publishedAt`、`permalink`，`review.manualBy／manualAt`），排程器看到 `published` 就不再處理；三個平台都結案後整筆 `queueState = done`，不會停在「排程中」或「失敗」。待審核、已核准、失敗的平台都可以標記（待審核直接標記＝略過核准）；送出中、取消中不可，已交給 Meta 排程者要先「取消 Meta 排程」，以免重複貼文。標錯了按「取消手動標記」退回待審核（只對手動標記的平台有效）。手動發布的貼文沒有 `postId／mediaId`，成效同步不會有數字；週報／月報信件的「任一平台已發布才寄」照常成立。純函式在 `admin/admin.jsx` 的 `soc-manual` 區塊（`socQueueState` 須與 `core.mjs` 的 `nextQueueState` 一致），測試 `node --test scripts/social/manual.test.mjs`。
 
+**各平台自動發布開關（2026-12-16）**：「PilotOne 審核」列表頁（與審核頁右欄）的「自動發布設定」可分別把 Facebook 粉專／Instagram／Threads 切成「自動」或「手動」，存在 Firestore `aurora_social_meta/publish_settings`（`auto.fb／ig／th` 布林值；文件不存在＝全部自動）。排程器每輪讀取，下一輪（約 2 分鐘）起生效：
+- 關成「手動」的平台當成暫停：核准照常（該平台寫成「已核准」），但排程器不送出、不重試，也不因該平台 Token 異常讓 workflow 亮紅燈；整筆貼文會維持「排程中」直到你在審核頁「手動發布模式」按「標記已手動發布」。
+- 已交給 Meta 原生排程的 FB 貼文（「Meta 已排程」）由 Meta 照時間發出，關掉開關不會撤回；要撤回請先「取消 Meta 排程」。
+- 重新打開後，還停在「已核准」的貼文會在下一輪送出；若已逾時太久（排程器規則）會標成失敗，請改用手動發布或重試。
+- 用途：IG Token 暫時拿不到時把 IG 切成手動，FB／Threads 維持自動。純函式 `core.mjs` 的 `autoOffChannels` 與 `admin.jsx` 的 `socAutoOff` 判讀須一致，測試 `node --test scripts/social/manual.test.mjs`。
+
 **粉專名稱防呆**：排程器會比對 `META_PAGE_ID` 的名稱，不是「艾倫報報」就暫停 FB（貼文保留、IG／Threads 照常），Actions 摘要顯示原因。2026-11-18 的檢查結果為「陳艾倫」：若「陳艾倫」不是要發文的粉專，請照第二節第 5 步重新取得「艾倫報報」的 `id` 與 `access_token`，更新 `META_PAGE_ID`／`META_PAGE_TOKEN`；若確定就是它，把 Repo Variable `META_PAGE_EXPECT_NAME` 設為「陳艾倫」。
 
 **Instagram**：粉專未連結 IG，所以用 `IG_TOKEN`（Instagram 登入，`graph.instagram.com`；IG 須為專業帳號，已確認）＋`META_IG_USER_ID`。取得方式：developers.facebook.com → App「AI3A艾倫極光報報」→ 使用案例「Instagram API（使用 Instagram 登入）」→ 權限 `instagram_business_basic`、`instagram_business_content_publish` → 「產生存取權杖」加入 @allenchen1113.official → 複製長效 Token（60 天，排程器每日自動續期，存 `aurora_social_secrets/instagram`）。
