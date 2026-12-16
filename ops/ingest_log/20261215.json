@@ -104,21 +104,21 @@
     {
       "id": "cs_stockradar_20261215",
       "topic": "stockradar",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
     },
     {
@@ -144,21 +144,21 @@
     {
       "id": "cs_industryflow_20261215",
       "topic": "industryflow",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
     },
     {
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-16T08:14:33.741Z"
+  "generatedAt": "2026-12-16T08:50:16.729Z"
 }
