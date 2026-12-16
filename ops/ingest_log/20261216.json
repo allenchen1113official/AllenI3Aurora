@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261216",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-OvlxQGTuwow_20261216",
       "topic": "yt-OvlxQGTuwow",
       "queueState": "draft",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261216",
+      "topic": "noon",
+      "date": "20261216",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-16T11:51:24+08:00",
+      "title": "13 則午間必讀：道瓊為什麼一天抹去全年漲幅？給科技人的 AI×智慧交通×水務訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261216",
       "topic": "tsm-prebrief",
       "date": "20261216",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-16T00:17:36.488Z"
+  "generatedAt": "2026-12-16T08:00:09.825Z"
 }

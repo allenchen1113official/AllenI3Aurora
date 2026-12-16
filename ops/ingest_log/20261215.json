@@ -84,19 +84,19 @@
     {
       "id": "cs_heatmap_20261215",
       "topic": "heatmap",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -164,26 +164,6 @@
     {
       "id": "cs_pn-ailanren-20261215_20261215",
       "topic": "pn-ailanren-20261215",
-      "queueState": "draft",
-      "fb": {
-        "state": "draft",
-        "url": null,
-        "error": null
-      },
-      "ig": {
-        "state": "draft",
-        "url": null,
-        "error": null
-      },
-      "th": {
-        "state": "draft",
-        "url": null,
-        "error": null
-      }
-    },
-    {
-      "id": "cs_pn-caijing-20261215_20261215",
-      "topic": "pn-caijing-20261215",
       "queueState": "pending",
       "fb": {
         "state": "approved",
@@ -199,6 +179,26 @@
         "state": "approved",
         "url": null,
         "error": null
+      }
+    },
+    {
+      "id": "cs_pn-caijing-20261215_20261215",
+      "topic": "pn-caijing-20261215",
+      "queueState": "pending",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116237329524851",
+        "error": null
+      },
+      "ig": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "failed",
+        "url": null,
+        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
     },
     {
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-15T15:22:44.616Z"
+  "generatedAt": "2026-12-16T08:00:09.825Z"
 }
