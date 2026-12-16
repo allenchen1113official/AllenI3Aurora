@@ -45,3 +45,36 @@ test("信件內容：品牌、圖卡、連結、跳脫", () => {
   assert.match(m.text, /2026\/12\/16（三）/);
   assert.match(m.text, /finance\/heatmap\/20261216/);
 });
+
+import { parseTaiex, parseTpex, buildNote } from "./index-parse.mjs";
+
+test("指數解析：各種社群文案寫法", () => {
+  assert.deepEqual(parseTaiex("加權指數盤中一度重挫逾1,200點、最低見34,847，尾盤硬是拉回，終場收36,866.52點，上漲764.46點（+2.12%），成交"),
+    { index: "36,866.52", change: "+764.46", changePct: "+2.12%", up: true });
+  assert.deepEqual(parseTaiex("加權指數收44,920.14點，下跌291.69點(-0.65%)，台積電-1.69%拖累"),
+    { index: "44,920.14", change: "-291.69", changePct: "-0.65%", up: false });
+  assert.deepEqual(parseTaiex("加權指數收 49,822.55 點，上漲約 0.22%。"),
+    { index: "49,822.55", change: "", changePct: "+0.22%", up: true });
+  assert.equal(parseTaiex("台積電雖回檔2.27%收2,370元拖累大盤"), null, "個股股價不當指數");
+  assert.deepEqual(parseTpex("櫃買指數收326.23點，跌8.01點、跌幅2.40%，矽晶圓"),
+    { index: "326.23", change: "-8.01", changePct: "-2.40%", up: false });
+  assert.deepEqual(parseTpex("櫃買指數只小跌 0.3% 收 386.10 點。"),
+    { index: "386.10", change: "", changePct: "-0.30%", up: false });
+  assert.deepEqual(parseTpex("櫃買指數今天收387.37點，下跌1.83%，前50大代表股中，穩懋逆勢漲停+10.00%"),
+    { index: "387.37", change: "", changePct: "-1.83%", up: false });
+  assert.equal(parseTpex("上櫃權值股多數收低，群聯-2.85%"), null, "文案沒有櫃買指數就回 null");
+});
+
+test("備註依當日數字重組；取不到的指數不寫", () => {
+  const n = buildNote("20261216", { index: "36,866.52", changePct: "+2.12%" }, null);
+  assert.match(n, /2026\/12\/16 收盤：加權指數收 36,866\.52（\+2\.12%）。/);
+  assert.match(n, /finance\/heatmap\/20261216/);
+  assert.ok(!/櫃買/.test(n));
+  assert.ok(!/2026\/12\/16 收盤/.test(buildNote("20261216", null, null)));
+});
+
+test("通知信只帶當日指數", () => {
+  const base = hm({ taiex: { name: "加權指數 TAIEX", index: "36,866.52", change: "+764.46", changePct: "+2.12%", up: true }, tpex: { name: "櫃買指數 TPEx", index: "", up: true } });
+  assert.match(buildHeatmapMail({ ...base, indexDate: "2026.12.16" }, { now: NOW }).text, /加權指數 TAIEX：36,866\.52（\+764\.46 · \+2\.12%）/);
+  assert.ok(!/36,866\.52（/.test(buildHeatmapMail({ ...base, indexDate: "2026.08.14" }, { now: NOW }).text), "舊日期的指數不放");
+});

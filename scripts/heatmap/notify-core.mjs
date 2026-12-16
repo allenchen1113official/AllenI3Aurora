@@ -65,6 +65,24 @@ const card = (title, sub, img) =>
   `<div style="font-family:${FONT};font-size:14px;font-weight:800;color:${C.text1};margin-bottom:6px;">${esc(title)} <span style="font-weight:400;color:${C.text4};font-size:12px;">${esc(sub)}</span></div>` +
   `<a href="${esc(HEATMAP_URL)}"><img src="${esc(img)}" width="532" alt="${esc(title)} 熱力圖" style="display:block;width:100%;max-width:532px;height:auto;border:1px solid ${C.line};border-radius:12px;"></a></div>`;
 
+/** 指數（data/heatmap.json 的 taiex／tpex，只在 indexDate＝當日時顯示，避免帶到舊值）。 */
+export function indexLines(hm) {
+  if (!hm || hm.indexDate !== hm.date) return [];
+  return [hm.taiex, hm.tpex].filter((o) => o && o.index).map((o) => ({
+    name: o.name || "", index: o.index, chg: [o.change, o.changePct].filter(Boolean).join(" · "), up: o.up !== false,
+  }));
+}
+function statsRow(hm, C) {
+  const rows = indexLines(hm);
+  if (!rows.length) return "";
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="6" style="border-collapse:separate;margin:0 -6px 14px;"><tr>` +
+    rows.map((r) => `<td valign="top" style="padding:12px 14px;background-color:${C.wash};border:1px solid ${C.line};border-radius:12px;">` +
+      `<div style="font-family:${FONT_BODY};font-size:12px;color:${C.text4};">${esc(r.name)}</div>` +
+      `<div style="font-family:${FONT};font-size:22px;font-weight:900;color:${C.text1};margin-top:2px;">${esc(r.index)}</div>` +
+      `<div style="font-family:${FONT};font-size:13px;font-weight:800;color:${r.up ? C.up : C.down};margin-top:2px;">${r.up ? "▲" : "▼"} ${esc(r.chg)}</div></td>`).join("") +
+    `</tr></table>`;
+}
+
 /** 組信：{ subject, html, text } */
 export function buildHeatmapMail(hm, { now = Date.now() } = {}) {
   const d = dateParts(hm.date);
@@ -80,6 +98,7 @@ export function buildHeatmapMail(hm, { now = Date.now() } = {}) {
     step(2, "Google 雲端硬碟", `finance/heatmap/${String(hm.date).replace(/\D/g, "")}`) +
     step(3, "前台已更新", `heatmap.html · ${at}`) +
     `</tr></table>` +
+    statsRow(hm, C) +
     (summary
       ? `<div style="background-color:${C.wash};border-left:4px solid ${C.illumination};border-radius:10px;padding:14px 16px;margin:0 0 20px;">` +
         `<div style="font-family:${FONT};font-size:12px;font-weight:800;letter-spacing:.08em;color:${C.illumination};margin-bottom:6px;">今日盤勢一句話</div>` +
@@ -110,6 +129,7 @@ export function buildHeatmapMail(hm, { now = Date.now() } = {}) {
     "✓ Mac mini 產圖（上市 FB／IG、上櫃 FB／IG）",
     `✓ Google 雲端硬碟 finance/heatmap/${String(hm.date).replace(/\D/g, "")}`,
     `✓ 前台 heatmap.html 已更新（${at}）`,
+    ...indexLines(hm).map((r) => `${r.name}：${r.index}（${r.chg}）`),
     ...(summary ? ["", `今日盤勢一句話：${summary}`] : []),
     "",
     `看今天的熱力圖：${HEATMAP_URL}`,
