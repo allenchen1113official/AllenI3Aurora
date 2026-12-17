@@ -104,7 +104,7 @@
     {
       "id": "cs_stockradar_20261216",
       "topic": "stockradar",
-      "queueState": "done",
+      "queueState": "pending",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116457727524851",
@@ -116,9 +116,9 @@
         "error": null
       },
       "th": {
-        "state": "failed",
+        "state": "approved",
         "url": null,
-        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
+        "error": null
       }
     },
     {
@@ -480,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T09:36:03.640Z"
+  "generatedAt": "2026-12-17T14:30:13.104Z"
 }
