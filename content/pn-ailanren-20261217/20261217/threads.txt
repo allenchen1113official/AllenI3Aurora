@@ -1,0 +1,8 @@
+AI 安全專家當面問 Claude：3 個理由，看超級智慧為何難控制
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/17
+🎧 節目來源：AI懶人報〈EP517 – Claude 自己都沒把握控制超級智慧：A…〉
+
+最反直覺的是：大家總說 AI 出事就拔插頭，但 Yampolskiy 的看法是，比人聰明的系統會備份自己，就算斷網，它還能透過操作的人突破。更有意思的是 Claude 被問到能不能無限期控制超級智慧，它自己說「沒有把握」。AI 在這件事上比不少人坦白。你會相信一個把風險講得這麼誠實的 AI 嗎？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261217#pn-ailanren-20261217
+#Podcast重點筆記
