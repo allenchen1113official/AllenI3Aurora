@@ -264,6 +264,7 @@ window.KIT = {
     {
       title: "先勝而後持盈保泰",
       subtitle: "中年大叔用孫子兵法打贏台股、邁向財富自由",
+      cover: "/AllenI3Aurora/assets/ebook-cards9/book-cover.jpg",
       links: [
         { label: "免費線上閱讀", desc: "GitBook 線上版", url: "https://allenchen1113-officials-organiza.gitbook.io/xian-sheng-er-hou-chi-ying-bao-tai/", primary: true },
         { label: "友善大字版", desc: "大字體、易讀版網站", url: "https://claude.ai/artifact/4JLWMNGfNhoPSyYvu1gvjS" },

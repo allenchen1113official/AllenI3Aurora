@@ -1026,7 +1026,12 @@
           {books.map((b, i) => (
             <Card key={i} accent="illumination" padding="var(--space-5)">
               <div style={{ display: "flex", gap: 16, alignItems: "flex-start", flexWrap: "wrap" }}>
-                <span style={{ width: 56, height: 72, flex: "none", borderRadius: 10, background: "var(--illumination-gradient)", color: "var(--text-on-accent)", display: "grid", placeItems: "center", boxShadow: "var(--glow-illumination)" }}><I.book size={26} /></span>
+                {b.cover
+                  ? <a href={((b.links || []).find((l) => l && l.primary) || {}).url || "#"} target="_blank" rel="noopener noreferrer" style={{ flex: "none", display: "block", lineHeight: 0 }}>
+                      <img src={b.cover} alt={"《" + b.title + "》電子書封面"} width="120" height="192" loading="lazy"
+                        style={{ width: 120, height: 192, objectFit: "cover", borderRadius: 10, boxShadow: "var(--glow-illumination)", display: "block" }} />
+                    </a>
+                  : <span style={{ width: 56, height: 72, flex: "none", borderRadius: 10, background: "var(--illumination-gradient)", color: "var(--text-on-accent)", display: "grid", placeItems: "center", boxShadow: "var(--glow-illumination)" }}><I.book size={26} /></span>}
                 <div style={{ flex: 1, minWidth: 200 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
                     <Badge tone="illumination">電子書</Badge>
