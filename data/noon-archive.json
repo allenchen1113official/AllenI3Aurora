@@ -1,5 +1,190 @@
 [
   {
+    "ymd": "20261217",
+    "date": "2026.12.17",
+    "dateLabel": "2026/12/17（四）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.17 美股（美東 12/16 收盤）由晶片股領軍反彈：S&P 500 漲 1.17% 至 6,974.08、那斯達克漲 1.48%、費城半導體指數大漲 5.99%，催化劑是中方稱川普願增加對中晶片出口，…",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "美股（美東 12/16 收盤）由晶片股領軍反彈：S&P 500 漲 1.17% 至 6,974.08、那斯達克漲 1.48%、費城半導體指數大漲 5.99%，催化劑是中方稱川普願增加對中晶片出口，以及美光與蘋果的 85 億美元記憶體供應協議。",
+      "美國先進製程投資再加碼：台積電宣布德州布拉索斯郡 2 奈米新廠、資本支出約 226 億美元；三星德州投資拉高至最高 1,330 億美元。",
+      "交通與水務的 AI 落地持續：特斯拉輔助駕駛獲歐盟成員國投票放行、openpilot 1.0 支援 335 款車型；台水把 AI 用在原水監測、精準加藥與抽水排程。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "川普稱願增加對中晶片出口，但國會管制與輝達暫緩出貨並行",
+            "text": "G20 後川普與習近平晚宴，據中方官媒報導川普表示願向中國出口更多晶片，白宮尚未證實。另一方面，納入「半導體三法」的國防授權法案程序表決以 212 比 216 未過，管制可能延到明年；外傳輝達已暫緩部分可合法出口的 AI 晶片出貨。政策訊號互相拉扯，AI 晶片股波動仍大。",
+            "sources": [
+              {
+                "name": "工商時報",
+                "url": "https://www.ctee.com.tw/news/20261217700058-439901"
+              }
+            ]
+          },
+          {
+            "title": "估值 200 億美元的 AI 資料標註商 Mercor 遭駭，OpenAI、Google 恐受波及",
+            "text": "Forbes 引述五位消息人士，Mercor 上月遭重大攻擊，Google 已暫停合作，平台自 11 月 30 日起停機。這是 Mercor 今年第二次重大資安事件；AI 訓練資料供應鏈成為新的攻擊面，企業評估外包標註時必須把資安稽核列入條件。",
+            "sources": [
+              {
+                "name": "Forbes",
+                "url": "https://www.forbes.com/sites/richardnieva/2026/12/15/mercor-hack-google-openai/"
+              }
+            ]
+          },
+          {
+            "title": "ChatGPT：Chat、Work 與 Codex 改為共用使用限額",
+            "text": "OpenAI 更新版本說明，三種使用情境改為同一個額度池。重度使用 Codex 寫程式的用戶，需要重新規劃對話與程式代理之間的用量分配。",
+            "sources": [
+              {
+                "name": "OpenAI Release Notes",
+                "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "特斯拉輔助駕駛獲歐盟成員國投票批准，可在歐洲全境推行",
+            "text": "路透報導，特斯拉表示歐盟成員國已投票通過其輔助駕駛功能在歐洲推行（報導未詳述適用條件）。這代表跨國統一的駕駛輔助型式認可往前一步，也牽動歐洲道路管理與責任歸屬的配套。",
+            "sources": [
+              {
+                "name": "Reuters via Yahoo Finance",
+                "url": "https://ca.finance.yahoo.com/news/eu-countries-approve-tesla-assisted-104022085.html"
+              }
+            ]
+          },
+          {
+            "title": "openpilot 1.0 發布：端到端模型同時控制轉向、油門與煞車",
+            "text": "comma.ai 的開源駕駛輔助系統推出 1.0 版，模型學習約一千萬分鐘人類駕駛資料，支援 335 款車型，並新增常態開啟的睡意偵測。開源、可改裝的路線，讓 ADAS 研究與資料集更透明。",
+            "sources": [
+              {
+                "name": "comma.ai",
+                "url": "https://blog.comma.ai/openpilot1.0/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "台水分享 AI 智慧水務：從原水預警到精準加藥",
+            "text": "台水資訊處長曾沛聰在數位政府高峰會說明，台水以台灣蜆與魚箱搭配 AI 做生物監測、預警原水污染；淨水端整合濁度、淨水量與歷史加藥資料建立 PAC 加藥模型，由操作員確認決策；抽水機則依需求與離尖峰電價排程。經驗判斷正被資料模型補強，是公用事業 AI 落地的典型路徑。",
+            "sources": [
+              {
+                "name": "iThome",
+                "url": "https://www.ithome.com.tw/news/178714"
+              }
+            ]
+          },
+          {
+            "title": "美國 Central Alabama Water 評估換裝 21.5 萬具智慧水表，安裝費估近 7,000 萬美元",
+            "text": "顧問提案在四年內汰換約 215,000 具人工抄表水表，以更高頻的用水資料更早發現異常與漏水；顧問估約 2,000 萬美元的成本回收與節省，但資金尚未到位。智慧水表的投資回收論證，仍是各地水公司決策關鍵。",
+            "sources": [
+              {
+                "name": "ABC 33/40",
+                "url": "https://abc3340.com/news/local/central-alabama-water-weighs-smart-meter-plan-with-nearly-70m-installation-estimate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "台積電宣布德州新廠：2 奈米、資本支出約 226 億美元",
+            "text": "台積電重訊指出，將在德州布拉索斯郡興建先進晶圓廠，採 2 奈米製程，直接創造超過 2,000 個高科技工作機會，已開始購地並訂購長交期設備，成為在美第三個生產基地。",
+            "sources": [
+              {
+                "name": "PTT 股票板轉貼台積電重大訊息",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1797468799.A.842.html"
+              }
+            ]
+          },
+          {
+            "title": "三星德州半導體投資加碼至最高 1,330 億美元，增建三座晶圓廠",
+            "text": "三星將德州投資由逾 370 億美元拉高至最高 1,330 億美元，新增三座 2 奈米及以下邏輯晶圓廠，其中約 750 億美元用於泰勒市新廠，涵蓋 HBM 基底晶片與先進封裝。台韓雙強同步押注德州，美國先進製程版圖快速成形。",
+            "sources": [
+              {
+                "name": "PTT 股票板轉貼新聞",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1797470185.A.4BA.html"
+              }
+            ]
+          },
+          {
+            "title": "美光獲蘋果 85 億美元記憶體供應協議",
+            "text": "美光宣布與蘋果擴大合作，帶動美股晶片股反彈；美光（美東 12/16 收盤）漲約 7.9%。記憶體需求從 AI 資料中心延伸到終端裝置，是本週財報前的關鍵訊號。",
+            "sources": [
+              {
+                "name": "The Motley Fool",
+                "url": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-stocks-rebound-as-chipmakers-rally-on-us-china-trade-hopes/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "美股晶片股領漲：費半大漲 5.99%，S&P 500 收 6,974.08",
+            "text": "美東 12/16 收盤，道瓊漲 0.43% 至 47,916.42、那斯達克漲 1.48% 至 23,448.50、S&P 500 漲 1.17% 至 6,974.08，費城半導體指數漲 5.99%；AMD 漲逾 9%。前一日道瓊與那斯達克一度抹去全年漲幅，這次反彈能否延續，仍待通膨與升息預期驗證。",
+            "sources": [
+              {
+                "name": "TradingKey",
+                "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262351752-nasdaq-rebounds-chip-stocks-rally-amd-micron-nvidia-tradingkey"
+              }
+            ]
+          },
+          {
+            "title": "台股結算日 V 轉：盤中重挫 1,254 點後收漲 764 點",
+            "text": "12/16 台指期月結算，台股早盤一度跌 1,254 點至 34,847 點，終場大漲 764 點收 36,867 點，成交量約 8,915 億元。長下影線止跌訊號出現，但震盪仍劇烈。",
+            "sources": [
+              {
+                "name": "TVBS",
+                "url": "https://news.tvbs.com.tw/life/4066409"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：「買下全台股」ETF 最快明年 Q1 掛牌",
+            "text": "（社群熱議，非事實陳述）PTT 股票板討論臺灣指數公司公布「臺灣全市場核心指數」規則，追蹤 ETF 最快明年第一季上市；文中提醒留意總費用率與追蹤誤差。推文有人期待「台版 VTI」，也有人質疑最後仍以台積電為主。",
+            "sources": [
+              {
+                "name": "PTT 股票板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1797476069.A.0AD.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1ylml162KHx9vcpqi8IdUV6_LqC1Y2ntb/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-17T03:44:01.196Z"
+  },
+  {
     "ymd": "20261216",
     "date": "2026.12.16",
     "dateLabel": "2026/12/16（三）",
