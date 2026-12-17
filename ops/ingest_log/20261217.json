@@ -36,9 +36,9 @@
         "error": null
       },
       "th": {
-        "state": "failed",
-        "url": null,
-        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDZmNIlRCG",
+        "error": null
       }
     },
     {
@@ -64,7 +64,7 @@
     {
       "id": "cs_noon_20261217",
       "topic": "noon",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116458561524851",
@@ -76,55 +76,55 @@
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDZD-7lXsZ",
         "error": null
       }
     },
     {
       "id": "cs_heatmap_20261217",
       "topic": "heatmap",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116508769524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhDZbjUFWWD/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDZd0PlakQ",
         "error": null
       }
     },
     {
       "id": "cs_industryflow_20261217",
       "topic": "industryflow",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116509171524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhDZhLVmsd9/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDZj5eFW7_",
         "error": null
       }
     },
     {
       "id": "cs_pn-ailanren-20261217_20261217",
       "topic": "pn-ailanren-20261217",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116458669524851",
@@ -136,28 +136,28 @@
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDZEjblW_5",
         "error": null
       }
     },
     {
       "id": "cs_yt-WsdgTvE8N4A_20261217",
       "topic": "yt-WsdgTvE8N4A",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116509711524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhDZnjxD9sB/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDZoqnlcRt",
         "error": null
       }
     }
@@ -276,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T14:30:13.104Z"
+  "generatedAt": "2026-12-17T15:02:27.862Z"
 }

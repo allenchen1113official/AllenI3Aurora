@@ -4,7 +4,7 @@
     {
       "id": "cs_txf-flash_20261216",
       "topic": "txf-flash",
-      "queueState": "done",
+      "queueState": "pending",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116452837524851",
@@ -16,9 +16,9 @@
         "error": null
       },
       "th": {
-        "state": "failed",
+        "state": "processing",
         "url": null,
-        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
+        "error": null
       }
     },
     {
@@ -56,9 +56,9 @@
         "error": null
       },
       "th": {
-        "state": "failed",
-        "url": null,
-        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDZ5UdFU3H",
+        "error": null
       }
     },
     {
@@ -76,15 +76,15 @@
         "error": null
       },
       "th": {
-        "state": "failed",
-        "url": null,
-        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDadp3FRJD",
+        "error": null
       }
     },
     {
       "id": "cs_heatmap_20261216",
       "topic": "heatmap",
-      "queueState": "done",
+      "queueState": "pending",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116450719524851",
@@ -96,15 +96,15 @@
         "error": null
       },
       "th": {
-        "state": "failed",
+        "state": "processing",
         "url": null,
-        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
+        "error": null
       }
     },
     {
       "id": "cs_stockradar_20261216",
       "topic": "stockradar",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116457727524851",
@@ -116,8 +116,8 @@
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDZllWFdsF",
         "error": null
       }
     },
@@ -136,9 +136,9 @@
         "error": null
       },
       "th": {
-        "state": "failed",
-        "url": null,
-        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDZ7RcldlB",
+        "error": null
       }
     },
     {
@@ -156,9 +156,9 @@
         "error": null
       },
       "th": {
-        "state": "failed",
-        "url": null,
-        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDaD1mlZF1",
+        "error": null
       }
     },
     {
@@ -276,9 +276,9 @@
         "error": null
       },
       "th": {
-        "state": "failed",
-        "url": null,
-        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDaHPxlYDC",
+        "error": null
       }
     }
   ],
@@ -480,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T14:30:13.104Z"
+  "generatedAt": "2026-12-17T15:02:27.862Z"
 }
