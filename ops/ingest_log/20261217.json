@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_heatmap_20261217",
+      "topic": "heatmap",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261217_20261217",
       "topic": "pn-ailanren-20261217",
       "queueState": "done",
@@ -131,6 +151,20 @@
       "auto": false,
       "producedAt": "2026-12-17T08:08:34+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/17（週四）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_heatmap_20261217",
+      "topic": "heatmap",
+      "date": "20261217",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-17T19:56:42+08:00",
+      "title": "今日關注動態｜台股熱力圖．上市／上櫃 2026/12/17（週四）",
       "channels": [
         "fb",
         "ig",
@@ -208,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T10:57:03.846Z"
+  "generatedAt": "2026-12-17T12:00:04.521Z"
 }
