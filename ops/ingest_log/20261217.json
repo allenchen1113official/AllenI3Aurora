@@ -60,6 +60,26 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_pn-ailanren-20261217_20261217",
+      "topic": "pn-ailanren-20261217",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -92,6 +112,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261217_20261217",
+      "topic": "pn-ailanren-20261217",
+      "date": "20261217",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-17T16:43:18+08:00",
+      "title": "AI 安全專家當面問 Claude：3 個理由，看超級智慧為何難控制",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261217",
       "topic": "tsm-prebrief",
       "date": "20261217",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T08:10:01.627Z"
+  "generatedAt": "2026-12-17T08:44:58.293Z"
 }

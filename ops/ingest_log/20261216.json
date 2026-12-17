@@ -4,15 +4,15 @@
     {
       "id": "cs_txf-flash_20261216",
       "topic": "txf-flash",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116452837524851",
         "error": null
       },
       "ig": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhCti1ljXRp/",
         "error": null
       },
       "th": {
@@ -264,15 +264,15 @@
     {
       "id": "cs_yt-OvlxQGTuwow_20261216",
       "topic": "yt-OvlxQGTuwow",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116453059524851",
         "error": null
       },
       "ig": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhCtkNIjajg/",
         "error": null
       },
       "th": {
@@ -480,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T08:10:01.627Z"
+  "generatedAt": "2026-12-17T08:44:58.293Z"
 }
