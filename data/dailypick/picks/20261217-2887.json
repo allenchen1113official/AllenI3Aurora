@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-17",
+  "dateLabel": "2026.12.17",
+  "basis": "12/17（週四）",
+  "code": "2887",
+  "name": "台新新光金",
+  "market": "TWSE",
+  "industry": "金融保險業",
+  "score": 53,
+  "light": "橘燈",
+  "rating": "偏弱",
+  "tone": "orange",
+  "quality": 47.4,
+  "timing": 56.1,
+  "risk": 61.2,
+  "coverage": 0.941,
+  "action": "暫避",
+  "id": "20261217-2887",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261217-2887",
+  "headline": "台新新光金2887健檢53.0分：5 個面向低於 50 分｜風險先看哪裡？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 29.9,
+  "chgPct": "+1.87%",
+  "strongest": {
+    "name": "估值面",
+    "score": 78.5
+  },
+  "weakest": {
+    "name": "技術面",
+    "score": 34.2
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 42.8
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 54.7
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 34.2
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 51.9
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 59
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 78.5
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 49.4
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 64.1
+    },
+    {
+      "code": "D09",
+      "name": "公司治理面",
+      "score": 68.3
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 37.5
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 47.9
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 52.9
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 42.8,
+      "points": [
+        "11月營收 105.45 億元，年增 -54.91%、月增 -30.09%",
+        "單季 EPS 0.78 元（去年同季 2.21 元）、累計 2.47 元",
+        "年化 ROE 13.88%、ROA 0.95%（金融業不計毛利率）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 54.7,
+      "points": [
+        "近 5 日外資 -115,636 張、投信 +107,170 張、自營商 +19,094 張",
+        "千張大戶 71.91% → 71.88%；融資 34,266 → 35,165 張（20 日 +2.6%）"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 34.2,
+      "points": [
+        "月線 32.74、季線 38.4；均線糾結；RSI 30.65",
+        "個股 -16.2%／大盤 -0.4%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 78.5,
+      "points": [
+        "本益比 10.07 倍、淨值比 1.1 倍、殖利率 3.68%",
+        "合理價 32.1＝本益比法 21.9（近四季 EPS 1.3 × 一年本益比中位數 16.9）×30% ＋ 淨值比法 36.4（每股淨值 × 一年淨值比中位數 1.34）×70%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 49.4 分：加權指數 38,267；MA20 38,850、MA60 43,427；20 日 -0.4%",
+        "風險面 64.1 分（越高越安全）：近一年最大回撤 -34.12%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 32.05,
+    "entryLow": 28.4,
+    "entryHigh": 29.9,
+    "stop": 27.05,
+    "tp1": 35.6,
+    "target": 28.85
+  },
+  "indicators": "共 117 項指標：官方資料重算 69 項、AI 依公開資訊評估 40 項（圖卡標 ◇）、資料未取得 8 項（不當 0 分）。資料完整度 94%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/2887_FB_1200x630_20261217.png"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/2887_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261217.png"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/2887_IG_2_D01-D04_1080x1350_20261217.png"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/2887_IG_3_D05-D08_1080x1350_20261217.png"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/2887_IG_4_D09-D12_1080x1350_20261217.png"
+    }
+  ],
+  "summary": "台新新光金（2887）12 面向健檢：綜合 53.0 分、橘燈・偏弱，模型判讀「暫避」；品質 47.4／時機 56.1／安全 61.2；最強 估值面 78.5 分、最弱 技術面 34.2 分；資料基準 12/17（週四）收盤，非投資建議。",
+  "hashtags": "#台新新光金 #2887 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+}

@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-11",
-  "dateLabel": "2026.12.11",
-  "basis": "12/11（週五）",
+  "date": "2026-12-12",
+  "dateLabel": "2026.12.12",
+  "basis": "12/12（週六）",
   "code": "3017",
   "name": "奇鋐",
   "market": "TWSE",
@@ -13,7 +13,7 @@
   "quality": 76.8,
   "timing": 43.4,
   "risk": 37.2,
-  "coverage": 0.93,
+  "coverage": 0.934,
   "action": "觀察",
   "id": "20261212-3017",
   "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261212-3017",
@@ -164,6 +164,6 @@
       "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261212/3017_IG_4_D09-D12_1080x1350_20261212.png"
     }
   ],
-  "summary": "奇鋐（3017）12 面向健檢：綜合 57.2 分、黃燈・中性，模型判讀「觀察」；品質 76.8／時機 43.4／安全 37.2；最強 產業面 78.5 分、最弱 技術面 23.9 分；資料基準 12/11（週五）收盤，非投資建議。",
+  "summary": "奇鋐（3017）12 面向健檢：綜合 57.2 分、黃燈・中性，模型判讀「觀察」；品質 76.8／時機 43.4／安全 37.2；最強 產業面 78.5 分、最弱 技術面 23.9 分；資料基準 12/12（週六）收盤，非投資建議。",
   "hashtags": "#奇鋐 #3017 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
 }

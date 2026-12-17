@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-10",
-  "dateLabel": "2026.12.10",
-  "basis": "12/10（週四）",
+  "date": "2026-12-11",
+  "dateLabel": "2026.12.11",
+  "basis": "12/11（週五）",
   "code": "2303",
   "name": "聯電",
   "market": "TWSE",
@@ -13,7 +13,7 @@
   "quality": 71.1,
   "timing": 53.8,
   "risk": 48.5,
-  "coverage": 0.92,
+  "coverage": 0.924,
   "action": "觀察",
   "id": "20261211-2303",
   "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261211-2303",
@@ -169,6 +169,6 @@
       "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261211/2303_IG_4_D09-D12_1080x1350_20261211.png"
     }
   ],
-  "summary": "聯電（2303）12 面向健檢：綜合 62.3 分、黃燈・中性，模型判讀「觀察」；最強 交易策略與投資適配面 87.4 分、最弱 資金與市場面 31.8 分；資料基準 12/10（週四）收盤，非投資建議。",
+  "summary": "聯電（2303）12 面向健檢：綜合 62.3 分、黃燈・中性，模型判讀「觀察」；最強 交易策略與投資適配面 87.4 分、最弱 資金與市場面 31.8 分；資料基準 12/11（週五）收盤，非投資建議。",
   "hashtags": "#聯電 #2303 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
 }
