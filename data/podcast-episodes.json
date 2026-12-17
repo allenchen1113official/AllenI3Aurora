@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-17T08:11:30.554Z",
+ "updatedAt": "2026-12-17T13:17:22.789Z",
  "items": [
   {
    "show": "財經一路發",
-   "title": "現階段不該怕利空 2026.12.16",
-   "date": "2026.12.16",
-   "duration": "42m",
+   "title": "輝達改變銷售模式！台灣供應鏈後續影響？ 2026.12.17",
+   "date": "2026.12.17",
+   "duration": "21m",
    "tone": "insight",
-   "url": "https://open.firstory.fm/story/cmxq1hkdy006801rj872k21ka",
-   "summary": "來賓：財經V怪客 Vincent\n主題：現階段不該怕利空",
+   "url": "https://open.firstory.fm/story/cmxrhdn0702ys01tmc9chc9aa",
+   "summary": "來賓：智璞產業趨勢研究所所長 楊勝帆\n主題：輝達改變銷售模式！台灣供應鏈後續影響？",
    "status": "published",
    "source": "rss"
   },
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP517 – Claude 自己都沒把握控制超級智慧：AI 安全專家 Yampolskiy 當面質問 Claude 重點整理",
+   "title": "EP518 – AI 駭客時代來了：普通駭客也能打國家級攻擊｜比爾蓋茲《經濟學人》專訪重點",
    "date": "2026.12.17",
-   "duration": "11m",
+   "duration": "9m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/773027ba-d551-4482-8102-5176f271a6c0",
-   "summary": "AI 安全研究者 Roman Yampolskiy 坐下來，跟 Anthropic 的 Claude 一對一辯論超級智慧。他問 Claude：人類能不能無限期控制超級智慧？Claude 回答，它沒有把握。\n這一集整理這場對談的重點：\n・為什麼他覺得控制不住：他審過幾百個反對 AI 風險的論點，說裡面只有希望和認知偏誤，沒有能用的安全機制\n・拔插頭為什麼沒用：比人聰明的系統會備份自己、分散成一整群 agent；斷網、做一個不能上網的 AI，它也能透過使用它的人賄賂、勒索、騙人",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/de00fb95-fc53-4374-a516-130d62b81df1",
+   "summary": "「我們會看到史上從沒出現過的大量網路攻擊，因為技術沒那麼高的人，透過新的 AI agent 工具，也能發動最頂級的攻擊。」說這句話的是微軟共同創辦人、蓋茲基金會主席比爾蓋茲。這一集整理他 2026 年 12 月接受《經濟學人》總編輯 Zanny Minton Beddoes 專訪的重點，再回到台灣：這波 AI 駭客攻擊，跟台灣的公司和個人有什麼關係。\n這一集講了這些事：",
    "status": "published",
    "source": "rss"
   },
@@ -91,12 +91,12 @@
   },
   {
    "show": "鈔錢部署",
-   "title": "聯發科上看7000真假？ AI完美風暴是過度恐慌？陳慧明欽點台積電、聯發科安心長抱  盧燕俐 ft.陳慧明",
-   "date": "2026.12.14",
-   "duration": "22m",
+   "title": "AI續旺女王卻示警？2027台股看5萬4千 3檔好股+1檔ETF安心存 宏全、研華、台積電  盧燕俐 ft.廖婉婷 黃世聰",
+   "date": "2026.12.17",
+   "duration": "34m",
    "tone": "insight",
-   "url": "https://player.soundon.fm/p/3066dd74-f792-49dd-a506-4c6997f2dc8c/episodes/a50ff1e5-c4ee-458d-85cd-9221598c6c7e",
-   "summary": "投資界喊AI完美風暴來襲，這是真利空、還是市場過度恐慌？陳慧明解析4大風險，並分享聯發科上看7000的可能性，還有台積電、聯發科的核心觀察指標，以及為何值得長抱。\n來賓：香港聚芯資本管理合夥人 #陳慧明\n🎬2026/12/14錄影 📺2026/12/14首播",
+   "url": "https://player.soundon.fm/p/3066dd74-f792-49dd-a506-4c6997f2dc8c/episodes/93eb9b96-4ed2-4ef7-b2c7-9013aa269cbc",
+   "summary": "台股反彈，但AI行情還有藏疑慮？廖婉婷解析2027台股挑戰5萬4千的可能性，分享4大族群、3檔安心存的好股，最後黃世聰老師則教你如何精準布局AI升級財。\n來賓：財經專家 #黃世聰\n🎬2026/12/14錄影 📺2026/12/17首播",
    "status": "published",
    "source": "rss"
   }
