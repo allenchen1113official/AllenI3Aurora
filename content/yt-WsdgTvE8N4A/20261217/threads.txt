@@ -1,0 +1,12 @@
+DeepSeek 新模型 3 大重點：電腦操作、平行工具呼叫、AI 自我改進
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/17
+📺 影片來源：Two Minute Papers〈DeepSeek 的新 AI：真正瘋狂的地方在這裡〉
+
+① DeepSeek 4.1 Flash 1214 首度專門訓練電腦操作與長任務的穩定度，可操作 Photoshop、在 Blender 建場景。
+② 平行工具呼叫讓多個搜尋、讀檔同時進行，等待時間只剩最慢的一項，所以比十月版更快。
+③ 影片認為最大亮點是遞迴自我改進（RSI）：AI 協助訓練下一代模型，並撰寫非 Nvidia 晶片的高速運算程式。
+
+💡 一句話總結：DeepSeek 新版兼具電腦操作、平行呼叫與自我改進的跡象，但相關基準未公開，安全監督更不可少。
+
+原片：https://www.youtube.com/watch?v=WsdgTvE8N4A
+#YouTube重點筆記

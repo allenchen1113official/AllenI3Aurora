@@ -1,0 +1,25 @@
+DeepSeek 新模型 3 大重點：電腦操作、平行工具呼叫、AI 自我改進
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/17（週四）
+
+📺 影片來源：Two Minute Papers〈DeepSeek 的新 AI：真正瘋狂的地方在這裡〉（YouTube・2026-12-16・7 分 33 秒｜原標題：DeepSeek’s New AI: This Is Where It Gets Insane）
+
+📌 重點摘要
+• DeepSeek 4.1 Flash 1214 首度專門訓練電腦操作與長任務的穩定度，可操作 Photoshop、在 Blender 建場景。
+• 平行工具呼叫讓多個搜尋、讀檔同時進行，等待時間只剩最慢的一項，所以比十月版更快。
+• 影片認為最大亮點是遞迴自我改進（RSI）：AI 協助訓練下一代模型，並撰寫非 Nvidia 晶片的高速運算程式。
+• 相關的兩項基準是 DeepSeek 內部私有測試，細節與成果仍待外界驗證。
+• 作者呼吁 RSI 需要更強的護欄與更細的檢查，開放權重模型也讓這類能力不被少數人壟斷。
+
+📝 康乃爾筆記
+🔹 新模型的能力：首個專門訓練電腦操作與長任務一致性的版本，能用 Photoshop、在 Blender 建場景，速度也比十月版快。
+🔹 平行工具呼叫：以前搜尋要一個接一個等，現在可同時發出多個獨立搜尋或讀檔，總等待時間約等於最慢的那一個。
+🔹 什麼是 RSI：遞迴自我改進：AI 改進自己、產生更好的版本，再用更強的能力重複。難題是如何定義「更好」，以及保證過程安全。
+🔹 兩項內部基準：InfraBench 測 AI 診斷大規模訓練的瓶頸與當機；Ascent Kernel Bench 測能否為非 Nvidia 晶片寫出快速核心程式。
+🔹 開放權重的意義：能力不集中在少數手中；HuggingFace 遇到攻擊時就是用開放權重模型防禦。但 RSI 仍需強力護欄與更多檢查。
+
+💡 一句話總結：DeepSeek 新版兼具電腦操作、平行呼叫與自我改進的跡象，但相關基準未公開，安全監督更不可少。
+
+🎬 原片搜尋：Two Minute Papers〈DeepSeek’s New AI: This Is Where It Gets Insane〉（連結見 FB／Threads）
+以上為個人觀看後整理的重點筆記，非原片逐字轉載；完整內容請看原片並支持創作者。
+
+#AI #DeepSeek #開放權重模型 #遞迴自我改進 #AIAgent #艾倫極光報報 #YouTube重點筆記

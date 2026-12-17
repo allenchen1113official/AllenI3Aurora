@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-WsdgTvE8N4A",
+  "date": "2026-12-17",
+  "title": "DeepSeek 新模型 3 大重點：電腦操作、平行工具呼叫、AI 自我改進",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=WsdgTvE8N4A#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_WsdgTvE8N4A_20261217_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_WsdgTvE8N4A_20261217_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_WsdgTvE8N4A_20261217_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-17T18:55:34+08:00"
+}
