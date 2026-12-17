@@ -4,7 +4,7 @@
     {
       "id": "cs_txf-flash_20261216",
       "topic": "txf-flash",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116452837524851",
@@ -16,9 +16,9 @@
         "error": null
       },
       "th": {
-        "state": "approved",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
     },
     {
@@ -104,21 +104,21 @@
     {
       "id": "cs_stockradar_20261216",
       "topic": "stockradar",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116457727524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhCziYzH5cR/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
     },
     {
@@ -264,7 +264,7 @@
     {
       "id": "cs_yt-OvlxQGTuwow_20261216",
       "topic": "yt-OvlxQGTuwow",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116453059524851",
@@ -276,9 +276,9 @@
         "error": null
       },
       "th": {
-        "state": "approved",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
     }
   ],
@@ -480,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T08:59:11.470Z"
+  "generatedAt": "2026-12-17T09:36:03.640Z"
 }

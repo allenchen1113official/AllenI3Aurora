@@ -4,101 +4,101 @@
     {
       "id": "cs_txf-flash_20261217",
       "topic": "txf-flash",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116458891524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhC0N2ZDQjz/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
     },
     {
       "id": "cs_tsm-prebrief_20261217",
       "topic": "tsm-prebrief",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116458285524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhCz2IwjX1J/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
     },
     {
       "id": "cs_daily_20261217",
       "topic": "daily",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116458135524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhCz0RfDdtu/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
     },
     {
       "id": "cs_noon_20261217",
       "topic": "noon",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116458561524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhC0H83juNl/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
     },
     {
       "id": "cs_pn-ailanren-20261217_20261217",
       "topic": "pn-ailanren-20261217",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116458669524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhC0J8XlF5g/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
     }
   ],
@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T08:59:11.470Z"
+  "generatedAt": "2026-12-17T09:36:03.640Z"
 }
