@@ -86,9 +86,11 @@ async function main() {
 
   /* 4：貼文佔位換成網址。只在有「託管後 30 分鐘內」的上傳時才掃貼文（避免每 2 分鐘讀整個草稿佇列）；
      超過 30 分鐘標 applied，之後不再觸發掃描（編輯器收到託管網址後存檔就直接用網址，不會再留佔位）。 */
-  const hostedNew = await ups.where("state", "==", "hosted").where("applied", "==", false).limit(50).get();
-  const failedNew = await ups.where("state", "==", "failed").where("applied", "==", false).limit(50).get();
-  if (hostedNew.empty && failedNew.empty) return;
+  // 一個查詢取代原本 hosted／failed 兩個（每 2 分鐘一輪，空結果也各算 1 讀；2026-12-17 省 Firestore 讀取）
+  const unapplied = (await ups.where("applied", "==", false).limit(100).get()).docs;
+  const hostedNew = { docs: unapplied.filter((d) => d.data().state === "hosted") };
+  const failedNew = { docs: unapplied.filter((d) => d.data().state === "failed") };
+  if (!hostedNew.docs.length && !failedNew.docs.length) return;
   const recent = { docs: [...hostedNew.docs, ...failedNew.docs] };
   const cache = {}, failed = {};
   for (const d of hostedNew.docs) if (d.data().url) cache[d.id] = d.data().url;

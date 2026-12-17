@@ -131,6 +131,7 @@ jobs:
           SOCIAL_AUTO_TOPICS: ${{ vars.SOCIAL_AUTO_TOPICS }}
           INGEST_RESULT: ${{ runner.temp }}/ingest-result.json
           PODCAST_FEED_FLAG: ${{ runner.temp }}/podcast-feed-dirty
+          PROGRESS_CACHE: ${{ runner.temp }}/ytnotes-progress.json   # 轉錄進度上一輪版本（省 Firestore 讀取）
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
@@ -166,6 +167,7 @@ jobs:
           LOOP_SECONDS: "19800"       # 常駐 5.5 小時
           PUBLISH_EVERY: "120"        # 發文每 2 分鐘
           INGEST_EVERY: "360"         # Drive 橋接＋匯入每 6 分鐘
+          INGEST_FULL_EVERY: "1800"   # content 分支沒新提交時，素材匯入最多 30 分鐘跑一次（省 Firestore 讀取）
           MONITOR_EVERY: "900"        # 喚醒排程監控代理每 15 分鐘
         run: |
           if [[ "$HAS_CONTENT" == "1" ]]; then
@@ -188,7 +190,14 @@ jobs:
             [[ -n "$weekly_seen" ]] || weekly_seen=$(weekly_tree)
             rm -f "$INGEST_RESULT"
             node scripts/social/drive-bridge.mjs .content || echo "::warning::Drive 橋接失敗（$(tpe)），下一輪再試"
-            node scripts/social/ingest-content.mjs .content || echo "::warning::素材匯入失敗（$(tpe)），下一輪再試"
+            # 省 Firestore 讀取（2026-12-17，免費額度每日 5 萬）：素材匯入每輪要讀約 40 份貼文，每 6 分鐘一輪一天就上萬讀。
+            # content 分支沒有新提交（Drive 橋接／Mac mini／上一輪都沒推新素材）時略過，最多 30 分鐘仍跑一次刷新匯入紀錄。
+            local head; head=$(git -C .content rev-parse -q HEAD 2>/dev/null || echo none)
+            if [[ "$head" != "$ingest_head" ]] || (( $(date +%s) - ingest_full_at >= INGEST_FULL_EVERY )); then
+              if node scripts/social/ingest-content.mjs .content; then
+                ingest_head=$(git -C .content rev-parse -q HEAD 2>/dev/null || echo none); ingest_full_at=$(date +%s)
+              else echo "::warning::素材匯入失敗（$(tpe)），下一輪再試"; fi
+            else echo "素材匯入：content 分支無新提交（${head:0:7}），略過"; fi
             notify_once
             weekly_sync
           }
@@ -196,6 +205,7 @@ jobs:
           # 艾倫極光週報：content/weekly 有新一期（或重產／補發）→ 立即觸發 focus-update.yml 重建 data/weekly.json，
           # 首頁側欄「本週報報」卡、weekly.html 與歷期彙整隨即換到新一期（否則要等每 3 小時的排程）。
           weekly_seen=""
+          ingest_head=""; ingest_full_at=0
           # 艾倫極光午報比照辦理：content/noon 有新一期 → 觸發 focus-update.yml 讀 Drive 午報寫 data/noon.json（noon.html、今日關注動態）。
           content_tree() { git -C .content rev-parse -q --verify "HEAD:content/$1" 2>/dev/null || echo none; }
           # 每日來一股比照辦理：content/dailypick 有新送審包 → 觸發 focus-update.yml 補上圖卡與 12 面向（分析紀錄沒推上來時也由它自動補登）。

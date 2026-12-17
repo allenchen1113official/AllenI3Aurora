@@ -2079,6 +2079,21 @@ const SOC_META_DOC = "aurora_social_meta/runner";
 const SOC_SETTINGS_DOC = "aurora_social_meta/publish_settings"; // 各平台自動發布開關（排程器每輪讀取）
 const SOC_NATIVE_MIN_MIN = 20; // 與 core.mjs FB_NATIVE_MIN_LEAD_MS 一致
 
+/* 省 Firestore 讀取（2026-12-17，Spark 免費額度每日 5 萬讀）：aurora_social_posts 每天約多 13 筆，
+   審核列表／中控台每次開啟、每次核准後都整包重讀，讀取量隨時間無上限成長。
+   預設只讀「最近 days 天有異動」＋所有排程中（queueState＝pending）兩個單欄位查詢（免複合索引）並依 id 合併；
+   需要更早的資料時按「載入全部」（all=true）才整包讀。 */
+async function socLoadPosts({ days, all = false }) {
+  const col = db.collection(SOC_COLL);
+  if (all) return (await col.get()).docs;
+  const since = new Date(Date.now() - days * 86400000).toISOString();
+  const [recent, queued] = await Promise.all([col.where("updatedAt", ">=", since).get(), col.where("queueState", "==", "pending").get()]);
+  const byId = new Map();
+  for (const d of [...recent.docs, ...queued.docs]) byId.set(d.id, d);
+  return [...byId.values()];
+}
+const SOC_REVIEW_DAYS = 14;
+
 /* 核准後請排程監控代理立即觸發 social-publish.yml（寫 aurora_ops_requests 佇列，欄位須符合 firestore.rules 的
    opsReqFields／validOpsRequest），常駐輪詢期間 2 分鐘內即會處理。失敗不影響核准，只是等下一輪排程。 */
 async function socRequestPublishRun(who) {
@@ -2515,17 +2530,18 @@ function SocialPanel() {
   const who = (auth && auth.currentUser && auth.currentUser.email) || "";
   const isOwnerUser = who === OWNER_EMAIL;
 
+  const [loadAll, setLoadAll] = useState(false); // false：只讀近 SOC_REVIEW_DAYS 天有異動＋排程中（省 Firestore 讀取）
   const load = useCallback(async () => {
     setErr("");
     try {
-      const snap = await db.collection(SOC_COLL).get();
-      const rows = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+      const docs = await socLoadPosts({ days: SOC_REVIEW_DAYS, all: loadAll });
+      const rows = docs.map((d) => Object.assign({ id: d.id }, d.data()));
       rows.sort((a, b) => String(b.scheduledAt || b.createdAt || "").localeCompare(String(a.scheduledAt || a.createdAt || "")));
       setList(rows);
     } catch (ex) { setErr("讀取失敗：" + errText(ex)); setList([]); }
     try { const m = await db.doc(SOC_META_DOC).get(); setMeta(m.exists ? m.data() : {}); } catch (ex) { setMeta({}); }
     try { const s = await db.doc(SOC_SETTINGS_DOC).get(); setPubSet(s.exists ? s.data() : {}); } catch (ex) { setPubSet({}); }
-  }, []);
+  }, [loadAll]);
   useEffect(() => { load(); }, [load]);
 
   const flash = (m) => { setToast(m); setTimeout(() => setToast(""), 3600); };
@@ -2785,6 +2801,7 @@ function SocialPanel() {
           </div>
           <div style={{ display: "flex", gap: 8 }}>
             <button className="ad-btn ghost" onClick={load}>重新整理</button>
+            <button className="ad-btn ghost" onClick={() => setLoadAll((v) => !v)} title="預設只列最近 14 天有異動與排程中的貼文，以節省 Firestore 讀取">{loadAll ? `只看近 ${SOC_REVIEW_DAYS} 天` : "載入全部"}</button>
             <button className="ad-btn primary" disabled={!isOwnerUser} onClick={() => { setSel(socBlank()); setWhen(""); setErr(""); }}>＋ 新增貼文</button>
           </div>
         </div>

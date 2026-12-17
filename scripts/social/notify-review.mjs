@@ -3,7 +3,7 @@
 
    用法：node scripts/social/notify-review.mjs
 
-   讀 Firestore aurora_social_posts 最近 48 小時有異動、狀態為「待審核」的貼文，
+   讀 Firestore aurora_social_posts 上次掃描後（最多 48 小時）有異動、狀態為「待審核」的貼文（增量掃描省讀取），
    對還沒通知過的寄出一則彙整通知（所有來源一體適用，見 notify-core.mjs）：
      - Email：沿用電子報的 SMTP Secrets（SMTP_HOST／SMTP_PORT／SMTP_USER／SMTP_PASS／MAIL_FROM），
               收件人 PILOTONE_NOTIFY_EMAIL（預設 allenchen1113.official@gmail.com）
@@ -12,7 +12,7 @@
    未設定的管道自動略過；失敗只發警告，不影響發文。SOCIAL_DRY_RUN=1 時只印出內容、不寄不記。
    （Claude 推播由 Mac mini 上的發文排程在送審後發出，不在這裡。）
    ===================================================================== */
-import { pendingNotices, markSent, seedLedger, buildReviewMessage, lineText, NOTIFY_WINDOW_MS } from "./notify-core.mjs";
+import { pendingNotices, markSent, seedLedger, buildReviewMessage, lineText, scanSince, shouldAdvanceScan } from "./notify-core.mjs";
 import { createSmtpMailer } from "../mail/adapters.mjs";
 
 const env = (n) => (process.env[n] || "").trim();
@@ -46,11 +46,17 @@ async function main() {
   const db = getFirestore();
 
   const now = Date.now();
-  const since = new Date(now - NOTIFY_WINDOW_MS).toISOString();
-  const snap = await db.collection(COLL).where("updatedAt", ">=", since).get(); // 單一欄位查詢，不需複合索引
-  const posts = snap.docs.map((d) => ({ id: d.id, data: d.data() }));
   const ledRef = db.doc(LEDGER);
   const ledSnap = await ledRef.get();
+  const led = ledSnap.exists ? ledSnap.data() : null;
+  // 增量掃描：只讀上次掃描點（往前 15 分鐘）之後有異動的貼文，最多 48 小時（見 notify-core.mjs scanSince）
+  const since = scanSince(led, now);
+  const snap = await db.collection(COLL).where("updatedAt", ">=", since).get(); // 單一欄位查詢，不需複合索引
+  const posts = snap.docs.map((d) => ({ id: d.id, data: d.data() }));
+  const advance = async (failed) => {
+    if (dryRun || !shouldAdvanceScan(led, now, { failed })) return;
+    await ledRef.set({ scanAt: new Date(now).toISOString() }, { merge: true });
+  };
   if (!ledSnap.exists) {
     if (dryRun) { console.log("審核通知 DRY-RUN：帳本尚未建立，正式執行時會先把現有待審貼文記為已通知。"); return; }
     const sent = seedLedger(posts, channels, now);
@@ -60,7 +66,7 @@ async function main() {
   }
   let sent = ledSnap.data().sent || {};
   const todo = pendingNotices(posts, sent, { channels, now });
-  if (!channels.some((c) => todo[c].length)) { console.log("審核通知：沒有新的待審貼文。"); return; }
+  if (!channels.some((c) => todo[c].length)) { await advance(false); console.log(`審核通知：沒有新的待審貼文（掃描 ${posts.length} 筆異動）。`); return; }
 
   const done = [];
   for (const c of channels) {
@@ -72,10 +78,11 @@ async function main() {
       await senders[c](msg);
       sent = markSent(sent, items, c, now);
       // 寄出後立刻記帳：萬一後續步驟失敗也不會重寄
-      await ledRef.set({ sent, updatedAt: new Date().toISOString() });
+      await ledRef.update({ sent, updatedAt: new Date().toISOString() });   // update：整個 sent 換新（清掉過期紀錄），保留 scanAt
       done.push(`${c === "email" ? "Email" : "LINE"} ${items.length} 則`);
     } catch (e) { console.log(`::warning::審核通知 ${c === "email" ? "Email" : "LINE"} 寄送失敗（下一輪重試）：${e.message}`); }
   }
+  await advance(done.length < channels.filter((c) => todo[c].length).length);   // 有管道失敗就不推進，下一輪仍掃得到
   if (!dryRun) console.log(`審核通知：已送出 ${done.length ? done.join("、") : "（無，全部失敗）"}`);
 }
 

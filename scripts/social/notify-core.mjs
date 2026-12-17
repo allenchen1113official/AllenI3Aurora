@@ -22,6 +22,24 @@ export function reviewItems(results) {
 export const NOTIFY_WINDOW_MS = 48 * 3600 * 1000;  // 只看最近 48 小時內有異動的貼文（控制 Firestore 讀取量）
 export const SETTLE_MS = 3 * 60 * 1000;            // 後台人工建立的貼文：最後一次儲存滿 3 分鐘才通知（避免還在編修）
 export const LEDGER_KEEP_MS = 14 * 24 * 3600 * 1000;
+/* 增量掃描（2026-12-17，Firestore 免費額度每日 5 萬讀取）：每 6 分鐘一輪若都讀 48 小時內異動的貼文（約 30～40 筆），
+   一天就近 9 千讀。改成只讀「上次掃描時點往前 15 分鐘」之後有異動的貼文；帳本 scanAt 至多每 30 分鐘推進一次（省寫入），
+   有管道寄送失敗時不推進，下一輪仍掃得到、照舊重試。overlap 須大於 SETTLE_MS＋輪詢間隔。 */
+export const NOTIFY_OVERLAP_MS = 15 * 60 * 1000;
+export const SCAN_ADVANCE_MS = 30 * 60 * 1000;
+const msOrNaN = (iso) => { const t = Date.parse(iso || ""); return Number.isFinite(t) ? t : NaN; };
+export function scanSince(ledger, now = Date.now()) {
+  const floor = now - NOTIFY_WINDOW_MS;
+  const at = msOrNaN(ledger && ledger.scanAt);
+  if (!Number.isFinite(at) || at > now) return new Date(floor).toISOString();
+  return new Date(Math.max(floor, at - NOTIFY_OVERLAP_MS)).toISOString();
+}
+/** 本輪結束後要不要把 scanAt 推進到 now：沒有失敗、且距上次推進滿 SCAN_ADVANCE_MS（或從未推進）。 */
+export function shouldAdvanceScan(ledger, now = Date.now(), { failed = false } = {}) {
+  if (failed) return false;
+  const at = msOrNaN(ledger && ledger.scanAt);
+  return !Number.isFinite(at) || at > now || now - at >= SCAN_ADVANCE_MS;
+}
 const SOURCE_LABEL = { hub: "中控台建立內容", copy: "中控台建立內容", issue: "電子報送審", vlog: "Vlog 影片系列", manual: "手動新增貼文", composer: "新增社群貼文" };
 
 const taipeiYmd = (iso) => {

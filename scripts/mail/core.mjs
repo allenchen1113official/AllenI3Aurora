@@ -253,13 +253,13 @@ export async function runWeeklyAuto({
 /* ---------------------------------------------------------------------
    交易性信件：確認信／歡迎信佇列
    --------------------------------------------------------------------- */
-export async function runTransactional({ store, mailer, now = () => new Date().toISOString(), nowMs = Date.now, dryRun = false, log = () => {} }) {
+export async function runTransactional({ store, mailer, now = () => new Date().toISOString(), nowMs = Date.now, dryRun = false, recover = true, log = () => {} }) {
   let sent = 0, skipped = 0, failed = 0, requeued = 0;
   let transportError = null;
 
   /* 0. 復原：先前因「寄信主機連不上」被標成 failed 的紀錄（不是收件人的問題）重新排入佇列。
         2026-12-02 之前這類失敗會累計 3 次後停手，SMTP 修好後也不會再寄。 */
-  if (!dryRun) {
+  if (!dryRun && recover) {   // recover=false：本輪不查（常駐輪詢每 2 分鐘一次，復原只需每小時查一次，省 Firestore 讀取）
     for (const rec of await store.listByField("mailState", "failed")) {
       if (!TRANSPORT_ERR_RE.test(String(rec.lastError || ""))) continue;
       const back = rec.status === "pending" ? "need_confirm" : (rec.status === "confirmed" && !rec.welcomeSentAt) ? "need_welcome" : null;
