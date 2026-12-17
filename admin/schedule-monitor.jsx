@@ -36,7 +36,7 @@ const CSS = `
 .sm-tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:14px; scrollbar-width:thin; }
 .sm-tabs button { flex:none; }
 .sm-sec { margin:0 0 22px; }
-.sm-sec h3 { font-family:var(--font-display); color:var(--text-1); font-size:15px; margin:0 0 10px; display:flex; align-items:center; gap:8px; }
+.sm-sec h3 { font-family:var(--font-display); color:var(--text-1); font-size:15px; margin:0 0 10px; display:flex; align-items:center; gap:4px 8px; flex-wrap:wrap; }
 .sm-sec h3 small { color:var(--text-4); font-weight:500; font-size:12px; font-family:var(--font-body); }
 .sm-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:var(--sm-gap); }
 .sm-card { background:var(--night-800); border:1px solid var(--border); border-radius:var(--radius-lg); padding:14px 16px; display:flex; flex-direction:column; gap:10px; min-width:0; }
@@ -73,12 +73,26 @@ const CSS = `
 .sm-check { display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--text-2); cursor:pointer; }
 .sm-seg { display:flex; gap:6px; flex-wrap:wrap; }
 .sm-toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:70; background:var(--night-700); border:1px solid var(--border-strong); color:var(--text-1); padding:10px 16px; border-radius:var(--radius-md); font-size:13px; max-width:calc(100vw - 32px); box-shadow:0 10px 30px rgba(0,0,0,.4); }
+.sm-fb { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin-bottom:10px; }
+.sm-fb .sm-stat { display:flex; flex-direction:column; gap:6px; cursor:pointer; }
+.sm-meter { height:6px; border-radius:999px; background:var(--night-700); overflow:hidden; }
+.sm-meter i { display:block; height:100%; border-radius:999px; }
+.sm-fb-charts { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:10px; }
+.sm-bars { display:flex; align-items:flex-end; gap:2px; }
+.sm-bars i { flex:1; border-radius:2px 2px 0 0; opacity:.85; min-width:0; }
+.sm-bars i:hover { opacity:1; }
+.sm-limit { position:absolute; left:0; right:0; border-top:1px dashed var(--danger); pointer-events:none; }
+.sm-axis { display:flex; justify-content:space-between; font-size:10.5px; color:var(--text-4); font-family:var(--font-mono); }
+.sm-k { color:var(--text-4); font-size:11.5px; }
 @media (max-width: 860px) {
+  .sm-fb-charts { grid-template-columns:1fr; }
   .sm-row, .sm-req { grid-template-columns: 82px minmax(0,1fr); }
   .sm-row > :nth-child(3), .sm-row > :nth-child(4) { grid-column: 2; }
 }
 @media (max-width: 640px) {
   .sm-stats { grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .sm-fb { gap:6px; }
+  .sm-fb .sm-stat b { font-size:18px; }
   .sm-stat { padding:10px; }
   .sm-stat b { font-size:22px; }
   .sm-grid { grid-template-columns:1fr; }
@@ -318,10 +332,13 @@ function ScheduleMonitorPanel() {
           ))}
         </div>
         <div className="sm-tabs" role="tablist">
-          {[["all", "全部"], ["issue", "需處理"], ["gh", "GitHub Actions"], ["data", "產出新鮮度"], ["claude", "Claude 排程"], ["reqs", "執行請求"]].map(([k, l]) => (
+          {[["all", "全部"], ["issue", "需處理"], ["fb", "Firebase 用量"], ["gh", "GitHub Actions"], ["data", "產出新鮮度"], ["claude", "Claude 排程"], ["reqs", "執行請求"]].map(([k, l]) => (
             <button key={k} role="tab" aria-selected={filter === k} className={"ad-btn" + (filter === k ? " primary" : " ghost")} style={{ padding: "7px 13px" }} onClick={() => setFilter(k)}>{l}</button>
           ))}
         </div>
+
+        {(filter === "all" || filter === "fb" || (filter === "issue" && snap && snap.firebaseUsage && ["warn", "fail"].includes(snap.firebaseUsage.status))) &&
+          <FirebaseUsage u={snap && snap.firebaseUsage} core={core} now={now} />}
 
         {show("gh") && <section className="sm-sec">
           <h3>GitHub Actions 排程 <small>{wfs.length} 項 · 時間皆為台北</small></h3>
@@ -413,6 +430,70 @@ function ScheduleMonitorPanel() {
       {settings && <SettingsDialog pat={pat} onClose={() => setSettings(false)} onSave={(v, remember) => { setPat(v, remember); setPatState(v); setSettings(false); flash(v ? "已啟用即時模式（Token 只存在此瀏覽器）" : "已清除 Token，改回佇列模式"); }} />}
       {toast && <div className="sm-toast" role="status">{toast}</div>}
     </div>
+  );
+}
+
+/* ---------------- Firebase 使用情形（Cloud Monitoring，監控代理每輪寫入快照 firebaseUsage） ---------------- */
+const FB_CONSOLE = "https://console.firebase.google.com/project/alleni3aurora/firestore/usage";
+const FB_IAM = "https://console.cloud.google.com/iam-admin/iam?project=alleni3aurora";
+const FB_KEYS = [["reads", "讀取", "var(--brand)"], ["writes", "寫入", "var(--info)"], ["deletes", "刪除", "var(--warning)"]];
+const fmtN = (n) => Number(n || 0).toLocaleString("en-US");
+function FirebaseUsage({ u, core, now }) {
+  const [metric, setMetric] = useState("reads");
+  const head = <h3>Firebase 使用情形 <small>Firestore 每日免費額度（Spark）· 與<a href={FB_CONSOLE} target="_blank" rel="noopener" style={{ color: "var(--text-3)" }}>控制台用量頁 ↗</a>同源</small></h3>;
+  if (!u) return <section className="sm-sec">{head}<div className="sm-list"><div className="sm-empty">尚無用量資料：監控代理下一輪會開始讀取 Cloud Monitoring（服務帳戶需有「Monitoring 檢視者」角色）。</div></div></section>;
+  if (!u.ok) return <section className="sm-sec">{head}
+    <div className="sm-banner" style={{ color: "var(--warning)", background: "var(--warning-soft)" }}>
+      讀取用量失敗：{u.error}{u.hint ? <><br />{u.hint}（<a href={FB_IAM} target="_blank" rel="noopener" style={{ color: "inherit" }}>開啟 IAM ↗</a>）</> : null}
+    </div></section>;
+  const stale = core.usageIsStale(u, now);
+  const label = FB_KEYS.find((k) => k[0] === metric);
+  const hMax = Math.max(1, ...u.hourly.map((h) => h[metric]));
+  const dMax = Math.max(u.free[metric], ...u.daily.map((d) => d[metric]));
+  return (
+    <section className="sm-sec">
+      {head}
+      <div className="sm-sub" style={{ marginTop: -4, marginBottom: 10 }}>
+        資料截至 {u.asOf ? core.fmtTpe(u.asOf) : "—"}（Cloud Monitoring 約延遲數分鐘）· 配額日自 {core.fmtTpe(u.dayStart)} 起，{core.fmtTpe(u.reset)}（台北）重置
+        {u.gauges && u.gauges.connections ? <> · 連線 {fmtN(u.gauges.connections.latest)}（24h 高點 {fmtN(u.gauges.connections.max)}）</> : null}
+        {u.gauges && u.gauges.listeners ? <> · 即時監聽 {fmtN(u.gauges.listeners.latest)}</> : null}
+      </div>
+      {stale && <div className="sm-banner" style={{ color: "var(--warning)", background: "var(--warning-soft)" }}>已過重置時間，以下為上一個配額日的數字；等監控代理下一輪更新。</div>}
+      <div className="sm-fb">
+        {FB_KEYS.map(([k, name, color]) => {
+          const pct = u.pct[k] || 0, tone = pct >= 100 ? "var(--danger)" : pct >= 80 ? "var(--warning)" : color;
+          return (
+            <button key={k} className="sm-stat" data-on={metric === k ? "1" : "0"} onClick={() => setMetric(k)} title="切換下方圖表">
+              <span>{name} · 今日</span>
+              <b>{fmtN(u.today[k])}</b>
+              <div className="sm-meter"><i style={{ width: Math.min(100, pct) + "%", background: tone }} /></div>
+              <span>{pct}% · 免費額度 {fmtN(u.free[k])}／日</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="sm-fb-charts">
+        <div className="sm-card">
+          <div className="sm-k">近 24 小時每小時{label[1]}（台北時間）· 高點 {fmtN(hMax)}</div>
+          <div className="sm-bars" style={{ height: 90 }}>{u.hourly.map((h) => (
+            <i key={h.t} title={`${core.fmtTpe(h.t)}–${core.fmtTpe(h.t + core.HOUR, false)}：${fmtN(h[metric])}`}
+              style={{ height: Math.max(2, (h[metric] / hMax) * 100) + "%", background: label[2] }} />
+          ))}</div>
+          <div className="sm-axis"><span>{core.fmtTpe(u.hourly[0].t, false)}</span><span>{core.fmtTpe(u.hourly[u.hourly.length - 1].t, false)}</span></div>
+        </div>
+        <div className="sm-card">
+          <div className="sm-k">近 7 個配額日{label[1]}（美西日期）· 虛線＝免費額度</div>
+          <div className="sm-bars" style={{ height: 90, position: "relative" }}>
+            <em className="sm-limit" style={{ bottom: (u.free[metric] / dMax) * 100 + "%" }} />
+            {u.daily.map((d) => {
+              const over = d[metric] >= u.free[metric], near = d[metric] >= u.free[metric] * 0.8;
+              return <i key={d.start} title={`${d.day}：${fmtN(d[metric])}`} style={{ height: Math.max(2, (d[metric] / dMax) * 100) + "%", background: over ? "var(--danger)" : near ? "var(--warning)" : label[2] }} />;
+            })}
+          </div>
+          <div className="sm-axis">{u.daily.map((d) => <span key={d.start}>{d.day}</span>)}</div>
+        </div>
+      </div>
+    </section>
   );
 }
 

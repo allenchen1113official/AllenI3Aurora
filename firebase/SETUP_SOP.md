@@ -176,6 +176,7 @@ Firebase Rules REST API（建立 ruleset → 把 `cloud.firestore` release 指�
 | --- | --- | --- |
 | Firebase Rules Admin（Firebase 規則管理員） | `roles/firebaserules.admin` | 規則部署 |
 | Cloud Datastore 使用者 | `roles/datastore.user` | 其他 6 支排程讀寫 Firestore |
+| Monitoring 檢視者（選用，2026-12-17） | `roles/monitoring.viewer` | 排程監控讀 Firestore 用量，顯示在後台「排程監控 › Firebase 用量」 |
 
 **查目前金鑰是誰的**：Actions → 任一次「部署 Firestore 安全規則」run → Summary 頂端 annotation
 `部署身分：服務帳戶 xxx@alleni3aurora.iam.gserviceaccount.com（金鑰所屬專案 …）`。
