@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T01:42:21.071Z",
+ "updatedAt": "2026-12-17T07:07:56.891Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP516 – AI 教父們開罵：AGI 是行銷話術，真正缺的是什麼？｜AI Frontiers Summit 2026 重點整理",
-   "date": "2026.12.16",
+   "title": "EP517 – Claude 自己都沒把握控制超級智慧：AI 安全專家 Yampolskiy 當面質問 Claude 重點整理",
+   "date": "2026.12.17",
    "duration": "11m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/4becca10-fbf7-4445-a643-0da50f5613bb",
-   "summary": "「這些人根本不是我們這個領域的思想領袖。」在 MBZUAI 主辦的 AI Frontiers Summit 2026 巴黎場，第一場座談的題目是「重新思考 AGI」。台上兩位機器學習老前輩：柏克萊榮譽教授 Michael I. Jordan，和圖靈獎得主 Yann LeCun，一開口就把 AGI 這個詞批了一頓。\n這一集整理兩人的說法：\n・Jordan 直接點名 Sam Altman、Dario Amodei：不是這個領域的思想領袖；LeCun 接著說，一邊說 AI 最強大、一邊說它可能毀滅人類，是史上最蠢的行銷",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/773027ba-d551-4482-8102-5176f271a6c0",
+   "summary": "AI 安全研究者 Roman Yampolskiy 坐下來，跟 Anthropic 的 Claude 一對一辯論超級智慧。他問 Claude：人類能不能無限期控制超級智慧？Claude 回答，它沒有把握。\n這一集整理這場對談的重點：\n・為什麼他覺得控制不住：他審過幾百個反對 AI 風險的論點，說裡面只有希望和認知偏誤，沒有能用的安全機制\n・拔插頭為什麼沒用：比人聰明的系統會備份自己、分散成一整群 agent；斷網、做一個不能上網的 AI，它也能透過使用它的人賄賂、勒索、騙人",
    "status": "published",
    "source": "rss"
   },
