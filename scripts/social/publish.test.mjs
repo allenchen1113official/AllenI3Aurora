@@ -756,3 +756,20 @@ test("debugMetaToken：回傳到期時間；expires_at=0 視為永不過期", as
   assert.equal(g.neverExpires, false);
   assert.equal(g.expiresAt, new Date(1770000000 * 1000).toISOString());
 });
+
+test("Threads：THREADS_USER_ID 誤填時，checkToken 後改用 /me 的使用者 ID 發文", async () => {
+  const reqs = [];
+  const f = async (url, init = {}) => {
+    reqs.push(url);
+    const resp = /\/me\?/.test(url) ? { id: "2511", username: "allen" } : { id: "C1" };
+    return { ok: true, status: 200, json: async () => resp };
+  };
+  const g = createThreadsGraph({ token: "T", userId: "4600180603557598", fetchImpl: f });
+  const ck = await g.checkToken();
+  assert.equal(ck.mismatch, "4600180603557598");
+  assert.equal(ck.id, "2511");
+  await g.create({ text: "hi" });
+  assert.match(reqs[1], /graph\.threads\.net\/v1\.0\/2511\/threads$/);
+  const ok = createThreadsGraph({ token: "T", userId: "2511", fetchImpl: f });
+  assert.equal((await ok.checkToken()).mismatch, null);
+});

@@ -131,7 +131,7 @@ function hubChannelHealth(meta, ch) {
   if (!meta || !meta.lastRunAt) return { ran: false };
   const c = meta.channels && meta.channels[ch];
   if (c) return { ran: true, configured: !!c.configured, ok: !!c.ok, name: c.name, error: c.error, expiresAt: c.expiresAt || null, neverExpires: !!c.neverExpires,
-    dataAccessExpiresAt: c.dataAccessExpiresAt || null, expiryError: c.expiryError || null, refreshError: c.refreshError || null, auto: c.auto !== false };
+    dataAccessExpiresAt: c.dataAccessExpiresAt || null, expiryError: c.expiryError || null, refreshError: c.refreshError || null, warning: c.warning || null, auto: c.auto !== false };
   return ch === "fb" ? { ran: true, configured: true, ok: !!meta.tokenOk, name: meta.pageName, error: meta.tokenError } : { ran: true, configured: false };
 }
 const healthTag = (h) => !h.ran ? ["draft", "尚未執行"] : h.auto === false && !h.ok ? ["draft", "手動發布中"] : !h.configured ? ["rejected", "尚未設定"] : h.ok ? ["published", h.auto === false ? "已連線・手動發布" : "已連線"] : ["failed", "需重新授權"];
@@ -1265,9 +1265,10 @@ function HubPlatforms({ list, meta, reload }) {
         <span style={{ ...muted, flex: "1 1 260px" }}>以伺服器端 Token 連線；狀態由排程器每輪回報（最後執行 {ran ? tpMdHm(meta.lastRunAt) : "—"}）</span>
         <button className="ad-btn ghost" onClick={reload}>檢查所有連線</button>
       </div>
-      {broken.length || stale ? (
+      {broken.length || stale || HUB_LIVE.some((ch) => health[ch].warning) ? (
         <div role="alert" style={{ ...card, padding: "12px 16px", borderColor: "var(--danger)", background: "var(--danger-soft)", fontSize: 13, color: "var(--text-1)", lineHeight: 1.7 }}>
           {broken.map((ch) => <div key={ch}>{HUB_PF.find((p) => p.id === ch).name} Token 異常：{health[ch].error || "請更新 " + ENV[ch]}。{pending(ch)} 筆排程暫停，更新 Secrets 後排程器會自動接續。</div>)}
+          {HUB_LIVE.filter((ch) => health[ch].warning).map((ch) => <div key={"w" + ch}>{HUB_PF.find((p) => p.id === ch).name}：{health[ch].warning}</div>)}
           {stale ? <div>排程器超過 45 分鐘未執行，請檢查 GitHub Actions 是否被停用。</div> : null}
         </div>
       ) : null}

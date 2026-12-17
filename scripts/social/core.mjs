@@ -242,21 +242,24 @@ export const isThreadsMediaNotReady = (e) => e instanceof GraphError && /media w
 /* Threads（獨立的長效 Token，60 天到期，可每日續期；文字上限 500 字） */
 export function createThreadsGraph({ token, userId, version = "v1.0", fetchImpl = fetch, sleep = realSleep }) {
   const call = makeCaller(`https://graph.threads.net/${version}`, token, fetchImpl);
+  /* 發文對象以 Token 本身（/me）查到的 Threads 使用者 ID 為準：THREADS_USER_ID 誤填（例如填成 Threads App 編號）時，
+     checkToken 會改用 /me 的 id，避免「Object with ID … does not exist」整批失敗（2026-12-17）。 */
+  let uid = userId;
   return {
     async create({ text, imageUrl, imageUrls }) {
       const list = (imageUrls && imageUrls.length ? imageUrls : imageUrl ? [imageUrl] : []).filter(Boolean);
       if (list.length > 1) {
         const children = [];
-        for (const url of list) children.push((await call("POST", `${userId}/threads`, { media_type: "IMAGE", image_url: url, is_carousel_item: "true" })).id);
+        for (const url of list) children.push((await call("POST", `${uid}/threads`, { media_type: "IMAGE", image_url: url, is_carousel_item: "true" })).id);
         await waitChildrenFinished(children, async (id) => {
           const s = await call("GET", id, { fields: "status,error_message" });
           return { status: normStatus(s.status), error: s.error_message || null };
         }, { sleep, label: "Threads " });
-        const r = await call("POST", `${userId}/threads`, { media_type: "CAROUSEL", children: children.join(","), text: text || "" });
+        const r = await call("POST", `${uid}/threads`, { media_type: "CAROUSEL", children: children.join(","), text: text || "" });
         return { id: r.id, children };
       }
       const p = list[0] ? { media_type: "IMAGE", image_url: list[0], text: text || "" } : { media_type: "TEXT", text: text || "" };
-      const r = await call("POST", `${userId}/threads`, p);
+      const r = await call("POST", `${uid}/threads`, p);
       return { id: r.id };
     },
     async status(id) {
@@ -267,7 +270,7 @@ export function createThreadsGraph({ token, userId, version = "v1.0", fetchImpl 
        （媒體還沒同步完成；官方建議建立容器後平均等 30 秒再發布）。等一下重送一次，
        仍失敗就標記為可重試：貼文留在「媒體處理中」，下一輪先查容器狀態再發，不直接判失敗。 */
     async publish(creationId) {
-      const send = () => call("POST", `${userId}/threads_publish`, { creation_id: creationId });
+      const send = () => call("POST", `${uid}/threads_publish`, { creation_id: creationId });
       let r;
       try { r = await send(); }
       catch (e) {
@@ -284,8 +287,11 @@ export function createThreadsGraph({ token, userId, version = "v1.0", fetchImpl 
     async permalink(id) { return (await call("GET", id, { fields: "permalink" })).permalink || null; },
     async checkToken() {
       const r = await call("GET", "me", { fields: "id,username" });
-      return { name: r.username ? "@" + r.username : r.id };
+      const mismatch = r.id && String(r.id) !== String(userId) ? String(userId) : null;
+      if (r.id) uid = String(r.id);
+      return { name: r.username ? "@" + r.username : r.id, id: r.id ? String(r.id) : null, mismatch };
     },
+    get userId() { return uid; },
   };
 }
 
