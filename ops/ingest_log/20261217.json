@@ -100,6 +100,26 @@
         "url": null,
         "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
       }
+    },
+    {
+      "id": "cs_yt-WsdgTvE8N4A_20261217",
+      "topic": "yt-WsdgTvE8N4A",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -172,7 +192,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_yt-WsdgTvE8N4A_20261217",
+      "topic": "yt-WsdgTvE8N4A",
+      "date": "20261217",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-17T18:55:34+08:00",
+      "title": "DeepSeek 新模型 3 大重點：電腦操作、平行工具呼叫、AI 自我改進",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-17T10:49:55.905Z"
+  "generatedAt": "2026-12-17T10:57:03.846Z"
 }
