@@ -1,27 +1,19 @@
 {
  "date": "2026-12-18",
  "asof": "2026-12-17",
- "updatedAt": "2026-12-17T16:34:50.072Z",
+ "updatedAt": "2026-12-17T16:35:26.923Z",
  "rule": "指定下一檔 → 優先組（上市市值前 100＋上櫃市值前 50，依市值）→ 其餘上市櫃普通股（依市值）；已分析不重複、略過者排除",
  "counts": {
   "total": 1990,
   "tier1": 150,
-  "done": 21,
-  "pending": 1966,
-  "tier1Pending": 129,
+  "done": 22,
+  "pending": 1965,
+  "tier1Pending": 128,
   "skipped": 0,
   "delisted": 3,
   "newToday": 0
  },
  "next": [
-  {
-   "code": "2887",
-   "name": "台新新光金",
-   "market": "TWSE",
-   "tier": 1,
-   "rank": 21,
-   "pinned": 0
-  },
   {
    "code": "3653",
    "name": "健策",
@@ -93,6 +85,14 @@
    "tier": 1,
    "rank": 30,
    "pinned": 0
+  },
+  {
+   "code": "2890",
+   "name": "永豐金",
+   "market": "TWSE",
+   "tier": 1,
+   "rank": 31,
+   "pinned": 0
   }
  ],
  "newToday": [],
@@ -109,15 +109,15 @@
 {"code":"2882","name":"國泰金","market":"TWSE","industry":"金融保險","mcap":13320,"close":90.8,"tier":1,"marketRank":10,"status":"done","pinned":0,"analyzedAt":"2026-12-02","score":63.8,"light":"黃燈","rating":"中性","folder":"daily_pick/20261202","addedAt":"2026-11-24","isNew":false,"listed":"2001-12-31","rank":10},
 {"code":"2382","name":"廣達","market":"TWSE","industry":"電腦及週邊設備業","mcap":10844,"close":264,"tier":1,"marketRank":11,"status":"done","pinned":0,"analyzedAt":"2026-12-10","score":61.4,"light":"黃燈","rating":"中性","folder":"daily_pick/20261210","addedAt":"2026-11-24","isNew":false,"listed":"1999-01-08","rank":11},
 {"code":"2891","name":"中信金","market":"TWSE","industry":"金融保險","mcap":10743,"close":54.6,"tier":1,"marketRank":12,"status":"done","pinned":0,"analyzedAt":"2026-12-06","score":60.4,"light":"黃燈","rating":"中性","folder":"daily_pick/20261206","addedAt":"2026-11-24","isNew":false,"listed":"2002-05-17","rank":12},
-{"code":"2303","name":"聯電","market":"TWSE","industry":"半導體業","mcap":10382,"close":82.6,"tier":1,"marketRank":13,"status":"done","pinned":0,"analyzedAt":"2026-12-10","score":62.3,"light":"黃燈","rating":"中性","folder":"daily_pick/20261211","addedAt":"2026-11-24","isNew":false,"listed":"1985-07-16","rank":13},
+{"code":"2303","name":"聯電","market":"TWSE","industry":"半導體業","mcap":10382,"close":82.6,"tier":1,"marketRank":13,"status":"done","pinned":0,"analyzedAt":"2026-12-11","score":62.3,"light":"黃燈","rating":"中性","folder":"daily_pick/20261211","addedAt":"2026-11-24","isNew":false,"listed":"1985-07-16","rank":13},
 {"code":"2408","name":"南亞科","market":"TWSE","industry":"半導體業","mcap":10351,"close":300,"tier":1,"marketRank":14,"status":"done","pinned":0,"analyzedAt":"2026-12-09","score":63.9,"light":"黃燈","rating":"中性","folder":"daily_pick/20261209","addedAt":"2026-11-24","isNew":false,"listed":"2000-08-17","rank":14},
 {"code":"3037","name":"欣興","market":"TWSE","industry":"電子零組件業","mcap":9814,"close":597,"tier":1,"marketRank":15,"status":"done","pinned":0,"analyzedAt":"2026-12-04","score":63,"light":"黃燈","rating":"中性","folder":"daily_pick/20261204","addedAt":"2026-11-24","isNew":false,"listed":"2002-08-26","rank":15},
 {"code":"2345","name":"智邦","market":"TWSE","industry":"通信網路業","mcap":9539,"close":1700,"tier":1,"marketRank":16,"status":"done","pinned":0,"analyzedAt":"2026-12-11","score":58.5,"light":"黃燈","rating":"中性","folder":"daily_pick/20261213","addedAt":"2026-11-24","isNew":false,"listed":"1995-11-15","rank":16},
-{"code":"3017","name":"奇鋐","market":"TWSE","industry":"電腦及週邊設備業","mcap":9310,"close":2360,"tier":1,"marketRank":17,"status":"done","pinned":0,"analyzedAt":"2026-12-11","score":57.2,"light":"黃燈","rating":"中性","folder":"daily_pick/20261212","addedAt":"2026-11-24","isNew":false,"listed":"2002-09-27","rank":17},
+{"code":"3017","name":"奇鋐","market":"TWSE","industry":"電腦及週邊設備業","mcap":9310,"close":2360,"tier":1,"marketRank":17,"status":"done","pinned":0,"analyzedAt":"2026-12-12","score":57.2,"light":"黃燈","rating":"中性","folder":"daily_pick/20261212","addedAt":"2026-11-24","isNew":false,"listed":"2002-09-27","rank":17},
 {"code":"3443","name":"創意","market":"TWSE","industry":"半導體業","mcap":8851,"close":6605,"tier":1,"marketRank":18,"status":"done","pinned":0,"analyzedAt":"2026-12-16","score":56.6,"light":"黃燈","rating":"中性","folder":"daily_pick/20261216","addedAt":"2026-11-24","isNew":false,"listed":"2006-11-03","rank":18},
 {"code":"6669","name":"緯穎","market":"TWSE","industry":"電腦及週邊設備業","mcap":8790,"close":1505,"tier":1,"marketRank":19,"status":"done","pinned":0,"analyzedAt":"2026-12-15","score":56.6,"light":"黃燈","rating":"中性","folder":"daily_pick/20261215","addedAt":"2026-11-24","isNew":false,"listed":"2019-03-27","rank":19},
 {"code":"2885","name":"元大金","market":"TWSE","industry":"金融保險","mcap":7625,"close":55,"tier":1,"marketRank":20,"status":"done","pinned":0,"analyzedAt":"2026-12-14","score":63.5,"light":"黃燈","rating":"中性","folder":"daily_pick/20261214","addedAt":"2026-11-24","isNew":false,"listed":"2002-02-04","rank":20},
-{"code":"2887","name":"台新新光金","market":"TWSE","industry":"金融保險","mcap":7371,"close":29.35,"tier":1,"marketRank":21,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2002-02-18","rank":21},
+{"code":"2887","name":"台新新光金","market":"TWSE","industry":"金融保險","mcap":7371,"close":29.35,"tier":1,"marketRank":21,"status":"done","pinned":0,"analyzedAt":"2026-12-17","score":53,"light":"橘燈","rating":"偏弱","folder":"daily_pick/20261217","addedAt":"2026-11-24","isNew":false,"listed":"2002-02-18","rank":21},
 {"code":"3653","name":"健策","market":"TWSE","industry":"電子零組件業","mcap":7368,"close":5005,"tier":1,"marketRank":22,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2009-11-18","rank":22},
 {"code":"2886","name":"兆豐金","market":"TWSE","industry":"金融保險","mcap":6964,"close":46.95,"tier":1,"marketRank":23,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2002-02-04","rank":23},
 {"code":"2327","name":"國巨*","market":"TWSE","industry":"電子零組件業","mcap":6942,"close":336.5,"tier":1,"marketRank":24,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1993-10-22","rank":24},
