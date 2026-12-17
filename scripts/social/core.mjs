@@ -315,6 +315,22 @@ export async function refreshInstagramToken({ token, fetchImpl = fetch, now = Da
   return { token: data.access_token, expiresAt: iso(now + Number(data.expires_in || 0) * 1000) };
 }
 
+/* Meta（FB 粉專／沿用 Meta Token 的 IG）Token 有效期限：以 debug_token 查詢（Token 自己查自己即可，不需 App Secret）。
+   expires_at 為 0 表示永不過期（系統使用者 Token、由長效用戶 Token 換得的粉專 Token）；
+   data_access_expires_at 是資料存取權到期日（用戶 90 天未使用應用程式即失效），一併回報。 */
+export async function debugMetaToken({ token, version = "v25.0", fetchImpl = fetch }) {
+  const call = makeCaller(`https://graph.facebook.com/${version}`, token, fetchImpl);
+  const d = (await call("GET", "debug_token", { input_token: token })).data || {};
+  const at = (sec) => (Number(sec) > 0 ? iso(Number(sec) * 1000) : null);
+  return {
+    expiresAt: at(d.expires_at),
+    neverExpires: d.expires_at === 0 || d.expires_at === "0",
+    dataAccessExpiresAt: at(d.data_access_expires_at),
+    appId: d.app_id ? String(d.app_id) : null,
+    type: d.type || null,
+  };
+}
+
 /* ---------- 狀態規劃 ---------- */
 function fbOf(post) { return post.fb || {}; }
 const chOf = (post, ch) => post[ch] || {};

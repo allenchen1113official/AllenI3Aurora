@@ -90,7 +90,7 @@ Threads 用的是獨立的 API 與 Token（不能沿用 Meta 粉專 Token）。
    curl -s "https://graph.threads.net/v1.0/me?fields=id,username&access_token=<THREADS_TOKEN>"
    ```
 
-**自動續期**：長效 Token 60 天到期。排程器每天自動續期一次，新 Token 存在 Firestore `aurora_social_secrets/threads`（安全規則禁止前端讀寫，只有排程器能存取），所以 Secret 不需要每 60 天手動更新。後台「平台連線」會顯示到期日，剩不到 7 天會警示。若手動更新了 `THREADS_TOKEN` Secret，排程器會自動改用新的那一把。
+**自動續期**：長效 Token 60 天到期。排程器每天自動續期一次，新 Token 存在 Firestore `aurora_social_secrets/threads`（安全規則禁止前端讀寫，只有排程器能存取），所以 Secret 不需要每 60 天手動更新。後台「平台連線」會顯示到期日，剩不到 7 天會警示（2026-12-17 起 FB／IG 的 Meta Token 也顯示有效期限與資料存取到期日，由排程器以 debug_token 查詢）。若手動更新了 `THREADS_TOKEN` Secret，排程器會自動改用新的那一把。
 
 限制：文字上限 500 字；可附一張圖片。
 
