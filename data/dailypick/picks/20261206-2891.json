@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-04",
-  "dateLabel": "2026.12.04",
-  "basis": "12/4（週五）",
+  "date": "2026-12-06",
+  "dateLabel": "2026.12.06",
+  "basis": "12/6（週日）",
   "code": "2891",
   "name": "中信金",
   "market": "TWSE",
-  "industry": "金融保險",
+  "industry": "金融保險業",
   "score": 60.4,
   "light": "黃燈",
   "rating": "中性",
@@ -13,7 +13,7 @@
   "quality": 63,
   "timing": 49.2,
   "risk": 70.5,
-  "coverage": 0.88,
+  "coverage": 0.876,
   "action": "觀察",
   "id": "20261206-2891",
   "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261206-2891",
@@ -169,6 +169,6 @@
       "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261206/2891_IG_4_D09-D12_1080x1350_20261206.png"
     }
   ],
-  "summary": "中信金（2891）12 面向健檢：綜合 60.4 分、黃燈・中性，模型判讀「觀察」；品質 63.0／時機 49.2／安全 70.5；最強 交易策略與投資適配面 88.6 分、最弱 技術面 34.6 分；資料基準 12/4（週五）收盤，非投資建議。",
+  "summary": "中信金（2891）12 面向健檢：綜合 60.4 分、黃燈・中性，模型判讀「觀察」；品質 63.0／時機 49.2／安全 70.5；最強 交易策略與投資適配面 88.6 分、最弱 技術面 34.6 分；資料基準 12/6（週日）收盤，非投資建議。",
   "hashtags": "#中信金 #2891 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
 }
