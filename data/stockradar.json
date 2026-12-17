@@ -1,9 +1,9 @@
 {
-  "date": "2026.12.16",
-  "dateLabel": "2026.12.16（最新）",
+  "date": "2026.12.17",
+  "dateLabel": "2026.12.17",
   "asOf": "2026.12.17",
   "desc": "台股選股雷達 TOP 10 2026…",
-  "summary": "台股選股雷達 TOP 10 2026-12-16（星期三），今日排行前十：世芯-KY、東洋、中華資安、零壹、台勝科、啟碁、達發、威剛、敬鵬、晶碩。，・世芯-KY、啟碁、威剛三檔收漲停或接近漲停（約 +9.8%～+9.9%），達發亦大漲近 8%，・K…",
+  "summary": "台股選股雷達 TOP 10 2026-12-17（星期四），※ 本期 TOP 10 名單取自試算表最新一列（2026/12/16），股價與 KD 為 12/17 收盤資料。，▸ 中華資安(7765) 9.98%、啟碁(6285) 9.89%、台勝科…",
   "hashtags": "#台股 #台股分析 #技術分析 #基本面分析 #投資理財 #KD指標 #均線 #籌碼分析 #選股雷達 #艾倫報報 #AllenI3Aurora",
   "signals": [
     {
@@ -36,17 +36,16 @@
     {
       "code": "3661",
       "name": "世芯-KY",
-      "changePct": "+9.90%",
-      "up": true,
+      "changePct": "-0.33%",
+      "up": false,
       "signals": [
-        "gc",
         "om"
       ]
     },
     {
       "code": "4105",
       "name": "東洋",
-      "changePct": "+0.11%",
+      "changePct": "+2.30%",
       "up": true,
       "signals": [
         "ma",
@@ -56,9 +55,10 @@
     {
       "code": "7765",
       "name": "中華資安",
-      "changePct": "-0.65%",
-      "up": false,
+      "changePct": "+9.98%",
+      "up": true,
       "signals": [
+        "gc",
         "ma",
         "om"
       ]
@@ -66,9 +66,10 @@
     {
       "code": "3029",
       "name": "零壹",
-      "changePct": "+2.03%",
+      "changePct": "+5.98%",
       "up": true,
       "signals": [
+        "gc",
         "ma",
         "eps"
       ]
@@ -76,14 +77,16 @@
     {
       "code": "3532",
       "name": "台勝科",
-      "changePct": "+5.20%",
+      "changePct": "+9.88%",
       "up": true,
-      "signals": []
+      "signals": [
+        "gc"
+      ]
     },
     {
       "code": "6285",
       "name": "啟碁",
-      "changePct": "+9.93%",
+      "changePct": "+9.89%",
       "up": true,
       "signals": [
         "eps"
@@ -92,20 +95,18 @@
     {
       "code": "6526",
       "name": "達發",
-      "changePct": "+7.98%",
+      "changePct": "+1.19%",
       "up": true,
       "signals": [
-        "gc",
         "om"
       ]
     },
     {
       "code": "3260",
       "name": "威剛",
-      "changePct": "+9.83%",
+      "changePct": "+7.75%",
       "up": true,
       "signals": [
-        "gc",
         "om",
         "rev",
         "eps"
@@ -114,19 +115,22 @@
     {
       "code": "2355",
       "name": "敬鵬",
-      "changePct": "+2.09%",
+      "changePct": "+8.19%",
       "up": true,
       "signals": [
+        "gc",
+        "ma",
         "eps"
       ]
     },
     {
       "code": "6491",
       "name": "晶碩",
-      "changePct": "+0.97%",
+      "changePct": "+1.91%",
       "up": true,
       "signals": [
-        "om"
+        "om",
+        "eps"
       ]
     }
   ],
@@ -134,9 +138,9 @@
     "title": "TOP 10 訊號雷達",
     "subtitle": "技術面轉強名單 · 依綜合訊號強度排序",
     "local": "assets/stockradar/stockradar-ig.png",
-    "drive": "https://drive.google.com/thumbnail?id=1kWTxx9PxoHgCPgCHTCIDSI8QlPevqShg&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1sz8Ncin93pPnf8nVx5KcJLk1bOcnK6X1&sz=w1600"
   },
-  "source": "https://drive.google.com/file/d/1XHz3uXPvP7ptbFb9T78Hf6JYb8gaeR0F/view?usp=drivesdk",
+  "source": "https://drive.google.com/file/d/1eN-dyRVnpcZwO6463wiG5N6I8PMLiYNQ/view?usp=drivesdk",
   "note": "本報表所有數據皆為技術面與公開財務資訊之客觀整理，僅供研究參考，不構成任何投資建議或買賣邀約。過去表現不代表未來績效，投資人應自行判斷產業前景、公司體質與市場風險，並自負盈虧。資料日期為 2026.08.14（TOP10 排行與技術指標採最近可得交易日 2026.08.13 收盤資料）。",
-  "updatedAt": "2026-12-17T13:16:50.757Z"
+  "updatedAt": "2026-12-17T15:01:42.542Z"
 }
