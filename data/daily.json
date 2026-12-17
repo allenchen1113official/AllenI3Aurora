@@ -1,12 +1,12 @@
 {
-  "date": "2026.12.17",
-  "dateLabel": "2026/12/17（四）",
-  "asOf": "2026.12.17",
+  "date": "2026.12.18",
+  "dateLabel": "2026/12/18（五）",
+  "asOf": "2026.12.18",
   "title": "艾倫極光日報",
   "subtitle": "每日科技與生活動態",
-  "summary": "【日報】艾倫極光日報｜2026.12.17 自動化與 AI 持續落地：農機自駕延伸到夜間、Gemini for Home 12/15 起在台灣開放搶先體驗、Sony 把照片真實性驗證交到個人攝影師手上。另一方面，美國 Part 108 BVLOS 規則錯過國會期限，說明技術跑得再快，法規仍是無人機規模化的關鍵門檻。 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+  "summary": "【日報】艾倫極光日報｜2026.12.18 美國 FAA 錯過 Part 108 超視距規則的國會期限，但南韓、Wing 與 Walmart 的無人機配送和 DJI T120 農噴機仍持續擴張，顯示產業應用跑在法規前面。智慧家庭方面，Gemini for Home 12 月 15 日起開放台灣搶先體驗，… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
   "hashtags": "#艾倫極光日報 #日報 #智慧農業 #智慧家庭 #無人機 #冰島旅行 #攝影 #薩克斯風 #網球 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
-  "focusNote": "自動化與 AI 持續落地：農機自駕延伸到夜間、Gemini for Home 12/15 起在台灣開放搶先體驗、Sony 把照片真實性驗證交到個人攝影師手上。另一方面，美國 Part 108 BVLOS 規則錯過國會期限，說明技術跑得再快，法規仍是無人機規模化的關鍵門檻。",
+  "focusNote": "美國 FAA 錯過 Part 108 超視距規則的國會期限，但南韓、Wing 與 Walmart 的無人機配送和 DJI T120 農噴機仍持續擴張，顯示產業應用跑在法規前面。智慧家庭方面，Gemini for Home 12 月 15 日起開放台灣搶先體驗，Home Assistant 也跟上 Matter 1.5 車庫門與大門支援，AI 語音加開放標準成為年底主旋律。",
   "sections": [
     {
       "tag": "農業",
@@ -14,19 +14,19 @@
       "title": "智慧農業",
       "items": [
         {
-          "text": "AGCO PTx Trimble OutRun 自駕套件支援夜間作業：AGCO 旗下 PTx Trimble 於 12/1 宣布，可加裝在既有拖拉機上的 OutRun 自駕套件已可在夜間進行自動整地，並延續 7 月起支援的多台自駕拖拉機與多台收穫機同場協作。",
-          "sourceName": "Global Agriculture",
-          "source": "https://www.global-agriculture.com/ag-tech-research-news/agcos-ptx-trimble-adds-night-operation-to-autonomous-tillage-system/"
+          "text": "DJI Agriculture 推出旗艦 T120 農業無人機：T120 噴灑載重 87 公斤、播撒桶 150 公升，搭載 256 線光達與毫米波雷達避障，並同步推出 36kW 快充、每分鐘 70 公升補液的 Smart Supply Station 與 SV 智慧灌溉系統。",
+          "sourceName": "GrowinAgri Daily",
+          "source": "https://growinagri.substack.com/p/14th-december-2026-growinagri-daily"
         },
         {
-          "text": "敘利亞以 AI、土壤感測與自動灌溉對抗缺水：敘利亞農業科研總署（GCSAR）12/5 起在 2026–2030 國家農業策略下測試 AI、土壤感測器與自動灌溉；官方坦言設備成本與鄉村電網、網路仍是推廣瓶頸。",
-          "sourceName": "AF.NET（SANA）",
+          "text": "美國 2026 無人機噴藥行情出爐：每英畝約 12.5–15.2 美元：Ag Drone Directory 引用愛荷華、俄亥俄與內布拉斯加州立大學調查，無人機噴藥（僅施作）每英畝分別為 12.50、14.98 與 15.17 美元，名錄已收錄 623 家業者、遍及全美 50 州。",
+          "sourceName": "DroneXL",
+          "source": "https://dronexl.co/2026/12/17/ag-drone-directory-publishes-2026-us-drone-spraying-rates-by-state/"
+        },
+        {
+          "text": "敘利亞測試 AI、土壤感測與自動灌溉以因應缺水：敘利亞農業科研總署（GCSAR）在 2026–2030 國家農業策略下試驗 AI、土壤感測器與自動化灌溉，盼以數據化管理對抗嚴重缺水；設備成本與鄉村電網、網路不足仍是推廣瓶頸。（12/5）",
+          "sourceName": "AF.NET",
           "source": "https://af.net/realtime/syria-gcsar-tests-smart-farming-tools-under-2026-2030-agricultural-strategy/"
-        },
-        {
-          "text": "無人機影像＋YOLO11 偵測巴西棉田雜草：11/27 發表的研究以高解析 UAV 影像搭配 YOLO11 模型，偵測巴西馬托格羅索棉田中的長芒莧；同週另有葡萄選擇性採收機器人的輕量視覺模型 MAG-YOLO 發表（11/23–12/1 週報）。",
-          "sourceName": "AI Agent Store 農業週報",
-          "source": "https://aiagentstore.ai/ai-agent-news/topic/agriculture-food/2026-12-01/detailed"
         }
       ]
     },
@@ -36,19 +36,19 @@
       "title": "智慧家庭 / IoT",
       "items": [
         {
-          "text": "Home Assistant 2026.12 支援 Matter 車庫門與閘門：12/2 發布的年度最後一版加入 Matter 1.5 Closure 裝置類型（車庫門、閘門、天窗等），並以可直接拖曳的圖形化窗簾／車庫門控制取代舊滑桿；Home Assistant Cloud 正式更名為 Home Assistant Link。",
+          "text": "Google Home 12 月大更新：Gemini for Home 擴及台灣：Gemini for Home 搶先體驗自 12 月 15 日起陸續開放巴西、哥倫比亞、印度、新加坡、南韓與台灣；美國 Premium 用戶可用語音讓 Gemini 記住家庭資訊，常用裝置控制回應也更快。",
+          "sourceName": "Google Home 說明中心",
+          "source": "https://support.google.com/googlehome/answer/15962877?hl=en"
+        },
+        {
+          "text": "Home Assistant 2026.12 支援 Matter 車庫門與大門：年度最後一個月版「Under cover」重新設計窗簾／車庫門控制介面，Matter 整合可辨識 Matter 1.5 新增的 Closure 裝置類型；Home Assistant Cloud 也正式更名為 Home Assistant Link。",
           "sourceName": "Home Assistant",
           "source": "https://www.home-assistant.io/blog/2026/12/02/release-202612/"
         },
         {
-          "text": "Google Home 12 月更新：Gemini for Home 開放台灣：Google 12/9 更新說明指出，Gemini for Home 語音助理 12/15 起在台灣、南韓、印度等 6 國開放搶先體驗；Google 錢包數位家用鑰匙（支援 Matter／Aliro 門鎖）同步全面推出。",
-          "sourceName": "JetStream",
-          "source": "https://jetstream.blog/en/whats-new-in-google-home-20261209/"
-        },
-        {
-          "text": "Alexa+ 推 Smart Home AI Toolkit（10/29 發布）：Amazon 讓設備商把產品專屬功能接入 Alexa+，使用者用日常語句即可操作；美國用戶啟用 Alexa+ 後首月智慧家庭功能使用量增約 50%，例行程序設定數翻倍。日本已有 SwitchBot、LIXIL 等廠商參與。",
-          "sourceName": "Amazon Developer",
-          "source": "https://developer.amazon.com/ja-JP/blogs/alexa/alexa-skills-kit/2026/10/alexa-plus-new-ways-to-build-experiences"
+          "text": "Philips Hue Secure 攝影機正式進入 Apple Home：Signify 兌現承諾，Hue Secure 攝影機與門鈴現在可在 Apple Home App 與 Apple TV 上顯示（非 HomeKit Secure Video）；同集節目也整理 Apple 27.3 系統更新重點。",
+          "sourceName": "AppleInsider",
+          "source": "https://appleinsider.com/articles/26/12/14/homeview-one-month-review-273-updates-more-on-smart-home-insider"
         }
       ]
     },
@@ -58,19 +58,19 @@
       "title": "無人機系統",
       "items": [
         {
-          "text": "FAA 錯過 12/7 國會期限，Part 108 BVLOS 規則仍卡關：國會要求 FAA 於提案後 16 個月內發布超視距（BVLOS）最終規則，期限 12/7 已過，草案仍在白宮 OIRA 審查且無發布日期；2027 年初的 BVLOS 任務仍須走現行 Part 107 豁免等途徑。",
+          "text": "FAA 錯過 12/7 國會期限，Part 108 BVLOS 最終規則仍卡關：依 2024 年 FAA 授權法，超視距（BVLOS）最終規則應於 12 月 7 日前發布，但草案自 7 月起仍在白宮 OIRA 審查、尚無發布日期，業者 2027 年初的 BVLOS 任務仍須走現行豁免審批。",
           "sourceName": "UAV Coach",
           "source": "https://uavcoach.com/faa-misses-part-108-deadline/"
         },
         {
-          "text": "Zipline 擬在亞利桑那州每日最多 13 萬架次配送：FAA 環境審查文件顯示，Zipline 規劃在鳳凰城與土桑建立大規模無人機配送網，最多每日 13 萬架次、可 24 小時營運，公眾意見徵詢開放至 12 月。",
-          "sourceName": "DroneLife",
-          "source": "https://dronelife.com/?p=28519"
+          "text": "南韓 2026 年無人機配送 6,550 次，2027 年建置 UTM：南韓國土交通部統計 2026 年無人機配送年增 25%，涵蓋 205 處島嶼、公園與港口；2027 年規劃建立無人機交通管理（UTM）系統並強化反非法無人機。",
+          "sourceName": "DroneXL",
+          "source": "https://dronexl.co/2026/12/14/south-korea-6550-drone-deliveries-2026-utm-remote-id/"
         },
         {
-          "text": "L3Harris 獲美國陸軍最高 5 億美元國土反無人機合約：DroneXL 12/8 報導，L3Harris 取得美國陸軍最高 5 億美元的國內「Shield」無人機防禦合約，反映低空防護需求持續擴大。",
-          "sourceName": "DroneXL",
-          "source": "https://dronexl.co/2026/12/"
+          "text": "Wing 與 Walmart 無人機配送進駐佛州坦帕灣：12 月 9 日起，坦帕與 Palm Harbor 三家 Walmart 超級中心周邊居民可訂購生鮮與日用品，最快 30 分鐘送達，Tarpon Springs 第四個據點將於數週內加入。",
+          "sourceName": "Unmanned Airspace",
+          "source": "https://www.unmannedairspace.info/uncategorized/wing-and-walmart-launch-drone-delivery-service-in-greater-tampa/"
         }
       ]
     },
@@ -80,19 +80,19 @@
       "title": "冰島旅行",
       "items": [
         {
-          "text": "11 月外籍旅客出境約 14.3 萬人次，年增 0.5%：冰島旅遊局 12/10 公布，11 月經凱夫拉維克機場出境的外籍旅客約 14.3 萬人次；機場當月總旅客 504,380 人次，1–11 月外籍出境累計約 214 萬。",
-          "sourceName": "Routes Online",
-          "source": "https://www.routesonline.com/airports/9644/keflavik-airport/news/299667416/504-thousand-guests-in-november/"
+          "text": "南冰島與 Faxaflói 發布黃色強風警報：12 月 13 日晚間南冰島與 Faxaflói 灣區發布黃色強風警報，山區附近陣風可能超過每秒 30 公尺，Eyjafjöll 山下最強；冬季自駕務必隨時查看氣象局與道路資訊。",
+          "sourceName": "Iceland Review",
+          "source": "https://www.icelandreview.com/news/iceland-yellow-wind-warnings-south-faxafloi-december-13-2026/"
         },
         {
-          "text": "冬季自駕攻略更新：租車須留意新里程道路稅：12/12 更新的冬季自駕指南整理路況、租車與保險選擇、冬季適合與應避開的區域，並說明 2026 年起所有租車適用的以公里計價道路稅。",
-          "sourceName": "Independent Travel Cats",
-          "source": "https://independenttravelcats.com/tips-for-driving-in-Iceland-in-winter/"
+          "text": "2026 年 12 月冰島旅行指南：冬至日照約 4 小時：12 月 21 日冬至日出 11:22、日落 15:29；雷克雅維克聖誕市集至 12/23，24 日與 31 日公車下午停駛、部分極光船與金圈行程停團，溫泉池假日縮短營業需提早預約。",
+          "sourceName": "Iceland Highlights",
+          "source": "https://www.iceland-highlights.com/iceland-in-december/"
         },
         {
-          "text": "日內瓦—雷克雅維克季節航班 12/19 復航：凱夫拉維克機場 2026 下半年新增與擴增航線中，日內瓦—雷克雅維克季節航線將於 12/19 恢復，每週三班，歐洲旅客冬季前往更方便。",
-          "sourceName": "Travel And Tour World",
-          "source": "https://www.travelandtourworld.com/news/article/couf39t6161t/"
+          "text": "冰島旅客微幅下滑，加拿大與中國客源成長：近 12 個月凱夫拉維克機場國際出境人次 226 萬、年減 2.3%，加拿大與中國市場則明顯成長；冰島航空 11 月載客 33.3 萬人次。",
+          "sourceName": "Iceland Review",
+          "source": "https://www.icelandreview.com/flights/"
         }
       ]
     },
@@ -102,19 +102,19 @@
       "title": "攝影",
       "items": [
         {
-          "text": "Fujifilm X-T6 發表：第六代 X 系列首發：12/2 發表的 X-T6 採用 40.2MP X-Trans CMOS 6 HR 感光元件與 X-Processor 6，支援 8K/30p、4K/60p，並同步推出更新版 XF50-140mm F2.8 II 長焦變焦鏡。",
-          "sourceName": "Newsshooter",
-          "source": "https://www.newsshooter.com/2026/12/02/fujifilm-x-t6-updated-xf-50-140mm-f-2-8-lens/"
+          "text": "Fujifilm X-T6 於 12/17 正式開賣：第六代 X-Trans 首款機身，維持 4020 萬畫素但強化自動對焦、支援 8K 影片並調整機身設計，同步推出輕量化 XF 50-140mm F2.8 II。",
+          "sourceName": "Fujifilm",
+          "source": "https://www.fujifilm.com/uy/en/news/hq/14248"
         },
         {
-          "text": "Nikon Z70 隔日登場，讀出速度為 X-T6 兩倍：Nikon 首款高畫素 DX 機 Z70 在 X-T6 發表不到一天後推出；DPReview 實測其感光元件讀出速度為 X-T6 的兩倍，讓電子快門與 8K 錄影更實用。",
-          "sourceName": "DPReview",
-          "source": "https://www.dpreview.com/?p=684610"
+          "text": "Hasselblad 發表 XCD 1,7/65E 大光圈標準定焦：Hasselblad 於 12 月 17 日發表 XCD 系列迄今最大光圈的 65mm f/1.7 定焦鏡，主打「Fast at its finest」，供 X2D II 中片幅系統使用。",
+          "sourceName": "Photo Rumors",
+          "source": "https://photorumors.com/"
         },
         {
-          "text": "Sony Camera Verify 開放個人攝影師使用：12/2 起，10 款相容 Sony 相機可為 JPEG／RAW 照片產生可分享的真實性驗證網頁報告，需購買每年 24.99 美元的靜態影像數位簽章授權；影片暫不支援。",
-          "sourceName": "ProVideo Coalition",
-          "source": "https://www.provideocoalition.com/sony-camera-verify-pricing-compatible-cameras/amp/"
+          "text": "Nikon Z70 登場：APS-C 4100 萬畫素、每秒 120 張：Z70 採新背照式 41MP 感光元件與 EXPEED 7，連拍約 120 fps、可內錄 8K/60p N-RAW，並首度在 Z 系列加入旋轉多重選擇器。（12/3）",
+          "sourceName": "Nikon",
+          "source": "https://www.nikon.com/company/news/2026/1203_01/"
         }
       ]
     },
@@ -124,19 +124,19 @@
       "title": "薩克斯風",
       "items": [
         {
-          "text": "Yamaha 數位薩克斯風 YDS-152／YDS-122 12/3 上市：日本 Sound House 公告兩款新機 12/3 發售；YDS-122 為簡化版，指法與原聲薩克斯風相同（含高音 F♯、前 F、低音 A），內建 89 種音色（含 56 種薩克斯風音色），可在家安靜練習。",
-          "sourceName": "Sound House",
-          "source": "https://www.soundhouse.co.jp/en/news/detail?NewsNo=24149"
+          "text": "Immanuel Wilkins 四重奏獲 Presto 年度爵士錄音：Presto Music 2026 爵士大獎將美國中音薩克斯風手 Immanuel Wilkins 四重奏的《Live at the Village Vanguard Vol. 1》列為五張年度錄音之一，展現當代爵士即興的能量。（12/5）",
+          "sourceName": "The Jazz Mann",
+          "source": "https://www.thejazzmann.com/news/article/jazz-winners-at-the-2026-presto-music-awards"
         },
         {
-          "text": "Dave Koz 與 ALYA、Eric Clapton 合作〈Silent Night〉：薩克斯風名家 Dave Koz 參與 ALYA 與 Eric Clapton 的〈Silent Night (reimagined)〉，12/4 發行，是應景的節慶合奏聆賞選擇。",
-          "sourceName": "All About Jazz",
-          "source": "https://www.allaboutjazz.com/news/?in_entity=4396"
+          "text": "多倫多薩克斯風合奏團以古典＋爵士開季：Toronto Saxophone Collective 12 月 13 日音樂會結合古典改編曲與爵士作品並同步直播，提供新秀獨奏協奏曲舞台，展現薩克斯風大合奏的音色層次。",
+          "sourceName": "Ludwig Van Toronto",
+          "source": "https://classicalfm.ca/ludwig-van/toronto/2026/12/10/preview-the-toronto-saxophone-kicks-off-their-season-with-a-classical-jazz-mix"
         },
         {
-          "text": "柯川百年紀念：NEC 爵士樂團攜手 Jerry Bergonzi：新英格蘭音樂院（NEC）爵士樂團 12/10 於 Jordan Hall 舉辦 John Coltrane 百年紀念音樂會，由薩克斯風手 Jerry Bergonzi 擔任獨奏。",
-          "sourceName": "All About Jazz",
-          "source": "https://www.allaboutjazz.com/news/?in_entity=13852"
+          "text": "第 32 屆聖荷西薩克斯風聖誕 12/19 登場：超過 180 位灣區薩克斯風手將於 12 月 19 日在 Christmas In The Park 與 Eastridge Mall 演奏聖誕曲，活動歡迎各式少見薩克斯風加入，是合奏練習的好範例。",
+          "sourceName": "San Jose Saxophone Christmas",
+          "source": "https://sjsaxmas.com/"
         }
       ]
     },
@@ -146,19 +146,19 @@
       "title": "網球",
       "items": [
         {
-          "text": "Landaluce 全勝奪下 2026 Next Gen ATP Finals：西班牙 20 歲好手 Martín Landaluce 12/13 在義大利 Reggio Calabria 決賽以 4-0、4-2、3-4(4)、4-2 擊敗 Darwin Blanch，成為繼 Alcaraz 後第二位奪冠的西班牙選手。",
+          "text": "Landaluce 奪下 Next Gen ATP Finals 冠軍：西班牙新星 Martin Landaluce 在義大利 Reggio Calabria 舉行的 20 歲以下年終賽封王，成為繼 Alcaraz 之後第二位奪冠的西班牙選手。",
+          "sourceName": "Tennis Now",
+          "source": "https://tennisnow.com/category/news/"
+        },
+        {
+          "text": "ATP 理事會通過雙打改革，2028 年起實施：自 2028 年起雙打將獲 ATP 巡迴賽現場獎金的 15%，挑戰賽雙打籤表也將由 16 組縮減為 12 組。",
           "sourceName": "ATP Tour",
-          "source": "https://www.atptour.com/en/news/landaluce-blanch-next-gen-atp-finals-2026-final-sunday"
+          "source": "https://www.atptour.com/en/news/doubles-press-release-december-2026"
         },
         {
-          "text": "ATP 公布 2028 年起逾 3.5 億美元球員報酬計畫：ATP 11/20 宣布，2028 年起獎金池由 2,150 萬增至 5,000 萬美元，另設 2,500 萬年終排名獎金與退休金；預估前 100 名年收入至少 110 萬美元。",
-          "sourceName": "NY1（AP）",
-          "source": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/20/atp-tour-unveils-expanded-compensation-plan-that-will-benefit-the-top-250-players"
-        },
-        {
-          "text": "Alcaraz 物理治療師公開 2027 季前訓練重點：Alcaraz 的物理治療師 Juanjo Moreno 說明休賽期兼顧休息與體能重建；Fonseca 因膝傷退出 12/12 聖保羅表演賽，改由 17 歲巴西新秀 Guto Miguel 上陣。",
-          "sourceName": "Tennis365",
-          "source": "https://www.tennis365.com/tennis-news/inside-carlos-alcarazs-pre-season-2027-physio-full-training-plan"
+          "text": "澳網公布外卡：Cruz Hewitt、Moise Kouame 入正賽：澳洲網球公開賽首批外卡出爐，休伊特之子 Cruz Hewitt 與法國新秀 Moise Kouame 取得正賽資格，2027 球季即將開打。",
+          "sourceName": "Tennis Now",
+          "source": "https://tennisnow.com/category/news/"
         }
       ]
     }
@@ -186,17 +186,17 @@
     }
   ],
   "highlights": [
-    "AGCO PTx Trimble OutRun 自駕套件支援夜間作業",
-    "Home Assistant 2026.12 支援 Matter 車庫門與閘門",
-    "FAA 錯過 12/7 國會期限，Part 108 BVLOS 規則仍卡關",
-    "11 月外籍旅客出境約 14.3 萬人次，年增 0.5%"
+    "DJI Agriculture 推出旗艦 T120 農業無人機",
+    "Google Home 12 月大更新",
+    "FAA 錯過 12/7 國會期限，Part 108 BVLOS 最終規則仍卡關",
+    "南冰島與 Faxaflói 發布黃色強風警報"
   ],
   "cover": {
     "title": "今日日報封面",
     "drive": "",
     "local": "assets/rabbit-reading.jpeg"
   },
-  "source": "https://docs.google.com/document/d/1QtZQAiNME7rRtr59ZRHqZIf1eRkcZStgBiqmOnmRQjo/edit?usp=drivesdk",
+  "source": "https://docs.google.com/document/d/18Ck0eUx3dcujUEMyZqRfJmFoCCQkGONrSgU-3VEHfsU/edit?usp=drivesdk",
   "note": "每日日報彙整科技與生活動態，每則附原始來源連結。完整內容以 Google Drive 當日日報原文為準；本頁為一頁式彙整呈現。",
-  "updatedAt": "2026-12-16T23:24:18.079Z"
+  "updatedAt": "2026-12-17T23:20:03.054Z"
 }
