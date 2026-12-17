@@ -16,9 +16,9 @@
         "error": null
       },
       "th": {
-        "state": "failed",
-        "url": null,
-        "error": "Unsupported post request. Object with ID '4600180603557598' does not exist, cannot be loaded due to missing permissions, or does not support this operation"
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhDKrzrlRFo",
+        "error": null
       }
     },
     {
@@ -276,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T12:07:28.590Z"
+  "generatedAt": "2026-12-17T12:43:00.663Z"
 }
