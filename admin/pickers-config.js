@@ -4,7 +4,7 @@
    ===================================================================== */
 window.P1_PICKERS = {
   google: {
-    clientId: "",   // Google Cloud → API 和服務 → 憑證 → OAuth 2.0 用戶端 ID（網頁應用程式），xxx.apps.googleusercontent.com
+    clientId: "219821668201-c1s3fonftja5k02286m6r4mfr5u9r4t2.apps.googleusercontent.com",   // Google Cloud → API 和服務 → 憑證 → OAuth 2.0 用戶端 ID（網頁應用程式），xxx.apps.googleusercontent.com
     apiKey: "",     // 留空＝沿用 firebase-config.js 的 apiKey（該金鑰需允許 Google Picker API）
     appId: "",      // 留空＝沿用 Firebase messagingSenderId（＝Google Cloud 專案編號）
   },
