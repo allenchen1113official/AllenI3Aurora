@@ -1849,15 +1849,17 @@ function ContentHubPanel() {
   const [draft, setDraft] = useState(hubBlank);
   const [query, setQuery] = useState("");
 
+  // 省 Firestore 讀取（2026-12-17）：預設只讀近 HUB_RECENT_DAYS 天有異動＋排程中（見 admin.jsx socLoadPosts），按「載入全部」才整包讀
+  const [loadAll, setLoadAll] = useState(false);
   const load = useCallback(async () => {
     setErr("");
     try {
-      const snap = await db.collection(SOC_COLL).get();
-      setList(snap.docs.map((d) => Object.assign({ id: d.id }, d.data())));
+      const docs = await socLoadPosts({ days: HUB_RECENT_DAYS, all: loadAll });
+      setList(docs.map((d) => Object.assign({ id: d.id }, d.data())));
     } catch (ex) { setErr("讀取失敗：" + errText(ex)); setList([]); }
     try { const m = await db.doc(SOC_META_DOC).get(); setMeta(m.exists ? m.data() : {}); } catch { setMeta({}); }
     try { const m = await db.doc("aurora_social_meta/insights").get(); setIns(m.exists ? m.data() : {}); } catch { setIns({}); }
-  }, []);
+  }, [loadAll]);
   useEffect(() => { load(); }, [load]);
 
   const flash = (m) => { setToast(m); setTimeout(() => setToast(""), 4200); };
@@ -1875,6 +1877,7 @@ function ContentHubPanel() {
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           <button className="ad-btn ghost" onClick={load}>重新整理</button>
+          <button className="ad-btn ghost" onClick={() => setLoadAll((v) => !v)} title={`預設只列最近 ${HUB_RECENT_DAYS} 天有異動與排程中的內容，以節省 Firestore 讀取`}>{loadAll ? `只看近 ${HUB_RECENT_DAYS} 天` : "載入全部"}</button>
           <button className="ad-btn primary" onClick={newPost}>＋ 建立內容</button>
         </div>
       </div>
@@ -1897,5 +1900,6 @@ function ContentHubPanel() {
   );
 }
 
+const HUB_RECENT_DAYS = 35; // 涵蓋儀表板／成效的近 30 天與排程日曆當月
 window.ContentHubPanel = ContentHubPanel;
 })();

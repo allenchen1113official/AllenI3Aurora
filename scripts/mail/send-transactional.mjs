@@ -17,6 +17,8 @@
    social-publish.yml 常駐輪詢也會每 2 分鐘呼叫本程式（GitHub cron 實測數小時才觸發一次）。
    ===================================================================== */
 import { migrateLegacy, runTransactional, dedupeConfirmed, DEDUPE_INTERVAL_MS, maskedLog, maskEmails } from "./core.mjs";
+
+const RECOVER_INTERVAL_MS = 60 * 60 * 1000;
 import { env, createFirestoreStore, createSmtpMailer, smtpProblems } from "./adapters.mjs";
 
 async function main() {
@@ -41,9 +43,12 @@ async function main() {
     if (!dryRun) await store.setMeta({ legacyMigratedAt: nowIso, legacyMigration: migration });
   }
 
-  const r = await runTransactional({ store, mailer, dryRun, log: maskedLog(console.log)   /* 公開 repo：日誌不可出現讀者 Email */ });
+  // 「寄信主機失敗」復原查詢每小時一次就夠（2026-12-17 省 Firestore 讀取）
+  const lastRecover = Date.parse(meta.recoverAt || "");
+  const recover = !isFinite(lastRecover) || Date.now() - lastRecover >= RECOVER_INTERVAL_MS;
+  const r = await runTransactional({ store, mailer, dryRun, recover, log: maskedLog(console.log)   /* 公開 repo：日誌不可出現讀者 Email */ });
   console.log(`完成：寄出 ${r.sent}、略過 ${r.skipped}、失敗 ${r.failed}${r.requeued ? `、重新排入 ${r.requeued}` : ""}${dryRun ? "（dry-run）" : ""}`);
-  if (!dryRun) await store.setMeta({ lastRunAt: nowIso, lastRun: r, runner: `gha-${process.env.GITHUB_RUN_ID || "local"}` });
+  if (!dryRun) await store.setMeta({ lastRunAt: nowIso, lastRun: r, runner: `gha-${process.env.GITHUB_RUN_ID || "local"}`, ...(recover ? { recoverAt: nowIso } : {}) });
 
   // 同 Email 去重：整份訂閱中名單要讀一遍，所以一天只掃一次（寄送名單本身另有去重，不會因此寄兩份）
   const last = Date.parse(meta.dedupeAt || "");

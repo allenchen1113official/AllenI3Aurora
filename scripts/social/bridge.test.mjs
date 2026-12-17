@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DRIVE_PATHS, DRIVE_FAMILIES, familyTopic, referencedFiles, needsSync, pickFile, pickFolder, q } from "./drive-bridge-core.mjs";
-import { reviewItems, buildReviewMessage, lineText, REVIEW_URL, reviewItemOf, pendingNotices, markSent, seedLedger, SETTLE_MS } from "./notify-core.mjs";
+import { reviewItems, buildReviewMessage, lineText, REVIEW_URL, reviewItemOf, pendingNotices, markSent, seedLedger, SETTLE_MS, scanSince, shouldAdvanceScan, NOTIFY_OVERLAP_MS, SCAN_ADVANCE_MS, NOTIFY_WINDOW_MS } from "./notify-core.mjs";
 import { KNOWN_TOPICS, topicInfo, docIdOf } from "./ingest-core.mjs";
 
 const manifest = () => ({
@@ -216,4 +216,21 @@ test("Podcast 送審包：音檔列入引用檔、pc 家族子代碼、指標檔
   assert.deepEqual(driveStub({ id: "x", name: "episode.mp3", size: "99", mimeType: "audio/mpeg", modifiedTime: "t", trashed: false }),
     { id: "x", name: "episode.mp3", size: 99, mimeType: "audio/mpeg", modifiedTime: "t" });
   assert.equal(topicInfo("pc-ep001").label, "Podcast 單集 ep001");
+});
+
+test("審核通知增量掃描：從上次掃描點往前 overlap 讀起、最多 48 小時；失敗不推進、30 分鐘才推進一次", () => {
+  const now = Date.parse("2026-12-17T10:00:00Z");
+  const iso = (t) => new Date(t).toISOString();
+  assert.equal(scanSince(null, now), iso(now - NOTIFY_WINDOW_MS));                       // 帳本沒有 scanAt：48 小時
+  assert.equal(scanSince({ scanAt: iso(now - 20 * 60000) }, now), iso(now - 20 * 60000 - NOTIFY_OVERLAP_MS));
+  assert.equal(scanSince({ scanAt: iso(now - 72 * 3600000) }, now), iso(now - NOTIFY_WINDOW_MS)); // 太舊仍以 48 小時為下限
+  assert.equal(scanSince({ scanAt: "壞掉" }, now), iso(now - NOTIFY_WINDOW_MS));
+  assert.ok(NOTIFY_OVERLAP_MS > SETTLE_MS + 6 * 60000, "overlap 須涵蓋 SETTLE_MS＋一輪間隔，未滿 3 分鐘的貼文下一輪仍掃得到");
+  assert.equal(shouldAdvanceScan(null, now), true);
+  assert.equal(shouldAdvanceScan({ scanAt: iso(now - 10 * 60000) }, now), false);
+  assert.equal(shouldAdvanceScan({ scanAt: iso(now - SCAN_ADVANCE_MS) }, now), true);
+  assert.equal(shouldAdvanceScan({ scanAt: iso(now - SCAN_ADVANCE_MS) }, now, { failed: true }), false);
+  // 最壞情況：推進間隔＋overlap 內的異動都在掃描範圍內
+  const led = { scanAt: iso(now - SCAN_ADVANCE_MS + 60000) };
+  assert.ok(Date.parse(scanSince(led, now)) <= now - SCAN_ADVANCE_MS);
 });

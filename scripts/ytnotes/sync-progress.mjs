@@ -11,6 +11,7 @@
    純邏輯 slimProgress() 供測試：node --test scripts/ytnotes/progress.test.mjs
    ===================================================================== */
 import { fileURLToPath } from "node:url";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 export const DOC = "aurora_ops/ytnotes_progress";
 export const DRIVE_PATH = ["notes", "youtube", "_engine", "progress.json"];
@@ -115,12 +116,20 @@ async function main() {
   const { getFirestore } = await import("firebase-admin/firestore");
   initializeApp({ credential: cert(JSON.parse(fsa)) });
   const ref = getFirestore().doc(DOC);
-  const prev = (await ref.get()).data();
+  // 常駐輪詢每 2 分鐘跑一次：上一輪讀到／寫入的版本存在暫存檔（PROGRESS_CACHE，同一個 job 內有效），
+  // 有快取就拿來比對、不再讀 Firestore（2026-12-17 省讀取；這份文件只有本程式會寫）
+  const cachePath = env("PROGRESS_CACHE");
+  let prev;
+  try { if (cachePath && existsSync(cachePath)) prev = JSON.parse(readFileSync(cachePath, "utf8")); } catch { prev = undefined; }
+  if (prev === undefined) prev = (await ref.get()).data();
+  const remember = (d) => { if (cachePath) try { writeFileSync(cachePath, JSON.stringify(d ?? null)); } catch { /* 快取寫不進去就下次重讀 */ } };
+  remember(prev);
   const c = doc.counts;
   const line = `引擎 ${doc.engine.state}｜處理中 ${c.processing}、排隊 ${c.queued}、草稿 ${c.drafted}、已送審 ${c.done}、失敗 ${c.failed}｜引擎時間 ${doc.updatedAt}`;
   if (!changed(prev, doc)) return console.log(`轉錄進度無變動（${line}）`);
   if (env("SOCIAL_DRY_RUN") === "1") return console.log(`DRY-RUN 將寫入 ${DOC}：${line}`);
   await ref.set(doc);
+  remember(doc);
   console.log(`已同步 ${DOC}：${line}`);
 }
 

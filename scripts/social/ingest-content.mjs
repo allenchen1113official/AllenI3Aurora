@@ -85,6 +85,8 @@ async function main() {
 
   const results = [];
   const toWrite = [];
+  // 本輪已讀過的貼文快照：下方「匯入紀錄」再用同一批 id 時直接沿用，不重讀（每 6 分鐘一輪，省一半讀取）
+  const snapCache = new Map();
   const outDir = dryRun ? mkdtempSync(join(tmpdir(), "ingest-")) : null;
   for (const f of found) {
     const tag = `[${f.topic}/${f.ymd}]`;
@@ -98,7 +100,9 @@ async function main() {
       results.push({ id, topic: f.topic, date: f.ymd, status: "invalid", errors: v.errors });
       continue;
     }
-    const existing = col ? await col.doc(id).get().then((s) => (s.exists ? s.data() : null)) : null;
+    const snap = col ? await col.doc(id).get() : null;
+    if (snap) snapCache.set(id, snap);
+    const existing = snap && snap.exists ? snap.data() : null;
     const plan = planIngest(existing, m, priorById.get(id));
     if (plan.action === "skip") {
       console.log(`${tag} 略過：${plan.reason}`);
@@ -145,6 +149,7 @@ async function main() {
         Object.entries(w.v.channels).map(([c, x]) => c === "pc" ? `pc 音檔 ${x.audio}${x.stub ? "（Drive）" : ""}／${[...x.caption].length} 字` : `${c} ${x.images.length} 張圖／${[...x.caption].length} 字`).join("，"));
     } else {
       await col.doc(w.id).set(doc, { merge: w.plan.action === "update" });
+      snapCache.delete(w.id); // 剛寫入，紀錄要讀新版
       console.log(`${tag} 已${w.plan.action === "create" ? "建立" : "更新"} ${w.id}：${how}`);
     }
     results.push({ id: w.id, topic: w.f.topic, date: w.f.ymd, status: w.plan.action === "create" ? "created" : "updated", auto: w.autoOk, producedAt: w.m.producedAt || null,
@@ -159,7 +164,8 @@ async function main() {
       // 固定主題＋本輪在 content/ 找到的主題家族（如 stock-6274）
       const topics = [...new Set([...Object.keys(KNOWN_TOPICS), ...found.map((x) => x.topic).filter((t) => !KNOWN_TOPICS[t] && topicInfo(t))])];
       for (const topic of topics) {
-        const s = await col.doc(docIdOf(topic, d.ymd)).get();
+        const pid = docIdOf(topic, d.ymd);
+        const s = snapCache.get(pid) || await col.doc(pid).get();
         if (s.exists) { posts.push(postSummary(s.id, s.data())); liveProduced.set(s.id, { topic, producedAt: (s.data().source || {}).producedAt || null }); }
       }
       const logPath = join(dir, "ops", "ingest_log", `${d.ymd}.json`);
