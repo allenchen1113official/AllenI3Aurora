@@ -102,6 +102,26 @@
       }
     },
     {
+      "id": "cs_industryflow_20261217",
+      "topic": "industryflow",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261217_20261217",
       "topic": "pn-ailanren-20261217",
       "queueState": "done",
@@ -165,6 +185,20 @@
       "auto": false,
       "producedAt": "2026-12-17T19:56:42+08:00",
       "title": "今日關注動態｜台股熱力圖．上市／上櫃 2026/12/17（週四）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_industryflow_20261217",
+      "topic": "industryflow",
+      "date": "20261217",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-17T20:01:27+08:00",
+      "title": "極光日報・產業資金動能｜資訊服務業居冠 2026/12/17",
       "channels": [
         "fb",
         "ig",
@@ -242,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T12:00:04.521Z"
+  "generatedAt": "2026-12-17T12:07:28.590Z"
 }
