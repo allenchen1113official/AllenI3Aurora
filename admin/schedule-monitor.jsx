@@ -442,6 +442,12 @@ function FirebaseUsage({ u, core, now }) {
   const [metric, setMetric] = useState("reads");
   const head = <h3>Firebase 使用情形 <small>Firestore 每日免費額度（Spark）· 與<a href={FB_CONSOLE} target="_blank" rel="noopener" style={{ color: "var(--text-3)" }}>控制台用量頁 ↗</a>同源</small></h3>;
   if (!u) return <section className="sm-sec">{head}<div className="sm-list"><div className="sm-empty">尚無用量資料：監控代理下一輪會開始讀取 Cloud Monitoring（服務帳戶需有「Monitoring 檢視者」角色）。</div></div></section>;
+  if (!u.ok && u.billing) return <section className="sm-sec">{head}
+    <div className="sm-list"><div className="sm-empty" style={{ textAlign: "left", lineHeight: 1.7 }}>
+      目前為 Spark 免費方案（未啟用帳單），Google 的 Cloud Monitoring API 不提供用量數字，請到
+      <a href={FB_CONSOLE} target="_blank" rel="noopener" style={{ color: "var(--text-1)" }}> Firebase 控制台用量頁 ↗</a> 查看。
+      每日免費額度：讀取 5 萬、寫入 2 萬、刪除 2 萬，台北 16:00（夏令 15:00）重置；額度用完時監控代理會開 Issue 並以 LINE／Email 通知。
+    </div></div></section>;
   if (!u.ok) return <section className="sm-sec">{head}
     <div className="sm-banner" style={{ color: "var(--warning)", background: "var(--warning-soft)" }}>
       讀取用量失敗：{u.error}{u.hint ? <><br />{u.hint}（<a href={FB_IAM} target="_blank" rel="noopener" style={{ color: "inherit" }}>開啟 IAM ↗</a>）</> : null}

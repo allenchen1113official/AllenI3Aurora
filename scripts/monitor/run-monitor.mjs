@@ -195,6 +195,12 @@ async function collectFirebaseUsage() {
   } catch (e) {
     const status = (e.response && e.response.status) || e.code || "";
     const msg = String((e.response && e.response.data && e.response.data.error && e.response.data.error.message) || e.message || e).slice(0, 240);
+    // Spark（未啟用帳單）方案：Cloud Monitoring API 一律拒絕；Allen 決定維持 Spark（2026-12-17），只顯示說明
+    const billing = /requires billing|enable billing|BILLING_DISABLED/i.test(msg);
+    if (billing) {
+      log("::notice::Firebase 使用情形：專案為 Spark 免費方案（未啟用帳單），Cloud Monitoring API 無法讀取用量；請改看 Firebase 控制台用量頁。");
+      return { ok: false, billing: true, project, generatedAt: new Date(now).toISOString(), error: "Spark 方案未啟用帳單，Cloud Monitoring API 不提供用量", hint: "" };
+    }
     const hint = /403|PERMISSION_DENIED/i.test(`${status} ${msg}`)
       ? (/has not been used|is disabled|SERVICE_DISABLED/i.test(msg)
         ? "請到 Google Cloud 主控台為專案啟用 Cloud Monitoring API（monitoring.googleapis.com）"
@@ -404,6 +410,7 @@ function summary(result) {
   const u = result.firebaseUsage, n = (x) => Number(x || 0).toLocaleString("en-US");
   if (u && u.ok) lines.push("", `### Firebase 使用情形（配額日起 ${core.fmtTpe(u.dayStart)}，${core.fmtTpe(u.reset)} 重置）`,
     `讀取 ${n(u.today.reads)}／${n(u.free.reads)}（${u.pct.reads}%）｜寫入 ${n(u.today.writes)}／${n(u.free.writes)}（${u.pct.writes}%）｜刪除 ${n(u.today.deletes)}／${n(u.free.deletes)}（${u.pct.deletes}%）`);
+  else if (u && u.billing) lines.push("", "### Firebase 使用情形", `Spark 方案無法以 API 讀取用量，請看 ${FS_CONSOLE}`);
   else if (u) lines.push("", "### Firebase 使用情形：讀取失敗", `${u.error}${u.hint ? `（${u.hint}）` : ""}`);
   if (actions.length) lines.push("", "### 本輪動作", ...actions.map((a) => `- ${a.ok ? "✔" : "✖"} ${a.kind} · ${a.file} · ${a.detail}`));
   const text = lines.join("\n");
