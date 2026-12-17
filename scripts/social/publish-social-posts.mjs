@@ -128,7 +128,14 @@ async function main() {
     clients.pc = createPodcastClient({ repo: ghRepo, token: ghToken, feed, driveDownload });
   }
   for (const ch of Object.keys(clients)) {
-    try { health[ch] = { ok: true, name: (await clients[ch].checkToken()).name || null, error: null }; }
+    try {
+      const ck = await clients[ch].checkToken();
+      health[ch] = { ok: true, name: ck.name || null, error: null };
+      if (ch === "th" && ck.mismatch) {
+        health[ch].warning = `THREADS_USER_ID（${ck.mismatch}）與 Token 本人的 Threads 使用者 ID（${ck.id}）不符，已改用 ${ck.id} 發文；請把 Secret THREADS_USER_ID 改成 ${ck.id}。`;
+        console.log(`::warning::${health[ch].warning}`);
+      }
+    }
     catch (e) { health[ch] = { ok: false, name: null, error: e.message }; }
   }
   // Token 有效期限（後台平台連線卡片顯示）：Meta Token 以 debug_token 查；查不到不影響發文
@@ -166,7 +173,7 @@ async function main() {
         ig: { ...chMeta("ig"), login: igSeed ? "instagram" : "facebook",
           ...(igToken ? { expiresAt: igToken.expiresAt, neverExpires: false, dataAccessExpiresAt: null } : metaExpFields()),
           refreshError: igToken ? igToken.refreshError : null },
-        th: { ...chMeta("th"), expiresAt: thToken ? thToken.expiresAt : null, refreshError: thToken ? thToken.refreshError : null },
+        th: { ...chMeta("th"), warning: (health.th && health.th.warning) || null, expiresAt: thToken ? thToken.expiresAt : null, refreshError: thToken ? thToken.refreshError : null },
         yt: chMeta("yt"),
         pc: { ...chMeta("pc"), feedUrl: "https://allenchen1113official.github.io/AllenI3Aurora/podcast.xml" },
       },
