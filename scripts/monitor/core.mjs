@@ -461,6 +461,70 @@ export function quotaMessage(ev, { runUrl = "", consoleUrl = "" } = {}) {
     html: lines.map((l) => `<p>${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/(https:\/\/\S+)/g, '<a href="$1">$1</a>')}</p>`).join("") };
 }
 
+/* ---------------- Firebase 使用情形（2026-12-17） ----------------
+   監控代理以 Cloud Monitoring API 讀 Firestore 每小時讀／寫／刪次數（與 Firebase 控制台「使用情形」同源），
+   依「配額日」（美西午夜起算，與每日免費配額同一個邊界）彙整今日用量、近 7 日與近 24 小時。
+   數字約有數分鐘延遲，僅供觀察趨勢；配額是否真的用完仍以 evaluateQuota 為準。 */
+export const FIRESTORE_FREE = { reads: 50000, writes: 20000, deletes: 20000 };
+export const USAGE_METRICS = ["reads", "writes", "deletes"];
+/* 目前配額日的起點（上一個美西午夜） */
+export function quotaDayStart(now = Date.now()) {
+  let s = nextQuotaReset(now - 26 * HOUR);
+  while (nextQuotaReset(s) <= now) s = nextQuotaReset(s);
+  return s;
+}
+/* 配額日標籤（美西日期 MM/DD） */
+function quotaDayLabel(ms) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", month: "numeric", day: "numeric" })
+    .formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+  return `${pad(+p.month)}/${pad(+p.day)}`;
+}
+/* hourly：{ reads:[{t,v}], writes:[…], deletes:[…] }，t＝該小時區間的結束時間（ms），v＝該小時次數
+   gauges：{ connections:{latest,max}, listeners:{latest,max} }（選用）
+   → { asOf, dayStart, reset, today:{reads,writes,deletes}, pct, status, reason, hourly:[24], daily:[7] } */
+export function summarizeFirestoreUsage(hourly, now = Date.now(), gauges = null) {
+  const dayStart = quotaDayStart(now), reset = nextQuotaReset(now);
+  const today = { reads: 0, writes: 0, deletes: 0 };
+  const hours = new Map(); // 小時起點 → 次數
+  const days = new Map();  // 配額日起點 → 次數
+  const starts = [dayStart];
+  for (let i = 0; i < 6; i++) starts.unshift(quotaDayStart(starts[0] - 1));
+  let last = NaN;
+  for (const k of USAGE_METRICS) {
+    for (const p of (hourly && hourly[k]) || []) {
+      const t = +p.t, v = +p.v;
+      if (!Number.isFinite(t) || !Number.isFinite(v) || t > now + HOUR) continue;
+      const at = t - 1; // 區間 (t-1h, t]
+      if (!(last >= t)) last = t;
+      if (at >= dayStart) today[k] += v;
+      const h = Math.floor(at / HOUR) * HOUR;
+      if (h > now - 24 * HOUR) { const o = hours.get(h) || { reads: 0, writes: 0, deletes: 0 }; o[k] += v; hours.set(h, o); }
+      const ds = starts.filter((s) => at >= s).pop();
+      if (ds != null) { const o = days.get(ds) || { reads: 0, writes: 0, deletes: 0 }; o[k] += v; days.set(ds, o); }
+    }
+  }
+  const pct = Object.fromEntries(USAGE_METRICS.map((k) => [k, Math.round((today[k] / FIRESTORE_FREE[k]) * 1000) / 10]));
+  const top = USAGE_METRICS.reduce((a, k) => (pct[k] > pct[a] ? k : a), "reads");
+  const NAME = { reads: "讀取", writes: "寫入", deletes: "刪除" };
+  const status = pct[top] >= 100 ? "fail" : pct[top] >= 80 ? "warn" : "ok";
+  const reason = status === "ok"
+    ? `今日用量正常（${NAME[top]}最高，${pct[top]}%）`
+    : `今日${NAME[top]}已用 ${today[top].toLocaleString("en-US")} 次（免費額度 ${pct[top]}%），${fmtTpe(reset)}（台北）重置`;
+  const curH = Math.floor(now / HOUR) * HOUR;
+  const hourlyOut = [];
+  for (let h = curH - 23 * HOUR; h <= curH; h += HOUR) hourlyOut.push({ t: h, ...(hours.get(h) || { reads: 0, writes: 0, deletes: 0 }) });
+  return {
+    asOf: Number.isFinite(last) ? last : null, dayStart, reset, today, pct, free: FIRESTORE_FREE, status, reason,
+    hourly: hourlyOut,
+    daily: starts.map((s) => ({ start: s, day: quotaDayLabel(s), ...(days.get(s) || { reads: 0, writes: 0, deletes: 0 }) })),
+    gauges: gauges || null,
+  };
+}
+/* 快照中的用量若已跨過配額日（代理太久沒回報），今日數字歸零顯示 */
+export function usageIsStale(u, now = Date.now()) {
+  return !u || !Number.isFinite(u.reset) || now >= u.reset;
+}
+
 /* ---------------- 整體彙整 ---------------- */
 /* snap：{ workflows:[{file,name,state,crons,runs,html}], data:{ "data/x.json": {json|null, err} }, claudeAgent?: 巡檢報告（已 normalize） } */
 export function evaluateAll(snap, now = Date.now()) {

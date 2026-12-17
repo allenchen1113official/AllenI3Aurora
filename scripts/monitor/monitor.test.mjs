@@ -313,3 +313,40 @@ test("Firestore 配額：辨識 RESOURCE_EXHAUSTED、算出美西午夜重置（
   assert.match(m.subject, /配額/);
   assert.match(m.html, /<a href="https:\/\/console\.firebase\.google\.com\/x">/);
 });
+
+/* ---------------- Firebase 使用情形（2026-12-17） ---------------- */
+test("Firebase 使用情形：依美西午夜切配額日並彙整今日、近 24 小時與近 7 日", () => {
+  const now = T("2026-12-17T01:30:00Z"); // 台北 12/17 09:30；配額日自台北 12/16 16:00（UTC 08:00）起
+  assert.equal(core.quotaDayStart(now), T("2026-12-16T08:00:00Z"));
+  assert.equal(core.quotaDayStart(T("2026-12-16T08:00:00Z")), T("2026-12-16T08:00:00Z"));
+  assert.equal(core.quotaDayStart(T("2026-07-01T06:59:00Z")), T("2026-06-30T07:00:00Z")); // 夏令
+  const hourly = {
+    reads: [
+      { t: T("2026-12-16T08:00:00Z"), v: 999 },   // 區間 07:00–08:00 → 前一配額日
+      { t: T("2026-12-16T09:00:00Z"), v: 30000 },
+      { t: T("2026-12-17T01:00:00Z"), v: 12000 },
+      { t: T("2026-12-12T12:00:00Z"), v: 5 },
+    ],
+    writes: [{ t: T("2026-12-17T00:00:00Z"), v: 400 }],
+    deletes: [],
+  };
+  const u = core.summarizeFirestoreUsage(hourly, now, { connections: { latest: 3, max: 9 } });
+  assert.deepEqual(u.today, { reads: 42000, writes: 400, deletes: 0 });
+  assert.equal(u.pct.reads, 84);
+  assert.equal(u.status, "warn");
+  assert.match(u.reason, /讀取已用 42,000 次/);
+  assert.equal(u.reset, T("2026-12-17T08:00:00Z"));
+  assert.equal(u.hourly.length, 24);
+  assert.equal(u.hourly.reduce((s, h) => s + h.reads, 0), 42000 + 999);
+  assert.equal(u.daily.length, 7);
+  assert.equal(u.daily[6].reads, 42000);
+  assert.equal(u.daily[5].reads, 999);
+  assert.equal(u.daily[5].day, "12/15");
+  assert.equal(u.daily.reduce((s, d) => s + d.reads, 0), 42000 + 999 + 5);
+  assert.equal(u.asOf, T("2026-12-17T01:00:00Z"));
+  assert.deepEqual(u.gauges.connections, { latest: 3, max: 9 });
+  assert.equal(core.summarizeFirestoreUsage({ reads: [{ t: now, v: 50000 }] }, now).status, "fail");
+  assert.equal(core.summarizeFirestoreUsage({}, now).status, "ok");
+  assert.ok(!core.usageIsStale(u, now));
+  assert.ok(core.usageIsStale(u, T("2026-12-17T08:00:00Z")));
+});

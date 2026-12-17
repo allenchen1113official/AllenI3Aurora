@@ -28,7 +28,8 @@ Claude 排程任務（產出）─┘   schedule-monitor.yml   │   「重新�
    - **自動重試**：`autoRetry` 的排程失敗（排程觸發、第一次嘗試、3 小時內）→ 重跑失敗的工作一次；再失敗就判定異常並告警。
    - **補跑**：GitHub 尖峰時會延遲甚至丟棄排程（實測 `*/10` 的社群發文、訂閱信常數小時才跑一次）。`catchUp` 的工作超過應觸發時間仍未執行 → 以 `workflow_dispatch` 補跑（dispatch 不受排程節流）。每輪最多 6 個動作。
 4. 告警（`MONITOR_ISSUES=off` 可關）：狀態為「異常／已停用」時開 Issue，恢復後留言並自動關閉。
-5. 快照寫入 Firestore `aurora_ops/schedule_status`，代理日誌寫 `aurora_ops/agent`；Step Summary 也有一份表格。
+5. Firebase 使用情形（2026-12-17）：以 Cloud Monitoring API 讀 Firestore 每小時讀／寫／刪次數（`document/*_ops_count`，沒資料時退回舊版 `*_count`）與連線數／即時監聽數，依配額日（美西午夜起算）彙整今日用量對免費額度的百分比、近 24 小時與近 7 日（`core.mjs` 的 `summarizeFirestoreUsage`），存在快照的 `firebaseUsage`，後台「Firebase 用量」分頁顯示。用到 80% 顯示「注意」、100% 顯示「異常」（只在面板與 Step Summary，配額真的用完仍由配額告警開 Issue）。
+6. 快照寫入 Firestore `aurora_ops/schedule_status`，代理日誌寫 `aurora_ops/agent`；Step Summary 也有一份表格。
 
 ## AllenI3Aurora Agent（Claude 排程巡檢與自動修復）
 
@@ -68,6 +69,7 @@ GitHub Actions 看不到 Claude 排程的執行內容，因此另有一個 Claud
 ## 設定
 
 - Secrets：沿用 `FIREBASE_SERVICE_ACCOUNT`（需「Cloud Datastore 使用者」）。未設定時代理照常監控與開 Issue，只是沒有快照與佇列。
+- Firebase 使用情形：同一個服務帳戶另需 **Monitoring 檢視者（`roles/monitoring.viewer`）**（GCP Console → 專案 `alleni3aurora` → IAM → 編輯該服務帳戶 → 新增角色），且專案已啟用 Cloud Monitoring API。缺權限時後台該區塊會顯示錯誤與提示，其他監控不受影響；不需更換金鑰或 Secret。
 - 規則：`firebase/firestore.rules` 新增 `aurora_ops`（管理者唯讀）與 `aurora_ops_requests`（管理者建立；只能把 queued 改 cancelled）。
 - 新增 workflow：不用改程式就會被監控（套用預設政策：不可後台觸發）。要開放觸發／自動重試／補跑，在 `registry.mjs` 的 `WORKFLOWS` 加一行。只對**冪等**的工作開 `autoRetry`／`catchUp`。
 - Claude 排程有增減時，更新 `registry.mjs` 的 `CLAUDE_TASKS`（cron 為台北時間）。

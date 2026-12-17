@@ -108,7 +108,8 @@ async function collect() {
     try { data[chk.file] = { json: JSON.parse(readFileSync(join(ROOT, chk.file), "utf8")) }; }
     catch (e) { data[chk.file] = { json: null, err: existsSync(join(ROOT, chk.file)) ? "JSON 解析失敗" : "檔案不存在" }; }
   }
-  return { workflows: list, data, claudeAgent: await collectAgentReport() };
+  const [claudeAgent, firebaseUsage] = await Promise.all([collectAgentReport(), collectFirebaseUsage()]);
+  return { workflows: list, data, claudeAgent, firebaseUsage };
 }
 
 /* AllenI3Aurora Agent（Claude 排程）寫在 Drive 的巡檢報告；讀不到不影響其他監控 */
@@ -130,6 +131,78 @@ async function collectAgentReport() {
     if (!rep) log("::warning::Agent 巡檢報告格式不符，已忽略");
     return rep;
   } catch (e) { log(`::warning::讀取 Agent 巡檢報告失敗：${e.message}`); return null; }
+}
+
+/* ---------------- Firebase 使用情形（Cloud Monitoring，2026-12-17） ----------------
+   與 Firebase 控制台「Firestore › 使用情形」同源：每小時讀／寫／刪次數＋連線數／即時監聽數。
+   服務帳戶（FIREBASE_SERVICE_ACCOUNT）需另加「Monitoring 檢視者（roles/monitoring.viewer）」；
+   權限不足或 API 未啟用時只記錄錯誤與設定提示，不影響其他監控。 */
+const USAGE_SERIES = {
+  reads:   ["firestore.googleapis.com/document/read_ops_count", "firestore.googleapis.com/document/read_count"],
+  writes:  ["firestore.googleapis.com/document/write_ops_count", "firestore.googleapis.com/document/write_count"],
+  deletes: ["firestore.googleapis.com/document/delete_ops_count", "firestore.googleapis.com/document/delete_count"],
+};
+const USAGE_GAUGES = { connections: "firestore.googleapis.com/network/active_connections", listeners: "firestore.googleapis.com/network/snapshot_listeners" };
+async function collectFirebaseUsage() {
+  const sa = env("FIREBASE_SERVICE_ACCOUNT");
+  if (!sa) return null;
+  const now = Date.now();
+  let project = "alleni3aurora";
+  try {
+    const cred = JSON.parse(sa);
+    project = cred.project_id || project;
+    const { google } = await import("googleapis");
+    const client = await new google.auth.GoogleAuth({ credentials: cred, scopes: ["https://www.googleapis.com/auth/monitoring.read"] }).getClient();
+    const start = core.quotaDayStart(core.quotaDayStart(now) - 6 * core.DAY + core.HOUR); // 涵蓋近 7 個配額日
+    const query = async (type, aligner, from) => {
+      const pts = [];
+      let pageToken = "";
+      do {
+        const r = await client.request({
+          url: `https://monitoring.googleapis.com/v3/projects/${project}/timeSeries`,
+          params: {
+            filter: `metric.type = "${type}"`, "interval.startTime": new Date(from).toISOString(), "interval.endTime": new Date(now).toISOString(),
+            "aggregation.alignmentPeriod": "3600s", "aggregation.perSeriesAligner": aligner, "aggregation.crossSeriesReducer": "REDUCE_SUM",
+            pageSize: 1000, ...(pageToken ? { pageToken } : {}),
+          },
+        });
+        for (const ts of (r.data && r.data.timeSeries) || []) for (const p of ts.points || []) {
+          const v = p.value || {};
+          pts.push({ t: Date.parse(p.interval.endTime), v: Number(v.int64Value ?? v.doubleValue ?? 0) });
+        }
+        pageToken = (r.data && r.data.nextPageToken) || "";
+      } while (pageToken);
+      return pts.sort((a, b) => a.t - b.t);
+    };
+    const hourly = {}, used = {};
+    for (const [k, types] of Object.entries(USAGE_SERIES)) {
+      hourly[k] = [];
+      for (const type of types) { // 新版 *_ops_count 沒資料時退回舊指標
+        const pts = await query(type, "ALIGN_SUM", start);
+        if (pts.length) { hourly[k] = pts; used[k] = type.split("/").pop(); break; }
+      }
+    }
+    const gauges = {};
+    for (const [k, type] of Object.entries(USAGE_GAUGES)) {
+      try {
+        const pts = await query(type, "ALIGN_MAX", now - 24 * core.HOUR);
+        if (pts.length) gauges[k] = { latest: pts[pts.length - 1].v, max: Math.max(...pts.map((p) => p.v)) };
+      } catch { /* 選用指標 */ }
+    }
+    const sum = core.summarizeFirestoreUsage(hourly, now, Object.keys(gauges).length ? gauges : null);
+    log(`Firebase 使用情形：讀 ${sum.today.reads}（${sum.pct.reads}%）／寫 ${sum.today.writes}（${sum.pct.writes}%）／刪 ${sum.today.deletes}（${sum.pct.deletes}%）`);
+    return { ok: true, project, generatedAt: new Date(now).toISOString(), metrics: used, ...sum };
+  } catch (e) {
+    const status = (e.response && e.response.status) || e.code || "";
+    const msg = String((e.response && e.response.data && e.response.data.error && e.response.data.error.message) || e.message || e).slice(0, 240);
+    const hint = /403|PERMISSION_DENIED/i.test(`${status} ${msg}`)
+      ? (/has not been used|is disabled|SERVICE_DISABLED/i.test(msg)
+        ? "請到 Google Cloud 主控台為專案啟用 Cloud Monitoring API（monitoring.googleapis.com）"
+        : "請在 IAM 為 FIREBASE_SERVICE_ACCOUNT 的服務帳戶加上「Monitoring 檢視者（roles/monitoring.viewer）」角色")
+      : "";
+    log(`::warning::讀取 Firebase 使用情形失敗：${status} ${msg}`);
+    return { ok: false, project, generatedAt: new Date(now).toISOString(), error: `${status} ${msg}`.trim(), hint };
+  }
 }
 
 /* ---------------- Firestore ---------------- */
@@ -328,6 +401,10 @@ function summary(result) {
     ...result.checks.map((c) => `| ${icon[c.eval.status]} | 資料：${c.label} | — | ${c.eval.reason} |`),
     ...result.claude.map((c) => `| ${icon[c.eval.status]} | Claude：${c.name} | ${core.fmtTpe(c.eval.nextExpected)} | ${c.eval.reason} |`),
   ];
+  const u = result.firebaseUsage, n = (x) => Number(x || 0).toLocaleString("en-US");
+  if (u && u.ok) lines.push("", `### Firebase 使用情形（配額日起 ${core.fmtTpe(u.dayStart)}，${core.fmtTpe(u.reset)} 重置）`,
+    `讀取 ${n(u.today.reads)}／${n(u.free.reads)}（${u.pct.reads}%）｜寫入 ${n(u.today.writes)}／${n(u.free.writes)}（${u.pct.writes}%）｜刪除 ${n(u.today.deletes)}／${n(u.free.deletes)}（${u.pct.deletes}%）`);
+  else if (u) lines.push("", "### Firebase 使用情形：讀取失敗", `${u.error}${u.hint ? `（${u.hint}）` : ""}`);
   if (actions.length) lines.push("", "### 本輪動作", ...actions.map((a) => `- ${a.ok ? "✔" : "✖"} ${a.kind} · ${a.file} · ${a.detail}`));
   const text = lines.join("\n");
   if (env("GITHUB_STEP_SUMMARY")) appendFileSync(env("GITHUB_STEP_SUMMARY"), text + "\n");
@@ -358,6 +435,7 @@ function buildStatus(snap, result, startedAt) {
     }),
     data: Object.fromEntries(Object.entries(snap.data).map(([k, v]) => [k, { err: v.err || "", json: v.json ? pickData(v.json) : null }])),
     claudeAgent: snap.claudeAgent || null,
+    firebaseUsage: snap.firebaseUsage || null,
   };
 }
 /* 快照只留新鮮度檢查需要的欄位（避免把整份日報塞進 Firestore） */
@@ -382,6 +460,7 @@ async function main() {
   const result = core.evaluateAll(snap, Date.now());
   await heal(result, touched);
   try { await alerts(result); } catch (e) { log(`::warning::Issue 告警失敗：${e.message}`); }
+  result.firebaseUsage = snap.firebaseUsage || null;
   summary(result);
   try { await writeSnapshot(db, snap, result, startedAt); } catch (e) { noteFs(e); fsQuota.checked = false; log(`::warning::寫入快照失敗：${e.message}`); }
   // 配額告警放在快照之後：讀取正常但寫入配額用完也抓得到
