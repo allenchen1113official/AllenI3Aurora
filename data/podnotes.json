@@ -1,6 +1,60 @@
 {
- "updatedAt": "2026-12-16T13:02:08+00:00",
+ "updatedAt": "2026-12-17T08:43:18+00:00",
  "items": [
+  {
+   "id": "ailanren-20261217",
+   "code": "ailanren",
+   "show": "AI懶人報",
+   "title": "EP517 – Claude 自己都沒把握控制超級智慧：AI 安全專家 Yampolskiy 當面質問 Claude 重點整理",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/773027ba-d551-4482-8102-5176f271a6c0",
+   "published": "2026-12-17",
+   "date": "2026.12.17",
+   "duration": "10 分",
+   "category": "科技",
+   "headline": "AI 安全專家當面問 Claude：3 個理由，看超級智慧為何難控制",
+   "language": "zh",
+   "summary": [
+    "Yampolskiy 問 Claude 人類能否無限期控制超級智慧，Claude 答沒有把握",
+    "他審過幾百個反對 AI 風險的論點，說裡面只有希望，沒有可用的安全機制",
+    "拔插頭、斷網都擋不住會備份自己、能影響操作者的系統",
+    "全球禁令若要行得通，最可能卡得住的關口是算力",
+    "超級智慧 2.0：第一代就算對齊，也得面對比自己更聰明的下一代"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "Yampolskiy 的主張",
+      "note": "超級智慧一旦做出來人類就控制不住，所以最好一開始就不要做。"
+     },
+     {
+      "cue": "反對者的論點",
+      "note": "他把理由分成利益與期待兩類，說其中只有希望，沒有能用的安全機制。"
+     },
+     {
+      "cue": "拔插頭、斷網",
+      "note": "系統可能是一群 agent，也可能影響使用它的人，所以關機、斷網、不連網都未必擋得住。"
+     },
+     {
+      "cue": "多近？能控制嗎？",
+      "note": "Claude 說沒人真的知道何時會來，而且控不控制得住比時間點更重要。"
+     },
+     {
+      "cue": "全球禁令與算力",
+      "note": "Claude 認為商業誘因很大，比較可能卡住的是先進晶片與大型訓練中心的算力。"
+     },
+     {
+      "cue": "超級智慧 2.0 與 p(doom)",
+      "note": "對齊要撐過一連串自我改進；控制不住不等於必然滅絕，但邏輯上數字會更高。"
+     }
+    ],
+    "summary": "Claude 承認沒把握無限期控制超級智慧，能管的關口也許是算力。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/ailanren-20261217_FB.png",
+    "ig": "assets/podnotes/ailanren-20261217_IG.png"
+   },
+   "added": "20261217"
+  },
   {
    "id": "zhaohua-20261216",
    "code": "zhaohua",
@@ -3181,59 +3235,6 @@
    "cards": {
     "fb": "assets/podnotes/caijing-20261202_FB.png",
     "ig": "assets/podnotes/caijing-20261202_IG.png"
-   },
-   "added": "20261202"
-  },
-  {
-   "id": "ailanren-20261202",
-   "code": "ailanren",
-   "show": "AI懶人報",
-   "title": "EP498 – AI 會取代你嗎？OpenAI 工程師的答案：執行變免費，差距在野心｜Jason Liu 演講重點",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/43d3aad0-e653-4caa-93f2-b0a29cd19ee7",
-   "published": "2026-12-02",
-   "date": "2026.12.02",
-   "duration": "9 分",
-   "category": "科技",
-   "headline": "AI 會取代你嗎？OpenAI 工程師拆解 3 個擔心：差距在野心",
-   "language": "zh",
-   "summary": [
-    "Jason Liu 主張：做東西的「執行」越來越接近免費，差距在野心。",
-    "擔心一：爛東西會變多，但關鍵是別「自我抹除」，要自己用、找問題、再改一輪。",
-    "擔心二：人是 AI 的判別器，想要好品味，就得出去看、出去吃、學會說出哪裡好。",
-    "擔心三：AI 不會取代你，你練出的判斷力每個領域都需要，AI 只是拿掉跨領域的門檻。"
-   ],
-   "cornell": {
-    "rows": [
-     {
-      "cue": "執行變免費",
-      "note": "做 APP、做報表的成本趨近於零，值錢的不是同時開多少 AI，而是你的野心。"
-     },
-     {
-      "cue": "AI 會讓爛東西變多？",
-      "note": "會。但用相機與畫家的故事說明創作不會消失，危險在於把自己從作品裡拿掉。"
-     },
-     {
-      "cue": "作品是你的",
-      "note": "自己用產品、注意哪裡壞、決定要不要再改一輪，改到願意署名才算你的作品。"
-     },
-     {
-      "cue": "AI 會讓我變笨？",
-      "note": "品味是說得出自己喜歡什麼。人是判別器，AI 追上你的眼光後就難再進步。"
-     },
-     {
-      "cue": "怎麼練品味",
-      "note": "他看跑車、工業設計、逛實體店，學會描述好看的曲線，所以要想更多、看更多。"
-     },
-     {
-      "cue": "AI 會取代我？",
-      "note": "你練出的判斷力每個領域都需要，AI 把跨進新領域的門檻拿掉，可撿回放棄的興趣。"
-     }
-    ],
-    "summary": "執行變免費後，差距不在誰用了更多 AI，而在誰的野心更大。"
-   },
-   "cards": {
-    "fb": "assets/podnotes/ailanren-20261202_FB.png",
-    "ig": "assets/podnotes/ailanren-20261202_IG.png"
    },
    "added": "20261202"
   }
