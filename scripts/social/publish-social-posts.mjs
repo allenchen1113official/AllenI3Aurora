@@ -28,7 +28,7 @@
      META_GRAPH_VERSION        選填，預設 v25.0
      SOCIAL_DRY_RUN            '1' 時只列出將執行的動作，不呼叫發文 API、不改資料
    ===================================================================== */
-import { runOnce, createFbGraph, createIgGraph, createThreadsGraph, LOCK_STALE_MS, isAuthError, CHANNEL_LABEL , fbNameMismatch, autoOffChannels } from "./core.mjs";
+import { runOnce, createFbGraph, createIgGraph, createThreadsGraph, LOCK_STALE_MS, isAuthError, CHANNEL_LABEL , fbNameMismatch, autoOffChannels, debugMetaToken } from "./core.mjs";
 import { threadsToken, instagramToken } from "./threads-token.mjs";
 import { createYouTubeClient } from "./youtube.mjs";
 import { createPodcastClient } from "./podcast.mjs";
@@ -131,6 +131,14 @@ async function main() {
     try { health[ch] = { ok: true, name: (await clients[ch].checkToken()).name || null, error: null }; }
     catch (e) { health[ch] = { ok: false, name: null, error: e.message }; }
   }
+  // Token 有效期限（後台平台連線卡片顯示）：Meta Token 以 debug_token 查；查不到不影響發文
+  let metaExp = null;
+  if (metaToken && (configured.fb || (configured.ig && !igSeed))) {
+    try { metaExp = await debugMetaToken({ token: metaToken, version }); }
+    catch (e) { metaExp = { error: e.message }; }
+  }
+  const metaExpFields = () => metaExp ? { expiresAt: metaExp.expiresAt || null, neverExpires: !!metaExp.neverExpires,
+    dataAccessExpiresAt: metaExp.dataAccessExpiresAt || null, expiryError: metaExp.error || null } : {};
   // 防呆：META_PAGE_ID 必須是「艾倫報報」粉專，名稱不符就暫停 FB，避免發到個人檔案或其他粉專。
   // Repo Variable META_PAGE_EXPECT_NAME 可改預期名稱；設為 * 關閉檢查。
   const expectName = env("META_PAGE_EXPECT_NAME") || "艾倫報報";
@@ -154,8 +162,10 @@ async function main() {
       tokenError: configured.fb ? (health.fb && health.fb.error) || null : "未設定 META_PAGE_TOKEN／META_PAGE_ID",
       pageName: (health.fb && health.fb.name) || null,
       channels: {
-        fb: chMeta("fb"),
-        ig: { ...chMeta("ig"), login: igSeed ? "instagram" : "facebook", expiresAt: igToken ? igToken.expiresAt : null, refreshError: igToken ? igToken.refreshError : null },
+        fb: { ...chMeta("fb"), ...metaExpFields() },
+        ig: { ...chMeta("ig"), login: igSeed ? "instagram" : "facebook",
+          ...(igToken ? { expiresAt: igToken.expiresAt, neverExpires: false, dataAccessExpiresAt: null } : metaExpFields()),
+          refreshError: igToken ? igToken.refreshError : null },
         th: { ...chMeta("th"), expiresAt: thToken ? thToken.expiresAt : null, refreshError: thToken ? thToken.refreshError : null },
         yt: chMeta("yt"),
         pc: { ...chMeta("pc"), feedUrl: "https://allenchen1113official.github.io/AllenI3Aurora/podcast.xml" },

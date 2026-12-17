@@ -740,3 +740,19 @@ test("Instagram Token 續期：graph.instagram.com ig_refresh_token", async () =
   assert.equal(r.token, "NEW");
   assert.equal(r.expiresAt, new Date(5184000 * 1000).toISOString());
 });
+
+/* ---------- Token 有效期限（debug_token） ---------- */
+import { debugMetaToken } from "./core.mjs";
+
+test("debugMetaToken：回傳到期時間；expires_at=0 視為永不過期", async () => {
+  const f = fakeFetch({ data: { app_id: "1042772758115808", type: "PAGE", expires_at: 0, data_access_expires_at: 1781000000 } });
+  const r = await debugMetaToken({ token: "PT", fetchImpl: f });
+  assert.match(f.reqs[0].url, /^https:\/\/graph\.facebook\.com\/v25\.0\/debug_token\?input_token=PT&access_token=PT$/);
+  assert.equal(r.neverExpires, true);
+  assert.equal(r.expiresAt, null);
+  assert.equal(r.dataAccessExpiresAt, new Date(1781000000 * 1000).toISOString());
+  assert.equal(r.appId, "1042772758115808");
+  const g = await debugMetaToken({ token: "UT", fetchImpl: fakeFetch({ data: { expires_at: 1770000000 } }) });
+  assert.equal(g.neverExpires, false);
+  assert.equal(g.expiresAt, new Date(1770000000 * 1000).toISOString());
+});

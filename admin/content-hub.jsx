@@ -130,7 +130,8 @@ const hubWhen = (r) => HUB_LIVE.map((ch) => r[ch] && r[ch].enabled && r[ch].publ
 function hubChannelHealth(meta, ch) {
   if (!meta || !meta.lastRunAt) return { ran: false };
   const c = meta.channels && meta.channels[ch];
-  if (c) return { ran: true, configured: !!c.configured, ok: !!c.ok, name: c.name, error: c.error, expiresAt: c.expiresAt || null, auto: c.auto !== false };
+  if (c) return { ran: true, configured: !!c.configured, ok: !!c.ok, name: c.name, error: c.error, expiresAt: c.expiresAt || null, neverExpires: !!c.neverExpires,
+    dataAccessExpiresAt: c.dataAccessExpiresAt || null, expiryError: c.expiryError || null, refreshError: c.refreshError || null, auto: c.auto !== false };
   return ch === "fb" ? { ran: true, configured: true, ok: !!meta.tokenOk, name: meta.pageName, error: meta.tokenError } : { ran: true, configured: false };
 }
 const healthTag = (h) => !h.ran ? ["draft", "尚未執行"] : h.auto === false && !h.ok ? ["draft", "手動發布中"] : !h.configured ? ["rejected", "尚未設定"] : h.ok ? ["published", h.auto === false ? "已連線・手動發布" : "已連線"] : ["failed", "需重新授權"];
@@ -1219,8 +1220,19 @@ function HubPlatforms({ list, meta, reload }) {
   const pending = (ch) => list.filter((r) => chOn(r, ch) && HUB_ACTIVE.includes(chState(r, ch))).length;
   const lastPub = (ch) => list.map((r) => chOn(r, ch) && chState(r, ch) === "published" && r[ch].publishedAt).filter(Boolean).sort().pop();
   const ENV = { fb: "META_PAGE_TOKEN／META_PAGE_ID", ig: "META_IG_USER_ID（沿用 META_PAGE_TOKEN）", th: "THREADS_USER_ID／THREADS_TOKEN", yt: "YT_CLIENT_ID／YT_CLIENT_SECRET／YT_REFRESH_TOKEN", pc: "GH_TOKEN（workflow 內建 GITHUB_TOKEN）／GDRIVE_SERVICE_ACCOUNT" };
-  const thExp = health.th.expiresAt ? Date.parse(health.th.expiresAt) : NaN;
-  const thDays = isFinite(thExp) ? Math.floor((thExp - Date.now()) / DAY) : null;
+  /* Token 有效期限（FB／IG／Threads）：排程器每輪回報；剩餘天數取 Token 到期與資料存取到期中較早者 */
+  const EXP_CH = ["fb", "ig", "th"];
+  const EXP_FIX = { fb: "重新產生粉專 Token 並更新 META_PAGE_TOKEN", ig: "IG 沿用 META_PAGE_TOKEN 時一併更新；使用 IG_TOKEN 時請重新產生並更新 IG_TOKEN", th: "重新產生長效 Token 並更新 THREADS_TOKEN" };
+  const daysLeft = (s) => { const t = s ? Date.parse(s) : NaN; return isFinite(t) ? Math.floor((t - Date.now()) / DAY) : null; };
+  const expInfo = Object.fromEntries(EXP_CH.map((ch) => {
+    const h = health[ch];
+    const tok = daysLeft(h.expiresAt), data = daysLeft(h.dataAccessExpiresAt);
+    const soon = [tok, data].filter((d) => d != null);
+    return [ch, { tok, data, min: soon.length ? Math.min(...soon) : null }];
+  }));
+  const expTone = (d) => d == null ? undefined : d < 7 ? "var(--warning)" : undefined;
+  const expText = (s, d) => `${tpMdHm(s)}（剩 ${Math.max(d, 0)} 天）`;
+  const expiring = EXP_CH.filter((ch) => health[ch].ok && expInfo[ch].min != null && expInfo[ch].min < 7);
   const broken = HUB_LIVE.filter((ch) => health[ch].ran && health[ch].configured && !health[ch].ok);
   const connected = HUB_LIVE.filter((ch) => health[ch].ok).length;
   const kv = (k, v, tone) => (
@@ -1242,6 +1254,7 @@ function HubPlatforms({ list, meta, reload }) {
     "結果不明不重送，避免重複發文；失敗可在內容庫重新核准",
     "某平台 Token 失效時只暫停該平台，其他平台照常發布",
     "Threads Token 每日自動續期，60 天到期日隨之順延",
+    "各平台 Token 有效期限由排程器每輪查詢（Meta Token 以 debug_token），剩不到 7 天會在本頁提醒",
     "每日台北 08:47 同步近 30 天貼文的觸及與互動（social-insights.yml）",
     "平台 Token 只存在 Repo Secrets 與排程器專用資料，不出現在前端",
   ];
@@ -1258,9 +1271,13 @@ function HubPlatforms({ list, meta, reload }) {
           {stale ? <div>排程器超過 45 分鐘未執行，請檢查 GitHub Actions 是否被停用。</div> : null}
         </div>
       ) : null}
-      {thDays != null && thDays < 7 ? (
+      {expiring.length ? (
         <div role="alert" style={{ ...card, padding: "12px 16px", borderColor: "var(--warning)", background: "var(--warning-soft)", fontSize: 13, color: "var(--text-1)", lineHeight: 1.7 }}>
-          Threads Token 將於 {tpMdHm(health.th.expiresAt)} 到期（剩 {Math.max(thDays, 0)} 天）。{health.th.refreshError ? "自動續期失敗：" + health.th.refreshError + "。" : ""}請重新產生長效 Token 並更新 THREADS_TOKEN。
+          {expiring.map((ch) => {
+            const h = health[ch], e = expInfo[ch];
+            const which = e.tok != null && e.tok === e.min ? ["Token", h.expiresAt] : ["資料存取權", h.dataAccessExpiresAt];
+            return <div key={ch}>{HUB_PF.find((p) => p.id === ch).name} {which[0]}將於 {tpMdHm(which[1])} 到期（剩 {Math.max(e.min, 0)} 天）。{h.refreshError ? "自動續期失敗：" + h.refreshError + "。" : ""}請{EXP_FIX[ch]}。</div>;
+          })}
         </div>
       ) : null}
 
@@ -1287,7 +1304,10 @@ function HubPlatforms({ list, meta, reload }) {
                   {p.live ? kv("排程中", pending(p.id) + " 筆") : null}
                   {p.id === "pc" ? kv("訂閱網址", <a href={PC_FEED_URL} target="_blank" rel="noreferrer" style={{ color: "var(--info)" }}>podcast.xml ↗</a>) : null}
                   {p.id === "pc" ? kv("已上架", list.filter((r) => chOn(r, "pc") && chState(r, "pc") === "published").length + " 集") : null}
-                  {p.id === "th" && h.expiresAt ? kv("Token 到期", tpMdHm(h.expiresAt), thDays != null && thDays < 7 ? "var(--warning)" : undefined) : null}
+                  {EXP_CH.includes(p.id) && h.ran && h.configured ? kv("Token 有效期限",
+                    h.expiresAt ? expText(h.expiresAt, expInfo[p.id].tok) : h.neverExpires ? "永不過期" : h.expiryError ? "查詢失敗" : "—",
+                    expTone(expInfo[p.id].tok)) : null}
+                  {EXP_CH.includes(p.id) && h.dataAccessExpiresAt ? kv("資料存取到期", expText(h.dataAccessExpiresAt, expInfo[p.id].data), expTone(expInfo[p.id].data)) : null}
                   {p.live && h.ran && h.configured === false ? kv("需要的 Secrets", ENV[p.id].split("／"), "var(--warning)") : null}
                 </div>
               </article>
