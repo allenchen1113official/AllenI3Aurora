@@ -73,6 +73,7 @@ const SECTIONS = [
   ] },
   { id: "reading", table: "aurora_reading", label: "待讀清單", fields: [
     { k: "sort", t: "number" }, { k: "title", t: "text" }, { k: "src", t: "text" }, { k: "pct", t: "number" },
+    { k: "url", t: "text" },
   ] },
   { id: "podcasts", table: "aurora_podcasts", label: "Podcast", fields: [
     { k: "sort", t: "number" }, { k: "title", t: "text" }, { k: "meta", t: "text" }, { k: "tone", t: "tone" },

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TENNOVAQ 智慧網球助理：產品 Roadmap、實踐計畫與實作規劃 — 艾倫報報</title>
+<meta name="description" content="TENNOVAQ One 智慧網球發球機：2027–2029 Roadmap、G0–G6 七道 Go/No-Go 關卡、前 90 天行動計畫、MVP 三層安全實作規劃、NT$100 萬預算對照與 12 項待驗證假設。艾倫報報 ALLEN I³ AURORA。">
+<link rel="icon" href="/AllenI3Aurora/assets/favicon-32x32.png">
+<link rel="stylesheet" href="/AllenI3Aurora/styles.css">
+<link rel="canonical" href="https://allenchen1113official.github.io/AllenI3Aurora/tennovaq.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TENNOVAQ 智慧網球助理：產品 Roadmap、實踐計畫與實作規劃 — 艾倫報報">
+<meta property="og:description" content="12 個月、NT$100 萬驗證 MVP：7 道關卡、13 週行動計畫、三層安全設計與 12 項待驗證假設。">
+<meta property="og:url" content="https://allenchen1113official.github.io/AllenI3Aurora/tennovaq.html">
+<meta property="og:image" content="https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 版面沿用 daily.html 的深色極光樣式（徽章、標題、區塊卡）；ILLUMINATION 啟發之踐用金色強調。內容為靜態文字，不讀資料、不用 innerHTML。 -->
+<style>
+  html, body { height: auto; }
+  body { margin: 0; min-height: 100vh; color: var(--text-2); }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-8, 28px) var(--gutter, 20px) var(--space-24, 96px); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand .mark { width: 36px; height: 36px; border-radius: 11px; background: var(--aurora-gradient); display: grid; place-items: center; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 15px; color: var(--text-on-accent, #06131a); }
+  .brand .name { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 18px; color: var(--text-1); letter-spacing: .02em; }
+  .back { font-size: 14px; color: var(--text-3); text-decoration: none; border: 1px solid var(--border); border-radius: var(--radius-pill, 999px); padding: 7px 15px; transition: .18s; }
+  .back:hover { color: var(--text-1); border-color: var(--border-strong); }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .badge { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; padding: 5px 12px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border); color: var(--text-2); background: var(--night-800); }
+  .badge.tag { background: var(--illumination-soft); color: var(--illumination); border-color: transparent; }
+  h1 { font-family: var(--font-display, system-ui); font-weight: 900; font-size: clamp(1.7rem, 4.6vw, 2.5rem); line-height: 1.18; letter-spacing: -.01em; color: var(--text-1); margin: 0 0 14px; }
+  h1 .g { background: var(--illumination-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .dek { color: var(--text-2); font-size: 1.02rem; line-height: 1.7; margin: 0 0 18px; max-width: 72ch; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 24px; }
+  .chips a { font-size: 13px; font-weight: 800; padding: 6px 13px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--illumination) 34%, transparent); background: var(--illumination-soft); color: var(--illumination); text-decoration: none; }
+  .chips a:hover { border-color: var(--illumination); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 22px; }
+  .kpi { border: 1px solid var(--border); border-radius: 18px; background: var(--night-800); padding: 14px 16px; }
+  .kpi .v { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.5rem; color: var(--text-1); line-height: 1.2; }
+  .kpi .l { font-size: 12.5px; color: var(--text-3); margin-top: 4px; line-height: 1.5; }
+  .section { border: 1px solid var(--border); border-radius: var(--radius-xl, 24px); background: var(--night-800); box-shadow: var(--shadow-card); overflow: hidden; margin: 0 0 20px; scroll-margin-top: 16px; }
+  .section > .sh { display: flex; align-items: center; gap: 10px; padding: 15px 20px; border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; }
+  .section > .sh .step { font-size: 12px; font-weight: 800; letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; background: var(--night-700); color: var(--text-3); border: 1px solid var(--border); }
+  .section > .sh .t { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.12rem; color: var(--text-1); }
+  .body { padding: 8px 20px 18px; }
+  .body p { margin: 10px 0; font-size: 14.5px; line-height: 1.8; color: var(--text-2); }
+  .body p.lead { font-size: 15px; color: var(--text-1); }
+  .body h3 { margin: 18px 0 8px; font-size: 1.02rem; color: var(--text-1); font-weight: 800; }
+  .body ul, .body ol { margin: 6px 0 10px; padding-left: 22px; font-size: 14.5px; line-height: 1.8; color: var(--text-2); }
+  .body li b, .body p b { color: var(--text-1); }
+  .tw { overflow-x: auto; margin: 8px 0 12px; border: 1px solid var(--border-subtle); border-radius: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; line-height: 1.6; }
+  th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-subtle); }
+  th { color: var(--text-1); font-weight: 800; background: var(--night-700); white-space: nowrap; }
+  td { color: var(--text-2); }
+  tr:last-child td { border-bottom: 0; }
+  td.k { color: var(--illumination); font-weight: 800; white-space: nowrap; }
+  td.n { white-space: nowrap; }
+  .wide table { min-width: 860px; }
+  .mid table { min-width: 640px; }
+  /* 泳道圖：列＝季度、欄＝泳道；關卡列用金色虛線；虛線框＝估算的上市時點。 */
+  .lanes table { min-width: 900px; table-layout: fixed; text-align: center; font-size: 12.5px; }
+  .lanes th, .lanes td { text-align: center; padding: 6px; border-bottom: 0; }
+  .lanes th.q, .lanes td.q { width: 74px; text-align: left; color: var(--text-3); font-weight: 700; white-space: nowrap; }
+  .lanes td .c { border: 1px solid var(--border); border-radius: 10px; padding: 7px 4px; color: var(--text-1); min-height: 34px; display: grid; place-items: center; line-height: 1.45; }
+  .lanes td .c.p { background: var(--illumination-soft); border-color: color-mix(in srgb, var(--illumination) 30%, transparent); }
+  .lanes td .c.e { border-style: dashed; }
+  .lanes tr.gate td { padding: 0 6px; }
+  .lanes tr.gate .gl { border-top: 1px dashed var(--border-strong); text-align: left; font-size: 11.5px; font-weight: 800; color: var(--text-3); padding: 3px 0 2px; }
+  .lanes tr.gate.hot .gl { border-top: 2px dashed var(--illumination); color: var(--illumination); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-3); margin: 4px 0 10px; }
+  .legend i { display: inline-block; width: 22px; height: 12px; border-radius: 4px; border: 1px solid var(--border); vertical-align: -1px; margin-right: 6px; }
+  .legend i.p { background: var(--illumination-soft); border-color: color-mix(in srgb, var(--illumination) 30%, transparent); }
+  .legend i.e { border-style: dashed; }
+  .legend i.g { border: 0; border-top: 2px dashed var(--illumination); border-radius: 0; height: 0; vertical-align: 3px; }
+  .flow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; font-size: 13px; font-weight: 800; }
+  .flow span { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--night-700); color: var(--text-1); }
+  .flow span.ok { border-color: color-mix(in srgb, var(--insight) 40%, transparent); background: var(--insight-soft); color: var(--insight); }
+  .flow span.bad { border-color: color-mix(in srgb, var(--illumination) 40%, transparent); background: var(--illumination-soft); color: var(--illumination); }
+  .flow i { font-style: normal; color: var(--text-4); }
+  .chain { counter-reset: c; list-style: none; padding-left: 0 !important; }
+  .chain li { counter-increment: c; position: relative; padding-left: 36px; margin: 8px 0; }
+  .chain li::before { content: counter(c); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 8px; background: var(--illumination); color: #1b1408; font-size: 12.5px; font-weight: 900; display: grid; place-items: center; }
+  .callout { margin: 12px 0; border-radius: 16px; padding: 12px 16px; background: var(--illumination-soft); border: 1px solid color-mix(in srgb, var(--illumination) 30%, transparent); font-size: 14px; line-height: 1.75; color: var(--text-1); }
+  .tagp, .tage { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; margin: 0 2px; white-space: nowrap; }
+  .tagp { color: var(--intelligence); background: var(--intelligence-soft); }
+  .tage { color: var(--illumination); background: var(--illumination-soft); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border-strong); background: var(--night-800); color: var(--text-1); cursor: pointer; font-family: inherit; text-decoration: none; }
+  .btn:hover { border-color: var(--brand); box-shadow: var(--focus-ring); }
+  .btn.primary { background: var(--aurora-gradient); color: var(--text-on-accent); border-color: transparent; }
+  .note { margin-top: 22px; font-size: 12.5px; color: var(--text-4); line-height: 1.6; border-top: 1px solid var(--border-subtle); padding-top: 16px; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 500; background: var(--night-700); color: var(--text-1); border: 1px solid var(--border); border-radius: var(--radius-md, 14px); padding: 10px 16px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 640px) { .wrap { padding-left: 16px; padding-right: 16px; } .body { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body class="aurora-bg">
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/AllenI3Aurora/"><span class="mark">I³</span><span class="name">艾倫報報</span></a>
+    <a class="back" href="/AllenI3Aurora/">← 回儀表板</a>
+  </div>
+
+  <div class="badges">
+    <span class="badge tag">產品規劃 · ILLUMINATION</span>
+    <span class="badge">TENNOVAQ One</span>
+    <span class="badge">V0.1 · 2026-12-18</span>
+  </div>
+
+  <h1>TENNOVAQ 智慧網球助理：<span class="g">12 個月、NT$100 萬</span>驗證 MVP 的 Roadmap 與實作規劃</h1>
+  <p class="dek">TENNOVAQ One 用 2027 年 12 個月、NT$1,000,000 完成 MVP 驗證，並在 2027 年 12 月的 G3 關卡決定是否投入 DVT；DVT 之後的量產模具、認證與上市需要另一輪資金。</p>
+
+  <nav class="chips" aria-label="章節導覽">
+    <a href="#summary">摘要與口徑</a>
+    <a href="#roadmap">Roadmap 2027–2029</a>
+    <a href="#gates">G0–G6 關卡</a>
+    <a href="#day90">前 90 天</a>
+    <a href="#mvp">MVP 實作規劃</a>
+    <a href="#wbs">工作分解與預算</a>
+    <a href="#vendor">委外與合約</a>
+    <a href="#risks">風險與假設</a>
+  </nav>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">NT$1,000,000</div><div class="l">MVP 預算 <span class="tagp">規劃書</span></div></div>
+    <div class="kpi"><div class="v">12 個月</div><div class="l">2027 全年完成 MVP 驗證</div></div>
+    <div class="kpi"><div class="v">7 道關卡</div><div class="l">G0–G6 Go/No-Go，G3 決定 DVT</div></div>
+    <div class="kpi"><div class="v">約 16 人月</div><div class="l">委外 4.0、自主 11.5 <span class="tage">估算</span></div></div>
+  </div>
+
+  <section class="section" id="summary">
+    <div class="sh"><span class="step">00</span><span class="t">摘要與口徑</span></div>
+    <div class="body">
+      <ul>
+        <li><b>Roadmap：</b>沿用規劃書時程（2027 Q1 需求 → Q2 EVT → Q3 Functional MVP → Q4 驗證 → 2028 DVT／PVT → 2028 Q3 上市評估），加上 G0–G6 七道 Go/No-Go 關卡，2028–2029 再延伸 Coach／Vision 訂閱與 Club。</li>
+        <li><b>前 90 天：</b>以「先驗證、後委外」去風險：第 1–4 週做商標檢索、競品拆解與使用者訪談，第 5–9 週發 RFP 並自製 works-like 驗證機，第 10–13 週選定供應商、寫完 PRD 並通過 G0。</li>
+        <li><b>實作：</b>以「三層安全」為核心（硬體急停直接斷電、韌體硬限制與狀態機、App 規則引擎檢查 LLM 課表）；App／Cloud／AI 估約 6–8 人月，現金預算只夠約 1.5 人月，其餘須自主開發，這是最大的預算假設。</li>
+      </ul>
+      <h3>口徑</h3>
+      <ul>
+        <li><span class="tagp">規劃書</span>規劃書 V1.0 或簡報原有的數字與說法，照原文保留，均為未經驗證的規劃假設。</li>
+        <li><span class="tage">估算</span>本頁新增的估算或建議，未經供應商報價或測試，需在對應關卡前驗證。</li>
+        <li>時間以台北時間、日曆季度計；前 90 天以 2027-01-04（週一）為第 1 週起點。</li>
+        <li>兩份來源有一處不一致：簡報寫 Basic 方案「免費」，規劃書只寫「基本發球控制」未寫價格；本頁暫依簡報視為免費，列入定價驗證。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap">
+    <div class="sh"><span class="step">01</span><span class="t">Roadmap 2027–2029：G3 是投入 DVT 的決策點</span></div>
+    <div class="body">
+      <p class="lead">時程沿用規劃書，關鍵決策點是 2027 年 12 月底的 G3：MVP 驗證過關才投入 DVT、開模與認證；2028 Q4 上市與 2029 的內容為估算。</p>
+      <div class="legend">
+        <span><i class="p"></i>產品線里程碑</span>
+        <span><i class="e"></i>估算的上市時點</span>
+        <span><i class="g"></i>G3：需 NT$100 萬以外的新資金</span>
+      </div>
+      <div class="tw lanes">
+        <table>
+          <thead><tr><th class="q">季度</th><th>產品線</th><th>硬體</th><th>韌體</th><th>App</th><th>AI</th><th>Cloud</th><th>商務／法規</th></tr></thead>
+          <tbody>
+            <tr><td class="q">2027 Q1</td><td><div class="c p">P1 立項<br>PRD v1.0</div></td><td><div class="c">P0 驗證機<br>RFP 選商</div></td><td><div class="c">協定規格<br>狀態機</div></td><td><div class="c">UX 流程<br>BLE 原型</div></td><td><div class="c">規則定義<br>程度分級</div></td><td></td><td><div class="c">商標檢索<br>訪談 20 人</div></td></tr>
+            <tr class="gate"><td colspan="8"><div class="gl">G0 · 2027-03 底 · 需求確認</div></td></tr>
+            <tr><td class="q">2027 Q2</td><td><div class="c p">EVT<br>原型</div></td><td><div class="c">EVT 原型<br>2 台</div></td><td><div class="c">馬達控制<br>安全鏈</div></td><td><div class="c">配對<br>手動發球</div></td><td><div class="c">規則引擎<br>v1</div></td><td><div class="c">帳號<br>資料同步</div></td><td><div class="c">法規諮詢<br>ID 與品牌</div></td></tr>
+            <tr class="gate"><td colspan="8"><div class="gl">G1 · 2027-06 底 · 硬體原型</div></td></tr>
+            <tr><td class="q">2027 Q3</td><td><div class="c p">Functional<br>MVP</div></td><td><div class="c">EVT 整合<br>改版</div></td><td><div class="c">課表執行<br>BLE 協定</div></td><td><div class="c">訓練模式<br>訓練紀錄</div></td><td><div class="c">LLM 課表<br>規則檢查</div></td><td><div class="c">課表 API</div></td><td><div class="c">定價問卷<br>預約測試</div></td></tr>
+            <tr class="gate"><td colspan="8"><div class="gl">G2 · 2027-09 底 · App 與 AI 整合</div></td></tr>
+            <tr><td class="q">2027 Q4</td><td><div class="c p">MVP<br>驗證</div></td><td><div class="c">場地測試<br>100 小時</div></td><td><div class="c">穩定化<br>簽章 OTA</div></td><td><div class="c">30 人測試<br>改版</div></td><td><div class="c">教練盲評<br>調整</div></td><td><div class="c">數據分析</div></td><td><div class="c">EMC 預測試<br>資金計畫</div></td></tr>
+            <tr class="gate hot"><td colspan="8"><div class="gl">G3 · 2027-12 底 · MVP 驗證：過關才投入 DVT（需新資金）</div></td></tr>
+            <tr><td class="q">2028 Q1–Q2</td><td><div class="c p">P2 DVT<br>PVT 準備</div></td><td><div class="c">DVT 設計<br>成本優化</div></td><td><div class="c">量產韌體<br>安全審查</div></td><td><div class="c">Play 正式<br>上架準備</div></td><td><div class="c">Vision<br>姿態 PoC</div></td><td><div class="c">訂閱<br>金流</div></td><td><div class="c">認證測試<br>FCC · CE · RED</div></td></tr>
+            <tr class="gate"><td colspan="8"><div class="gl">G4 · 2028-06 底 · 小批量與認證</div></td></tr>
+            <tr><td class="q">2028 Q3</td><td><div class="c p">上市評估</div></td><td><div class="c">PVT<br>小批量</div></td><td><div class="c">產線燒錄<br>測試</div></td><td><div class="c">Coach<br>介面</div></td><td><div class="c">Coach<br>推薦 v1</div></td><td><div class="c">Coach API</div></td><td><div class="c">通路<br>保固售後</div></td></tr>
+            <tr class="gate"><td colspan="8"><div class="gl">G5 · 2028-09 底 · Launch Readiness</div></td></tr>
+            <tr><td class="q">2028 Q4</td><td><div class="c e">One 上市</div></td><td><div class="c e">量產</div></td><td><div class="c">OTA 維運</div></td><td><div class="c e">訂閱上線</div></td><td><div class="c">Vision<br>Beta</div></td><td><div class="c">監控維運</div></td><td><div class="c e">上市<br>B2B 試點</div></td></tr>
+            <tr class="gate"><td colspan="8"><div class="gl">G6 · 2028-12 底 · Phase 3 啟動（估算）</div></td></tr>
+            <tr><td class="q">2029</td><td><div class="c p">P3 Club<br>生態系</div></td><td><div class="c">二代機<br>評估</div></td><td><div class="c">多機協同</div></td><td><div class="c">Club<br>教練端</div></td><td><div class="c">訓練資料<br>平台</div></td><td><div class="c">Club SaaS<br>多租戶</div></td><td><div class="c">國際通路<br>俱樂部合作</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>每條虛線是一道關卡，關卡沒過，下一季的工作就不啟動；金色粗線 G3 之後的工作需要 NT$100 萬以外的新資金。</p>
+    </div>
+  </section>
+
+  <section class="section" id="gates">
+    <div class="sh"><span class="step">02</span><span class="t">G0–G6 Go/No-Go 關卡</span></div>
+    <div class="body">
+      <p>Go 條件除註明 <span class="tagp">規劃書</span> 外皆為 <span class="tage">估算</span>。</p>
+      <div class="tw wide">
+        <table>
+          <thead><tr><th>關卡</th><th>時點</th><th>對應規劃書</th><th>Go 條件</th><th>未通過時</th></tr></thead>
+          <tbody>
+            <tr><td class="k">G0</td><td class="n">2027-03 底</td><td>M1 需求確認</td><td>商標無高風險近似；20 位受訪者中 ≥ 60% 有自主練習需求；≥ 3 家有效報價且 EVT 報價 ≤ 科目預算 110%；P0 能以 3 種速度連續發球</td><td>改名、縮小規格，或延一季重新招標</td></tr>
+            <tr><td class="k">G1</td><td class="n">2027-06 底</td><td>M2 硬體原型</td><td>EVT 連續 100 球無卡球；實測球速涵蓋 30–100 km/h 以上；三種旋轉可辨識；急停斷電 ≤ 100 毫秒</td><td>動用預備金改版一次；再不過則換供應商或停案</td></tr>
+            <tr><td class="k">G2</td><td class="n">2027-09 底</td><td>M3 App 整合、M4 AI 整合</td><td>App 可配對並執行 6 種模式；規則引擎攔截測試 0 筆超限；斷線 2 秒內停止供球</td><td>凍結 AI 課表，以內建模式進入 Q4 測試</td></tr>
+            <tr><td class="k">G3</td><td class="n">2027-12 底</td><td>M5 MVP 驗證</td><td>30 名使用者與 100 小時設備測試完成 <span class="tagp">規劃書</span> 且無安全事故；SUS ≥ 70；落地成本 ≤ US$430 × 1.2；≥ 40% 受測者願以目標價購買；DVT／PVT 資金到位</td><td>不進 DVT：重新定價、改走 B2B 優先，或停案</td></tr>
+            <tr><td class="k">G4</td><td class="n">2028-06 底</td><td>2028 Q2 小批量及認證規劃</td><td>DVT 設計驗證通過；認證預測試無重大不符合；PVT 報價與交期確定</td><td>上市延後一季</td></tr>
+            <tr><td class="k">G5</td><td class="n">2028-09 底</td><td>2028 Q3 Launch Readiness</td><td>目標市場認證取得；保固、售後與退貨流程就緒；定價與通路定案</td><td>延後上市，先小量直售</td></tr>
+            <tr><td class="k">G6</td><td class="n">2028-12 底</td><td>Phase 3（2029 起）</td><td>上市後一季的銷量、退貨率與訂閱轉換達當時設定的目標</td><td>Phase 3 延後，資源集中在 One 與 Coach</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="day90">
+    <div class="sh"><span class="step">03</span><span class="t">前 90 天行動計畫（2027-01-04 至 2027-04-02）</span></div>
+    <div class="body">
+      <p class="lead">前 13 週用最少的錢回答三個問題：名字能不能用、使用者要不要、雙輪機構做不做得出來，並在第 13 週的 G0 決定是否簽約投入 EVT。日期與週次為 <span class="tage">估算</span>。</p>
+      <p><b>角色：</b>PO 產品負責人 · FW 韌體／電控 · APP App 與 Cloud（建議自主）· ME 機構設計（委外）· TM 商標代理人 · RA 法規顧問 · QA 測試員（可由 PO 兼任）。</p>
+      <div class="tw wide">
+        <table>
+          <thead><tr><th>週</th><th>開始</th><th>行動</th><th>負責</th><th>產出</th><th>驗收標準</th></tr></thead>
+          <tbody>
+            <tr><td class="k">W1</td><td class="n">01-04</td><td>專案啟動：章程、決策規則、預算記帳表；委託台灣、美國、歐盟、日本、中國商標檢索</td><td class="n">PO、TM</td><td>專案章程、預算追蹤表、檢索委任</td><td>章程寫明 G0 條件與簽核人；五地檢索已委託或完成官方資料庫初查</td></tr>
+            <tr><td class="k">W2</td><td class="n">01-11</td><td>競品清單（雙輪／三輪、插電／電池、有無 App）；訪談腳本與招募</td><td class="n">PO</td><td>競品矩陣 v1、訪談腳本、受訪者名單</td><td>至少 8 款競品，每款附官方價格與規格來源；名單至少 25 人</td></tr>
+            <tr><td class="k">W3</td><td class="n">01-18</td><td>取得 1 台競品拆解量測；第 1 批訪談 8 人</td><td class="n">PO、ME</td><td>拆解報告、8 份訪談紀錄</td><td>報告含馬達型式、輪徑、供球方式、電池規格與照片</td></tr>
+            <tr><td class="k">W4</td><td class="n">01-25</td><td>第 2 批訪談 12 人（含 3 位教練、2 家俱樂部或球場）；判讀商標初查結果</td><td class="n">PO、TM</td><td>訪談綜整、商標風險判讀</td><td>20 人完成；痛點與願付價格區間有排序；商標結論三擇一：可用／需改名／需律師意見</td></tr>
+            <tr><td class="k">W5</td><td class="n">02-01</td><td>PRD v0.5（需求編號化）；機構與電控 RFP 草稿；works-like 驗證機零件下單</td><td class="n">PO、FW</td><td>PRD v0.5、RFP v1、採購單</td><td>每條需求有編號與驗收方法；零件採購 ≤ NT$40,000</td></tr>
+            <tr><td class="k">W6</td><td class="n">02-08</td><td>春節週（供應商可能停工 1–2 週）：RFP 寄給至少 5 家候選；起草 BLE 協定</td><td class="n">PO、APP</td><td>RFP 寄送紀錄、協定 v0.1</td><td>至少 5 家確認收到；協定涵蓋指令、狀態回報與心跳</td></tr>
+            <tr><td class="k">W7</td><td class="n">02-15</td><td>組裝 works-like 驗證機 P0（鋁擠型骨架＋雙輪＋現成驅動）；Flutter App 骨架可 BLE 連線與啟停</td><td class="n">PO、FW、APP</td><td>P0 驗證機、App 骨架</td><td>P0 能以 3 種輪速發球；手機能啟動與停止</td></tr>
+            <tr><td class="k">W8</td><td class="n">02-22</td><td>P0 量測：雷達測速、落點散佈、輪速差與旋轉；供應商問答會</td><td class="n">PO、QA</td><td>P0 測試報告</td><td>每組設定至少 30 球；記錄球速變異與落點半徑</td></tr>
+            <tr><td class="k">W9</td><td class="n">03-01</td><td>收報價與技術提案，依評分表評比</td><td class="n">PO</td><td>供應商評分表</td><td>至少 3 家有效報價；權重：技術 30、成本 25、IP 條款 20、交期 15、溝通 10</td></tr>
+            <tr><td class="k">W10</td><td class="n">03-08</td><td>面談與工廠訪視 2–3 家；談 IP 與交付條款；系統架構 v1</td><td class="n">PO、FW</td><td>訪視紀錄、架構 v1、合約要點清單</td><td>優選廠商書面同意交付原始碼、圖面與 BOM</td></tr>
+            <tr><td class="k">W11</td><td class="n">03-15</td><td>PRD v1.0 定稿；EVT 規格凍結；測試計畫 v1；諮詢法規顧問</td><td class="n">PO、RA</td><td>PRD v1.0、EVT 規格書、測試計畫 v1</td><td>MVP 必做項全部有驗收數字；顧問列出目標市場初步適用法規</td></tr>
+            <tr><td class="k">W12</td><td class="n">03-22</td><td>以實際報價重編預算；更新風險清單；準備 G0 審查資料</td><td class="n">PO</td><td>預算 v2、風險清單 v2</td><td>報價總額 ≤ 科目預算，或附刪減方案</td></tr>
+            <tr><td class="k">W13</td><td class="n">03-29</td><td>G0 Go/No-Go 審查；通過後簽約並支付首期款</td><td class="n">PO</td><td>G0 決議紀錄、委外合約</td><td>G0 條件全數達成；付款依里程碑</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mvp">
+    <div class="sh"><span class="step">04</span><span class="t">MVP 實作規劃：設備不信任任何上游</span></div>
+    <div class="body">
+      <p class="lead">急停與開蓋直接切斷馬達電源，韌體守絕對上限與狀態機，App 規則引擎再把 LLM 課表擋在使用者程度範圍內。以下技術選型皆為 <span class="tage">估算</span> 建議，需在 W10 架構 v1 定案。</p>
+
+      <h3>系統分解</h3>
+      <div class="tw wide">
+        <table>
+          <thead><tr><th>模組</th><th>職責</th><th>建議選型</th><th>負責</th></tr></thead>
+          <tbody>
+            <tr><td class="k">發球機構</td><td>雙輪出球、供球撥盤、儲球 100–120 顆 <span class="tagp">規劃書</span></td><td>2 顆外轉子 BLDC＋FOC 驅動；供球用 DC 減速馬達＋光電計球</td><td class="n">ME 委外</td></tr>
+            <tr><td class="k">方向機構</td><td>左右擺頭、電子仰角</td><td>步進馬達或伺服＋限位開關；仰角用導螺桿或線性推桿</td><td class="n">ME 委外</td></tr>
+            <tr><td class="k">主控 MCU</td><td>BLE／Wi-Fi、課表執行、狀態機、OTA</td><td>ESP32-S3 類（BLE 5＋Wi-Fi）</td><td class="n">FW</td></tr>
+            <tr><td class="k">馬達驅動</td><td>輪速閉環、電流與溫度監控</td><td>EVT 用現成 FOC 驅動板，DVT 再整合到主板</td><td class="n">FW＋ME</td></tr>
+            <tr><td class="k">硬體安全鏈</td><td>急停、開蓋停機、防傾倒</td><td>急停開關與開蓋微動開關串聯，直接切斷馬達電源，不經軟體</td><td class="n">ME＋FW</td></tr>
+            <tr><td class="k">電源</td><td>可換式電池、BMS、電量</td><td>優先評估現成電動工具電池平台，降低電池設計與運輸測試負擔</td><td class="n">ME＋RA</td></tr>
+            <tr><td class="k">感測</td><td>轉速、電流、溫度、卡球、傾倒</td><td>霍爾或編碼器、NTC、光電、IMU</td><td class="n">FW</td></tr>
+            <tr><td class="k">機身操作</td><td>啟停、急停、配對鍵、燈號與蜂鳴</td><td>實體按鍵；配對需長按</td><td class="n">ME＋FW</td></tr>
+            <tr><td class="k">App（TENNOVAQ Play）</td><td>配對、控制、模式、紀錄、AI 課表</td><td>Flutter；本機 SQLite；離線可用</td><td class="n">APP 自主</td></tr>
+            <tr><td class="k">規則引擎</td><td>依程度與課表規則檢查參數</td><td>規則寫成 JSON，App 與 Cloud 共用同一份</td><td class="n">APP 自主</td></tr>
+            <tr><td class="k">Cloud</td><td>帳號、同步、課表 API、分析</td><td>FastAPI＋PostgreSQL＋物件儲存 <span class="tagp">規劃書</span>；託管登入服務</td><td class="n">APP 自主</td></tr>
+            <tr><td class="k">AI</td><td>課表生成、使用者分級</td><td>LLM API 只輸出 JSON 課表，不連設備</td><td class="n">APP 自主</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>指令鏈與三層安全</h3>
+      <ol class="chain">
+        <li>使用者輸入程度、目標與時間，App 呼叫 Cloud 的課表 API。</li>
+        <li>LLM 依固定 JSON schema 產生課表；schema 不符直接丟棄並重試一次。</li>
+        <li>規則引擎依使用者程度檢查每一步；超出範圍時整份課表退回並顯示原因，不自動改數字，避免使用者不知情。</li>
+        <li>使用者在 App 確認課表後，才經 BLE 下發到設備。</li>
+        <li>韌體再檢查絕對上限（球速、間隔、角度、斜率）；不合法的指令回報錯誤碼並維持原狀態。</li>
+        <li>狀態機決定能否發球；急停與開蓋由硬體安全鏈直接斷電，任何軟體都無法覆寫。</li>
+      </ol>
+      <div class="callout">核心發球功能（手動發球與內建模式）全部在設備與 App 本機完成，不需雲端 <span class="tagp">規劃書</span>。</div>
+
+      <h3>BLE 協定草案</h3>
+      <p>設備提供一個自訂 GATT 服務，加上標準的裝置資訊與電量服務。封包格式：版本 1 byte、序號 2 bytes、指令碼 1 byte、長度 1 byte、內容、CRC16。</p>
+      <div class="tw mid">
+        <table>
+          <thead><tr><th>特徵值</th><th>方向</th><th>內容</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Command</td><td>App 寫入（需回應）</td><td>ARM、START、PAUSE、RESUME、STOP、SET_PARAM、LOAD_PROGRAM</td></tr>
+            <tr><td class="k">Program</td><td>App 寫入（分段）</td><td>課表步驟清單：球速 km/h、間隔 0.1 秒、旋轉 −100 到 100、水平角、仰角、球數</td></tr>
+            <tr><td class="k">Status</td><td>設備通知 5 Hz</td><td>狀態、故障碼、已發球數、輪速、電量、溫度</td></tr>
+            <tr><td class="k">Heartbeat</td><td>App 每 500 毫秒寫入</td><td>設備 2 秒收不到即暫停供球並降速</td></tr>
+            <tr><td class="k">OTA</td><td>App 寫入（分段）</td><td>韌體映像；設備驗證簽章後才切換</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>配對使用 BLE LE Secure Connections 與綁定，且需在機身長按配對鍵，確保使用者人在現場。</li>
+        <li>每個寫入指令的序號必須遞增，重複或倒退的序號一律拒絕，防止重放。</li>
+        <li>清除故障（CLEAR_FAULT）只能在機身按鍵操作，App 不能遠端解除。</li>
+      </ul>
+
+      <h3>安全狀態機</h3>
+      <div class="flow" aria-label="狀態機流程">
+        <span>BOOT</span><i>→</i><span>IDLE</span><i>→</i><span>ARMED</span><i>→</i><span class="ok">RUNNING</span><i>⇄</i><span>PAUSED</span><i>→</i><span>IDLE</span>
+      </div>
+      <div class="flow" aria-label="故障流程">
+        <span>任何狀態</span><i>→</i><span class="bad">FAULT／E-STOP</span><i>→</i><span>機身按鍵解除</span><i>→</i><span>IDLE</span>
+      </div>
+      <p>狀態機放在韌體裡，App 與 AI 只能送「開始、暫停、繼續、停止」等請求；進入 FAULT 或 E-STOP 後，App 送任何指令都無法解除，必須有人在機器旁按鍵確認。</p>
+
+      <h3>韌體與規則引擎分工</h3>
+      <div class="tw mid">
+        <table>
+          <thead><tr><th>項目</th><th>韌體（最後一道防線）</th><th>規則引擎（App／Cloud）</th></tr></thead>
+          <tbody>
+            <tr><td class="k">球速</td><td>絕對上限 120 km/h <span class="tagp">規劃書</span>、加速斜率限制</td><td>依程度設上限，例如初級 ≤ 50 km/h <span class="tage">估算</span></td></tr>
+            <tr><td class="k">發球間隔</td><td>硬下限 2 秒 <span class="tagp">規劃書</span></td><td>依課表與休息規則拉長</td></tr>
+            <tr><td class="k">角度</td><td>機構限位與軟體限位</td><td>依慣用手與訓練目標選範圍</td></tr>
+            <tr><td class="k">單次球數</td><td>不超過儲球量、卡球偵測</td><td>依疲勞規則限制單節時間與球數</td></tr>
+            <tr><td class="k">斷線</td><td>自主暫停供球並降速</td><td>不負責</td></tr>
+            <tr><td class="k">LLM 輸出</td><td>不知道 LLM 的存在</td><td>schema 驗證、程度檢查、退回並說明</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>App 畫面清單（MVP，14 個）</h3>
+      <ol>
+        <li>歡迎與登入（可略過，離線使用）</li>
+        <li>搜尋設備與配對（引導長按機身配對鍵）</li>
+        <li>設備首頁：電量、球數、溫度、韌體版本、故障通知</li>
+        <li>快速發球：球速、旋轉、間隔、方向、仰角手動設定</li>
+        <li>訓練模式選單：Beginner、Intermediate、Advanced、Endurance、Footwork、Random <span class="tagp">規劃書</span></li>
+        <li>模式詳情與微調</li>
+        <li>執行中畫面：大字狀態、暫停與停止大按鈕、剩餘球數</li>
+        <li>AI 課表：輸入程度、目標、時間 → 生成 → 規則檢查結果 → 確認下發</li>
+        <li>課表庫：系統課表與我的課表</li>
+        <li>訓練紀錄列表與單次詳情，可匯出 CSV</li>
+        <li>訓練後回饋：自覺強度、滿意度、問題回報</li>
+        <li>個人檔案：程度、慣用手、目標</li>
+        <li>故障說明：錯誤碼、原因與處理步驟</li>
+        <li>設定：單位、韌體更新、隱私與資料刪除、關於</li>
+      </ol>
+
+      <h3>資料模型</h3>
+      <div class="tw mid">
+        <table>
+          <thead><tr><th>實體</th><th>主要欄位</th><th>存放</th></tr></thead>
+          <tbody>
+            <tr><td class="k">User</td><td>id、email、建立時間、隱私同意版本</td><td>Cloud</td></tr>
+            <tr><td class="k">PlayerProfile</td><td>程度、慣用手、目標、每週可練時間</td><td>App＋Cloud</td></tr>
+            <tr><td class="k">Device</td><td>序號、型號、韌體版本、綁定使用者</td><td>App＋Cloud</td></tr>
+            <tr><td class="k">FirmwareRelease</td><td>版本、簽章雜湊、發布日、相容硬體版次</td><td>Cloud</td></tr>
+            <tr><td class="k">Drill</td><td>名稱、來源（系統／自訂／AI）、程度、步驟數</td><td>App＋Cloud</td></tr>
+            <tr><td class="k">DrillStep</td><td>順序、球速、旋轉、間隔、水平角、仰角、球數</td><td>App＋Cloud</td></tr>
+            <tr><td class="k">TrainingPlan</td><td>使用者、LLM 模型與提示版本、原始 JSON、規則檢查結果</td><td>Cloud</td></tr>
+            <tr><td class="k">Session</td><td>使用者、設備、課表、開始與結束時間、發球數</td><td>App（離線）→ 同步 Cloud</td></tr>
+            <tr><td class="k">SessionEvent</td><td>時間、事件類型（發球、暫停、故障）、參數快照</td><td>App → 同步 Cloud</td></tr>
+            <tr><td class="k">Feedback</td><td>Session、自覺強度、滿意度、文字回饋</td><td>App＋Cloud</td></tr>
+            <tr><td class="k">FaultLog</td><td>設備、故障碼、狀態、韌體版本、時間</td><td>App＋Cloud</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>資料最小化：MVP 不收集影像、位置與健康資料；使用者可在 App 刪除帳號與全部紀錄。</p>
+
+      <h3>測試計畫</h3>
+      <div class="tw wide">
+        <table>
+          <thead><tr><th>類別</th><th>測試</th><th>方法</th><th>通過標準</th></tr></thead>
+          <tbody>
+            <tr><td class="k">發球性能</td><td>球速準確度</td><td>雷達測速槍，每組設定 30 球</td><td>與設定值誤差 ≤ ±5 km/h，變異係數 ≤ 5%</td></tr>
+            <tr><td class="k">發球性能</td><td>落點重複性</td><td>場地網格標記或影像判讀，每組 30 球</td><td>95% 落在半徑 1 公尺內</td></tr>
+            <tr><td class="k">發球性能</td><td>旋轉</td><td>手機 240 fps 慢動作判讀</td><td>平擊、上旋、下旋可清楚區分</td></tr>
+            <tr><td class="k">安全</td><td>急停</td><td>示波器量測斷電時間，碼錶量測輪停時間</td><td>馬達斷電 ≤ 100 毫秒、輪停 ≤ 3 秒</td></tr>
+            <tr><td class="k">安全</td><td>開蓋、卡球、過流、過熱、傾倒</td><td>故障注入，每項 20 次</td><td>100% 進入故障狀態，需機身按鍵解除</td></tr>
+            <tr><td class="k">通訊</td><td>BLE 距離與斷線</td><td>戶外球場實測</td><td>20 公尺內穩定；斷線 2 秒內停止供球</td></tr>
+            <tr><td class="k">通訊</td><td>協定模糊測試</td><td>送 10,000 筆隨機或畸形封包</td><td>無任何非預期動作</td></tr>
+            <tr><td class="k">AI</td><td>規則引擎攔截</td><td>單元測試＋100 組刻意誘導超限的提示</td><td>0 筆超限指令到達設備</td></tr>
+            <tr><td class="k">電源</td><td>續航</td><td>標準課表連續運轉</td><td>≥ 2 小時（規劃書目標 2–4 小時）</td></tr>
+            <tr><td class="k">耐久</td><td>累積運轉</td><td>多台輪替、記錄故障</td><td>累積 100 小時 <span class="tagp">規劃書</span>，無安全事故</td></tr>
+            <tr><td class="k">使用者</td><td>場地測試</td><td>30 名目標使用者 <span class="tagp">規劃書</span>：初級 10、中級 10、高階 5、教練 5</td><td>SUS ≥ 70、任務成功率 ≥ 90%</td></tr>
+            <tr><td class="k">法規</td><td>EMC 預測試</td><td>實驗室預掃描（非認證）</td><td>找出主要超標頻段，列入 DVT 改善</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="wbs">
+    <div class="sh"><span class="step">05</span><span class="t">MVP 工作分解與預算對照</span></div>
+    <div class="body">
+      <p class="lead">MVP 總工作量估約 16 人月 <span class="tage">估算</span>，約 4 人月以現金委外、約 11.5 人月需自主投入；NT$1,000,000 只買得到委外那 4 人月加原型與測試費用，自主投入的時間未計入現金預算。</p>
+      <p>委外單價假設 NT$100,000–150,000／人月 <span class="tage">估算，需以報價確認</span>。各科目金額沿用規劃書，以下是科目內的分配建議。</p>
+      <div class="tw wide">
+        <table>
+          <thead><tr><th>WBS</th><th>工作包</th><th>期間</th><th>人月</th><th>科目內分配</th><th>規劃書科目（NT$）</th></tr></thead>
+          <tbody>
+            <tr><td class="k">1</td><td>專案管理、供應商管理、里程碑驗收</td><td class="n">全期</td><td>自主 2.0</td><td>差旅、工具、文件 50,000</td><td>專案管理 50,000</td></tr>
+            <tr><td class="k">2</td><td>商標檢索、競品拆解、使用者訪談、定價問卷</td><td class="n">Q1–Q3</td><td>自主 1.0</td><td>商標代理 25,000、競品取得 20,000、訪談謝禮 5,000</td><td>市場調查及商務 50,000</td></tr>
+            <tr><td class="k">3</td><td>P0 驗證機、雙輪模組設計、EVT 原型 2 台</td><td class="n">Q1–Q3</td><td>委外 1.2、自主 0.5</td><td>P0 零件 40,000、設計 140,000、原型加工 70,000</td><td>機構設計與原型 250,000</td></tr>
+            <tr><td class="k">4</td><td>控制系統、FOC 驅動整合、安全鏈、韌體</td><td class="n">Q2–Q3</td><td>委外 0.8、自主 1.5</td><td>韌體委外 100,000、零件與 PCBA 50,000</td><td>電子控制及韌體 150,000</td></tr>
+            <tr><td class="k">5</td><td>App 14 個畫面、BLE、本機資料、匯出</td><td class="n">Q1–Q4</td><td>自主 3.0、委外 0.5</td><td>UI／UX 設計 70,000</td><td>AI 與 App 開發 220,000</td></tr>
+            <tr><td class="k">6</td><td>Cloud、規則引擎、LLM 課表、分析</td><td class="n">Q2–Q4</td><td>自主 2.5、委外 1.0</td><td>Flutter 外包支援 120,000、雲端與 LLM API 及上架帳號 30,000</td><td>（同上科目）</td></tr>
+            <tr><td class="k">7</td><td>工業設計概念、品牌識別</td><td class="n">Q2</td><td>委外 0.5</td><td>ID 60,000、品牌 20,000</td><td>工業設計與品牌 80,000</td></tr>
+            <tr><td class="k">8</td><td>測速設備、場地租借、30 人測試、EMC 預測試</td><td class="n">Q3–Q4</td><td>自主 1.0</td><td>測速槍 15,000、場地 40,000、謝禮 15,000、EMC 預測試 30,000</td><td>測試及驗證 100,000</td></tr>
+            <tr><td class="k">9</td><td>預備金</td><td class="n">全期</td><td>—</td><td>主要預留給 EVT 改版一次</td><td>預備金 100,000</td></tr>
+            <tr><td class="k">合計</td><td></td><td></td><td>自主 11.5、委外 4.0</td><td>1,000,000</td><td>1,000,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><b>最緊的科目是機構：</b>雙輪模組設計加 2 台 EVT 原型只分到 NT$210,000，若報價超出，先把 EVT 減為 1 台並以 P0 驗證機當對照組。</li>
+        <li><b>App、Cloud、AI 合計約 7 人月，</b>現金只覆蓋 1.5 人月；若無法自主投入約 5.5 人月，這一塊需另外編列約 NT$550,000–825,000 <span class="tage">估算</span>，或把 AI 課表延到 2028。</li>
+        <li><b>規劃書已排除</b>量產模具、庫存、全球認證與大規模行銷；這些應在 G3 前另做 DVT／PVT 預算與資金計畫。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="vendor">
+    <div class="sh"><span class="step">06</span><span class="t">委外與自主的界面、合約要點</span></div>
+    <div class="body">
+      <p class="lead">TENNOVAQ 自己握住三份文件就握住了產品：PRD、BLE 協定與安全狀態機規格、介面控制文件（ICD）；委外廠商依這三份文件交付，成果與原始檔歸 TENNOVAQ（規劃書「核心自主、專業委外」的落地方式）。</p>
+      <div class="tw wide">
+        <table>
+          <thead><tr><th>交付物</th><th>TENNOVAQ</th><th>機構／ODM</th><th>電控／韌體</th></tr></thead>
+          <tbody>
+            <tr><td class="k">PRD、EVT 規格、驗收標準</td><td>撰寫與核准</td><td>審閱可製造性</td><td>審閱可實作性</td></tr>
+            <tr><td class="k">BLE 協定、安全狀態機規格</td><td>撰寫與核准</td><td>—</td><td>依規格實作</td></tr>
+            <tr><td class="k">介面控制文件</td><td>主持與核准</td><td>共同撰寫</td><td>共同撰寫</td></tr>
+            <tr><td class="k">機構 3D／2D 圖、BOM</td><td>驗收與保管</td><td>設計與交付</td><td>提供電子 BOM</td></tr>
+            <tr><td class="k">原理圖、PCB、Gerber</td><td>驗收與保管</td><td>—</td><td>設計與交付</td></tr>
+            <tr><td class="k">韌體原始碼與建置環境</td><td>驗收、保管簽章金鑰</td><td>—</td><td>開發與交付</td></tr>
+            <tr><td class="k">App、Cloud、規則引擎、AI</td><td>自主開發</td><td>—</td><td>提供測試用韌體</td></tr>
+            <tr><td class="k">測試報告</td><td>主持場地與使用者測試</td><td>機構耐久測試</td><td>韌體與安全測試</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>合約要點（談判清單）</h3>
+      <ul>
+        <li><b>智慧財產：</b>背景 IP 留在廠商並授權 TENNOVAQ 永久使用；委託成果 IP 歸 TENNOVAQ <span class="tagp">規劃書</span>。</li>
+        <li><b>交付物：</b>每個里程碑交付 3D 原始檔、2D 圖、BOM、原理圖、Gerber、韌體原始碼與可重現的建置說明；未交付不付款。</li>
+        <li><b>第三方授權：</b>廠商列出所有開源與商用元件及授權條款，不得使用會要求公開 TENNOVAQ 原始碼的授權而未告知。</li>
+        <li><b>付款：</b>里程碑付款 <span class="tagp">規劃書</span>，建議簽約 30%、EVT 驗收 40%、整合驗收 30% <span class="tage">估算</span>；驗收標準直接引用測試計畫。</li>
+        <li><b>專屬與保密：</b>為 TENNOVAQ 開發的設計不得提供給第三方；雙向保密協議。</li>
+        <li><b>瑕疵與修改：</b>約定免費修改次數、瑕疵修正期限與保固期。</li>
+        <li><b>零件與移轉：</b>關鍵零件需有替代料；廠商需配合移轉至其他工廠，模具與治具所有權歸 TENNOVAQ <span class="tagp">規劃書</span>。</li>
+        <li><b>資安：</b>韌體簽章私鑰由 TENNOVAQ 保管，廠商只拿測試金鑰。</li>
+      </ul>
+      <p>合約正式條文需請律師審閱；上列為談判清單，不是法律意見。</p>
+    </div>
+  </section>
+
+  <section class="section" id="risks">
+    <div class="sh"><span class="step">07</span><span class="t">風險與 12 項未驗證假設</span></div>
+    <div class="body">
+      <p class="lead">規劃書的三個商業數字都還沒驗證，而且彼此相關：US$999 售價除以 US$430 工廠成本只有約 2.3 倍，低於消費性硬體走零售通路常見的 3–4 倍 <span class="tage">估算經驗值</span>，所以最可能出問題的是單位經濟，不是技術。</p>
+      <div class="tw wide">
+        <table>
+          <thead><tr><th>#</th><th>未驗證的假設</th><th>來源</th><th>驗證實驗</th><th>時點</th><th>判定標準</th></tr></thead>
+          <tbody>
+            <tr><td class="k">A1</td><td>工廠成本 US$430／台</td><td>規劃書</td><td>P0 拆解 BOM 粗估；向 3 家 ODM 取 1,000 台與 5,000 台量產參考報價；加上物流、關稅、包裝算落地成本</td><td class="n">G0 粗估、G3 正式</td><td>落地成本 ≤ US$430 × 1.2，否則改規格或改定價</td></tr>
+            <tr><td class="k">A2</td><td>零售價 US$999／台</td><td>規劃書</td><td>競品價格帶整理；價格敏感度問卷（Van Westendorp，至少 100 人）；可全額退款的預約登記頁</td><td class="n">Q3</td><td>可接受價格中位數 ≥ US$999，且預約轉換率達事先設定門檻</td></tr>
+            <tr><td class="k">A3</td><td>訂閱 US$9.99／月</td><td>規劃書</td><td>人工輔助的 AI 課表服務：10 位使用者試用 4 週後提供付費續用選項</td><td class="n">Q3–Q4</td><td>第 4 週仍每週使用 ≥ 50%，願付費續用 ≥ 30%</td></tr>
+            <tr><td class="k">A4</td><td>Basic 方案免費</td><td>簡報</td><td>與 A3 一起測：免費版與 Pro 的功能切割</td><td class="n">Q3</td><td>至少一項 Pro 功能被 ≥ 30% 測試者列為「願付費」</td></tr>
+            <tr><td class="k">A5</td><td>雙輪機構可達 20–120 km/h 並做出明確上下旋</td><td>規劃書</td><td>P0 與 EVT 雷達測速與慢動作判讀</td><td class="n">G0、G1</td><td>實測涵蓋 30–100 km/h 以上，三種旋轉可辨識</td></tr>
+            <tr><td class="k">A6</td><td>續航 2–4 小時、電池可更換</td><td>規劃書</td><td>依實測馬達功耗算電池容量；EVT 連續運轉</td><td class="n">G1、G3</td><td>標準課表 ≥ 2 小時</td></tr>
+            <tr><td class="k">A7</td><td>NT$1M 足以完成 MVP</td><td>規劃書</td><td>以 W9 實際報價重編預算；每月追蹤實支</td><td class="n">G0 起每月</td><td>實支 ≤ 計畫 110%，且自主投入約 11.5 人月可行</td></tr>
+            <tr><td class="k">A8</td><td>TENNOVAQ 名稱可註冊</td><td>規劃書</td><td>五地商標檢索與代理人意見</td><td class="n">W1–W4</td><td>無高風險近似商標，否則 W4 改名</td></tr>
+            <tr><td class="k">A9</td><td>2027 Q2 可交 EVT</td><td>規劃書</td><td>RFP 要求廠商承諾交期與罰則</td><td class="n">W9–W13</td><td>至少 2 家承諾 Q2 內交付</td></tr>
+            <tr><td class="k">A10</td><td>認證範圍與成本可控</td><td>規劃書</td><td>Q2 法規顧問諮詢；Q4 EMC 預測試</td><td class="n">G1、G3</td><td>預測試無重大超標；DVT 認證預算有報價</td></tr>
+            <tr><td class="k">A11</td><td>LLM 課表品質夠好</td><td>本頁假設</td><td>5 位教練盲評 20 份課表（AI 與教練自寫混排）</td><td class="n">Q4</td><td>AI 課表平均分數不低於教練課表 10% 以上</td></tr>
+            <tr><td class="k">A12</td><td>使用者願意用 App 與 AI，而不只要遙控器</td><td>本頁假設</td><td>30 人測試時記錄 AI 課表使用率與回饋</td><td class="n">Q4</td><td>≥ 50% 受測者使用 AI 課表 2 次以上</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>規劃書已列的風險（發球品質、旋轉不足、馬達控制、App 連線、AI 準確度、超支、供應商依賴、認證延誤、商標）分別由 A5、A7、A8、A9、A10 與實作規劃的安全分層處理。</p>
+      <div class="callout">本頁新增兩個風險：<b>自主投入時間不足</b>（影響 App／Cloud／AI 約 5.5 人月），以及 <b>DVT 之後的資金缺口</b>；兩者都應在 G3 前有明確答案。</div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="btn primary" id="share" type="button">🔗 複製本頁連結</button>
+    <a class="btn" href="/AllenI3Aurora/">回儀表板</a>
+  </div>
+
+  <p class="note">本頁為 TENNOVAQ 產品規劃草案 V0.1，依「TENNOVAQ 產品規劃書 V1.0」與簡報整理。標「規劃書」者為原規劃假設，標「估算」者未經供應商報價或測試，皆需在對應關卡前驗證；合約要點非法律意見。</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var URL_ = "https://allenchen1113official.github.io/AllenI3Aurora/tennovaq.html";
+  var t = document.getElementById("toast"), timer = null;
+  function toast(msg) { t.textContent = msg; t.classList.add("show"); if (timer) clearTimeout(timer); timer = setTimeout(function () { t.classList.remove("show"); }, 2600); }
+  function legacyCopy(text) { try { var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.top = "-9999px"; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok; } catch (e) { return false; } }
+  document.getElementById("share").addEventListener("click", function () {
+    var p = (navigator.clipboard && navigator.clipboard.writeText) ? navigator.clipboard.writeText(URL_).then(function () { return true; }, function () { return legacyCopy(URL_); }) : Promise.resolve(legacyCopy(URL_));
+    p.then(function (ok) { toast(ok ? "已複製本頁連結" : "複製失敗，請手動複製網址列"); });
+  });
+})();
+</script>
+<script src="/AllenI3Aurora/support-link.js"></script>
+</body>
+</html>
