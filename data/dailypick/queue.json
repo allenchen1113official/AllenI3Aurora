@@ -1,7 +1,7 @@
 {
  "date": "2026-12-18",
  "asof": "2026-12-18",
- "updatedAt": "2026-12-18T15:20:12.574Z",
+ "updatedAt": "2026-12-18T15:51:39.430Z",
  "rule": "指定下一檔 → 優先組（上市市值前 100＋上櫃市值前 50，依市值）→ 其餘上市櫃普通股（依市值）；已分析不重複、略過者排除",
  "counts": {
   "total": 1994,
@@ -11,7 +11,7 @@
   "tier1Pending": 127,
   "skipped": 0,
   "delisted": 3,
-  "newToday": 3
+  "newToday": 0
  },
  "next": [
   {
@@ -95,11 +95,7 @@
    "pinned": 0
   }
  ],
- "newToday": [
-  "4565",
-  "7801",
-  "7872"
- ],
+ "newToday": [],
  "items": [
 {"code":"2330","name":"台積電","market":"TWSE","industry":"半導體業","mcap":541986,"close":2090,"tier":1,"marketRank":1,"status":"done","pinned":0,"analyzedAt":"2026-11-24","score":69.9,"light":"黃燈","rating":"中性","folder":"daily_pick/20261124","addedAt":"2026-11-24","isNew":false,"listed":"1994-09-05","rank":1},
 {"code":"2454","name":"聯發科","market":"TWSE","industry":"半導體業","mcap":57938,"close":3610,"tier":1,"marketRank":2,"status":"done","pinned":0,"analyzedAt":"2026-11-25","score":51.9,"light":"橘燈","rating":"偏弱","folder":"daily_pick/20261125","addedAt":"2026-11-24","isNew":false,"listed":"2001-07-23","rank":2},
@@ -955,7 +951,7 @@
 {"code":"9927","name":"泰銘","market":"TWSE","industry":"其他業","mcap":60,"close":50.3,"tier":2,"marketRank":621,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1999-03-12","rank":852},
 {"code":"1256","name":"鮮活果汁-KY","market":"TWSE","industry":"食品工業","mcap":59,"close":165.5,"tier":2,"marketRank":622,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2016-03-17","rank":853},
 {"code":"3645","name":"達邁","market":"TWSE","industry":"電子零組件業","mcap":59,"close":43.45,"tier":2,"marketRank":623,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2011-10-05","rank":854},
-{"code":"4565","name":"宏偉","market":"TPEx","industry":"電機機械","mcap":59,"close":84.4,"tier":2,"marketRank":232,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-18","isNew":true,"listed":"2026-12-18","rank":855},
+{"code":"4565","name":"宏偉","market":"TPEx","industry":"電機機械","mcap":59,"close":84.4,"tier":2,"marketRank":232,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-18","isNew":false,"listed":"2026-12-18","rank":855},
 {"code":"5521","name":"工信","market":"TWSE","industry":"建材營造","mcap":59,"close":11.95,"tier":2,"marketRank":624,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2012-12-18","rank":856},
 {"code":"5531","name":"鄉林","market":"TWSE","industry":"建材營造","mcap":59,"close":6,"tier":2,"marketRank":625,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2005-01-31","rank":857},
 {"code":"6225","name":"天瀚","market":"TWSE","industry":"光電業","mcap":59,"close":98,"tier":2,"marketRank":626,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2004-09-27","rank":858},
@@ -1860,7 +1856,7 @@
 {"code":"6441","name":"廣錠","market":"TPEx","industry":"電腦及週邊設備業","mcap":10,"close":18.1,"tier":2,"marketRank":717,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2017-09-27","rank":1757},
 {"code":"6542","name":"隆中","market":"TPEx","industry":"文化創意業","mcap":10,"close":24.5,"tier":2,"marketRank":718,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2016-09-08","rank":1758},
 {"code":"6994","name":"富威電力","market":"TWSE","industry":"綠能環保","mcap":10,"close":13,"tier":2,"marketRank":1041,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2025-01-15","rank":1759},
-{"code":"7801","name":"華芸科技","market":"TPEx","industry":"資訊服務業","mcap":10,"close":46,"tier":2,"marketRank":719,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-18","isNew":true,"listed":"2026-12-18","rank":1760},
+{"code":"7801","name":"華芸科技","market":"TPEx","industry":"資訊服務業","mcap":10,"close":46,"tier":2,"marketRank":719,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-18","isNew":false,"listed":"2026-12-18","rank":1760},
 {"code":"7803","name":"雲象科技-創","market":"TWSE","industry":"生技醫療業","mcap":10,"close":10.6,"tier":2,"marketRank":1042,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2026-05-20","rank":1761},
 {"code":"7825","name":"和亞智慧","market":"TPEx","industry":"其他電子業","mcap":10,"close":38.5,"tier":2,"marketRank":720,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2026-09-10","rank":1762},
 {"code":"7889","name":"騰勢","market":"TPEx","industry":"食品工業","mcap":10,"close":44.45,"tier":2,"marketRank":721,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-01","isNew":false,"listed":"2026-12-01","rank":1763},
@@ -1890,7 +1886,7 @@
 {"code":"6560","name":"欣普羅","market":"TPEx","industry":"光電業","mcap":9,"close":27.35,"tier":2,"marketRank":741,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2017-01-24","rank":1787},
 {"code":"6908","name":"宏碁遊戲-創","market":"TWSE","industry":"電子通路業","mcap":9,"close":25.3,"tier":2,"marketRank":1047,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2026-03-25","rank":1788},
 {"code":"7715","name":"裕山","market":"TPEx","industry":"綠能環保","mcap":9,"close":21.1,"tier":2,"marketRank":742,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2025-01-15","rank":1789},
-{"code":"7872","name":"登豐","market":"TPEx","industry":"半導體業","mcap":9,"close":27,"tier":2,"marketRank":743,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-18","isNew":true,"listed":"2026-12-18","rank":1790},
+{"code":"7872","name":"登豐","market":"TPEx","industry":"半導體業","mcap":9,"close":27,"tier":2,"marketRank":743,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-18","isNew":false,"listed":"2026-12-18","rank":1790},
 {"code":"8034","name":"榮群","market":"TPEx","industry":"通信網路業","mcap":9,"close":15.4,"tier":2,"marketRank":744,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2004-05-06","rank":1791},
 {"code":"8421","name":"旭源","market":"TPEx","industry":"其他業","mcap":9,"close":13.85,"tier":2,"marketRank":745,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2012-11-23","rank":1792},
 {"code":"8429","name":"金麗-KY","market":"TWSE","industry":"貿易百貨","mcap":9,"close":4.67,"tier":2,"marketRank":1048,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2012-12-20","rank":1793},
