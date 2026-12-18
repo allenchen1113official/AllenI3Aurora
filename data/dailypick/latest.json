@@ -147,27 +147,27 @@
       {
         "kind": "fb",
         "label": "總覽（FB 版）",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/2887_FB_1200x630_20261217.png"
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/_publish/2887_FB_1200x630_20261217.jpg"
       },
       {
         "kind": "ig",
         "label": "總覽",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/2887_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261217.png"
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/_publish/2887_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261217.jpg"
       },
       {
         "kind": "ig",
         "label": "D01～D04 逐項指標",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/2887_IG_2_D01-D04_1080x1350_20261217.png"
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/_publish/2887_IG_2_D01-D04_1080x1350_20261217.jpg"
       },
       {
         "kind": "ig",
         "label": "D05～D08 逐項指標",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/2887_IG_3_D05-D08_1080x1350_20261217.png"
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/_publish/2887_IG_3_D05-D08_1080x1350_20261217.jpg"
       },
       {
         "kind": "ig",
         "label": "D09～D12 逐項指標",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/2887_IG_4_D09-D12_1080x1350_20261217.png"
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/_publish/2887_IG_4_D09-D12_1080x1350_20261217.jpg"
       }
     ],
     "summary": "台新新光金（2887）12 面向健檢：綜合 53.0 分、橘燈・偏弱，模型判讀「暫避」；品質 47.4／時機 56.1／安全 61.2；最強 估值面 78.5 分、最弱 技術面 34.2 分；資料基準 12/17（週四）收盤，非投資建議。",
@@ -193,7 +193,7 @@
       "action": "暫避",
       "id": "20261217-2887",
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261217-2887",
-      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/2887_FB_1200x630_20261217.png"
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261217/_publish/2887_FB_1200x630_20261217.jpg"
     },
     {
       "date": "2026-12-16",
@@ -639,5 +639,5 @@
   ],
   "count": 22,
   "page": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html",
-  "updatedAt": "2026-12-17T16:34:31.830Z"
+  "updatedAt": "2026-12-18T08:11:43.761Z"
 }
