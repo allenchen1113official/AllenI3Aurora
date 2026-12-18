@@ -2,6 +2,26 @@
   "date": "2026-12-18",
   "posts": [
     {
+      "id": "cs_txf-flash_20261218",
+      "topic": "txf-flash",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tsm-prebrief_20261218",
       "topic": "tsm-prebrief",
       "queueState": "done",
@@ -24,20 +44,20 @@
     {
       "id": "cs_daily_20261218",
       "topic": "daily",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116635705524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhFW4DeD7pz/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhFW5E5G6Wj",
         "error": null
       }
     },
@@ -64,19 +84,19 @@
     {
       "id": "cs_fin-ebook-wave1_20261218",
       "topic": "fin-ebook-wave1",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/122116636263524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -84,19 +104,19 @@
     {
       "id": "cs_fin-ebook-wave2_20261218",
       "topic": "fin-ebook-wave2",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/122116635303524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -104,40 +124,40 @@
     {
       "id": "cs_fin-ebook-wave3_20261218",
       "topic": "fin-ebook-wave3",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116634679524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhFWSRkIG31/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhFWTWim_7p",
         "error": null
       }
     },
     {
       "id": "cs_pn-ailanren-20261218_20261218",
       "topic": "pn-ailanren-20261218",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116636815524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhFXQ9qjfWV/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhFXSCEG-c0",
         "error": null
       }
     }
@@ -240,7 +260,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_txf-flash_20261218",
+      "topic": "txf-flash",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T16:56:48+08:00",
+      "title": "外資現貨買超 207.71 億、台指淨空單卻增至 104,631 口：給期貨交易人的 3 個籌碼訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-18T08:36:59.609Z"
+  "generatedAt": "2026-12-18T09:07:22.270Z"
 }
