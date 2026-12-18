@@ -129,6 +129,33 @@ def _norm(f: str) -> str:
     return re.sub(r"\s+", "", str(f))
 
 
+def to_ymd(v) -> str:
+    """'20261217'、'2026/12/17'、'115/12/17'（民國）→ '20261217'；無法辨識回傳空字串。"""
+    m = re.match(r"^\s*(\d{2,4})[/-]?(\d{2})[/-]?(\d{2})\s*$", str(v))
+    if not m:
+        return ""
+    y = int(m.group(1))
+    return f"{y + 1911 if y < 1911 else y}{m.group(2)}{m.group(3)}"
+
+
+def describe_payload(p) -> str:
+    """回應摘要（診斷用，不含整包資料）。"""
+    if not isinstance(p, dict):
+        return f"非 JSON 物件：{str(p)[:120]!r}"
+    parts = [f"鍵={sorted(p)[:12]}", f"stat={p.get('stat')!r}", f"date={p.get('date')!r}"]
+    if isinstance(p.get("tables"), list):
+        parts.append(f"tables={len(p['tables'])}")
+        if p["tables"]:
+            t = p["tables"][0]
+            parts.append(f"t0.date={t.get('date')!r} t0.fields={(t.get('fields') or [])[:9]} "
+                         f"t0.rows={len(t.get('data') or [])}")
+            if t.get("data"):
+                parts.append(f"t0.row0={t['data'][0][:6]}")
+    if "aaData" in p:
+        parts.append(f"reportDate={p.get('reportDate')!r} aaData={len(p.get('aaData') or [])}")
+    return "；".join(parts)
+
+
 def _pick(fields: list[str], *names: str) -> int | None:
     nf = [_norm(f) for f in fields]
     for n in names:
@@ -179,9 +206,8 @@ def parse_tpex_daily(payload: dict, want: str) -> list[dict] | None:
     """櫃買 dailyQuotes（www/zh-tw/afterTrading/dailyQuotes）或舊版 stk_quote_result（aaData）。"""
     tables = payload.get("tables")
     if tables is None and "aaData" in payload:  # 舊版：欄位固定順序
-        rd = str(payload.get("reportDate", ""))  # 民國 yyy/mm/dd
-        m = re.match(r"(\d{2,3})/(\d{2})/(\d{2})", rd)
-        if m and f"{int(m.group(1)) + 1911}{m.group(2)}{m.group(3)}" != want:
+        rd = to_ymd(payload.get("reportDate", ""))  # 民國 yyy/mm/dd
+        if rd and rd != want:
             return None
         if not payload["aaData"]:
             return None
@@ -190,8 +216,8 @@ def parse_tpex_daily(payload: dict, want: str) -> list[dict] | None:
     if not tables:
         return None
     t = tables[0]
-    tdate = str(t.get("date") or payload.get("date") or "")
-    if tdate and tdate.replace("/", "") != want:
+    tdate = to_ymd(t.get("date") or payload.get("date") or "")
+    if tdate and tdate != want:
         return None
     data = t.get("data") or []
     if not data:
@@ -217,6 +243,13 @@ def parse_tpex_daily(payload: dict, want: str) -> list[dict] | None:
 
 def twse_url(d: date) -> str:
     return f"https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={ymd(d)}&type=ALLBUT0999&response=json"
+
+
+TPEX_POST_URL = "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes"
+
+
+def tpex_form(d: date) -> dict:
+    return {"date": d.strftime("%Y/%m/%d"), "id": "", "response": "json"}
 
 
 def tpex_url(d: date) -> str:

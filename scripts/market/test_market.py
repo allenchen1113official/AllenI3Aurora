@@ -210,5 +210,56 @@ class ScanPicks(unittest.TestCase):
         self.assertEqual(code, 2)
 
 
+class TpexFallback(unittest.TestCase):
+    def test_to_ymd(self):
+        self.assertEqual(ml.to_ymd("115/12/17"), "20261217")
+        self.assertEqual(ml.to_ymd("2026/12/17"), "20261217")
+        self.assertEqual(ml.to_ymd("20261217"), "20261217")
+        self.assertEqual(ml.to_ymd(""), "")
+
+    def test_roc_date_in_table(self):
+        p = tpex_payload("20261217")
+        p["tables"][0]["date"] = "115/12/17"
+        p["date"] = "115/12/17"
+        self.assertEqual(len(ml.parse_tpex_daily(p, "20261217")), 400)
+        self.assertIsNone(ml.parse_tpex_daily(p, "20261216"))
+
+    def test_post_used_when_get_empty(self):
+        class H(FakeHttp):
+            def json(self, url):
+                if "dailyQuotes" in url:
+                    self.count += 1
+                    return {"stat": "ok", "tables": []}
+                return super().json(url)
+
+            def text(self, url, data=None, referer=None):
+                self.count += 1
+                return json.dumps(tpex_payload(data["date"].replace("/", "")))
+
+        diag = []
+        rows = update_daily.fetch_tpex(H(), date(2026, 12, 17), "20261217", diag)
+        self.assertEqual(len(rows), 400)
+        self.assertTrue(diag and "新版 GET 無資料" in diag[0])
+
+    def test_gives_up_after_streak(self):
+        class H(FakeHttp):
+            def json(self, url):
+                if "tpex" in url:
+                    raise RuntimeError("down")
+                return super().json(url)
+
+        d = tempfile.mkdtemp()
+        try:
+            now = datetime(2026, 12, 28, 18, 0, tzinfo=ml.TAIPEI)
+            out = io.StringIO()
+            with redirect_stdout(out):
+                st = update_daily.run(days=20, max_minutes=5, keep=300, daily_dir=d, http=H(), now=now)
+            self.assertEqual(st["files"], 0)
+            self.assertEqual(len(st["lastRun"]["failures"]), update_daily.TPEX_GIVE_UP)
+            self.assertIn("停止本輪", out.getvalue())
+        finally:
+            shutil.rmtree(d)
+
+
 if __name__ == "__main__":
     unittest.main()

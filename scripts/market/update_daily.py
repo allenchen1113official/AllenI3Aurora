@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import os
 import sys
@@ -23,6 +24,7 @@ import marketlib as ml  # noqa: E402
 
 MIN_TWSE_ROWS = 500
 MIN_TPEX_ROWS = 300
+TPEX_GIVE_UP = 5  # 櫃買連續失敗幾個交易日就提早結束本輪
 
 
 def latest_ready_date(now) -> date:
@@ -42,18 +44,27 @@ def candidate_dates(latest: date, days: int, closed: set[str], have: set[str]) -
     return out  # 新到舊
 
 
-def fetch_tpex(http: ml.Http, d: date, want: str):
-    try:
-        rows = ml.parse_tpex_daily(http.json(ml.tpex_url(d)), want)
+def fetch_tpex(http: ml.Http, d: date, want: str, diag: list | None = None):
+    """依序試：新版 GET、新版 POST、舊版 GET。diag 給定時記下每個端點的回應摘要。"""
+    attempts = [
+        ("新版 GET", lambda: http.json(ml.tpex_url(d))),
+        ("新版 POST", lambda: json.loads(http.text(ml.TPEX_POST_URL, ml.tpex_form(d),
+                                                   referer="https://www.tpex.org.tw/zh-tw/mainboard/trading/info/pricing.html"))),
+        ("舊版 GET", lambda: http.json(ml.tpex_url_legacy(d))),
+    ]
+    for label, get in attempts:
+        try:
+            payload = get()
+        except Exception as e:  # noqa: BLE001
+            if diag is not None:
+                diag.append(f"{label} 失敗：{e}")
+            continue
+        rows = ml.parse_tpex_daily(payload, want)
         if rows:
             return rows
-    except Exception as e:  # noqa: BLE001
-        print(f"  櫃買新版端點失敗：{e}")
-    try:
-        return ml.parse_tpex_daily(http.json(ml.tpex_url_legacy(d)), want)
-    except Exception as e:  # noqa: BLE001
-        print(f"  櫃買舊版端點失敗：{e}")
-        return []
+        if diag is not None:
+            diag.append(f"{label} 無資料：{ml.describe_payload(payload)}")
+    return None
 
 
 def run(days: int, max_minutes: float, keep: int, daily_dir: str = ml.DAILY_DIR, http: ml.Http | None = None,
@@ -71,6 +82,7 @@ def run(days: int, max_minutes: float, keep: int, daily_dir: str = ml.DAILY_DIR,
 
     started = time.monotonic()
     written, failures, newly_closed = [], [], []
+    tpex_streak = 0
     for d in todo:
         if time.monotonic() - started > max_minutes * 60:
             print(f"達到 {max_minutes} 分鐘上限，剩餘留待下一輪。")
@@ -93,11 +105,20 @@ def run(days: int, max_minutes: float, keep: int, daily_dir: str = ml.DAILY_DIR,
         if len(twse) < MIN_TWSE_ROWS:
             failures.append(f"{want} 證交所只有 {len(twse)} 列")
             continue
-        tpex = fetch_tpex(http, d, want)
+        diag: list[str] = []
+        tpex = fetch_tpex(http, d, want, diag)
         if tpex is None or len(tpex) < MIN_TPEX_ROWS:
             failures.append(f"{want} 櫃買資料不足（{0 if tpex is None else len(tpex)} 列）")
             print(failures[-1])
+            if tpex_streak < 2:  # 只印前兩日的端點摘要，避免紀錄過長
+                for line in diag:
+                    print(f"  {line}")
+            tpex_streak += 1
+            if tpex_streak >= TPEX_GIVE_UP:
+                print(f"櫃買連續 {TPEX_GIVE_UP} 個交易日都抓不到，停止本輪（避免空耗；修正後下一輪自動回補）。")
+                break
             continue
+        tpex_streak = 0
         rows = sorted(twse + tpex, key=lambda r: (r["market"], r["code"]))
         ml.write_csv_gz(os.path.join(daily_dir, f"{want}.csv.gz"), ml.DAILY_FIELDS, rows)
         written.append(want)
