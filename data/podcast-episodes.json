@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T08:12:10.153Z",
+ "updatedAt": "2026-12-18T09:56:09.790Z",
  "items": [
   {
    "show": "財經一路發",
@@ -14,23 +14,23 @@
   },
   {
    "show": "兆華與股惑仔",
-   "title": "EP1247｜川普G20釋出晶片善意，國安基金加碼至1兆，反彈有理如何延續？利空會有消化完的一天，誰會是活下來的公司？ft.選股教練 陳唯泰",
-   "date": "2026.12.17",
-   "duration": "34m",
+   "title": "EP1248｜盧特尼克挺輝達、釘台廠，美光盤後大跌，千點被沒收！投信停損股被外資接走，4個產業內資續買，慢慢走才走得遠？ft.操盤手 黃豐凱",
+   "date": "2026.12.18",
+   "duration": "32m",
    "tone": "intelligence",
-   "url": "https://player.soundon.fm/p/91be014b-9f55-4bf3-a910-b232eda82d11/episodes/e069a68a-6f7d-42d5-8155-a6fddbfe3206",
-   "summary": "川普G20釋出晶片善意，國安基金加碼至1兆，反彈有理如何延續？利空會有消化完的一天，誰會是活下來的公司？",
+   "url": "https://player.soundon.fm/p/91be014b-9f55-4bf3-a910-b232eda82d11/episodes/ba076998-dd03-4b4d-90c4-c5193a1f9f9d",
+   "summary": "盧特尼克挺輝達、釘台廠，美光盤後大跌，千點被沒收！投信停損股被外資接走，4個產業內資續買，慢慢走才走得遠？",
    "status": "published",
    "source": "rss"
   },
   {
    "show": "AI懶人報",
-   "title": "EP518 – AI 駭客時代來了：普通駭客也能打國家級攻擊｜比爾蓋茲《經濟學人》專訪重點",
-   "date": "2026.12.17",
-   "duration": "9m",
+   "title": "EP519 – 免費的 Qwen 4 能取代 Claude 嗎？Mac 本地實測｜16GB 到 64GB 跑得動嗎、怎麼設定",
+   "date": "2026.12.18",
+   "duration": "10m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/de00fb95-fc53-4374-a516-130d62b81df1",
-   "summary": "「我們會看到史上從沒出現過的大量網路攻擊，因為技術沒那麼高的人，透過新的 AI agent 工具，也能發動最頂級的攻擊。」說這句話的是微軟共同創辦人、蓋茲基金會主席比爾蓋茲。這一集整理他 2026 年 12 月接受《經濟學人》總編輯 Zanny Minton Beddoes 專訪的重點，再回到台灣：這波 AI 駭客攻擊，跟台灣的公司和個人有什麼關係。\n這一集講了這些事：",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/b06be67e-6c01-4748-97fc-7fae16c432dd",
+   "summary": "免費、可以整個下載到電腦裡的 Qwen 4（35B），真的能取代 Claude 嗎？我們在一台 M5 Pro 64GB 的 Mac mini 上實測：五題日常工作對打 Claude Opus 5.5、測繁體中文會不會冒簡體字、接上 Claude Code，再告訴你 16GB 到 64GB 的 Mac 跑不跑得動、哪幾個設定真的有用。\n這一集的實測結果：\n・五題日常工作對打（繁中摘要、發票、讀圖表、打磚塊遊戲、修 bug）：總分只差一分。摘要 Qwen 4 贏，它的遊戲球會穿過磚塊",
    "status": "published",
    "source": "rss"
   },
