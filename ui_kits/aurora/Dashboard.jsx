@@ -1185,11 +1185,23 @@
                   /* pct 留空（如產品規劃類項目）時不顯示百分比與進度條，避免出現「null%」或滿格長條。 */
                   const hasPct = r.pct !== null && r.pct !== undefined && r.pct !== "" && isFinite(Number(r.pct));
                   const pct = hasPct ? Math.max(0, Math.min(100, Number(r.pct))) : 0;
+                  /* 連結：後台該列的 url 優先，沒填就用 kit.jsx readingLinks 依標題補；只接受 http(s) 或站內 /AllenI3Aurora/ 路徑。 */
+                  const rawUrl = String((r.url && String(r.url).trim()) || (K.readingLinks || {})[String(r.title || "").trim()] || "").trim();
+                  const url = /^(https?:\/\/|\/AllenI3Aurora\/)/i.test(rawUrl) ? rawUrl : "";
+                  const internal = url.indexOf("/AllenI3Aurora/") === 0;
                   return (
                   <div key={i}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: hasPct ? 7 : 0 }}>
                       <div style={{ minWidth: 0 }}>
-                        <div style={{ color: "var(--text-1)", fontWeight: 700, fontSize: "var(--text-md)" }}>{r.title}</div>
+                        <div style={{ color: "var(--text-1)", fontWeight: 700, fontSize: "var(--text-md)" }}>
+                          {url ? (
+                            <a href={url} {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                              style={{ color: "inherit", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }} title={"前往：" + r.title}>
+                              <span style={{ borderBottom: "1px dashed color-mix(in srgb, var(--illumination) 55%, transparent)" }}>{r.title}</span>
+                              <span style={{ color: "var(--illumination)", display: "inline-grid" }}><I.ext size={14} /></span>
+                            </a>
+                          ) : r.title}
+                        </div>
                         {r.src ? <div style={{ color: "var(--text-3)", fontSize: 12.5 }}>{r.src}</div> : null}
                       </div>
                       {hasPct ? <span style={{ fontFamily: "var(--font-mono)", color: "var(--illumination)", fontWeight: 700, fontSize: 13 }}>{pct}%</span> : null}
