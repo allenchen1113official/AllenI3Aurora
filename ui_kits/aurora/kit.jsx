@@ -255,7 +255,7 @@ window.KIT = {
     { tag: "興趣", tone: "insight", title: "薩克斯風 · 週末錄音清單", meta: "3 首待練 · 上次 06/28", icon: "sparkle" },
   ],
   reading: [
-    { title: "原子習慣：微小改變的複利效應", src: "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones", pct: 82 },
+    { title: "原子習慣：微小改變的複利效應", src: "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones", pct: 82, url: "https://allenchen1113official.github.io/AllenI3Aurora/atomic-habits.html" },
     { title: "The Almanack of Naval Ravikant：快樂實現自主富有", src: "", pct: 45 },
     /* 產品規劃類項目不填 pct：前台只列標題與來源，不畫進度條。 */
     { title: "TENNOVAQ-智慧網球助理產品規劃", src: "產品規劃", url: "https://allenchen1113official.github.io/AllenI3Aurora/tennovaq.html" },
@@ -265,6 +265,8 @@ window.KIT = {
      此鍵不在 aurora-data.js 的 COLLECTIONS，不會被 Firestore 覆蓋。 */
   readingLinks: [
     { keywords: ["TENNOVAQ", "智慧網球助理"], url: "https://allenchen1113official.github.io/AllenI3Aurora/tennovaq.html" },
+    /* 原子習慣艾倫實踐筆記成品頁（3 重點 × 實踐 × 日／週／月檢核、圖卡與 Reels） */
+    { keywords: ["原子習慣", "Atomic Habits"], url: "https://allenchen1113official.github.io/AllenI3Aurora/atomic-habits.html" },
   ],
   /* 艾倫著作（首頁「ILLUMINATION・啟發之光」區塊）：電子書書名、副標與閱讀連結。 */
   books: [
