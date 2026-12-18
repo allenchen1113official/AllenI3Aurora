@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "topic": "fin-ebook-wave3",
+ "date": "2026-12-18",
+ "title": "為什麼財富自由的提領率要從 4% 改成 3.5%？中年上班族的 3 個策略（免費電子書・第三波宣傳）2026/12/18",
+ "autoPublish": false,
+ "verified": false,
+ "platforms": {
+  "fb": { "caption": "fb.txt", "images": ["先勝而後持盈保泰_財富自由_FB_1200x630_20261218.png"] },
+  "ig": { "caption": "ig.txt", "images": ["先勝而後持盈保泰_財富自由_IG_1080x1350_20261218.png"] },
+  "threads": { "caption": "threads.txt", "images": ["先勝而後持盈保泰_財富自由_Threads_1080x1080_20261218.png"] }
+ },
+ "producedBy": "claude-thread-ebook-promo-wave3",
+ "producedAt": "2026-12-18T15:40:00+08:00"
+}
