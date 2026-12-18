@@ -1,7 +1,7 @@
 {
  "date": "2026-12-18",
  "asof": "2026-12-17",
- "updatedAt": "2026-12-18T00:21:29.165Z",
+ "updatedAt": "2026-12-18T01:27:39.847Z",
  "rule": "指定下一檔 → 優先組（上市市值前 100＋上櫃市值前 50，依市值）→ 其餘上市櫃普通股（依市值）；已分析不重複、略過者排除",
  "counts": {
   "total": 1991,
@@ -11,7 +11,7 @@
   "tier1Pending": 128,
   "skipped": 0,
   "delisted": 3,
-  "newToday": 1
+  "newToday": 0
  },
  "next": [
   {
@@ -95,9 +95,7 @@
    "pinned": 0
   }
  ],
- "newToday": [
-  "8058"
- ],
+ "newToday": [],
  "items": [
 {"code":"2330","name":"台積電","market":"TWSE","industry":"半導體業","mcap":541986,"close":2090,"tier":1,"marketRank":1,"status":"done","pinned":0,"analyzedAt":"2026-11-24","score":69.9,"light":"黃燈","rating":"中性","folder":"daily_pick/20261124","addedAt":"2026-11-24","isNew":false,"listed":"1994-09-05","rank":1},
 {"code":"2454","name":"聯發科","market":"TWSE","industry":"半導體業","mcap":57938,"close":3610,"tier":1,"marketRank":2,"status":"done","pinned":0,"analyzedAt":"2026-11-25","score":51.9,"light":"橘燈","rating":"偏弱","folder":"daily_pick/20261125","addedAt":"2026-11-24","isNew":false,"listed":"2001-07-23","rank":2},
@@ -1110,7 +1108,7 @@
 {"code":"2497","name":"怡利電","market":"TWSE","industry":"汽車工業","mcap":43,"close":33,"tier":2,"marketRank":708,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2002-02-04","rank":1009},
 {"code":"3138","name":"耀登","market":"TWSE","industry":"通信網路業","mcap":43,"close":75.5,"tier":2,"marketRank":709,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2020-12-11","rank":1010},
 {"code":"6689","name":"伊雲谷","market":"TWSE","industry":"數位雲端","mcap":43,"close":63.1,"tier":2,"marketRank":710,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2022-09-13","rank":1011},
-{"code":"8058","name":"耐特","market":"TWSE","industry":"其他電子業","mcap":43,"close":62.2,"tier":2,"marketRank":711,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-18","isNew":true,"listed":"2026-12-17","rank":1012},
+{"code":"8058","name":"耐特","market":"TWSE","industry":"其他電子業","mcap":43,"close":62.2,"tier":2,"marketRank":711,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-18","isNew":false,"listed":"2026-12-17","rank":1012},
 {"code":"8404","name":"百和興業-KY","market":"TWSE","industry":"其他業","mcap":43,"close":10.3,"tier":2,"marketRank":712,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2011-05-18","rank":1013},
 {"code":"1459","name":"聯發","market":"TWSE","industry":"紡織纖維","mcap":42,"close":16.65,"tier":2,"marketRank":713,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1994-10-26","rank":1014},
 {"code":"1515","name":"力山","market":"TWSE","industry":"電機機械","mcap":42,"close":23.1,"tier":2,"marketRank":714,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1995-02-04","rank":1015},
