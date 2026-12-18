@@ -10,6 +10,10 @@ import * as ns from "./news-sources.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const seed = JSON.parse(readFileSync(join(ROOT, ns.DATA_FILE), "utf8"));
+/* 行為測試用的固定副本：所有來源一律啟用。data/news-sources.json 會隨後台開關同步變動
+   （例如 2026-12-18 停用 reddit、dcard-stock），不能讓使用者在後台關一個來源就讓排程監控的測試失敗。 */
+const allOn = JSON.parse(JSON.stringify(seed));
+for (const s of allOn.schedules) for (const x of s.sources) x.enabled = true;
 
 test("種子檔：正規化後不變、id 唯一、網址合法", () => {
   assert.equal(ns.toFileJson(seed), readFileSync(join(ROOT, ns.DATA_FILE), "utf8"));
@@ -92,7 +96,7 @@ test("排程回報：正規化與合併（id／網址／名稱對應、本輪沒
   assert.equal(rep.sources[1].result, "fail");
   assert.equal(rep.sources[2].result, "partial");
   assert.equal(ns.normalizeFetchReport({ schedule: "noon" }), null);
-  const m = ns.mergeStatus(seed, [rep, { ...rep, runAt: "2026-12-18T03:30:00.000Z", sources: [] }], now);
+  const m = ns.mergeStatus(allOn, [rep, { ...rep, runAt: "2026-12-18T03:30:00.000Z", sources: [] }], now);
   const noon = m.find((s) => s.id === "noon");
   assert.equal(noon.report.runAt, "2026-12-19T03:30:00.000Z");
   const row = (id) => noon.rows.find((r) => r.id === id);
@@ -106,7 +110,7 @@ test("排程回報：正規化與合併（id／網址／名稱對應、本輪沒
   assert.equal(pre.report, null);
   assert.equal(pre.rows.find((r) => r.id === "minkabu").latest.from, "audit");
   const sum = ns.summarize(m);
-  assert.equal(sum.total, ns.countSources(seed));
+  assert.equal(sum.total, ns.countSources(allOn));
   assert.ok(sum.fail >= 1 && sum.ok >= 1);
 });
 
