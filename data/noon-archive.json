@@ -1,5 +1,190 @@
 [
   {
+    "ymd": "20261218",
+    "date": "2026.12.18",
+    "dateLabel": "2026/12/18（五）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.18 美股 AI 晶片股強力反彈：盧特尼克聽證會被市場解讀為「沒有更壞消息」，輝達單日大漲約 12%，那斯達克收漲 4.14%（美東 12/17 收盤）。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "美股 AI 晶片股強力反彈：盧特尼克聽證會被市場解讀為「沒有更壞消息」，輝達單日大漲約 12%，那斯達克收漲 4.14%（美東 12/17 收盤）。",
+      "日本央行再度升息，為 2026 年畫下自 1989 年以來升息次數最多的一年，全球利率環境仍在收緊。",
+      "安全與治理同步升溫：AI 輔助的網路攻擊鎖定銀行、美國國會通過禁止中國聯網汽車法案，科技與交通都進入「資安即政策」的時代。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "Mistral 發布 Mistral 5 Nano 與 Flash",
+            "text": "歐洲 AI 新創 Mistral 推出新一代小型與高速模型，主打低成本、可部署在邊緣與企業內部的場景。小模型競賽持續升溫，對需要在地化部署、在意資料主權的公部門與企業是值得追蹤的選項。",
+            "sources": [
+              {
+                "name": "Mistral AI",
+                "url": "https://mistral.ai/news/mistral-5/"
+              }
+            ]
+          },
+          {
+            "title": "Anthropic 發布數百條 AI 生物學「猜想」，並提供 1 億美元供驗證",
+            "text": "《Nature》報導，Anthropic 公開大量由 AI 提出的生物學候選發現，並撥出 1 億美元資助實驗驗證。AI 從「整理知識」走向「提出可被檢驗的假說」，科研流程的分工可能因此改寫。",
+            "sources": [
+              {
+                "name": "Nature",
+                "url": "https://www.nature.com/articles/d41586-026-04156-y"
+              }
+            ]
+          },
+          {
+            "title": "銀行遭遇疑似國家級行為者的 AI 輔助網路攻擊",
+            "text": "《華爾街日報》指出，多家銀行面臨疑似中國國家行為者發動、以 AI 加速的網路攻擊；加拿大總理卡尼同日也呼籲為 AI 網攻做好準備。攻擊門檻下降、速度上升，金融與關鍵基礎設施的防禦節奏必須跟上。",
+            "sources": [
+              {
+                "name": "WSJ",
+                "url": "https://www.wsj.com/finance/banking/banks-facing-ai-fueled-cyberattacks-suspected-from-china-state-actors-043d9930"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "美國國會通過至少 15 年的中國聯網汽車禁令，法案送交川普",
+            "text": "美國國會兩院通過法案，將以聯網車輛安全為由禁止中國汽車在美銷售，若簽署生效，禁令至少延續到 2042 年。車聯網的資料與軟體供應鏈正式成為國安議題，V2X 與車載系統的供應商選擇將更受審查。",
+            "sources": [
+              {
+                "name": "AP News",
+                "url": "https://apnews.com/article/chinese-vehicle-us-import-ban-bb606b464ce9a42ec769bfee03b49dda"
+              }
+            ]
+          },
+          {
+            "title": "特斯拉 Robotaxi 在德州朗德羅克發生碰撞事故",
+            "text": "特斯拉無人計程車計畫在德州 Round Rock 發生碰撞，被視為服務擴張中的挫折。自駕車上路的事故通報、責任歸屬與路側協同機制，仍是 ITS 法規與營運的核心課題。",
+            "sources": [
+              {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/markets/stocks/article/tesla-faces-robotaxi-setback-with-crash-in-round-rock-texas-151419262.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "澳洲湯斯維爾再換裝 2 萬具智慧水表，目標 2027 年 6 月達 5 萬具",
+            "text": "Townsville 市議會持續全市智慧水表佈建，下一階段再升級或更換 20,000 具住宅水表。住戶能即時掌握用水，水公司也能更有效率地管理管網，是「數據驅動節水」的典型案例。",
+            "sources": [
+              {
+                "name": "National Tribune",
+                "url": "https://nationaltribune.com.au/council-continues-smart-water-meter-rollout-across-townsville"
+              }
+            ]
+          },
+          {
+            "title": "美國中阿拉巴馬水公司評估智慧水表計畫，安裝成本估近 7,000 萬美元",
+            "text": "Central Alabama Water 研議導入 AMI 智慧水表，以便更早發現異常用水與漏水，但資金尚未到位、對用戶帳單影響也未估算。智慧水務的瓶頸往往不在技術，而在財務模式與用戶溝通。",
+            "sources": [
+              {
+                "name": "ABC 33/40",
+                "url": "https://abc3340.com/news/local/central-alabama-water-weighs-smart-meter-plan-with-nearly-70m-installation-estimate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "美光營收成長強勁，股票回購授權再增 360 億美元",
+            "text": "美光公布財報，AI 資料中心需求帶動營收高成長，並大幅提高回購額度。記憶體已成 AI 基礎建設的關鍵瓶頸，美光的展望是觀察台系記憶體與封測供應鏈的重要指標。",
+            "sources": [
+              {
+                "name": "WSJ",
+                "url": "https://www.wsj.com/business/earnings/micron-revenue-growth-soars-buyback-authorization-boosted-by-36-bill-a03d785e"
+              }
+            ]
+          },
+          {
+            "title": "32GB DDR5 RDIMM 現貨價下跌約 38%，合約價仍居高",
+            "text": "Tom's Hardware 報導，伺服器記憶體現貨價明顯回落，可能為下游帶來喘息空間，但合約價仍頑強。現貨與合約價背離，代表記憶體循環可能進入觀察期。",
+            "sources": [
+              {
+                "name": "Tom's Hardware",
+                "url": "https://www.tomshardware.com/pc-components/ddr5/finished-32gb-ddr5-rdimm-spot-prices-fall-roughly-38-percent-signaling-possible-downstream-relief-while-contract-pricing-remains-stubbornly-high"
+              }
+            ]
+          },
+          {
+            "title": "Red Hat Keycloak 出現 CVSS 9.6 漏洞，已遭實際利用",
+            "text": "身分認證平台 Keycloak 的高風險漏洞正被積極利用。許多政府與企業系統以 Keycloak 做單一登入，資訊單位應盡速盤點版本並套用修補。",
+            "sources": [
+              {
+                "name": "NVD",
+                "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "美股大反彈：輝達收漲約 12%，那斯達克 +4.14%（美東 12/17 收盤）",
+            "text": "商務部長盧特尼克在國會聽證會上表示輝達晶片「不太可能」直接流入中國，市場疑慮緩解。道瓊 +2.21% 收 48,973.79、S&P 500 +3.19% 收 7,196.60、那斯達克 +4.14% 收 24,420.18（皆為美東 12/17 收盤），三大指數均創今年第二大單日漲幅。",
+            "sources": [
+              {
+                "name": "NBC News",
+                "url": "https://www.nbcnews.com/business/markets/tech-stocks-gain-15-trillion-value-lutnick-says-unlikely-nvidia-chips-rcna615198"
+              }
+            ]
+          },
+          {
+            "title": "日本央行升息，2026 年升息次數為 1989 年以來最多",
+            "text": "日銀今日再升息（兩名委員反對），日圓一度走強後回吐部分漲幅。日本利率正常化持續推進，日圓套利交易與亞洲資金流向值得留意。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-18/boj-raises-rates-capping-2026-with-most-hikes-since-1989"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：PTT 股板「12/18 盤中閒聊」爆文，台指期夜盤收復 4 萬點成焦點",
+            "text": "PTT 股票板今日盤中閒聊推文數「爆」，另有〈漲翻天！美股收紅 台指期夜盤狂飆收復4萬〉、〈輝達「只租不賣」拆帳方案曝光〉等文章推文數 40–50 以上，年底作帳行情與 AI 股反彈是鄉民主要話題。以上為社群熱議，非事實陳述。",
+            "sources": [
+              {
+                "name": "PTT Stock 盤中閒聊",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1797553830.A.E17.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1anoHvFyCT-5kLagHNucv1osOOo1PEnWh/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-18T03:45:53.338Z"
+  },
+  {
     "ymd": "20261217",
     "date": "2026.12.17",
     "dateLabel": "2026/12/17（四）",
