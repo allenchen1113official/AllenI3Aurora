@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T03:00:00.000Z",
-  "updatedBy": "seed：2026-12-18 來源盤點",
+  "updatedAt": "2026-12-18T05:45:47.500Z",
+  "updatedBy": "allenchen1113.official@gmail.com",
   "schedules": [
     {
       "id": "noon",
@@ -118,7 +118,7 @@
           "name": "Reddit 股票相關板",
           "url": "https://www.reddit.com/r/stocks/",
           "note": "另含 r/investing、r/wallstreetbets",
-          "enabled": true,
+          "enabled": false,
           "audit": {
             "at": "2026-12-17T03:31:00.000Z",
             "result": "fail",
@@ -130,7 +130,7 @@
           "name": "Dcard 股票板",
           "url": "https://www.dcard.tw/f/stock",
           "note": "",
-          "enabled": true,
+          "enabled": false,
           "audit": {
             "at": null,
             "result": "fail",
