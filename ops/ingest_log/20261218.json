@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_dailypick_20261218",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_fin-ebook-wave1_20261218",
       "topic": "fin-ebook-wave1",
       "queueState": "pending",
@@ -258,6 +278,20 @@
       ]
     },
     {
+      "id": "cs_dailypick_20261218",
+      "topic": "dailypick",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T18:50:02+08:00",
+      "title": "極光日報・每日來一股｜健策 3653 12 面向健檢 2026/12/18",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_fin-ebook-wave1_20261218",
       "topic": "fin-ebook-wave1",
       "date": "20261218",
@@ -412,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-18T10:52:21.897Z"
+  "generatedAt": "2026-12-18T10:59:47.986Z"
 }
