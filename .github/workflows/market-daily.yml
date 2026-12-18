@@ -20,7 +20,7 @@ on:
     - cron: "13 19 * * 0-4"   # 台北週一至週五 03:13（盤前速報 06:00 前最後一輪；UTC 為前一日）
     - cron: "37 2 * * 6"      # 台北週六 10:37（集保週資料）
   push:
-    branches: [main, feat/market-daily-bridge]   # 功能分支僅供 PR 實測，合併前移除
+    branches: [main]
     paths:
       - ".github/workflows/market-daily.yml"
       - "scripts/market/**"
