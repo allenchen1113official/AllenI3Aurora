@@ -160,6 +160,86 @@
         "url": "https://www.threads.com/@allenchen1113.official/post/DhFXSCEG-c0",
         "error": null
       }
+    },
+    {
+      "id": "cs_yt-1tyywaRhWck_20261218",
+      "topic": "yt-1tyywaRhWck",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-7GZkLqD6qJg_20261218",
+      "topic": "yt-7GZkLqD6qJg",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-mY9lemOtqmU_20261218",
+      "topic": "yt-mY9lemOtqmU",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-vUcSQza2PVk_20261218",
+      "topic": "yt-vUcSQza2PVk",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -274,7 +354,63 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_yt-1tyywaRhWck_20261218",
+      "topic": "yt-1tyywaRhWck",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T18:47:09+08:00",
+      "title": "Claude Conjectures 開放目錄：數百項生物學假說、最高 1 億美元經費等你驗證",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_yt-7GZkLqD6qJg_20261218",
+      "topic": "yt-7GZkLqD6qJg",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T18:46:18+08:00",
+      "title": "Astra-6.3 與 Model 7：AI 自我加速的 5 個關鍵觀察",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_yt-mY9lemOtqmU_20261218",
+      "topic": "yt-mY9lemOtqmU",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T18:46:45+08:00",
+      "title": "Claude 每天冒出數百個生物發現：Anthropic 用 5 級量表怎麼篩？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_yt-vUcSQza2PVk_20261218",
+      "topic": "yt-vUcSQza2PVk",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T18:47:47+08:00",
+      "title": "用 EMHASS 讓家用電池預看 8 小時電價，3 個自動化搞定充放電",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-18T09:43:02.556Z"
+  "generatedAt": "2026-12-18T10:52:21.897Z"
 }
