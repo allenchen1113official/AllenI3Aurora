@@ -1,9 +1,9 @@
 {
-  "date": "2026.12.17",
-  "dateLabel": "2026.12.17（最新）",
-  "asOf": "2026.12.18",
+  "date": "2026.12.18",
+  "dateLabel": "2026.12.18（最新）",
+  "asOf": "2026.12.19",
   "desc": "台股選股雷達 TOP 10 2026…",
-  "summary": "台股選股雷達 TOP 10 2026-12-17（星期四），▸ 中華資安(7765) 9.98%、巨大(9921) 9.97%、啟碁(6285) 9.89%、台勝科(3532) 9.88%、華新科(2492) 9.82%、盟立(2464) 9.73…",
+  "summary": "台股選股雷達 TOP 10 2026-12-18（星期五），▸ 盟立(2464) 9.97%、研華(2395) 9.92% 收盤近漲停，上銀(2049) 8.58%、瑞昱(2379) 3.38%、世芯-KY(3661) 2.34%、中華資安(776…",
   "hashtags": "#台股 #台股分析 #技術分析 #基本面分析 #投資理財 #KD指標 #均線 #籌碼分析 #選股雷達 #艾倫報報 #AllenI3Aurora",
   "signals": [
     {
@@ -34,110 +34,101 @@
   ],
   "top10": [
     {
-      "code": "2609",
-      "name": "陽明",
-      "changePct": "+5.39%",
+      "code": "2464",
+      "name": "盟立",
+      "changePct": "+9.97%",
       "up": true,
       "signals": [
-        "gc"
+        "eps"
       ]
     },
     {
-      "code": "2464",
-      "name": "盟立",
-      "changePct": "+9.73%",
+      "code": "2609",
+      "name": "陽明",
+      "changePct": "+10%",
+      "up": true,
+      "signals": []
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "changePct": "+2.34%",
       "up": true,
       "signals": [
-        "gc",
-        "eps"
+        "ma",
+        "om"
       ]
     },
     {
       "code": "7765",
       "name": "中華資安",
-      "changePct": "+9.98%",
+      "changePct": "+1.78%",
       "up": true,
       "signals": [
-        "gc",
         "ma",
         "om"
+      ]
+    },
+    {
+      "code": "1476",
+      "name": "儒鴻",
+      "changePct": "-1.51%",
+      "up": false,
+      "signals": [
+        "om"
+      ]
+    },
+    {
+      "code": "2395",
+      "name": "研華",
+      "changePct": "+9.92%",
+      "up": true,
+      "signals": [
+        "om",
+        "eps"
       ]
     },
     {
       "code": "4105",
       "name": "東洋",
-      "changePct": "+2.30%",
-      "up": true,
+      "changePct": "-0.45%",
+      "up": false,
       "signals": [
         "ma",
         "om"
       ]
     },
     {
-      "code": "6285",
-      "name": "啟碁",
-      "changePct": "+9.89%",
+      "code": "2049",
+      "name": "上銀",
+      "changePct": "+8.58%",
       "up": true,
       "signals": [
-        "eps"
-      ]
-    },
-    {
-      "code": "2355",
-      "name": "敬鵬",
-      "changePct": "+8.19%",
-      "up": true,
-      "signals": [
-        "gc",
-        "ma",
-        "eps"
-      ]
-    },
-    {
-      "code": "2492",
-      "name": "華新科",
-      "changePct": "+9.82%",
-      "up": true,
-      "signals": [
-        "gc",
         "eps"
       ]
     },
     {
       "code": "3532",
       "name": "台勝科",
-      "changePct": "+9.88%",
-      "up": true,
-      "signals": [
-        "gc"
-      ]
-    },
-    {
-      "code": "9921",
-      "name": "巨大",
-      "changePct": "+9.97%",
-      "up": true,
-      "signals": [
-        "gc"
-      ]
-    },
-    {
-      "code": "3661",
-      "name": "世芯-KY",
-      "changePct": "-0.33%",
+      "changePct": "-0.53%",
       "up": false,
-      "signals": [
-        "om"
-      ]
+      "signals": []
+    },
+    {
+      "code": "2379",
+      "name": "瑞昱",
+      "changePct": "+3.38%",
+      "up": true,
+      "signals": []
     }
   ],
   "radar": {
     "title": "TOP 10 訊號雷達",
     "subtitle": "技術面轉強名單 · 依綜合訊號強度排序",
     "local": "assets/stockradar/stockradar-ig.png",
-    "drive": "https://drive.google.com/thumbnail?id=1sz8Ncin93pPnf8nVx5KcJLk1bOcnK6X1&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1e0H0HCBOaoaHUrFDdbPF2kAQLAzZf2_H&sz=w1600"
   },
-  "source": "https://drive.google.com/file/d/1eN-dyRVnpcZwO6463wiG5N6I8PMLiYNQ/view?usp=drivesdk",
+  "source": "https://drive.google.com/file/d/1gCPD7wMtAVHEl76SisIqMUanVCbZiSNF/view?usp=drivesdk",
   "note": "本報表所有數據皆為技術面與公開財務資訊之客觀整理，僅供研究參考，不構成任何投資建議或買賣邀約。過去表現不代表未來績效，投資人應自行判斷產業前景、公司體質與市場風險，並自負盈虧。資料日期為 2026.08.14（TOP10 排行與技術指標採最近可得交易日 2026.08.13 收盤資料）。",
-  "updatedAt": "2026-12-18T11:56:55.411Z"
+  "updatedAt": "2026-12-18T17:25:34.296Z"
 }
