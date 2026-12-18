@@ -96,9 +96,29 @@
         "error": null
       },
       "th": {
-        "state": "failed",
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhGFE6tkcFL",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_stockradar_20261218",
+      "topic": "stockradar",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
         "url": null,
-        "error": "The children with IDs 18168593134500431 are invalid, nonexistent, or expired."
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
       }
     },
     {
@@ -430,6 +450,20 @@
       ]
     },
     {
+      "id": "cs_stockradar_20261218",
+      "topic": "stockradar",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T23:29:14+08:00",
+      "title": "今日關注動態｜台股選股雷達 2026/12/18（週五）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261218",
       "topic": "tsm-prebrief",
       "date": "20261218",
@@ -514,5 +548,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-18T15:06:40.518Z"
+  "generatedAt": "2026-12-18T15:35:37.191Z"
 }
