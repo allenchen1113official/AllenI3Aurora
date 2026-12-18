@@ -258,6 +258,8 @@ window.KIT = {
     { title: "原子習慣：微小改變的複利效應", src: "重讀筆記", pct: 82 },
     { title: "The Almanack of Naval Ravikant", src: "Kindle", pct: 45 },
     { title: "台股籌碼面實戰：三大法人解讀", src: "PDF", pct: 12 },
+    /* 產品規劃類項目不填 pct：前台只列標題與來源，不畫進度條。 */
+    { title: "TENNOVAQ-智慧網球助理產品規劃", src: "產品規劃" },
   ],
   /* 艾倫著作（首頁「ILLUMINATION・啟發之光」區塊）：電子書書名、副標與閱讀連結。 */
   books: [
@@ -620,7 +622,7 @@ function Topbar({ title, sub, onMenu, onNav }) {
         hits.push({ kind: "焦點", label: f.title, sub: f.meta, navId: "dashboard" });
     });
     reading.forEach(r => {
-      if (r.title.toLowerCase().includes(ql) || r.src.includes(q))
+      if (String(r.title || "").toLowerCase().includes(ql) || String(r.src || "").includes(q))
         hits.push({ kind: "閱讀", label: r.title, sub: r.src, navId: "dashboard" });
     });
     podcasts.forEach(p => {

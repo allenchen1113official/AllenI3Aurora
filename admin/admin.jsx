@@ -116,6 +116,7 @@ const SEED = {
     { sort: 1, title: "原子習慣：微小改變的複利效應", src: "重讀筆記", pct: 82 },
     { sort: 2, title: "The Almanack of Naval Ravikant", src: "Kindle", pct: 45 },
     { sort: 3, title: "台股籌碼面實戰：三大法人解讀", src: "PDF", pct: 12 },
+    { sort: 4, title: "TENNOVAQ-智慧網球助理產品規劃", src: "產品規劃", pct: null },
   ],
   podcasts: [
     { sort: 1, title: "股癌 Gooaye — EP.整理盤心法", meta: "1h 12m · 昨天", tone: "insight", url: "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3" },

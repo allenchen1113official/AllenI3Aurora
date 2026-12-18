@@ -1181,20 +1181,27 @@
               action={<Button variant="ghost" size="sm">管理</Button>} />
             <Card padding="var(--space-5)">
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                {K.reading.map((r, i) => (
+                {K.reading.map((r, i) => {
+                  /* pct 留空（如產品規劃類項目）時不顯示百分比與進度條，避免出現「null%」或滿格長條。 */
+                  const hasPct = r.pct !== null && r.pct !== undefined && r.pct !== "" && isFinite(Number(r.pct));
+                  const pct = hasPct ? Math.max(0, Math.min(100, Number(r.pct))) : 0;
+                  return (
                   <div key={i}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 7 }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: hasPct ? 7 : 0 }}>
                       <div style={{ minWidth: 0 }}>
                         <div style={{ color: "var(--text-1)", fontWeight: 700, fontSize: "var(--text-md)" }}>{r.title}</div>
-                        <div style={{ color: "var(--text-3)", fontSize: 12.5 }}>{r.src}</div>
+                        {r.src ? <div style={{ color: "var(--text-3)", fontSize: 12.5 }}>{r.src}</div> : null}
                       </div>
-                      <span style={{ fontFamily: "var(--font-mono)", color: "var(--illumination)", fontWeight: 700, fontSize: 13 }}>{r.pct}%</span>
+                      {hasPct ? <span style={{ fontFamily: "var(--font-mono)", color: "var(--illumination)", fontWeight: 700, fontSize: 13 }}>{pct}%</span> : null}
                     </div>
-                    <div style={{ height: 6, borderRadius: 99, background: "var(--night-700)", overflow: "hidden" }}>
-                      <div style={{ width: r.pct + "%", height: "100%", background: "var(--illumination-gradient)" }} />
-                    </div>
+                    {hasPct ? (
+                      <div style={{ height: 6, borderRadius: 99, background: "var(--night-700)", overflow: "hidden" }}>
+                        <div style={{ width: pct + "%", height: "100%", background: "var(--illumination-gradient)" }} />
+                      </div>
+                    ) : null}
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </Card>
           </div>
