@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-18",
+  "posts": [
+    {
+      "id": "cs_tsm-prebrief_20261218",
+      "topic": "tsm-prebrief",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_daily_20261218",
+      "topic": "daily",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_noon_20261218",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-ebook-wave1_20261218",
+      "topic": "fin-ebook-wave1",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-ebook-wave2_20261218",
+      "topic": "fin-ebook-wave2",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-ebook-wave3_20261218",
+      "topic": "fin-ebook-wave3",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_daily_20261218",
+      "topic": "daily",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T08:08:30+08:00",
+      "title": "今日關注動態｜艾倫極光日報 2026/12/18（週五）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-ebook-wave1_20261218",
+      "topic": "fin-ebook-wave1",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T14:50:00+08:00",
+      "title": "賠 50% 要賺 100% 才回本：13 篇孫子兵法的台股防守手冊（免費電子書・第一波宣傳）2026/12/18",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-ebook-wave2_20261218",
+      "topic": "fin-ebook-wave2",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T15:50:00+08:00",
+      "title": "為什麼有人只看一條線？季線大賺 3 戰法（免費電子書・第二波宣傳）2026/12/18",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-ebook-wave3_20261218",
+      "topic": "fin-ebook-wave3",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T15:40:00+08:00",
+      "title": "為什麼財富自由的提領率要從 4% 改成 3.5%？中年上班族的 3 個策略（免費電子書・第三波宣傳）2026/12/18",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_noon_20261218",
+      "topic": "noon",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T11:34:33+08:00",
+      "title": "13 則午間必讀：輝達一天大漲 12%，給科技人的 AI 晶片行情怎麼看？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_tsm-prebrief_20261218",
+      "topic": "tsm-prebrief",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T06:52:30+08:00",
+      "title": "今日關注動態｜台股盤前速報 2026/12/18（週五）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-18T08:10:38.905Z"
+}

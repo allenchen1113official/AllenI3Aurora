@@ -102,6 +102,46 @@
       }
     },
     {
+      "id": "cs_stockradar_20261217",
+      "topic": "stockradar",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_dailypick_20261217",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_industryflow_20261217",
       "topic": "industryflow",
       "queueState": "done",
@@ -178,6 +218,20 @@
       ]
     },
     {
+      "id": "cs_dailypick_20261217",
+      "topic": "dailypick",
+      "date": "20261217",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T00:12:58+08:00",
+      "title": "極光日報・每日來一股｜台新新光金 2887 12 面向健檢 2026/12/17",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_heatmap_20261217",
       "topic": "heatmap",
       "date": "20261217",
@@ -234,6 +288,20 @@
       ]
     },
     {
+      "id": "cs_stockradar_20261217",
+      "topic": "stockradar",
+      "date": "20261217",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T00:02:03+08:00",
+      "title": "今日關注動態｜台股選股雷達 2026/12/17（週四）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261217",
       "topic": "tsm-prebrief",
       "date": "20261217",
@@ -276,5 +344,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T15:02:27.862Z"
+  "generatedAt": "2026-12-18T08:10:38.905Z"
 }
