@@ -4,20 +4,20 @@
     {
       "id": "cs_tsm-prebrief_20261218",
       "topic": "tsm-prebrief",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116633485524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhFU3mtjTI_/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhFU4Hgm5DV",
         "error": null
       }
     },
@@ -44,20 +44,20 @@
     {
       "id": "cs_noon_20261218",
       "topic": "noon",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116633761524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhFVJe7DaQS/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhFVKG7ETMH",
         "error": null
       }
     },
@@ -104,6 +104,26 @@
     {
       "id": "cs_fin-ebook-wave3_20261218",
       "topic": "fin-ebook-wave3",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-ailanren-20261218_20261218",
+      "topic": "pn-ailanren-20261218",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -194,6 +214,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261218_20261218",
+      "topic": "pn-ailanren-20261218",
+      "date": "20261218",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-18T16:32:29+08:00",
+      "title": "免費 Qwen 4 能取代 Claude 嗎？Mac 實測 5 題只差 1 分，3 個設定一次學會",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261218",
       "topic": "tsm-prebrief",
       "date": "20261218",
@@ -208,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-18T08:10:38.905Z"
+  "generatedAt": "2026-12-18T08:36:59.609Z"
 }
