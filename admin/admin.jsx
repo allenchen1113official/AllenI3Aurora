@@ -72,8 +72,10 @@ const SECTIONS = [
     { k: "title", t: "text" }, { k: "meta", t: "text" }, { k: "icon", t: "text" },
   ] },
   { id: "reading", table: "aurora_reading", label: "待讀清單", fields: [
-    { k: "sort", t: "number" }, { k: "title", t: "text" }, { k: "src", t: "text" }, { k: "pct", t: "number" },
-    { k: "url", t: "text" },
+    { k: "sort", t: "number", label: "排序" }, { k: "title", t: "text", label: "書名／標題" },
+    { k: "src", t: "text", label: "副標／來源", ph: "原文書名、Kindle、產品規劃…" },
+    { k: "pct", t: "number", label: "閱讀進度 %", ph: "留空＝不畫進度條", blankNull: true },
+    { k: "url", t: "text", label: "成品頁／連結", ph: "留空＝依關鍵字自動對應站內成品頁", full: true },
   ] },
   { id: "podcasts", table: "aurora_podcasts", label: "Podcast", fields: [
     { k: "sort", t: "number" }, { k: "title", t: "text" }, { k: "meta", t: "text" }, { k: "tone", t: "tone" },
@@ -114,7 +116,7 @@ const SEED = {
     { sort: 4, tag: "興趣", tone: "insight", title: "薩克斯風 · 週末錄音清單", meta: "3 首待練 · 上次 06/28", icon: "sparkle" },
   ],
   reading: [
-    { sort: 1, title: "原子習慣：微小改變的複利效應", src: "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones", pct: 82 },
+    { sort: 1, title: "原子習慣：微小改變的複利效應", src: "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones", pct: 82, url: "https://allenchen1113official.github.io/AllenI3Aurora/atomic-habits.html" },
     { sort: 2, title: "The Almanack of Naval Ravikant：快樂實現自主富有", src: "", pct: 45 },
     { sort: 3, title: "TENNOVAQ-智慧網球助理產品規劃", src: "產品規劃", pct: null },
   ],
@@ -199,6 +201,52 @@ function Login() {
   );
 }
 
+/* ---------- 待讀清單：前台實際連結提示 ----------
+   前台 Dashboard 的規則：該列 url 優先；沒填就用 kit.jsx 的 readingLinks（標題含任一關鍵字即套用）；
+   只接受 http(s) 或 /AllenI3Aurora/ 開頭。這裡直接讀 kit.jsx 原始碼解析 readingLinks，
+   前台新增成品頁對應時後台自動跟上，不必兩邊同步維護。 */
+const READING_URL_OK = /^(https?:\/\/|\/AllenI3Aurora\/)/i;
+let readingLinksP = null;
+const loadReadingLinks = () => readingLinksP || (readingLinksP = fetch("/AllenI3Aurora/ui_kits/aurora/kit.jsx", { cache: "no-store" })
+  .then((r) => (r.ok ? r.text() : ""))
+  .then((src) => {
+    const m = src.match(/readingLinks\s*:\s*\[([\s\S]*?)\n\s*\]/);
+    if (!m) return [];
+    const out = [];
+    const re = /keywords\s*:\s*\[([^\]]*)\]\s*,\s*url\s*:\s*"([^"]+)"/g;
+    let x;
+    while ((x = re.exec(m[1]))) out.push({ keywords: (x[1].match(/"([^"]*)"/g) || []).map((q) => q.slice(1, -1)), url: x[2] });
+    return out;
+  })
+  .catch(() => []));
+
+function ReadingLinkHint({ draft, set }) {
+  const [links, setLinks] = useState(null);
+  useEffect(() => { let on = true; loadReadingLinks().then((l) => { if (on) setLinks(l); }); return () => { on = false; }; }, []);
+  const own = String(draft.url || "").trim();
+  const titleL = String(draft.title || "").toLowerCase();
+  const fixed = (links || []).find((x) => x.keywords.some((k) => k && titleL.includes(k.toLowerCase())));
+  const kw = fixed ? fixed.keywords.find((k) => k && titleL.includes(k.toLowerCase())) : "";
+  const box = { marginTop: 10, padding: "8px 12px", borderRadius: "var(--radius-md)", fontSize: 12.5, lineHeight: 1.6, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 };
+  const a = (u) => <a href={u} target="_blank" rel="noopener noreferrer" style={{ color: "var(--illumination)", wordBreak: "break-all" }}>{u} ↗</a>;
+  if (own && !READING_URL_OK.test(own)) {
+    return <div style={{ ...box, background: "color-mix(in srgb, var(--danger) 12%, transparent)", color: "var(--danger)" }}>⚠ 前台只接受 https:// 或 /AllenI3Aurora/ 開頭的網址，這個連結不會顯示{fixed ? "，會改用自動對應的成品頁" : ""}。</div>;
+  }
+  if (own) {
+    return <div style={{ ...box, background: "var(--night-700)", color: "var(--text-2)" }}>前台連到：{a(own)}{fixed && fixed.url !== own ? <span style={{ color: "var(--text-4)" }}>（已覆蓋自動對應的 {fixed.url}）</span> : null}</div>;
+  }
+  if (links === null) return <div style={{ ...box, color: "var(--text-4)" }}>讀取成品頁對應中…</div>;
+  if (fixed) {
+    return (
+      <div style={{ ...box, background: "var(--night-700)", color: "var(--text-2)" }}>
+        <span>前台自動連到成品頁（關鍵字「{kw}」）：</span>{a(fixed.url)}
+        <button className="ad-btn" type="button" style={{ padding: "2px 10px", fontSize: 12 }} onClick={() => set("url", fixed.url)}>填入 url</button>
+      </div>
+    );
+  }
+  return <div style={{ ...box, color: "var(--text-4)" }}>目前沒有連結：前台只顯示標題。填入 url，或在 kit.jsx 的 readingLinks 加關鍵字對應。</div>;
+}
+
 /* ---------- 單筆列 ---------- */
 function RowCard({ sec, row, onChanged }) {
   const init = () => {
@@ -250,10 +298,10 @@ function RowCard({ sec, row, onChanged }) {
     <div style={{ background: "var(--night-800)", border: "1px solid " + (row.__new ? "var(--border-aurora)" : "var(--border)"), borderRadius: "var(--radius-lg)", padding: 16, marginBottom: 12 }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
         {sec.fields.map((f) => {
-          const full = f.t === "textarea" || f.t === "json";
+          const full = f.full || f.t === "textarea" || f.t === "json";
           return (
             <div key={f.k} style={{ gridColumn: full ? "1 / -1" : "auto" }}>
-              <label className="ad-lbl">{f.k}{f.t === "json" ? " (JSON)" : ""}</label>
+              <label className="ad-lbl">{f.label ? f.label + " · " + f.k : f.k}{f.t === "json" ? " (JSON)" : ""}</label>
               {f.t === "tone" ? (
                 <select className="ad-in" value={draft[f.k]} onChange={(e) => set(f.k, e.target.value)}>
                   <option value="">—</option>
@@ -267,13 +315,14 @@ function RowCard({ sec, row, onChanged }) {
               ) : (f.t === "textarea" || f.t === "json") ? (
                 <textarea className="ad-in" value={draft[f.k]} onChange={(e) => set(f.k, e.target.value)} />
               ) : (
-                <input className="ad-in" type={f.t === "number" ? "number" : "text"} step="any"
+                <input className="ad-in" type={f.t === "number" ? "number" : "text"} step="any" placeholder={f.ph || ""}
                   value={draft[f.k]} onChange={(e) => set(f.k, e.target.value)} />
               )}
             </div>
           );
         })}
       </div>
+      {sec.id === "reading" && <ReadingLinkHint draft={draft} set={set} />}
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 14 }}>
         <button className="ad-btn primary" onClick={save} disabled={busy}>{busy ? "處理中…" : (row.__new ? "新增" : "儲存")}</button>
         <button className="ad-btn danger" onClick={del} disabled={busy}>{row.__new ? "取消" : "刪除"}</button>
@@ -304,7 +353,7 @@ function SectionEditor({ sec }) {
   const addRow = () => {
     const blank = { __new: true };
     const maxSort = (rows || []).reduce((m, r) => Math.max(m, Number(r.sort) || 0), 0);
-    sec.fields.forEach((f) => { blank[f.k] = f.t === "number" ? (f.k === "sort" ? maxSort + 1 : 0) : (f.t === "json" ? "[]" : ""); });
+    sec.fields.forEach((f) => { blank[f.k] = f.t === "number" ? (f.k === "sort" ? maxSort + 1 : (f.blankNull ? "" : 0)) : (f.t === "json" ? "[]" : ""); });
     setRows((r) => [...(r || []), blank]);
   };
 
