@@ -84,21 +84,21 @@
     {
       "id": "cs_heatmap_20261218",
       "topic": "heatmap",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116691307524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhF__svoNeJ/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "The children with IDs 18168593134500431 are invalid, nonexistent, or expired."
       }
     },
     {
@@ -124,20 +124,20 @@
     {
       "id": "cs_industryflow_20261218",
       "topic": "industryflow",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116691961524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhGAWZelMqH/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhGAZXDEZao",
         "error": null
       }
     },
@@ -514,5 +514,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-18T14:31:25.387Z"
+  "generatedAt": "2026-12-18T15:06:40.518Z"
 }
