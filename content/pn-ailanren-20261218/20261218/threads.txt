@@ -1,0 +1,14 @@
+免費 Qwen 4 能取代 Claude 嗎？Mac 實測 5 題只差 1 分，3 個設定一次學會
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/18
+🎧 節目來源：AI懶人報〈EP519 – 免費的 Qwen 4 能取代 Claude…〉
+
+本來以為免費的本地模型只是玩具，結果 Qwen 4 在我們的 Mac 上跟 Claude Opus 5.5 對打五題，總分只差 1 分，繁中摘要還贏了。
+
+但最反直覺的是：贏在聰明，輸在細節。它做的遊戲看起來很完整，球卻會穿過磚塊；用繁體問，大約一半的回答還是會冒簡體字。
+
+所以我的結論是：難的交給 Claude，發票、收據、會議記錄這種大量重複的事，丟給自己電腦免費跑就好。
+
+你現在的 AI 開銷，有多少其實是雜事？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261218#pn-ailanren-20261218
+#Podcast重點筆記
