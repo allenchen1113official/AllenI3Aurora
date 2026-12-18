@@ -1177,7 +1177,7 @@
             <AuthorBooks />
 
             <div style={{ height: 24 }} />
-            <SectionHeader kicker="ILLUMINATION · 啟發" title="待讀 · 進行中"
+            <SectionHeader kicker="ILLUMINATION · 啟發之踐" title="閱讀、啟發、實踐、進擊的艾倫"
               action={<Button variant="ghost" size="sm">管理</Button>} />
             <Card padding="var(--space-5)">
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
