@@ -8,7 +8,7 @@ import { SUPPORT_URL, SUPPORT_ICON, SITE, confirmMail, welcomeMail, duplicateMai
 const root = new URL("../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
 const urlIn = (src) => (src.match(/SUPPORT_URL = "([^"]+)"/) || [])[1];
-const PAGES = ["daily", "weekly", "monthly", "noon", "prebrief", "heatmap", "stockradar", "dailypick", "podcast", "vlog", "ytnotes", "sunzi-cards", "tennovaq", "atomic-habits"];
+const PAGES = ["daily", "weekly", "monthly", "noon", "prebrief", "heatmap", "stockradar", "dailypick", "podcast", "vlog", "ytnotes", "sunzi-cards", "tennovaq", "atomic-habits", "naval-almanack"];
 
 test("網址為 https 的 buymeacoffee.com 個人頁，三處一致", () => {
   assert.match(SUPPORT_URL, /^https:\/\/buymeacoffee\.com\/[A-Za-z0-9_.-]+$/);
