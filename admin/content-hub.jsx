@@ -220,7 +220,7 @@ function SecHead({ title, action, onAction }) {
 /* =====================================================================
    01 儀表板
    ===================================================================== */
-function HubDashboard({ list, meta, ins, go, openPost }) {
+function HubDashboard({ list, meta, ins, growth, go, openPost }) {
   const now = Date.now(), today = tpMidnight(now), wk = tpWeekStart(now);
   const inRange = (r, a, b) => { const t = Date.parse(hubWhen(r)); return isFinite(t) && t >= a && t < b; };
   const live = list.filter((r) => ["scheduled", "published"].includes(hubStatus(r)));
@@ -284,6 +284,8 @@ function HubDashboard({ list, meta, ins, go, openPost }) {
         </div>
       </section>
 
+      <HubGrowth g={growth} />
+
       <HubPerformance list={list} ins={ins} />
 
       <HubYtProgressCard go={go} />
@@ -293,6 +295,47 @@ function HubDashboard({ list, meta, ins, go, openPost }) {
         <HubTable rows={recent} openPost={openPost} empty="尚無已發布內容。" compact />
       </section>
     </div>
+  );
+}
+
+/* AI3A Agent 成長看板：FB 內容營利門檻（追蹤者／28 天不重複瀏覽／90 天 Reels），資料由 social-insights.yml 每日寫入 aurora_social_meta/growth */
+function HubGrowth({ g }) {
+  if (!g) return null;
+  const goal = g.goal || { followers: 10000, views28: 150000, reels90: 3 };
+  const s = g.latest || {}, p = g.progress || {};
+  const bar = (pct) => (
+    <div style={{ height: 8, borderRadius: 4, background: "var(--night-600, rgba(255,255,255,.08))", overflow: "hidden" }}>
+      <div style={{ width: `${Math.max(1, Math.min(100, Number(pct) || 0))}%`, height: "100%", background: "var(--gold-400, #d4b26a)" }} />
+    </div>
+  );
+  const item = (label, v, target, pct, sub) => (
+    <div style={{ flex: "1 1 200px", display: "flex", flexDirection: "column", gap: 6, minWidth: 180 }}>
+      <span style={{ fontSize: 12, color: "var(--text-3)" }}>{label}</span>
+      <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
+        <strong style={{ fontFamily: "var(--font-display)", fontSize: 24, color: "var(--text-1)" }}>{fmtN(v)}</strong>
+        <span style={{ ...muted, fontFamily: "var(--font-mono)" }}>/ {fmtN(target)}</span>
+      </div>
+      {bar(pct)}
+      {sub ? <span style={{ ...muted, fontSize: 12 }}>{sub}</span> : null}
+    </div>
+  );
+  const synced = g.updatedAt;
+  return (
+    <section aria-label="AI3A Agent 成長看板" style={{ ...card, padding: 18, display: "flex", flexDirection: "column", gap: 14 }}>
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+        <h3 style={h2s}>AI3A Agent 成長看板 · FB 內容營利門檻</h3>
+        <span style={muted}>{synced ? `每日同步 · 最後更新 ${tpMdHm(synced)}` : "尚未同步"}{g.deadline ? ` · 目標期限 ${g.deadline}` : ""}</span>
+      </div>
+      {p.eligible ? <div style={{ color: "var(--success, #6fcf97)", fontSize: 13.5, fontWeight: 700 }}>三項門檻皆已達成：到專業儀表板「營利」確認是否已進入內容營利候補名單。</div> : null}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 22 }}>
+        {item("追蹤者", s.followers, goal.followers, p.followersPct,
+          [p.gain7 != null ? `近 7 天 ${p.gain7 >= 0 ? "+" : ""}${fmtN(p.gain7)}` : "累積 2 天以上才有趨勢",
+           p.needPerDay != null ? `期限內每日需 +${fmtN(p.needPerDay)}` : null,
+           p.etaDate ? `照目前速度 ${p.etaDate} 達標` : null].filter(Boolean).join(" · "))}
+        {item("過去 28 天不重複瀏覽", s.views28, goal.views28, p.views28Pct, s.viewsMetric ? `指標 ${s.viewsMetric}` : "權杖缺 read_insights 時取不到")}
+        {item("過去 90 天 Reels", s.reels90, goal.reels90, s.reels90 == null ? 0 : (s.reels90 / goal.reels90) * 100, p.reelsOk ? "已達標" : "至少 3 支 Reels")}
+      </div>
+    </section>
   );
 }
 
@@ -1845,6 +1888,7 @@ function ContentHubPanel() {
   const [list, setList] = useState(null);
   const [meta, setMeta] = useState(null);
   const [ins, setIns] = useState(null); // aurora_social_meta/insights：成效同步摘要
+  const [growth, setGrowth] = useState(null); // aurora_social_meta/growth：AI3A Agent 成長看板
   const [err, setErr] = useState("");
   const [toast, setToast] = useState("");
   const [draft, setDraft] = useState(hubBlank);
@@ -1860,6 +1904,7 @@ function ContentHubPanel() {
     } catch (ex) { setErr("讀取失敗：" + errText(ex)); setList([]); }
     try { const m = await db.doc(SOC_META_DOC).get(); setMeta(m.exists ? m.data() : {}); } catch { setMeta({}); }
     try { const m = await db.doc("aurora_social_meta/insights").get(); setIns(m.exists ? m.data() : {}); } catch { setIns({}); }
+    try { const m = await db.doc("aurora_social_meta/growth").get(); setGrowth(m.exists ? m.data() : null); } catch { setGrowth(null); }
   }, [loadAll]);
   useEffect(() => { load(); }, [load]);
 
@@ -1891,7 +1936,7 @@ function ContentHubPanel() {
       {err && <div style={{ color: "var(--danger)", fontSize: 13, marginBottom: 12 }}>{err}</div>}
       {toast && <div style={{ color: "var(--success)", fontSize: 13, marginBottom: 12 }}>{toast}</div>}
       {list == null ? <div style={{ color: "var(--text-3)" }}>載入中…</div>
-        : view === "dash" ? <HubDashboard list={live} meta={meta} ins={ins} go={go} openPost={openPost} />
+        : view === "dash" ? <HubDashboard list={live} meta={meta} ins={ins} growth={growth} go={go} openPost={openPost} />
         : view === "calendar" ? <HubCalendar list={live} openPost={openPost} newPost={newPost} />
         : view === "compose" ? <HubComposer init={draft} reload={load} flash={flash} go={go} />
         : view === "library" ? <HubLibrary list={list} openPost={openPost} query={query} setQuery={setQuery} reload={load} />

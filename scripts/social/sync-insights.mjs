@@ -15,9 +15,13 @@
    ===================================================================== */
 import { createInsightsClients, syncInsights } from "./insights.mjs";
 import { threadsToken, instagramToken } from "./threads-token.mjs";
+import { makeCaller } from "./core.mjs";
+import { fetchPageGrowth, mergeHistory, growthProgress, GROWTH_GOAL } from "./growth.mjs";
 
 const COLL = "aurora_social_posts";
 const META_DOC = "aurora_social_meta/insights";
+const GROWTH_DOC = "aurora_social_meta/growth"; // AI3A Agent 成長看板（粉專追蹤者／28 天瀏覽／90 天 Reels）
+const DEFAULT_DEADLINE = "2027-06-30"; // 達標期限（台北日期）；可用 repo 變數 AI3A_GROWTH_DEADLINE 覆蓋
 const env = (name) => (process.env[name] || "").trim();
 
 async function main() {
@@ -54,6 +58,21 @@ async function main() {
       scanned: r.scanned, updated: r.updated, denied: r.denied,
       errors: r.errors.slice(0, 20).map((e) => `${e.id}:${e.ch}:${e.error}`),
     });
+  }
+  // AI3A Agent：粉專層級成長快照（一天一筆；失敗只發警告，不影響貼文成效同步）
+  if (metaToken) {
+    try {
+      const call = makeCaller(`https://graph.facebook.com/${env("META_GRAPH_VERSION") || "v25.0"}`, metaToken, fetch);
+      const snap = await fetchPageGrowth(call);
+      const deadline = env("AI3A_GROWTH_DEADLINE") || DEFAULT_DEADLINE;
+      const ref = db.doc(GROWTH_DOC);
+      const prev = (await ref.get()).data() || {};
+      const history = mergeHistory(prev.history, snap);
+      const progress = growthProgress(snap, history, { deadline });
+      console.log(`成長快照 ${snap.date}：追蹤者 ${snap.followers ?? "—"}／28 天瀏覽 ${snap.views28 ?? "—"}（${snap.viewsMetric || "無指標"}）／90 天 Reels ${snap.reels90 ?? "—"}；近 7 天 +${progress.gain7 ?? "—"}`);
+      for (const e of snap.errors) console.log(`::warning::成長快照部分數字取不到：${e}`);
+      if (!dryRun) await ref.set({ goal: GROWTH_GOAL, deadline, latest: snap, progress, history, updatedAt: new Date().toISOString() });
+    } catch (e) { console.log(`::warning::成長快照失敗（粉專 Token 需 read_insights／pages_read_engagement）：${(e && e.message) || e}`); }
   }
   console.log(`掃描 ${r.scanned} 筆，更新 ${r.updated} 筆成效；讀取失敗 ${r.errors.length} 次${dryRun ? "（DRY-RUN）" : ""}`);
   const NEED = {

@@ -13,6 +13,7 @@ on:
       - ".github/workflows/social-insights.yml"
       - "scripts/social/insights.mjs"
       - "scripts/social/sync-insights.mjs"
+      - "scripts/social/growth.mjs"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -37,7 +38,7 @@ jobs:
         with:
           node-version: 24
       - name: 行為測試
-        run: node --test scripts/social/insights.test.mjs
+        run: node --test scripts/social/insights.test.mjs scripts/social/growth.test.mjs
       - name: 安裝 firebase-admin
         run: npm install --no-save --no-audit --no-fund firebase-admin@13
       - name: 同步成效
@@ -48,5 +49,6 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION }}
+          AI3A_GROWTH_DEADLINE: ${{ vars.AI3A_GROWTH_DEADLINE }}
           SOCIAL_DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '0' }}
         run: node scripts/social/sync-insights.mjs
