@@ -79,16 +79,41 @@
   var db = window.firebase.firestore();
   window.AURORA.db = db;
 
+  /* 前台快取（2026-12-18，Firestore 免費額度每日 5 萬讀取）：每次開首頁或 Podcast 頁都要讀 8 個集合、約 40 筆文件。
+     同一個瀏覽器 10 分鐘內再開（換頁、重新整理、回上一頁）直接用 localStorage 的副本，不再讀 Firestore。
+     後台改了內容，回訪的讀者最晚 10 分鐘後看到；快取壞掉或瀏覽器不給存就照舊讀 Firestore。
+     存的是過濾前的原始資料，issueVisible 這類依時間判斷的過濾每次載入都重新算。 */
+  var CACHE_KEY = "aurora-data-cache-v1";
+  var CACHE_TTL_MS = 10 * 60 * 1000;
+  function readCache() {
+    try {
+      var c = JSON.parse(window.localStorage.getItem(CACHE_KEY) || "null");
+      if (c && c.at && Date.now() - c.at < CACHE_TTL_MS && Date.now() >= c.at && c.data && typeof c.data === "object") return c.data;
+    } catch (e) {}
+    return null;
+  }
+  function writeCache(data) {
+    try { window.localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: data })); } catch (e) {}
+  }
+
   window.AURORA.ready = (async function () {
     try {
       var out = {};
-      await Promise.all(Object.keys(COLLECTIONS).map(async function (key) {
-        var snap = await db.collection(COLLECTIONS[key]).orderBy("sort").get();
-        var arr = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+      var raw = readCache();
+      if (!raw) {
+        raw = {};
+        await Promise.all(Object.keys(COLLECTIONS).map(async function (key) {
+          var snap = await db.collection(COLLECTIONS[key]).orderBy("sort").get();
+          raw[key] = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+        }));
+        writeCache(raw);
+      }
+      Object.keys(COLLECTIONS).forEach(function (key) {
+        var arr = Array.isArray(raw[key]) ? raw[key] : [];
         if (key === "issues") arr = arr.filter(function (it) { return issueVisible(it); });
         if (key === "podcastEpisodes") arr = arr.filter(function (it) { return episodeVisible(it); });
         if (arr.length) out[key] = arr;
-      }));
+      });
       window.AURORA.data = out;
       await rssReady;
       return out;
