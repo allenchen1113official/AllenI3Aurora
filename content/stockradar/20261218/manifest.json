@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "topic": "stockradar",
+  "date": "2026-12-18",
+  "title": "今日關注動態｜台股選股雷達 2026/12/18（週五）",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "StockRadar_Top10_Facebook_2026-12-18.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "StockRadar_Top10_Instagram_2026-12-18.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "StockRadar_Top10_Instagram_2026-12-18.png"
+      ]
+    }
+  },
+  "producedBy": "trig_015VuRq61T3jNPWYmmg64RCZ",
+  "producedAt": "2026-12-18T23:29:14+08:00"
+}
