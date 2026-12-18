@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-1tyywaRhWck",
+  "date": "2026-12-18",
+  "title": "Claude Conjectures 開放目錄：數百項生物學假說、最高 1 億美元經費等你驗證",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=1tyywaRhWck#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_1tyywaRhWck_20261218_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_1tyywaRhWck_20261218_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_1tyywaRhWck_20261218_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-18T18:47:09+08:00"
+}

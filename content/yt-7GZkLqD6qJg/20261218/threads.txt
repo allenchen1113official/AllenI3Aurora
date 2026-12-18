@@ -1,0 +1,12 @@
+Astra-6.3 與 Model 7：AI 自我加速的 5 個關鍵觀察
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/18
+📺 影片來源：AI Explained〈Astra-6.3、Model 7 與超加速發展〉（YouTube・2026-12-17・42 分 15 秒｜原標題：Astra-6.3, Model 7, and Hyper-Acceleration）
+
+① GPT-6.3 Astra 的持久模式在真實世界建模、長任務上明顯進步，也帶來隱私疑慮
+② Anthropic 內部 Model 7 在能力指數上約 186，預估 2028 年底前多數情境會超過 300
+③ 這類指數取決於所選基準，常識與難以評測的能力仍可能參差不齊
+
+💡 一句話總結：AI 能力快速且參差地上升，而我們對模型的理解與評測正在落後。
+
+原片：https://www.youtube.com/watch?v=7GZkLqD6qJg
+#YouTube重點筆記

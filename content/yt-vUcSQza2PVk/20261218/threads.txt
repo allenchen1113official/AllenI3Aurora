@@ -1,0 +1,12 @@
+用 EMHASS 讓家用電池預看 8 小時電價，3 個自動化搞定充放電
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/18
+📺 影片來源：Smart Home Junkie〈我用 EMHASS 讓電池聰明 8 小時：搭配 EcoF〉
+
+① EMHASS 每 15 分鐘依電價、太陽能預測與用電，排出未來 8 小時充放電計畫
+② 分工三件事：EMHASS 負責規劃、自動化負責執行、第三個自動化負責故障時退回原廠模式
+③ 房子用電要用輔助感測器把電池與太陽能加回去，否則規劃會失準
+
+💡 一句話總結：以 EMHASS 預看 8 小時電價與日照，用三個自動化執行並保底，再調 soc_final 與軟下限避免無謂充電。
+
+原片：https://www.youtube.com/watch?v=vUcSQza2PVk
+#YouTube重點筆記

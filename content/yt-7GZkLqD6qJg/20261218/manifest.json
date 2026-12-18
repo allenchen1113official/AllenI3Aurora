@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-7GZkLqD6qJg",
+  "date": "2026-12-18",
+  "title": "Astra-6.3 與 Model 7：AI 自我加速的 5 個關鍵觀察",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=7GZkLqD6qJg#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_7GZkLqD6qJg_20261218_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_7GZkLqD6qJg_20261218_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_7GZkLqD6qJg_20261218_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-18T18:46:18+08:00"
+}

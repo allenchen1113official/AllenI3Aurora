@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-mY9lemOtqmU",
+  "date": "2026-12-18",
+  "title": "Claude 每天冒出數百個生物發現：Anthropic 用 5 級量表怎麼篩？",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=mY9lemOtqmU#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_mY9lemOtqmU_20261218_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_mY9lemOtqmU_20261218_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_mY9lemOtqmU_20261218_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-18T18:46:45+08:00"
+}

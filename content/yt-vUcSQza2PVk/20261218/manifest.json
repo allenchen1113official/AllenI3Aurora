@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-vUcSQza2PVk",
+  "date": "2026-12-18",
+  "title": "用 EMHASS 讓家用電池預看 8 小時電價，3 個自動化搞定充放電",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=vUcSQza2PVk#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_vUcSQza2PVk_20261218_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_vUcSQza2PVk_20261218_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_vUcSQza2PVk_20261218_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-18T18:47:47+08:00"
+}
