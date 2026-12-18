@@ -104,19 +104,19 @@
     {
       "id": "cs_dailypick_20261218",
       "topic": "dailypick",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -264,19 +264,19 @@
     {
       "id": "cs_yt-mY9lemOtqmU_20261218",
       "topic": "yt-mY9lemOtqmU",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -284,19 +284,19 @@
     {
       "id": "cs_yt-vUcSQza2PVk_20261218",
       "topic": "yt-vUcSQza2PVk",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116684449524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhF5GmeJfMj/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -514,5 +514,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-18T12:03:07.172Z"
+  "generatedAt": "2026-12-18T13:48:49.059Z"
 }
