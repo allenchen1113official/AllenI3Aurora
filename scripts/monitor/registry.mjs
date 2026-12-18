@@ -37,6 +37,8 @@ export const WORKFLOWS = {
   "podnotes.yml":               { label: "常聽 Podcast 重點筆記", category: "社群",     dispatch: true,  autoRetry: false },   // 後台「手動新增」儲存後請代理立即觸發
   "ytnotes.yml":                { label: "常看 YouTube 重點筆記", category: "社群",     dispatch: true,  autoRetry: false },   // 2026-12-07 起取代 Claude 排程 trig_01FQDvHmuqhvUm1MbFNNq2D9
   "dailypick-queue.yml":        { label: "每日來一股 分析順序",   category: "資料同步", dispatch: true,  autoRetry: true, catchUp: true },
+  // 2026-12-18 新增：盤前速報的官方日 K 資料橋（market-data/），冪等、缺口自動回補
+  "market-daily.yml":           { label: "台股全市場日 K 更新",   category: "資料同步", dispatch: true,  autoRetry: true, catchUp: true },
   // 2026-12-02 起 social-publish.yml 常駐輪詢每 2 分鐘處理同一佇列；本 workflow 的 */10 cron 只是保險，常駐輪詢在跑時不計漏跑
   "subscriber-mail.yml":        { label: "訂閱確認／歡迎信",      category: "電子報",   dispatch: true,  autoRetry: false, catchUp: true, inputs: DRY_RUN,
                                   coveredBy: "social-publish.yml" },
@@ -70,6 +72,8 @@ export const DATA_CHECKS = [
     source: "Claude 排程 18:00 → focus-update 帶入" },
   { key: "stockradar", label: "台股選股雷達",       file: "data/stockradar.json",         type: "date", field: "date",     cadence: "weekday", readyAt: "23:59",
     source: "Claude 排程 21:30 → focus-update 23:30 帶入", lagGraceDays: 1 },
+  { key: "marketdaily", label: "台股全市場日 K",    file: "market-data/daily/status.json", type: "date", field: "date",   cadence: "weekday", readyAt: "23:59",
+    source: "market-daily 17:25／20:25／23:25／03:13（盤前速報選股用）", lagGraceDays: 1 },
   { key: "taiex",      label: "加權指數快照",       file: "data/taiex.json",              type: "age",  field: "updatedAt", warnHours: 26, failHours: 74,
     source: "taiex-update" },
   { key: "annuli",     label: "個人年輪快照",       file: "data/annuli.json",             type: "age",  field: "updatedAt", warnHours: 26, failHours: 50,

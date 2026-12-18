@@ -1,0 +1,71 @@
+name: 台股全市場日 K 更新
+
+# 台股盤前速報（Claude 排程 trig_015t1mPpSXjxpW9UvpexfaLs，台北週一至週五 06:00）的「官方日 K 資料橋」。
+# 證交所／櫃買／集保／期交所的官方端點在 Claude 雲端環境一律 403，但 GitHub Actions 的機器可直連，
+# 所以由本 workflow 抓官方資料寫進 market-data/，速報排程只要 git clone 本 repo 讀檔、跑 scan_picks.py。
+#
+#   market-data/daily/YYYYMMDD.csv.gz   每交易日上市＋上櫃全部個股 開高低收量（兩市場都抓到才寫檔）
+#   market-data/tdcc/YYYYMMDD.csv.gz    集保「400 張以上」大戶持股比例（每週）
+#   market-data/universe/latest.csv.gz  期交所市值前 100（上市）＋前 50（上櫃）名單
+#
+# 每次執行都會往回補齊缺的交易日（約 270 個交易日，足夠 MA240 與 20 日均量），所以第一次執行即完整回補
+# （約 40 分鐘），之後每次只補缺口。本 repo 的 GitHub cron 常被延遲或丟棄，因此一天排多個喚醒點，
+# 03:13 那一輪確保 06:00 速報前一定有上一交易日的檔；排程監控（registry.mjs catchUp）也會補跑。
+# 格式與口徑見 market-data/README.md。
+on:
+  schedule:
+    - cron: "25 9 * * 1-5"    # 台北週一至週五 17:25
+    - cron: "25 12 * * 1-5"   # 台北週一至週五 20:25
+    - cron: "25 15 * * 1-5"   # 台北週一至週五 23:25
+    - cron: "13 19 * * 0-4"   # 台北週一至週五 03:13（盤前速報 06:00 前最後一輪；UTC 為前一日）
+    - cron: "37 2 * * 6"      # 台北週六 10:37（集保週資料）
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/market-daily.yml"
+      - "scripts/market/**"
+  workflow_dispatch:
+
+concurrency:
+  group: market-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+      - name: 單元測試
+        run: python3 -m unittest discover -s scripts/market -p 'test_*.py' -v
+      - name: 日 K（證交所＋櫃買，缺口回補）
+        id: daily
+        continue-on-error: true
+        run: python3 scripts/market/update_daily.py --days 270 --max-minutes 80
+      - name: 名單（期交所市值前 100＋前 50）
+        continue-on-error: true
+        run: python3 scripts/market/update_universe.py
+      - name: 集保大戶持股（每週）
+        continue-on-error: true
+        run: python3 scripts/market/update_tdcc.py --weeks 5 --max-minutes 25
+      - name: 提交 market-data
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market-data
+          if git diff --cached --quiet; then echo "無變動，略過提交。"; exit 0; fi
+          git commit -q -m "chore(market): 台股全市場日 K 更新 $(TZ=Asia/Taipei date '+%m/%d %H:%M') [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            echo "push 失敗，第 $i 次重試"; sleep 15
+          done
+          exit 1
+      - name: 最近交易日的日 K 仍缺時標為失敗（讓排程監控補跑）
+        if: steps.daily.outcome == 'failure'
+        run: |
+          echo "::error::日 K 更新未完成，詳見「日 K」步驟紀錄；盤前速報將走降級路線。"
+          exit 1
