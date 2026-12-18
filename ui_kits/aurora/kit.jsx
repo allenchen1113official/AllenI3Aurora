@@ -258,13 +258,14 @@ window.KIT = {
     { title: "原子習慣：微小改變的複利效應", src: "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones", pct: 82 },
     { title: "The Almanack of Naval Ravikant：快樂實現自主富有", src: "", pct: 45 },
     /* 產品規劃類項目不填 pct：前台只列標題與來源，不畫進度條。 */
-    { title: "TENNOVAQ-智慧網球助理產品規劃", src: "產品規劃", url: "/AllenI3Aurora/tennovaq.html" },
+    { title: "TENNOVAQ-智慧網球助理產品規劃", src: "產品規劃", url: "https://allenchen1113official.github.io/AllenI3Aurora/tennovaq.html" },
   ],
-  /* 待讀清單的預設連結（依標題對應）：後台 aurora_reading 覆蓋 reading 後，該列若沒填 url，
-     前台仍依同標題補上這裡的連結。此鍵不在 aurora-data.js 的 COLLECTIONS，不會被 Firestore 覆蓋。 */
-  readingLinks: {
-    "TENNOVAQ-智慧網球助理產品規劃": "/AllenI3Aurora/tennovaq.html",
-  },
+  /* 待讀清單的固定連結：後台 aurora_reading 覆蓋 reading 後，該列若沒填 url，標題只要含任一關鍵字
+     （不分大小寫）就直接連到這裡的網址，不必與後台標題逐字相同。
+     此鍵不在 aurora-data.js 的 COLLECTIONS，不會被 Firestore 覆蓋。 */
+  readingLinks: [
+    { keywords: ["TENNOVAQ", "智慧網球助理"], url: "https://allenchen1113official.github.io/AllenI3Aurora/tennovaq.html" },
+  ],
   /* 艾倫著作（首頁「ILLUMINATION・啟發之光」區塊）：電子書書名、副標與閱讀連結。 */
   books: [
     {
