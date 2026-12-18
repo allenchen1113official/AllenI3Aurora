@@ -104,20 +104,20 @@
     {
       "id": "cs_dailypick_20261218",
       "topic": "dailypick",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116685061524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhF5iAHDXsb/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhF5kfwEaqX",
         "error": null
       }
     },
@@ -264,27 +264,27 @@
     {
       "id": "cs_yt-mY9lemOtqmU_20261218",
       "topic": "yt-mY9lemOtqmU",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116685493524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhF5lsAjfe9/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhF5mOlkSIv",
         "error": null
       }
     },
     {
       "id": "cs_yt-vUcSQza2PVk_20261218",
       "topic": "yt-vUcSQza2PVk",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116684449524851",
@@ -296,8 +296,8 @@
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhF5HocEW5J",
         "error": null
       }
     }
@@ -514,5 +514,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-18T13:48:49.059Z"
+  "generatedAt": "2026-12-18T13:54:40.903Z"
 }
