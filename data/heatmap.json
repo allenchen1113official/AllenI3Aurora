@@ -1,40 +1,40 @@
 {
-  "date": "2026.12.17",
-  "dateLabel": "2026.12.17（最新）",
+  "date": "2026.12.18",
+  "dateLabel": "2026.12.18",
   "asOf": "2026.12.18",
   "taiex": {
     "name": "加權指數 TAIEX",
-    "index": "38,267.23",
-    "change": "",
-    "changePct": "+3.80%",
+    "index": "38,437.38",
+    "change": "+170.15",
+    "changePct": "+0.44%",
     "up": true
   },
   "tpex": {
     "name": "櫃買指數 TPEx",
-    "index": "303.62",
-    "change": "+12.70",
-    "changePct": "+4.37%",
+    "index": "",
+    "change": "",
+    "changePct": "",
     "up": true
   },
-  "summary": "加權指數大漲 1,400.71 點、收 38,267.23（+3.80%），成交值約 7,367 億元。美股費半前一晚大漲近 6%，電子權值股領軍反彈，電子類股漲 4.02%。，焦點：台積電 +3.47% 收 2,090 元、台達電 +6.59%、…",
+  "summary": "【上市熱力圖 社群文案 2026-12-18】，（資料：Yahoo奇摩股市收盤價逐檔核對；上市100檔中98檔已查證當日收盤，其餘退回類股平均），加權指數收38,437.38點、漲170.15點（+0.44%），成交1.02兆元；盤中衝高39,40…",
   "hashtags": "#台股 #台股熱力圖 #市值熱力圖 #上市 #上櫃 #台積電 #台光電 #群聯 #AI伺服器 #記憶體 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "listed": {
     "title": "上市 · TWSE",
     "subtitle": "市值前 100 大代表股",
     "local": "assets/heatmap/twse-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1vKCf86KXHSC2G3kKeJY_8E7ursP0ONL2&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1M8T8llr-maSyOkZ31-J0yoW7ekW_ETtm&sz=w1600"
   },
   "otc": {
     "title": "上櫃 · TPEx",
     "subtitle": "市值前 50 大代表股",
     "local": "assets/heatmap/tpex-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1uAxKUy0gAWr4mUwyb-hmX5nfGnokOevm&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=10cbUSyusxNon5u379zM-L4Ht_Arwcorn&sz=w1600"
   },
-  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/17 收盤：加權指數收 38,267.23（+3.80%），櫃買指數收 303.62（+4.37%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261217）當日產出，資料僅供參考，不構成投資建議。",
-  "updatedAt": "2026-12-18T09:55:46.100Z",
+  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/18 收盤：加權指數收 38,437.38（+0.44%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261218）當日產出，資料僅供參考，不構成投資建議。",
+  "updatedAt": "2026-12-18T11:00:46.703Z",
   "notified": {
-    "date": "2026.12.17",
-    "at": "2026-12-17T13:16:53.301Z"
+    "date": "2026.12.18",
+    "at": "2026-12-18T11:00:52.012Z"
   },
-  "indexDate": "2026.12.17"
+  "indexDate": "2026.12.18"
 }
