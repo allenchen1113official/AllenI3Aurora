@@ -72,6 +72,8 @@ export const DATA_CHECKS = [
     source: "Claude 排程 18:00 → focus-update 帶入" },
   { key: "stockradar", label: "台股選股雷達",       file: "data/stockradar.json",         type: "date", field: "date",     cadence: "weekday", readyAt: "23:59",
     source: "Claude 排程 21:30 → focus-update 23:30 帶入", lagGraceDays: 1 },
+  { key: "marketdaily", label: "台股全市場日 K",    file: "market-data/daily/status.json", type: "date", field: "date",   cadence: "weekday", readyAt: "23:59",
+    source: "market-daily 17:25／20:25／23:25／03:13（盤前速報選股用）", lagGraceDays: 1 },
   { key: "taiex",      label: "加權指數快照",       file: "data/taiex.json",              type: "age",  field: "updatedAt", warnHours: 26, failHours: 74,
     source: "taiex-update" },
   { key: "annuli",     label: "個人年輪快照",       file: "data/annuli.json",             type: "age",  field: "updatedAt", warnHours: 26, failHours: 50,

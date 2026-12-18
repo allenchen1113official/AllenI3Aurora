@@ -25,6 +25,7 @@ import marketlib as ml  # noqa: E402
 MIN_TWSE_ROWS = 500
 MIN_TPEX_ROWS = 300
 TPEX_GIVE_UP = 5  # 櫃買連續失敗幾個交易日就提早結束本輪
+_TPEX_FIRST = 0  # 上次成功的櫃買端點（attempts 的索引）
 
 
 def latest_ready_date(now) -> date:
@@ -52,7 +53,9 @@ def fetch_tpex(http: ml.Http, d: date, want: str, diag: list | None = None):
                                                    referer="https://www.tpex.org.tw/zh-tw/mainboard/trading/info/pricing.html"))),
         ("舊版 GET", lambda: http.json(ml.tpex_url_legacy(d))),
     ]
-    for label, get in attempts:
+    global _TPEX_FIRST
+    order = attempts[_TPEX_FIRST:] + attempts[:_TPEX_FIRST]  # 上次成功的端點先試，省下無效請求
+    for label, get in order:
         try:
             payload = get()
         except Exception as e:  # noqa: BLE001
@@ -61,6 +64,7 @@ def fetch_tpex(http: ml.Http, d: date, want: str, diag: list | None = None):
             continue
         rows = ml.parse_tpex_daily(payload, want)
         if rows:
+            _TPEX_FIRST = [a[0] for a in attempts].index(label)
             return rows
         if diag is not None:
             diag.append(f"{label} 無資料：{ml.describe_payload(payload)}")
