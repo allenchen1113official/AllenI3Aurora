@@ -1185,10 +1185,13 @@
                   /* pct 留空（如產品規劃類項目）時不顯示百分比與進度條，避免出現「null%」或滿格長條。 */
                   const hasPct = r.pct !== null && r.pct !== undefined && r.pct !== "" && isFinite(Number(r.pct));
                   const pct = hasPct ? Math.max(0, Math.min(100, Number(r.pct))) : 0;
-                  /* 連結：後台該列的 url 優先，沒填就用 kit.jsx readingLinks 依標題補；只接受 http(s) 或站內 /AllenI3Aurora/ 路徑。 */
-                  const rawUrl = String((r.url && String(r.url).trim()) || (K.readingLinks || {})[String(r.title || "").trim()] || "").trim();
+                  /* 連結：後台該列的 url 優先，沒填就用 kit.jsx readingLinks（標題含任一關鍵字即套用）；
+                     只接受 http(s) 或站內 /AllenI3Aurora/ 路徑。本站網址同分頁開啟，站外新分頁。 */
+                  const titleL = String(r.title || "").toLowerCase();
+                  const fixed = (Array.isArray(K.readingLinks) ? K.readingLinks : []).find(x => (x.keywords || []).some(k => k && titleL.includes(String(k).toLowerCase())));
+                  const rawUrl = String((r.url && String(r.url).trim()) || (fixed && fixed.url) || "").trim();
                   const url = /^(https?:\/\/|\/AllenI3Aurora\/)/i.test(rawUrl) ? rawUrl : "";
-                  const internal = url.indexOf("/AllenI3Aurora/") === 0;
+                  const internal = url.indexOf("/AllenI3Aurora/") === 0 || url.indexOf("https://allenchen1113official.github.io/AllenI3Aurora/") === 0;
                   return (
                   <div key={i}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: hasPct ? 7 : 0 }}>
