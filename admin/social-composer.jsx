@@ -451,7 +451,7 @@ function SocialComposerPanel({ onReview }) {
     if (approve) doc.review = { approvedAt: now, by: who };
     try {
       const ref = await db.collection(SOC_COLL).add(doc);
-      if (approve && window.socRequestPublishRun) await window.socRequestPublishRun(who);
+      if (approve && window.socRequestPublishRun) await window.socRequestPublishRun(who, { from: "新增社群貼文", titles: [first], channels: chosen.map((c) => c.id), at: iso });
       const manual = chosen.filter((c) => approve && autoOff.includes(c.id)).map((c) => ({ ch: c.id, name: c.name, caption: scCaption(s, c.id) + (c.id === "fb" && s.link.trim() ? "\n\n" + s.link.trim() : ""), imgs: scImgsFor(s, c.id) }));
       setDone({ id: ref.id, mode, iso, names, manual, pendingUploads: s.images.some((i) => !i.url && i.status !== "error") });
       setS(scBlank()); try { localStorage.removeItem(SC_DRAFT_KEY); } catch { /* 略過 */ }
