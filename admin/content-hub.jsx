@@ -833,7 +833,7 @@ function HubComposer({ init, reload, flash, go }) {
       const upd = { scheduledAt: iso, queueState: "pending", "review.approvedAt": new Date().toISOString(), "review.by": who, lock: { by: null, at: null }, updatedAt: new Date().toISOString() };
       for (const ch of toSend) Object.assign(upd, { [ch + ".state"]: "approved", [ch + ".attempts"]: 0, [ch + ".error"]: null }, ch === "fb" || ch === "pc" ? {} : ch === "yt" ? { "yt.uploadUri": null } : { [ch + ".containerId"]: null });
       await db.collection(SOC_COLL).doc(id).update(upd);
-      if (window.socRequestPublishRun) await window.socRequestPublishRun(who); // 請監控代理立即觸發 social-publish.yml
+      if (window.socRequestPublishRun) await window.socRequestPublishRun(who, { from: "內容中控台", titles: [s.title], channels: toSend, at: iso }); // 請監控代理立即觸發 social-publish.yml
       await reload();
       flash(s.mode === "now" ? "已核准立即發布 ✓ 排程器約 5 分鐘內送出" : `已核准 ✓ 將於 ${isoToTpInput(iso).replace("T", " ")}（台北）發布到 ${sendNames}`);
       go("calendar");
@@ -1169,14 +1169,17 @@ function HubLibrary({ list, openPost, query, setQuery, reload }) {
     if (op === "approve" && !window.confirm(`核准選取的 ${picked.length} 筆並交給排程器？${when ? "全部排在 " + when.replace("T", " ") + "（台北）" : "沿用各篇原本的排程時間"}。`)) return;
     setBusy(true); setNote(null);
     const iso = tpInputToIso(when);
-    let done = 0; const skipped = [];
+    let done = 0; const skipped = []; const okRows = [];
     for (const r of picked) {
       try {
         const why = await def.run(r, { iso, who });
-        if (why) skipped.push(`「${r.title || "未命名"}」${why}`); else done++;
+        if (why) skipped.push(`「${r.title || "未命名"}」${why}`); else { done++; okRows.push(r); }
       } catch (ex) { skipped.push(`「${r.title || "未命名"}」失敗：${errText(ex)}`); }
     }
-    if (op === "approve" && done && window.socRequestPublishRun) await window.socRequestPublishRun(who); // 立即觸發排程器
+    if (op === "approve" && done && window.socRequestPublishRun) await window.socRequestPublishRun(who, { // 立即觸發排程器
+      from: "內容庫批次核准", titles: okRows.map((r) => r.title), at: iso || (okRows.length === 1 ? okRows[0].scheduledAt : ""),
+      channels: [...new Set(okRows.flatMap((r) => hubPlatforms(r).map((p) => p.id)))],
+    });
     await reload();
     setSelected(new Set());
     setNote({ ok: done > 0, lines: [`${def.label}：完成 ${done} 筆` + (skipped.length ? `，略過 ${skipped.length} 筆` : "")].concat(skipped) });
