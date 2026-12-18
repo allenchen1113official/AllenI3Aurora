@@ -16,6 +16,9 @@
      FIREBASE_SERVICE_ACCOUNT           服務帳戶 JSON（與社群發文共用；未設定時只做 2 以外的部分）
      GDRIVE_SERVICE_ACCOUNT             Drive 唯讀服務帳戶（與今日關注動態共用）：讀 AllenI3Aurora Agent 巡檢報告
                                         ops/agent/status_latest.json；未設定時 Claude 排程改以 data/*.json 新鮮度判斷
+     （2026-12-18）新聞來源：讀 Firestore aurora_news_sources/config（後台編修）→ 內容與 main 的
+                                        data/news-sources.json 不同時以 Contents API 提交（需 contents: write）；
+                                        另讀 Drive ops/fetch/fetch_report_<排程id>.json → 快照 newsFetch
      MONITOR_DRY_RUN=1                  只評估並印出，不觸發、不開 Issue、不寫 Firestore
      MONITOR_ISSUES=off                 關閉 Issue 告警
      MONITOR_AUTOHEAL=off               關閉自動重試與補跑
@@ -28,6 +31,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as core from "./core.mjs";
 import { REPO, policyFor, DATA_CHECKS, AGENT_REPORT } from "./registry.mjs";
+import * as ns from "./news-sources.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const env = (k) => (process.env[k] || "").trim();
@@ -108,8 +112,8 @@ async function collect() {
     try { data[chk.file] = { json: JSON.parse(readFileSync(join(ROOT, chk.file), "utf8")) }; }
     catch (e) { data[chk.file] = { json: null, err: existsSync(join(ROOT, chk.file)) ? "JSON 解析失敗" : "檔案不存在" }; }
   }
-  const [claudeAgent, firebaseUsage] = await Promise.all([collectAgentReport(), collectFirebaseUsage()]);
-  return { workflows: list, data, claudeAgent, firebaseUsage };
+  const [claudeAgent, firebaseUsage, newsFetch] = await Promise.all([collectAgentReport(), collectFirebaseUsage(), collectFetchReports()]);
+  return { workflows: list, data, claudeAgent, firebaseUsage, newsFetch };
 }
 
 /* AllenI3Aurora Agent（Claude 排程）寫在 Drive 的巡檢報告；讀不到不影響其他監控 */
@@ -131,6 +135,62 @@ async function collectAgentReport() {
     if (!rep) log("::warning::Agent 巡檢報告格式不符，已忽略");
     return rep;
   } catch (e) { log(`::warning::讀取 Agent 巡檢報告失敗：${e.message}`); return null; }
+}
+
+/* 各排程的逐筆來源抓取回報（Drive ops/fetch/fetch_report_<id>.json，排程每輪覆寫）；讀不到不影響其他監控 */
+async function collectFetchReports() {
+  const sa = env("GDRIVE_SERVICE_ACCOUNT");
+  if (!sa) return null;
+  try {
+    const { google } = await import("googleapis");
+    const auth = new google.auth.GoogleAuth({ credentials: JSON.parse(sa), scopes: ["https://www.googleapis.com/auth/drive.readonly"] });
+    const drive = google.drive({ version: "v3", auth });
+    const res = await drive.files.list({
+      q: `name contains '${ns.REPORT_PREFIX}' and trashed = false`, orderBy: "modifiedTime desc", pageSize: 60,
+      fields: "files(id,name,modifiedTime)", supportsAllDrives: true, includeItemsFromAllDrives: true,
+    });
+    const latest = new Map(); // 同名檔只取最新
+    for (const f of res.data.files || []) if (/\.json$/i.test(f.name) && !latest.has(f.name)) latest.set(f.name, f);
+    const reports = [];
+    for (const f of [...latest.values()].slice(0, 20)) {
+      try {
+        const body = await drive.files.get({ fileId: f.id, alt: "media", supportsAllDrives: true }, { responseType: "text" });
+        const r = ns.normalizeFetchReport(typeof body.data === "string" ? JSON.parse(body.data) : body.data);
+        if (r) reports.push(r); else log(`::warning::抓取回報 ${f.name} 格式不符，已忽略`);
+      } catch (e) { log(`::warning::讀取抓取回報 ${f.name} 失敗：${e.message}`); }
+    }
+    return { generatedAt: new Date().toISOString(), reports };
+  } catch (e) { log(`::warning::讀取抓取回報失敗：${e.message}`); return null; }
+}
+
+/* 後台編修的新聞來源（Firestore 單一文件）→ main 的 data/news-sources.json（排程從網站讀）。
+   每輪只讀 1 份文件；內容相同不提交。 */
+async function syncNewsSources(db) {
+  const at = new Date().toISOString();
+  if (!db) return null;
+  let doc;
+  try { doc = await db.doc(ns.CONFIG_DOC).get(); } catch (e) { noteFs(e); return { ok: false, at, error: `讀取後台來源失敗：${e.message}`.slice(0, 200) }; }
+  if (!doc.exists) return { ok: true, at, state: "no-config" }; // 後台尚未儲存過：維持 repo 內的版本
+  const cfg = ns.normalizeConfig(doc.data());
+  const path = `/contents/${ns.DATA_FILE}`;
+  let cur = null;
+  try { cur = await gh("GET", `${path}?ref=${REPO.branch}`); } catch (e) { if (e.status !== 404) return { ok: false, at, error: e.message.slice(0, 200) }; }
+  let curCfg = null;
+  try { curCfg = cur && cur.content ? JSON.parse(Buffer.from(cur.content, "base64").toString("utf8")) : null; } catch { /* 壞檔：直接覆寫 */ }
+  if (curCfg && ns.sameContent(curCfg, cfg)) return { ok: true, at, state: "in-sync", configAt: cfg.updatedAt };
+  if (DRY) { log("（dry run）新聞來源與 repo 不同，略過提交"); return { ok: true, at, state: "pending", configAt: cfg.updatedAt }; }
+  try {
+    const r = await gh("PUT", path, {
+      message: `chore(news-sources): 同步後台新聞來源（${ns.countSources(cfg)} 筆，${cfg.updatedBy || "後台"}）`,
+      content: Buffer.from(ns.toFileJson(cfg), "utf8").toString("base64"), branch: REPO.branch, ...(cur && cur.sha ? { sha: cur.sha } : {}),
+    });
+    const sha = (r && r.commit && r.commit.sha) || "";
+    act("sync", ns.DATA_FILE, true, `同步後台新聞來源 ${ns.countSources(cfg)} 筆 ${sha.slice(0, 7)}`);
+    return { ok: true, at, state: "committed", commit: sha, configAt: cfg.updatedAt };
+  } catch (e) {
+    act("sync", ns.DATA_FILE, false, e.message);
+    return { ok: false, at, error: e.message.slice(0, 200), configAt: cfg.updatedAt };
+  }
 }
 
 /* ---------------- Firebase 使用情形（Cloud Monitoring，2026-12-17） ----------------
@@ -443,6 +503,8 @@ function buildStatus(snap, result, startedAt) {
     data: Object.fromEntries(Object.entries(snap.data).map(([k, v]) => [k, { err: v.err || "", json: v.json ? pickData(v.json) : null }])),
     claudeAgent: snap.claudeAgent || null,
     firebaseUsage: snap.firebaseUsage || null,
+    newsFetch: snap.newsFetch || null,
+    newsSync: snap.newsSync || null,
   };
 }
 /* 快照只留新鮮度檢查需要的欄位（避免把整份日報塞進 Firestore） */
@@ -457,6 +519,7 @@ async function main() {
   const startedAt = Date.now();
   const snap = await collect();
   const db = await openFirestore().catch((e) => { log(`::warning::Firestore 初始化失敗：${e.message}`); return null; });
+  try { snap.newsSync = await syncNewsSources(db); } catch (e) { log(`::warning::同步新聞來源失敗：${e.message}`); }
   let touched = new Set();
   try { touched = await processRequests(db, snap); } catch (e) { noteFs(e); log(`::warning::處理後台請求失敗：${e.message}`); }
   // 剛觸發過的 workflow 重新抓一次紀錄，讓評估與快照看得到新的一筆

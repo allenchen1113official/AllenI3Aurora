@@ -1,0 +1,866 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-18T03:00:00.000Z",
+  "updatedBy": "seed：2026-12-18 來源盤點",
+  "schedules": [
+    {
+      "id": "noon",
+      "name": "今日關注動態・艾倫極光午報",
+      "when": "每日 11:30",
+      "kind": "claude",
+      "note": "來源寫在 Claude 排程指令內",
+      "sources": [
+        {
+          "id": "buzzing",
+          "name": "Buzzing 總覽",
+          "url": "https://www.buzzing.cc/zh-Hant/",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T03:31:00.000Z",
+            "result": "ok",
+            "note": "頁面最後更新 12/16 11:28"
+          }
+        },
+        {
+          "id": "hn-buzzing",
+          "name": "Buzzing Hacker News",
+          "url": "https://hn.buzzing.cc/zh-Hant/",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T03:31:00.000Z",
+            "result": "ok",
+            "note": ""
+          }
+        },
+        {
+          "id": "hn",
+          "name": "Hacker News 原站",
+          "url": "https://news.ycombinator.com/news",
+          "note": "英文原站，2026-12-18 Allen 新增",
+          "enabled": true
+        },
+        {
+          "id": "finance-buzzing",
+          "name": "Buzzing 國外財經",
+          "url": "https://finance.buzzing.cc/zh-Hant/",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T03:31:00.000Z",
+            "result": "ok",
+            "note": ""
+          }
+        },
+        {
+          "id": "reddit-buzzing",
+          "name": "Buzzing Reddit 鏡像",
+          "url": "https://reddit.buzzing.cc/zh-Hant/",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": null,
+            "result": "skipped",
+            "note": "本輪沒抓，過去曾停更"
+          }
+        },
+        {
+          "id": "yahoo-buzzing",
+          "name": "Buzzing 雅虎財經",
+          "url": "https://yahoo.buzzing.cc/zh-Hant/",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": null,
+            "result": "skipped",
+            "note": "本輪沒抓，過去曾停更"
+          }
+        },
+        {
+          "id": "stocks-buzzing",
+          "name": "Buzzing 股市熱門",
+          "url": "https://stocks.buzzing.cc/zh-Hant/",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": null,
+            "result": "skipped",
+            "note": "本輪沒抓，過去曾停更"
+          }
+        },
+        {
+          "id": "ruanyifeng",
+          "name": "阮一峰網誌",
+          "url": "https://www.ruanyifeng.com/blog/index.html",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T03:31:00.000Z",
+            "result": "ok",
+            "note": "最新一期週刊是 12/11"
+          }
+        },
+        {
+          "id": "ptt-stock",
+          "name": "PTT 股票板",
+          "url": "https://www.ptt.cc/bbs/stock/index.html",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T03:32:00.000Z",
+            "result": "ok",
+            "note": "文章頁直接抓被擋，改用瀏覽器讀到"
+          }
+        },
+        {
+          "id": "reddit",
+          "name": "Reddit 股票相關板",
+          "url": "https://www.reddit.com/r/stocks/",
+          "note": "另含 r/investing、r/wallstreetbets",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T03:31:00.000Z",
+            "result": "fail",
+            "note": "自 11/24 被封鎖，改搜媒體轉述"
+          }
+        },
+        {
+          "id": "dcard-stock",
+          "name": "Dcard 股票板",
+          "url": "https://www.dcard.tw/f/stock",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": null,
+            "result": "fail",
+            "note": "需要真人驗證，每次略過"
+          }
+        },
+        {
+          "id": "search-its-water",
+          "name": "智慧交通、智慧水務新聞",
+          "url": "",
+          "note": "網路搜尋，無固定網址",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T03:32:00.000Z",
+            "result": "ok",
+            "note": "BBC、Ars Technica 被擋，iThome 讀取失敗；其餘成功"
+          }
+        }
+      ]
+    },
+    {
+      "id": "prebrief",
+      "name": "台股盤前速報",
+      "when": "平日 06:00",
+      "kind": "claude",
+      "note": "證交所與櫃買 API、FinMind、Goodinfo、聚財網、神秘金字塔排程說明已標示不可用",
+      "sources": [
+        {
+          "id": "market-data",
+          "name": "AllenI3Aurora 自家日 K 資料",
+          "url": "https://github.com/allenchen1113official/AllenI3Aurora",
+          "note": "market-data/daily",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:04:00.000Z",
+            "result": "fail",
+            "note": "資料夾和選股程式已不在，選股只掃 32/150 檔"
+          }
+        },
+        {
+          "id": "taifex",
+          "name": "台灣期貨交易所",
+          "url": "https://www.taifex.com.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:04:00.000Z",
+            "result": "unknown",
+            "note": "明細沒讀到"
+          }
+        },
+        {
+          "id": "winvest",
+          "name": "Win投資",
+          "url": "https://winvest.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:20:00.000Z",
+            "result": "ok",
+            "note": "約 70 次多數成功；部分個股只有 10 月資料"
+          }
+        },
+        {
+          "id": "wantgoo",
+          "name": "玩股網",
+          "url": "https://www.wantgoo.com",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:30:00.000Z",
+            "result": "ok",
+            "note": "個別股票只到 12/04"
+          }
+        },
+        {
+          "id": "cnyes",
+          "name": "鉅亨網",
+          "url": "https://news.cnyes.com",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:30:00.000Z",
+            "result": "partial",
+            "note": "個股頁多檔停在 12/01、12/16"
+          }
+        },
+        {
+          "id": "histock",
+          "name": "HiStock 嗨投資",
+          "url": "https://histock.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:30:00.000Z",
+            "result": "partial",
+            "note": "多檔拿到過期資料，最舊停在 11/11"
+          }
+        },
+        {
+          "id": "yahoo-tw",
+          "name": "Yahoo 奇摩股市",
+          "url": "https://tw.stock.yahoo.com",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:20:00.000Z",
+            "result": "partial",
+            "note": "個股盤中資料停在 11/23"
+          }
+        },
+        {
+          "id": "cna",
+          "name": "中央社",
+          "url": "https://www.cna.com.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:31:00.000Z",
+            "result": "ok",
+            "note": ""
+          }
+        },
+        {
+          "id": "ltn",
+          "name": "自由財經",
+          "url": "https://ec.ltn.com.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:32:00.000Z",
+            "result": "ok",
+            "note": "融資資料只拿到一部分"
+          }
+        },
+        {
+          "id": "udn-money",
+          "name": "經濟日報",
+          "url": "https://money.udn.com",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:04:00.000Z",
+            "result": "ok",
+            "note": "報告有引用"
+          }
+        },
+        {
+          "id": "ctee",
+          "name": "工商時報",
+          "url": "https://www.ctee.com.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:31:00.000Z",
+            "result": "partial",
+            "note": "只拿到 12/7 的舊資料"
+          }
+        },
+        {
+          "id": "moneydj",
+          "name": "MoneyDJ",
+          "url": "https://www.moneydj.com",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:31:00.000Z",
+            "result": "partial",
+            "note": "只有 12/16 資料"
+          }
+        },
+        {
+          "id": "ftv",
+          "name": "民視新聞",
+          "url": "https://www.ftvnews.com.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:31:00.000Z",
+            "result": "partial",
+            "note": "美債數字是 12/16 的"
+          }
+        },
+        {
+          "id": "minkabu",
+          "name": "minkabu 外匯",
+          "url": "https://fx.minkabu.jp",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:31:00.000Z",
+            "result": "fail",
+            "note": "讀取失敗"
+          }
+        },
+        {
+          "id": "stockanalysis",
+          "name": "stockanalysis.com",
+          "url": "https://stockanalysis.com",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:04:00.000Z",
+            "result": "unknown",
+            "note": "明細沒讀到"
+          }
+        },
+        {
+          "id": "stockq",
+          "name": "StockQ",
+          "url": "https://www.stockq.org",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:04:00.000Z",
+            "result": "unknown",
+            "note": "明細沒讀到"
+          }
+        },
+        {
+          "id": "fred",
+          "name": "FRED",
+          "url": "https://fred.stlouisfed.org",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:04:00.000Z",
+            "result": "unknown",
+            "note": "明細沒讀到"
+          }
+        },
+        {
+          "id": "tradingeconomics",
+          "name": "TradingEconomics 經濟行事曆",
+          "url": "https://tradingeconomics.com/calendar",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:04:00.000Z",
+            "result": "unknown",
+            "note": "明細沒讀到"
+          }
+        },
+        {
+          "id": "poorstock",
+          "name": "poorstock 法說會行事曆",
+          "url": "",
+          "note": "網址未核對",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T22:04:00.000Z",
+            "result": "unknown",
+            "note": "明細沒讀到"
+          }
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "name": "每日極光日報",
+      "when": "每日 07:00",
+      "kind": "claude",
+      "note": "七大主題網路搜尋",
+      "sources": [
+        {
+          "id": "search-topics",
+          "name": "七大主題網路搜尋",
+          "url": "",
+          "note": "無固定網址；只用搜尋結果",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T23:05:00.000Z",
+            "result": "ok",
+            "note": "15 次搜尋全部成功"
+          }
+        }
+      ]
+    },
+    {
+      "id": "futures",
+      "name": "台股台指期快訊",
+      "when": "平日 16:00",
+      "kind": "claude",
+      "note": "",
+      "sources": [
+        {
+          "id": "taifex",
+          "name": "台灣期貨交易所",
+          "url": "https://www.taifex.com.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T08:08:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        },
+        {
+          "id": "twse",
+          "name": "臺灣證券交易所",
+          "url": "https://www.twse.com.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T08:08:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        },
+        {
+          "id": "tpex",
+          "name": "櫃買中心",
+          "url": "https://www.tpex.org.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T08:08:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        },
+        {
+          "id": "search-news",
+          "name": "新聞搜尋",
+          "url": "",
+          "note": "無固定網址",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T08:08:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "heatmap",
+      "name": "台股熱力圖",
+      "when": "平日 18:00",
+      "kind": "claude",
+      "note": "",
+      "sources": [
+        {
+          "id": "yahoo-index",
+          "name": "Yahoo 股市指數頁",
+          "url": "https://tw.stock.yahoo.com/quote/%5ETWII",
+          "note": "台股與美、日、韓指數",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T10:04:00.000Z",
+            "result": "ok",
+            "note": ""
+          }
+        },
+        {
+          "id": "yahoo-quote",
+          "name": "Yahoo 股市個股頁",
+          "url": "https://tw.stock.yahoo.com/quote/",
+          "note": "150 檔",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T10:05:00.000Z",
+            "result": "partial",
+            "note": "149/150 檔成功，2888 新光金沒資料"
+          }
+        },
+        {
+          "id": "ettoday",
+          "name": "ETtoday 財經",
+          "url": "https://finance.ettoday.net",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T10:04:00.000Z",
+            "result": "ok",
+            "note": ""
+          }
+        },
+        {
+          "id": "search-markets",
+          "name": "美股、日韓新聞搜尋",
+          "url": "",
+          "note": "無固定網址",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T10:04:00.000Z",
+            "result": "ok",
+            "note": "部分結果是舊文，最後改用 Yahoo 的數字"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stockradar",
+      "name": "台股選股雷達 TOP 10",
+      "when": "平日 21:30",
+      "kind": "claude",
+      "note": "",
+      "sources": [
+        {
+          "id": "twse-holiday",
+          "name": "證交所休市日公告",
+          "url": "https://data.twse.com.tw/front/detail/7aa0a9ef99324767ad1c49e09cf75427",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": null,
+            "result": "unknown",
+            "note": "明細沒看到"
+          }
+        },
+        {
+          "id": "stocklist-sheet",
+          "name": "Google 試算表 StockList",
+          "url": "",
+          "note": "Allen 自己的試算表",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T15:55:00.000Z",
+            "result": "ok",
+            "note": ""
+          }
+        },
+        {
+          "id": "twse-stock-day",
+          "name": "證交所個股日成交",
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T15:56:00.000Z",
+            "result": "ok",
+            "note": ""
+          }
+        },
+        {
+          "id": "tpex-trading",
+          "name": "櫃買中心個股成交",
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T15:56:00.000Z",
+            "result": "ok",
+            "note": ""
+          }
+        },
+        {
+          "id": "goodinfo",
+          "name": "Goodinfo",
+          "url": "https://goodinfo.tw/tw/StockDetail.asp",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T15:58:00.000Z",
+            "result": "ok",
+            "note": "載入較慢"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ma-breakout",
+      "name": "台股均線多頭突破",
+      "when": "平日 16:08",
+      "kind": "claude",
+      "note": "",
+      "sources": [
+        {
+          "id": "twse-mi-index",
+          "name": "證交所每日收盤",
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T08:09:00.000Z",
+            "result": "ok",
+            "note": ""
+          }
+        },
+        {
+          "id": "tpex-quotes",
+          "name": "櫃買每日行情",
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T08:09:00.000Z",
+            "result": "ok",
+            "note": ""
+          }
+        },
+        {
+          "id": "twse-company",
+          "name": "證交所公司基本資料",
+          "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T08:10:00.000Z",
+            "result": "ok",
+            "note": ""
+          }
+        },
+        {
+          "id": "tpex-company",
+          "name": "櫃買公司基本資料",
+          "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T08:09:00.000Z",
+            "result": "ok",
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "sector-flow",
+      "name": "產業資金動能",
+      "when": "平日 20:00",
+      "kind": "mac",
+      "note": "在 Mac mini 執行",
+      "sources": [
+        {
+          "id": "twse",
+          "name": "證交所產業與個股資料",
+          "url": "https://www.twse.com.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T12:00:00.000Z",
+            "result": "assumed",
+            "note": "12/17 分析 20:01 完成；PilotOne 送審包沒確認到"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dailypick",
+      "name": "極光日報・每日來一股",
+      "when": "每日 17:41",
+      "kind": "claude",
+      "note": "",
+      "sources": [
+        {
+          "id": "mops",
+          "name": "公開資訊觀測站",
+          "url": "https://mops.twse.com.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T09:41:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        },
+        {
+          "id": "twse",
+          "name": "臺灣證券交易所",
+          "url": "https://www.twse.com.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T09:41:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        },
+        {
+          "id": "tpex",
+          "name": "櫃買中心",
+          "url": "https://www.tpex.org.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T09:41:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        },
+        {
+          "id": "tdcc",
+          "name": "集保結算所",
+          "url": "https://www.tdcc.com.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T09:41:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        },
+        {
+          "id": "search-news",
+          "name": "新聞搜尋",
+          "url": "",
+          "note": "無固定網址",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T09:41:00.000Z",
+            "result": "assumed",
+            "note": "「分析順序清單」Action 在 12/17 23:57 失敗"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chips-weekly",
+      "name": "台股大戶籌碼週報",
+      "when": "週六 09:00",
+      "kind": "claude",
+      "note": "",
+      "sources": [
+        {
+          "id": "tdcc-opendata",
+          "name": "集保開放資料（股權分散表）",
+          "url": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-12T08:37:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        },
+        {
+          "id": "tdcc-query",
+          "name": "集保股權分散查詢頁",
+          "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+          "note": "補資料用",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-12T08:37:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        },
+        {
+          "id": "twse-mi-index",
+          "name": "證交所每日收盤",
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-12T08:37:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        },
+        {
+          "id": "twse-isin",
+          "name": "證交所 ISIN 代碼",
+          "url": "https://isin.twse.com.tw",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-12T08:37:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        },
+        {
+          "id": "tpex-openapi",
+          "name": "櫃買 OpenAPI",
+          "url": "https://www.tpex.org.tw/openapi",
+          "note": "",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-12T08:37:00.000Z",
+            "result": "assumed",
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "weekly",
+      "name": "艾倫極光週報",
+      "when": "週日 07:49",
+      "kind": "claude",
+      "note": "",
+      "sources": [
+        {
+          "id": "cited-sources",
+          "name": "日報、午報引用的原文",
+          "url": "",
+          "note": "依當週新聞而定",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-12T23:49:00.000Z",
+            "result": "assumed",
+            "note": "會逐則檢查新聞網址"
+          }
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "name": "常看 YouTube、常聽 Podcast 重點筆記",
+      "when": "GitHub Actions",
+      "kind": "actions",
+      "note": "清單在 repo 的頻道與節目設定，狀態另見 GitHub Actions 卡片",
+      "sources": [
+        {
+          "id": "youtube",
+          "name": "常看 YouTube 頻道",
+          "url": "",
+          "note": "依頻道清單",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T19:15:00.000Z",
+            "result": "fail",
+            "note": "12/18 00:54、03:15 失敗；最新筆記是 12/17"
+          }
+        },
+        {
+          "id": "podcast",
+          "name": "常聽 Podcast",
+          "url": "",
+          "note": "依節目清單",
+          "enabled": true,
+          "audit": {
+            "at": "2026-12-17T19:23:00.000Z",
+            "result": "fail",
+            "note": "12/18 01:57、03:23 失敗；最新筆記是 12/16 到 12/17"
+          }
+        }
+      ]
+    }
+  ]
+}
