@@ -332,13 +332,17 @@ function ScheduleMonitorPanel() {
           ))}
         </div>
         <div className="sm-tabs" role="tablist">
-          {[["all", "全部"], ["issue", "需處理"], ["fb", "Firebase 用量"], ["gh", "GitHub Actions"], ["data", "產出新鮮度"], ["claude", "Claude 排程"], ["reqs", "執行請求"]].map(([k, l]) => (
+          {[["all", "全部"], ["issue", "需處理"], ["fb", "Firebase 用量"], ["gh", "GitHub Actions"], ["data", "產出新鮮度"], ["claude", "Claude 排程"], ["news", "新聞來源"], ["reqs", "執行請求"]].map(([k, l]) => (
             <button key={k} role="tab" aria-selected={filter === k} className={"ad-btn" + (filter === k ? " primary" : " ghost")} style={{ padding: "7px 13px" }} onClick={() => setFilter(k)}>{l}</button>
           ))}
         </div>
 
         {(filter === "all" || filter === "fb" || (filter === "issue" && snap && snap.firebaseUsage && ["warn", "fail"].includes(snap.firebaseUsage.status))) &&
           <FirebaseUsage u={snap && snap.firebaseUsage} core={core} now={now} />}
+
+        {filter === "news" && (window.NewsSourcesPanel
+          ? <window.NewsSourcesPanel snap={snap} core={core} now={now} />
+          : <div className="sm-list"><div className="sm-empty">新聞來源模組載入中…</div></div>)}
 
         {show("gh") && <section className="sm-sec">
           <h3>GitHub Actions 排程 <small>{wfs.length} 項 · 時間皆為台北</small></h3>

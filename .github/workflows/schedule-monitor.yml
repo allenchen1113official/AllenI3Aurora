@@ -7,6 +7,8 @@ name: 排程監控代理
 #           → 以 workflow_dispatch 補跑（dispatch 事件不受排程節流）
 #   - 告警：異常時開 GitHub Issue（label: schedule-monitor），恢復後自動關閉
 #   - 快照：寫入 Firestore aurora_ops/schedule_status，後台監控頁即時訂閱
+#   - 新聞來源：後台編修的 aurora_news_sources/config 與 data/news-sources.json 不同時提交到 main；
+#              讀 Drive ops/fetch/fetch_report_<排程id>.json（各排程逐筆來源成敗）寫進快照
 # 需要的 Secrets：FIREBASE_SERVICE_ACCOUNT（與社群發文共用；未設定時只做監控與 Issue 告警）
 #                 GDRIVE_SERVICE_ACCOUNT（與今日關注動態共用；讀 AllenI3Aurora Agent 巡檢報告 ops/agent/status_latest.json）
 #                 （選用）LINE_CHANNEL_TOKEN／LINE_USER_ID、SMTP_*／MAIL_FROM：Firestore 每日配額用完時另以 LINE／Email 通知（2026-12-15）
@@ -32,7 +34,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write  # 後台新聞來源同步到 data/news-sources.json（只在內容有變時提交，2026-12-18）
   actions: write   # 觸發 workflow_dispatch／重跑失敗的工作
   issues: write    # 異常告警
 
@@ -46,7 +48,7 @@ jobs:
         with:
           node-version: 24
       - name: 行為測試
-        run: node --test scripts/monitor/monitor.test.mjs
+        run: node --test scripts/monitor/monitor.test.mjs scripts/monitor/news-sources.test.mjs
       - name: 安裝 firebase-admin／googleapis／nodemailer
         run: npm install --no-save --no-audit --no-fund firebase-admin@13 googleapis nodemailer@6
       - name: 監控一輪

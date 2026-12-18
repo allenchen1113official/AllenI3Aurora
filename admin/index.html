@@ -42,7 +42,8 @@
 <script type="module">
   import * as core from "/AllenI3Aurora/scripts/monitor/core.mjs";
   import * as registry from "/AllenI3Aurora/scripts/monitor/registry.mjs";
-  window.AuroraMonitorCore = { ...core, registry };
+  import * as newsSources from "/AllenI3Aurora/scripts/monitor/news-sources.mjs";
+  window.AuroraMonitorCore = { ...core, registry, newsSources };
   window.dispatchEvent(new Event("aurora-monitor-core"));
 </script>
 </head>
@@ -53,6 +54,7 @@
 <script src="pickers-config.js"></script>
 <script type="text/babel" src="social-composer.jsx" data-presets="react"></script>
 <script type="text/babel" src="schedule-monitor.jsx" data-presets="react"></script>
+<script type="text/babel" src="news-sources.jsx" data-presets="react"></script>
 <script type="text/babel" src="vlog.jsx" data-presets="react"></script>
 <script type="text/babel" src="youtube.jsx" data-presets="react"></script>
 <script type="text/babel" src="podnotes.jsx" data-presets="react"></script>

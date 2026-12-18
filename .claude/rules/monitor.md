@@ -5,6 +5,9 @@ paths:
   - "admin/monitor/**"
   - ".github/workflows/*.yml"
   - "docs/SCHEDULE_MONITOR_SOP.md"
+  - "docs/NEWS_SOURCES.md"
+  - "admin/news-sources.jsx"
+  - "data/news-sources.json"
 ---
 
 # 排程監控
@@ -14,3 +17,4 @@ paths:
 - **Garmin 429（2026-12-15）**：`update-exercise.mjs` 改為 Token 存 Firestore `aurora_social_secrets/garmin` 重用（`scripts/garmin-session.mjs`），遇 429 冷卻 6→12→24→48 小時；測試 `node --test scripts/garmin-session.test.mjs`。
 - **Firestore 配額告警（2026-12-15）**：Spark 方案每日 5 萬讀／2 萬寫，用完後全部讀寫回 `RESOURCE_EXHAUSTED`，到美西午夜（台北 16:00，夏令 15:00）重置；此時快照寫不進、後台也讀不到。監控代理以本輪 Firestore 讀寫結果判斷（`core.mjs` 的 `isQuotaError`／`evaluateQuota`／`nextQuotaReset`），用完即開 Issue（key `firestore:quota`）並在開單當下以 LINE（`LINE_CHANNEL_TOKEN`／`LINE_USER_ID`）＋Email（SMTP Secrets，收件 `PILOTONE_NOTIFY_EMAIL`）通知一次，恢復後自動關閉；後台 `errText` 對 resource-exhausted 顯示說明。主要讀取來源：前台首頁每次瀏覽讀 8 個集合全部文件（`aurora-data.js`）、`social-publish.yml` 常駐輪詢每 2 分鐘的發文／寄信佇列查詢與每 6 分鐘的匯入／審核通知、後台 PilotOne 每次載入讀整個 `aurora_social_posts`。
 - **Firebase 使用情形（2026-12-17）**：監控代理每輪以 Cloud Monitoring API（`collectFirebaseUsage`，服務帳戶需 `roles/monitoring.viewer`）讀 Firestore 每小時讀／寫／刪與連線／監聽數，`core.mjs` 的 `summarizeFirestoreUsage` 依配額日（`quotaDayStart`～`nextQuotaReset`）彙整成快照 `schedule_status.firebaseUsage`（今日用量、% 免費額度、近 24 小時、近 7 日）；後台排程監控「Firebase 用量」分頁（`FirebaseUsage` 元件）顯示，≥80% 注意、≥100% 異常；讀取失敗存 `{ ok:false, error, hint }`。**Cloud Monitoring API 要求專案啟用帳單**，Spark 方案一律 403「requires billing」；Allen 決定維持 Spark（2026-12-17），此時存 `{ ok:false, billing:true }`，面板改顯示說明＋控制台用量頁連結。升級 Blaze 後不需改程式即會開始顯示數字。
+- **排程新聞抓取現況（2026-12-18）**：後台排程監控「新聞來源」分頁（`admin/news-sources.jsx`，純邏輯 `scripts/monitor/news-sources.mjs`）列各排程的來源、網址、最近抓取與成敗，可新增／修改／停用／刪除來源與排程。設定存 Firestore `aurora_news_sources/config` 單一文件（開分頁 `get()` 1 次、儲存 `set()` 1 次，不訂閱；規則 r24 欄位白名單、不可刪除）；監控代理每輪讀 1 次，內容與 main 的 `data/news-sources.json` 不同時以 Contents API 提交（workflow 需 `contents: write`），結果寫快照 `newsSync`。各 Claude 排程每輪覆寫 Drive `ops/fetch/fetch_report_<id>.json`（逐筆成敗），監控代理讀進快照 `newsFetch`；未回報時顯示種子檔每筆來源的 `audit`（2026-12-18 盤點）。Claude 排程要讀清單／寫回報須在各排程指令貼上 `docs/NEWS_SOURCES.md` 的段落（只能由 Allen 在 Claude App 排程頁修改）。新增排程時同步在後台加排程 id。測試 `node --test scripts/monitor/news-sources.test.mjs`。
