@@ -1,0 +1,26 @@
+5 大午間訊號：美股三連漲背後，為什麼晶片走私疑雲是台股週一最大變數？
+今日關注動態｜艾倫極光午報 2026/12/19
+
+週末前最後一個交易日，美股連三漲、S&P 500 重回 7,300 點（美東 12/18 收盤），但美光財報創紀錄股價卻跌 6.2%，記憶體循環疑慮還在。台股 12/18 收漲 170 點、成交破兆；週末 PTT 股板則被「台灣成 AI 晶片走私樞紐」的 AIT 密電報導洗版。給科技人與投資人的 5 則午間必讀👇
+
+🤖 AI：Mistral 發布 5 Nano 與 Flash 輕量模型，邊緣 AI 選擇再加一
+🔗 https://mistral.ai/news/mistral-5/
+
+🚦 智慧交通：美國國會通過聯網車輛安全法，中國聯網車至少禁售到 2042 年
+🔗 https://www.theguardian.com/world/2026/dec/18/us-to-ban-chinese-car-sales-2042-trump-bill-connected-vehicle-security-act
+
+💧 智慧水務：水利署看好強聖嬰年春雨偏多，有信心春節穩定供水
+🔗 https://ec.ltn.com.tw/article/breakingnews/5673730
+
+💻 科技：Red Hat Keycloak 9.6 分漏洞遭積極利用，用 SSO 的單位快修補
+🔗 https://nvd.nist.gov/vuln/detail/cve-2026-127227
+
+📈 財經：台股收 38,437 點漲 170 點，台積電收 2,125 元撐盤；PTT 熱議 AIT 晶片走私密電（社群熱議）
+🔗 https://finance.ettoday.net/news/3291047
+🔗 https://www.ptt.cc/bbs/Stock/M.1797646192.A.4DF.html
+
+你覺得晶片管制風聲會影響週一台股嗎？留言聊聊，覺得有用就分享給關心 AI 與投資的朋友 🙌
+
+本文僅供資訊參考，非投資建議。
+艾倫極光報報 ALLEN I³ AURORA
+#艾倫極光午報 #AI
