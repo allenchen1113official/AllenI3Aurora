@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "topic": "weekly",
+  "date": "2026-12-20",
+  "title": "艾倫極光週報 第 4 週｜漏水率降到 11.99%：水務導入 AI 的 3 個務實做法",
+  "autoPublish": false,
+  "verified": true,
+  "site": {
+    "no": 4,
+    "runDate": "20261220",
+    "date": "2026-12-20",
+    "theme": "智慧水務",
+    "headline": "漏水率降到 11.99%：水務導入 AI 的 3 個務實做法",
+    "range": "12/13（日）–12/18（五）",
+    "weekStart": "2026-12-13",
+    "weekEnd": "2026-12-18",
+    "rangeShort": "12/13–12/18",
+    "news": [
+      {
+        "title": "台水用 AI 聲紋找漏水，漏水率從 19.55% 降到 11.99%",
+        "why": "台水與工研院把老師傅「聽漏」的經驗做成聲紋資料庫與 AI 模型，目標 2031 年前漏水率低於 10%；而且刻意不讓 AI 直連供水控制系統，只在內網或單機運作。",
+        "cause": "報導指出，關鍵基礎設施導入 AI 要先顧安全，經驗也需要轉成可傳承的資料。",
+        "date": "2026-12-13",
+        "sourceName": "iThome",
+        "source": "https://www.ithome.com.tw/news/178714"
+      },
+      {
+        "title": "台水曾文淨水場導入 AI 加藥與抽水排程，2027 年 1 月全面自動控制",
+        "why": "日出水量 13 萬噸的淨水場用 AI 精準加藥、智慧排程抽水與管理能源，預估省電約 15%、加藥量約 15%，之後將推廣到寶山、鯉魚潭、湖山淨水場。",
+        "cause": "報導指出，目的是降低電費、碳排與藥劑用量，讓淨水操作更精準。",
+        "date": "2026-12-16",
+        "sourceName": "iThome",
+        "source": "https://www.ithome.com.tw/news/176908"
+      },
+      {
+        "title": "Xylem 推出水務 AI 治理層 Vue Harness，重大操作須人工核准",
+        "why": "新平台記錄對話與稽核軌跡，重大操作前必須由人批准，讓水公司保有資料與決策控制權；水務 AI 從「能不能用」走向「管不管得住」。",
+        "cause": "報導指出，要把員工累積數十年的操作經驗留下來，同時防範各自亂用的「影子 AI」風險。",
+        "date": "2026-12-14",
+        "sourceName": "Water Online",
+        "source": "https://www.wateronline.com/doc/xylem-vue-is-developing-ai-agents-to-improve-decision-making-and-data-governance-for-water-operators-0001"
+      }
+    ],
+    "insights": [
+      {
+        "title": "AI 出主意，按鈕留給人",
+        "think": "台水不讓 AI 直連控制系統，Xylem 也要求重大操作先經人核准。關鍵設施出錯的代價太高。如果是我做決策，會先讓 AI 當顧問，跑出幾個月紀錄、證明可靠，再談放手。",
+        "opportunity": "很多單位一聽到 AI 就想一步到位全自動，結果卡在資安和責任歸屬。風險是出事時說不清誰按的鍵；機會是先從「AI 建議、人確認」做起，阻力小、也容易累積信任。",
+        "advice": "我建議導入 AI 時，先把流程切成「AI 建議」和「人決定」兩段，並留下紀錄。因為責任清楚、出錯可追，預期導入阻力會更小，也更容易擴大使用。"
+      },
+      {
+        "title": "把老師傅的耳朵存下來",
+        "think": "台水把老師傅聽漏水的經驗做成聲紋資料庫，Xylem 也說要留住員工幾十年的操作經驗。換我決策，會把「誰退休就帶走什麼」當成風險清單上的第一項。",
+        "opportunity": "我常覺得最大的問題，是關鍵判斷只存在少數人腦袋裡。風險是人一走，經驗跟著消失；機會是現在就把經驗寫下來，將來不論交接或導入 AI，都有現成資料可用。",
+        "advice": "我建議每個團隊挑一件「只有某人會」的判斷，寫成一頁檢查表。因為經驗不記錄就無法傳承，預期能縮短新人上手時間，也為之後導入 AI 打好資料底子。"
+      }
+    ],
+    "action": {
+      "title": "花 30 分鐘，把 1 個只有你會的判斷寫成檢查表",
+      "goal": "把一項靠經驗的判斷寫成別人照著看就能做的一頁檢查表。",
+      "steps": [
+        "選出工作或家裡 1 件「只有你會判斷」的事",
+        "寫下你判斷時會看的 3～5 個訊號與門檻",
+        "請 1 位同事或家人照著讀一遍，圈出看不懂的地方"
+      ],
+      "owner": "你自己＋1 位試讀夥伴",
+      "when": "12/21（一）晚上前",
+      "metric": "完成 1 頁檢查表，含 3 個以上訊號，且有 1 人試讀過",
+      "review": "12/27（日）回頭看：檢查表寫完了嗎？試讀的人卡在哪？下一件要寫的經驗是什麼？"
+    },
+    "hashtags": [
+      "#艾倫極光週報",
+      "#智慧水務",
+      "#台水",
+      "#漏水",
+      "#AI治理",
+      "#知識傳承",
+      "#公用事業",
+      "#艾倫報報",
+      "#AllenI3Aurora"
+    ],
+    "cards": [
+      "AuroraWeekly_Cover_2026-12-20.png",
+      "AuroraWeekly_News_2026-12-20.png",
+      "AuroraWeekly_Insight1_2026-12-20.png",
+      "AuroraWeekly_Insight2_2026-12-20.png",
+      "AuroraWeekly_Action_2026-12-20.png"
+    ],
+    "fbCard": "AuroraWeekly_FB_2026-12-20.png"
+  },
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "AuroraWeekly_FB_2026-12-20.png",
+        "AuroraWeekly_News_2026-12-20.png",
+        "AuroraWeekly_Insight1_2026-12-20.png",
+        "AuroraWeekly_Insight2_2026-12-20.png",
+        "AuroraWeekly_Action_2026-12-20.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "AuroraWeekly_Cover_2026-12-20.png",
+        "AuroraWeekly_News_2026-12-20.png",
+        "AuroraWeekly_Insight1_2026-12-20.png",
+        "AuroraWeekly_Insight2_2026-12-20.png",
+        "AuroraWeekly_Action_2026-12-20.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "AuroraWeekly_Cover_2026-12-20.png"
+      ]
+    }
+  },
+  "producedBy": "艾倫極光週報排程",
+  "producedAt": "2026-12-20T07:52:12+08:00"
+}
