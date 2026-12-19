@@ -55,7 +55,9 @@
 <script type="text/babel" data-presets="react">
 function App() {
   const wantIssue = (() => { try { return new URLSearchParams(location.search).get("issue"); } catch (e) { return null; } })();
-  const [screen, setScreen] = React.useState(wantIssue ? "issue" : "dashboard");
+  // #subscribe 直接開「訂閱管理」（2026-12-20，products.html 等頁的訂閱按鈕導向這裡）
+  const wantSubscribe = (() => { try { return location.hash === "#subscribe"; } catch (e) { return false; } })();
+  const [screen, setScreen] = React.useState(wantIssue ? "issue" : wantSubscribe ? "subscribe" : "dashboard");
   const [open, setOpen] = React.useState(false);
   const go = (id) => { setScreen(id); setOpen(false); };
   const issueSub = () => {
