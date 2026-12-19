@@ -60,6 +60,26 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_pn-ailanren-20261219_20261219",
+      "topic": "pn-ailanren-20261219",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -92,6 +112,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261219_20261219",
+      "topic": "pn-ailanren-20261219",
+      "date": "20261219",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-19T14:00:34+08:00",
+      "title": "AI 拿走「只有我會」後，陶哲軒說人還剩 3 樣東西",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tw-whale-weekly_20261219",
       "topic": "tw-whale-weekly",
       "date": "20261219",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-19T03:43:33.688Z"
+  "generatedAt": "2026-12-19T06:07:08.663Z"
 }
