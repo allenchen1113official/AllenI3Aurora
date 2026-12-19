@@ -1,0 +1,36 @@
+{
+ "version": 1,
+ "topic": "book-atomic-habits",
+ "date": "2026-12-19",
+ "title": "原子習慣 × 艾倫實踐筆記：每天進步 1%，一年強 37 倍 2026/12/19",
+ "autoPublish": false,
+ "verified": true,
+ "platforms": {
+  "fb": {
+   "caption": "fb.txt",
+   "images": [
+    "原子習慣_重點1_1080x1350.png",
+    "原子習慣_重點2_1080x1350.png",
+    "原子習慣_重點3_1080x1350.png"
+   ]
+  },
+  "ig": {
+   "caption": "ig.txt",
+   "images": [
+    "原子習慣_重點1_1080x1350.png",
+    "原子習慣_重點2_1080x1350.png",
+    "原子習慣_重點3_1080x1350.png"
+   ]
+  },
+  "threads": {
+   "caption": "threads.txt",
+   "images": [
+    "原子習慣_重點1_1080x1350.png",
+    "原子習慣_重點2_1080x1350.png",
+    "原子習慣_重點3_1080x1350.png"
+   ]
+  }
+ },
+ "producedBy": "claude-thread-atomic-habits",
+ "producedAt": "2026-12-19T23:25:00+08:00"
+}
