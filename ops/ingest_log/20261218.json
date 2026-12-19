@@ -186,9 +186,9 @@
       "topic": "fin-ebook-wave2",
       "queueState": "done",
       "fb": {
-        "state": "failed",
-        "url": "https://www.facebook.com/122116635303524851",
-        "error": "(#100) Tried accessing nonexisting field (is_published)"
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116845993524851",
+        "error": null
       },
       "ig": {
         "state": "published",
@@ -548,5 +548,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-19T00:18:03.988Z"
+  "generatedAt": "2026-12-19T12:02:37.213Z"
 }
