@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-20",
+  "posts": [
+    {
+      "id": "cs_yt-yPz827Jowmo_20261220",
+      "topic": "yt-yPz827Jowmo",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_yt-yPz827Jowmo_20261220",
+      "topic": "yt-yPz827Jowmo",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T07:49:17+08:00",
+      "title": "Music Assistant 升級智慧家庭：黑膠全屋播放、NFC 卡片、溫柔喚醒 3 招",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-19T23:50:04.336Z"
+}
