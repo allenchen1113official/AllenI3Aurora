@@ -37,6 +37,8 @@ export const TOPIC_FAMILIES = [
   { re: /^pn-([a-z0-9][a-z0-9-]{1,30}-\d{8})$/, info: (m) => ({ label: `常聽 Podcast 重點筆記 ${m[1]}`, category: "理財", family: "pn" }) },
   // fin-<子代碼> ＝ 理財專題（不定時、一次性的多檔評估或主題文，例如 fin-defensive「台股防禦股健檢」）；直接推 content 分支，不走 Drive 橋接，一律人工審核
   { re: /^fin-([a-z0-9][a-z0-9-]{1,40})$/, info: (m) => ({ label: `理財專題 ${m[1]}`, category: "理財", family: "fin" }) },
+  // book-<子代碼> ＝ 啟發之光・讀書筆記（待讀清單成品頁的社群宣傳，例如 book-atomic-habits「原子習慣 × 艾倫實踐筆記」）；直接推 content 分支，一律人工審核
+  { re: /^book-([a-z0-9][a-z0-9-]{1,40})$/, info: (m) => ({ label: `讀書筆記 ${m[1]}`, category: "生活", family: "book" }) },
 ];
 export function topicInfo(topic) {
   if (KNOWN_TOPICS[topic]) return KNOWN_TOPICS[topic];

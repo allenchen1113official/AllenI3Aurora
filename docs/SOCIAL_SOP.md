@@ -294,7 +294,7 @@ social-publish.yml（常駐輪詢：每 2 分鐘發文、每 6 分鐘匯入）
 
 | 項目 | 規則 |
 |------|------|
-| 主題代碼 | `txf-flash`、`tsm-prebrief`、`daily`、`noon`、`heatmap`、`stockradar`、`tw-whale-weekly`、`dailypick`、`weekly`；主題家族 `stock-<代號>`（個股交易診斷，同日多檔各一筆，見下方說明）、`fin-<子代碼>`（理財專題，見下方說明） |
+| 主題代碼 | `txf-flash`、`tsm-prebrief`、`daily`、`noon`、`heatmap`、`stockradar`、`tw-whale-weekly`、`dailypick`、`weekly`；主題家族 `stock-<代號>`（個股交易診斷，同日多檔各一筆，見下方說明）、`fin-<子代碼>`（理財專題，見下方說明）、`book-<子代碼>`（讀書筆記，見下方說明） |
 | 驗證 | 資料夾日期＝`date`；每份文案含當日 `YYYY/MM/DD`；IG ≤ 2,200 字元、hashtag ≤ 30、必須有圖；Threads ≤ 500 字元；圖片 PNG／JPEG 且存在；IG／FB ≤ 10 張、Threads ≤ 20 張。不合格不建立貼文，原因寫進 workflow log 與 `ops/ingest_log` |
 | 文件 id | `cs_<topic>_<YYYYMMDD>`，同一天同主題只有一筆 |
 | 重產 | `producedAt` 變更且三平台都還是草稿／失敗 → 更新內容；已核准、發布中或已發布 → 不覆蓋 |
@@ -353,6 +353,8 @@ PilotOne 審核（admin/pilotone/#review）── 核准 ──→ aurora_ops_re
 **個股交易診斷（主題家族 `stock-<代號>`，2026-11-20 起）**：不定時 Claude 排程 `trig_014UpfHCuU1p27Fg6aEE1LbE`「個股交易診斷｜PilotOne 送審（不定時）」，無 cron，需要時在 Claude 排程任務頁按「Run now」並附上股票代號（如 `6274`、`6274 2330`）。任務在 Mac 的 Chrome 抓官方資料 → StockAdvisor `tw-stock-diagnosis-card` skill 驗證與出圖（成品存 StockAdvisor `reports/<代號>/<YYYYMMDD>/`）→ 直接推 content 分支 `content/stock-<代號>/<YYYYMMDD>/`（不走 Drive 橋接，故不在 `DRIVE_PATHS`）。貼文 id `cs_stock-<代號>_<YYYYMMDD>`，`autoPublish` 恆為 false，一律在「PilotOne 審核」核准。代號規則 `^stock-\d{4,6}[A-Z]?$`（`ingest-core.mjs` 的 `TOPIC_FAMILIES`／`topicInfo()`）。
 
 **理財專題（主題家族 `fin-<子代碼>`，2026-12-12 起）**：不定時、一次性的理財主題文（例如多檔防禦股評估 `fin-defensive`），由 Claude 對話直接推 content 分支 `content/fin-<子代碼>/<YYYYMMDD>/`（不走 Drive 橋接）。貼文 id `cs_fin-<子代碼>_<YYYYMMDD>`，`autoPublish` 恆為 false，一律在「PilotOne 審核」核准。子代碼規則 `^fin-[a-z0-9][a-z0-9-]{1,40}$`。
+
+**讀書筆記（主題家族 `book-<子代碼>`，2026-12-19 起）**：前台「啟發之光・待讀清單」成品頁（如 `atomic-habits.html`）的社群宣傳文，由 Claude 對話直接推 content 分支 `content/book-<子代碼>/<YYYYMMDD>/`（不走 Drive 橋接）。貼文 id `cs_book-<子代碼>_<YYYYMMDD>`，分類「生活」，`autoPublish` 恆為 false，一律在「PilotOne 審核」核准。子代碼規則 `^book-[a-z0-9][a-z0-9-]{1,40}$`。Reels 影片目前排程器不支援，需手動上傳。
 
 **所有送審一律通知（2026-12-03 起）**：`notify-review.mjs` 不再只看「本輪素材匯入結果」，改讀 Firestore `aurora_social_posts`——最近 48 小時有異動、`queueState`＝`draft`（待審核）、還沒通知過的貼文，每 6 分鐘彙整成一封「PilotOne 待審核」信（版型同原本的匯入通知）＋LINE。
 
