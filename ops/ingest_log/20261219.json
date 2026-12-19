@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_book-atomic-habits_20261219",
+      "topic": "book-atomic-habits",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261219_20261219",
       "topic": "pn-ailanren-20261219",
       "queueState": "done",
@@ -107,9 +127,14 @@
       "id": "cs_book-atomic-habits_20261219",
       "topic": "book-atomic-habits",
       "date": "20261219",
-      "status": "invalid",
-      "errors": [
-        "未知的主題代碼「book-atomic-habits」"
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-19T23:25:00+08:00",
+      "title": "原子習慣 × 艾倫實踐筆記：每天進步 1%，一年強 37 倍 2026/12/19",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
       ]
     },
     {
@@ -183,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-19T15:27:55.325Z"
+  "generatedAt": "2026-12-19T17:36:14.646Z"
 }
