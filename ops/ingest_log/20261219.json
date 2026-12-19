@@ -22,6 +22,26 @@
       }
     },
     {
+      "id": "cs_noon_20261219",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tw-whale-weekly_20261219",
       "topic": "tw-whale-weekly",
       "queueState": "draft",
@@ -58,6 +78,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261219",
+      "topic": "noon",
+      "date": "20261219",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-19T11:34:32+08:00",
+      "title": "5 大午間訊號：美股三連漲背後，為什麼晶片走私疑雲是台股週一最大變數？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tw-whale-weekly_20261219",
       "topic": "tw-whale-weekly",
       "date": "20261219",
@@ -72,5 +106,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-19T01:12:22.587Z"
+  "generatedAt": "2026-12-19T03:43:33.688Z"
 }
