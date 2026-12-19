@@ -104,6 +104,15 @@
   ],
   "lastIngest": [
     {
+      "id": "cs_book-atomic-habits_20261219",
+      "topic": "book-atomic-habits",
+      "date": "20261219",
+      "status": "invalid",
+      "errors": [
+        "未知的主題代碼「book-atomic-habits」"
+      ]
+    },
+    {
       "id": "cs_daily_20261219",
       "topic": "daily",
       "date": "20261219",
@@ -174,5 +183,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-19T14:25:17.568Z"
+  "generatedAt": "2026-12-19T15:27:55.325Z"
 }
