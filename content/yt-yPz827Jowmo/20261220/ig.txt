@@ -1,0 +1,24 @@
+Music Assistant 升級智慧家庭：黑膠全屋播放、NFC 卡片、溫柔喚醒 3 招
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/20（週日）
+
+📺 影片來源：Smart Home Solver〈用 Music Assistant 升級我的智慧家庭！〉（YouTube・2026-12-19・9 分 3 秒｜原標題：Using Music Assistant to Level Up My Smart Home!）
+
+📌 重點摘要
+• 起床自動化先放環境音、音量慢慢變大，再接音樂，離開床墊就自動停止。
+• Apollo Cast Pro-1 接上黑膠唱機後，可把聲音投送到全屋任何 Music Assistant 喇叭。
+• NFC 卡片、貼紙和智慧按鈕，讓小孩不靠語音助理也能自己播音樂。
+• 把喇叭放進 Music Assistant 群組，換喇叭時自動化不用改，約 10 秒搞定。
+
+📝 康乃爾筆記
+🔹 溫柔喚醒自動化：先播環境音並用 while loop 緩慢加大音量，再放音樂；床墊感測器偵測離床就停止。
+🔹 黑膠全屋播放：唱機接 Cast Pro-1，偵測到訊號自動送到指定喇叭，播完恢復原狀，家人只需按播放。
+🔹 孩子的音樂控制：NFC 卡片或貼紙觸發 Spotify 播放清單；臥室用 HouseWaves 喇叭加智慧按鈕。
+🔹 情境自動暫停：電視開始播放或門鈴響時，客廳音樂自動暫停，不讓人覺得煩。
+🔹 喇叭群組技巧：自動化都指向群組，換喇叭只要改群組成員，連只有一支也建議建群組。
+
+💡 一句話總結：Music Assistant 讓音樂融入日常自動化，家人用起來簡單，設備更換也不麻煩。
+
+🎬 原片搜尋：Smart Home Solver〈Using Music Assistant to Level Up My Smart Home!〉（連結見 FB／Threads）
+以上為個人觀看後整理的重點筆記，非原片逐字轉載；完整內容請看原片並支持創作者。
+
+#MusicAssistant #HomeAssistant #智慧家庭 #黑膠唱機 #NFC #艾倫極光報報 #YouTube重點筆記

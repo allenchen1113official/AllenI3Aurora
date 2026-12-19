@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-yPz827Jowmo",
+  "date": "2026-12-20",
+  "title": "Music Assistant 升級智慧家庭：黑膠全屋播放、NFC 卡片、溫柔喚醒 3 招",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=yPz827Jowmo#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_yPz827Jowmo_20261220_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_yPz827Jowmo_20261220_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_yPz827Jowmo_20261220_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-20T07:49:17+08:00"
+}
