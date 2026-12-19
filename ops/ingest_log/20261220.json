@@ -2,6 +2,26 @@
   "date": "2026-12-20",
   "posts": [
     {
+      "id": "cs_weekly_20261220",
+      "topic": "weekly",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-yPz827Jowmo_20261220",
       "topic": "yt-yPz827Jowmo",
       "queueState": "draft",
@@ -24,6 +44,20 @@
   ],
   "lastIngest": [
     {
+      "id": "cs_weekly_20261220",
+      "topic": "weekly",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T07:52:12+08:00",
+      "title": "艾倫極光週報 第 4 週｜漏水率降到 11.99%：水務導入 AI 的 3 個務實做法",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-yPz827Jowmo_20261220",
       "topic": "yt-yPz827Jowmo",
       "date": "20261220",
@@ -38,5 +72,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-19T23:50:04.336Z"
+  "generatedAt": "2026-12-19T23:57:13.754Z"
 }
