@@ -21,5 +21,6 @@
  {"date": "2026-12-15", "code": "6669", "name": "緯穎", "market": "TWSE", "industry": "電腦及週邊設備業", "score": 56.6, "light": "黃燈", "rating": "中性", "quality": 66.2, "timing": 51.9, "risk": 32.6, "coverage": 0.91, "action": "觀察", "folder": "daily_pick/20261215"},
  {"date": "2026-12-16", "code": "3443", "name": "創意", "market": "TWSE", "industry": "半導體業", "score": 56.6, "light": "黃燈", "rating": "中性", "quality": 70.9, "timing": 51.0, "risk": 32.0, "coverage": 0.912, "action": "觀察", "folder": "daily_pick/20261216"},
  {"date": "2026-12-17", "code": "2887", "name": "台新新光金", "market": "TWSE", "industry": "金融保險業", "score": 53.0, "light": "橘燈", "rating": "偏弱", "quality": 47.4, "timing": 56.1, "risk": 61.2, "coverage": 0.941, "action": "暫避", "folder": "daily_pick/20261217"},
- {"date": "2026-12-18", "code": "3653", "name": "健策", "market": "TWSE", "industry": "電子零組件業", "score": 63.7, "light": "黃燈", "rating": "中性", "quality": 80.0, "timing": 54.5, "risk": 52.9, "coverage": 0.909, "action": "觀察", "folder": "daily_pick/20261218"}
+ {"date": "2026-12-18", "code": "3653", "name": "健策", "market": "TWSE", "industry": "電子零組件業", "score": 63.7, "light": "黃燈", "rating": "中性", "quality": 80.0, "timing": 54.5, "risk": 52.9, "coverage": 0.909, "action": "觀察", "folder": "daily_pick/20261218"},
+ {"date": "2026-12-19", "code": "2327", "name": "國巨*", "market": "TWSE", "industry": "電子零組件業", "score": 68.1, "light": "黃燈", "rating": "中性", "quality": 80.3, "timing": 63.2, "risk": 49.6, "coverage": 0.95, "action": "觀察", "folder": "daily_pick/20261219"}
 ]
