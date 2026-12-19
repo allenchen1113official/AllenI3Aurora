@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T01:16:32.210Z",
+ "updatedAt": "2026-12-19T03:46:32.053Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP519 – 免費的 Qwen 4 能取代 Claude 嗎？Mac 本地實測｜16GB 到 64GB 跑得動嗎、怎麼設定",
-   "date": "2026.12.18",
+   "title": "EP520 – 陶哲軒談 AI：搶第一不值錢之後，人還剩什麼？｜World Science Festival 訪談重點",
+   "date": "2026.12.19",
    "duration": "10m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/b06be67e-6c01-4748-97fc-7fae16c432dd",
-   "summary": "免費、可以整個下載到電腦裡的 Qwen 4（35B），真的能取代 Claude 嗎？我們在一台 M5 Pro 64GB 的 Mac mini 上實測：五題日常工作對打 Claude Opus 5.5、測繁體中文會不會冒簡體字、接上 Claude Code，再告訴你 16GB 到 64GB 的 Mac 跑不跑得動、哪幾個設定真的有用。\n這一集的實測結果：\n・五題日常工作對打（繁中摘要、發票、讀圖表、打磚塊遊戲、修 bug）：總分只差一分。摘要 Qwen 4 贏，它的遊戲球會穿過磚塊",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/4560a9e4-c5f0-4095-9a85-1bf54491ba48",
+   "summary": "AI 會做我的工作之後，我還剩什麼？菲爾茲獎數學家陶哲軒在 World Science Festival 的訪談裡給了一個框架：每出現一種新技術，人類就讓出一種「獨佔權」——汽車拿走移動、計算機拿走計算，現在 AI 拿走解題。人還是做得到，只是少了「只有我會」。\n這一集整理他在訪談裡的重點：\n・失去的是獨佔權，不是能力：「全世界只有我會」的光環沒了，做事的理由要換成看重過程本身\n・外星人證出黎曼猜想、沒有人看得懂，算數嗎？「它存在，但還沒發揮全部潛力」",
    "status": "published",
    "source": "rss"
   },
