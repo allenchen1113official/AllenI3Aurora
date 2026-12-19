@@ -20,6 +20,26 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_tw-whale-weekly_20261219",
+      "topic": "tw-whale-weekly",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -36,7 +56,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_tw-whale-weekly_20261219",
+      "topic": "tw-whale-weekly",
+      "date": "20261219",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-19T09:05:34+08:00",
+      "title": "7 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-19T00:18:03.988Z"
+  "generatedAt": "2026-12-19T01:12:22.587Z"
 }
