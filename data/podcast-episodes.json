@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T10:55:38.383Z",
+ "updatedAt": "2026-12-19T11:27:31.187Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP520 – 陶哲軒談 AI：搶第一不值錢之後，人還剩什麼？｜World Science Festival 訪談重點",
+   "title": "EP521 – Claude 老闆上《60 分鐘》：說沒有危險模型，隔天報告不一樣｜Dario Amodei 專訪重點",
    "date": "2026.12.19",
    "duration": "10m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/4560a9e4-c5f0-4095-9a85-1bf54491ba48",
-   "summary": "AI 會做我的工作之後，我還剩什麼？菲爾茲獎數學家陶哲軒在 World Science Festival 的訪談裡給了一個框架：每出現一種新技術，人類就讓出一種「獨佔權」——汽車拿走移動、計算機拿走計算，現在 AI 拿走解題。人還是做得到，只是少了「只有我會」。\n這一集整理他在訪談裡的重點：\n・失去的是獨佔權，不是能力：「全世界只有我會」的光環沒了，做事的理由要換成看重過程本身\n・外星人證出黎曼猜想、沒有人看得懂，算數嗎？「它存在，但還沒發揮全部潛力」",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/09115034-f227-40a9-9a0a-826f97a02155",
+   "summary": "「你手上有沒有危險到不能發布的模型？」「沒有。」說這句話的是 Anthropic 共同創辦人兼執行長 Dario Amodei —— Anthropic 就是做 Claude 的公司。這一集整理他接受 CBS《60 分鐘》記者 Ross Douthat 專訪（2026 年 12 月 13 日播出）的重點：五個問題裡，哪幾題他正面回答、哪幾題他閃掉，再對照 Anthropic 12 月 10 日自己發的風險報告。",
    "status": "published",
    "source": "rss"
   },
