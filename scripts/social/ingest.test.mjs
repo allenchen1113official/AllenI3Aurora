@@ -175,6 +175,22 @@ test("主題家族 fin-<子代碼>：理財專題，草稿待審、不可自動�
   assert.match(doc.note, /理財專題 defensive/);
 });
 
+test("主題家族 book-<子代碼>：讀書筆記，草稿待審、不可自動發布", () => {
+  assert.equal(topicInfo("book-atomic-habits").label, "讀書筆記 atomic-habits");
+  assert.equal(topicInfo("book-atomic-habits").family, "book");
+  assert.equal(topicInfo("book-Atomic"), null);
+  assert.equal(topicInfo("book-../x"), null);
+  const f = { topic: "book-atomic-habits", ymd: "20261116" };
+  const m = { ...goodManifest(), topic: "book-atomic-habits", title: "原子習慣 × 艾倫實踐筆記 2026/11/16", autoPublish: false, verified: true };
+  const v = validateManifest(m, f, fileSet());
+  assert.equal(v.ok, true, v.errors.join());
+  assert.equal(isAutoPublish({ ...m, autoPublish: true }), false);
+  const doc = buildPost(m, f, v.channels, { urlOf: (x) => "https://x/" + x, auto: false, nowIso: "2026-12-19T15:00:00Z" });
+  assert.equal(doc.queueState, "draft");
+  assert.equal(doc.hub.category, "生活");
+  assert.match(doc.note, /讀書筆記 atomic-habits/);
+});
+
 test("manifest.link 帶入 FB 連結，非 https 會被擋下", () => {
   const folder = { topic: "yt-abc123", ymd: "20261124" };
   const files = { has: (n) => ["fb.txt", "ig.txt", "c.png"].includes(n), text: () => "標題 2026/11/24 #AI" };
