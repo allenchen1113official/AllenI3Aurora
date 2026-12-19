@@ -18,17 +18,159 @@
     "action": "觀察",
     "id": "20261219-2327",
     "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261219-2327",
-    "headline": "",
-    "close": null,
-    "chgPct": "",
-    "strongest": null,
-    "weakest": null,
-    "dims": [],
-    "sections": [],
-    "levels": null,
-    "indicators": "",
-    "cards": [],
-    "summary": "國巨*（2327）12 面向健檢：綜合 68.1 分、黃燈・中性，模型判讀「觀察」；品質 80.3／時機 63.2／安全 49.6；資料基準 12/19（週六）收盤，非投資建議。",
+    "headline": "國巨*2327健檢68.1分：產業面最強、風險面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+    "close": 346.5,
+    "chgPct": "-1.28%",
+    "strongest": {
+      "name": "產業面",
+      "score": 84.2
+    },
+    "weakest": {
+      "name": "風險面",
+      "score": 46.5
+    },
+    "dims": [
+      {
+        "code": "D01",
+        "name": "基本面",
+        "score": 82.1
+      },
+      {
+        "code": "D02",
+        "name": "籌碼面",
+        "score": 58.5
+      },
+      {
+        "code": "D03",
+        "name": "技術面",
+        "score": 55.8
+      },
+      {
+        "code": "D04",
+        "name": "產業面",
+        "score": 84.2
+      },
+      {
+        "code": "D05",
+        "name": "消息面",
+        "score": 69.5
+      },
+      {
+        "code": "D06",
+        "name": "估值面",
+        "score": 75.2
+      },
+      {
+        "code": "D07",
+        "name": "資金與市場面",
+        "score": 61.8
+      },
+      {
+        "code": "D08",
+        "name": "風險面",
+        "score": 46.5
+      },
+      {
+        "code": "D09",
+        "name": "公司治理面",
+        "score": 60
+      },
+      {
+        "code": "D10",
+        "name": "成長動能面",
+        "score": 81.6
+      },
+      {
+        "code": "D11",
+        "name": "總體經濟與政策面",
+        "score": 47.9
+      },
+      {
+        "code": "D12",
+        "name": "交易策略與投資適配面",
+        "score": 73.5
+      }
+    ],
+    "sections": [
+      {
+        "title": "基本面",
+        "score": 82.1,
+        "points": [
+          "11月營收 180.31 億元，年增 47.01%、月增 2.46%",
+          "單季 EPS 5.83 元（去年同季 3.1 元）、累計 14.32 元",
+          "單季毛利率 41.0%（上季 38.5%、去年同季 36.19%）"
+        ]
+      },
+      {
+        "title": "籌碼面",
+        "score": 58.5,
+        "points": [
+          "近 5 日外資 +9,399 張、投信 -5,406 張、自營商 +863 張",
+          "千張大戶 58.33% → 58%；融資 34,691 → 32,617 張（20 日 -6.0%）"
+        ]
+      },
+      {
+        "title": "技術面",
+        "score": 55.8,
+        "points": [
+          "月線 351.1、季線 455.59；空頭排列；RSI 43.93",
+          "個股 +17.1%／大盤 +6.7%"
+        ]
+      },
+      {
+        "title": "估值面",
+        "score": 75.2,
+        "points": [
+          "本益比 19.73 倍、淨值比 3.76 倍、殖利率 1.73%",
+          "合理價 474.5＝本益比法 509.5（近四季 EPS 17.61 × 一年本益比中位數 28.9）×70% ＋ 淨值比法 392.6（每股淨值 × 一年淨值比中位數 4.26）×30%"
+        ]
+      },
+      {
+        "title": "市場與風險",
+        "score": null,
+        "points": [
+          "資金與市場面 61.8 分：加權指數 38,437；MA20 38,970、MA60 43,282；20 日 +6.7%",
+          "風險面 46.5 分（越高越安全）：近一年最大回撤 -74.04%"
+        ]
+      }
+    ],
+    "levels": {
+      "fair": 474,
+      "entryLow": 308.5,
+      "entryHigh": 346.5,
+      "stop": 286,
+      "tp1": 468,
+      "target": 533
+    },
+    "indicators": "共 113 項指標：官方資料重算 65 項、AI 依公開資訊評估 38 項（圖卡標 ◇）、資料未取得 10 項（不當 0 分）。資料完整度 95%。",
+    "cards": [
+      {
+        "kind": "fb",
+        "label": "總覽（FB 版）",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261219/_publish/2327_FB_1200x630_20261219.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "總覽",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261219/_publish/2327_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261219.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D01～D04 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261219/_publish/2327_IG_2_D01-D04_1080x1350_20261219.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D05～D08 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261219/_publish/2327_IG_3_D05-D08_1080x1350_20261219.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D09～D12 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261219/_publish/2327_IG_4_D09-D12_1080x1350_20261219.jpg"
+      }
+    ],
+    "summary": "國巨*（2327）12 面向健檢：綜合 68.1 分、黃燈・中性，模型判讀「觀察」；品質 80.3／時機 63.2／安全 49.6；最強 產業面 84.2 分、最弱 風險面 46.5 分；資料基準 12/19（週六）收盤，非投資建議。",
     "hashtags": "#國巨* #2327 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
   },
   "history": [
@@ -51,7 +193,7 @@
       "action": "觀察",
       "id": "20261219-2327",
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261219-2327",
-      "cover": ""
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261219/_publish/2327_FB_1200x630_20261219.jpg"
     },
     {
       "date": "2026-12-18",
@@ -539,5 +681,5 @@
   ],
   "count": 24,
   "page": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html",
-  "updatedAt": "2026-12-19T09:54:51.884Z"
+  "updatedAt": "2026-12-19T10:55:07.953Z"
 }
