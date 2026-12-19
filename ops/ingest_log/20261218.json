@@ -184,20 +184,20 @@
     {
       "id": "cs_fin-ebook-wave2_20261218",
       "topic": "fin-ebook-wave2",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "scheduled",
+        "state": "failed",
         "url": "https://www.facebook.com/122116635303524851",
-        "error": null
+        "error": "(#100) Tried accessing nonexisting field (is_published)"
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhG_w1jDWE3/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhG_x4QI3UQ",
         "error": null
       }
     },
@@ -548,5 +548,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-18T16:45:30.616Z"
+  "generatedAt": "2026-12-19T00:18:03.988Z"
 }
