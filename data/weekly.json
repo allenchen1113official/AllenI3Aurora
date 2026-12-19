@@ -1,91 +1,173 @@
 {
-  "updatedAt": "2026-12-12T23:55:56.576Z",
-  "count": 3,
+  "updatedAt": "2026-12-19T23:58:07.015Z",
+  "count": 4,
   "latest": {
-    "no": 3,
-    "runDate": "20261213",
-    "date": "2026.12.13",
-    "dateLabel": "2026/12/13（日）",
-    "theme": "UAV",
-    "headline": "BVLOS 規則卡 150 天、電池新規 1/7 上路：無人機的 3 堂課",
-    "range": "12/6（日）–12/11（五）",
-    "rangeShort": "12/6–12/11",
+    "no": 4,
+    "runDate": "20261220",
+    "date": "2026.12.20",
+    "dateLabel": "2026/12/20（日）",
+    "theme": "智慧水務",
+    "headline": "漏水率降到 11.99%：水務導入 AI 的 3 個務實做法",
+    "range": "12/13（日）–12/18（五）",
+    "rangeShort": "12/13–12/18",
     "news": [
       {
-        "title": "FAA 錯過 12/7 法定期限，BVLOS 規則卡在白宮審查 150 天",
-        "why": "國會要求的超視距最終規則仍未公布，累積約 3,100 則意見；逾期沒有罰則，業者只能繼續靠豁免與個案核准飛超視距，商業化時程難以排定。",
-        "cause": "報導引述交通部官員說法：延後是刻意的，避免把現在的技術鎖進一套要用幾十年的規則。",
-        "date": "2026-12-09",
-        "sourceName": "DroneXL",
-        "source": "https://dronexl.co/2026/12/07/faa-misses-part-108-deadline-white-house-review-150-days/"
+        "title": "台水用 AI 聲紋找漏水，漏水率從 19.55% 降到 11.99%",
+        "why": "台水與工研院把老師傅「聽漏」的經驗做成聲紋資料庫與 AI 模型，目標 2031 年前漏水率低於 10%；而且刻意不讓 AI 直連供水控制系統，只在內網或單機運作。",
+        "cause": "報導指出，關鍵基礎設施導入 AI 要先顧安全，經驗也需要轉成可傳承的資料。",
+        "date": "2026-12-13",
+        "sourceName": "iThome",
+        "source": "https://www.ithome.com.tw/news/178714"
       },
       {
-        "title": "美國聯邦新規：無人機電池、馬達等 10 類零組件納入來源限制",
-        "why": "聯邦採購安全委員會暫行規則 2027/1/7 生效，連沒有韌體的電池也納管；聯邦機關與用聯邦經費的警消單位，採購前都得先查零組件來源。",
-        "cause": "官方指出國內電池與馬達產能有限、過度依賴外國供應商，屬經濟與供應鏈安全風險。",
-        "date": "2026-12-10",
-        "sourceName": "DRONELIFE",
-        "source": "https://dronelife.com/2026/12/08/federal-drone-battery-restrictions/"
+        "title": "台水曾文淨水場導入 AI 加藥與抽水排程，2027 年 1 月全面自動控制",
+        "why": "日出水量 13 萬噸的淨水場用 AI 精準加藥、智慧排程抽水與管理能源，預估省電約 15%、加藥量約 15%，之後將推廣到寶山、鯉魚潭、湖山淨水場。",
+        "cause": "報導指出，目的是降低電費、碳排與藥劑用量，讓淨水操作更精準。",
+        "date": "2026-12-16",
+        "sourceName": "iThome",
+        "source": "https://www.ithome.com.tw/news/176908"
       },
       {
-        "title": "Wing × DoorDash 宣布 2027 年無人機外送擴展到 7 個美國城市",
-        "why": "新增休士頓、底特律、費城、鳳凰城等 7 城；超視距新法還沒定案，業者已把無人機外送從試點推向多城營運，送小物件最快以分鐘計。",
-        "cause": "兩家公司表示，每週無人機配送量在短短幾個月內成長超過一倍。",
-        "date": "2026-12-09",
-        "sourceName": "DroneXL",
-        "source": "https://dronexl.co/2026/12/07/wing-doordash-drone-delivery-seven-cities-detroit-kansas-city-2027/"
+        "title": "Xylem 推出水務 AI 治理層 Vue Harness，重大操作須人工核准",
+        "why": "新平台記錄對話與稽核軌跡，重大操作前必須由人批准，讓水公司保有資料與決策控制權；水務 AI 從「能不能用」走向「管不管得住」。",
+        "cause": "報導指出，要把員工累積數十年的操作經驗留下來，同時防範各自亂用的「影子 AI」風險。",
+        "date": "2026-12-14",
+        "sourceName": "Water Online",
+        "source": "https://www.wateronline.com/doc/xylem-vue-is-developing-ai-agents-to-improve-decision-making-and-data-governance-for-water-operators-0001"
       }
     ],
     "insights": [
       {
-        "title": "規則還沒來，計畫不能停",
-        "think": "BVLOS 規則逾期沒罰則，官方說是刻意放慢；Wing 照樣擴到 7 城。如果是我做決策，不會把專案時程綁在法規公布日，而是先用現有核准跑出營運數據。",
-        "opportunity": "我在交通專案看過太多「等法規」等到預算過期。風險是規則一出就得大改；機會是現在累積的飛行與安全紀錄，正是將來申請與說服主管機關的籌碼。",
-        "advice": "我建議把專案拆成「現行規定能做的」和「等新法才能做的」兩條線。這樣進度不被卡住，規則公布時手上已有實績，可以直接銜接。"
+        "title": "AI 出主意，按鈕留給人",
+        "think": "台水不讓 AI 直連控制系統，Xylem 也要求重大操作先經人核准。關鍵設施出錯的代價太高。如果是我做決策，會先讓 AI 當顧問，跑出幾個月紀錄、證明可靠，再談放手。",
+        "opportunity": "很多單位一聽到 AI 就想一步到位全自動，結果卡在資安和責任歸屬。風險是出事時說不清誰按的鍵；機會是先從「AI 建議、人確認」做起，阻力小、也容易累積信任。",
+        "advice": "我建議導入 AI 時，先把流程切成「AI 建議」和「人決定」兩段，並留下紀錄。因為責任清楚、出錯可追，預期導入阻力會更小，也更容易擴大使用。"
       },
       {
-        "title": "一顆電池，也是供應鏈風險",
-        "think": "連沒有韌體的電池都納管，理由不是資安，而是供應太集中。換我決策，會先問自己：如果某個零件明天買不到，這套系統還能撐多久？",
-        "opportunity": "很多團隊只盤點軟體與主機，電池、馬達這類耗材常被當小事。風險是新規生效後採購或維修卡關；機會是及早備好替代來源的團隊，投標時更有競爭力。",
-        "advice": "我建議手上有無人機或 IoT 設備的人，先做一張零組件來源清單。因為規則生效前調整最便宜，預期能避免標案或維修時突然斷料。"
+        "title": "把老師傅的耳朵存下來",
+        "think": "台水把老師傅聽漏水的經驗做成聲紋資料庫，Xylem 也說要留住員工幾十年的操作經驗。換我決策，會把「誰退休就帶走什麼」當成風險清單上的第一項。",
+        "opportunity": "我常覺得最大的問題，是關鍵判斷只存在少數人腦袋裡。風險是人一走，經驗跟著消失；機會是現在就把經驗寫下來，將來不論交接或導入 AI，都有現成資料可用。",
+        "advice": "我建議每個團隊挑一件「只有某人會」的判斷，寫成一頁檢查表。因為經驗不記錄就無法傳承，預期能縮短新人上手時間，也為之後導入 AI 打好資料底子。"
       }
     ],
     "action": {
-      "title": "花 30 分鐘，盤點 1 套設備的 5 個關鍵零件",
-      "goal": "清楚知道一套常用設備的關鍵零件從哪來、斷料時有沒有替代品。",
+      "title": "花 30 分鐘，把 1 個只有你會的判斷寫成檢查表",
+      "goal": "把一項靠經驗的判斷寫成別人照著看就能做的一頁檢查表。",
       "steps": [
-        "挑 1 套最常用的設備，無人機、路由器或智慧家電都可以",
-        "列出 5 個關鍵零件或耗材，寫下品牌與產地",
-        "逐項標註有沒有替代品，沒有的就圈起來"
+        "選出工作或家裡 1 件「只有你會判斷」的事",
+        "寫下你判斷時會看的 3～5 個訊號與門檻",
+        "請 1 位同事或家人照著讀一遍，圈出看不懂的地方"
       ],
-      "owner": "你自己（找 1 位同事一起看）",
-      "when": "12/14（一）晚上前",
-      "metric": "完成 1 張 5 列清單，至少標出 1 個沒有替代品的零件",
-      "review": "12/20（日）回頭看：清單完成了嗎？圈起來的零件找到替代了嗎？能不能套用到第二套設備？"
+      "owner": "你自己＋1 位試讀夥伴",
+      "when": "12/21（一）晚上前",
+      "metric": "完成 1 頁檢查表，含 3 個以上訊號，且有 1 人試讀過",
+      "review": "12/27（日）回頭看：檢查表寫完了嗎？試讀的人卡在哪？下一件要寫的經驗是什麼？"
     },
     "hashtags": [
       "#艾倫極光週報",
-      "#UAV",
-      "#無人機",
-      "#BVLOS",
-      "#FAA",
-      "#供應鏈",
-      "#無人機外送",
-      "#智慧交通",
+      "#智慧水務",
+      "#台水",
+      "#漏水",
+      "#AI治理",
+      "#知識傳承",
+      "#公用事業",
       "#艾倫報報",
       "#AllenI3Aurora"
     ],
     "cards": [
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_Cover_2026-12-13.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_News_2026-12-13.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_Insight1_2026-12-13.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_Insight2_2026-12-13.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_Action_2026-12-13.jpg"
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_Cover_2026-12-20.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_News_2026-12-20.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_Insight1_2026-12-20.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_Insight2_2026-12-20.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_Action_2026-12-20.jpg"
     ],
-    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261213/_publish/AuroraWeekly_FB_2026-12-13.jpg",
-    "folder": "20261213"
+    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_FB_2026-12-20.jpg",
+    "folder": "20261220"
   },
   "history": [
+    {
+      "no": 4,
+      "runDate": "20261220",
+      "date": "2026.12.20",
+      "dateLabel": "2026/12/20（日）",
+      "theme": "智慧水務",
+      "headline": "漏水率降到 11.99%：水務導入 AI 的 3 個務實做法",
+      "range": "12/13（日）–12/18（五）",
+      "rangeShort": "12/13–12/18",
+      "news": [
+        {
+          "title": "台水用 AI 聲紋找漏水，漏水率從 19.55% 降到 11.99%",
+          "why": "台水與工研院把老師傅「聽漏」的經驗做成聲紋資料庫與 AI 模型，目標 2031 年前漏水率低於 10%；而且刻意不讓 AI 直連供水控制系統，只在內網或單機運作。",
+          "cause": "報導指出，關鍵基礎設施導入 AI 要先顧安全，經驗也需要轉成可傳承的資料。",
+          "date": "2026-12-13",
+          "sourceName": "iThome",
+          "source": "https://www.ithome.com.tw/news/178714"
+        },
+        {
+          "title": "台水曾文淨水場導入 AI 加藥與抽水排程，2027 年 1 月全面自動控制",
+          "why": "日出水量 13 萬噸的淨水場用 AI 精準加藥、智慧排程抽水與管理能源，預估省電約 15%、加藥量約 15%，之後將推廣到寶山、鯉魚潭、湖山淨水場。",
+          "cause": "報導指出，目的是降低電費、碳排與藥劑用量，讓淨水操作更精準。",
+          "date": "2026-12-16",
+          "sourceName": "iThome",
+          "source": "https://www.ithome.com.tw/news/176908"
+        },
+        {
+          "title": "Xylem 推出水務 AI 治理層 Vue Harness，重大操作須人工核准",
+          "why": "新平台記錄對話與稽核軌跡，重大操作前必須由人批准，讓水公司保有資料與決策控制權；水務 AI 從「能不能用」走向「管不管得住」。",
+          "cause": "報導指出，要把員工累積數十年的操作經驗留下來，同時防範各自亂用的「影子 AI」風險。",
+          "date": "2026-12-14",
+          "sourceName": "Water Online",
+          "source": "https://www.wateronline.com/doc/xylem-vue-is-developing-ai-agents-to-improve-decision-making-and-data-governance-for-water-operators-0001"
+        }
+      ],
+      "insights": [
+        {
+          "title": "AI 出主意，按鈕留給人",
+          "think": "台水不讓 AI 直連控制系統，Xylem 也要求重大操作先經人核准。關鍵設施出錯的代價太高。如果是我做決策，會先讓 AI 當顧問，跑出幾個月紀錄、證明可靠，再談放手。",
+          "opportunity": "很多單位一聽到 AI 就想一步到位全自動，結果卡在資安和責任歸屬。風險是出事時說不清誰按的鍵；機會是先從「AI 建議、人確認」做起，阻力小、也容易累積信任。",
+          "advice": "我建議導入 AI 時，先把流程切成「AI 建議」和「人決定」兩段，並留下紀錄。因為責任清楚、出錯可追，預期導入阻力會更小，也更容易擴大使用。"
+        },
+        {
+          "title": "把老師傅的耳朵存下來",
+          "think": "台水把老師傅聽漏水的經驗做成聲紋資料庫，Xylem 也說要留住員工幾十年的操作經驗。換我決策，會把「誰退休就帶走什麼」當成風險清單上的第一項。",
+          "opportunity": "我常覺得最大的問題，是關鍵判斷只存在少數人腦袋裡。風險是人一走，經驗跟著消失；機會是現在就把經驗寫下來，將來不論交接或導入 AI，都有現成資料可用。",
+          "advice": "我建議每個團隊挑一件「只有某人會」的判斷，寫成一頁檢查表。因為經驗不記錄就無法傳承，預期能縮短新人上手時間，也為之後導入 AI 打好資料底子。"
+        }
+      ],
+      "action": {
+        "title": "花 30 分鐘，把 1 個只有你會的判斷寫成檢查表",
+        "goal": "把一項靠經驗的判斷寫成別人照著看就能做的一頁檢查表。",
+        "steps": [
+          "選出工作或家裡 1 件「只有你會判斷」的事",
+          "寫下你判斷時會看的 3～5 個訊號與門檻",
+          "請 1 位同事或家人照著讀一遍，圈出看不懂的地方"
+        ],
+        "owner": "你自己＋1 位試讀夥伴",
+        "when": "12/21（一）晚上前",
+        "metric": "完成 1 頁檢查表，含 3 個以上訊號，且有 1 人試讀過",
+        "review": "12/27（日）回頭看：檢查表寫完了嗎？試讀的人卡在哪？下一件要寫的經驗是什麼？"
+      },
+      "hashtags": [
+        "#艾倫極光週報",
+        "#智慧水務",
+        "#台水",
+        "#漏水",
+        "#AI治理",
+        "#知識傳承",
+        "#公用事業",
+        "#艾倫報報",
+        "#AllenI3Aurora"
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_Cover_2026-12-20.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_News_2026-12-20.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_Insight1_2026-12-20.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_Insight2_2026-12-20.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_Action_2026-12-20.jpg"
+      ],
+      "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_FB_2026-12-20.jpg",
+      "folder": "20261220"
+    },
     {
       "no": 3,
       "runDate": "20261213",
@@ -339,6 +421,20 @@
     }
   ],
   "archive": [
+    {
+      "no": "weekly-20261220",
+      "kind": "週報",
+      "date": "2026.12.20",
+      "tone": "insight",
+      "title": "艾倫極光週報 第 4 週｜漏水率降到 11.99%：水務導入 AI 的 3 個務實做法",
+      "subtitle": "本週主題：智慧水務・12/13–12/18 日報精選",
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_FB_2026-12-20.jpg",
+      "author": "Allen Chen 主編",
+      "readMinutes": 4,
+      "items": 3,
+      "summary": "看新聞 → 想問題 → 找機會 → 提建言 → 做行動：台水用 AI 聲紋找漏水，漏水率從 19.55% 降到 11.99%；台水曾文淨水場導入 AI 加藥與抽水排程，2027 年 1 月全面自動控制；Xylem 推出水務 AI 治理層 Vue Harness，重大操作須人工核准。行動方案：花 30 分鐘，把 1 個只有你會的判斷寫成檢查表",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/weekly.html?wk=20261220"
+    },
     {
       "no": "weekly-20261213",
       "kind": "週報",
