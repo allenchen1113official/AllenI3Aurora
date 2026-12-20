@@ -7,11 +7,14 @@
    輸出 data/weekly-focus.json：
      items[]   最新 3 則（兩系列合併、依日期新到舊），欄位同 data/focus.json 的 items
      archive[] 第 4 則起的歷期（最多 20 則）：{ date, tag, title, link }，首頁以「歷期彙整」可展開清單呈現
+     whales[]  台股大戶籌碼週報最新幾期（新到舊，最多 WHALE_KEEP 期）：{ folder, title, headline, desc, summary, meta, image }，
+               供電子報「週報 · 台股大戶籌碼週報」寄信（scripts/mail/series.mjs）
    ===================================================================== */
 export const WHALE_ROOT = "content/tw-whale-weekly";
 export const SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
 export const SHOW = 3;
 export const ARCHIVE_MAX = 20;
+export const WHALE_KEEP = 6;
 const WD = "日一二三四五六";
 const str = (v, max = 400) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, max);
 const isHttp = (u) => /^https?:\/\//i.test(String(u || ""));
@@ -67,9 +70,14 @@ export function whaleItem({ folder, manifest, fb, tree, repo, ref = "content" })
 
 /* weekly＝data/weekly.json（可為 null）；whales＝[{ folder, manifest, fb }]；回傳 null 表示沒有任何來源 */
 export function buildWeeklyFocus({ weekly, whales, tree, repo }) {
-  const all = [];
+  const all = [], whaleList = [];
   for (const w of arr(weekly && weekly.history)) { const it = weeklyItem(w); if (it) all.push(it); }
-  for (const x of arr(whales)) { const it = whaleItem({ ...x, tree, repo }); if (it) all.push(it); }
+  for (const x of arr(whales)) {
+    const it = whaleItem({ ...x, tree, repo });
+    if (!it) continue;
+    all.push(it);
+    whaleList.push({ folder: it.date, title: it.title, headline: str(x.manifest.title, 120), desc: it.desc, summary: it.summary, meta: it.meta, image: it.link });
+  }
   if (!all.length) return null;
   all.sort((a, b) => b.date.localeCompare(a.date) || a.tag.localeCompare(b.tag));
   const strip = ({ date, ...rest }) => rest;
@@ -78,5 +86,6 @@ export function buildWeeklyFocus({ weekly, whales, tree, repo }) {
     items: all.slice(0, SHOW).map(strip),
     archive: all.slice(SHOW, SHOW + ARCHIVE_MAX).map((x) => ({ date: dot(x.date), tag: x.tag, title: x.title, link: x.link })),
     total: all.length,
+    whales: whaleList.sort((a, b) => b.folder.localeCompare(a.folder)).slice(0, WHALE_KEEP),
   };
 }

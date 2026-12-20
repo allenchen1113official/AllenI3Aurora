@@ -66,11 +66,39 @@
     if (on.length === API.DAILY_TOPICS.length) return "全部主題";
     return on.map(function (t) { return t.label; }).join("、");
   };
-  API.cadenceLabel = function (c, daily) {
+  /* 週報／月報也可逐項選擇（2026-12-20；key 與 scripts/mail/template.mjs、admin.jsx、firestore.rules 一致）。
+     舊訂閱沒有 weekly／monthly 欄位 → 全收。 */
+  API.WEEKLY_TOPICS = [
+    { k: "aurora", label: "艾倫極光週報", desc: "一週日報的精選：3 則重點新聞、艾倫啟發與一個行動方案。" },
+    { k: "whale", label: "台股大戶籌碼週報", desc: "集保 400 張以上大戶持股比率週變化，一週加碼最多的個股。每週六。" },
+  ];
+  API.MONTHLY_TOPICS = [
+    { k: "aurora", label: "艾倫極光月報", desc: "成長回顧與下月計畫，附年輪新刻度。每月 1 號。" },
+    { k: "rev3", label: "極光月報・營收三升選股", desc: "月營收三升 × 三率三升 × 均線多頭的選股名單。每月 20 日。" },
+  ];
+  function normalizeBy(defs) {
+    return function (d) {
+      var out = {}, legacy = !d || typeof d !== "object";
+      defs.forEach(function (t) { out[t.k] = legacy ? true : !!d[t.k]; });
+      return out;
+    };
+  }
+  function anyBy(defs, norm) {
+    return function (d) { var n = norm(d); return defs.some(function (t) { return n[t.k]; }); };
+  }
+  API.normalizeWeekly = normalizeBy(API.WEEKLY_TOPICS);
+  API.normalizeMonthly = normalizeBy(API.MONTHLY_TOPICS);
+  API.anyWeekly = anyBy(API.WEEKLY_TOPICS, API.normalizeWeekly);
+  API.anyMonthly = anyBy(API.MONTHLY_TOPICS, API.normalizeMonthly);
+  function partLabel(defs, n) {
+    var on = defs.filter(function (t) { return n[t.k]; });
+    return on.length === defs.length ? "" : "（" + on.map(function (t) { return t.label; }).join("、") + "）";
+  }
+  API.cadenceLabel = function (c, daily, weekly, monthly) {
     var n = API.normalizeCadence(c), out = [];
     if (n.day) out.push("日報（" + API.dailyLabel(daily) + "）");
-    if (n.week) out.push("週報");
-    if (n.month) out.push("月報");
+    if (n.week) out.push("週報" + partLabel(API.WEEKLY_TOPICS, API.normalizeWeekly(weekly)));
+    if (n.month) out.push("月報" + partLabel(API.MONTHLY_TOPICS, API.normalizeMonthly(monthly)));
     return out.length ? out.join(" · ") : "（未選擇）";
   };
   API.newToken = function () {
@@ -111,27 +139,30 @@
     if (!cadence.day && !cadence.week && !cadence.month) throw new Error("CADENCE_EMPTY");
     var daily = API.normalizeDaily(opts.daily);
     if (cadence.day && !API.anyDaily(daily)) throw new Error("DAILY_EMPTY");
+    var weekly = API.normalizeWeekly(opts.weekly), monthly = API.normalizeMonthly(opts.monthly);
+    if (cadence.week && !API.anyWeekly(weekly)) throw new Error("WEEKLY_EMPTY");
+    if (cadence.month && !API.anyMonthly(monthly)) throw new Error("MONTHLY_EMPTY");
     // 同 Email 防呆（本機）：這台裝置訂閱過同一個 Email 就不再建立第二筆。
     // 只查自己的 token 那一筆；別台裝置的重複由寄信 worker 併入原本那一筆（前台不能查名單）。
     var prev = null;
     try { prev = await API.get(API.savedToken()); } catch { prev = null; }
     if (prev && prev.email === email && prev.status === "confirmed") {
-      return { token: prev.token, email: email, cadence: API.normalizeCadence(prev.cadence), daily: API.normalizeDaily(prev.daily), existing: "confirmed" };
+      return { token: prev.token, email: email, cadence: API.normalizeCadence(prev.cadence), daily: API.normalizeDaily(prev.daily), weekly: API.normalizeWeekly(prev.weekly), monthly: API.normalizeMonthly(prev.monthly), existing: "confirmed" };
     }
     if (prev && prev.email === email && prev.status === "pending") {
       // 還沒點確認信：更新成這次勾選的內容並重新排入確認信（worker 有 10 分鐘冷卻，不會連發）
-      await docRef(prev.token).update({ cadence: cadence, daily: daily, mailState: "need_confirm", updatedAt: nowIso() });
-      return { token: prev.token, email: email, cadence: cadence, daily: daily, existing: "pending" };
+      await docRef(prev.token).update({ cadence: cadence, daily: daily, weekly: weekly, monthly: monthly, mailState: "need_confirm", updatedAt: nowIso() });
+      return { token: prev.token, email: email, cadence: cadence, daily: daily, weekly: weekly, monthly: monthly, existing: "pending" };
     }
     var token = API.newToken();
     var ts = nowIso();
     await docRef(token).set({
       email: email, status: "pending", cadence: cadence, mailState: "need_confirm",
-      daily: daily, consent: true, source: String(opts.source || "web").slice(0, 40), locale: "zh-Hant",
+      daily: daily, weekly: weekly, monthly: monthly, consent: true, source: String(opts.source || "web").slice(0, 40), locale: "zh-Hant",
       createdAt: ts, updatedAt: ts,
     });
     API.rememberToken(token);
-    return { token: token, email: email, cadence: cadence, daily: daily };
+    return { token: token, email: email, cadence: cadence, daily: daily, weekly: weekly, monthly: monthly };
   };
 
   API.get = async function (token) {
@@ -155,15 +186,19 @@
     return await API.get(token);
   };
 
-  /** 調整節奏與日報主題；全關等同退訂。日報主題全關＝不收日報。 */
-  API.updateCadence = async function (token, cadence, daily) {
+  /** 調整節奏與日報／週報／月報主題；全關等同退訂。某節奏的主題全關＝不收該節奏。 */
+  API.updateCadence = async function (token, cadence, daily, weekly, monthly) {
     var cur = await API.get(token);
     if (!cur) throw new Error("NOT_FOUND");
     var n = API.normalizeCadence(cadence);
     var d = API.normalizeDaily(daily || cur.daily);
+    var w = API.normalizeWeekly(weekly || cur.weekly);
+    var m = API.normalizeMonthly(monthly || cur.monthly);
     if (n.day && !API.anyDaily(d)) n.day = false;
+    if (n.week && !API.anyWeekly(w)) n.week = false;
+    if (n.month && !API.anyMonthly(m)) n.month = false;
     if (!n.day && !n.week && !n.month) return await API.unsubscribe(token);
-    await docRef(token).update({ cadence: n, daily: d, updatedAt: nowIso() });
+    await docRef(token).update({ cadence: n, daily: d, weekly: w, monthly: m, updatedAt: nowIso() });
     return await API.get(token);
   };
 

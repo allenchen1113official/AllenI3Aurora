@@ -10,8 +10,8 @@ rules_version = '2';
 // 若要更換管理者 email，改下方 OWNER_EMAIL。
 // 未列出的其他 collection 一律拒絕（預設安全）。
 // ---------------------------------------------------------------------
-// 規則版次：r26
-// 最後更新：2026-12-20 17:17（台北，commit 時間）· r26 新增 aurora_social_meta/reels_settings（PilotOne 中控台「Reels」分頁的自動產生開關：管理者可寫，欄位 enabled 布林＋updatedAt／updatedBy）
+// 規則版次：r27
+// 最後更新：2026-12-21 01:32（台北，commit 時間）· r27 aurora_subscribers 新增 weekly（aurora 艾倫極光週報／whale 台股大戶籌碼週報）與 monthly（aurora 艾倫極光月報／rev3 極光月報・營收三升選股）主題欄位，create 與自助 update 都驗形狀
 // 版次規則：每次修改本檔，「規則版次」+1 並更新「最後更新」（部署 workflow 會檢查）。
 //   註：首行 rules_version = '2' 是 Firestore 規則「語法版本」，只接受 '1' 或 '2'，
 //       不可拿來遞增，改成 '3' 會導致整份規則部署失敗。
@@ -137,7 +137,8 @@ service cloud.firestore {
     function subFields() {
       return ['email', 'status', 'cadence', 'mailState', 'source', 'locale', 'consent',
               'createdAt', 'updatedAt', 'confirmedAt', 'unsubscribedAt',
-              'confirmSentAt', 'welcomeSentAt', 'lastError', 'retries', 'note', 'daily'];
+              'confirmSentAt', 'welcomeSentAt', 'lastError', 'retries', 'note', 'daily',
+              'weekly', 'monthly'];
     }
     function validEmail(e) {
       return e is string && e.size() > 3 && e.size() <= 254 && e == e.lower()
@@ -153,6 +154,15 @@ service cloud.firestore {
         && m.get('prebrief', false) is bool && m.get('heatmap', false) is bool && m.get('radar', false) is bool
         && m.get('aurora', false) is bool && m.get('pick', false) is bool;
     }
+    // 週報／月報主題（2026-12-20，讀者自選）；舊文件沒有此欄位＝全收。
+    function weeklyShape(m) {
+      return m is map && m.keys().hasOnly(['aurora', 'whale'])
+        && m.get('aurora', false) is bool && m.get('whale', false) is bool;
+    }
+    function monthlyShape(m) {
+      return m is map && m.keys().hasOnly(['aurora', 'rev3'])
+        && m.get('aurora', false) is bool && m.get('rev3', false) is bool;
+    }
     function cadenceAnyOn(c) {
       return c.get('day', false) == true || c.get('week', false) == true || c.get('month', false) == true;
     }
@@ -166,6 +176,7 @@ service cloud.firestore {
         && d.consent == true
         && cadenceShape(d.cadence) && cadenceAnyOn(d.cadence)
         && dailyShape(d.get('daily', {}))
+        && weeklyShape(d.get('weekly', {})) && monthlyShape(d.get('monthly', {}))
         && d.get('source', '') is string && d.get('source', '').size() <= 40
         && d.createdAt is string && d.createdAt.size() <= 40;
     }
@@ -183,7 +194,8 @@ service cloud.firestore {
         // 允許維持原值，否則寄送失敗（mailState = failed）者會連退訂都做不到
         && (d.mailState == p.mailState || d.mailState in ['need_confirm', 'need_welcome', 'idle'])
         && cadenceShape(d.cadence)
-        && dailyShape(d.get('daily', {}));
+        && dailyShape(d.get('daily', {}))
+        && weeklyShape(d.get('weekly', {})) && monthlyShape(d.get('monthly', {}));
     }
     match /aurora_subscribers/{token} {
       allow get:    if true;

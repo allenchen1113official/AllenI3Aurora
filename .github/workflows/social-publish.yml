@@ -21,6 +21,8 @@ name: 社群自動發文（Facebook／Instagram／Threads／YouTube／Podcast）
 #   - 每 2 分鐘檢查一次「週報 · 艾倫極光週報」自動寄送（scripts/mail/weekly-auto.mjs，2026-12-02）：最新一期出刊 3 天內、
 #     PilotOne 那筆週報貼文已發布才寄給訂週報的讀者，每期一次。Repo Variable WEEKLY_AUTO=off 可停用。
 #     月報 · 艾倫極光月報比照辦理（scripts/mail/monthly-auto.mjs，2026-12-04）：出刊 7 天內、PilotOne 已發布才寄，MONTHLY_AUTO=off 可停用。
+#     週報 · 台股大戶籌碼週報（3 天內）與月報 · 極光月報・營收三升選股（7 天內）比照辦理（scripts/mail/series-auto.mjs，2026-12-20），
+#     只寄給有勾該項的讀者；WHALE_AUTO=off／REV3_AUTO=off 可個別停用。
 #   - 每 15 分鐘以 workflow_dispatch 喚醒排程監控代理（schedule-monitor.yml，2026-12-15）：其 */5 cron 實測一天只觸發
 #     約 2 次（12/14 18:12 後 14 小時未跑），補跑／自動重試／告警全部失靈；dispatch 不受排程節流。MONITOR_KICK=off 可停用。
 #   - 跑滿約 5.5 小時後以 workflow_dispatch 自我接力（GITHUB_TOKEN 觸發 workflow_dispatch 是 GitHub 允許的例外），
@@ -149,6 +151,8 @@ jobs:
           MONITOR_KICK: ${{ vars.MONITOR_KICK }}
           WEEKLY_AUTO: ${{ vars.WEEKLY_AUTO }}
           MONTHLY_AUTO: ${{ vars.MONTHLY_AUTO }}
+          WHALE_AUTO: ${{ vars.WHALE_AUTO }}
+          REV3_AUTO: ${{ vars.REV3_AUTO }}
           PILOTONE_NOTIFY_EMAIL: ${{ secrets.PILOTONE_NOTIFY_EMAIL }}
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
@@ -273,6 +277,8 @@ jobs:
             node scripts/mail/weekly-auto.mjs || echo "::warning::艾倫極光週報自動寄送失敗（$(tpe)），下一輪再試"
             # 月報 · 艾倫極光月報比照辦理（2026-12-04）：最新一期出刊 7 天內、PilotOne 已發布才寄，每期一次。
             node scripts/mail/monthly-auto.mjs || echo "::warning::艾倫極光月報自動寄送失敗（$(tpe)），下一輪再試"
+            # 週報 · 台股大戶籌碼週報、月報 · 極光月報・營收三升選股（2026-12-20）：PilotOne 已發布才寄給勾選該項的讀者。
+            node scripts/mail/series-auto.mjs || echo "::warning::大戶籌碼週報／營收三升選股自動寄送失敗（$(tpe)），下一輪再試"
           }
 
           # 艾倫極光日報上網站：GitHub cron 延後 6～15 小時，改由這裡補位。台北 07:10 起，
