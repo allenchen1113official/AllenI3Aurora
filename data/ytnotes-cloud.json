@@ -1,6 +1,56 @@
 {
- "updatedAt": "2026-12-19T23:49:20+00:00",
+ "updatedAt": "2026-12-20T23:57:20+00:00",
  "items": [
+  {
+   "id": "Ghu6Od2nCuA",
+   "title": "Anthropic、Claude、Claude Code、AI 代理與程式設計的未來｜Lex Fridman Podcast #507",
+   "author": "Lex Fridman",
+   "channelUrl": "https://www.youtube.com/channel/UCSHZKyawb77ixDdsGog4iWA",
+   "url": "https://www.youtube.com/watch?v=Ghu6Od2nCuA",
+   "date": "2026-12-20",
+   "duration": "2 小時 33 分",
+   "category": "AI 應用",
+   "headline": "Claude Code 作者揭露 5 個 AI 寫程式的新現實：工程師還剩什麼價值？",
+   "thumbnail": "https://i.ytimg.com/vi/Ghu6Od2nCuA/hqdefault.jpg",
+   "summary": [
+    "Claude Code 團隊的程式碼已由 Claude 全數撰寫，Boris 自己約從 2025 年底起不再開 IDE。",
+    "工程師的時間從打字寫碼，轉向和人協作、做判斷，以及管理一群自主運作的代理。",
+    "多代理系統主要的收益是更快、能用更多 token 與獨立的 context window，並非單純堆數量就更聰明。",
+    "Bitter Lesson 在團隊內反覆應驗：模型變強後，系統提示、計畫模式等外掛的鷹架就被刪掉。",
+    "最強的工程師是有深厚底層專業、又擁抱 AI 工作方式、懂得問對問題的人。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "程式碼誰來寫",
+      "note": "Claude Code 的程式碼已全由 Claude 撰寫，Boris 數月不再讀碼，由審查、安全等系統把關。"
+     },
+     {
+      "cue": "抽象層級上移",
+      "note": "從機器碼、高階語言到代理，prompt 比程式短 5～10 倍，程式設計師一直都在自動化與抽象化。"
+     },
+     {
+      "cue": "工程師的一天",
+      "note": "約一半時間與 Claude 互動、一半與人協作；工作重心移到判斷、設計與回應主動求助的代理。"
+     },
+     {
+      "cue": "多代理拓樸",
+      "note": "收益多半來自更多 token、獨立 context window 與平行加速；問題夠大才值得多代理。"
+     },
+     {
+      "cue": "Bitter Lesson",
+      "note": "通用模型會吞掉外圍鷹架，系統提示與計畫模式逐步被刪，甚至 Claude Code 也可能被取消。"
+     }
+    ],
+    "summary": "AI 已接手寫碼，工程師的價值轉向提問、判斷與底層專業，工具則持續被更強的模型簡化。"
+   },
+   "added": "20261221",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/Ghu6Od2nCuA-20261221_FB.png",
+    "ig": "assets/ytnotes/Ghu6Od2nCuA-20261221_IG.png"
+   }
+  },
   {
    "id": "yPz827Jowmo",
    "title": "用 Music Assistant 升級我的智慧家庭！",
