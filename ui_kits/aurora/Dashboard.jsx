@@ -353,6 +353,60 @@
      （每月 20 日）＋艾倫極光月報最新一期（每月 1 日），依出刊日新到舊。讀不到就不顯示此區塊。 */
   const MONTHLY_FOCUS_JSON_URL = "/AllenI3Aurora/data/monthly-focus.json";
 
+  /* 本週關注動態（2026-12-20）：同源 data/weekly-focus.json（scripts/weekly/update-weekly-focus.mjs 產出）。
+     items＝艾倫極光週報＋台股大戶籌碼週報最新 3 則（欄位同 focus.json）；archive＝第 4 則起，以「歷期彙整」展開。 */
+  const WEEKLY_FOCUS_JSON_URL = "/AllenI3Aurora/data/weekly-focus.json";
+  function useWeeklyFocusArchive() {
+    const [list, setList] = React.useState([]);
+    React.useEffect(() => {
+      let alive = true;
+      fetch(WEEKLY_FOCUS_JSON_URL, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => {
+          const a = Array.isArray(j && j.archive) ? j.archive : [];
+          if (alive) setList(a.map((x) => ({
+            date: String(x.date || ""), tag: String(x.tag || ""), title: String(x.title || ""),
+            link: (typeof x.link === "string" && /^https?:\/\//.test(x.link)) ? x.link : "",
+          })).filter((x) => x.title));
+        })
+        .catch(() => {});
+      return () => { alive = false; };
+    }, []);
+    return list;
+  }
+
+  /* 本週關注動態「歷期彙整」：比照選股雷達歷期彙整的可展開清單。 */
+  function WeeklyFocusArchive({ list }) {
+    const I = window.Icons;
+    const [open, setOpen] = React.useState(false);
+    if (!list || !list.length) return null;
+    return (
+      <div>
+        <button type="button" onClick={() => setOpen((v) => !v)}
+          style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "1px solid var(--border)", borderRadius: 999, padding: "6px 14px", color: "var(--text-2)", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}
+          aria-expanded={open} title="展開本週關注動態歷期彙整">
+          <I.archive size={14} /> 歷期彙整（{list.length} 則）
+        </button>
+        {open ? (
+          <div style={{ marginTop: 8, border: "1px solid var(--border)", borderRadius: 16, background: "var(--night-800)", padding: "4px 16px" }}>
+            {list.map((x, i) => {
+              const row = (
+                <div style={{ display: "flex", gap: 10, alignItems: "baseline", padding: "10px 0", borderBottom: i < list.length - 1 ? "1px solid var(--border-subtle)" : "none" }}>
+                  <span style={{ flex: "none", fontFamily: "var(--font-mono)", fontSize: 12.5, color: "var(--text-3)" }}>{x.date}</span>
+                  <Badge tone={x.tag === "週報" ? "insight" : "intelligence"}>{x.tag}</Badge>
+                  <span style={{ color: "var(--text-1)", fontSize: 14, lineHeight: 1.45 }}>{x.title}</span>
+                </div>
+              );
+              return x.link
+                ? <a key={i} href={x.link} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", color: "inherit", display: "block" }}>{row}</a>
+                : <div key={i}>{row}</div>;
+            })}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
   function useFocusLive(url = FOCUS_JSON_URL) {
     const [focus, setFocus] = React.useState(null);
     React.useEffect(() => {
@@ -1108,6 +1162,8 @@
     const focus = useFocusLive();
     const focusList = focus || K.focus;                 // 實際顯示的今日關注動態
     const monthlyFocus = useFocusLive(MONTHLY_FOCUS_JSON_URL);   // 本月關注動態（讀不到＝null，不顯示）
+    const weeklyFocus = useFocusLive(WEEKLY_FOCUS_JSON_URL);     // 本週關注動態（同上）
+    const weeklyArchive = useWeeklyFocusArchive();              // 本週關注動態第 4 則起 → 歷期彙整
     const podcastCount = mergedPodcastList().length;    // 常聽 × 最新一集合併後的實際則數
     // 分享提示（Instagram 複製流程）——顯示後 3.2 秒自動消失。
     const [toast, setToast] = React.useState("");
@@ -1210,6 +1266,15 @@
               })}
             </div>
 
+            {weeklyFocus && weeklyFocus.length ? (
+              <div style={{ marginTop: "var(--space-6)" }}>
+                <SectionHeader kicker="INSIGHT · 洞察" title="本週關注動態" />
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                  {weeklyFocus.slice(0, 3).map((f, i) => <div key={i}><FocusItemCard f={f} notify={notify} /></div>)}
+                  <WeeklyFocusArchive list={weeklyArchive} />
+                </div>
+              </div>
+            ) : null}
             {monthlyFocus && monthlyFocus.length ? (
               <div style={{ marginTop: "var(--space-6)" }}>
                 <SectionHeader kicker="INSIGHT · 洞察" title="本月關注動態" />
