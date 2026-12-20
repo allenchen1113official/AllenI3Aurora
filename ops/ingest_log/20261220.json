@@ -44,20 +44,20 @@
     {
       "id": "cs_dailypick_20261220",
       "topic": "dailypick",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117030655524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhKzgNXDqpz/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhKzjdwkQke",
         "error": null
       }
     },
@@ -78,6 +78,26 @@
       "th": {
         "state": "published",
         "url": "https://www.threads.com/@allenchen1113.official/post/DhJl92zm-bl",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_book-naval-almanack_20261220",
+      "topic": "book-naval-almanack",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
         "error": null
       }
     },
@@ -304,6 +324,20 @@
   ],
   "lastIngest": [
     {
+      "id": "cs_book-naval-almanack_20261220",
+      "topic": "book-naval-almanack",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T19:55:00+08:00",
+      "title": "納瓦爾寶典 × 艾倫實踐筆記：不靠運氣也能致富又快樂 2026/12/20",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_daily_20261220",
       "topic": "daily",
       "date": "20261220",
@@ -514,5 +548,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-20T10:57:23.336Z"
+  "generatedAt": "2026-12-20T11:54:44.841Z"
 }
