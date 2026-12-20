@@ -1,6 +1,60 @@
 {
- "updatedAt": "2026-12-20T03:39:06+00:00",
+ "updatedAt": "2026-12-20T06:16:37+00:00",
  "items": [
+  {
+   "id": "ailanren-20261220",
+   "code": "ailanren",
+   "show": "AI懶人報",
+   "title": "EP522 – Context Engineering 從 LLM 原理講起：塞得進去，不等於用得上｜Stanford 史丹佛 CS329Z 第二堂精華",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/4c5952e5-3c50-4796-9d74-52b1b2734627",
+   "published": "2026-12-20",
+   "date": "2026.12.20",
+   "duration": "19 分",
+   "category": "科技",
+   "headline": "6 個 Context Engineering 重點：為什麼 agent 塞得進去卻用不上？",
+   "language": "zh",
+   "summary": [
+    "「刪信前先問我」被壓縮成摘要時丟掉，agent 才直接刪信：模型沒變笨，是它看到的內容變了。",
+    "Attention 成本隨長度平方成長，context 越長越貴，也越抓不到重點（context rot）。",
+    "KV cache 只認一模一樣的開頭，把東西插在最前面會讓 prompt caching 整個失效。",
+    "長 context 與 agent 能力是專門訓練出來的，選模型要看 attention 架構與訓練長度。",
+    "Context engineering 四原則：別塞滿、新東西往後加、用實驗決定、壓縮時想清楚留什麼。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "為什麼 agent 會亂刪信？",
+      "note": "對話被壓縮成摘要，「刪信前先問我」被丟掉；模型沒變笨，是看到的內容變了。"
+     },
+     {
+      "cue": "溫度、top-p",
+      "note": "模型每步算出整個詞彙表的機率再挑字；溫度與 top-p 是你替每次呼叫做的設計選擇。"
+     },
+     {
+      "cue": "Attention 與長度",
+      "note": "每個 token 要比對前面所有 token，成本是長度平方；Linear attention 省錢但長文會變差。"
+     },
+     {
+      "cue": "訓練三階段",
+      "note": "預訓練、中期訓練、後訓練；長 context 與 agent 能力靠專門環境（如 SWE-smith）練出來。"
+     },
+     {
+      "cue": "prefill、decode、KV cache",
+      "note": "KV cache 只認相同字首，前面改一個字後面全作廢，所以 prompt caching 要求開頭一致。"
+     },
+     {
+      "cue": "Context engineering",
+      "note": "避免塞滿、新東西往後加、用 benchmark 實驗決定，壓縮時要明確保留關鍵交代。"
+     }
+    ],
+    "summary": "模型每個字都看整段 context 算出，決定它該看到什麼，比塞得多更重要。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/ailanren-20261220_FB.png",
+    "ig": "assets/podnotes/ailanren-20261220_IG.png"
+   },
+   "added": "20261220"
+  },
   {
    "id": "gooaye-20261219",
    "code": "gooaye",
@@ -3180,60 +3234,6 @@
    "cards": {
     "fb": "assets/podnotes/yutinghao-20261204_FB.png",
     "ig": "assets/podnotes/yutinghao-20261204_IG.png"
-   },
-   "added": "20261204"
-  },
-  {
-   "id": "caijing-20261204",
-   "code": "caijing",
-   "show": "財經一路發",
-   "title": "財經觀點｜聯準會下周升息！ 後續利率政策動向？ 2026.12.04",
-   "url": "https://open.firstory.fm/story/cmx8vzvjj0b3j01wm9e988yrx",
-   "published": "2026-12-04",
-   "date": "2026.12.04",
-   "duration": "19 分",
-   "category": "理財",
-   "headline": "聯準會升息前夕：3 個關鍵看點，為什麼實質利率比升不升息更重要？",
-   "language": "zh",
-   "summary": [
-    "台股 VIX 仍在 40 以上，震盪大、方向不明，減少出錯比積極出手重要。",
-    "升息本身不一定推高實質利率，關鍵是路徑與預期有沒有被上修。",
-    "今年政策利率只動一格，債券市場已先走四格，聯準會是在追認。",
-    "點陣圖、主席華許談話、政策聲明是下週三大看點。",
-    "實質利率逼近高點時，高收益債利差擴大是需要追蹤的風險訊號。"
-   ],
-   "cornell": {
-    "rows": [
-     {
-      "cue": "台股 VIX 在高檔",
-      "note": "VIX 收 42，約代表每天震盪 2.6%；經驗上要降到 25 以下才算波動回歸正常。"
-     },
-     {
-      "cue": "升息與實質利率",
-      "note": "升息當天不見得推高實質利率；真正會推高的是市場預期未來還要再升。"
-     },
-     {
-      "cue": "債市先行緊縮",
-      "note": "年初至今政策利率只動一格，兩年期與十年期實質利率各上升約一個百分點。"
-     },
-     {
-      "cue": "歷史升息輪",
-      "note": "2004 年以來 37 次升息，當天實質利率上升僅 13 次；2022 至 2023 年追趕通膨時才多半上升。"
-     },
-     {
-      "cue": "點陣圖三情境",
-      "note": "新點陣圖若低於市場預期，殖利率可能回落；若偏鷹，實質利率可能突破十月高點。"
-     },
-     {
-      "cue": "信用市場風險",
-      "note": "實質利率近高點時，高收益債利差曾兩度擴大，CCC 級利差已逾 1300 點。"
-     }
-    ],
-    "summary": "升息動作不是重點，路徑、預期與信用市場反應才是下週觀察核心。"
-   },
-   "cards": {
-    "fb": "assets/podnotes/caijing-20261204_FB.png",
-    "ig": "assets/podnotes/caijing-20261204_IG.png"
    },
    "added": "20261204"
   }
