@@ -1,0 +1,26 @@
+13 則午間必讀：AI 開始限制「研究用途」、美國 15 年禁中國聯網車，為什麼科技人和投資人都該看？
+今日關注動態｜艾倫極光午報 2026/12/20
+
+午間重點：Anthropic 宣布下一代 Opus 起不協助 LLM 預訓練研究，AI 工具的使用邊界正在被重畫；美國國會通過《聯網車輛安全法》，智慧交通與車聯網供應鏈要重新盤點；美股靠晶片股止跌，台股外資回補 207 億，鄉民卻說「參考意義不大」。
+
+🤖 AI：Anthropic 擴大防護，下一代 Opus 起擋 LLM 預訓練研究
+🔗 https://www.anthropic.com/news/expanding-safeguards-ai-research
+
+🚦 智慧交通：美國會通過聯網車輛安全法，至少 15 年禁中國車與特定車用軟硬體
+🔗 https://www.wbbjtv.com/2026/12/19/congress-votes-ban-chinese-vehicles-least-15-years/
+
+💧 智慧水務：美國水公司評估近 7,000 萬美元智慧水表計畫，帳單前先抓漏
+🔗 https://abc3340.com/news/local/central-alabama-water-weighs-smart-meter-plan-with-nearly-70m-installation-estimate
+
+💻 科技：Redis 證實 GitHub 遭入侵，波及套件簽章金鑰
+🔗 https://knoxcall.com/blog/article/redis-github-breach-package-signing-key
+
+📈 財經：S&P 500 單日 +3.2%（美東 12/17 收盤），台股外資買超 207 億
+🔗 https://www.cna.com.tw/news/afe/202612180287.aspx
+
+你怎麼看 AI 廠商限制研究用途？留言告訴我 👇
+
+本文僅供資訊參考，非投資建議。
+艾倫極光報報 ALLEN I³ AURORA
+
+#艾倫極光午報 #AI #人工智慧 #智慧交通 #ITS #車聯網 #智慧水務 #科技新聞 #財經 #美股 #台股 #TechNews
