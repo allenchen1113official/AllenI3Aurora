@@ -53,8 +53,8 @@ async function makeVideo(id, post, work) {
   const imgs = fbImages(post).filter((u) => /^https:\/\//.test(u)).slice(0, 6);
   const cards = [];
   for (const [i, u] of imgs.entries()) { const p = join(work, `card${i}.img`); await download(u, p); cards.push(p); }
-  const { hook, sub } = reelText(post);
-  const spec = { hook, sub, cards, out: join(work, "reel.mp4"), cover: join(work, "cover.jpg"), seed: id };
+  const { hook, sub, kicker } = reelText(post);
+  const spec = { hook, sub, kicker, cards, out: join(work, "reel.mp4"), cover: join(work, "cover.jpg"), seed: id };
   writeFileSync(join(work, "spec.json"), JSON.stringify(spec));
   const out = execFileSync("python3", ["scripts/social/make_reel.py", join(work, "spec.json")], { encoding: "utf8", timeout: 180000 });
   const info = JSON.parse(out.trim().split("\n").pop());
