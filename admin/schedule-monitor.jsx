@@ -410,8 +410,12 @@ function ScheduleMonitorPanel() {
             <div key={q.id} className="sm-row sm-req">
               <div><span className="sm-pill" style={{ color: TONE[tone][0], background: TONE[tone][1] }}>{l}</span></div>
               <div><b>{wf ? wf.label : q.workflow}</b><div className="sm-k">{{ dispatch: "重新執行", rerun_failed: "重跑失敗工作", rerun: "整輪重跑" }[q.action] || q.action}{q.mode === "direct" ? " · 即時" : " · 佇列"}{q.inputs && Object.keys(q.inputs).length ? " · " + Object.entries(q.inputs).map(([k, v]) => `${k}=${v}`).join(" ") : ""}</div></div>
-              <div>{q.error ? <span style={{ color: "var(--danger)" }}>{q.error}</span> : q.conclusion ? `結果：${CONCL[q.conclusion] || q.conclusion}` : q.note || "—"}
-                {q.runUrl ? <> · <a href={q.runUrl} target="_blank" rel="noopener" style={{ color: "var(--text-2)" }}>執行紀錄 ↗</a></> : null}</div>
+              <div>{/* 先顯示這筆是什麼請求（note，如「PilotOne 立即發布：《標題》→ FB／IG」），再顯示結果，完成後也看得出是哪一篇 */}
+                <div style={{ overflowWrap: "anywhere" }}>{q.note || "—"}</div>
+                {q.error || q.conclusion || q.runUrl ? <div className="sm-k">
+                  {q.error ? <span style={{ color: "var(--danger)" }}>{q.error}</span> : q.conclusion ? `結果：${CONCL[q.conclusion] || q.conclusion}` : null}
+                  {q.runUrl ? <>{q.error || q.conclusion ? " · " : ""}<a href={q.runUrl} target="_blank" rel="noopener" style={{ color: "var(--text-2)" }}>執行紀錄 ↗</a></> : null}
+                </div> : null}</div>
               <div className="sm-k">{core.fmtTpe(Date.parse(q.requestedAt))} · {core.ago(Date.parse(q.requestedAt), now)}
                 {q.state === "queued" && <button className="ad-btn ghost" style={{ marginLeft: 8, padding: "3px 9px", fontSize: 12 }} onClick={() => cancelReq(q)}>取消</button>}</div>
             </div>

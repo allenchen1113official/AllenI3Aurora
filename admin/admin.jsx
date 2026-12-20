@@ -2188,13 +2188,34 @@ async function socLoadPosts({ days, all = false }) {
 }
 const SOC_REVIEW_DAYS = 14;
 
+/* 執行請求的說明（note，≤200 字）：寫明是哪一篇、發到哪些平台、立即或排程，
+   讓後台「排程監控 → 執行請求」一眼看出每筆是何種發布請求。
+   info: { from: "社群發文"｜"內容中控台"｜"新增社群貼文"…, titles: [標題…], channels: ["fb","ig",…], at: ISO（發布時間） } */
+const SOC_CH_NAME = { fb: "FB", ig: "IG", th: "Threads", yt: "YouTube", pc: "Podcast" };
+function socPublishNote(info) {
+  if (!info) return "PilotOne 核准後立即發布";
+  const titles = (info.titles || []).map((t) => String(t || "").replace(/\s+/g, " ").trim() || "未命名").filter(Boolean);
+  const chans = [...new Set((info.channels || []).map((c) => SOC_CH_NAME[c] || c))].join("／");
+  const t = Date.parse(info.at || "");
+  const when = !t || t <= Date.now() + 120000 ? "立即發布"
+    : "排程 " + new Date(t).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+  const head = `PilotOne ${when}` + (info.from ? `（${info.from}）` : "");
+  const tail = chans ? ` → ${chans}` : "";
+  const room = 200 - head.length - tail.length - 4;
+  let what = titles.length > 1 ? `《${titles[0]}》等 ${titles.length} 篇` : titles.length ? `《${titles[0]}》` : "";
+  if (what.length > room) what = what.slice(0, Math.max(0, room - 1)) + "…";
+  return (head + (what ? "：" + what : "") + tail).slice(0, 200);
+}
+window.socPublishNote = socPublishNote;
+
 /* 核准後請排程監控代理立即觸發 social-publish.yml（寫 aurora_ops_requests 佇列，欄位須符合 firestore.rules 的
-   opsReqFields／validOpsRequest），常駐輪詢期間 2 分鐘內即會處理。失敗不影響核准，只是等下一輪排程。 */
-async function socRequestPublishRun(who) {
+   opsReqFields／validOpsRequest），常駐輪詢期間 2 分鐘內即會處理。失敗不影響核准，只是等下一輪排程。
+   info 見 socPublishNote：用來在執行請求列表標示這是哪一篇、發到哪些平台。 */
+async function socRequestPublishRun(who, info) {
   if (!db) return false;
   try {
     await db.collection("aurora_ops_requests").add({
-      workflow: "social-publish.yml", action: "dispatch", inputs: {}, note: "PilotOne 核准後立即發布",
+      workflow: "social-publish.yml", action: "dispatch", inputs: {}, note: socPublishNote(info),
       state: "queued", mode: "queue", requestedBy: who || "", requestedAt: new Date().toISOString(),
     });
     return true;
@@ -2716,7 +2737,10 @@ function SocialPanel() {
         Object.assign(upd, { [ch + ".state"]: "approved", [ch + ".attempts"]: 0, [ch + ".error"]: null }, ch === "pc" ? {} : { [ch + ".containerId"]: null });
       }
       await db.collection(SOC_COLL).doc(id).update(upd);
-      const kicked = await socRequestPublishRun(who);
+      const kicked = await socRequestPublishRun(who, {
+        from: "社群發文", titles: [sel.title || (sel.fb.caption || "").split("\n")[0].slice(0, 40)], at: iso,
+        channels: ["fb", "ig", "th", "pc"].filter((ch) => sel[ch] && sel[ch].enabled && (ch === "fb" || sel[ch].state !== "published")),
+      });
       // 審核送出成功：直接導回審核列表（待審核），提示訊息顯示在列表上方
       backToReview(); flash(msg + (kicked ? "（已請排程器約 5 分鐘內執行）" : ""));
     } catch (ex) { setErr("核准失敗：" + errText(ex)); }
