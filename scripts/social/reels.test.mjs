@@ -25,8 +25,11 @@ test("候選：一般 FB 草稿要產；Reels 本身、已產生、未發 FB、�
 });
 
 test("鉤子：以「：」切大字與副標，副標附來源日期", () => {
-  assert.deepEqual(reelText(base()), { hook: "加權大漲 1,400.71 點", sub: "給期貨交易人的 3 個籌碼訊號｜2026/12/17" });
-  assert.deepEqual(reelText({ title: "", fb: { caption: "#tag\n今天台股熱力圖 #台股" } }), { hook: "今天台股熱力圖", sub: "" });
+  const t = reelText(base());
+  assert.equal(t.hook, "加權大漲 1,400.71 點");
+  assert.equal(t.sub, "給期貨交易人的 3 個籌碼訊號｜2026/12/17");
+  assert.ok(t.kicker && t.kicker.length > 0);
+  assert.deepEqual(reelText({ title: "", fb: { caption: "#tag\n今天台股熱力圖 #台股" } }), { hook: "今天台股熱力圖", sub: "", kicker: "艾倫報報精選" });
 });
 
 test("說明文字：沿用 FB 文案並補追蹤呼籲；不重複補", () => {

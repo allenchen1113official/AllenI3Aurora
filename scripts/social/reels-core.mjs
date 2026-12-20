@@ -5,6 +5,8 @@
    另建一筆 aurora_social_posts/reel_<來源貼文id>（只開 FB 頻道、fb.kind＝'reel'）送審，
    核准後由排程器以 FB Reels API 發布。實際下載／產片／推檔／寫入在 reels-build.mjs。
    ===================================================================== */
+import { topicInfo } from "./ingest-core.mjs";
+
 export const REEL_PREFIX = "reel_";
 export const REEL_WINDOW_MS = 72 * 3600 * 1000;   // 只替最近 72 小時建立的貼文產生 Reels
 export const REEL_MAX_PER_RUN = 3;                // 每輪最多產 3 支（每支約 15 秒），避免拖慢發文輪詢
@@ -70,7 +72,10 @@ export function reelText(post) {
   if (sub.length > 34) sub = sub.slice(0, 33) + "…";
   const date = post.source && post.source.date ? String(post.source.date).replace(/^(\d{4})-?(\d{2})-?(\d{2})$/, "$1/$2/$3") : "";
   if (date && !sub.includes(date)) sub = sub ? `${sub}｜${date}` : date;
-  return { hook: hook || "艾倫報報", sub };
+  const topic = post.source && post.source.topic;
+  const info = topic ? topicInfo(topic) : null;
+  const kicker = (info && info.label) || (post.source && post.source.type === "issue" ? "艾倫極光報報" : "艾倫報報精選");
+  return { hook: hook || "艾倫報報", sub, kicker };
 }
 
 /* Reels 說明文字：沿用 FB 文案（Reels 說明上限約 2,200 字），結尾補追蹤呼籲 */
