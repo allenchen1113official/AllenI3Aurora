@@ -124,19 +124,19 @@
     {
       "id": "cs_pn-gooaye-20261219_20261220",
       "topic": "pn-gooaye-20261219",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -144,19 +144,19 @@
     {
       "id": "cs_pn-yutinghao-20261217_20261220",
       "topic": "pn-yutinghao-20261217",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -310,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-20T03:00:03.469Z"
+  "generatedAt": "2026-12-20T03:34:46.268Z"
 }
