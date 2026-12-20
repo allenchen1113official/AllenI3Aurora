@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>極光月報・營收三升選股 · 營收三升 × 三率三升 × 均線多頭 — 艾倫報報</title>
+<meta name="description" content="極光月報・營收三升選股：每月 20 日依最新月營收，全市場篩出營收三升、三率三升、EPS>0、20 日均量≥1000 張且均線多頭排列的個股，附觀察名單與篩選漏斗。艾倫報報 ALLEN I³ AURORA。非投資建議。">
+<link rel="icon" href="/AllenI3Aurora/assets/favicon-32x32.png">
+<link rel="stylesheet" href="/AllenI3Aurora/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="極光月報・營收三升選股 — 艾倫報報">
+<meta property="og:description" content="每月 20 日：營收三升 × 三率三升 × EPS>0 × 量能 × 均線多頭，全市場五關篩選。">
+<meta property="og:image" content="https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  html, body { height: auto; }
+  body { margin: 0; min-height: 100vh; color: var(--text-2); }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-8, 28px) var(--gutter, 20px) var(--space-24, 96px); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand .mark { width: 36px; height: 36px; border-radius: 11px; background: var(--aurora-gradient); display: grid; place-items: center; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 15px; color: var(--text-on-accent, #06131a); }
+  .brand .name { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 18px; color: var(--text-1); letter-spacing: .02em; }
+  .back { font-size: 14px; color: var(--text-3); text-decoration: none; border: 1px solid var(--border); border-radius: var(--radius-pill, 999px); padding: 7px 15px; transition: .18s; }
+  .back:hover { color: var(--text-1); border-color: var(--border-strong); }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .badge { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; padding: 5px 12px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border); color: var(--text-2); background: var(--night-800); }
+  .badge.tag { background: var(--intelligence-soft, rgba(139,124,246,.16)); color: var(--intelligence); border-color: transparent; }
+  h1 { font-family: var(--font-display, system-ui); font-weight: 900; font-size: clamp(1.7rem, 4.6vw, 2.5rem); line-height: 1.18; letter-spacing: -.01em; color: var(--text-1); margin: 0 0 14px; }
+  .dek { color: var(--text-2); font-size: 1.02rem; line-height: 1.7; margin: 0 0 18px; max-width: 70ch; }
+  .flow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 26px; font-size: 13px; font-weight: 800; color: var(--illumination); }
+  .flow span { padding: 6px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--illumination) 34%, transparent); background: var(--illumination-soft); }
+  .flow i { font-style: normal; color: var(--text-4); }
+  .section { border: 1px solid var(--border); border-radius: var(--radius-xl, 24px); background: var(--night-800); box-shadow: var(--shadow-card); overflow: hidden; margin: 0 0 20px; }
+  .section > .sh { display: flex; align-items: center; gap: 10px; padding: 15px 20px; border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; }
+  .section > .sh .step { font-size: 12px; font-weight: 800; letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; background: var(--night-700); color: var(--text-3); border: 1px solid var(--border); }
+  .section > .sh .t { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.12rem; color: var(--text-1); }
+  .body { padding: 6px 20px 18px; }
+  .item { padding: 14px 0; border-bottom: 1px solid var(--border-subtle); }
+  .item:last-child { border-bottom: 0; }
+  .item h3 { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.5; color: var(--text-1); font-weight: 800; }
+  .item h3 .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--illumination); color: #1b1408; font-size: 13px; font-weight: 900; margin-right: 8px; vertical-align: 1px; }
+  .kv { margin: 0 0 6px; font-size: 14.5px; line-height: 1.7; color: var(--text-2); }
+  .kv b { color: var(--illumination); font-weight: 800; margin-right: 6px; white-space: nowrap; }
+  .src { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--intelligence); text-decoration: none; }
+  .src:hover { text-decoration: underline; }
+  ol.steps { margin: 4px 0 10px; padding-left: 22px; color: var(--text-2); font-size: 14.5px; line-height: 1.75; }
+  .review { margin-top: 10px; border-radius: 16px; padding: 12px 16px; background: var(--illumination-soft); border: 1px solid color-mix(in srgb, var(--illumination) 30%, transparent); font-size: 14px; line-height: 1.7; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 16px 20px 20px; }
+  .cards a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #0b0d12; }
+  .cards img { display: block; width: 100%; height: auto; }
+  .hashtags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 22px; }
+  .hashtags .ht { font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--illumination) 32%, transparent); color: var(--illumination); white-space: nowrap; }
+  .hist { list-style: none; margin: 0; padding: 6px 20px 14px; }
+  .hist li { border-bottom: 1px solid var(--border-subtle); }
+  .hist li:last-child { border-bottom: 0; }
+  .hist a { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; text-decoration: none; color: var(--text-2); font-size: 14.5px; line-height: 1.5; }
+  .hist a:hover .tt { text-decoration: underline; }
+  .hist .no { flex: none; font-weight: 800; color: var(--illumination); font-size: 13px; min-width: 62px; }
+  .hist .tt { color: var(--text-1); font-weight: 700; }
+  .hist .mt { display: block; font-size: 12.5px; color: var(--text-3); margin-top: 2px; }
+  .hist li.on .tt::after { content: "（目前）"; color: var(--text-3); font-weight: 400; font-size: 12.5px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border-strong); background: var(--night-800); color: var(--text-1); cursor: pointer; font-family: inherit; }
+  .btn:hover { border-color: var(--brand); box-shadow: var(--focus-ring); }
+  .btn.primary { background: var(--aurora-gradient); color: var(--text-on-accent); border-color: transparent; }
+  .btn.fb { background: #1877F2; color: #fff; border-color: transparent; }
+  .note { margin-top: 22px; font-size: 12.5px; color: var(--text-4); line-height: 1.6; border-top: 1px solid var(--border-subtle); padding-top: 16px; }
+  .empty { border: 1px dashed var(--border); border-radius: 18px; padding: 28px 22px; color: var(--text-3); font-size: 14.5px; line-height: 1.7; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 500; background: var(--night-700); color: var(--text-1); border: 1px solid var(--border); border-radius: var(--radius-md, 14px); padding: 10px 16px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 640px) { .wrap { padding-left: 16px; padding-right: 16px; } .body { padding-left: 16px; padding-right: 16px; } }
+  .badge.tag { background: var(--illumination-soft); color: var(--illumination); }
+  .funnel { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 24px; font-size: 13px; font-weight: 800; }
+  .funnel span { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--night-800); color: var(--text-2); }
+  .funnel span b { color: var(--illumination); margin-left: 4px; }
+  .funnel span.last { border-color: color-mix(in srgb, var(--illumination) 40%, transparent); background: var(--illumination-soft); }
+  .funnel i { font-style: normal; color: var(--text-4); }
+  .tbl { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+  th, td { padding: 10px 6px; text-align: right; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+  th { color: var(--text-3); font-weight: 700; font-size: 12.5px; }
+  th:first-child, td:first-child { text-align: left; }
+  td .nm { color: var(--text-1); font-weight: 800; }
+  td .ind { display: block; font-size: 12px; color: var(--text-3); }
+  .up { color: var(--finance-up, #e5484d); font-weight: 700; }
+  .dn { color: var(--finance-down, #30a46c); font-weight: 700; }
+  .sub { font-size: 12px; color: var(--text-3); }
+  ul.crit { margin: 4px 0 0; padding-left: 20px; color: var(--text-2); font-size: 14.5px; line-height: 1.85; }
+</style>
+</head>
+<body class="aurora-bg">
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/AllenI3Aurora/"><span class="mark">I³</span><span class="name">艾倫報報</span></a>
+    <a class="back" href="/AllenI3Aurora/">← 回儀表板</a>
+  </div>
+
+  <div class="badges">
+    <span class="badge tag">月營收 · ILLUMINATION</span>
+    <span class="badge" id="b-month">每月 20 日更新</span>
+    <span class="badge" id="b-date" hidden></span>
+    <span class="badge" id="b-price" hidden></span>
+  </div>
+
+  <h1 id="headline">極光月報・營收三升選股</h1>
+  <p class="dek" id="dek">每月 10 日月營收公布後，於 20 日全市場篩選：營收三升、三率三升、EPS>0、20 日均量≥1000 張、均線多頭排列，五關全過才入選。</p>
+  <div class="funnel" id="funnel" hidden></div>
+
+  <div class="empty" id="empty" hidden>營收三升選股資料尚未就緒，請稍後再回來看看。</div>
+
+  <div id="content" hidden>
+    <section class="section"><div class="sh"><span class="step">PICKS</span><span class="t" id="picks-t">過五關個股</span></div><div class="body" id="picks"></div></section>
+    <section class="section" id="watchPanel" hidden><div class="sh"><span class="step">WATCH</span><span class="t">觀察名單（基本面與量能過關、均線差一步）</span></div><div class="body" id="watch"></div></section>
+    <section class="section"><div class="sh"><span class="step">CRITERIA</span><span class="t">篩選條件</span></div><div class="body" id="criteria"></div></section>
+    <section class="section" id="cardsPanel" hidden><div class="sh"><span class="step">CARDS</span><span class="t">社群圖卡</span></div><div class="cards" id="cards"></div></section>
+    <div class="actions">
+      <button class="btn primary" id="share">🔗 複製本期連結</button>
+      <button class="btn fb" id="fb">分享到 Facebook</button>
+    </div>
+  </div>
+
+  <section class="section" id="histPanel" hidden><div class="sh"><span class="step">ARCHIVE</span><span class="t">歷期選股</span></div><ul class="hist" id="hist"></ul></section>
+
+  <p class="note">月營收取自公開資訊觀測站（元大投顧月營收報表交叉核對），財報為最新單季、價量為最近交易日收盤。名單為量化篩選結果，僅供研究參考，非投資建議；投資前請自行判斷並承擔風險。</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
+  var $ = function (id) { return document.getElementById(id); };
+  // 一律用 DOM API 建節點（textContent），不把資料拼進 innerHTML。
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function isHttp(u) { return /^https?:\/\//i.test(String(u || "")); }
+  function ext(href, cls, text) { var a = el("a", cls, text); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 1800); }
+  function pageUrl(it) { return SITE + "revenue3up.html?m=" + encodeURIComponent(it.month); }
+  function num(v) { return typeof v === "number" && isFinite(v); }
+  function pct(v) { return num(v) ? (v > 0 ? "+" : "") + v.toFixed(1) + "%" : "—"; }
+  function pctTd(v) { var td = el("td", num(v) ? (v > 0 ? "up" : v < 0 ? "dn" : "") : "", pct(v)); return td; }
+  function rateTd(v, p) {
+    var td = el("td", "", num(v) ? v.toFixed(1) + "%" : "—");
+    if (num(v) && num(p)) { td.appendChild(el("span", "sub " + (v - p >= 0 ? "up" : "dn"), "（" + (v - p >= 0 ? "+" : "") + (v - p).toFixed(1) + "）")); }
+    return td;
+  }
+  function slash(y) { return y ? y.slice(0, 4) + "/" + y.slice(4, 6) + "/" + y.slice(6, 8) : ""; }
+
+  function table(rows, withMa, maTotal) {
+    var wrap = el("div", "tbl"), t = el("table"), hr = el("tr");
+    ["個股", "收盤", "月增", "年增", "累計年增", "毛利率", "營益率", "淨利率", "EPS", "20 日均量"].concat(withMa ? ["均線"] : []).forEach(function (h) { hr.appendChild(el("th", "", h)); });
+    var th = el("thead"); th.appendChild(hr); t.appendChild(th);
+    var tb = el("tbody");
+    rows.forEach(function (p) {
+      var tr = el("tr"), c = el("td");
+      c.appendChild(el("span", "nm", p.code + " " + p.name)); if (p.industry) c.appendChild(el("span", "ind", p.industry));
+      tr.appendChild(c);
+      tr.appendChild(el("td", "", num(p.close) ? p.close.toFixed(2) : "—"));
+      tr.appendChild(pctTd(p.mom)); tr.appendChild(pctTd(p.yoy)); tr.appendChild(pctTd(p.cumYoy));
+      tr.appendChild(rateTd(p.gm, p.gmPrev)); tr.appendChild(rateTd(p.om, p.omPrev)); tr.appendChild(rateTd(p.nm, p.nmPrev));
+      tr.appendChild(el("td", "", num(p.eps) ? p.eps.toFixed(2) : "—"));
+      tr.appendChild(el("td", "", (p.volAvg || 0).toLocaleString("en-US") + " 張"));
+      if (withMa) tr.appendChild(el("td", "", (p.maOk || 0) + "/" + maTotal));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrap.appendChild(t); return wrap;
+  }
+
+  function render(it, all) {
+    var n = it.picks.length;
+    document.title = "極光月報・營收三升選股｜" + it.label + " " + n + " 檔過五關 — 艾倫報報";
+    $("b-month").textContent = it.label;
+    $("b-date").textContent = it.dateLabel + " 更新"; $("b-date").hidden = false;
+    $("b-price").textContent = "價量基準 " + slash(it.priceDate); $("b-price").hidden = !it.priceDate;
+    $("headline").textContent = "營收三升選股｜" + it.label + " " + n + " 檔過五關";
+    $("dek").textContent = it.label + "公布後，全市場依營收三升、三率三升（" + (it.season || "最新季") + " 對 " + (it.seasonPrev || "上一季") + "）、EPS>0、量能與均線多頭五關篩選" + (n ? "，共 " + n + " 檔全數過關。" : "，本月沒有個股全數過關。") + (it.watch.length ? "另列 " + it.watch.length + " 檔觀察名單。" : "");
+
+    var f = it.funnel, fn = $("funnel"); fn.textContent = "";
+    [["全市場", f.universe], ["營收三升", f.rev3], ["三率三升", f.margin3], ["EPS>0", f.eps], ["量≥1000 張", f.volume], ["均線多頭", f.ma]].forEach(function (x, i, a) {
+      var s = el("span", i === a.length - 1 ? "last" : "", x[0]); s.appendChild(el("b", "", (x[1] || 0).toLocaleString("en-US")));
+      fn.appendChild(s); if (i < a.length - 1) fn.appendChild(el("i", "", "→"));
+    });
+    fn.hidden = false;
+
+    var maTotal = Math.max(1, (it.criteria.join("").match(/MA\d+/g) || []).length);
+    $("picks-t").textContent = "過五關個股（" + n + " 檔）";
+    var pk = $("picks"); pk.textContent = "";
+    if (n) pk.appendChild(table(it.picks, false)); else pk.appendChild(el("p", "kv", "本月沒有個股同時通過五關，請參考下方觀察名單。"));
+    pk.appendChild(el("p", "sub", "毛利率／營益率／淨利率括號內為較上一季增減（百分點）。"));
+
+    var wt = $("watch"); wt.textContent = "";
+    if (it.watch.length) wt.appendChild(table(it.watch, true, maTotal));
+    $("watchPanel").hidden = !it.watch.length;
+
+    var cr = $("criteria"); cr.textContent = "";
+    var ul = el("ul", "crit"); it.criteria.forEach(function (c) { ul.appendChild(el("li", "", c)); }); cr.appendChild(ul);
+
+    var cards = $("cards"); cards.textContent = "";
+    (it.cards || []).filter(isHttp).forEach(function (u, i) {
+      var a = ext(u, "", null), img = el("img"); img.src = u; img.loading = "lazy"; img.alt = "營收三升選股 " + it.label + " 圖卡 " + (i + 1);
+      a.appendChild(img); cards.appendChild(a);
+    });
+    $("cardsPanel").hidden = !cards.children.length;
+
+    var hist = $("hist"); hist.textContent = "";
+    all.forEach(function (x) {
+      var li = el("li", x.month === it.month ? "on" : ""), a = el("a"); a.href = "revenue3up.html?m=" + encodeURIComponent(x.month);
+      a.appendChild(el("span", "no", x.ym));
+      var b = el("span"); b.appendChild(el("span", "tt", x.label + " " + x.picks.length + " 檔過五關"));
+      b.appendChild(el("span", "mt", x.dateLabel + " 更新" + (x.picks.length ? "・" + x.picks.slice(0, 5).map(function (p) { return p.code + " " + p.name; }).join("、") : "")));
+      a.appendChild(b); li.appendChild(a); hist.appendChild(li);
+    });
+    $("histPanel").hidden = all.length < 1;
+
+    $("share").onclick = function () {
+      var u = pageUrl(it);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { toast("已複製本期連結"); }, function () { toast(u); });
+      else toast(u);
+    };
+    $("fb").onclick = function () { window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl(it)), "_blank", "noopener,noreferrer"); };
+    $("content").hidden = false; $("empty").hidden = true;
+  }
+
+  fetch("/AllenI3Aurora/data/revenue3up.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      var all = Array.isArray(d.history) ? d.history : [];
+      if (!all.length) throw new Error("empty");
+      var m = new URLSearchParams(location.search).get("m");
+      var it = all.filter(function (x) { return x.month === m; })[0] || d.latest || all[0];
+      render(it, all);
+    })
+    .catch(function () { $("empty").hidden = false; });
+})();
+</script>
+<script src="/AllenI3Aurora/support-link.js"></script>
+</body>
+</html>

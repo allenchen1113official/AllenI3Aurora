@@ -326,9 +326,9 @@
   const FOCUS_POLL = 30 * 60 * 1000; // 每 30 分鐘刷新一次
   const FOCUS_TONES = { insight: 1, intelligence: 1, illumination: 1 };
 
-  async function fetchFocus() {
+  async function fetchFocus(url = FOCUS_JSON_URL) {
     try {
-      const res = await fetch(FOCUS_JSON_URL, { cache: "no-store" });
+      const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) return null;
       const j = await res.json();
       const items = Array.isArray(j && j.items) ? j.items : (Array.isArray(j) ? j : null);
@@ -347,19 +347,24 @@
     } catch { return null; }
   }
 
-  function useFocusLive() {
+  /* 本月關注動態（2026-12-20）：同源 data/monthly-focus.json，欄位同 focus.json 的 items。
+     由 focus-update.yml → scripts/revenue3up/update-revenue3up.mjs 產出：極光月報・營收三升選股
+     （每月 20 日）＋艾倫極光月報最新一期（每月 1 日），依出刊日新到舊。讀不到就不顯示此區塊。 */
+  const MONTHLY_FOCUS_JSON_URL = "/AllenI3Aurora/data/monthly-focus.json";
+
+  function useFocusLive(url = FOCUS_JSON_URL) {
     const [focus, setFocus] = React.useState(null);
     React.useEffect(() => {
       let alive = true;
       let timer = null;
       const loop = async () => {
-        const d = await fetchFocus();
+        const d = await fetchFocus(url);
         if (alive && d) setFocus(d);
         if (alive) timer = setTimeout(loop, FOCUS_POLL);
       };
       loop();
       return () => { alive = false; if (timer) clearTimeout(timer); };
-    }, []);
+    }, [url]);
     return focus;
   }
 
@@ -1064,6 +1069,36 @@
     );
   }
 
+  /* 關注動態卡片（今日／本月共用版型）：有 link 整張可點、開新分頁；下方一鍵分享。 */
+  function FocusItemCard({ f, notify }) {
+    const I = window.Icons;
+    const I2 = I[f.icon] || I.sparkle;
+    const card = (
+      <Card interactive padding="var(--space-5)" style={f.link ? { cursor: "pointer" } : undefined}>
+        <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
+          <span style={{ width: 44, height: 44, flex: "none", borderRadius: 14, background: `var(--${f.tone}-soft)`, color: `var(--${f.tone})`, display: "grid", placeItems: "center" }}><I2 size={22} /></span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 5 }}>
+              <Badge tone={f.tone}>{f.tag}</Badge>
+              <ToneDot tone={f.tone} />
+            </div>
+            <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--text-1)", fontSize: "var(--text-lg)", lineHeight: 1.3 }}>{f.title}</div>
+            {f.desc ? <div style={{ color: "var(--text-2)", fontSize: 13.5, marginTop: 4, lineHeight: 1.4 }}>{f.desc}</div> : null}
+            <div style={{ color: "var(--text-3)", fontSize: 13, marginTop: 4 }}>{f.meta}</div>
+            <ShareRow f={f} notify={notify} />
+          </div>
+          {f.link
+            ? <IconButton size="sm" label="開啟內容"><I.ext size={16} /></IconButton>
+            : <IconButton size="sm" label="收藏"><I.bookmark size={17} /></IconButton>}
+        </div>
+      </Card>
+    );
+    const node = f.link
+      ? <a href={f.link} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", color: "inherit", display: "block" }} title="開啟內容">{card}</a>
+      : <div>{card}</div>;
+    return node;
+  }
+
   function Dashboard() {
     const K = window.KIT, I = window.Icons;
     const taiex = useTaiexLive();
@@ -1071,6 +1106,7 @@
     const wealth = useWealthLive();
     const focus = useFocusLive();
     const focusList = focus || K.focus;                 // 實際顯示的今日關注動態
+    const monthlyFocus = useFocusLive(MONTHLY_FOCUS_JSON_URL);   // 本月關注動態（讀不到＝null，不顯示）
     const podcastCount = mergedPodcastList().length;    // 常聽 × 最新一集合併後的實際則數
     // 分享提示（Instagram 複製流程）——顯示後 3.2 秒自動消失。
     const [toast, setToast] = React.useState("");
@@ -1165,36 +1201,22 @@
               action={<Button variant="ghost" size="sm" iconRight={<I.arrow size={15} />}>全部</Button>} />
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {focusList.map((f, i) => {
-                const I2 = I[f.icon] || I.sparkle;
-                const card = (
-                  <Card interactive padding="var(--space-5)" style={f.link ? { cursor: "pointer" } : undefined}>
-                    <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
-                      <span style={{ width: 44, height: 44, flex: "none", borderRadius: 14, background: `var(--${f.tone}-soft)`, color: `var(--${f.tone})`, display: "grid", placeItems: "center" }}><I2 size={22} /></span>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 5 }}>
-                          <Badge tone={f.tone}>{f.tag}</Badge>
-                          <ToneDot tone={f.tone} />
-                        </div>
-                        <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--text-1)", fontSize: "var(--text-lg)", lineHeight: 1.3 }}>{f.title}</div>
-                        {f.desc ? <div style={{ color: "var(--text-2)", fontSize: 13.5, marginTop: 4, lineHeight: 1.4 }}>{f.desc}</div> : null}
-                        <div style={{ color: "var(--text-3)", fontSize: 13, marginTop: 4 }}>{f.meta}</div>
-                        <ShareRow f={f} notify={notify} />
-                      </div>
-                      {f.link
-                        ? <IconButton size="sm" label="開啟內容"><I.ext size={16} /></IconButton>
-                        : <IconButton size="sm" label="收藏"><I.bookmark size={17} /></IconButton>}
-                    </div>
-                  </Card>
-                );
-                const node = f.link
-                  ? <a href={f.link} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", color: "inherit", display: "block" }} title="開啟內容">{card}</a>
-                  : <div>{card}</div>;
+                const node = <FocusItemCard f={f} notify={notify} />;
                 // 選股雷達卡下方附「歷期彙整」可展開清單（列出過往日期的雷達圖）。
                 return f.tag === "選股"
                   ? <div key={i} style={{ display: "flex", flexDirection: "column", gap: 8 }}>{node}<StockradarArchive /></div>
                   : <div key={i}>{node}</div>;
               })}
             </div>
+
+            {monthlyFocus && monthlyFocus.length ? (
+              <div style={{ marginTop: "var(--space-6)" }}>
+                <SectionHeader kicker="INSIGHT · 洞察" title="本月關注動態" />
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                  {monthlyFocus.map((f, i) => <div key={i}><FocusItemCard f={f} notify={notify} /></div>)}
+                </div>
+              </div>
+            ) : null}
 
             <div style={{ height: 24 }} />
             <AuthorBooks />
