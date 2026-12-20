@@ -21,6 +21,7 @@ export const KNOWN_TOPICS = {
   "tw-whale-weekly": { label: "台股大戶籌碼週報", category: "理財" },
   dailypick: { label: "極光日報・每日來一股", category: "理財" },
   industryflow: { label: "極光日報・產業資金動能", category: "理財" },
+  revenue3up: { label: "極光月報・營收三升選股", category: "理財" },
   weekly: { label: "艾倫極光週報", category: "生活" },
   monthly: { label: "艾倫極光月報", category: "生活" },
 };
