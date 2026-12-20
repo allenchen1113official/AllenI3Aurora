@@ -42,6 +42,126 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261217_20261220",
+      "topic": "pn-caijing-20261217",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-caijing-20261218_20261220",
+      "topic": "pn-caijing-20261218",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-caijing-20261219_20261220",
+      "topic": "pn-caijing-20261219",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-dcf-20261217_20261220",
+      "topic": "pn-dcf-20261217",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-gooaye-20261219_20261220",
+      "topic": "pn-gooaye-20261219",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-yutinghao-20261217_20261220",
+      "topic": "pn-yutinghao-20261217",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-yPz827Jowmo_20261220",
       "topic": "yt-yPz827Jowmo",
       "queueState": "done",
@@ -78,6 +198,90 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261217_20261220",
+      "topic": "pn-caijing-20261217",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T10:34:08+08:00",
+      "title": "輝達改「只租不賣」？3 大未爆彈與台灣供應鏈誰受影響",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-caijing-20261218_20261220",
+      "topic": "pn-caijing-20261218",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T10:37:38+08:00",
+      "title": "為什麼美股狂噴、台股卻反彈無力？3個關鍵看懂外資空單、美光財報與AI選股",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-caijing-20261219_20261220",
+      "topic": "pn-caijing-20261219",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T10:41:41+08:00",
+      "title": "華許一句「不太關心股市」，為何讓聯準會賣權被質疑？3 個重點一次看",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-dcf-20261217_20261220",
+      "topic": "pn-dcf-20261217",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T10:47:08+08:00",
+      "title": "2027台股上看5萬4？3大AI隱憂與2個觀察時點，定期定額族怎麼看",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-gooaye-20261219_20261220",
+      "topic": "pn-gooaye-20261219",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T10:53:38+08:00",
+      "title": "股癌EP724：年終回顧、資安一站式趨勢與3個提醒",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-yutinghao-20261217_20261220",
+      "topic": "pn-yutinghao-20261217",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T10:58:05+08:00",
+      "title": "大空頭貝瑞轉買買權！3大監管壓力未解，美股反彈能走多遠？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_weekly_20261220",
       "topic": "weekly",
       "date": "20261220",
@@ -106,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-20T00:47:14.166Z"
+  "generatedAt": "2026-12-20T03:00:03.469Z"
 }
