@@ -71,7 +71,7 @@ const SECTIONS = [
     { k: "sort", t: "number" }, { k: "tag", t: "text" }, { k: "tone", t: "tone" },
     { k: "title", t: "text" }, { k: "meta", t: "text" }, { k: "icon", t: "text" },
   ] },
-  { id: "reading", table: "aurora_reading", label: "待讀清單", fields: [
+  { id: "reading", table: "aurora_reading", label: "閱讀．啟發．實踐", fields: [
     { k: "sort", t: "number", label: "排序" }, { k: "title", t: "text", label: "書名／標題" },
     { k: "src", t: "text", label: "副標／來源", ph: "原文書名、Kindle、產品規劃…" },
     { k: "pct", t: "number", label: "閱讀進度 %", ph: "留空＝不畫進度條", blankNull: true },
@@ -108,7 +108,7 @@ const SEED = {
     { sort: 2, label: "財富自由指數", value: "68", unit: "%", delta: "+8.0%", tone: "intelligence", mode: "semantic", data: [4, 4.2, 4.1, 4.5, 4.4, 4.8, 5, 5.2], link: "" },
     { sort: 3, label: "運動", value: "26.5", unit: "hr", delta: "+12%", tone: "illumination", mode: "semantic", data: [3, 3.5, 3.2, 4, 3.8, 4.4, 4.6, 5], link: "https://connect.garmin.com/app/profile/50e697d9-3333-4ec3-a1e1-eebf531414c3" },
     /* 待讀清單：前台數值＝aurora_reading 筆數、點擊捲到「閱讀、啟發、實踐、進擊的艾倫」，value／delta／link 前台不採用 */
-    { sort: 4, label: "待讀清單", value: "3", unit: "篇", delta: "", tone: "insight", mode: "semantic", data: [82, 45], link: "" },
+    { sort: 4, label: "閱讀．啟發．實踐", value: "3", unit: "篇", delta: "", tone: "insight", mode: "semantic", data: [82, 45], link: "" },
   ],
   focus: [
     { sort: 1, tag: "理財", tone: "insight", title: "外資投信「雙連買」新增 3 檔", meta: "半導體 · 航運 · 今日 09:41", icon: "chart" },
@@ -398,20 +398,20 @@ function SectionEditor({ sec }) {
     db.collection("aurora_reading").get().then((q) => { if (on) setReadingCount(q.size); }).catch(() => {});
     return () => { on = false; };
   }, [sec.id, rows]);
-  const readingRow = sec.id === "stats" ? (rows || []).find((r) => !r.__new && /待讀/.test(r.label || "")) : null;
+  const readingRow = sec.id === "stats" ? (rows || []).find((r) => !r.__new && /待讀|閱讀．啟發/.test(r.label || "")) : null;
   const syncReading = async () => {
     setSyncing(true); setErr(""); setNote("");
     try {
       const n = (await db.collection("aurora_reading").get()).size;
-      const patch = { value: String(n), unit: "篇", delta: "", link: "" };
+      const patch = { label: "閱讀．啟發．實踐", value: String(n), unit: "篇", delta: "", link: "" };
       if (readingRow) await db.collection(sec.table).doc(readingRow.id).update(patch);
       else {
         const maxSort = (rows || []).reduce((m, r) => Math.max(m, Number(r.sort) || 0), 0);
-        await db.collection(sec.table).add({ sort: maxSort + 1, label: "待讀清單", tone: "insight", mode: "semantic", data: [], ...patch });
+        await db.collection(sec.table).add({ sort: maxSort + 1, label: "閱讀．啟發．實踐", tone: "insight", mode: "semantic", data: [], ...patch });
       }
       await load();
-      setNote(`已同步待讀清單：${n} 篇`);
-    } catch (ex) { setErr("待讀清單同步失敗：" + errText(ex)); }
+      setNote(`已同步閱讀．啟發．實踐：${n} 篇`);
+    } catch (ex) { setErr("閱讀．啟發．實踐同步失敗：" + errText(ex)); }
     setSyncing(false);
   };
 
@@ -429,8 +429,8 @@ function SectionEditor({ sec }) {
             </button>
           )}
           {sec.id === "stats" && (
-            <button className="ad-btn ghost" onClick={syncReading} disabled={syncing} title="把待讀清單列的數值同步成「待讀清單」區塊的實際篇數">
-              {syncing ? "同步中…" : "↻ 同步待讀篇數"}
+            <button className="ad-btn ghost" onClick={syncReading} disabled={syncing} title="把閱讀．啟發．實踐列的數值同步成「閱讀．啟發．實踐」區塊的實際篇數">
+              {syncing ? "同步中…" : "↻ 同步閱讀篇數"}
             </button>
           )}
           <button className="ad-btn primary" onClick={addRow}>＋ 新增一筆</button>
@@ -438,14 +438,14 @@ function SectionEditor({ sec }) {
       </div>
       {sec.id === "reading" && rows && (
         <div style={{ marginBottom: 14, padding: "10px 14px", borderRadius: "var(--radius-md)", background: "var(--night-700)", color: "var(--text-2)", fontSize: 13, lineHeight: 1.6 }}>
-          首頁「待讀清單」卡片顯示本清單筆數（目前 <b style={{ color: "var(--illumination)" }}>{rows.filter((r) => !r.__new).length}</b> 篇），點擊會捲到「閱讀、啟發、實踐、進擊的艾倫」區塊；新增或刪除後首頁自動跟著變。
+          首頁「閱讀．啟發．實踐」卡片顯示本清單筆數（目前 <b style={{ color: "var(--illumination)" }}>{rows.filter((r) => !r.__new).length}</b> 篇），點擊會捲到「閱讀、啟發、實踐、進擊的艾倫」區塊；新增或刪除後首頁自動跟著變。
         </div>
       )}
       {sec.id === "stats" && readingRow && (
         <div style={{ marginBottom: 14, padding: "10px 14px", borderRadius: "var(--radius-md)", background: "var(--night-700)", color: "var(--text-2)", fontSize: 13, lineHeight: 1.6 }}>
-          「待讀清單」列：首頁數值自動＝待讀清單篇數{readingCount != null ? <>（目前 <b style={{ color: "var(--illumination)" }}>{readingCount}</b> 篇）</> : null}，點擊捲到「閱讀、啟發、實踐、進擊的艾倫」；此列的 value／delta／link 首頁不採用，只沿用 label、unit、tone。
-          {readingCount != null && String(readingRow.value) !== String(readingCount) ? <span style={{ color: "var(--warning, var(--illumination))" }}> 後台值 {readingRow.value} 與實際不符，可按「↻ 同步待讀篇數」。</span> : null}
-          <button className="ad-btn ghost" type="button" style={{ marginLeft: 8, padding: "2px 10px", fontSize: 12 }} onClick={() => { location.hash = "#reading"; location.reload(); }}>編輯待讀清單 →</button>
+          「閱讀．啟發．實踐」列：首頁數值自動＝閱讀．啟發．實踐篇數{readingCount != null ? <>（目前 <b style={{ color: "var(--illumination)" }}>{readingCount}</b> 篇）</> : null}，點擊捲到「閱讀、啟發、實踐、進擊的艾倫」；此列的 value／delta／link 首頁不採用，只沿用 label、unit、tone。
+          {(readingCount != null && String(readingRow.value) !== String(readingCount)) || readingRow.label !== "閱讀．啟發．實踐" ? <span style={{ color: "var(--warning, var(--illumination))" }}> 後台這列（{readingRow.label}・{readingRow.value}）與首頁不一致，按「↻ 同步閱讀篇數」會一併更新名稱與篇數。</span> : null}
+          <button className="ad-btn ghost" type="button" style={{ marginLeft: 8, padding: "2px 10px", fontSize: 12 }} onClick={() => { location.hash = "#reading"; location.reload(); }}>編輯閱讀．啟發．實踐 →</button>
         </div>
       )}
       {err && <div style={{ color: "var(--danger)", fontSize: 13, marginBottom: 12 }}>{err}</div>}
