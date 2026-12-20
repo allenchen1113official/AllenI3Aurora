@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261220_20261220",
+      "topic": "pn-ailanren-20261220",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-caijing-20261217_20261220",
       "topic": "pn-caijing-20261217",
       "queueState": "done",
@@ -292,6 +312,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261220_20261220",
+      "topic": "pn-ailanren-20261220",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T14:16:37+08:00",
+      "title": "6 個 Context Engineering 重點：為什麼 agent 塞得進去卻用不上？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-caijing-20261217_20261220",
       "topic": "pn-caijing-20261217",
       "date": "20261220",
@@ -446,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-20T03:56:24.048Z"
+  "generatedAt": "2026-12-20T06:19:04.051Z"
 }
