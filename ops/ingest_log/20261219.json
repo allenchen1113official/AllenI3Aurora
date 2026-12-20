@@ -84,19 +84,19 @@
     {
       "id": "cs_book-atomic-habits_20261219",
       "topic": "book-atomic-habits",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -208,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-19T17:36:14.646Z"
+  "generatedAt": "2026-12-20T00:11:27.193Z"
 }
