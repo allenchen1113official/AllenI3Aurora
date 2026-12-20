@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_revenue3up_20261220",
+      "topic": "revenue3up",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_weekly_20261220",
       "topic": "weekly",
       "queueState": "done",
@@ -520,6 +540,20 @@
       ]
     },
     {
+      "id": "cs_revenue3up_20261220",
+      "topic": "revenue3up",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T21:05:21+08:00",
+      "title": "極光月報・營收三升選股｜2026年11月營收 1 檔過五關 2026/12/20",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_weekly_20261220",
       "topic": "weekly",
       "date": "20261220",
@@ -548,5 +582,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-20T12:30:59.881Z"
+  "generatedAt": "2026-12-20T13:57:57.279Z"
 }
