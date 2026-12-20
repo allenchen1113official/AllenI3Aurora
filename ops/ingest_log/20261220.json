@@ -84,20 +84,20 @@
     {
       "id": "cs_book-naval-almanack_20261220",
       "topic": "book-naval-almanack",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117035449524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhK3XFPDSng/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhK3ZpCkZo5",
         "error": null
       }
     },
@@ -548,5 +548,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-20T11:54:44.841Z"
+  "generatedAt": "2026-12-20T12:30:59.881Z"
 }
