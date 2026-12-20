@@ -19,8 +19,13 @@
      audio 也接受「單集網頁」網址（如 Firstory／SoundOn 的單集頁）：常聽節目先到 RSS 以網址對出該集（音檔、實際發布日期），
      對不到再從網頁原始碼找音檔；貼 Apple Podcasts 單集連結則自動改走 iTunes lookup；
      不看 36 小時時間窗、不受「啟用節目」限制；解析結果寫 aurora_podnotes/manual_status 供後台顯示
+  6. 後台「處理進度」對失敗的集數按「自動分析」或「人工分析」（Firestore aurora_podnotes/retry：{items:[{id, mode, at}]}），
+     每輪最優先處理、失敗次數歸零，處理後在集數文件記 retryAt＝at：
+     auto＝重新下載音檔轉錄＋寫筆記（紀錄沒有音檔網址時到 RSS 用發布日期＋標題對回那一集；已有逐字稿只重寫筆記）；
+     manual＝不轉錄，用後台貼在 aurora_podnotes_input/<集數ID>（管理者讀寫、不公開）的逐字稿／收聽筆記直接寫筆記送審。
+     --retry-failed（workflow_dispatch 的 retry_failed）＝近 14 天所有失敗的集數一次重新自動分析
 用法（workflow 內）：
-  python3 scripts/podnotes/pipeline.py --content-dir _content [--episode <代碼>] [--force] [--dry-run]
+  python3 scripts/podnotes/pipeline.py --content-dir _content [--episode <代碼>] [--force] [--retry-failed]
 環境變數：FIREBASE_SERVICE_ACCOUNT（必要）、ANTHROPIC_API_KEY（選用）、PODNOTES_MODEL（預設 claude-sonnet-5-5）
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request, urllib.error
@@ -40,6 +45,11 @@ SHOWS_DOC = ("aurora_podnotes", "shows")
 MANUAL_DOC = ("aurora_podnotes", "manual")                 # 後台手動新增的單集（管理者寫）
 MANUAL_STATUS_DOC = ("aurora_podnotes", "manual_status")   # 管線回寫的解析結果（僅 Admin SDK 寫）
 MANUAL_MAX = 30
+RETRY_DOC = ("aurora_podnotes", "retry")                   # 後台「處理進度」的自動分析／人工分析請求（管理者寫）
+INPUT_COLL = "aurora_podnotes_input"                       # 人工分析貼上的逐字稿／收聽筆記（管理者讀寫，不公開）
+RETRY_MAX = 30
+MANUAL_MIN_CHARS = 200                                     # 人工分析的內容至少幾個字
+ID_PARTS = re.compile(r"^([a-z0-9][a-z0-9-]*?)(?:-(\d))?-(\d{8})$")
 MANUAL_RESOLVE_ATTEMPTS = 3                                # 找不到集數時自動再試幾輪（之後等後台按「重試」）
 CODE_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,30}$")
 RID_RE = re.compile(r"^[a-z0-9]{6,24}$")
@@ -415,6 +425,87 @@ def plan_manual(requests, status, states, feeds, taken, now_iso):
     return jobs, new
 
 
+# ───────────────────────── 後台「處理進度」：自動分析／人工分析 ─────────────────────────
+def clean_retries(doc):
+    """aurora_podnotes/retry → [{id, mode, at}]：mode auto＝重新下載音檔轉錄＋寫筆記；manual＝用後台貼上的內容直接寫筆記"""
+    out, seen = [], set()
+    for it in (doc or {}).get("items") or []:
+        if not isinstance(it, dict):
+            continue
+        eid, mode, at = (str(it.get(k) or "").strip()[:80] for k in ("id", "mode", "at"))
+        if not Y.POD_ID.match(eid) or mode not in ("auto", "manual") or not at or eid in seen:
+            continue
+        seen.add(eid)
+        out.append({"id": eid, "mode": mode, "at": at})
+    return out[:RETRY_MAX]
+
+
+def pending_retries(reqs, states):
+    """還沒處理過的請求：集數文件的 retryAt ≠ 請求的 at（後台每按一次就換一個 at）"""
+    return [r for r in reqs if str((states.get(r["id"]) or {}).get("retryAt") or "") != r["at"]]
+
+
+def failed_retries(states, now_iso, days=14):
+    """--retry-failed：近 days 天內所有失敗的集數一律重新自動分析（失敗次數歸零）"""
+    cut = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    return [{"id": eid, "mode": "auto", "at": f"retry-failed-{now_iso}"} for eid, st in sorted(states.items())
+            if st.get("stage") == "failed" and Y.POD_ID.match(eid) and str(st.get("syncedAt") or "") >= cut]
+
+
+def ep_from_state(eid, st, feeds):
+    """集數紀錄 → 管線用的集數 dict：紀錄有音檔網址就直接用；沒有就到該節目 RSS 用發布日期（＋標題）對回那一集"""
+    m = ID_PARTS.match(eid)
+    if not m:
+        raise ValueError(f"集數ID 格式不對：{eid}")
+    code, ymd = st.get("code") or m.group(1), m.group(3)
+    show = next((f for f in feeds if f.get("code") == code), None) or {}
+    if st.get("audioUrl"):
+        title = st.get("title") or ""
+        return {"id": eid, "code": code, "show": st.get("show") or show.get("show") or code, "title": title,
+                "url": st.get("url") or show.get("page") or "", "audio_url": st["audioUrl"],
+                "published": st.get("published") or f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:]}", "duration_sec": int(st.get("durationSec") or 0),
+                "lang": show.get("lang") or guess_lang(title), "asr": show.get("asr") or "", "description": st.get("description") or ""}
+    if not show.get("feed"):
+        raise ValueError(f"找不到節目代碼「{code}」的 RSS，無法重新下載音檔；可改用「人工分析」貼上逐字稿")
+    same = [it for it in feed_items(show["feed"]) if Y.tpe_ymd(it["pub"]) == ymd]
+    if not same:
+        raise ValueError(f"RSS 已找不到 {ymd} 發布的集數（可能已下架或超出 RSS 範圍）；可改用「人工分析」貼上逐字稿")
+    it = find_feed_item_by_title(same, st.get("title")) or same[0]
+    ep = ep_from_item(show, it)
+    ep["id"] = eid
+    return ep
+
+
+def plan_retries(reqs, states, feeds, inputs):
+    """→ ([(ep, 動作)], {集數ID: 錯誤})。動作：transcribe／note（自動分析）、manual（人工分析）。inputs：{集數ID: 貼上的內容}"""
+    jobs, errs = [], {}
+    for r in reqs:
+        eid, st = r["id"], states.get(r["id"]) or {}
+        try:
+            if r["mode"] == "manual":
+                text = str(inputs.get(eid) or "").strip()
+                if len(text) < MANUAL_MIN_CHARS:
+                    raise ValueError(f"人工分析：貼上的逐字稿／收聽筆記少於 {MANUAL_MIN_CHARS} 字，請在後台補上內容後再送出")
+                try:
+                    ep = ep_from_state(eid, st, feeds)
+                except Exception:                    # noqa: BLE001  人工分析不需要音檔：用紀錄裡的節目資訊即可
+                    m = ID_PARTS.match(eid)
+                    ymd = m.group(3)
+                    ep = {"id": eid, "code": st.get("code") or m.group(1), "show": st.get("show") or m.group(1), "title": st.get("title") or eid,
+                          "url": st.get("url") or "", "audio_url": "", "published": st.get("published") or f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:]}",
+                          "duration_sec": int(st.get("durationSec") or 0), "lang": guess_lang(text), "asr": "", "description": st.get("description") or ""}
+                ep["manual_text"] = text[:MAX_TRANSCRIPT]
+                action = "manual"
+            else:
+                ep = ep_from_state(eid, st, feeds)
+                action = "note" if st.get("transcript") and st.get("stage") in ("transcribed", "failed") else "transcribe"
+            ep["retry_at"] = r["at"]
+            jobs.append((ep, action))
+        except Exception as e:                       # noqa: BLE001
+            errs[eid] = str(e)[:300]
+    return jobs, errs
+
+
 # ───────────────────────── 轉錄 ─────────────────────────
 def sh(cmd, timeout=None):
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
@@ -768,6 +859,7 @@ def main():
     ap.add_argument("--episode", default="", help="只處理這個節目代碼的最新一集（不看時間窗）")
     ap.add_argument("--force", action="store_true", help="已處理過也重做")
     ap.add_argument("--max", type=int, default=6, help="本輪最多處理幾集")
+    ap.add_argument("--retry-failed", action="store_true", help="近 14 天失敗的集數全部重新自動分析（失敗次數歸零）")
     a = ap.parse_args()
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     model = os.environ.get("PODNOTES_MODEL", "").strip() or "claude-sonnet-5-5"
@@ -806,7 +898,32 @@ def main():
             ids = {ep["id"] for ep, _ in manual}
             auto = [j for j in auto if j[0]["id"] not in ids]
             log(f"後台手動新增 {len(reqs)} 筆：本輪處理 {len(manual)} 集")
-    jobs = (manual + auto)[: a.max]                  # 手動新增的優先
+    retry = []
+    if not a.episode:                                # 後台「處理進度」的自動分析／人工分析（或 --retry-failed）
+        rd = db.collection(RETRY_DOC[0]).document(RETRY_DOC[1]).get()
+        reqs = pending_retries(clean_retries(rd.to_dict() if rd.exists else None), states)
+        if a.retry_failed:
+            have = {r["id"] for r in reqs}
+            reqs += [r for r in failed_retries(states, datetime.now(timezone.utc).isoformat(timespec="seconds")) if r["id"] not in have]
+        if reqs:
+            inputs = {}
+            for r in reqs:
+                if r["mode"] == "manual":
+                    d = db.collection(INPUT_COLL).document(r["id"]).get()
+                    inputs[r["id"]] = (d.to_dict() or {}).get("transcript") if d.exists else ""
+            retry, errs = plan_retries(reqs, states, feeds, inputs)
+            at = {r["id"]: r["at"] for r in reqs}
+            for eid, msg in errs.items():
+                db.collection(COLL).document(eid).set({"id": eid, "stage": "failed", "error": msg, "retryAt": at[eid],
+                                                       "syncedAt": datetime.now(timezone.utc).isoformat()}, merge=True)
+                log(f"✗ 重新分析 {eid}：{msg}")
+            log(f"後台重新分析 {len(reqs)} 集：本輪處理 {len(retry)} 集")
+    seen, jobs = set(), []
+    for ep, action in retry + manual + auto:         # 後台重新分析＞手動新增＞自動選集，同一集只做一次
+        if ep["id"] not in seen:
+            seen.add(ep["id"])
+            jobs.append((ep, action))
+    jobs = jobs[: a.max]
     if not jobs:
         log("沒有要處理的集數"); return
     done = {"transcribed": 0, "noted": 0, "failed": 0}
@@ -815,7 +932,20 @@ def main():
         st = states.get(ep["id"]) or {}
         log(f"▶ {ep['id']}｜{ep['show']}｜{ep['title']}｜{action}")
         work = Path(tempfile.mkdtemp(prefix="pn-"))
+        if ep.get("retry_at"):                          # 後台按了重新分析：失敗次數歸零、記下已處理這次請求
+            ref.set({"retryAt": ep["retry_at"], "attempts": 0}, merge=True)
+            st = dict(st, attempts=0)
         try:
+            if action == "manual":
+                md = ep["manual_text"]
+                st = {"id": ep["id"], "code": ep["code"], "show": ep["show"], "title": ep["title"], "published": ep["published"],
+                      "durationSec": int(st.get("durationSec") or ep.get("duration_sec") or 0), "language": guess_lang(md),
+                      "transcriber": "人工分析（後台貼上）", "url": ep.get("url") or "", "audioUrl": ep.get("audio_url") or "",
+                      "description": (ep.get("description") or "")[:2000], "transcript": md, "chars": len(md), "truncated": False,
+                      "stage": "transcribed", "attempts": 0, "error": "", "retryAt": ep["retry_at"], "manual": True,
+                      "syncedAt": datetime.now(timezone.utc).isoformat()}
+                ref.set(st)
+                done["transcribed"] += 1
             if action == "transcribe":
                 md, dur, lang, engine = transcribe(ep, work, feeds)
                 st = {"id": ep["id"], "code": ep["code"], "show": ep["show"], "title": ep["title"], "published": ep["published"],
@@ -851,8 +981,8 @@ def main():
                 if prev >= MAX_ATTEMPTS + 1:
                     ref.update({"stage": "failed"})
             else:
-                ref.set({"id": ep["id"], "show": ep["show"], "title": ep["title"], "published": ep["published"], "url": ep.get("url") or "",
-                         "stage": "failed", "attempts": prev, "error": msg, "syncedAt": datetime.now(timezone.utc).isoformat()}, merge=True)
+                ref.set({"id": ep["id"], "code": ep.get("code") or "", "show": ep["show"], "title": ep["title"], "published": ep["published"],
+                         "url": ep.get("url") or "", "audioUrl": ep.get("audio_url") or "", "stage": "failed", "attempts": prev, "error": msg, "syncedAt": datetime.now(timezone.utc).isoformat()}, merge=True)
         finally:
             shutil.rmtree(work, ignore_errors=True)
     log(f"本輪：轉錄 {done['transcribed']}、筆記 {done['noted']}、失敗 {done['failed']}")

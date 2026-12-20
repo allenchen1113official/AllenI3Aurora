@@ -4,7 +4,8 @@
    四分頁：
      筆記    已完成的集數（同源 data/podnotes.json）：重點、康乃爾筆記、社群圖卡、PilotOne 草稿連結；
              點開可讀逐字稿（Firestore aurora_podcast_transcripts，管理者唯讀；不在前台公開）
-     處理進度 雲端管線（.github/workflows/podnotes.yml）每集的階段：已轉錄／筆記完成／失敗（aurora_podcast_transcripts 的 stage）
+     處理進度 雲端管線（.github/workflows/podnotes.yml）每集的階段：已轉錄／筆記完成／失敗（aurora_podcast_transcripts 的 stage）；
+             失敗的集數可按「自動分析」（重新轉錄＋寫筆記）或「人工分析」（貼上逐字稿／收聽筆記直接寫筆記），寫 aurora_podnotes/retry
      啟用節目 節目的新增／編輯／刪除，並勾選要做逐字稿＋筆記＋送審的節目（aurora_podnotes/shows；雲端管線每次執行時讀取）；
              內建清單來自網站 scripts/podcast/feeds.json，後台的新增／修改／刪除優先，後台沒設定的節目看 feeds.json 的 notes 欄位
      手動新增 指定「單一集」做筆記（aurora_podnotes/manual，最多 30 筆；雲端管線每輪優先處理、不看 36 小時時間窗、
@@ -535,37 +536,115 @@ function ManualTab() {
 }
 
 /* ---------------- 處理進度（雲端管線 podnotes.yml 寫在 aurora_podcast_transcripts 的 stage） ---------------- */
+/* 失敗（或寫筆記失敗）的集數可按：
+   自動分析＝失敗次數歸零、重新下載音檔轉錄＋Claude 寫筆記（已有逐字稿只重寫筆記）；
+   人工分析＝貼上自己的逐字稿／收聽筆記（aurora_podnotes_input/<集數ID>，僅管理者讀寫、不公開），管線跳過轉錄直接寫筆記送審。
+   請求寫 aurora_podnotes/retry {items:[{id, mode, at}]}（管線處理後在集數文件記 retryAt＝at），並寫 aurora_ops_requests 立即觸發 podnotes.yml。 */
 const STAGE = { transcribed: "已轉錄・待寫筆記", noted: "筆記完成・已送審", failed: "失敗" };
 const STAGE_COLOR = { transcribed: "var(--intelligence)", noted: "var(--success)", failed: "var(--danger)" };
+const RETRY_DOC = () => db.collection("aurora_podnotes").doc("retry");
+const INPUT_COLL = "aurora_podnotes_input";
+const RETRY_MAX = 30, INPUT_MIN = 200, INPUT_MAX = 250000;
+const MODE_LABEL = { auto: "自動分析", manual: "人工分析" };
 function ProgressTab() {
   const [rows, setRows] = useState(undefined);
-  useEffect(() => {
+  const [retry, setRetry] = useState([]);
+  const [open, setOpen] = useState("");          // 正在編輯人工分析的集數ID
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState("");
+  const [msg, setMsg] = useState({});           // {集數ID: [文字, 是否成功]}
+  const load = useCallback(() => {
     db.collection(TR_COLL).orderBy("syncedAt", "desc").limit(30).get()
       .then((q) => setRows(q.docs.map((d) => ({ id: d.id, ...d.data() }))))
       .catch((e) => setRows({ error: errText(e) }));
+    RETRY_DOC().get().then((d) => setRetry((d.exists && Array.isArray(d.data().items)) ? d.data().items : [])).catch(() => setRetry([]));
   }, []);
+  useEffect(load, [load]);
   if (rows === undefined) return <div style={{ color: "var(--text-3)", padding: 20 }}>載入中…</div>;
   if (rows.error) return <div style={{ color: "var(--danger)", padding: 12 }}>讀取失敗：{rows.error}</div>;
+  const byId = Object.fromEntries(rows.map((x) => [x.id, x]));
+  const pendingOf = (x) => retry.find((r) => r.id === x.id && r.at !== (x.retryAt || ""));
+  const canRetry = (x) => x.stage === "failed" || (x.stage === "transcribed" && x.error);
+  const say = (id, t, ok) => setMsg((m) => ({ ...m, [id]: [t, ok] }));
+
+  const submit = async (x, mode) => {
+    setBusy(x.id); say(x.id, "");
+    try {
+      const at = new Date().toISOString();
+      if (mode === "manual") {
+        const t = text.trim();
+        if (t.length < INPUT_MIN) { setBusy(""); return say(x.id, `內容至少 ${INPUT_MIN} 字（目前 ${t.length} 字）`); }
+        if (t.length > INPUT_MAX) { setBusy(""); return say(x.id, `內容最多 ${INPUT_MAX.toLocaleString()} 字（目前 ${t.length.toLocaleString()} 字）`); }
+        await db.collection(INPUT_COLL).doc(x.id).set({ transcript: t, updatedAt: at });
+      }
+      // 已處理過的請求（retryAt 已等於 at）與重複的集數先清掉，最多保留 30 筆
+      const keep = retry.filter((r) => r.id !== x.id && !(byId[r.id] && byId[r.id].retryAt === r.at));
+      const items = [...keep, { id: x.id, mode, at }].slice(-RETRY_MAX);
+      await RETRY_DOC().set({ items, updatedAt: at });
+      setRetry(items);
+      let t = `已排入${MODE_LABEL[mode]} ✓ 雲端管線下一輪（台北 10:17／13:47／20:17／22:47）會最優先處理。`;
+      try {
+        await db.collection("aurora_ops_requests").add({
+          workflow: "podnotes.yml", action: "dispatch", inputs: {}, note: `後台${MODE_LABEL[mode]} Podcast 集數 ${x.id}`.slice(0, 200), state: "queued", mode: "queue",
+          requestedBy: (typeof auth !== "undefined" && auth && auth.currentUser && auth.currentUser.email) || "", requestedAt: at,
+        });
+        t = `已排入${MODE_LABEL[mode]}並送出處理請求 ✓ 排程監控代理幾分鐘內會啟動雲端管線，` + (mode === "manual" ? "約 3～5 分鐘完成筆記並送 PilotOne 審核。" : "一集約需 10～20 分鐘。") + "可按「重新整理」查看。";
+      } catch (e) { t += `（送出立即處理請求失敗：${errText(e)}）`; }
+      say(x.id, t, true);
+      if (mode === "manual") { setOpen(""); setText(""); }
+    } catch (e) { say(x.id, "送出失敗：" + errText(e)); }
+    setBusy("");
+  };
+  const openManual = async (x) => {
+    if (open === x.id) { setOpen(""); return; }
+    setOpen(x.id); setText("");
+    try { const d = await db.collection(INPUT_COLL).doc(x.id).get(); if (d.exists) setText(d.data().transcript || ""); } catch (e) {}
+  };
+  const sbtn = { padding: "4px 10px", fontSize: 12 };
+
   return (
     <div>
       <div style={{ color: "var(--text-4)", fontSize: 12.5, marginBottom: 12, lineHeight: 1.7 }}>
         GitHub Actions「常聽 Podcast 重點筆記」每天台北 10:17／13:47／20:17／22:47 執行：下載音檔 → FunASR 逐字稿 → Claude 摘要與康乃爾筆記 → 圖卡與三平台文案 → PilotOne 送審。
         「已轉錄・待寫筆記」表示還沒設定 ANTHROPIC_API_KEY 或上一輪寫筆記失敗，下一輪會自動補做。
+        失敗的集數可按「自動分析」（失敗次數歸零、重新下載音檔轉錄並寫筆記）或「人工分析」（貼上自己的逐字稿／收聽筆記，跳過轉錄直接寫筆記送審）。
       </div>
+      <div style={{ marginBottom: 10 }}><button className="ad-btn ghost" style={sbtn} data-testid="pg-reload" onClick={() => { setRows(undefined); load(); }}>重新整理</button></div>
       {rows.length === 0 ? <div style={{ color: "var(--text-3)", padding: 12 }}>還沒有處理過任何一集。</div> : (
         <div style={{ display: "grid", gap: 8 }}>
-          {rows.map((x) => (
-            <div key={x.id} style={{ ...box, marginBottom: 0, padding: "12px 16px" }}>
-              <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                <span style={{ ...chip(false), color: STAGE_COLOR[x.stage] || "var(--text-2)" }}>{STAGE[x.stage] || x.stage || "—"}</span>
-                <span style={{ color: "var(--text-3)", fontSize: 12, fontFamily: "var(--font-mono)" }}>{x.id} · {tpeFmt(x.notedAt || x.syncedAt)}{x.chars ? ` · 逐字稿 ${x.chars.toLocaleString()} 字` : ""}{x.corrections ? ` · 校正 ${x.corrections} 處` : ""}</span>
+          {rows.map((x) => {
+            const pend = pendingOf(x), m = msg[x.id];
+            return (
+              <div key={x.id} data-testid="pg-row" style={{ ...box, marginBottom: 0, padding: "12px 16px" }}>
+                <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                  <span style={{ ...chip(false), color: STAGE_COLOR[x.stage] || "var(--text-2)" }}>{STAGE[x.stage] || x.stage || "—"}</span>
+                  {pend ? <span style={{ ...chip(false), color: "var(--illumination)" }}>已排入{MODE_LABEL[pend.mode]}・等待管線</span> : null}
+                  {x.manual ? <span style={chip(false)}>人工分析</span> : null}
+                  <span style={{ color: "var(--text-3)", fontSize: 12, fontFamily: "var(--font-mono)" }}>{x.id} · {tpeFmt(x.notedAt || x.syncedAt)}{x.chars ? ` · 逐字稿 ${x.chars.toLocaleString()} 字` : ""}{x.corrections ? ` · 校正 ${x.corrections} 處` : ""}</span>
+                  <div style={{ flex: 1 }} />
+                  {canRetry(x) ? <>
+                    <button className="ad-btn primary" style={sbtn} data-testid="pg-auto" disabled={!!busy} title="失敗次數歸零，重新下載音檔轉錄並寫筆記（已有逐字稿只重寫筆記）" onClick={() => submit(x, "auto")}>{busy === x.id ? "送出中…" : "自動分析"}</button>
+                    <button className="ad-btn ghost" style={sbtn} data-testid="pg-manual" disabled={!!busy} title="貼上逐字稿或收聽筆記，跳過轉錄直接寫筆記送審" onClick={() => openManual(x)}>{open === x.id ? "收合" : "人工分析"}</button>
+                  </> : null}
+                </div>
+                <div style={{ color: "var(--text-1)", fontWeight: 700, marginTop: 6 }}>{x.show}〈{x.title}〉</div>
+                {x.headline ? <div style={{ color: "var(--text-2)", fontSize: 13, marginTop: 2 }}>{x.headline}</div> : null}
+                {x.error ? <div style={{ color: "var(--danger)", fontSize: 12, marginTop: 4, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>（第 {x.attempts || 1} 次）{x.error}</div> : null}
+                {Array.isArray(x.check) && x.check.length ? <div style={{ color: "var(--illumination)", fontSize: 12, marginTop: 4 }}>待核對：{x.check.join("；")}</div> : null}
+                {open === x.id ? (
+                  <div style={{ marginTop: 10 }}>
+                    <div style={{ color: "var(--text-3)", fontSize: 12, marginBottom: 6 }}>貼上這集的逐字稿或你的收聽筆記（至少 {INPUT_MIN} 字；僅管理者可見、不在前台公開）。管線會跳過轉錄，直接用這份內容產生摘要、康乃爾筆記、圖卡與三平台文案送 PilotOne 審核。</div>
+                    <textarea className="ad-in" data-testid="pg-text" rows={10} style={{ width: "100%", fontSize: 13, lineHeight: 1.7 }} value={text} onChange={(e) => setText(e.target.value)} placeholder="逐字稿／收聽筆記…" />
+                    <div style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 6, flexWrap: "wrap" }}>
+                      <button className="ad-btn primary" style={sbtn} data-testid="pg-manual-submit" disabled={!!busy || text.trim().length < INPUT_MIN} onClick={() => submit(x, "manual")}>{busy === x.id ? "送出中…" : "送出人工分析"}</button>
+                      <span style={{ color: text.trim().length < INPUT_MIN ? "var(--text-4)" : "var(--success)", fontSize: 12 }}>{text.trim().length.toLocaleString()} 字</span>
+                    </div>
+                  </div>
+                ) : null}
+                {m && m[0] ? <div style={{ color: m[1] ? "var(--success)" : "var(--danger)", fontSize: 12.5, marginTop: 6 }}>{m[0]}</div> : null}
               </div>
-              <div style={{ color: "var(--text-1)", fontWeight: 700, marginTop: 6 }}>{x.show}〈{x.title}〉</div>
-              {x.headline ? <div style={{ color: "var(--text-2)", fontSize: 13, marginTop: 2 }}>{x.headline}</div> : null}
-              {x.error ? <div style={{ color: "var(--danger)", fontSize: 12, marginTop: 4, whiteSpace: "pre-wrap" }}>（第 {x.attempts || 1} 次）{x.error}</div> : null}
-              {Array.isArray(x.check) && x.check.length ? <div style={{ color: "var(--illumination)", fontSize: 12, marginTop: 4 }}>待核對：{x.check.join("；")}</div> : null}
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

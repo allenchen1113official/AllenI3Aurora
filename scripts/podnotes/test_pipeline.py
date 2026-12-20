@@ -355,6 +355,54 @@ class AsrTest(unittest.TestCase):
         self.assertTrue((P.HERE / "dict" / "熱詞.txt").exists())
 
 
+class RetryTest(unittest.TestCase):
+    """後台「處理進度」的自動分析／人工分析：aurora_podnotes/retry → 重新排入失敗的集數"""
+
+    def plan(self, reqs, states, inputs=None):
+        with mock.patch.object(P, "fetch", lambda url, timeout=60: RSS):
+            jobs, errs = P.plan_retries(reqs, states, FEEDS, inputs or {})
+        return [(e["id"], act, e["audio_url"]) for e, act in jobs], errs, jobs
+
+    def test_clean_and_pending(self):
+        reqs = P.clean_retries({"items": [{"id": "yutinghao-20261123", "mode": "auto", "at": "T1"}, {"id": "yutinghao-20261123", "mode": "manual", "at": "T2"},
+                                          {"id": "bad id", "mode": "auto", "at": "T"}, {"id": "a1-20261123", "mode": "evil", "at": "T"}, "x"]})
+        self.assertEqual(reqs, [{"id": "yutinghao-20261123", "mode": "auto", "at": "T1"}])
+        self.assertEqual(P.pending_retries(reqs, {"yutinghao-20261123": {"retryAt": "T1"}}), [])     # 已處理過這次請求
+        self.assertEqual(len(P.pending_retries(reqs, {"yutinghao-20261123": {"retryAt": "T0"}})), 1)
+
+    def test_auto_resolves_old_failure_without_audio_from_rss(self):
+        st = {"yutinghao-20261123": {"stage": "failed", "attempts": 2, "title": "B yesterday", "show": "游庭皓的財經皓角"}}
+        got, errs, jobs = self.plan([{"id": "yutinghao-20261123", "mode": "auto", "at": "T"}], st)
+        self.assertEqual((got, errs), ([("yutinghao-20261123", "transcribe", "https://cdn/b.mp3")], {}))
+        self.assertEqual(jobs[0][0]["retry_at"], "T")
+
+    def test_auto_uses_recorded_audio_and_reuses_transcript(self):
+        st = {"x-1-20261101": {"stage": "failed", "code": "x-1", "audioUrl": "https://cdn/z.mp3", "title": "Z", "transcript": "t"}}
+        got, errs, _ = self.plan([{"id": "x-1-20261101", "mode": "auto", "at": "T"}], st)
+        self.assertEqual(got, [("x-1-20261101", "note", "https://cdn/z.mp3")])          # 已有逐字稿：只重寫筆記
+
+    def test_auto_not_in_rss_reports_error(self):
+        got, errs, _ = self.plan([{"id": "yutinghao-20261101", "mode": "auto", "at": "T"}], {"yutinghao-20261101": {"stage": "failed"}})
+        self.assertEqual(got, [])
+        self.assertIn("人工分析", errs["yutinghao-20261101"])
+
+    def test_manual_needs_text_and_skips_audio(self):
+        req = [{"id": "norss-20261101", "mode": "manual", "at": "T"}]
+        st = {"norss-20261101": {"stage": "failed", "title": "某集", "show": "沒有RSS"}}
+        got, errs, _ = self.plan(req, st, {"norss-20261101": "太短"})
+        self.assertEqual(got, [])
+        self.assertIn("少於", errs["norss-20261101"])
+        got, errs, jobs = self.plan(req, st, {"norss-20261101": "內容" * 150})
+        self.assertEqual((got, errs), ([("norss-20261101", "manual", "")], {}))
+        self.assertEqual((jobs[0][0]["title"], jobs[0][0]["show"], len(jobs[0][0]["manual_text"])), ("某集", "沒有RSS", 300))
+
+    def test_failed_retries_recent_only(self):
+        now = datetime.now(timezone.utc)
+        st = {"a1-20261201": {"stage": "failed", "syncedAt": now.isoformat()}, "a2-20261201": {"stage": "noted", "syncedAt": now.isoformat()},
+              "a3-20261101": {"stage": "failed", "syncedAt": (now - timedelta(days=30)).isoformat()}}
+        self.assertEqual([r["id"] for r in P.failed_retries(st, "N")], ["a1-20261201"])
+
+
 class ChunkTest(unittest.TestCase):
     def test_offset_segs_shifts_time_and_drops_speaker(self):
         out = P.offset_segs([{"start": 1.5, "end": 3, "text": "a", "spk": 0}], 600)

@@ -21,7 +21,7 @@ uv tool install mlx-whisper --python 3.12 || uv tool upgrade mlx-whisper
 
 echo "== 3/5 FunASR 虛擬環境（中文）=="
 [ -x "$HOMEY/funasr-venv/bin/python" ] || uv venv "$HOMEY/funasr-venv" --python 3.11
-uv pip install --python "$HOMEY/funasr-venv/bin/python" -U funasr modelscope opencc-python-reimplemented torch torchaudio
+uv pip install --python "$HOMEY/funasr-venv/bin/python" -U funasr modelscope opencc-python-reimplemented "torch<2.16" "torchaudio<2.16"   # torch 2.16 移除 torch.jit.script，FunASR 無法載入
 
 echo "== 4/5 預先下載模型（第一次較久）=="
 ffmpeg -y -loglevel error -f lavfi -i "sine=frequency=440:duration=3" -ac 1 -ar 16000 "$HOMEY/tmp/warm.wav"

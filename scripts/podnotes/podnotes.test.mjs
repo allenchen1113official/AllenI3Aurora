@@ -43,9 +43,9 @@ test("前台資料不含逐字稿；Mac mini 引擎預設不掃 Podcast（避免
   assert.deepEqual(feeds.filter((s) => s.notes).map((s) => s.code).sort(), ["ailanren", "yutinghao", "zhaohua"]);
 });
 
-test("手動新增：規則只開放 shows／manual 兩份文件、後台與管線欄位一致、監控代理可觸發 podnotes.yml", async () => {
+test("手動新增：規則只開放 shows／manual／retry 三份文件、後台與管線欄位一致、監控代理可觸發 podnotes.yml", async () => {
   const rules = readFileSync("firebase/firestore.rules", "utf8");
-  assert.match(rules, /allow write: if isOwner\(\) && \(doc == 'shows' \|\| doc == 'manual'\)\s+&& request\.resource\.data\.keys\(\)\.hasOnly\(\['items', 'updatedAt'\]\)\s+&& request\.resource\.data\.items is list && request\.resource\.data\.items\.size\(\) <= 30;/);
+  assert.match(rules, /allow write: if isOwner\(\) && \(doc == 'shows' \|\| doc == 'manual' \|\| doc == 'retry'\)\s+&& request\.resource\.data\.keys\(\)\.hasOnly\(\['items', 'updatedAt'\]\)\s+&& request\.resource\.data\.items is list && request\.resource\.data\.items\.size\(\) <= 30;/);
   assert.doesNotMatch(rules, /doc == 'manual_status'/, "manual_status 只能由管線（Admin SDK）寫");
   const jsx = readFileSync("admin/podnotes.jsx", "utf8");
   const py = readFileSync("scripts/podnotes/pipeline.py", "utf8");
@@ -65,6 +65,37 @@ test("手動新增：規則只開放 shows／manual 兩份文件、後台與管�
   assert.match(req, /state: "queued", mode: "queue"/);
   const white = rules.match(/function opsReqFields\(\) \{\s+return \[([\s\S]*?)\];/)[1];
   for (const k of req.match(/\b([a-zA-Z]+):/g).map((x) => x.slice(0, -1)).filter((k) => !["typeof"].includes(k))) assert.ok(white.includes(`'${k}'`), `aurora_ops_requests 欄位 ${k} 不在規則白名單`);
+});
+
+test("處理進度：自動分析／人工分析的後台、規則、管線三處一致", () => {
+  const rules = readFileSync("firebase/firestore.rules", "utf8");
+  const jsx = readFileSync("admin/podnotes.jsx", "utf8");
+  const py = readFileSync("scripts/podnotes/pipeline.py", "utf8");
+  assert.match(py, /RETRY_DOC = \("aurora_podnotes", "retry"\)/);
+  assert.match(jsx, /const RETRY_DOC = \(\) => db\.collection\("aurora_podnotes"\)\.doc\("retry"\);/);
+  assert.match(py, /INPUT_COLL = "aurora_podnotes_input"/);
+  assert.match(jsx, /const INPUT_COLL = "aurora_podnotes_input";/);
+  assert.equal(jsx.match(/RETRY_MAX = (\d+)/)[1], py.match(/RETRY_MAX = (\d+)/)[1]);
+  assert.equal(jsx.match(/INPUT_MIN = (\d+)/)[1], py.match(/MANUAL_MIN_CHARS = (\d+)/)[1]);
+  assert.equal(jsx.match(/INPUT_MAX = (\d+)/)[1], py.match(/MAX_TRANSCRIPT = (\d+)/)[1]);
+  // 人工分析的內容不公開：只有管理者讀寫、欄位白名單與長度上限與後台一致
+  const block = rules.match(/match \/aurora_podnotes_input\/\{doc\} \{([\s\S]*?)\n    \}/)[1];
+  assert.match(block, /allow read, delete: if isOwner\(\);/);
+  assert.doesNotMatch(block, /if true/);
+  assert.match(block, /hasOnly\(\['transcript', 'updatedAt'\]\)/);
+  assert.equal(block.match(/transcript\.size\(\) <= (\d+)/)[1], jsx.match(/INPUT_MAX = (\d+)/)[1]);
+  assert.match(jsx, /db\.collection\(INPUT_COLL\)\.doc\(x\.id\)\.set\(\{ transcript: t, updatedAt: at \}\)/);
+  assert.match(jsx, /RETRY_DOC\(\)\.set\(\{ items, updatedAt: at \}\)/);
+  const reqs = [...jsx.matchAll(/collection\("aurora_ops_requests"\)\.add\(\{([\s\S]*?)\}\);/g)].map((m) => m[1]);
+  assert.equal(reqs.length, 2);
+  const white = rules.match(/function opsReqFields\(\) \{\s+return \[([\s\S]*?)\];/)[1];
+  for (const k of reqs[1].match(/\b([a-zA-Z]+):/g).map((x) => x.slice(0, -1))) assert.ok(white.includes(`'${k}'`), `aurora_ops_requests 欄位 ${k} 不在規則白名單`);
+  assert.match(reqs[1], /workflow: "podnotes\.yml", action: "dispatch", inputs: \{\}/);
+  // workflow：torch 釘在 2.16 以下、自檢步驟、retry_failed 手動輸入
+  const wf = readFileSync(".github/workflows/podnotes.yml", "utf8");
+  assert.match(wf, /"torch<2\.16"/);
+  assert.match(wf, /hasattr\(torch\.jit, "script"\)/);
+  assert.match(wf, /retry_failed && '--retry-failed'/);
 });
 
 test("啟用節目 CRUD：後台、首頁 RSS 同步、雲端管線三處的節目欄位與合併規則一致", async () => {
