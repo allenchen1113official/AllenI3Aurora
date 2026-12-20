@@ -1,5 +1,190 @@
 [
   {
+    "ymd": "20261220",
+    "date": "2026.12.20",
+    "dateLabel": "2026/12/20（日）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.20 AI 模型廠商開始對「誰能拿 AI 做什麼研究」設限：Anthropic 宣布下一代 Opus 起擋下 LLM 預訓練研究協助，Hacker News 上的討論與反彈同步升溫。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "AI 模型廠商開始對「誰能拿 AI 做什麼研究」設限：Anthropic 宣布下一代 Opus 起擋下 LLM 預訓練研究協助，Hacker News 上的討論與反彈同步升溫。",
+      "美國國會兩院通過《聯網車輛安全法》，至少 15 年禁止中國車輛與特定車用軟硬體，聯網車與 V2X 供應鏈要重新盤點。",
+      "美股本週靠晶片股反彈止跌（S&P 500 美東 12/17 收盤 +3.2%），台股 12/18 外資回補逾 207 億元，但 PTT 鄉民多認為是指數調整效應。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "Anthropic 擴大 AI 研究防護：下一代 Opus 起不協助 LLM 預訓練研究",
+            "text": "Anthropic 12/18 公告，將封鎖 Claude 協助大型語言模型預訓練相關工作（訓練資料、tokenizer、架構、優化器與擴展），從下一代 Opus 開始預設套用，被擋的請求會改由較舊模型處理；金融模型、推薦系統等非 LLM 研究不在目標內。這是模型廠商首次大規模按「研究類型」限制用途，HN 原站該則超過 600 分、650 則留言，社群熱議多聚焦開放研究與誤擋風險。",
+            "sources": [
+              {
+                "name": "Anthropic",
+                "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+              }
+            ]
+          },
+          {
+            "title": "Google 推出 Gemini Helium：主打低延遲與省 token",
+            "text": "Google 12/18 發布 Gemini Helium，鎖定高流量、平行子代理與日常任務，官方稱在與 Gemini Hydrogen 相當的智能分數下少用逾 40% 輸出 token，內部程式測試估計成本降低 20%–30%。對大量呼叫 API 的企業來說，推論成本仍是 AI 落地的關鍵變數。",
+            "sources": [
+              {
+                "name": "Google Blog",
+                "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+              }
+            ]
+          },
+          {
+            "title": "OpenAI 發布 GPT-Live-1.2，加入全雙工視訊對話",
+            "text": "OpenAI 推出 GPT-Live-1.2，標題主打「全雙工視訊」，即使用者與模型可同時說話、看畫面而不必輪流。即時語音／視訊代理是客服、教育與車載介面的下一個戰場，HN 原站約 460 分。",
+            "sources": [
+              {
+                "name": "OpenAI",
+                "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "美國國會通過《聯網車輛安全法》：至少 15 年禁中國車",
+            "text": "眾議院 12/18 上午、參議院同日深夜通過，法案禁止與中國、俄羅斯、伊朗、北韓相關的車輛及特定車用軟硬體在美進口、製造與銷售，至少 15 年；法案已送川普簽署，報導稱可能週一舉行簽署儀式。這把 2025 年 1 月的行政規定法制化，聯網車、車載通訊與 V2X 設備供應鏈都要重新做來源審查。",
+            "sources": [
+              {
+                "name": "WBBJ",
+                "url": "https://www.wbbjtv.com/2026/12/19/congress-votes-ban-chinese-vehicles-least-15-years/"
+              }
+            ]
+          },
+          {
+            "title": "FAA 空管 AI 工具 SMART 遭吹哨：建議與管制員判斷相衝突",
+            "text": "一名空中交通管制員向國會提出吹哨揭露，指 FAA 匆促上線的 AI 工具 SMART 今年秋季多次給出與現場專家判斷矛盾的建議，增加工作負擔與風險。交通控制導入 AI 時，人機分工與責任歸屬仍是 ITS 系統設計的核心問題。",
+            "sources": [
+              {
+                "name": "TechCrunch",
+                "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "斐濟聖嬰乾旱延長災害狀態",
+            "text": "斐濟 11 月中因聖嬰現象引發的乾旱宣布全國災害狀態，近日再延長。今年聖嬰被預測可能是數十年來最強之一，島國供水韌性與緊急配水調度成為焦點，也提醒水務單位要把氣候極端值納入供水規劃。",
+            "sources": [
+              {
+                "name": "BBC",
+                "url": "https://www.bbc.co.uk/news/articles/cknv4v5pg1leo?at_medium=RSS&at_campaign=rss"
+              }
+            ]
+          },
+          {
+            "title": "美國 Central Alabama Water 評估智慧水表計畫，安裝估價近 7,000 萬美元",
+            "text": "該水公司 12 月董事會聽取智慧水表（AMI）簡報，目標是在下一期帳單前就通知用戶漏水，並把抄表人力轉向檢漏與維護；但經費尚未到位，對用戶水費的影響也還沒估算。中型水務投資 AMI 的效益與財務壓力，正是各地水公司共同的課題。",
+            "sources": [
+              {
+                "name": "ABC 33/40",
+                "url": "https://abc3340.com/news/local/central-alabama-water-weighs-smart-meter-plan-with-nearly-70m-installation-estimate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "Redis 證實 GitHub 遭入侵，被劫持帳號波及套件簽章金鑰",
+            "text": "Redis 證實其 GitHub 帳號被劫持，攻擊觸及套件簽章金鑰，HN 原站逾 320 分。簽章金鑰是軟體供應鏈信任的根，使用 Redis 套件的團隊應留意官方的金鑰輪替與驗證公告。",
+            "sources": [
+              {
+                "name": "KnoxCall",
+                "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key"
+              }
+            ]
+          },
+          {
+            "title": "CockroachDB 新版本將轉為閉源",
+            "text": "Cockroach Labs 宣布新版本原始碼不再公開，HN 原站逾 400 分、245 則留言。繼多個資料庫改授權後，又一例開源商業模式的轉向，自建部署的團隊需評估長期授權風險。",
+            "sources": [
+              {
+                "name": "Cockroach Labs",
+                "url": "https://www.cockroachlabs.com/blog/source-code-protection/"
+              }
+            ]
+          },
+          {
+            "title": "1Password 因假求職面試釀資安事件，將停用企業 Linux 設備",
+            "text": "The Register 報導，1Password 在一次以假面試為手法的入侵後，決定淘汰公司內部的 Linux 設備。社交工程鎖定工程師的手法越來越精緻，端點管控政策也跟著收緊。",
+            "sources": [
+              {
+                "name": "The Register",
+                "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "美股晶片股大反彈：S&P 500 單日 +3.2%（美東 12/17 收盤）",
+            "text": "美東 12/17 收盤，S&P 500 漲 3.2% 至 7,196.60 點，那斯達克漲 4.1% 至 24,420.18 點，道瓊漲 2.2% 至 48,973.79 點，由輝達領漲、美光財報前走強。這是三週多來最好的一天，但本月 AI 獲利疑慮與升息預期仍讓指數大幅震盪。（今天週日，美股休市，無夜盤數字。）",
+            "sources": [
+              {
+                "name": "La Nación／AP",
+                "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12172026-nid17122026/"
+              }
+            ]
+          },
+          {
+            "title": "台股 12/18 收 38,437 點，外資由賣轉買 207 億元",
+            "text": "台股 12/18 上漲 170.15 點，收 38,437.38 點，早盤一度漲逾千點；外資買超 207.71 億元，主要買金融股並買超台積電 6,480 張，調節台塑、聯電、華邦電。當天適逢富時台灣指數季度調整生效，尾盤量能放大。",
+            "sources": [
+              {
+                "name": "中央社",
+                "url": "https://www.cna.com.tw/news/afe/202612180287.aspx"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：PTT 鄉民看外資買超——「賣超 3 兆、買超 207 億」",
+            "text": "PTT 股票板轉貼外資買超新聞的討論串中，多數推文認為這是 ETF 與指數換股帶動、參考意義不大，也有人提到外資今年累積賣超規模龐大；同板另有〈Anthropic 擬貸 170 億美元購輝達晶片〉等 AI 資本支出話題受關注。美國散戶方面，[媒體整理](https://www.aol.com/articles/pypl-djt-mu-more-5-143052981.html)本週（12/15–12/19） X 與 r/WallStreetBets 熱門標的包括 PYPL、DJT、MU（社群熱議，媒體轉述）。以上為社群看法，非事實陳述。",
+            "sources": [
+              {
+                "name": "PTT 股票板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1797687209.A.3C4.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1fUixhJOQlF9D8rs50FTzcuHw9d_mHPFK/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-20T03:57:23.208Z"
+  },
+  {
     "ymd": "20261219",
     "date": "2026.12.19",
     "dateLabel": "2026/12/19（六）",

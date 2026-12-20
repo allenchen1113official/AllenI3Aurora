@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T11:27:31.187Z",
+ "updatedAt": "2026-12-20T03:57:51.298Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP521 – Claude 老闆上《60 分鐘》：說沒有危險模型，隔天報告不一樣｜Dario Amodei 專訪重點",
-   "date": "2026.12.19",
-   "duration": "10m",
+   "title": "EP522 – Context Engineering 從 LLM 原理講起：塞得進去，不等於用得上｜Stanford 史丹佛 CS329Z 第二堂精華",
+   "date": "2026.12.20",
+   "duration": "20m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/09115034-f227-40a9-9a0a-826f97a02155",
-   "summary": "「你手上有沒有危險到不能發布的模型？」「沒有。」說這句話的是 Anthropic 共同創辦人兼執行長 Dario Amodei —— Anthropic 就是做 Claude 的公司。這一集整理他接受 CBS《60 分鐘》記者 Ross Douthat 專訪（2026 年 12 月 13 日播出）的重點：五個問題裡，哪幾題他正面回答、哪幾題他閃掉，再對照 Anthropic 12 月 10 日自己發的風險報告。",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/4c5952e5-3c50-4796-9d74-52b1b2734627",
+   "summary": "有人讓 AI agent 整理收件匣，交代「刪信前先問我」。信太多，系統把前面的對話壓縮成摘要，那句交代被丟掉，agent 就直接開始刪信。史丹佛 CS329Z〈Engineering AI Agents〉第二堂，由史丹佛 NLP 博士生、DSPy 核心貢獻者 Michael Ryan 主講，從大型語言模型怎麼運作講起，最後收在 context engineering。這一集整理這堂課的重點。",
    "status": "published",
    "source": "rss"
   },
