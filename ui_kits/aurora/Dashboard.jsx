@@ -272,7 +272,8 @@
 
   /* 待讀清單卡：數值＝「閱讀、啟發、實踐、進擊的艾倫」區塊（K.reading，後台 aurora_reading）的實際篇數，
      點擊捲到該區塊。後台 aurora_stats 該列的 value／delta／link 一律不採用，只沿用標籤、單位、色調。 */
-  const isReadingStat = (s) => /待讀/.test(s.label || "");
+  const isReadingStat = (s) => /待讀|閱讀．啟發/.test(s.label || "");
+  const READING_LABEL = "閱讀．啟發．實踐"; // 2026-12-20 Allen：「待讀清單」改名，不論 Firestore 舊標籤一律顯示此名
   const READING_ANCHOR = "reading-section";
 
   // 以「運動」或 Firestore 舊值「深度工作」或 Garmin 連結辨識該卡。
@@ -1155,7 +1156,7 @@
                 if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
               };
               return (
-                <StatCard key={i} label={s.label || "待讀清單"} value={String(rd.length)} unit={s.unit || "篇"} delta={undefined} deltaMode={s.mode} tone={s.tone}
+                <StatCard key={i} label={READING_LABEL} value={String(rd.length)} unit={s.unit || "篇"} delta={undefined} deltaMode={s.mode} tone={s.tone}
                   icon={<I.arrow size={16} />}
                   onClick={goReading} role="link" tabIndex={0}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goReading(); } }}
