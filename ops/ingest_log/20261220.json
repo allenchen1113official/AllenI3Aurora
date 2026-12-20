@@ -22,6 +22,26 @@
       }
     },
     {
+      "id": "cs_noon_20261220",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_weekly_20261220",
       "topic": "weekly",
       "queueState": "done",
@@ -44,7 +64,7 @@
     {
       "id": "cs_pn-caijing-20261217_20261220",
       "topic": "pn-caijing-20261217",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116966245524851",
@@ -56,15 +76,15 @@
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhJ9L9bjevE",
         "error": null
       }
     },
     {
       "id": "cs_pn-caijing-20261218_20261220",
       "topic": "pn-caijing-20261218",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116966371524851",
@@ -76,15 +96,15 @@
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhJ9OFkjWnm",
         "error": null
       }
     },
     {
       "id": "cs_pn-caijing-20261219_20261220",
       "topic": "pn-caijing-20261219",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122116966605524851",
@@ -96,8 +116,8 @@
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhJ9QRmDXYO",
         "error": null
       }
     },
@@ -251,6 +271,20 @@
       "auto": false,
       "producedAt": "2026-12-20T08:08:24+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/20（週日）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_noon_20261220",
+      "topic": "noon",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T11:34:42+08:00",
+      "title": "13 則午間必讀：AI 開始限制「研究用途」、美國 15 年禁中國聯網車，為什麼科技人和投資人都該看？",
       "channels": [
         "fb",
         "ig",
@@ -412,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-20T03:41:52.779Z"
+  "generatedAt": "2026-12-20T03:56:24.048Z"
 }
