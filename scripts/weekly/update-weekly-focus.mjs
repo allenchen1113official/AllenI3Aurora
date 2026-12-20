@@ -1,5 +1,6 @@
 /* =====================================================================
    首頁「本週關注動態」— 產出 data/weekly-focus.json（純邏輯在 weekly-focus-core.mjs）
+   ＋台股大戶籌碼週報成品頁資料 data/whale.json（純邏輯在 whale-core.mjs，whale.html 讀取）
 
    由 focus-update.yml 執行，須排在 update-weekly.mjs 之後（讀它寫好的 data/weekly.json）：
      git fetch --depth 1 origin content:refs/remotes/origin/content
@@ -9,12 +10,14 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { buildWeeklyFocus, WHALE_ROOT } from "./weekly-focus-core.mjs";
+import { buildWhale } from "./whale-core.mjs";
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const REF = arg("--ref", "origin/content");
 const OUT = arg("--out", "data/weekly-focus.json");
 const WEEKLY = arg("--weekly", "data/weekly.json");
+const WHALE_OUT = arg("--whale-out", "data/whale.json");
 const REPO = process.env.GITHUB_REPOSITORY || "allenchen1113official/AllenI3Aurora";
 const git = (...a) => execFileSync("git", ["-c", "core.quotePath=false", ...a], { encoding: "utf8", maxBuffer: 32 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
 const readJson = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
@@ -36,6 +39,16 @@ try {
     } catch (e) { console.error(`略過 ${p}：${e.message}`); }
   }
 } catch { console.error(`讀不到 ${REF} 的 ${WHALE_ROOT}/ → 只用艾倫極光週報。`); }
+
+/* 成品頁資料：content 分支讀不到或解析不出任何一期時沿用既有檔案 */
+const whaleData = buildWhale({ whales, tree, repo: REPO });
+if (whaleData) {
+  const prevW = readJson(WHALE_OUT);
+  if (!prevW || stable(prevW) !== stable(whaleData)) {
+    writeFileSync(WHALE_OUT, JSON.stringify(whaleData, null, 2) + "\n");
+    console.log(`已寫入 ${WHALE_OUT}：${whaleData.count} 期，最新 ${whaleData.latest.folder}`);
+  } else console.log(`${WHALE_OUT} 無變動。`);
+} else console.error(`台股大戶籌碼週報沒有可用的期別 → ${WHALE_OUT} 不更新。`);
 
 const prev = readJson(OUT);
 const data = buildWeeklyFocus({ weekly: readJson(WEEKLY), whales, tree, repo: REPO });

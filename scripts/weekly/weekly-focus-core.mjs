@@ -3,7 +3,7 @@
 
    來源：
      艾倫極光週報      data/weekly.json 的 history（update-weekly.mjs 已從 content 分支產出），連 weekly.html?wk=
-     台股大戶籌碼週報  content 分支 content/tw-whale-weekly/<YYYYMMDD>/manifest.json＋fb.txt，連 FB 圖卡（_publish JPEG 優先）
+     台股大戶籌碼週報  content 分支 content/tw-whale-weekly/<YYYYMMDD>/manifest.json＋fb.txt，連成品頁 whale.html?wk=（2026-12-21 起；資料 data/whale.json 見 whale-core.mjs）
    輸出 data/weekly-focus.json：
      items[]   最新 3 則（兩系列合併、依日期新到舊），欄位同 data/focus.json 的 items
      archive[] 第 4 則起的歷期（最多 20 則）：{ date, tag, title, link }，首頁以「歷期彙整」可展開清單呈現
@@ -19,7 +19,6 @@ const arr = (v) => (Array.isArray(v) ? v : []);
 const ymd8 = (v) => /^\d{8}$/.test(String(v || ""));
 const dot = (y) => `${y.slice(0, 4)}.${y.slice(4, 6)}.${y.slice(6, 8)}`;
 const wd = (y) => WD[new Date(Date.UTC(+y.slice(0, 4), +y.slice(4, 6) - 1, +y.slice(6, 8))).getUTCDay()];
-const NAME = /^[^/\\]+\.(png|jpe?g)$/i;
 
 export function weeklyItem(w) {
   if (!w || !ymd8(w.runDate) || !w.headline) return null;
@@ -42,18 +41,10 @@ export function whaleDesc(fb) {
   return str(hit.replace(/^📊\s*/, ""), 120);
 }
 
-export function whaleItem({ folder, manifest, fb, tree, repo, ref = "content" }) {
+export function whaleItem({ folder, manifest, fb }) {
   if (!ymd8(folder) || !manifest || !manifest.title) return null;
-  const dir = `${WHALE_ROOT}/${folder}/`;
-  const url = (rel) => `https://raw.githubusercontent.com/${repo}/${ref}/${dir}${rel.split("/").map(encodeURIComponent).join("/")}`;
-  const imgs = arr(manifest.platforms && manifest.platforms.fb && manifest.platforms.fb.images).map(String).filter((n) => NAME.test(n));
-  let link = "";
-  for (const n of imgs) {
-    const jpg = "_publish/" + n.replace(/\.(png|jpe?g)$/i, ".jpg");
-    if (tree.includes(dir + jpg)) { link = url(jpg); break; }
-    if (tree.includes(dir + n)) { link = url(n); break; }
-  }
-  const desc = whaleDesc(fb);
+  const link = `${SITE}whale.html?wk=${folder}`;   // 成品頁（表格＋全部圖卡），不再直接連單張 FB 圖卡
+  const desc = whaleDesc(fb).replace(/。+$/, "");
   return {
     tag: "籌碼", tone: "intelligence", icon: "compass",
     title: `台股大戶籌碼週報｜${str(manifest.title, 80)}`,

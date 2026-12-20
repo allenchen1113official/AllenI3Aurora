@@ -13,12 +13,10 @@ test("whaleDesc 取 📊 摘要行", () => {
   assert.equal(whaleDesc(""), "");
 });
 
-test("whaleItem：連 _publish JPEG，沒有圖卡就不給連結", () => {
+test("whaleItem：連成品頁 whale.html?wk=，格式不符回 null", () => {
   const w = whale("20261219");
-  const tree = [`content/tw-whale-weekly/20261219/_publish/WhaleWeekly_FB_20261219.jpg`];
-  assert.match(whaleItem({ ...w, tree, repo: REPO }).link, /_publish\/WhaleWeekly_FB_20261219\.jpg$/);
-  assert.equal(whaleItem({ ...w, tree: [], repo: REPO }).link, "");
-  assert.equal(whaleItem({ folder: "x", manifest: {}, fb: "", tree: [], repo: REPO }), null);
+  assert.match(whaleItem(w).link, /\/whale\.html\?wk=20261219$/);
+  assert.equal(whaleItem({ folder: "x", manifest: {}, fb: "" }), null);
 });
 
 test("buildWeeklyFocus：兩系列合併依日期新到舊，前 3 則顯示、其餘進歷期彙整", () => {
@@ -41,7 +39,7 @@ test("串接：首頁讀 weekly-focus.json、focus-update 在週報後執行並�
   assert.match(dash, /title="本週關注動態"/);
   const fu = read(".github/workflows/focus-update.yml");
   assert.ok(fu.indexOf("update-weekly.mjs") < fu.indexOf("update-weekly-focus.mjs"));
-  assert.match(fu, /git add data\/weekly\.json data\/weekly-focus\.json/);
+  assert.match(fu, /git add data\/weekly\.json data\/weekly-focus\.json data\/whale\.json/);
   assert.match(read(".github/workflows/social-publish.yml"), /content_tree tw-whale-weekly/);
   const j = JSON.parse(read("data/weekly-focus.json"));
   assert.ok(j.items.length >= 1 && j.items.length <= SHOW);

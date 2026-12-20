@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T14:02:27.874Z",
+  "updatedAt": "2026-12-20T17:31:24.337Z",
   "items": [
     {
       "tag": "週報",
@@ -16,10 +16,10 @@
       "tone": "intelligence",
       "icon": "compass",
       "title": "台股大戶籌碼週報｜7 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
-      "desc": "集保 12/11（週五） vs 12/18（週五），≥400 張大戶持股比率：上市 4 檔、上櫃 3 檔一週增加超過 3 個百分點。",
-      "summary": "台股大戶籌碼週報 2026/12/19：7 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏。集保 12/11（週五） vs 12/18（週五），≥400 張大戶持股比率：上市 4 檔、上櫃 3 檔一週增加超過 3 個百分點。。集保 ≥400 張大戶持股比率週變化，公開資料彙整，非投資建議。",
+      "desc": "集保 12/11（週五） vs 12/18（週五），≥400 張大戶持股比率：上市 4 檔、上櫃 3 檔一週增加超過 3 個百分點",
+      "summary": "台股大戶籌碼週報 2026/12/19：7 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏。集保 12/11（週五） vs 12/18（週五），≥400 張大戶持股比率：上市 4 檔、上櫃 3 檔一週增加超過 3 個百分點。集保 ≥400 張大戶持股比率週變化，公開資料彙整，非投資建議。",
       "meta": "2026.12.19（六） · 每週集保資料更新",
-      "link": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20261219/_publish/WhaleWeekly_FB_2026-12-19.jpg"
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/whale.html?wk=20261219"
     },
     {
       "tag": "週報",
@@ -37,7 +37,7 @@
       "date": "2026.12.12",
       "tag": "籌碼",
       "title": "台股大戶籌碼週報｜3 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
-      "link": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20261212/_publish/WhaleWeekly_FB_2026-12-12.jpg"
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/whale.html?wk=20261212"
     },
     {
       "date": "2026.12.06",
@@ -49,13 +49,13 @@
       "date": "2026.12.05",
       "tag": "籌碼",
       "title": "台股大戶籌碼週報｜14 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
-      "link": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20261205/_publish/WhaleWeekly_FB_2026-12-05.jpg"
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/whale.html?wk=20261205"
     },
     {
       "date": "2026.11.28",
       "tag": "籌碼",
       "title": "台股大戶籌碼週報｜1 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
-      "link": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20261128/_publish/WhaleWeekly_FB_2026-11-28.jpg"
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/whale.html?wk=20261128"
     },
     {
       "date": "2026.11.28",
@@ -67,13 +67,13 @@
       "date": "2026.11.24",
       "tag": "籌碼",
       "title": "台股大戶籌碼週報｜4 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
-      "link": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20261124/_publish/WhaleWeekly_FB_2026-11-24.jpg"
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/whale.html?wk=20261124"
     },
     {
       "date": "2026.11.19",
       "tag": "籌碼",
       "title": "台股大戶籌碼週報｜21 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
-      "link": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20261119/_publish/WhaleWeekly_FB_2026-11-19.jpg"
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/whale.html?wk=20261119"
     }
   ],
   "total": 10
