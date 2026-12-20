@@ -6,6 +6,8 @@ paths:
   - "scripts/update-issues.mjs"
   - "scripts/prebrief/**"
   - "scripts/noon/**"
+  - "scripts/revenue3up/**"
+  - "revenue3up.html"
   - "scripts/heatmap/**"
   - "scripts/issue-daily.test.mjs"
   - "scripts/admin-daily.test.mjs"
@@ -32,3 +34,4 @@ paths:
 - 艾倫極光午報上網站（2026-12-02）：`focus-update.yml` → `scripts/noon/update-noon.mjs`（純邏輯 `noon-core.mjs`；**須排在 `update-focus.mjs` 之前**）讀 Drive `newsletter/noon/<YYYYMMDD>/艾倫極光午報_<YYYYMMDD>.md`（台北今日或最近一期）→ `data/noon.json`（最新一期：午間重點＋各主題新聞，每則標題／內文／多個來源）＋`data/noon-archive.json`（近 30 期完整內容）；前台 `noon.html`（`?d=<YYYYMMDD>` 看歷期，一律 DOM API 建節點）；`update-focus.mjs` 讀 `data/noon.json` 把「午報」卡片排在「日報」之後（今日關注動態第六則，本期報報日報分頁自動多一則）。`social-publish.yml` 匯入後偵測 `content/noon` 有變動即觸發 `focus-update.yml`（與週報共用 `weekly_sync`）。午報**不屬於電子報日報的五個訂閱主題**，`focusItems` 會略過、不會寄出；要寄需四處加主題 key。排程監控 `DATA_CHECKS.noon`（readyAt 18:00）。測試 `node --test scripts/noon/noon.test.mjs`。
 - 熱力圖完成通知信（2026-12-16）：`focus-update.yml` 在 `update-focus.mjs` 之後執行 `scripts/heatmap/notify-heatmap.mjs`，`data/heatmap.json` 的 date＝台北今天、上市／上櫃 Drive 圖都已接上、且 `notified.date` 不是今天時，以電子報 SMTP Secrets 寄一封艾倫報報品牌（`mail/template.mjs` 的 `shell`）的完成通知給 `PILOTONE_NOTIFY_EMAIL`，寄成功才寫 `notified` 隨同提交（失敗下一輪重試）。用來取代 Claude 排程預設的英文完成信。純邏輯 `scripts/heatmap/notify-core.mjs`，測試 `node --test scripts/heatmap/notify.test.mjs`。
 - 熱力圖指數（2026-12-16）：`update-focus.mjs` 更新 `data/heatmap.json` 時，以 `scripts/heatmap/index-parse.mjs` 從當日 `SocialPost_Listed／OTC` 文案解析加權／櫃買指數（收盤、漲跌點數、漲跌幅）並重組 `note`、寫 `indexDate`；取不到就清空（前台卡片隱藏），不沿用舊值。之前這些欄位從未更新、停在 2026/08/14 範例值。上櫃文案常沒有櫃買指數數字，屆時只顯示加權。
+- 本月關注動態（2026-12-20）：首頁「今日關注動態」下方另一區塊（kicker 同為「INSIGHT · 洞察」，`Dashboard.jsx` 的 `useFocusLive(MONTHLY_FOCUS_JSON_URL)`＋共用卡片 `FocusItemCard`），讀同源 `data/monthly-focus.json`（欄位同 focus.json 的 items；讀不到就不顯示）。由 `focus-update.yml` → `scripts/revenue3up/update-revenue3up.mjs`（純邏輯 `site-core.mjs`，須排在 `update-monthly.mjs` 之後）產出：極光月報・營收三升選股（content 分支 `content/revenue3up/<YYYYMMDD>/manifest.json` 的 `site` 區塊，StockAdvisor `revenue_screen/pilotone.py` 每月 20 日送審時寫入 → `data/revenue3up.json`，詳情頁 `revenue3up.html?m=<YYYYMM>`）＋艾倫極光月報 `data/monthly.json` 最新一期，依出刊日新到舊。2026-12-20 首期送審包沒有 `site` 區塊，`data/revenue3up.json` 由分析檔手動種入，之後只從該送審包補圖卡。`social-publish.yml` 的 `weekly_tree` 偵測 `content/revenue3up` 變動即觸發 focus-update。不寄信、不進本期報報日報分頁。測試 `node --test scripts/revenue3up/site.test.mjs`。
