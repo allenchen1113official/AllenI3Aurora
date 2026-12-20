@@ -67,6 +67,8 @@ jobs:
         run: node scripts/monthly/update-monthly.mjs
       - name: 更新極光月報・營收三升選股 data/revenue3up.json＋首頁本月關注動態 data/monthly-focus.json（須在月報之後）
         run: node scripts/revenue3up/update-revenue3up.mjs
+      - name: 更新首頁本週關注動態 data/weekly-focus.json（艾倫極光週報＋台股大戶籌碼週報；須在週報之後）
+        run: node scripts/weekly-focus/update-weekly-focus.mjs
       - name: 讀取 Drive 並更新艾倫極光午報 data/noon.json（須在 focus.json 之前，卡片讀這份）
         env:
           GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
@@ -102,7 +104,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json data/dailypick/history.json data/dailypick/picks data/weekly.json data/monthly.json data/revenue3up.json data/monthly-focus.json data/noon.json data/noon-archive.json data/prebrief assets/ytnotes)" ]]; then
+          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json data/dailypick/history.json data/dailypick/picks data/weekly.json data/monthly.json data/revenue3up.json data/monthly-focus.json data/weekly-focus.json data/noon.json data/noon-archive.json data/prebrief assets/ytnotes)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A assets/ytnotes 2>/dev/null || true
@@ -111,7 +113,7 @@ jobs:
             if [[ -n "$(git status --porcelain data/dailypick/history.json)" ]]; then git add data/dailypick/history.json; backfilled=1; fi
             git add data/weekly.json 2>/dev/null || true
             git add data/monthly.json 2>/dev/null || true
-            git add data/revenue3up.json data/monthly-focus.json 2>/dev/null || true
+            git add data/revenue3up.json data/monthly-focus.json data/weekly-focus.json 2>/dev/null || true
             git add data/noon.json data/noon-archive.json 2>/dev/null || true
             git add data/prebrief 2>/dev/null || true
             git add data/dailypick/picks 2>/dev/null || true

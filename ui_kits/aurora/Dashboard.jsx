@@ -352,6 +352,10 @@
      由 focus-update.yml → scripts/revenue3up/update-revenue3up.mjs 產出：極光月報・營收三升選股
      （每月 20 日）＋艾倫極光月報最新一期（每月 1 日），依出刊日新到舊。讀不到就不顯示此區塊。 */
   const MONTHLY_FOCUS_JSON_URL = "/AllenI3Aurora/data/monthly-focus.json";
+  /* 本週關注動態（2026-12-20）：同源 data/weekly-focus.json（focus-update.yml → scripts/weekly-focus/update-weekly-focus.mjs），
+     艾倫極光週報＋台股大戶籌碼週報同一週內各期，依出刊日新到舊。首頁最多 3 則，超過 3 則附「歷期彙整」連結。 */
+  const WEEKLY_FOCUS_JSON_URL = "/AllenI3Aurora/data/weekly-focus.json";
+  const WEEKLY_FOCUS_MAX = 3;
 
   function useFocusLive(url = FOCUS_JSON_URL) {
     const [focus, setFocus] = React.useState(null);
@@ -1100,7 +1104,7 @@
     return node;
   }
 
-  function Dashboard() {
+  function Dashboard({ onNav } = {}) {
     const K = window.KIT, I = window.Icons;
     const taiex = useTaiexLive();
     const exercise = useExerciseLive();
@@ -1108,6 +1112,7 @@
     const focus = useFocusLive();
     const focusList = focus || K.focus;                 // 實際顯示的今日關注動態
     const monthlyFocus = useFocusLive(MONTHLY_FOCUS_JSON_URL);   // 本月關注動態（讀不到＝null，不顯示）
+    const weeklyFocus = useFocusLive(WEEKLY_FOCUS_JSON_URL);     // 本週關注動態（讀不到＝null，不顯示）
     const podcastCount = mergedPodcastList().length;    // 常聽 × 最新一集合併後的實際則數
     // 分享提示（Instagram 複製流程）——顯示後 3.2 秒自動消失。
     const [toast, setToast] = React.useState("");
@@ -1209,6 +1214,21 @@
                   : <div key={i}>{node}</div>;
               })}
             </div>
+
+            {weeklyFocus && weeklyFocus.length ? (
+              <div style={{ marginTop: "var(--space-6)" }}>
+                <SectionHeader kicker="INSIGHT · 洞察" title="本週關注動態" />
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                  {weeklyFocus.slice(0, WEEKLY_FOCUS_MAX).map((f, i) => <div key={i}><FocusItemCard f={f} notify={notify} /></div>)}
+                  {weeklyFocus.length > WEEKLY_FOCUS_MAX && onNav ? (
+                    <button type="button" onClick={() => onNav("archive")}
+                      style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: "var(--radius-md)", border: "1px solid var(--border-1, rgba(255,255,255,.12))", background: "transparent", color: "var(--text-2)", fontSize: 13, cursor: "pointer" }}>
+                      <I.archive size={14} /> 歷期彙整（本週共 {weeklyFocus.length} 則）→
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
 
             {monthlyFocus && monthlyFocus.length ? (
               <div style={{ marginTop: "var(--space-6)" }}>
