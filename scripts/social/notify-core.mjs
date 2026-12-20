@@ -40,7 +40,7 @@ export function shouldAdvanceScan(ledger, now = Date.now(), { failed = false } =
   const at = msOrNaN(ledger && ledger.scanAt);
   return !Number.isFinite(at) || at > now || now - at >= SCAN_ADVANCE_MS;
 }
-const SOURCE_LABEL = { hub: "中控台建立內容", copy: "中控台建立內容", issue: "電子報送審", vlog: "Vlog 影片系列", manual: "手動新增貼文", composer: "新增社群貼文" };
+const SOURCE_LABEL = { hub: "中控台建立內容", copy: "中控台建立內容", issue: "電子報送審", vlog: "Vlog 影片系列", manual: "手動新增貼文", composer: "新增社群貼文", reel: "Reels 影片（AI3A Agent 自動產生）" };
 
 const taipeiYmd = (iso) => {
   const t = Date.parse(iso || "");
