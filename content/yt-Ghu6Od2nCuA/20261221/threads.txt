@@ -1,0 +1,12 @@
+Claude Code 作者揭露 5 個 AI 寫程式的新現實：工程師還剩什麼價值？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/21
+📺 影片來源：Lex Fridman〈Anthropic、Claude、Claude Code〉
+
+① Claude Code 團隊的程式碼已由 Claude 全數撰寫，Boris 自己約從 2025 年底起不再開 IDE。
+② 工程師的時間從打字寫碼，轉向和人協作、做判斷，以及管理一群自主運作的代理。
+③ 多代理系統主要的收益是更快、能用更多 token 與獨立的 context window，並非單純堆數量就更聰明。
+
+💡 一句話總結：AI 已接手寫碼，工程師的價值轉向提問、判斷與底層專業，工具則持續被更強的模型簡化。
+
+原片：https://www.youtube.com/watch?v=Ghu6Od2nCuA
+#YouTube重點筆記

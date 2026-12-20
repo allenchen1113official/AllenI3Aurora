@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-Ghu6Od2nCuA",
+  "date": "2026-12-21",
+  "title": "Claude Code 作者揭露 5 個 AI 寫程式的新現實：工程師還剩什麼價值？",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=Ghu6Od2nCuA#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_Ghu6Od2nCuA_20261221_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_Ghu6Od2nCuA_20261221_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_Ghu6Od2nCuA_20261221_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-21T07:57:17+08:00"
+}

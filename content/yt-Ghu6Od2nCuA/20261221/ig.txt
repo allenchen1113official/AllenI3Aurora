@@ -1,0 +1,25 @@
+Claude Code 作者揭露 5 個 AI 寫程式的新現實：工程師還剩什麼價值？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/21（週一）
+
+📺 影片來源：Lex Fridman〈Anthropic、Claude、Claude Code、AI 代理與程式設計的未來｜Lex Fridman Podcast #507〉（YouTube・2026-12-20・2 小時 33 分｜原標題：Anthropic, Claude, Claude Code, AI Agents & the Future of Programming | Lex Fridman Podcast #507）
+
+📌 重點摘要
+• Claude Code 團隊的程式碼已由 Claude 全數撰寫，Boris 自己約從 2025 年底起不再開 IDE。
+• 工程師的時間從打字寫碼，轉向和人協作、做判斷，以及管理一群自主運作的代理。
+• 多代理系統主要的收益是更快、能用更多 token 與獨立的 context window，並非單純堆數量就更聰明。
+• Bitter Lesson 在團隊內反覆應驗：模型變強後，系統提示、計畫模式等外掛的鷹架就被刪掉。
+• 最強的工程師是有深厚底層專業、又擁抱 AI 工作方式、懂得問對問題的人。
+
+📝 康乃爾筆記
+🔹 程式碼誰來寫：Claude Code 的程式碼已全由 Claude 撰寫，Boris 數月不再讀碼，由審查、安全等系統把關。
+🔹 抽象層級上移：從機器碼、高階語言到代理，prompt 比程式短 5～10 倍，程式設計師一直都在自動化與抽象化。
+🔹 工程師的一天：約一半時間與 Claude 互動、一半與人協作；工作重心移到判斷、設計與回應主動求助的代理。
+🔹 多代理拓樸：收益多半來自更多 token、獨立 context window 與平行加速；問題夠大才值得多代理。
+🔹 Bitter Lesson：通用模型會吞掉外圍鷹架，系統提示與計畫模式逐步被刪，甚至 Claude Code 也可能被取消。
+
+💡 一句話總結：AI 已接手寫碼，工程師的價值轉向提問、判斷與底層專業，工具則持續被更強的模型簡化。
+
+🎬 原片搜尋：Lex Fridman〈Anthropic, Claude, Claude Code, AI Agents & the Future of Programming | Lex Fridman Podcast #507〉（連結見 FB／Threads）
+以上為個人觀看後整理的重點筆記，非原片逐字轉載；完整內容請看原片並支持創作者。
+
+#AI #ClaudeCode #Anthropic #AI代理 #軟體工程 #艾倫極光報報 #YouTube重點筆記
