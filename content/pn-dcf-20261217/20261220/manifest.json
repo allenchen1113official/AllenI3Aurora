@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-dcf-20261217",
+  "date": "2026-12-20",
+  "title": "2027台股上看5萬4？3大AI隱憂與2個觀察時點，定期定額族怎麼看",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=dcf-20261217#pn-dcf-20261217",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_dcf-20261217_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_dcf-20261217_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_dcf-20261217_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-20T10:47:08+08:00"
+}

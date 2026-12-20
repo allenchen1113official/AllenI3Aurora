@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-gooaye-20261219",
+  "date": "2026-12-20",
+  "title": "股癌EP724：年終回顧、資安一站式趨勢與3個提醒",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=gooaye-20261219#pn-gooaye-20261219",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_gooaye-20261219_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_gooaye-20261219_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_gooaye-20261219_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-20T10:53:38+08:00"
+}
