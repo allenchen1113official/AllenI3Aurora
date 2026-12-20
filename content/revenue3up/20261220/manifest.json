@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "topic": "revenue3up",
+  "date": "2026-12-20",
+  "title": "極光月報・營收三升選股｜2026年11月營收 1 檔過五關 2026/12/20",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "FB_1200x630_20261220.png",
+        "IG_1_封面漏斗_1080x1350_20261220.png",
+        "IG_2_名單1_1080x1350_20261220.png",
+        "IG_3_觀察名單_1080x1350_20261220.png",
+        "IG_4_條件說明_1080x1350_20261220.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "IG_1_封面漏斗_1080x1350_20261220.png",
+        "IG_2_名單1_1080x1350_20261220.png",
+        "IG_3_觀察名單_1080x1350_20261220.png",
+        "IG_4_條件說明_1080x1350_20261220.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "IG_1_封面漏斗_1080x1350_20261220.png",
+        "IG_2_名單1_1080x1350_20261220.png",
+        "IG_3_觀察名單_1080x1350_20261220.png",
+        "IG_4_條件說明_1080x1350_20261220.png"
+      ]
+    }
+  },
+  "producedBy": "revenue3up-launchd-monthly20",
+  "producedAt": "2026-12-20T21:05:21+08:00"
+}
