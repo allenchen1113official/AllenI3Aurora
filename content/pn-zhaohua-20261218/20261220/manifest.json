@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-zhaohua-20261218",
+  "date": "2026-12-20",
+  "title": "投信停損、外資接手？3個重點看懂台股反彈與輝達只租不售",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=zhaohua-20261218#pn-zhaohua-20261218",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_zhaohua-20261218_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_zhaohua-20261218_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_zhaohua-20261218_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-20T11:39:06+08:00"
+}
