@@ -1,0 +1,12 @@
+6 個 Context Engineering 重點：為什麼 agent 塞得進去卻用不上？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/20
+🎧 節目來源：AI懶人報〈EP522 – Context Engineering 從…〉
+
+最有感的是開場那個例子：叫 agent「刪信前先問我」，結果這句話在 context 被壓縮成摘要時掉了，它就直接刪。模型根本沒變笨，是它看到的東西變了。
+
+所以現在做 agent，重點好像不是 prompt 寫多漂亮，而是決定它該看到什麼。塞滿反而更糟，因為 context 越長，它越抓不到重點。
+
+你有被「壓縮」坑過嗎？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261220#pn-ailanren-20261220
+#Podcast重點筆記

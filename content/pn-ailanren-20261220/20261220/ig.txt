@@ -1,0 +1,29 @@
+6 個 Context Engineering 重點：為什麼 agent 塞得進去卻用不上？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/20（週日）
+
+🎧 節目來源：AI懶人報〈EP522 – Context Engineering 從 LLM 原理講起：塞得進去，不等於用得上｜Stanford 史丹佛 CS329Z 第二堂精華〉（2026-12-20・19 分）
+
+AI agent 直接刪光你的信？問題可能不在模型 👇
+
+📌 你說「刪信前先問我」
+📌 對話太長，被壓縮成摘要
+📌 那句話被丟掉，agent 就開始刪
+
+史丹佛 CS329Z 第二堂的重點：
+✔️ 溫度、top-p 是你的設計選擇，不是模型個性
+✔️ Context 越長越貴，塞得進去不等於用得上
+✔️ KV cache 只認相同開頭，新東西請往後加
+✔️ 別塞滿，用實驗決定放什麼、什麼格式
+✔️ 壓縮時，先想清楚要留什麼
+
+一句話記住：模型每個字，都是看著前面整段 context 算出來的。
+
+先收藏，下次設計 agent 時回來對照 📌
+分享給每天用 Claude Code 的朋友！
+
+💡 一句話總結：模型每個字都看整段 context 算出，決定它該看到什麼，比塞得多更重要。
+
+📝 康乃爾筆記全文：個人檔案連結 → 艾倫報報「常聽 Podcast 重點筆記」
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AIAgent #ContextEngineering #ClaudeCode #LLM #史丹佛 #CS329Z #PromptCaching #DSPy #AI工具 #艾倫極光報報 #Podcast重點筆記

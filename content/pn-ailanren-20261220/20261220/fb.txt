@@ -1,0 +1,25 @@
+6 個 Context Engineering 重點：為什麼 agent 塞得進去卻用不上？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜今日關注動態｜常聽 Podcast 重點筆記 2026/12/20（週日）
+
+🎧 節目來源：AI懶人報〈EP522 – Context Engineering 從 LLM 原理講起：塞得進去，不等於用得上｜Stanford 史丹佛 CS329Z 第二堂精華〉（2026-12-20・19 分）
+
+你交代 AI agent「刪信前先問我」，它卻直接開始刪信，是模型變笨了嗎？
+
+史丹佛 CS329Z 第二堂給的答案是：不是變笨，是它「看得到的東西」變了。對話太長被壓縮成摘要，那句交代就被丟掉。這集 AI懶人報整理 Context Engineering 的重點：
+
+1️⃣ 溫度、top-p 不是模型的個性，是你替每次呼叫做的設計選擇：寫程式碼可以低溫，發想標題可以高溫。
+2️⃣ Attention 要讓每個字回頭比對前面所有字，成本隨長度平方成長；塞得進去不等於用得上，這就是 context rot。
+3️⃣ KV cache 只認一模一樣的開頭。把檔案或時間插在最前面，prompt caching 就整個作廢，新東西要往後加。
+4️⃣ 別塞滿，需要時再檢索最相關的內容；格式與內容怎麼放，用 benchmark 實驗決定，不要用猜的。
+5️⃣ 壓縮（compaction）時要想清楚該留什麼，使用者交代的限制條件最不能掉。
+
+如果你在做 agent，或每天都在用 Claude Code，有沒有遇過「明明講過，它卻像沒聽到」的情況？留言分享你的踩雷經驗吧！
+
+💡 一句話總結：模型每個字都看整段 context 算出，決定它該看到什麼，比塞得多更重要。
+
+📝 康乃爾筆記全文：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261220#pn-ailanren-20261220
+🎧 收聽原節目：https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/4c5952e5-3c50-4796-9d74-52b1b2734627
+
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AIAgent #ContextEngineering #ClaudeCode #LLM #史丹佛 #CS329Z #PromptCaching #DSPy
