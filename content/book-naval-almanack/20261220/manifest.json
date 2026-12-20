@@ -1,0 +1,36 @@
+{
+ "version": 1,
+ "topic": "book-naval-almanack",
+ "date": "2026-12-20",
+ "title": "納瓦爾寶典 × 艾倫實踐筆記：不靠運氣也能致富又快樂 2026/12/20",
+ "autoPublish": false,
+ "verified": true,
+ "platforms": {
+  "fb": {
+   "caption": "fb.txt",
+   "images": [
+    "納瓦爾寶典_重點1_1080x1350.jpg",
+    "納瓦爾寶典_重點2_1080x1350.jpg",
+    "納瓦爾寶典_重點3_1080x1350.jpg"
+   ]
+  },
+  "ig": {
+   "caption": "ig.txt",
+   "images": [
+    "納瓦爾寶典_重點1_1080x1350.jpg",
+    "納瓦爾寶典_重點2_1080x1350.jpg",
+    "納瓦爾寶典_重點3_1080x1350.jpg"
+   ]
+  },
+  "threads": {
+   "caption": "threads.txt",
+   "images": [
+    "納瓦爾寶典_重點1_1080x1350.jpg",
+    "納瓦爾寶典_重點2_1080x1350.jpg",
+    "納瓦爾寶典_重點3_1080x1350.jpg"
+   ]
+  }
+ },
+ "producedBy": "claude-thread-naval-almanack",
+ "producedAt": "2026-12-20T19:55:00+08:00"
+}
