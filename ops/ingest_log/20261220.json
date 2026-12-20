@@ -64,20 +64,20 @@
     {
       "id": "cs_revenue3up_20261220",
       "topic": "revenue3up",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117058903524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhLEsxHFyja/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhLEv3QkZLJ",
         "error": null
       }
     },
@@ -582,5 +582,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-20T13:57:57.279Z"
+  "generatedAt": "2026-12-20T14:34:38.515Z"
 }
