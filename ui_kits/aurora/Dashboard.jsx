@@ -270,6 +270,11 @@
     return live;
   }
 
+  /* 待讀清單卡：數值＝「閱讀、啟發、實踐、進擊的艾倫」區塊（K.reading，後台 aurora_reading）的實際篇數，
+     點擊捲到該區塊。後台 aurora_stats 該列的 value／delta／link 一律不採用，只沿用標籤、單位、色調。 */
+  const isReadingStat = (s) => /待讀/.test(s.label || "");
+  const READING_ANCHOR = "reading-section";
+
   // 以「運動」或 Firestore 舊值「深度工作」或 Garmin 連結辨識該卡。
   const isExerciseStat = (s) => /運動|深度工作/.test(s.label || "") || /garmin/i.test(s.link || "");
 
@@ -1105,6 +1110,24 @@
             const firestoreFresh = /財富自由/.test(s.label || "");
             const wov = isWealthStat(s) && !firestoreFresh ? wealth : null;
             const label = ex ? EXERCISE_LABEL : (wov && wov.label != null ? wov.label : s.label);
+            // 待讀清單：篇數與走勢都由 K.reading 動態算出（走勢＝各篇閱讀進度，不足 2 筆時沿用內建值）。
+            const rd = isReadingStat(s) ? (Array.isArray(K.reading) ? K.reading : []) : null;
+            const rdPct = rd ? rd.map(r => r && r.pct).filter(v => v !== null && v !== undefined && v !== "" && isFinite(Number(v))).map(Number) : [];
+            if (rd) {
+              const goReading = () => {
+                const el = document.getElementById(READING_ANCHOR);
+                if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+              };
+              return (
+                <StatCard key={i} label={s.label || "待讀清單"} value={String(rd.length)} unit={s.unit || "篇"} delta={undefined} deltaMode={s.mode} tone={s.tone}
+                  icon={<I.arrow size={16} />}
+                  onClick={goReading} role="link" tabIndex={0}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goReading(); } }}
+                  style={{ cursor: "pointer" }}
+                  title={`共 ${rd.length} 篇 · 點擊前往「閱讀、啟發、實踐、進擊的艾倫」`}
+                  spark={<Sparkline data={rdPct.length >= 2 ? rdPct : s.data} color={col} />} />
+              );
+            }
             const link = ex ? EXERCISE_LINK : s.link;
             const unit = ex && ex.unit != null ? ex.unit : (wov && wov.unit != null ? wov.unit : s.unit);
             const value = live ? live.value : (ex ? ex.value : (wov ? wov.value : s.value));
@@ -1177,8 +1200,9 @@
             <AuthorBooks />
 
             <div style={{ height: 24 }} />
+            <div id={READING_ANCHOR} style={{ scrollMarginTop: 80 }} />
             <SectionHeader kicker="ILLUMINATION · 啟發之踐" title="閱讀、啟發、實踐、進擊的艾倫"
-              action={<Button variant="ghost" size="sm">管理</Button>} />
+              action={<Button variant="ghost" size="sm" onClick={() => { location.href = "/AllenI3Aurora/admin/#reading"; }}>管理</Button>} />
             <Card padding="var(--space-5)">
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 {K.reading.map((r, i) => {

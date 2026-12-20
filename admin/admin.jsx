@@ -72,8 +72,10 @@ const SECTIONS = [
     { k: "title", t: "text" }, { k: "meta", t: "text" }, { k: "icon", t: "text" },
   ] },
   { id: "reading", table: "aurora_reading", label: "待讀清單", fields: [
-    { k: "sort", t: "number" }, { k: "title", t: "text" }, { k: "src", t: "text" }, { k: "pct", t: "number" },
-    { k: "url", t: "text" },
+    { k: "sort", t: "number", label: "排序" }, { k: "title", t: "text", label: "書名／標題" },
+    { k: "src", t: "text", label: "副標／來源", ph: "原文書名、Kindle、產品規劃…" },
+    { k: "pct", t: "number", label: "閱讀進度 %", ph: "留空＝不畫進度條", blankNull: true },
+    { k: "url", t: "text", label: "成品頁／連結", ph: "留空＝依關鍵字自動對應站內成品頁", full: true },
   ] },
   { id: "podcasts", table: "aurora_podcasts", label: "Podcast", fields: [
     { k: "sort", t: "number" }, { k: "title", t: "text" }, { k: "meta", t: "text" }, { k: "tone", t: "tone" },
@@ -105,7 +107,8 @@ const SEED = {
     { sort: 1, label: "加權指數 TAIEX", value: "43,119.75", unit: "pt", delta: "+7.98% · +3,186.45", tone: "insight", mode: "finance", data: [44232.87, 44825.78, 44850.81, 43654.84, 43634.19, 41603.36, 40039.18, 39933.3, 43119.75], link: "https://tw.stock.yahoo.com/quote/%5ETWII" },
     { sort: 2, label: "財富自由指數", value: "68", unit: "%", delta: "+8.0%", tone: "intelligence", mode: "semantic", data: [4, 4.2, 4.1, 4.5, 4.4, 4.8, 5, 5.2], link: "" },
     { sort: 3, label: "運動", value: "26.5", unit: "hr", delta: "+12%", tone: "illumination", mode: "semantic", data: [3, 3.5, 3.2, 4, 3.8, 4.4, 4.6, 5], link: "https://connect.garmin.com/app/profile/50e697d9-3333-4ec3-a1e1-eebf531414c3" },
-    { sort: 4, label: "待讀清單", value: "12", unit: "篇", delta: "-3", tone: "insight", mode: "semantic", data: [8, 7, 9, 6, 5, 6, 5, 4], link: "" },
+    /* 待讀清單：前台數值＝aurora_reading 筆數、點擊捲到「閱讀、啟發、實踐、進擊的艾倫」，value／delta／link 前台不採用 */
+    { sort: 4, label: "待讀清單", value: "3", unit: "篇", delta: "", tone: "insight", mode: "semantic", data: [82, 45], link: "" },
   ],
   focus: [
     { sort: 1, tag: "理財", tone: "insight", title: "外資投信「雙連買」新增 3 檔", meta: "半導體 · 航運 · 今日 09:41", icon: "chart" },
@@ -114,9 +117,9 @@ const SEED = {
     { sort: 4, tag: "興趣", tone: "insight", title: "薩克斯風 · 週末錄音清單", meta: "3 首待練 · 上次 06/28", icon: "sparkle" },
   ],
   reading: [
-    { sort: 1, title: "原子習慣：微小改變的複利效應", src: "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones", pct: 82 },
-    { sort: 2, title: "The Almanack of Naval Ravikant：快樂實現自主富有", src: "", pct: 45 },
-    { sort: 3, title: "TENNOVAQ-智慧網球助理產品規劃", src: "產品規劃", pct: null },
+    { sort: 1, title: "原子習慣：微小改變的複利效應", src: "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones", pct: 82, url: "https://allenchen1113official.github.io/AllenI3Aurora/atomic-habits.html" },
+    { sort: 2, title: "The Almanack of Naval Ravikant：快樂實現自主富有", src: "納瓦爾寶典", pct: 45, url: "https://allenchen1113official.github.io/AllenI3Aurora/naval-almanack.html" },
+    { sort: 3, title: "TENNOVAQ-智慧網球助理產品規劃", src: "產品規劃", pct: null, url: "https://allenchen1113official.github.io/AllenI3Aurora/tennovaq.html" },
   ],
   podcasts: [
     { sort: 1, title: "股癌 Gooaye — EP.整理盤心法", meta: "1h 12m · 昨天", tone: "insight", url: "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3" },
@@ -199,6 +202,52 @@ function Login() {
   );
 }
 
+/* ---------- 待讀清單：前台實際連結提示 ----------
+   前台 Dashboard 的規則：該列 url 優先；沒填就用 kit.jsx 的 readingLinks（標題含任一關鍵字即套用）；
+   只接受 http(s) 或 /AllenI3Aurora/ 開頭。這裡直接讀 kit.jsx 原始碼解析 readingLinks，
+   前台新增成品頁對應時後台自動跟上，不必兩邊同步維護。 */
+const READING_URL_OK = /^(https?:\/\/|\/AllenI3Aurora\/)/i;
+let readingLinksP = null;
+const loadReadingLinks = () => readingLinksP || (readingLinksP = fetch("/AllenI3Aurora/ui_kits/aurora/kit.jsx", { cache: "no-store" })
+  .then((r) => (r.ok ? r.text() : ""))
+  .then((src) => {
+    const m = src.match(/readingLinks\s*:\s*\[([\s\S]*?)\n\s*\]/);
+    if (!m) return [];
+    const out = [];
+    const re = /keywords\s*:\s*\[([^\]]*)\]\s*,\s*url\s*:\s*"([^"]+)"/g;
+    let x;
+    while ((x = re.exec(m[1]))) out.push({ keywords: (x[1].match(/"([^"]*)"/g) || []).map((q) => q.slice(1, -1)), url: x[2] });
+    return out;
+  })
+  .catch(() => []));
+
+function ReadingLinkHint({ draft, set }) {
+  const [links, setLinks] = useState(null);
+  useEffect(() => { let on = true; loadReadingLinks().then((l) => { if (on) setLinks(l); }); return () => { on = false; }; }, []);
+  const own = String(draft.url || "").trim();
+  const titleL = String(draft.title || "").toLowerCase();
+  const fixed = (links || []).find((x) => x.keywords.some((k) => k && titleL.includes(k.toLowerCase())));
+  const kw = fixed ? fixed.keywords.find((k) => k && titleL.includes(k.toLowerCase())) : "";
+  const box = { marginTop: 10, padding: "8px 12px", borderRadius: "var(--radius-md)", fontSize: 12.5, lineHeight: 1.6, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 };
+  const a = (u) => <a href={u} target="_blank" rel="noopener noreferrer" style={{ color: "var(--illumination)", wordBreak: "break-all" }}>{u} ↗</a>;
+  if (own && !READING_URL_OK.test(own)) {
+    return <div style={{ ...box, background: "color-mix(in srgb, var(--danger) 12%, transparent)", color: "var(--danger)" }}>⚠ 前台只接受 https:// 或 /AllenI3Aurora/ 開頭的網址，這個連結不會顯示{fixed ? "，會改用自動對應的成品頁" : ""}。</div>;
+  }
+  if (own) {
+    return <div style={{ ...box, background: "var(--night-700)", color: "var(--text-2)" }}>前台連到：{a(own)}{fixed && fixed.url !== own ? <span style={{ color: "var(--text-4)" }}>（已覆蓋自動對應的 {fixed.url}）</span> : null}</div>;
+  }
+  if (links === null) return <div style={{ ...box, color: "var(--text-4)" }}>讀取成品頁對應中…</div>;
+  if (fixed) {
+    return (
+      <div style={{ ...box, background: "var(--night-700)", color: "var(--text-2)" }}>
+        <span>前台自動連到成品頁（關鍵字「{kw}」）：</span>{a(fixed.url)}
+        <button className="ad-btn" type="button" style={{ padding: "2px 10px", fontSize: 12 }} onClick={() => set("url", fixed.url)}>填入 url</button>
+      </div>
+    );
+  }
+  return <div style={{ ...box, color: "var(--text-4)" }}>目前沒有連結：前台只顯示標題。填入 url，或在 kit.jsx 的 readingLinks 加關鍵字對應。</div>;
+}
+
 /* ---------- 單筆列 ---------- */
 function RowCard({ sec, row, onChanged }) {
   const init = () => {
@@ -250,10 +299,10 @@ function RowCard({ sec, row, onChanged }) {
     <div style={{ background: "var(--night-800)", border: "1px solid " + (row.__new ? "var(--border-aurora)" : "var(--border)"), borderRadius: "var(--radius-lg)", padding: 16, marginBottom: 12 }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
         {sec.fields.map((f) => {
-          const full = f.t === "textarea" || f.t === "json";
+          const full = f.full || f.t === "textarea" || f.t === "json";
           return (
             <div key={f.k} style={{ gridColumn: full ? "1 / -1" : "auto" }}>
-              <label className="ad-lbl">{f.k}{f.t === "json" ? " (JSON)" : ""}</label>
+              <label className="ad-lbl">{f.label ? f.label + " · " + f.k : f.k}{f.t === "json" ? " (JSON)" : ""}</label>
               {f.t === "tone" ? (
                 <select className="ad-in" value={draft[f.k]} onChange={(e) => set(f.k, e.target.value)}>
                   <option value="">—</option>
@@ -267,13 +316,14 @@ function RowCard({ sec, row, onChanged }) {
               ) : (f.t === "textarea" || f.t === "json") ? (
                 <textarea className="ad-in" value={draft[f.k]} onChange={(e) => set(f.k, e.target.value)} />
               ) : (
-                <input className="ad-in" type={f.t === "number" ? "number" : "text"} step="any"
+                <input className="ad-in" type={f.t === "number" ? "number" : "text"} step="any" placeholder={f.ph || ""}
                   value={draft[f.k]} onChange={(e) => set(f.k, e.target.value)} />
               )}
             </div>
           );
         })}
       </div>
+      {sec.id === "reading" && <ReadingLinkHint draft={draft} set={set} />}
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 14 }}>
         <button className="ad-btn primary" onClick={save} disabled={busy}>{busy ? "處理中…" : (row.__new ? "新增" : "儲存")}</button>
         <button className="ad-btn danger" onClick={del} disabled={busy}>{row.__new ? "取消" : "刪除"}</button>
@@ -304,7 +354,7 @@ function SectionEditor({ sec }) {
   const addRow = () => {
     const blank = { __new: true };
     const maxSort = (rows || []).reduce((m, r) => Math.max(m, Number(r.sort) || 0), 0);
-    sec.fields.forEach((f) => { blank[f.k] = f.t === "number" ? (f.k === "sort" ? maxSort + 1 : 0) : (f.t === "json" ? "[]" : ""); });
+    sec.fields.forEach((f) => { blank[f.k] = f.t === "number" ? (f.k === "sort" ? maxSort + 1 : (f.blankNull ? "" : 0)) : (f.t === "json" ? "[]" : ""); });
     setRows((r) => [...(r || []), blank]);
   };
 
@@ -339,6 +389,32 @@ function SectionEditor({ sec }) {
     setSyncing(false);
   };
 
+  /* 首頁「待讀清單」卡片：前台數值固定＝aurora_reading 筆數、點擊捲到「閱讀、啟發、實踐、進擊的艾倫」。
+     這裡把 aurora_stats 的待讀清單列同步成相同篇數（value）並清掉舊的 delta／link，後台與首頁一致。 */
+  const [readingCount, setReadingCount] = useState(null);
+  useEffect(() => {
+    if (sec.id !== "stats") return;
+    let on = true;
+    db.collection("aurora_reading").get().then((q) => { if (on) setReadingCount(q.size); }).catch(() => {});
+    return () => { on = false; };
+  }, [sec.id, rows]);
+  const readingRow = sec.id === "stats" ? (rows || []).find((r) => !r.__new && /待讀/.test(r.label || "")) : null;
+  const syncReading = async () => {
+    setSyncing(true); setErr(""); setNote("");
+    try {
+      const n = (await db.collection("aurora_reading").get()).size;
+      const patch = { value: String(n), unit: "篇", delta: "", link: "" };
+      if (readingRow) await db.collection(sec.table).doc(readingRow.id).update(patch);
+      else {
+        const maxSort = (rows || []).reduce((m, r) => Math.max(m, Number(r.sort) || 0), 0);
+        await db.collection(sec.table).add({ sort: maxSort + 1, label: "待讀清單", tone: "insight", mode: "semantic", data: [], ...patch });
+      }
+      await load();
+      setNote(`已同步待讀清單：${n} 篇`);
+    } catch (ex) { setErr("待讀清單同步失敗：" + errText(ex)); }
+    setSyncing(false);
+  };
+
   return (
     <div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16, flexWrap: "wrap", gap: 10 }}>
@@ -352,9 +428,26 @@ function SectionEditor({ sec }) {
               {syncing ? "同步中…" : "↻ 同步 TAIEX 即時值"}
             </button>
           )}
+          {sec.id === "stats" && (
+            <button className="ad-btn ghost" onClick={syncReading} disabled={syncing} title="把待讀清單列的數值同步成「待讀清單」區塊的實際篇數">
+              {syncing ? "同步中…" : "↻ 同步待讀篇數"}
+            </button>
+          )}
           <button className="ad-btn primary" onClick={addRow}>＋ 新增一筆</button>
         </div>
       </div>
+      {sec.id === "reading" && rows && (
+        <div style={{ marginBottom: 14, padding: "10px 14px", borderRadius: "var(--radius-md)", background: "var(--night-700)", color: "var(--text-2)", fontSize: 13, lineHeight: 1.6 }}>
+          首頁「待讀清單」卡片顯示本清單筆數（目前 <b style={{ color: "var(--illumination)" }}>{rows.filter((r) => !r.__new).length}</b> 篇），點擊會捲到「閱讀、啟發、實踐、進擊的艾倫」區塊；新增或刪除後首頁自動跟著變。
+        </div>
+      )}
+      {sec.id === "stats" && readingRow && (
+        <div style={{ marginBottom: 14, padding: "10px 14px", borderRadius: "var(--radius-md)", background: "var(--night-700)", color: "var(--text-2)", fontSize: 13, lineHeight: 1.6 }}>
+          「待讀清單」列：首頁數值自動＝待讀清單篇數{readingCount != null ? <>（目前 <b style={{ color: "var(--illumination)" }}>{readingCount}</b> 篇）</> : null}，點擊捲到「閱讀、啟發、實踐、進擊的艾倫」；此列的 value／delta／link 首頁不採用，只沿用 label、unit、tone。
+          {readingCount != null && String(readingRow.value) !== String(readingCount) ? <span style={{ color: "var(--warning, var(--illumination))" }}> 後台值 {readingRow.value} 與實際不符，可按「↻ 同步待讀篇數」。</span> : null}
+          <button className="ad-btn ghost" type="button" style={{ marginLeft: 8, padding: "2px 10px", fontSize: 12 }} onClick={() => { location.hash = "#reading"; location.reload(); }}>編輯待讀清單 →</button>
+        </div>
+      )}
       {err && <div style={{ color: "var(--danger)", fontSize: 13, marginBottom: 12 }}>{err}</div>}
       {note && <div style={{ color: "var(--success)", fontSize: 13, marginBottom: 12 }}>{note}</div>}
       {rows == null ? (
@@ -3000,7 +3093,7 @@ const PN_NAV = "__podnotes"; // Podcast 重點筆記（admin/podnotes.jsx）
 const DP_NAV = "__dailypick"; // 極光日報・每日來一股 分析順序（admin/dailypick.jsx）
 const SC_NAV = "__compose"; // 新增社群貼文（admin/social-composer.jsx）：FB／IG／Threads 三平台編輯器
 function Console({ user }) {
-  const [active, setActive] = useState(() => (location.hash === "#monitor" ? MON_NAV : location.hash === "#vlog" ? VLOG_NAV : location.hash === "#youtube" ? YT_NAV : location.hash === "#podnotes" ? PN_NAV : location.hash === "#dailypick" ? DP_NAV : location.hash === "#compose" ? SC_NAV : NL_NAV));
+  const [active, setActive] = useState(() => (location.hash === "#monitor" ? MON_NAV : location.hash === "#vlog" ? VLOG_NAV : location.hash === "#youtube" ? YT_NAV : location.hash === "#podnotes" ? PN_NAV : location.hash === "#dailypick" ? DP_NAV : location.hash === "#compose" ? SC_NAV : (SECTIONS.find((x) => "#" + x.id === location.hash) || {}).id || NL_NAV));
   const sec = SECTIONS.find((s) => s.id === active);
   const HubPanel = window.ContentHubPanel; // admin/content-hub.jsx 於本檔之後載入
   const MonPanel = window.ScheduleMonitorPanel; // admin/schedule-monitor.jsx 於本檔之後載入
@@ -3023,7 +3116,7 @@ function Console({ user }) {
           {NAV.map((s) => {
             const on = s.id === active;
             return (
-              <button key={s.id} onClick={() => { setActive(s.id); try { history.replaceState(null, "", s.id === MON_NAV ? "#monitor" : s.id === VLOG_NAV ? "#vlog" : s.id === YT_NAV ? "#youtube" : s.id === PN_NAV ? "#podnotes" : s.id === DP_NAV ? "#dailypick" : s.id === SC_NAV ? "#compose" : location.pathname); } catch {} }}
+              <button key={s.id} onClick={() => { setActive(s.id); try { history.replaceState(null, "", s.id === MON_NAV ? "#monitor" : s.id === VLOG_NAV ? "#vlog" : s.id === YT_NAV ? "#youtube" : s.id === PN_NAV ? "#podnotes" : s.id === DP_NAV ? "#dailypick" : s.id === SC_NAV ? "#compose" : SECTIONS.some((x) => x.id === s.id) ? "#" + s.id : location.pathname); } catch {} }}
                 style={{ textAlign: "left", cursor: "pointer", padding: "10px 12px", borderRadius: "var(--radius-md)", fontSize: 14, fontFamily: "var(--font-display)", fontWeight: 700,
                   border: "1px solid " + (on ? "var(--border-aurora)" : "transparent"), background: on ? "var(--brand-soft)" : "transparent", color: on ? "var(--text-1)" : "var(--text-3)" }}>
                 {s.label}
