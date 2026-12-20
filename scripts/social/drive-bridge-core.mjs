@@ -25,6 +25,7 @@ export const DRIVE_PATHS = {
   monthly: ["newsletter", "month"],      // 艾倫極光月報（每月 1 日 07:00；scripts/monthly/make_monthly.py 產出，SOP docs/MONTHLY_SOP.md）
   dailypick: ["finance", "dailypick"],   // 極光日報・每日來一股（StockAdvisor daily_pick 產出；送審包由 trig_01Ry179YweYhjcFnzmriGQao 每日 18:49 寫入）
   industryflow: ["finance", "industryflow"], // 極光日報・產業資金動能（StockAdvisor industry_flow 產出；Mac mini launchd 每日 20:00）
+  revenue3up: ["finance", "revenue3up"],     // 極光月報・營收三升選股（StockAdvisor revenue_screen 產出；Mac mini launchd 每月 20 日 21:00）
 };
 /* 主題家族：同一天可有多份送審包，各放在 pilotone/<子代碼>/ 底下，topic＝<前綴>-<子代碼>。
    yt ＝ 常看 YouTube 重點筆記（每支影片一份；子代碼＝YouTube 影片 ID 或 IG 短碼），
