@@ -1428,14 +1428,24 @@ const SUB_DAILY_DEFS = [
   { k: "prebrief", label: "盤前速報" }, { k: "heatmap", label: "熱力圖" }, { k: "radar", label: "選股雷達" },
   { k: "aurora", label: "極光日報" }, { k: "pick", label: "每日來一股" },
 ];
-const subDaily = (r) => {
-  const d = r && r.daily, legacy = !d || typeof d !== "object", o = {};
-  SUB_DAILY_DEFS.forEach((t) => { o[t.k] = legacy ? true : !!d[t.k]; });
+/* 週報／月報項目（2026-12-20）；key 與 subscriber-data.js／scripts/mail/template.mjs／firestore.rules 一致。舊文件沒有欄位＝全收。 */
+const SUB_WEEKLY_DEFS = [{ k: "aurora", label: "艾倫極光週報" }, { k: "whale", label: "大戶籌碼週報" }];
+const SUB_MONTHLY_DEFS = [{ k: "aurora", label: "艾倫極光月報" }, { k: "rev3", label: "營收三升選股" }];
+const SUB_TOPIC_GROUPS = [
+  { cad: "day", field: "daily", title: "日報主題", defs: SUB_DAILY_DEFS, err: "日報至少需保留一個主題；若不收日報，請取消「日報」節奏。" },
+  { cad: "week", field: "weekly", title: "週報項目", defs: SUB_WEEKLY_DEFS, err: "週報至少需保留一項；若不收週報，請取消「週報」節奏。" },
+  { cad: "month", field: "monthly", title: "月報項目", defs: SUB_MONTHLY_DEFS, err: "月報至少需保留一項；若不收月報，請取消「月報」節奏。" },
+];
+const subTopics = (r, g) => {
+  const d = r && r[g.field], legacy = !d || typeof d !== "object", o = {};
+  g.defs.forEach((t) => { o[t.k] = legacy ? true : !!d[t.k]; });
   return o;
 };
+const subDaily = (r) => subTopics(r, SUB_TOPIC_GROUPS[0]);
 
 function subToCsv(rows) {
-  const head = ["email", "status", "day", ...SUB_DAILY_DEFS.map((t) => "day_" + t.k), "week", "month", "source", "createdAt", "confirmedAt", "unsubscribedAt", "mailState", "note", "token"];
+  const head = ["email", "status", "day", ...SUB_DAILY_DEFS.map((t) => "day_" + t.k), "week", ...SUB_WEEKLY_DEFS.map((t) => "week_" + t.k),
+    "month", ...SUB_MONTHLY_DEFS.map((t) => "month_" + t.k), "source", "createdAt", "confirmedAt", "unsubscribedAt", "mailState", "note", "token"];
   const esc = (v) => {
     const s = v == null ? "" : String(v);
     return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
@@ -1444,7 +1454,10 @@ function subToCsv(rows) {
     r.email, r.status, !!(r.cadence && r.cadence.day),
     ...SUB_DAILY_DEFS.map((t) => !!(r.cadence && r.cadence.day) && subDaily(r)[t.k]),
     !!(r.cadence && r.cadence.week),
-    !!(r.cadence && r.cadence.month), r.source || "", r.createdAt || "", r.confirmedAt || "", r.unsubscribedAt || "", r.mailState || "", r.note || "", r.id,
+    ...SUB_WEEKLY_DEFS.map((t) => !!(r.cadence && r.cadence.week) && subTopics(r, SUB_TOPIC_GROUPS[1])[t.k]),
+    !!(r.cadence && r.cadence.month),
+    ...SUB_MONTHLY_DEFS.map((t) => !!(r.cadence && r.cadence.month) && subTopics(r, SUB_TOPIC_GROUPS[2])[t.k]),
+    r.source || "", r.createdAt || "", r.confirmedAt || "", r.unsubscribedAt || "", r.mailState || "", r.note || "", r.id,
   ].map(esc).join(","));
   return head.join(",") + "\n" + lines.join("\n") + "\n";
 }
@@ -1471,11 +1484,11 @@ function SubscriberRow({ row, onChanged, onError, dupLive }) {
     if (!c.day && !c.week && !c.month) { onError("至少需保留一種節奏；若要停止寄送，請改用「退訂」。"); return; }
     patch({ cadence: c });
   };
-  const toggleDaily = (k) => {
-    const d = subDaily(row);
+  const toggleTopic = (g, k) => {
+    const d = subTopics(row, g);
     d[k] = !d[k];
-    if (!SUB_DAILY_DEFS.some((t) => d[t.k])) { onError("日報至少需保留一個主題；若不收日報，請取消「日報」節奏。"); return; }
-    patch({ daily: d });
+    if (!g.defs.some((t) => d[t.k])) { onError(g.err); return; }
+    patch({ [g.field]: d });
   };
   const del = async () => {
     if (!window.confirm(`確定永久刪除訂閱者「${row.email}」？（退訂建議改用「退訂」保留紀錄）`)) return;
@@ -1538,13 +1551,13 @@ function SubscriberRow({ row, onChanged, onError, dupLive }) {
           <button className="ad-btn danger" style={{ padding: "7px 10px" }} disabled={busy} onClick={del}>刪除</button>
         </div>
       </div>
-      {row.cadence && row.cadence.day ? (
-        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginTop: 10 }}>
-          <span style={{ color: "var(--text-4)", fontSize: 11.5 }}>日報主題</span>
-          {SUB_DAILY_DEFS.map((t) => {
-            const on = subDaily(row)[t.k];
+      {SUB_TOPIC_GROUPS.filter((g) => row.cadence && row.cadence[g.cad]).map((g) => (
+        <div key={g.cad} style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginTop: 10 }}>
+          <span style={{ color: "var(--text-4)", fontSize: 11.5 }}>{g.title}</span>
+          {g.defs.map((t) => {
+            const on = subTopics(row, g)[t.k];
             return (
-              <button key={t.k} className="ad-btn ghost" disabled={busy || !active} onClick={() => toggleDaily(t.k)}
+              <button key={t.k} className="ad-btn ghost" disabled={busy || !active} onClick={() => toggleTopic(g, t.k)}
                 title={(on ? "取消" : "加入") + t.label}
                 style={{ padding: "3px 9px", fontSize: 11.5,
                   borderColor: on ? "var(--border-aurora)" : "var(--border)",
@@ -1555,7 +1568,7 @@ function SubscriberRow({ row, onChanged, onError, dupLive }) {
             );
           })}
         </div>
-      ) : null}
+      ))}
       <div style={{ marginTop: 10 }}>
         <input className="ad-in" style={{ padding: "7px 10px", fontSize: 12.5 }} placeholder="備註（僅後台可見，離開欄位即儲存）"
           value={note} onChange={(e) => setNote(e.target.value)} onBlur={saveNote}

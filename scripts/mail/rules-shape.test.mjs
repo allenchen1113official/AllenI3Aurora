@@ -77,6 +77,21 @@ test("日報主題：前台、信件版型與規則的主題 key 一致，create
   assert.match(clientJs, /mailState: "need_confirm",\s*daily: daily/);
 });
 
+test("週報／月報項目：前台、信件版型、後台與規則的 key 一致，create／自助 update 都驗形狀", () => {
+  const tpl = readFileSync(join(ROOT, "scripts/mail/template.mjs"), "utf8");
+  for (const [fn, field, cli, tplName, adm] of [["weeklyShape", "weekly", "WEEKLY_TOPICS", "WEEKLY_TOPICS", "SUB_WEEKLY_DEFS"], ["monthlyShape", "monthly", "MONTHLY_TOPICS", "MONTHLY_TOPICS", "SUB_MONTHLY_DEFS"]]) {
+    const ruleKeys = [...rules.match(new RegExp(`function ${fn}\\(m\\)[\\s\\S]*?hasOnly\\(\\[([^\\]]+)\\]`))[1].matchAll(/'([a-z0-9]+)'/g)].map((x) => x[1]);
+    const clientKeys = [...clientJs.match(new RegExp(`API\\.${cli} = \\[([\\s\\S]*?)\\];`))[1].matchAll(/k: "([a-z0-9]+)"/g)].map((x) => x[1]);
+    const tplKeys = [...tpl.match(new RegExp(`export const ${tplName} = \\[([\\s\\S]*?)\\];`))[1].matchAll(/k: "([a-z0-9]+)"/g)].map((x) => x[1]);
+    const adminKeys = [...adminJsx.match(new RegExp(`const ${adm} = \\[([\\s\\S]*?)\\];`))[1].matchAll(/k: "([a-z0-9]+)"/g)].map((x) => x[1]);
+    assert.equal(ruleKeys.length, 2, fn);
+    assert.deepEqual(clientKeys, ruleKeys); assert.deepEqual(tplKeys, ruleKeys); assert.deepEqual(adminKeys, ruleKeys);
+    assert.ok(WHITELIST.has(field));
+    assert.equal((rules.match(new RegExp(`${fn}\\(d\\.get\\('${field}', \\{\\}\\)\\)`, "g")) || []).length, 2, `newSubscriber 與 selfService 都要驗 ${field}`);
+  }
+  assert.match(clientJs, /daily: daily, weekly: weekly, monthly: monthly, consent: true/);
+});
+
 test("前台 token 長度符合 create 的 token.size() >= 24", () => {
   // 16 bytes → 32 hex
   assert.match(clientJs, /new Uint8Array\(16\)/);

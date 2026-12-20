@@ -77,11 +77,33 @@ export function dailyLabel(d) {
   return on.length === DAILY_TOPICS.length ? "全部主題" : on.map((t) => t.label).join("、");
 }
 
-export function cadenceLabel(c, daily) {
+/* 週報／月報也可逐項選擇（2026-12-20；key 與 subscriber-data.js、admin.jsx、firestore.rules 一致）。
+   舊訂閱沒有 weekly／monthly 欄位 → 全收（比照日報）。 */
+export const WEEKLY_TOPICS = [
+  { k: "aurora", label: "艾倫極光週報" },
+  { k: "whale", label: "台股大戶籌碼週報" },
+];
+export const MONTHLY_TOPICS = [
+  { k: "aurora", label: "艾倫極光月報" },
+  { k: "rev3", label: "極光月報・營收三升選股" },
+];
+const normalizeBy = (defs) => (d) => {
+  const legacy = !d || typeof d !== "object";
+  return Object.fromEntries(defs.map((t) => [t.k, legacy ? true : !!d[t.k]]));
+};
+export const normalizeWeekly = normalizeBy(WEEKLY_TOPICS);
+export const normalizeMonthly = normalizeBy(MONTHLY_TOPICS);
+/** 全選 → 空字串（只顯示「週報」）；部分 → 「（艾倫極光週報）」 */
+const partLabel = (defs, n) => {
+  const on = defs.filter((t) => n[t.k]);
+  return on.length === defs.length ? "" : `（${on.map((t) => t.label).join("、")}）`;
+};
+
+export function cadenceLabel(c, daily, weekly, monthly) {
   const o = c || {}, out = [];
   if (o.day) out.push(`日報（${dailyLabel(daily)}）`);
-  if (o.week) out.push("週報");
-  if (o.month) out.push("月報");
+  if (o.week) out.push("週報" + partLabel(WEEKLY_TOPICS, normalizeWeekly(weekly)));
+  if (o.month) out.push("月報" + partLabel(MONTHLY_TOPICS, normalizeMonthly(monthly)));
   return out.length ? out.join("、") : "（未選擇）";
 }
 
@@ -149,14 +171,14 @@ export function confirmMail(rec) {
       lead: "謝謝你願意讓艾倫報報進到你的信箱。<br>為了確認這個地址真的是你的，請點下面的按鈕完成啟用。",
       ctaText: "確認訂閱",
       ctaUrl: url,
-      body: `你選擇的節奏：<strong style="color:${C.text1};">${esc(cadenceLabel(rec.cadence, rec.daily))}</strong>（之後隨時可以調整）。<br>如果這不是你本人的操作，忽略這封信即可，我們不會再寄信給你。`,
+      body: `你選擇的節奏：<strong style="color:${C.text1};">${esc(cadenceLabel(rec.cadence, rec.daily, rec.weekly, rec.monthly))}</strong>（之後隨時可以調整）。<br>如果這不是你本人的操作，忽略這封信即可，我們不會再寄信給你。`,
       footerNote: "這封信寄給 " + rec.email,
       manage: null,
     }),
     text: [
       "還差一步，訂閱就完成了。", "",
       "請點擊以下連結，啟用你的艾倫報報訂閱：", url, "",
-      "你選擇的節奏：" + cadenceLabel(rec.cadence, rec.daily),
+      "你選擇的節奏：" + cadenceLabel(rec.cadence, rec.daily, rec.weekly, rec.monthly),
       "如果這不是你本人的操作，忽略這封信即可。", "",
       "艾倫報報 " + SITE,
     ].join("\n"),
@@ -173,7 +195,7 @@ export function welcomeMail(rec) {
       lead: "我是 Allen。艾倫報報是我把每天散落的觀察——理財、工作、研究與生活——收斂成值得你花時間閱讀的東西。",
       ctaText: "看看最新一期",
       ctaUrl: SITE,
-      body: `你目前訂閱的節奏是 <strong style="color:${C.text1};">${esc(cadenceLabel(rec.cadence, rec.daily))}</strong>。<br>
+      body: `你目前訂閱的節奏是 <strong style="color:${C.text1};">${esc(cadenceLabel(rec.cadence, rec.daily, rec.weekly, rec.monthly))}</strong>。<br>
 覺得太多或太少？隨時到<a href="${esc(mg)}" style="color:${C.insight};">偏好中心</a>調整，或一鍵退訂，我不會介意。<br><br>
 最後一件事：這封信可以直接回覆。讀者的回信是我寫下去最大的動力。`,
       footerNote: "這封信寄給 " + rec.email,
@@ -183,7 +205,7 @@ export function welcomeMail(rec) {
     text: [
       "訂閱已啟用，歡迎你。", "",
       "我是 Allen。艾倫報報把每天散落的觀察——理財、工作、研究與生活——收斂成值得你花時間閱讀的東西。", "",
-      "你目前訂閱的節奏：" + cadenceLabel(rec.cadence, rec.daily),
+      "你目前訂閱的節奏：" + cadenceLabel(rec.cadence, rec.daily, rec.weekly, rec.monthly),
       "調整節奏或退訂：" + mg, "",
       "這封信可以直接回覆，讀者的回信是我寫下去最大的動力。", "",
       supportText,
@@ -449,6 +471,81 @@ export function digestMail(items, token, date) {
       footerNote: "本信為日報 · 今日關注動態。",
       manage: mg,
       support: true,
+    }),
+    text: text.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n"),
+  };
+}
+
+/* ---------- 週報 · 台股大戶籌碼週報（2026-12-20）----------
+   w＝data/weekly-focus.json 的 whales[] 一期：{ folder, title, headline, desc, summary, meta, image } */
+const ymdSlash = (y) => `${String(y).slice(0, 4)}/${String(y).slice(4, 6)}/${String(y).slice(6, 8)}`;
+const mailLabel = (t) => `<div style="margin:22px 0 10px;font-family:'Courier New',monospace;font-size:12px;color:${C.text4};letter-spacing:.08em;">${esc(t)}</div>`;
+const mailCard = (inner) => `<div style="margin:0 0 14px;padding:16px 18px;background-color:${C.wash};border:1px solid ${C.line};border-radius:14px;">${inner}</div>`;
+const mailImg = (src, href, alt) => (httpUrl(src)
+  ? `<a href="${esc(httpUrl(href) || httpUrl(src))}" style="text-decoration:none;"><img src="${esc(httpUrl(src))}" width="532" alt="${esc(alt)}" style="display:block;width:100%;max-width:532px;height:auto;border:0;border-radius:12px;"></a>`
+  : "");
+
+export function whaleMail(w, token) {
+  const mg = manageUrl(token), day = ymdSlash(w.folder);
+  const head = w.headline || String(w.title || "").replace(/^台股大戶籌碼週報｜/, "");
+  const note = "集保 ≥400 張大戶持股比率週變化，公開資料彙整，非投資建議。";
+  const body =
+    (w.image ? mailImg(w.image, w.image, "台股大戶籌碼週報圖卡") : "") +
+    (w.desc ? mailLabel("本週重點") + mailCard(`<div style="font-size:14.5px;line-height:1.75;color:${C.text2};">${esc(w.desc)}</div>`) : "") +
+    `<div style="margin-top:22px;"><a href="${esc(SITE)}" style="color:${C.insight};font-family:${FONT};font-weight:800;font-size:14px;text-decoration:none;">到艾倫報報看本週關注動態 →</a></div>` +
+    `<div style="margin-top:16px;font-size:12.5px;line-height:1.7;color:${C.text4};">${esc(note)}</div>`;
+  const text = [`台股大戶籌碼週報 ${day}｜${head}`, "", w.desc || "", "", w.image ? "圖卡：" + w.image : "", "本週關注動態：" + SITE, note, "調整訂閱或退訂：" + mg, "", supportText, "艾倫報報 " + SITE];
+  return {
+    subject: `台股大戶籌碼週報 ${day}｜${head}`,
+    html: shell({
+      preheader: w.desc || head,
+      heading: head,
+      lead: `<span style="font-family:'Courier New',monospace;font-size:12.5px;color:${C.text4};letter-spacing:.04em;">${esc(`台股大戶籌碼週報 · ${w.meta || day}`)}</span>`,
+      body, footerNote: "本信為週報 · 台股大戶籌碼週報。", manage: mg, support: true,
+    }),
+    text: text.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n"),
+  };
+}
+
+/* ---------- 月報 · 極光月報・營收三升選股（2026-12-20）----------
+   r＝data/revenue3up.json 的一期（latest／history[]） */
+export const revenue3upUrl = (month) => SITE + "revenue3up.html?m=" + encodeURIComponent(month);
+const pct = (v) => (Number.isFinite(Number(v)) ? `${Number(v) > 0 ? "+" : ""}${Number(v).toFixed(2)}%` : "—");
+const num = (v, d = 2) => (Number.isFinite(Number(v)) ? Number(v).toFixed(d) : "—");
+
+export function revenue3upMail(r, token) {
+  const mg = manageUrl(token), url = revenue3upUrl(r.month);
+  const picks = (r.picks || []).slice(0, 20), watch = (r.watch || []).slice(0, 5);
+  const f = r.funnel || {};
+  const note = "篩選結果為公開資料彙整，非投資建議；投資前請自行研究並評估風險。";
+  const funnel = [["上市櫃", f.universe], ["營收三升", f.rev3], ["三率三升", f.margin3], ["EPS>0", f.eps], ["量≥1000 張", f.volume], ["均線多頭", f.ma]]
+    .filter((x) => x[1] != null).map((x) => `${x[0]} ${x[1]}`).join(" → ");
+  const stock = (s) => mailCard(
+    `<div style="font-family:${FONT};font-weight:800;font-size:16px;color:${C.text1};">${esc(`${s.code} ${s.name}`)}<span style="font-weight:400;font-size:12.5px;color:${C.text4};margin-left:8px;">${esc(s.industry || "")}</span></div>` +
+    `<div style="margin-top:8px;font-size:13.5px;line-height:1.75;color:${C.text2};">收盤 ${esc(num(s.close))}・EPS ${esc(num(s.eps))}<br>` +
+    `營收 月增 ${esc(pct(s.mom))}／年增 ${esc(pct(s.yoy))}／累計年增 ${esc(pct(s.cumYoy))}<br>` +
+    `毛利率 ${esc(num(s.gmPrev))}→${esc(num(s.gm))}%・營益率 ${esc(num(s.omPrev))}→${esc(num(s.om))}%・淨利率 ${esc(num(s.nmPrev))}→${esc(num(s.nm))}%</div>`);
+  const body =
+    (r.fbCard ? mailImg(r.fbCard, url, "極光月報・營收三升選股圖卡") : "") +
+    (funnel ? mailLabel("篩選漏斗") + mailCard(`<div style="font-size:13.5px;line-height:1.75;color:${C.text2};">${esc(funnel)}</div>`) : "") +
+    mailLabel(`入選名單（${picks.length} 檔）`) + (picks.length ? picks.map(stock).join("") : mailCard(`<div style="font-size:14px;color:${C.text2};">本期沒有同時符合全部條件的個股。</div>`)) +
+    (watch.length ? mailLabel("觀察名單（離完整條件最近）") + watch.map(stock).join("") : "") +
+    ((r.criteria || []).length ? mailLabel("篩選條件") + mailCard(`<ul style="margin:0;padding-left:20px;font-size:13.5px;line-height:1.8;color:${C.text2};">${r.criteria.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>`) : "") +
+    `<div style="margin-top:22px;"><a href="${esc(url)}" style="color:${C.insight};font-family:${FONT};font-weight:800;font-size:14px;text-decoration:none;">在網站上看完整名單 →</a></div>` +
+    `<div style="margin-top:16px;font-size:12.5px;line-height:1.7;color:${C.text4};">${esc(note)}</div>`;
+  const line = (s) => `・${s.code} ${s.name}（${s.industry || ""}）收盤 ${num(s.close)}｜月增 ${pct(s.mom)} 年增 ${pct(s.yoy)} 累計年增 ${pct(s.cumYoy)}｜EPS ${num(s.eps)}`;
+  const text = [`極光月報・營收三升選股｜${r.label}`, r.dateLabel || r.date || "", "", funnel ? "【篩選漏斗】" + funnel : "", "",
+    `【入選名單 ${picks.length} 檔】`, ...(picks.length ? picks.map(line) : ["本期沒有同時符合全部條件的個股。"]), ""];
+  if (watch.length) text.push("【觀察名單】", ...watch.map(line), "");
+  if ((r.criteria || []).length) text.push("【篩選條件】", ...r.criteria.map((c) => "・" + c), "");
+  text.push("完整名單：" + url, note, "調整訂閱或退訂：" + mg, "", supportText, "艾倫報報 " + SITE);
+  return {
+    subject: `極光月報・營收三升選股｜${r.label}：${picks.length} 檔入選`,
+    html: shell({
+      preheader: picks.length ? picks.map((s) => `${s.code} ${s.name}`).join("、") : `${r.label} 營收三升選股`,
+      heading: `${r.label}・營收三升選股`,
+      lead: `<span style="font-family:'Courier New',monospace;font-size:12.5px;color:${C.text4};letter-spacing:.04em;">${esc(`極光月報・營收三升選股 · ${r.dateLabel || r.date || ""}`)}</span><br><br>${esc("營收三升 × 三率三升 × EPS 為正 × 量能 × 均線多頭，一次篩完全市場。")}`,
+      body, footerNote: "本信為月報 · 極光月報・營收三升選股。", manage: mg, support: true,
     }),
     text: text.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n"),
   };
