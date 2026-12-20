@@ -244,19 +244,19 @@
     {
       "id": "cs_pn-zhaohua-20261218_20261220",
       "topic": "pn-zhaohua-20261218",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -480,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-20T06:19:04.051Z"
+  "generatedAt": "2026-12-20T08:02:56.860Z"
 }
