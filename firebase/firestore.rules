@@ -10,8 +10,8 @@ rules_version = '2';
 // 若要更換管理者 email，改下方 OWNER_EMAIL。
 // 未列出的其他 collection 一律拒絕（預設安全）。
 // ---------------------------------------------------------------------
-// 規則版次：r24
-// 最後更新：2026-12-18 10:33（台北，commit 時間）· r24 新增 aurora_news_sources/config（後台「排程監控 › 新聞來源」CRUD：管理者可讀／寫單一文件，欄位白名單、updatedBy 須為登入 email、排程 ≤ 40；不可刪除；監控代理以 Admin SDK 讀取並同步到 data/news-sources.json）
+// 規則版次：r25
+// 最後更新：2026-12-20 10:21（台北，commit 時間）· r25 新增 aurora_podnotes/retry（後台「Podcast 重點筆記 › 處理進度」的自動分析／人工分析請求，管理者寫、最多 30 筆）與 aurora_podnotes_input/{集數ID}（人工分析貼上的逐字稿／收聽筆記：僅管理者讀寫、不公開，欄位 transcript≤25 萬字＋updatedAt）
 // 版次規則：每次修改本檔，「規則版次」+1 並更新「最後更新」（部署 workflow 會檢查）。
 //   註：首行 rules_version = '2' 是 Firestore 規則「語法版本」，只接受 '1' 或 '2'，
 //       不可拿來遞增，改成 '3' 會導致整份規則部署失敗。
@@ -70,11 +70,20 @@ service cloud.firestore {
     // （pipeline.py 的 merge_feeds、feeds-core.mjs 的 mergeShows）清洗，網址只接受 http(s)。
     // manual＝後台「手動新增」指定的單集（最多 30 筆；雲端管線 podnotes.yml 每輪優先處理）；
     // manual_status＝管線回寫的解析結果（僅 Admin SDK 寫，前端不可寫）。
+    // retry＝後台「處理進度」對失敗集數按「自動分析」／「人工分析」（{items:[{id, mode, at}]}，最多 30 筆；只存集數ID，不含逐字稿）。
     match /aurora_podnotes/{doc} {
       allow read: if true;
-      allow write: if isOwner() && (doc == 'shows' || doc == 'manual')
+      allow write: if isOwner() && (doc == 'shows' || doc == 'manual' || doc == 'retry')
         && request.resource.data.keys().hasOnly(['items', 'updatedAt'])
         && request.resource.data.items is list && request.resource.data.items.size() <= 30;
+    }
+    // 人工分析貼上的逐字稿／收聽筆記（文件 ID＝集數ID）：不公開，僅管理者讀寫；雲端管線以服務帳戶讀取後直接寫筆記送審。
+    match /aurora_podnotes_input/{doc} {
+      allow read, delete: if isOwner();
+      allow write: if isOwner() && doc.matches('^[a-z0-9][a-z0-9-]{1,30}-[0-9]{8}$')
+        && request.resource.data.keys().hasOnly(['transcript', 'updatedAt'])
+        && request.resource.data.transcript is string && request.resource.data.transcript.size() <= 250000
+        && request.resource.data.updatedAt is string && request.resource.data.updatedAt.size() <= 40;
     }
     // 極光日報・每日來一股的分析順序設定（後台「每日來一股」）：公開讀（GitHub Actions 與 Claude 排程以 REST 免登入讀取），
     // 僅管理者寫、只有 overrides 一份文件；pin＝指定下一檔（依序，最多 50）、skip＝不分析（最多 500），皆為 4 碼股票代號字串。

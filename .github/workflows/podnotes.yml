@@ -18,6 +18,10 @@ on:
         description: "已處理過也重做（重新轉錄與寫筆記）"
         type: boolean
         default: false
+      retry_failed:
+        description: "近 14 天失敗的集數全部重新自動分析（失敗次數歸零）"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -57,8 +61,18 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           python -m pip install -q --upgrade pip
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "funasr>=1.1" modelscope opencc faster-whisper pillow google-cloud-firestore
+          # torch 2.16（2026-12-17）移除 torch.jit.script，FunASR 載入模型會 AttributeError：先釘在 2.15 以下
+          pip install -q "torch<2.16" "torchaudio<2.16" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "funasr>=1.1" modelscope opencc faster-whisper pillow google-cloud-firestore "torch<2.16" "torchaudio<2.16" \
+            --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: FunASR 環境自檢（相依壞掉就在這裡停，不浪費集數的失敗次數）
+        run: |
+          python - <<'PY'
+          import torch, torchaudio, funasr
+          print("torch", torch.__version__, "torchaudio", torchaudio.__version__, "funasr", funasr.__version__)
+          assert hasattr(torch.jit, "script"), f"torch {torch.__version__} 沒有 torch.jit.script，FunASR 無法載入模型"
+          from funasr import AutoModel  # noqa: F401
+          PY
       - name: 管線測試
         run: python -m unittest scripts/podnotes/test_pipeline.py scripts/podnotes/test_package.py scripts/ytnotes/test_podcast.py
       - name: 音檔 → 逐字稿 → 筆記 → 送審包
@@ -68,7 +82,8 @@ jobs:
           PODNOTES_MODEL: ${{ vars.PODNOTES_MODEL }}
           EPISODE: ${{ inputs.episode }}
           FORCE: ${{ inputs.force && '--force' || '' }}
-        run: python scripts/podnotes/pipeline.py --content-dir _content --episode "$EPISODE" $FORCE
+          RETRY_FAILED: ${{ inputs.retry_failed && '--retry-failed' || '' }}
+        run: python scripts/podnotes/pipeline.py --content-dir _content --episode "$EPISODE" $FORCE $RETRY_FAILED
       - name: 提交前台筆記與圖卡（main）
         run: |
           git config user.name "aurora-bot"
