@@ -134,7 +134,8 @@ export function createFbGraph({ token, pageId, version = "v25.0", fetchImpl = fe
   const call = makeCaller(`https://graph.facebook.com/${version}`, token, fetchImpl);
   return {
     /* 發文：有圖走 /photos，否則走 /feed。scheduleUnix 有值則為 Meta 原生排程。 */
-    async publish({ message, link, imageUrl, imageUrls, scheduleUnix }) {
+    async publish({ message, link, imageUrl, imageUrls, scheduleUnix, videoUrl }) {
+      if (videoUrl) return this.publishReel({ videoUrl, description: [message, link].filter(Boolean).join("\n\n") });
       const sched = scheduleUnix ? { published: "false", scheduled_publish_time: String(scheduleUnix) } : {};
       const list = (imageUrls && imageUrls.length ? imageUrls : imageUrl ? [imageUrl] : []).filter(Boolean);
       if (list.length > 1) {
@@ -158,6 +159,25 @@ export function createFbGraph({ token, pageId, version = "v25.0", fetchImpl = fe
       }
       const r = await call("POST", `${pageId}/feed`, { message, ...(link ? { link } : {}), ...sched });
       return { postId: r.id };
+    },
+    /* Reels（2026-12-20）：start 取得 video_id → rupload 以 file_url 讓 Meta 從公開網址抓影片 → finish 發布。
+       Reels 不支援本站的原生排程流程，由 planNative 在到期前 5 分鐘內才交付。 */
+    async publishReel({ videoUrl, description }) {
+      const s = await call("POST", `${pageId}/video_reels`, { upload_phase: "start" });
+      const vid = s.video_id;
+      if (!vid) throw new GraphError("Reels 上傳初始化失敗：未取得 video_id", { code: "REEL_START" });
+      let res, data = {};
+      try {
+        res = await fetchImpl(`https://rupload.facebook.com/video-upload/${version}/${vid}`, { method: "POST", headers: { Authorization: `OAuth ${token}`, file_url: videoUrl } });
+        try { data = await res.json(); } catch { /* 非 JSON */ }
+      } catch (e) { throw new GraphError("Reels 影片上傳失敗（網路錯誤）：" + (e && e.message ? e.message : e), { code: "REEL_UPLOAD" }); }
+      if (!res.ok || data.success === false || data.error) {
+        const msg = (data.error && data.error.message) || (data.debug_info && data.debug_info.message) || `HTTP ${res.status}`;
+        throw new GraphError(`Reels 影片上傳失敗：${msg}（請確認影片網址可公開下載）`, { code: "REEL_UPLOAD", status: res.status });
+      }
+      const f = await call("POST", `${pageId}/video_reels`, { upload_phase: "finish", video_id: vid, video_state: "PUBLISHED", description: description || "" });
+      if (f.success === false) throw new GraphError("Reels 發布失敗（finish 回傳 success=false）", { code: "REEL_FINISH" });
+      return { postId: vid, videoId: vid };
     },
     async remove(postId) { return call("DELETE", postId); },
     async status(postId) {
@@ -350,9 +370,11 @@ export function planNative(post, ch, now) {
   const due = parseTime(post.scheduledAt);
   const maxLead = ch === "yt" ? YT_NATIVE_MAX_LEAD_MS : FB_NATIVE_MAX_LEAD_MS;
   const canNative = ch !== "yt" || (c.privacy || "public") === "public";
+  const reel = ch === "fb" && c.kind === "reel"; // Reels：不交 Meta 原生排程，到期前 CONTAINER_LEAD_MS 內才發布
   switch (c.state) {
     case "approved": {
       if (isFinite(due) && now - due > OVERDUE_MS) return "overdue"; // 排程器停擺多時，過時內容不自動發
+      if (reel) return !isFinite(due) || due - now <= CONTAINER_LEAD_MS ? "publish_now" : "wait";
       if (!isFinite(due) || due - now <= FB_NATIVE_MIN_LEAD_MS) return "publish_now";
       if (canNative && due - now <= maxLead) return "schedule_native";
       return "wait"; // 超過原生排程上限（或 YouTube 非公開影片），等到期再交付
@@ -459,7 +481,10 @@ async function runFb(act, cur, { graph, save, now, log, tag }) {
     // 先標記 publishing（鎖已在 claim 時寫入），再呼叫 API
     await save("fb", { state: "publishing" });
     const scheduleUnix = act === "schedule_native" ? Math.floor(parseTime(cur.scheduledAt) / 1000) : null;
-    const r = await graph.publish({ message: fb.caption || "", link: fb.link || "", imageUrl: imagesFor(cur, "fb")[0] || "", imageUrls: imagesFor(cur, "fb"), scheduleUnix });
+    const reel = fb.kind === "reel";
+    if (reel && !fb.videoUrl) throw new GraphError("Reels 貼文缺少影片網址（fb.videoUrl）", { code: "REEL_NO_VIDEO" });
+    const r = await graph.publish(reel ? { message: fb.caption || "", link: fb.link || "", videoUrl: fb.videoUrl }
+      : { message: fb.caption || "", link: fb.link || "", imageUrl: imagesFor(cur, "fb")[0] || "", imageUrls: imagesFor(cur, "fb"), scheduleUnix });
     if (act === "schedule_native") {
       await save("fb", { state: "scheduled", postId: r.postId, photoId: r.photoId || null, error: null, nativeScheduledAt: iso(now) });
       log(`${tag} FB 已交給 Meta 原生排程 → ${r.postId}`);

@@ -1876,11 +1876,81 @@ function HubYtProgress({ list }) {
 }
 
 /* =====================================================================
+   PilotOne Reels 發布平台（2026-12-20，AI3A Agent）
+   每則要發 FB 的貼文由排程器 reels-build.mjs 自動產生直式 24 秒 Reels（原創配樂），
+   另建 reel_<來源id> 草稿送審；核准後排程器以 FB Reels API 發布。本分頁：開關、清單、預覽。
+   ===================================================================== */
+const REELS_SETTINGS_DOC = "aurora_social_meta/reels_settings";
+const REEL_STATE = { draft: "待審核", approved: "已核准・等待發布", publishing: "發布中", published: "已發布", failed: "失敗", cancel_requested: "取消中", skipped: "略過" };
+function HubReels({ list, flash }) {
+  const [cfg, setCfg] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const who = (auth && auth.currentUser && auth.currentUser.email) || "";
+  const owner = who === OWNER_EMAIL;
+  useEffect(() => { (async () => {
+    try { const d = await db.doc(REELS_SETTINGS_DOC).get(); setCfg(d.exists ? d.data() : {}); } catch { setCfg({}); }
+  })(); }, []);
+  const on = !(cfg && cfg.enabled === false);
+  const toggle = async () => {
+    setBusy(true);
+    try {
+      const next = { enabled: !on, updatedAt: new Date().toISOString(), updatedBy: who };
+      await db.doc(REELS_SETTINGS_DOC).set(next);
+      setCfg(next); flash(next.enabled ? "已開啟：新的 FB 貼文會自動產生 Reels 送審" : "已關閉 Reels 自動產生");
+    } catch (ex) { flash("設定失敗：" + errText(ex)); }
+    setBusy(false);
+  };
+  const reels = list.filter((r) => (r.source && r.source.type === "reel") || (r.fb && r.fb.kind === "reel"))
+    .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+  const count = (st) => reels.filter((r) => ((r.fb || {}).state || "draft") === st).length;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      <section style={{ ...card, padding: 18, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 640 }}>
+          <h3 style={h2s}>Reels 發布平台</h3>
+          <span style={muted}>每則要發 FB 的 PilotOne 貼文，排程器會自動產生一支直式 24 秒 Reels（開場鉤子＋圖卡＋追蹤呼籲，配樂為艾倫報報原創曲），另建一筆送審；核准後於預定時間以 FB Reels 發布。</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <span style={{ fontSize: 13, color: on ? "var(--success)" : "var(--text-3)", fontWeight: 700 }}>{cfg == null ? "讀取中…" : on ? "自動產生：開啟" : "自動產生：關閉"}</span>
+          <button className="ad-btn ghost" disabled={!owner || busy || cfg == null} onClick={toggle} title={owner ? "" : "需管理者帳號"}>{on ? "關閉" : "開啟"}</button>
+          <a className="ad-btn primary" href={PILOTONE.url + "#review"} style={{ textDecoration: "none" }}>到 PilotOne 審核</a>
+        </div>
+      </section>
+      <section style={{ ...card, padding: 18, display: "flex", gap: 22, flexWrap: "wrap" }}>
+        {[["待審核", count("draft")], ["等待發布", count("approved") + count("publishing")], ["已發布", count("published")], ["失敗", count("failed")]].map(([k, v]) => (
+          <div key={k} style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 12, color: "var(--text-3)" }}>{k}</span>
+            <strong style={{ fontFamily: "var(--font-display)", fontSize: 24, color: "var(--text-1)" }}>{v}</strong></div>
+        ))}
+        <span style={{ ...muted, alignSelf: "flex-end" }}>近 {HUB_RECENT_DAYS} 天</span>
+      </section>
+      {!reels.length ? <div style={{ ...card, padding: 18, ...muted }}>還沒有 Reels。下一則 FB 貼文進入 PilotOne 後約 6 分鐘內會自動產生。</div> : (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 14 }}>
+          {reels.map((r) => {
+            const fb = r.fb || {}, st = fb.state || "draft";
+            return (
+              <article key={r.id} style={{ ...card, padding: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+                {fb.videoUrl ? <video src={fb.videoUrl} poster={fb.coverUrl || undefined} controls playsInline preload="none"
+                  style={{ width: "100%", aspectRatio: "9 / 16", borderRadius: 10, background: "#000" }} /> : null}
+                <strong style={{ fontSize: 13.5, color: "var(--text-1)", lineHeight: 1.4 }}>{String(r.title || "").replace(/^［Reels］/, "")}</strong>
+                <span style={{ fontSize: 12, color: st === "failed" ? "var(--danger)" : st === "published" ? "var(--success)" : "var(--text-2)" }}>{REEL_STATE[st] || st}{r.scheduledAt ? ` · ${tpMdHm(r.scheduledAt)}` : ""}</span>
+                {fb.error ? <span style={{ fontSize: 11.5, color: "var(--danger)" }}>{fb.error}</span> : null}
+                <span style={{ fontSize: 11.5, color: "var(--text-3)" }}>配樂：{r.music ? r.music.title || r.music.id : "無"}{r.music && r.music.license === "original" ? "（原創）" : ""}</span>
+                {fb.videoUrl ? <a href={fb.videoUrl} target="_blank" rel="noopener" download style={{ fontSize: 12, color: "var(--gold-300, #d4b26a)" }}>下載 MP4</a> : null}
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* =====================================================================
    主元件：頂部分頁切換六個畫面，共用同一份 aurora_social_posts 資料
    ===================================================================== */
 const HUB_VIEWS = [
   { id: "dash", label: "儀表板" }, { id: "calendar", label: "排程日曆" }, { id: "compose", label: "建立內容" },
-  { id: "library", label: "內容庫" }, { id: "platforms", label: "平台連線" }, { id: "ytp", label: "YouTube 轉錄" },
+  { id: "library", label: "內容庫" }, { id: "reels", label: "Reels" }, { id: "platforms", label: "平台連線" }, { id: "ytp", label: "YouTube 轉錄" },
 ];
 
 function ContentHubPanel() {
@@ -1941,6 +2011,7 @@ function ContentHubPanel() {
         : view === "compose" ? <HubComposer init={draft} reload={load} flash={flash} go={go} />
         : view === "library" ? <HubLibrary list={list} openPost={openPost} query={query} setQuery={setQuery} reload={load} />
         : view === "ytp" ? <HubYtProgress list={list} />
+        : view === "reels" ? <HubReels list={live} flash={flash} />
         : <HubPlatforms list={live} meta={meta} reload={load} />}
     </div>
   );

@@ -1,0 +1,45 @@
+{
+  "note": "由 scripts/social/reels_music.py 產生；license=original 表示艾倫報報自有著作，可用於 Reels。新增第三方曲目時須填 license 與 source，且 license 必須在 make_reel.py 的 ALLOWED_LICENSES 內。",
+  "tracks": [
+    {
+      "id": "aurora-dawn",
+      "file": "aurora-dawn.m4a",
+      "title": "極光晨曦",
+      "bpm": 84,
+      "mood": "平靜、專業",
+      "seconds": 28.0,
+      "license": "original",
+      "credit": "艾倫報報原創配樂（程式合成）"
+    },
+    {
+      "id": "after-close",
+      "file": "after-close.m4a",
+      "title": "盤後漫步",
+      "bpm": 78,
+      "mood": "Lo-fi、放鬆",
+      "seconds": 28.0,
+      "license": "original",
+      "credit": "艾倫報報原創配樂（程式合成）"
+    },
+    {
+      "id": "data-pulse",
+      "file": "data-pulse.m4a",
+      "title": "數據脈動",
+      "bpm": 100,
+      "mood": "明快、積極",
+      "seconds": 28.0,
+      "license": "original",
+      "credit": "艾倫報報原創配樂（程式合成）"
+    },
+    {
+      "id": "night-session",
+      "file": "night-session.m4a",
+      "title": "夜盤星光",
+      "bpm": 72,
+      "mood": "沉穩、夜晚",
+      "seconds": 28.0,
+      "license": "original",
+      "credit": "艾倫報報原創配樂（程式合成）"
+    }
+  ]
+}

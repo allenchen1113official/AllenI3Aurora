@@ -2647,6 +2647,7 @@ function SocialPanel() {
       ig: r.ig || null, th: r.th || null, // 內容中控台建立的 IG／Threads 頻道，核准與撤回時一併處理
       pc: r.pc || null, // Podcast 單集（Drive 送審包或中控台建立），核准與撤回時一併處理
       imageUrls: Array.isArray(r.imageUrls) ? r.imageUrls : null, // 手動發布下載圖卡時與排程器取圖順序一致
+      music: r.music || null, // PilotOne Reels 配樂與授權（reels-build.mjs 寫入）
     });
     setWhen(isoToLocalInput(r.scheduledAt));
     setErr(""); setToast("");
@@ -2996,6 +2997,19 @@ function SocialPanel() {
             <div style={{ color: "var(--text-4)", fontSize: 11.5, marginTop: 8, lineHeight: 1.7 }}>
               站內圖卡為固定檔名、每日覆寫。交給 Meta 排程時圖片會在「排程當下」上傳定格；立即發布則抓送出當下的版本。
             </div>
+            {sel.fb && sel.fb.kind === "reel" && sel.fb.videoUrl ? (
+              <div style={{ marginTop: 12, borderTop: "1px solid var(--border)", paddingTop: 10, display: "flex", gap: 14, flexWrap: "wrap", alignItems: "flex-start" }}>
+                <video src={sel.fb.videoUrl} poster={sel.fb.coverUrl || undefined} controls playsInline preload="metadata"
+                  style={{ width: 180, aspectRatio: "9 / 16", borderRadius: 10, background: "#000" }} />
+                <div style={{ flex: "1 1 200px", display: "flex", flexDirection: "column", gap: 6, fontSize: 12.5, color: "var(--text-2)" }}>
+                  <strong style={{ color: "var(--text-1)" }}>FB Reels（直式 24 秒，AI3A Agent 自動產生）</strong>
+                  {sel.source && sel.source.srcId ? <span style={{ color: "var(--text-3)" }}>來源貼文：{sel.source.srcId}</span> : null}
+                  <span>配樂：{sel.music ? `${sel.music.title || sel.music.id}（${sel.music.credit || sel.music.license}）` : "無（靜音）"}</span>
+                  <span style={{ color: "var(--text-3)" }}>核准後於預定時間前 5 分鐘內以 FB Reels API 發布；說明文字即上方 FB 文案。</span>
+                  <a className="ad-btn ghost" style={{ alignSelf: "flex-start", padding: "5px 10px", fontSize: 12 }} href={sel.fb.videoUrl} target="_blank" rel="noopener" download>下載 MP4（手動發布用）</a>
+                </div>
+              </div>
+            ) : null}
             {[["fb", "Facebook"], ["ig", "Instagram"], ["th", "Threads"]].some(([c]) => sel[c] && Array.isArray(sel[c].imageUrls) && sel[c].imageUrls.length) ? (
               <div style={{ marginTop: 12, borderTop: "1px solid var(--border)", paddingTop: 10 }}>
                 <div style={{ fontSize: 12, color: "var(--text-3)", marginBottom: 6 }}>Claude 排程素材：各平台依序發布下列圖卡（多張＝FB 多圖／IG、Threads 輪播；上方圖片網址欄僅作縮圖）</div>

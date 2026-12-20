@@ -113,10 +113,17 @@ jobs:
           node-version: 24
       - name: 行為測試
         run: |
-          node --test scripts/mail/mail.test.mjs scripts/social/publish.test.mjs scripts/social/youtube.test.mjs scripts/social/podcast.test.mjs scripts/social/ingest.test.mjs scripts/social/bridge.test.mjs scripts/social/uploads.test.mjs scripts/podcast/show-feed.test.mjs scripts/ytnotes/progress.test.mjs scripts/podnotes/slot.test.mjs scripts/ytnotes/slot.test.mjs
+          node --test scripts/mail/mail.test.mjs scripts/social/publish.test.mjs scripts/social/youtube.test.mjs scripts/social/podcast.test.mjs scripts/social/ingest.test.mjs scripts/social/bridge.test.mjs scripts/social/uploads.test.mjs scripts/social/reels.test.mjs scripts/podcast/show-feed.test.mjs scripts/ytnotes/progress.test.mjs scripts/podnotes/slot.test.mjs scripts/ytnotes/slot.test.mjs
           python3 -m unittest scripts/ytnotes/test_progress.py scripts/ytnotes/test_channels.py scripts/ytnotes/test_podcast.py
       - name: 安裝 firebase-admin、sharp、googleapis、nodemailer
         run: npm install --no-save --no-audit --no-fund firebase-admin@13 sharp@0.34 googleapis@144 nodemailer@6
+      - name: 安裝 Reels 產片工具（ffmpeg、Pillow、思源黑體）
+        continue-on-error: true   # 安裝失敗只影響 Reels 產生（reels-build.mjs 偵測到缺工具會整輪略過），不影響發文
+        timeout-minutes: 5
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-pil fonts-noto-cjk >/dev/null
+          ffmpeg -version | head -1
       - name: 取出 content 分支（Claude 排程素材）
         id: content
         continue-on-error: true   # 分支尚未建立時略過匯入，不影響發文
@@ -198,8 +205,17 @@ jobs:
                 ingest_head=$(git -C .content rev-parse -q HEAD 2>/dev/null || echo none); ingest_full_at=$(date +%s)
               else echo "::warning::素材匯入失敗（$(tpe)），下一輪再試"; fi
             else echo "素材匯入：content 分支無新提交（${head:0:7}），略過"; fi
+            reels_once
             notify_once
             weekly_sync
+          }
+          # PilotOne Reels（2026-12-20）：替每則要發 FB 的新貼文產生直式 24 秒 Reels（原創配樂）並另建一筆送審。
+          # 增量掃描＋每輪最多 3 支；後台 PilotOne 中控台「Reels」分頁可關閉自動產生。
+          reels_once() {
+            local pre; pre=$(git -C .content rev-parse -q HEAD 2>/dev/null || echo none)
+            timeout 300 node scripts/social/reels-build.mjs .content || echo "::warning::Reels 產生失敗或逾時（$(tpe)），下一輪再試"
+            # Reels 自己推的提交不必觸發下一輪完整素材匯入（省 Firestore 讀取）
+            if [[ "$ingest_head" == "$pre" ]]; then ingest_head=$(git -C .content rev-parse -q HEAD 2>/dev/null || echo none); fi
           }
 
           # 艾倫極光週報：content/weekly 有新一期（或重產／補發）→ 立即觸發 focus-update.yml 重建 data/weekly.json，
