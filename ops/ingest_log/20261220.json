@@ -44,19 +44,19 @@
     {
       "id": "cs_pn-caijing-20261217_20261220",
       "topic": "pn-caijing-20261217",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116966245524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhJ9LBRm2-V/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -64,19 +64,19 @@
     {
       "id": "cs_pn-caijing-20261218_20261220",
       "topic": "pn-caijing-20261218",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116966371524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhJ9NFaoa8G/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -84,19 +84,19 @@
     {
       "id": "cs_pn-caijing-20261219_20261220",
       "topic": "pn-caijing-20261219",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116966605524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhJ9PQKkWWB/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -104,6 +104,66 @@
     {
       "id": "cs_pn-dcf-20261217_20261220",
       "topic": "pn-dcf-20261217",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116965327524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhJ8zAzDJfM/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhJ80OIjTsh",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-gooaye-20261219_20261220",
+      "topic": "pn-gooaye-20261219",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116965471524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhJ81YloKrQ/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhJ82aLDeew",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-yutinghao-20261217_20261220",
+      "topic": "pn-yutinghao-20261217",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122116965597524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhJ84VQCX_W/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhJ85V5jdvv",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-yutinghao-20261218_20261220",
+      "topic": "pn-yutinghao-20261218",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -122,41 +182,41 @@
       }
     },
     {
-      "id": "cs_pn-gooaye-20261219_20261220",
-      "topic": "pn-gooaye-20261219",
-      "queueState": "pending",
+      "id": "cs_pn-zhaohua-20261217_20261220",
+      "topic": "pn-zhaohua-20261217",
+      "queueState": "draft",
       "fb": {
-        "state": "approved",
+        "state": "draft",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "approved",
+        "state": "draft",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "approved",
+        "state": "draft",
         "url": null,
         "error": null
       }
     },
     {
-      "id": "cs_pn-yutinghao-20261217_20261220",
-      "topic": "pn-yutinghao-20261217",
-      "queueState": "pending",
+      "id": "cs_pn-zhaohua-20261218_20261220",
+      "topic": "pn-zhaohua-20261218",
+      "queueState": "draft",
       "fb": {
-        "state": "approved",
+        "state": "draft",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "approved",
+        "state": "draft",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "approved",
+        "state": "draft",
         "url": null,
         "error": null
       }
@@ -282,6 +342,48 @@
       ]
     },
     {
+      "id": "cs_pn-yutinghao-20261218_20261220",
+      "topic": "pn-yutinghao-20261218",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T11:24:29+08:00",
+      "title": "輝達飆12%、央行鬆綁房市：3個關鍵看懂這波反彈撐不撐得住",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261217_20261220",
+      "topic": "pn-zhaohua-20261217",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T11:31:25+08:00",
+      "title": "台股2天反彈3千點：從國安基金1兆、輝達只租不賣看3個關鍵",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261218_20261220",
+      "topic": "pn-zhaohua-20261218",
+      "date": "20261220",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-20T11:39:06+08:00",
+      "title": "投信停損、外資接手？3個重點看懂台股反彈與輝達只租不售",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_weekly_20261220",
       "topic": "weekly",
       "date": "20261220",
@@ -310,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-20T03:34:46.268Z"
+  "generatedAt": "2026-12-20T03:41:52.779Z"
 }
