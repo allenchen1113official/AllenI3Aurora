@@ -1,27 +1,19 @@
 {
  "date": "2026-12-20",
  "asof": "2026-12-18",
- "updatedAt": "2026-12-20T02:43:20.979Z",
+ "updatedAt": "2026-12-20T09:54:07.073Z",
  "rule": "指定下一檔 → 優先組（上市市值前 100＋上櫃市值前 50，依市值）→ 其餘上市櫃普通股（依市值）；已分析不重複、略過者排除",
  "counts": {
   "total": 1997,
   "tier1": 150,
-  "done": 24,
-  "pending": 1971,
-  "tier1Pending": 126,
+  "done": 25,
+  "pending": 1970,
+  "tier1Pending": 125,
   "skipped": 0,
   "delisted": 2,
   "newToday": 0
  },
  "next": [
-  {
-   "code": "6505",
-   "name": "台塑化",
-   "market": "TWSE",
-   "tier": 1,
-   "rank": 24,
-   "pinned": 0
-  },
   {
    "code": "2395",
    "name": "研華",
@@ -93,6 +85,14 @@
    "tier": 1,
    "rank": 33,
    "pinned": 0
+  },
+  {
+   "code": "6446",
+   "name": "藥華藥",
+   "market": "TWSE",
+   "tier": 1,
+   "rank": 34,
+   "pinned": 0
   }
  ],
  "newToday": [],
@@ -120,7 +120,7 @@
 {"code":"3653","name":"健策","market":"TWSE","industry":"電子零組件業","mcap":7986,"close":5425,"tier":1,"marketRank":21,"status":"done","pinned":0,"analyzedAt":"2026-12-18","score":63.7,"light":"黃燈","rating":"中性","folder":"daily_pick/20261218","addedAt":"2026-11-24","isNew":false,"listed":"2009-11-18","rank":21},
 {"code":"2887","name":"台新新光金","market":"TWSE","industry":"金融保險","mcap":7673,"close":30.55,"tier":1,"marketRank":22,"status":"done","pinned":0,"analyzedAt":"2026-12-17","score":53,"light":"橘燈","rating":"偏弱","folder":"daily_pick/20261217","addedAt":"2026-11-24","isNew":false,"listed":"2002-02-18","rank":22},
 {"code":"2327","name":"國巨*","market":"TWSE","industry":"電子零組件業","mcap":7149,"close":346.5,"tier":1,"marketRank":23,"status":"done","pinned":0,"analyzedAt":"2026-12-19","score":68.1,"light":"黃燈","rating":"中性","folder":"daily_pick/20261219","addedAt":"2026-11-24","isNew":false,"listed":"1993-10-22","rank":23},
-{"code":"6505","name":"台塑化","market":"TWSE","industry":"油電燃氣業","mcap":6887,"close":72.3,"tier":1,"marketRank":24,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2003-12-26","rank":24},
+{"code":"6505","name":"台塑化","market":"TWSE","industry":"油電燃氣業","mcap":6887,"close":72.3,"tier":1,"marketRank":24,"status":"done","pinned":0,"analyzedAt":"2026-12-20","score":60.9,"light":"黃燈","rating":"中性","folder":"daily_pick/20261220","addedAt":"2026-11-24","isNew":false,"listed":"2003-12-26","rank":24},
 {"code":"2395","name":"研華","market":"TWSE","industry":"電腦及週邊設備業","mcap":6767,"close":776,"tier":1,"marketRank":25,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1999-12-13","rank":25},
 {"code":"2884","name":"玉山金","market":"TWSE","industry":"金融保險","mcap":6735,"close":38,"tier":1,"marketRank":26,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2002-01-28","rank":26},
 {"code":"2886","name":"兆豐金","market":"TWSE","industry":"金融保險","mcap":6638,"close":44.75,"tier":1,"marketRank":27,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2002-02-04","rank":27},
