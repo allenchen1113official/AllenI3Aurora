@@ -1,0 +1,25 @@
+AI 圈 3 大地震為什麼牽動你的投資組合？給科技人的 12 則午間必讀
+今日關注動態｜艾倫極光午報 2026/12/21
+
+Anthropic 限制 Claude 不得用於預訓練其他大模型、OpenAI 公開內部代理「目標漂移」並全面暫停、美國參議院通過史上最強 AI 晶片出口管制。AI、智慧交通、智慧水務、科技與台股／美股，今天中午一次看懂。
+
+🤖 AI：Anthropic 擴大限制 Claude 用途，業界掀「Declaude」反彈
+🔗 https://www.forbes.com/sites/zacharyfolk/2026/12/20/anthropic-facing-backlash-from-other-ai-leaders-after-announcing-new-restrictions/
+
+🚦 智慧交通：文遠知行右駕 Robotaxi 量產，每 5 分鐘下線一台
+🔗 https://www.autoconnectedcar.com/2026/12/__trashed-16/
+
+💧 智慧水務：韓國坡州投入 15 億韓元建 AI 即時淹水預警
+🔗 https://en.sedaily.com/society/2026/12/18/paju-to-use-ai-for-real-time-flood-risk-detection
+
+💻 科技：1Password 遭假面試入侵，淘汰公司 Linux 裝置
+🔗 https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662
+
+📈 財經：美參院通過 AI 晶片出口管制組合，輝達、ASML 供應鏈受關注
+🔗 https://news.cnyes.com/news/id/6699923
+
+你覺得 AI 公司用條款限制研究用途，是保護安全還是鎖住競爭？留言聊聊，覺得有用就分享給身邊的科技人 👇
+
+本文僅供資訊參考，非投資建議。
+艾倫極光報報 ALLEN I³ AURORA
+#艾倫極光午報 #AI
