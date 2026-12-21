@@ -1881,6 +1881,72 @@ function HubYtProgress({ list }) {
    另建 reel_<來源id> 草稿送審；核准後排程器以 FB Reels API 發布。本分頁：開關、清單、預覽。
    ===================================================================== */
 const REELS_SETTINGS_DOC = "aurora_social_meta/reels_settings";
+/* 手動 Reels 送審：已做好的直式影片（https 可直接下載的 MP4，例如本站 assets/reels/manual/）建一筆 FB Reels 草稿，
+   欄位與 reels-core.mjs 的 buildReelPost 相同（fb.kind＝reel、只開 FB），核准後一樣由排程器以 FB Reels API 發布。 */
+const REEL_MANUAL_EMPTY = { title: "", videoUrl: "", coverUrl: "", caption: "", when: "" };
+function reelManualError(m) {
+  if (!m.title.trim()) return "請填寫標題。";
+  if (!/^https:\/\/\S+\.mp4(\?\S*)?$/i.test(m.videoUrl.trim())) return "影片網址需為 https:// 開頭、可直接下載的 .mp4。";
+  if (m.coverUrl.trim() && !/^https:\/\//i.test(m.coverUrl.trim())) return "封面網址需為 https:// 開頭。";
+  if (!m.caption.trim()) return "請填寫 Reels 說明文案。";
+  if (m.when && !localInputToIso(m.when)) return "預定時間格式不正確。";
+  return "";
+}
+function buildManualReelPost(m, nowIso) {
+  const caption = m.caption.trim(), videoUrl = m.videoUrl.trim(), coverUrl = m.coverUrl.trim();
+  const off = (extra = {}) => ({ enabled: false, caption: "", state: "draft", attempts: 0, error: null, ...extra });
+  return {
+    title: ("［Reels］" + m.title.trim()).slice(0, 120),
+    imageUrl: coverUrl,
+    note: "手動 Reels 送審（中控台「Reels」分頁）",
+    scheduledAt: m.when ? localInputToIso(m.when) : "",
+    queueState: "draft",
+    source: { type: "reel", srcId: null, manual: true },
+    fb: { enabled: true, kind: "reel", caption, videoUrl, coverUrl, state: "draft", attempts: 0, error: null, postId: null, link: "", imageUrls: [] },
+    ig: off({ containerId: null }), th: off({ containerId: null }), yt: off({ videoId: null }),
+    music: null,
+    lock: { by: null, at: null },
+    review: { approvedAt: null, by: null },
+    hub: { stage: "review", body: caption, hashtags: "", category: "理財",
+      platforms: { fb: true, ig: false, th: false, yt: false, pc: false }, variants: { fb: "", ig: "", th: "", yt: "", pc: "" } },
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  };
+}
+function HubReelManual({ owner, flash }) {
+  const [m, setM] = useState(REEL_MANUAL_EMPTY);
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const set = (k, v) => { setM((x) => ({ ...x, [k]: v })); setErr(""); };
+  const submit = async () => {
+    const e = reelManualError(m); if (e) { setErr(e); return; }
+    setBusy(true);
+    try {
+      await db.collection(SOC_COLL).add(buildManualReelPost(m, new Date().toISOString()));
+      setM(REEL_MANUAL_EMPTY); flash("已建立 Reels 草稿，請到 PilotOne 審核");
+    } catch (ex) { setErr("建立失敗：" + errText(ex)); }
+    setBusy(false);
+  };
+  const row = { display: "flex", flexDirection: "column", gap: 4 };
+  return (
+    <section style={{ ...card, padding: 18, display: "flex", flexDirection: "column", gap: 10 }}>
+      <h3 style={h2s}>手動新增 Reels 送審</h3>
+      <span style={muted}>已做好的直式影片（1080x1920 MP4，需為 https 可直接下載的網址），建立一筆只發 FB Reels 的草稿；核准後依預定時間發布，未填時間則核准後立即發布。</span>
+      <div style={row}><label className="ad-lbl" htmlFor="reel-m-title">標題（後台辨識用）</label>
+        <input id="reel-m-title" className="ad-in" value={m.title} onChange={(e) => set("title", e.target.value)} /></div>
+      <div style={row}><label className="ad-lbl" htmlFor="reel-m-video">影片網址（.mp4）</label>
+        <input id="reel-m-video" className="ad-in" value={m.videoUrl} onChange={(e) => set("videoUrl", e.target.value)} placeholder="https://…/reel.mp4" /></div>
+      <div style={row}><label className="ad-lbl" htmlFor="reel-m-cover">封面圖網址（選填）</label>
+        <input id="reel-m-cover" className="ad-in" value={m.coverUrl} onChange={(e) => set("coverUrl", e.target.value)} placeholder="https://…/cover.jpg" /></div>
+      <div style={row}><label className="ad-lbl" htmlFor="reel-m-caption">Reels 說明文案</label>
+        <textarea id="reel-m-caption" className="ad-in" rows={7} value={m.caption} onChange={(e) => set("caption", e.target.value)} /></div>
+      <div style={row}><label className="ad-lbl" htmlFor="reel-m-when">預定發布時間（選填）</label>
+        <input id="reel-m-when" className="ad-in" type="datetime-local" value={m.when} onChange={(e) => set("when", e.target.value)} style={{ width: "auto" }} /></div>
+      {err ? <span style={{ fontSize: 12.5, color: "var(--danger)" }}>{err}</span> : null}
+      <div><button className="ad-btn primary" disabled={!owner || busy} onClick={submit} title={owner ? "" : "需管理者帳號"}>{busy ? "建立中…" : "建立草稿送審"}</button></div>
+    </section>
+  );
+}
 const REEL_STATE = { draft: "待審核", approved: "已核准・等待發布", publishing: "發布中", published: "已發布", failed: "失敗", cancel_requested: "取消中", skipped: "略過" };
 function HubReels({ list, flash }) {
   const [cfg, setCfg] = useState(null);
@@ -1916,6 +1982,7 @@ function HubReels({ list, flash }) {
           <a className="ad-btn primary" href={PILOTONE.url + "#review"} style={{ textDecoration: "none" }}>到 PilotOne 審核</a>
         </div>
       </section>
+      <HubReelManual owner={owner} flash={flash} />
       <section style={{ ...card, padding: 18, display: "flex", gap: 22, flexWrap: "wrap" }}>
         {[["待審核", count("draft")], ["等待發布", count("approved") + count("publishing")], ["已發布", count("published")], ["失敗", count("failed")]].map(([k, v]) => (
           <div key={k} style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 12, color: "var(--text-3)" }}>{k}</span>
