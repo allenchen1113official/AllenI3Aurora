@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T16:24:46.894Z",
+ "updatedAt": "2026-12-21T01:04:36.110Z",
  "items": [
   {
    "show": "財經一路發",
@@ -47,12 +47,12 @@
   },
   {
    "show": "Lex Fridman Podcast",
-   "title": "#506 – Threat of Superintelligent AI and the Future of Human Civilization",
-   "date": "2026.12.02",
-   "duration": "3h 48m",
+   "title": "#507 – Anthropic, Claude, Claude Code, AI Agents & the Future of Programming",
+   "date": "2026.12.21",
+   "duration": "2h 40m",
    "tone": "illumination",
-   "url": "https://lexfridman.com/daniel-kokotajlo/?utm_source=rss&utm_medium=rss&utm_campaign=daniel-kokotajlo",
-   "summary": "Daniel Kokotajlo is an AI researcher, executive director of the AI Futures Project, lead author of AI 2027 and co-author of AI 2040, detailed scenarios of how the transition to superintelligent AI could unfold.\nDaniel’s X:\nAI 2027:\nAI 2040:\nAI Futures Project:",
+   "url": "https://lexfridman.com/boris-cherny-katelyn-lesse/?utm_source=rss&utm_medium=rss&utm_campaign=boris-cherny-katelyn-lesse",
+   "summary": "Boris Cherny is the creator & lead of Claude Code at Anthropic. Katelyn Lesse leads Claude platform engineering at Anthropic.\nBoris’s X:\nKatelyn’s X:\nBoris’s Website:\nKatelyn’s Website:\nClaude:\nClaude Code:\nAnthropic:",
    "status": "published",
    "source": "rss"
   },
