@@ -31,9 +31,9 @@
         "error": null
       },
       "ig": {
-        "state": "failed",
-        "url": null,
-        "error": "影音素材尚未準備好發佈，請稍候"
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhMdN6fHIa3/",
+        "error": null
       },
       "th": {
         "state": "published",
@@ -106,5 +106,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-21T01:02:05.362Z"
+  "generatedAt": "2026-12-21T03:22:28.463Z"
 }
