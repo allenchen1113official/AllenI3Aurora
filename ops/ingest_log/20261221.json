@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_industryflow_20261221",
+      "topic": "industryflow",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261221_20261221",
       "topic": "pn-ailanren-20261221",
       "queueState": "draft",
@@ -191,6 +211,20 @@
       "auto": false,
       "producedAt": "2026-12-21T08:08:28+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/21（週一）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_industryflow_20261221",
+      "topic": "industryflow",
+      "date": "20261221",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-21T20:01:03+08:00",
+      "title": "極光日報・產業資金動能｜建材營造業居冠 2026/12/21",
       "channels": [
         "fb",
         "ig",
@@ -310,5 +344,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-21T09:22:13.574Z"
+  "generatedAt": "2026-12-21T12:13:58.527Z"
 }
