@@ -2,8 +2,8 @@
   "date": "2026-12-21",
   "posts": [
     {
-      "id": "cs_daily_20261221",
-      "topic": "daily",
+      "id": "cs_tsm-prebrief_20261221",
+      "topic": "tsm-prebrief",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -22,22 +22,42 @@
       }
     },
     {
-      "id": "cs_yt-Ghu6Od2nCuA_20261221",
-      "topic": "yt-Ghu6Od2nCuA",
-      "queueState": "draft",
+      "id": "cs_daily_20261221",
+      "topic": "daily",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117138055524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "failed",
         "url": null,
+        "error": "影音素材尚未準備好發佈，請稍候"
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhMM_d6mzvk",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-Ghu6Od2nCuA_20261221",
+      "topic": "yt-Ghu6Od2nCuA",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117138277524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhMNUM4mr2i/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhMNUr4m9PY",
         "error": null
       }
     }
@@ -51,6 +71,20 @@
       "auto": false,
       "producedAt": "2026-12-21T08:08:28+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/21（週一）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_tsm-prebrief_20261221",
+      "topic": "tsm-prebrief",
+      "date": "20261221",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-21T08:48:05+08:00",
+      "title": "今日關注動態｜台股盤前速報 2026/12/21（週一）",
       "channels": [
         "fb",
         "ig",
@@ -72,5 +106,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-21T00:16:06.920Z"
+  "generatedAt": "2026-12-21T00:52:21.523Z"
 }
