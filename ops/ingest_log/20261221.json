@@ -4,20 +4,20 @@
     {
       "id": "cs_txf-flash_20261221",
       "topic": "txf-flash",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117192205524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhNIb7eDcpl/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhNIfBiG96B",
         "error": null
       }
     },
@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261221_20261221",
+      "topic": "pn-ailanren-20261221",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-lex-20261221_20261221",
       "topic": "pn-lex-20261221",
       "queueState": "done",
@@ -118,6 +138,26 @@
       "th": {
         "state": "published",
         "url": "https://www.threads.com/@allenchen1113.official/post/DhMoeo-EeMa",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261221_20261221",
+      "topic": "pn-zhaohua-20261221",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
         "error": null
       }
     },
@@ -172,6 +212,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261221_20261221",
+      "topic": "pn-ailanren-20261221",
+      "date": "20261221",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-21T17:19:37+08:00",
+      "title": "40億參數打贏260億？3個重點看懂 Looped Transformer",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-lex-20261221_20261221",
       "topic": "pn-lex-20261221",
       "date": "20261221",
@@ -193,6 +247,20 @@
       "auto": false,
       "producedAt": "2026-12-21T10:44:25+08:00",
       "title": "晶片禁令再升級！年底行情要看3件事：避險資金、目標價盲點、出口管制",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261221_20261221",
+      "topic": "pn-zhaohua-20261221",
+      "date": "20261221",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-21T17:15:15+08:00",
+      "title": "反彈近5000點、外資放假：3個年底內資盤觀察，看懂資安與機器人為何接棒",
       "channels": [
         "fb",
         "ig",
@@ -242,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-21T09:06:55.523Z"
+  "generatedAt": "2026-12-21T09:22:13.574Z"
 }
