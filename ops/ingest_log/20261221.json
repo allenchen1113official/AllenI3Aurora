@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-21",
+  "posts": [
+    {
+      "id": "cs_yt-Ghu6Od2nCuA_20261221",
+      "topic": "yt-Ghu6Od2nCuA",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_yt-Ghu6Od2nCuA_20261221",
+      "topic": "yt-Ghu6Od2nCuA",
+      "date": "20261221",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-21T07:57:17+08:00",
+      "title": "Claude Code 作者揭露 5 個 AI 寫程式的新現實：工程師還剩什麼價值？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-21T00:01:36.995Z"
+}
