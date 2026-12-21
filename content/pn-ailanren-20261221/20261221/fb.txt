@@ -1,0 +1,27 @@
+40億參數打贏260億？3個重點看懂 Looped Transformer
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜今日關注動態｜常聽 Podcast 重點筆記 2026/12/21（週一）
+
+🎧 節目來源：AI懶人報〈EP523 – Looped Transformer : 為什麼強、怎麼訓練、推論要付什麼代價｜Dory、GLM-5.4、Inkling 2 Mini〉（2026-12-21・13 分）
+
+40 億參數的模型，12 項測試的平均成績居然贏過 260 億參數的 Gemma 4？
+而且一個參數都沒改，只是讓中間那一段多跑一圈。
+
+這集 AI懶人報 EP523，用「生產線」比喻把 Looped Transformer 講清楚：
+
+1️⃣ 為什麼要繞圈：有些題目卡的不是知識，是步數。把 32 個數字加起來，只跑一次的單層模型幾乎全錯，同一層繞 12 圈幾乎全對。
+2️⃣ 長什麼樣：收件（prelude）→ 繞圈（recurrent block）→ 出貨（coda），每一圈都會再看一眼原始輸入，才不會越修越偏。
+3️⃣ 怎麼訓練：每次練習抽不同圈數，圈數就變成推論時可以調的旋鈕；GLM-5.4 則是拿現成模型來改。
+4️⃣ 要付的代價：簡單的字可以早交卷；繞圈省的是記憶體、付出的是時間，而且模型知道的事情不會變多。
+
+跟 Chain-of-Thought 一樣都是在「多想」，差別只在想的過程你看不看得到。
+
+如果你的顯卡記憶體有限，你會選「小模型多繞幾圈」，還是「大模型寫出完整思考」？留言聊聊你的想法！
+
+💡 一句話總結：Looped Transformer 靠繞圈換來想得更深，付出的是時間，知識並不會變多。
+
+📝 康乃爾筆記全文：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261221#pn-ailanren-20261221
+🎧 收聽原節目：https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/e0206cde-8cf1-4363-b0db-6ab742ddaa7a
+
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AI #LoopedTransformer #Transformer #LLM #ChainOfThought #NVIDIA #開放權重 #人工智慧

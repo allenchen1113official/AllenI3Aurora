@@ -1,0 +1,32 @@
+40億參數打贏260億？3個重點看懂 Looped Transformer
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/21（週一）
+
+🎧 節目來源：AI懶人報〈EP523 – Looped Transformer : 為什麼強、怎麼訓練、推論要付什麼代價｜Dory、GLM-5.4、Inkling 2 Mini〉（2026-12-21・13 分）
+
+40 億參數贏 260 億？秘密是「多跑一圈」
+
+NVIDIA 的 Dory 只有 40 億參數，
+中間那段多繞一圈，平均成績就反超 Gemma 4 👇
+
+📌 有些題目卡的是「步數」，不是知識
+📌 結構：收件 → 師傅繞圈 → 出貨
+📌 訓練時抽不同圈數，圈數變成可調旋鈕
+
+✔️ 簡單的字可以早交卷
+✔️ 繞圈省記憶體，但每個 token 會變慢
+✔️ 想得更深，不等於知道更多
+
+和 Chain-of-Thought 的差別？
+都是多想，只是一個寫出來看得到，一個在腦袋裡想。
+
+想自己試的話，Dory 只有 40 億參數，最容易在自己電腦上跑。
+
+先收藏起來，之後看到 Looped Transformer 才不會一頭霧水 📥
+分享給最近在研究 AI 模型的朋友！
+
+💡 一句話總結：Looped Transformer 靠繞圈換來想得更深，付出的是時間，知識並不會變多。
+
+📝 康乃爾筆記全文：個人檔案連結 → 艾倫報報「常聽 Podcast 重點筆記」
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AI #LoopedTransformer #Transformer #LLM #ChainOfThought #NVIDIA #開放權重 #人工智慧 #艾倫極光報報 #Podcast重點筆記

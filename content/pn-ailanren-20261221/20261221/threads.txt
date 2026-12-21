@@ -1,0 +1,12 @@
+40億參數打贏260億？3個重點看懂 Looped Transformer
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/21
+🎧 節目來源：AI懶人報〈EP523 – Looped Transformer : …〉
+
+很多人以為模型要變強就得變大，但 Dory 只有 40 億參數，把中間 20 層多跑一圈，12 項測試的平均就贏過 260 億的 Gemma 4。
+
+最有感的是結論：繞圈買到的是想得更深，不是知道更多。冷知識的分數幾乎沒動，要查事實還是得接搜尋。代價也很實在：省了記憶體，卻多花時間。
+
+你覺得未來的 AI 會是「更大的腦」，還是「想更久的腦」？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261221#pn-ailanren-20261221
+#Podcast重點筆記
