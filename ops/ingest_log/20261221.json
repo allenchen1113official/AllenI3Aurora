@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261221",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-lex-20261221_20261221",
       "topic": "pn-lex-20261221",
       "queueState": "draft",
@@ -118,6 +138,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261221",
+      "topic": "noon",
+      "date": "20261221",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-21T11:34:39+08:00",
+      "title": "AI 圈 3 大地震為什麼牽動你的投資組合？給科技人的 12 則午間必讀",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-lex-20261221_20261221",
       "topic": "pn-lex-20261221",
       "date": "20261221",
@@ -174,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-21T03:36:36.133Z"
+  "generatedAt": "2026-12-21T03:57:41.873Z"
 }
