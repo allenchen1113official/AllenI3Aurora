@@ -2,6 +2,26 @@
   "date": "2026-12-21",
   "posts": [
     {
+      "id": "cs_txf-flash_20261221",
+      "topic": "txf-flash",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tsm-prebrief_20261221",
       "topic": "tsm-prebrief",
       "queueState": "done",
@@ -194,6 +214,20 @@
       ]
     },
     {
+      "id": "cs_txf-flash_20261221",
+      "topic": "txf-flash",
+      "date": "20261221",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-21T16:56:46+08:00",
+      "title": "加權大漲 1,083.31 點、外資買超 472.15 億，台指淨空單卻增至 107,488 口：給期貨交易人的 3 個籌碼訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-Ghu6Od2nCuA_20261221",
       "topic": "yt-Ghu6Od2nCuA",
       "date": "20261221",
@@ -208,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-21T08:00:54.478Z"
+  "generatedAt": "2026-12-21T09:06:55.523Z"
 }
