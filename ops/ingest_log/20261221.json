@@ -122,6 +122,46 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261221_20261221",
+      "topic": "pn-caijing-20261221",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-dcf-20261221_20261221",
+      "topic": "pn-dcf-20261221",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-lex-20261221_20261221",
       "topic": "pn-lex-20261221",
       "queueState": "done",
@@ -260,6 +300,34 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261221_20261221",
+      "topic": "pn-caijing-20261221",
+      "date": "20261221",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-21T20:37:34+08:00",
+      "title": "17年投資人的3階段配置術：資金變大後，為什麼我把錢分成4份？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-dcf-20261221_20261221",
+      "topic": "pn-dcf-20261221",
+      "date": "20261221",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-21T20:41:37+08:00",
+      "title": "台股破底翻看這3點！套牢股別只攤平，用來回操作拆彈",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-lex-20261221_20261221",
       "topic": "pn-lex-20261221",
       "date": "20261221",
@@ -344,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-21T12:13:58.527Z"
+  "generatedAt": "2026-12-21T12:42:19.225Z"
 }
