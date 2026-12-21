@@ -43,14 +43,25 @@ export async function fetchPageGrowth(call, now = Date.now()) {
     followers = p.followers_count != null ? num(p.followers_count) : p.fan_count != null ? num(p.fan_count) : null;
   } catch (e) { errors.push(`followers:${e.message || e}`); }
 
-  let views28 = null, viewsMetric = null;
+  // 先試 period=days_28；新指標（page_media_view 等）只支援 period=day 時，改抓近 28 天逐日值加總
+  let views28 = null, viewsMetric = null, lastErr = null;
+  const until = Math.floor(now / 1000), since = until - 28 * 86400;
   for (const m of VIEW_METRICS) {
     try {
       const r = await call("GET", "me/insights", { metric: m, period: "days_28" });
       const v = metricValue((r.data || [])[0]);
       if (v != null) { views28 = v; viewsMetric = m; break; }
-    } catch (e) { if (m === VIEW_METRICS[VIEW_METRICS.length - 1] && views28 == null) errors.push(`views28:${e.message || e}`); }
+    } catch (e) { lastErr = e; }
+    try {
+      const r = await call("GET", "me/insights", { metric: m, period: "day", since: String(since), until: String(until) });
+      const row = (r.data || [])[0];
+      if (row && Array.isArray(row.values) && row.values.length) {
+        views28 = row.values.reduce((a, x) => a + num(typeof x.value === "object" && x.value ? Object.values(x.value).reduce((p, q) => p + num(q), 0) : x.value), 0);
+        viewsMetric = `${m}（逐日加總）`; break;
+      }
+    } catch (e) { lastErr = e; }
   }
+  if (views28 == null && lastErr) errors.push(`views28:${lastErr.message || lastErr}`);
 
   let reels90 = null;
   try {

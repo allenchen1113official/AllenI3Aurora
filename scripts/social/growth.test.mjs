@@ -9,7 +9,7 @@ const DAY = 24 * 3600 * 1000;
 /* 依路徑（＋metric）回應的假 call；未列出的丟 Graph 錯誤 */
 function fakeCall(routes) {
   return async (method, path, params = {}) => {
-    const key = path + (params.metric ? "?" + params.metric : "");
+    const key = path + (params.metric ? "?" + params.metric : "") + (params.period === "day" ? "@day" : "");
     if (!(key in routes)) { const e = new Error("(#100) unsupported " + key); e.code = 100; throw e; }
     return routes[key];
   };
@@ -34,6 +34,16 @@ test("快照：追蹤者、28 天瀏覽改用可用指標、90 天內 Reels 計�
   assert.equal(s.viewsMetric, "page_media_view");
   assert.equal(s.reels90, 1);
   assert.deepEqual(s.errors, []);
+});
+
+test("快照：days_28 不支援時改抓逐日值加總（含分項物件值）", async () => {
+  const call = fakeCall({
+    "me": { followers_count: 27 },
+    "me/insights?page_total_media_view_unique@day": { data: [{ name: "page_total_media_view_unique", values: [{ value: 10 }, { value: 20 }, { value: { paid: 1, organic: 4 } }] }] },
+  });
+  const s = await fetchPageGrowth(call, NOW);
+  assert.equal(s.views28, 35);
+  assert.equal(s.viewsMetric, "page_total_media_view_unique（逐日加總）");
 });
 
 test("快照：沒有 followers_count 時用 fan_count；個別項目失敗只記錯誤", async () => {
