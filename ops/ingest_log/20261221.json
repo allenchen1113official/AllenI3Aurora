@@ -44,60 +44,60 @@
     {
       "id": "cs_noon_20261221",
       "topic": "noon",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117161359524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhMpKNXDg44/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhMpK1nEVuv",
         "error": null
       }
     },
     {
       "id": "cs_pn-lex-20261221_20261221",
       "topic": "pn-lex-20261221",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117160855524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhMowPuHKk3/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhMow0NkSOw",
         "error": null
       }
     },
     {
       "id": "cs_pn-yutinghao-20261221_20261221",
       "topic": "pn-yutinghao-20261221",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117160519524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhMod5knO-a/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhMoeo-EeMa",
         "error": null
       }
     },
@@ -208,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-21T03:57:41.873Z"
+  "generatedAt": "2026-12-21T08:00:54.478Z"
 }
