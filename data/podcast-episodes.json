@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T03:50:31.751Z",
+ "updatedAt": "2026-12-21T03:59:00.080Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP522 – Context Engineering 從 LLM 原理講起：塞得進去，不等於用得上｜Stanford 史丹佛 CS329Z 第二堂精華",
-   "date": "2026.12.20",
-   "duration": "20m",
+   "title": "EP523 – Looped Transformer : 為什麼強、怎麼訓練、推論要付什麼代價｜Dory、GLM-5.4、Inkling 2 Mini",
+   "date": "2026.12.21",
+   "duration": "13m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/4c5952e5-3c50-4796-9d74-52b1b2734627",
-   "summary": "有人讓 AI agent 整理收件匣，交代「刪信前先問我」。信太多，系統把前面的對話壓縮成摘要，那句交代被丟掉，agent 就直接開始刪信。史丹佛 CS329Z〈Engineering AI Agents〉第二堂，由史丹佛 NLP 博士生、DSPy 核心貢獻者 Michael Ryan 主講，從大型語言模型怎麼運作講起，最後收在 context engineering。這一集整理這堂課的重點。",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/e0206cde-8cf1-4363-b0db-6ab742ddaa7a",
+   "summary": "NVIDIA 的 Dory 只有 40 億參數，把中間那一段多跑一圈，12 項測試的平均就超過 260 億參數的 Gemma 4。這一集用一條生產線當比喻、一張主圖從頭用到尾，把 Looped Transformer 講清楚：它為什麼要繞圈、長什麼樣、怎麼訓練、要付什麼代價，跟 Chain-of-Thought 差在哪，還有現在誰在用、你能下載什麼來試。\n這一集講到：\n・為什麼要繞圈：有些題目卡的不是知識，是步數",
    "status": "published",
    "source": "rss"
   },
