@@ -1,0 +1,8 @@
+Claude Code 程式碼 100% 由 AI 寫，工程師現在的價值在哪？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/21
+🎧 節目來源：Lex Fridman Podcast〈#507 – Anthropic, Claude, Cla…〉
+
+聽完 Claude Code 負責人 Boris 的訪談，最反直覺的是他說自己不太懷念手寫程式。以前他的瓶頸是打字速度，他到現在還用兩根手指打字。現在瓶頸變成「能想出多少點子」。程式設計本來就在一路往上抽象，這次只是把提示詞當成新的一層。我反而更在意另一點：同時指揮太多 AI，注意力會碎成一片。你覺得人類的瓶頸，會不會從「寫」變成「專注」？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=lex-20261221#pn-lex-20261221
+#Podcast重點筆記

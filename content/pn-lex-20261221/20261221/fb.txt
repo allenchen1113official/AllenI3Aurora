@@ -1,0 +1,31 @@
+Claude Code 程式碼 100% 由 AI 寫，工程師現在的價值在哪？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜今日關注動態｜常聽 Podcast 重點筆記 2026/12/21（週一）
+
+🎧 節目來源：Lex Fridman Podcast〈#507 – Anthropic, Claude, Claude Code, AI Agents & the Future of Programming〉（2026-12-21・2 小時 40 分）
+
+AI 已經把程式碼全包了，那工程師還剩什麼？
+
+Lex Fridman Podcast #507 邀請 Claude Code 負責人 Boris Cherny 與 Claude 平台工程負責人 Katelyn Lesse，聊 Anthropic 內部怎麼做軟體開發。我整理出 5 個重點：
+
+1️⃣ Claude Code 的程式碼，現在幾乎全由 Claude 撰寫。Boris 自己去年底一個月沒開 IDE，才發現 AI 寫的已不輸他。
+
+2️⃣ 程式設計一直往上抽象：電路、打孔卡、組合語言、高階語言，現在是提示詞。每一次都有人擔心，也都讓更多人能寫程式。
+
+3️⃣ 同時指揮很多 Claude，注意力會像滑 TikTok 一樣碎片化。所以他們把管理再上移一層，用 projects 讓代理自己協調。
+
+4️⃣ 多代理不是越多越好。增益多半來自更多 token、獨立上下文與平行化，簡單任務一個代理就夠。
+
+5️⃣ 面試不再考傳統寫程式題，改看你能不能與 AI 協作，並解釋成果為什麼成立。他們也建議多懂低一層的底層原理。
+
+你覺得當 AI 接手寫程式後，工程師最該練的能力是什麼？留言聊聊。
+
+非投資建議
+
+💡 一句話總結：AI 接手寫程式後，工程師的價值轉向提問、判斷、底層理解與協調。
+
+📝 康乃爾筆記全文：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=lex-20261221#pn-lex-20261221
+🎧 收聽原節目：https://lexfridman.com/boris-cherny-katelyn-lesse/?utm_source=rss&utm_medium=rss&utm_campaign=boris-cherny-katelyn-lesse
+
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AI #ClaudeCode #Anthropic #AIAgent #程式設計 #軟體工程 #LexFridman #生成式AI
