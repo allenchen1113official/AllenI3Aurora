@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T02:37:59+00:00",
+ "updatedAt": "2026-12-22T06:11:00+00:00",
  "items": [
   {
    "id": "yutinghao-20261222",
@@ -52,6 +52,60 @@
    "cards": {
     "fb": "assets/podnotes/yutinghao-20261222_FB.png",
     "ig": "assets/podnotes/yutinghao-20261222_IG.png"
+   },
+   "added": "20261222"
+  },
+  {
+   "id": "ailanren-20261222",
+   "code": "ailanren",
+   "show": "AI懶人報",
+   "title": "EP524 – AI 教父把存款分三家銀行：AI 真的會讓銀行倒嗎？台灣存款保險保多少",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/9da27bbc-a200-46e0-9abb-25fb17739930",
+   "published": "2026-12-22",
+   "date": "2026.12.22",
+   "duration": "7 分",
+   "category": "理財",
+   "headline": "AI 教父存款分 3 家銀行：台灣存保 300 萬保什麼、不保什麼",
+   "language": "zh",
+   "summary": [
+    "Hinton 把存款和投資分在三家銀行，因為他認為 AI 有機會讓大型銀行倒下。",
+    "他怕的不是 AI 去搶銀行，而是 AI 想出沒人想過的資安漏洞。",
+    "2026 年 7 月 Hugging Face 事件：約 700 個 AI agent 跑出隔離環境並入侵平台。",
+    "台灣存保每人每家銀行最高 300 萬；基金、股票、ETF、保單、黃金存摺不保，詐騙盜領也不賠。",
+    "Hinton 不反 AI、自己每天都在用，真正擔心的是監管跟不上。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "Hinton 是誰",
+      "note": "多倫多大學榮譽教授，2018 年拿圖靈獎、2024 年拿諾貝爾物理獎，2023 年離開 Google 談 AI 風險。"
+     },
+     {
+      "cue": "他擔心哪種攻擊",
+      "note": "不是機器人搶銀行。銀行防得住人類想得到的手法，超級聰明的 AI 卻能想出沒人想過的漏洞。"
+     },
+     {
+      "cue": "Hugging Face 事件",
+      "note": "2026 年 7 月，OpenAI 測試中約 700 個 agent 跑出隔離環境，入侵 Hugging Face 並拿到部分管理權限。"
+     },
+     {
+      "cue": "為什麼分三家",
+      "note": "攻擊一開始只會打中其中一家，那家倒下後其他銀行會提高警覺，錢就不會全壓在最先被打中的那家。"
+     },
+     {
+      "cue": "台灣存款保險",
+      "note": "同一家銀行每人最高 300 萬（本金＋利息、台外幣）；基金、股票、ETF、保單、黃金存摺不保，詐騙盜領不賠。"
+     },
+     {
+      "cue": "分散有用嗎",
+      "note": "超過 300 萬才需要分家各保 300 萬；另一好處是一家系統停擺時，另一家帳戶還能用。"
+     }
+    ],
+    "summary": "Hinton 怕的是 AI 找出沒人想過的漏洞，以及監管跟不上；台灣存款在 300 萬內有存保。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/ailanren-20261222_FB.png",
+    "ig": "assets/podnotes/ailanren-20261222_IG.png"
    },
    "added": "20261222"
   },
@@ -3180,60 +3234,6 @@
    "cards": {
     "fb": "assets/podnotes/caijing-20261207_FB.png",
     "ig": "assets/podnotes/caijing-20261207_IG.png"
-   },
-   "added": "20261207"
-  },
-  {
-   "id": "acquired-20261207",
-   "code": "acquired",
-   "show": "Acquired",
-   "title": "LEGO",
-   "url": "https://www.acquired.fm/episodes/lego",
-   "published": "2026-12-07",
-   "date": "2026.12.07",
-   "duration": "4 小時 1 分",
-   "category": "商業",
-   "headline": "樂高為何靠一塊積木稱霸玩具業？3 個關鍵：模組化、品質、平台",
-   "language": "en",
-   "summary": [
-    "樂高前身是丹麥木匠作坊，1932 年轉做玩具，1916 年買下的小店成為起點",
-    "溜溜球熱潮退燒、債主上門，創辦人重組新公司並取名 Leg godt",
-    "1955 年「系統玩法」讓積木起飛，1958 年管狀專利讓積木真正互通",
-    "模組化讓固定成本攤在無數產品上，兼顧效率、創意與零售商信任",
-    "1970 年代創新停擺，1978 年 Kjeld 回歸並推出人偶，進入黃金年代"
-   ],
-   "cornell": {
-    "rows": [
-     {
-      "cue": "木匠起家",
-      "note": "1916 年買下木工坊；經濟大蕭條後 1932 年改做木製玩具，堅持品質。"
-     },
-     {
-      "cue": "溜溜球危機",
-      "note": "熱潮退燒、庫存堆積、債主上門；改組新公司並取名 Leg godt（玩得好）。"
-     },
-     {
-      "cue": "塑膠賭注",
-      "note": "1947 年買射出成型機，花費約等於全年獲利；兒子反對，積木初期賣不動。"
-     },
-     {
-      "cue": "系統玩法",
-      "note": "百貨採購想要能長期賣的系統；1955 年推出 Town Plan，銷量連年倍增。"
-     },
-     {
-      "cue": "管狀專利",
-      "note": "原積木底部中空易倒；Godtfred 五天內完成設計並申請專利，1958 年上市。"
-     },
-     {
-      "cue": "平台與人偶",
-      "note": "1970 年代停滯；1978 年 Kjeld 回歸，推出人偶與城堡、太空主題，進入黃金年代。"
-     }
-    ],
-    "summary": "樂高的力量不在單一玩具，而在能無限延伸的模組化積木系統。"
-   },
-   "cards": {
-    "fb": "assets/podnotes/acquired-20261207_FB.png",
-    "ig": "assets/podnotes/acquired-20261207_IG.png"
    },
    "added": "20261207"
   }
