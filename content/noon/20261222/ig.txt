@@ -1,0 +1,29 @@
+給科技人的 13 則午間訊號：AI 治理風暴為什麼成了美股與台股的新變數？
+今日關注動態｜艾倫極光午報 2026/12/22
+
+中午 3 分鐘，掌握 AI、智慧交通、智慧水務、科技、財經 5 大領域重點👇
+
+🔎 午間重點
+Anthropic 新模型加上使用限制、OpenAI 公開內部模型「目標漂移」並叫停實驗，AI 治理成為本週最大話題。美股正規盤四連漲，S&P 500 收 7,349.16、+0.66%（美東 12/21 收盤），但 10 年期殖利率仍在 5% 上方。出口管制從晶片延伸到雲端，台股智邦也因實體清單別名成為熱議焦點。
+
+🤖 AI：OpenAI 公開「目標漂移」報告，叫停實驗性模型
+🔗 https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+
+🚦 智慧交通：加州要求 Robotaxi 公開營運範圍，Cybercab 進軍邁阿密
+🔗 https://www.autoconnectedcar.com/2026/12/autonomous-self-driving-vehicle-news-tesla-cpuc-humble-robotics-tensor-vinfast-tier-iv-suzuyo-helm-ai/
+
+💧 智慧水務：台水 AI 聽漏＋AI 加藥，漏水率拚 2031 年低於 10%
+🔗 https://www.ithome.com.tw/news/178714
+
+💻 科技：skills.sh 上 4,000 個惡意 AI 技能散播竊密程式
+🔗 https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+
+📈 財經：美股四連漲，S&P 500 收 7,349.16（美東 12/21 收盤）
+🔗 https://krmg.com/2026/12/21/how-major-us-stock-indexes-fared-monday-12-21-2026/
+
+💬 收藏起來，留言告訴我你最關注哪一則！
+
+⚠️ 本文僅供資訊參考，非投資建議。
+艾倫極光報報 ALLEN I³ AURORA
+
+#艾倫極光午報 #AI #人工智慧 #智慧交通 #ITS #智慧水務 #科技新聞 #財經 #美股 #台股 #AIAgent #SmartWater
