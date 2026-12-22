@@ -18,17 +18,159 @@
     "action": "觀察",
     "id": "20261222-2884",
     "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261222-2884",
-    "headline": "",
-    "close": null,
-    "chgPct": "",
-    "strongest": null,
-    "weakest": null,
-    "dims": [],
-    "sections": [],
-    "levels": null,
-    "indicators": "",
-    "cards": [],
-    "summary": "玉山金（2884）12 面向健檢：綜合 59.1 分、黃燈・中性，模型判讀「觀察」；品質 55.6／時機 55.5／安全 66.6；資料基準 12/22（週二）收盤，非投資建議。",
+    "headline": "玉山金2884健檢59.1分：交易策略與投資適配面最強、資金與市場面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+    "close": 38.05,
+    "chgPct": "-0.39%",
+    "strongest": {
+      "name": "交易策略與投資適配面",
+      "score": 91
+    },
+    "weakest": {
+      "name": "資金與市場面",
+      "score": 38.6
+    },
+    "dims": [
+      {
+        "code": "D01",
+        "name": "基本面",
+        "score": 55.9
+      },
+      {
+        "code": "D02",
+        "name": "籌碼面",
+        "score": 61.3
+      },
+      {
+        "code": "D03",
+        "name": "技術面",
+        "score": 55.5
+      },
+      {
+        "code": "D04",
+        "name": "產業面",
+        "score": 51.1
+      },
+      {
+        "code": "D05",
+        "name": "消息面",
+        "score": 55.8
+      },
+      {
+        "code": "D06",
+        "name": "估值面",
+        "score": 56.3
+      },
+      {
+        "code": "D07",
+        "name": "資金與市場面",
+        "score": 38.6
+      },
+      {
+        "code": "D08",
+        "name": "風險面",
+        "score": 73.6
+      },
+      {
+        "code": "D09",
+        "name": "公司治理面",
+        "score": 60
+      },
+      {
+        "code": "D10",
+        "name": "成長動能面",
+        "score": 56
+      },
+      {
+        "code": "D11",
+        "name": "總體經濟與政策面",
+        "score": 47.9
+      },
+      {
+        "code": "D12",
+        "name": "交易策略與投資適配面",
+        "score": 91
+      }
+    ],
+    "sections": [
+      {
+        "title": "基本面",
+        "score": 55.9,
+        "points": [
+          "11月營收 49.03 億元，年增 -39.43%、月增 -28.4%",
+          "單季 EPS 0.67 元（去年同季 0.58 元）、累計 1.99 元",
+          "年化 ROE 13.97%、ROA 0.78%（金融業不計毛利率）"
+        ]
+      },
+      {
+        "title": "籌碼面",
+        "score": 61.3,
+        "points": [
+          "近 5 日外資 +25,786 張、投信 -36,436 張、自營商 +7,948 張",
+          "千張大戶 70.9% → 70.88%；"
+        ]
+      },
+      {
+        "title": "技術面",
+        "score": 55.5,
+        "points": [
+          "月線 38.81、季線 43.87；均線糾結；RSI 37.69",
+          "個股 -7.6%／大盤 -3.6%"
+        ]
+      },
+      {
+        "title": "估值面",
+        "score": 56.3,
+        "points": [
+          "本益比 16.54 倍、淨值比 1.93 倍、殖利率 3.68%",
+          "合理價 40.7＝本益比法 41.4（近四季 EPS 2.49 × 一年本益比中位數 16.6）×30% ＋ 淨值比法 40.4（每股淨值 × 一年淨值比中位數 2.05）×70%"
+        ]
+      },
+      {
+        "title": "市場與風險",
+        "score": null,
+        "points": [
+          "資金與市場面 38.6 分：加權指數 38,667；MA20 39,033、MA60 42,993；20 日 -3.6%",
+          "風險面 73.6 分（越高越安全）：近一年最大回撤 -24.82%"
+        ]
+      }
+    ],
+    "levels": {
+      "fair": 40.7,
+      "entryLow": 36.85,
+      "entryHigh": 38.05,
+      "stop": 35.55,
+      "tp1": 43.05,
+      "target": 45.35
+    },
+    "indicators": "共 117 項指標：官方資料重算 64 項、AI 依公開資訊評估 38 項（圖卡標 ◇）、資料未取得 15 項（不當 0 分）。資料完整度 90%。",
+    "cards": [
+      {
+        "kind": "fb",
+        "label": "總覽（FB 版）",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261222/_publish/2884_FB_1200x630_20261222.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "總覽",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261222/_publish/2884_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261222.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D01～D04 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261222/_publish/2884_IG_2_D01-D04_1080x1350_20261222.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D05～D08 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261222/_publish/2884_IG_3_D05-D08_1080x1350_20261222.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D09～D12 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261222/_publish/2884_IG_4_D09-D12_1080x1350_20261222.jpg"
+      }
+    ],
+    "summary": "玉山金（2884）12 面向健檢：綜合 59.1 分、黃燈・中性，模型判讀「觀察」；最強 交易策略與投資適配面 91.0 分、最弱 資金與市場面 38.6 分；資料基準 12/22（週二）收盤，非投資建議。",
     "hashtags": "#玉山金 #2884 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
   },
   "history": [
@@ -51,7 +193,7 @@
       "action": "觀察",
       "id": "20261222-2884",
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261222-2884",
-      "cover": ""
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261222/_publish/2884_FB_1200x630_20261222.jpg"
     },
     {
       "date": "2026-12-21",
@@ -602,5 +744,5 @@
   ],
   "count": 27,
   "page": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html",
-  "updatedAt": "2026-12-22T09:54:53.967Z"
+  "updatedAt": "2026-12-22T10:53:05.799Z"
 }
