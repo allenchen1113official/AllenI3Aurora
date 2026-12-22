@@ -84,20 +84,20 @@
     {
       "id": "cs_dailypick_20261221",
       "topic": "dailypick",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122117323437524851",
         "error": null
       },
       "ig": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhO_YXQDdrC/",
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhO_aWFoDJz",
         "error": null
       }
     },
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-22T02:36:52.715Z"
+  "generatedAt": "2026-12-22T02:44:34.916Z"
 }

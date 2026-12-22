@@ -4,6 +4,26 @@
     {
       "id": "cs_daily_20261222",
       "topic": "daily",
+      "queueState": "pending",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117324607524851",
+        "error": null
+      },
+      "ig": {
+        "state": "processing",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "processing",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-yutinghao-20261222_20261222",
+      "topic": "pn-yutinghao-20261222",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -36,7 +56,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_pn-yutinghao-20261222_20261222",
+      "topic": "pn-yutinghao-20261222",
+      "date": "20261222",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-22T10:37:59+08:00",
+      "title": "AI 需求沒退燒、股價卻回調？3 個關鍵看懂「錢太貴」的真相",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-22T02:36:52.715Z"
+  "generatedAt": "2026-12-22T02:44:34.916Z"
 }
