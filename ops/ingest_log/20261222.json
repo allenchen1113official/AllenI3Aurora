@@ -164,20 +164,20 @@
     {
       "id": "cs_ma-breakout_20261222",
       "topic": "ma-breakout",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117449917524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhQhQy8GMXJ/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhQhRQUFJYI",
         "error": null
       }
     },
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-22T16:41:48.683Z"
+  "generatedAt": "2026-12-22T17:17:00.604Z"
 }
