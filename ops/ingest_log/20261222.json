@@ -120,6 +120,26 @@
         "url": "https://www.threads.com/@allenchen1113.official/post/DhPIgsPoKDX",
         "error": null
       }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261222_20261222",
+      "topic": "pn-zhaohua-20261222",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -180,6 +200,20 @@
       ]
     },
     {
+      "id": "cs_pn-zhaohua-20261222_20261222",
+      "topic": "pn-zhaohua-20261222",
+      "date": "20261222",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-22T17:17:57+08:00",
+      "title": "晶片禁令陰影下，老AI股為何弱？3個籌碼原因與兵分兩路思維",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261222",
       "topic": "tsm-prebrief",
       "date": "20261222",
@@ -208,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-22T09:12:18.575Z"
+  "generatedAt": "2026-12-22T09:19:33.466Z"
 }
