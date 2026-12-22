@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_heatmap_20261222",
+      "topic": "heatmap",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_dailypick_20261222",
       "topic": "dailypick",
       "queueState": "draft",
@@ -192,6 +212,20 @@
       ]
     },
     {
+      "id": "cs_heatmap_20261222",
+      "topic": "heatmap",
+      "date": "20261222",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-22T19:57:12+08:00",
+      "title": "今日關注動態｜台股熱力圖．上市／上櫃 2026/12/22（週二）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_noon_20261222",
       "topic": "noon",
       "date": "20261222",
@@ -276,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-22T10:52:23.187Z"
+  "generatedAt": "2026-12-22T12:04:14.492Z"
 }
