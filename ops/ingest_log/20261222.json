@@ -2,6 +2,26 @@
   "date": "2026-12-22",
   "posts": [
     {
+      "id": "cs_tsm-prebrief_20261222",
+      "topic": "tsm-prebrief",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_daily_20261222",
       "topic": "daily",
       "queueState": "done",
@@ -24,20 +44,20 @@
     {
       "id": "cs_noon_20261222",
       "topic": "noon",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117360829524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhPSfz4Ggw4/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhPSgWukZKm",
         "error": null
       }
     },
@@ -104,7 +124,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_tsm-prebrief_20261222",
+      "topic": "tsm-prebrief",
+      "date": "20261222",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-22T13:35:53+08:00",
+      "title": "今日關注動態｜台股盤前速報 2026/12/22（週二）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-22T04:17:35.573Z"
+  "generatedAt": "2026-12-22T05:40:10.431Z"
 }
