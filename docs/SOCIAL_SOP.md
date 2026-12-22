@@ -294,7 +294,7 @@ social-publish.yml（常駐輪詢：每 2 分鐘發文、每 6 分鐘匯入）
 
 | 項目 | 規則 |
 |------|------|
-| 主題代碼 | `txf-flash`、`tsm-prebrief`、`daily`、`noon`、`heatmap`、`stockradar`、`tw-whale-weekly`、`dailypick`、`weekly`；主題家族 `stock-<代號>`（個股交易診斷，同日多檔各一筆，見下方說明）、`fin-<子代碼>`（理財專題，見下方說明）、`book-<子代碼>`（讀書筆記，見下方說明） |
+| 主題代碼 | `txf-flash`、`tsm-prebrief`、`daily`、`noon`、`heatmap`、`stockradar`、`tw-whale-weekly`、`dailypick`、`ma-breakout`、`weekly`；主題家族 `stock-<代號>`（個股交易診斷，同日多檔各一筆，見下方說明）、`fin-<子代碼>`（理財專題，見下方說明）、`book-<子代碼>`（讀書筆記，見下方說明） |
 | 驗證 | 資料夾日期＝`date`；每份文案含當日 `YYYY/MM/DD`；IG ≤ 2,200 字元、hashtag ≤ 30、必須有圖；Threads ≤ 500 字元；圖片 PNG／JPEG 且存在；IG／FB ≤ 10 張、Threads ≤ 20 張。不合格不建立貼文，原因寫進 workflow log 與 `ops/ingest_log` |
 | 文件 id | `cs_<topic>_<YYYYMMDD>`，同一天同主題只有一筆 |
 | 重產 | `producedAt` 變更且三平台都還是草稿／失敗 → 更新內容；已核准、發布中或已發布 → 不覆蓋 |
@@ -346,6 +346,7 @@ PilotOne 審核（admin/pilotone/#review）── 核准 ──→ aurora_ops_re
 | `txf-flash` | `finance/twex` | trig_01AX9chVhyFpy13mDpmyLYQJ（交易日 16:56） |
 | `heatmap` | `finance/heatmap` | trig_01KeuuacckZZsdd8UgCpd3dk（交易日 19:56） |
 | `stockradar` | `finance/stockradar` | trig_018cCAAwpSA8wce1uVfd3PH2（交易日 23:00） |
+| `ma-breakout` | `finance/mabreakout` | trig_016ocRoGkEaM7AcXoJ1icNKE（交易日 16:08；今日關注動態・台股均線多頭突破，入選 0 檔時送「今日無符合」版） |
 | `weekly` | `newsletter/week` | trig_01Fc8rbze7tsazyhjvcGASYq（每週六 07:49；艾倫極光週報，見 `docs/WEEKLY_SOP.md`） |
 | `industryflow` | `finance/industryflow` | Mac mini launchd `official.allen.icmm-daily`（每日 20:00，非交易日自動略過；StockAdvisor `industry_flow/pilotone.py` 產出，成品同步推 StockAdvisor `industry_flow/YYYYMMDD/`） |
 | `revenue3up` | `finance/revenue3up` | Mac mini launchd `official.allen.revenue3up-monthly`（每月 20 日 21:00；StockAdvisor `revenue_screen/pilotone.py` 產出，成品同步推 StockAdvisor `revenue_screen/YYYYMMDD/`；Reels 影片在同日資料夾 `reels/`，PilotOne 不發影片，需手動上傳） |
