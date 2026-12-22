@@ -22,6 +22,7 @@ export const KNOWN_TOPICS = {
   dailypick: { label: "極光日報・每日來一股", category: "理財" },
   industryflow: { label: "極光日報・產業資金動能", category: "理財" },
   revenue3up: { label: "極光月報・營收三升選股", category: "理財" },
+  "ma-breakout": { label: "台股均線多頭突破", category: "理財" },
   weekly: { label: "艾倫極光週報", category: "生活" },
   monthly: { label: "艾倫極光月報", category: "生活" },
 };
