@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T01:18:23.633Z",
+ "updatedAt": "2026-12-22T05:25:26.734Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP523 – Looped Transformer : 為什麼強、怎麼訓練、推論要付什麼代價｜Dory、GLM-5.4、Inkling 2 Mini",
-   "date": "2026.12.21",
-   "duration": "13m",
+   "title": "EP524 – AI 教父把存款分三家銀行：AI 真的會讓銀行倒嗎？台灣存款保險保多少",
+   "date": "2026.12.22",
+   "duration": "8m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/e0206cde-8cf1-4363-b0db-6ab742ddaa7a",
-   "summary": "NVIDIA 的 Dory 只有 40 億參數，把中間那一段多跑一圈，12 項測試的平均就超過 260 億參數的 Gemma 4。這一集用一條生產線當比喻、一張主圖從頭用到尾，把 Looped Transformer 講清楚：它為什麼要繞圈、長什麼樣、怎麼訓練、要付什麼代價，跟 Chain-of-Thought 差在哪，還有現在誰在用、你能下載什麼來試。\n這一集講到：\n・為什麼要繞圈：有些題目卡的不是知識，是步數",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/9da27bbc-a200-46e0-9abb-25fb17739930",
+   "summary": "諾貝爾獎得主、AI 教父 Geoffrey Hinton 說，他把自己的存款和投資分在三家不同的銀行，因為他認為 AI 有不小的機會讓大型銀行倒下。他擔心的到底是什麼樣的攻擊？換成台灣，存款保險保障多少、分散存款到底有沒有用？\n這一集整理 Hinton 在 Future of Life Institute 訪談裡的重點：\n・他擔心的不是 AI 去搶銀行，而是資安攻擊：銀行防得住人類想得到的手法，超級聰明的 AI 卻想得出沒人想過的漏洞",
    "status": "published",
    "source": "rss"
   },
