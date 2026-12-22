@@ -162,6 +162,26 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261222_20261222",
+      "topic": "pn-caijing-20261222",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261222_20261222",
       "topic": "pn-yutinghao-20261222",
       "queueState": "done",
@@ -288,6 +308,20 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261222_20261222",
+      "topic": "pn-caijing-20261222",
+      "date": "20261222",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-22T20:36:01+08:00",
+      "title": "台股離年線還差4%：杜金龍點出2027年多空3個關鍵",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261222_20261222",
       "topic": "pn-yutinghao-20261222",
       "date": "20261222",
@@ -344,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-22T12:11:52.541Z"
+  "generatedAt": "2026-12-22T12:40:56.083Z"
 }
