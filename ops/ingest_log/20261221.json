@@ -84,19 +84,19 @@
     {
       "id": "cs_dailypick_20261221",
       "topic": "dailypick",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117323437524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -446,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-22T01:17:13.581Z"
+  "generatedAt": "2026-12-22T02:36:52.715Z"
 }
