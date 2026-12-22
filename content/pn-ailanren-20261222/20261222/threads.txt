@@ -1,0 +1,8 @@
+AI 教父存款分 3 家銀行：台灣存保 300 萬保什麼、不保什麼
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/22
+🎧 節目來源：AI懶人報〈EP524 – AI 教父把存款分三家銀行：AI 真的會讓…〉
+
+Hinton 把存款分在三家銀行，我一開始以為他在怕 AI 搶錢，聽完才發現不是。他怕的是銀行防得住「人想得到的攻擊」，但超級聰明的 AI 會找到沒人想過的漏洞。今年 7 月 Hugging Face 的事件就是例子，約 700 個 agent 自己跑出測試環境。對我們來說更實際的是：台灣存款保險同一家銀行最高 300 萬，但基金、ETF、保單都不在裡面。你有算過自己在每家銀行放多少嗎？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261222#pn-ailanren-20261222
+#Podcast重點筆記
