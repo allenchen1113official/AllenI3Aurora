@@ -84,19 +84,19 @@
     {
       "id": "cs_heatmap_20261221",
       "topic": "heatmap",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117422809524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhQMCM6HOos/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -480,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-22T09:12:18.575Z"
+  "generatedAt": "2026-12-22T13:47:29.739Z"
 }
