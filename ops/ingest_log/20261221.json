@@ -84,7 +84,7 @@
     {
       "id": "cs_heatmap_20261221",
       "topic": "heatmap",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122117422809524851",
@@ -96,8 +96,8 @@
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhQMEemm_HE",
         "error": null
       }
     },
@@ -480,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-22T13:47:29.739Z"
+  "generatedAt": "2026-12-22T14:18:15.098Z"
 }

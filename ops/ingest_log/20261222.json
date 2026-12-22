@@ -4,7 +4,7 @@
     {
       "id": "cs_txf-flash_20261222",
       "topic": "txf-flash",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122117423199524851",
@@ -16,8 +16,8 @@
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhQMJ0KG5x8",
         "error": null
       }
     },
@@ -84,60 +84,60 @@
     {
       "id": "cs_heatmap_20261222",
       "topic": "heatmap",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117425605524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhQMonJnao9/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhQMp7qm3Vk",
         "error": null
       }
     },
     {
       "id": "cs_dailypick_20261222",
       "topic": "dailypick",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117423985524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhQMjhmmK9j/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhQMmbhG5FT",
         "error": null
       }
     },
     {
       "id": "cs_industryflow_20261222",
       "topic": "industryflow",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117424591524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhQMt48He1Y/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhQMvzJmwlv",
         "error": null
       }
     },
@@ -164,20 +164,20 @@
     {
       "id": "cs_pn-caijing-20261222_20261222",
       "topic": "pn-caijing-20261222",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117424861524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhQMxEMnWqL/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhQMxkNGw37",
         "error": null
       }
     },
@@ -204,20 +204,20 @@
     {
       "id": "cs_pn-zhaohua-20261222_20261222",
       "topic": "pn-zhaohua-20261222",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117425131524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhQM2rtjnuo/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhQM3_Xm1D7",
         "error": null
       }
     }
@@ -378,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-22T13:47:29.739Z"
+  "generatedAt": "2026-12-22T14:18:15.098Z"
 }
