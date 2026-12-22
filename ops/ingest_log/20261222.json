@@ -4,20 +4,20 @@
     {
       "id": "cs_tsm-prebrief_20261222",
       "topic": "tsm-prebrief",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117363595524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhPVPlLmer_/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhPVQWyEXfJ",
         "error": null
       }
     },
@@ -58,6 +58,26 @@
       "th": {
         "state": "published",
         "url": "https://www.threads.com/@allenchen1113.official/post/DhPSgWukZKm",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-ailanren-20261222_20261222",
+      "topic": "pn-ailanren-20261222",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
         "error": null
       }
     },
@@ -112,6 +132,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261222_20261222",
+      "topic": "pn-ailanren-20261222",
+      "date": "20261222",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-22T14:11:00+08:00",
+      "title": "AI 教父存款分 3 家銀行：台灣存保 300 萬保什麼、不保什麼",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261222_20261222",
       "topic": "pn-yutinghao-20261222",
       "date": "20261222",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-22T05:40:10.431Z"
+  "generatedAt": "2026-12-22T06:15:52.055Z"
 }
