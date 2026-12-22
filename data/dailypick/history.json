@@ -24,5 +24,6 @@
  {"date": "2026-12-18", "code": "3653", "name": "健策", "market": "TWSE", "industry": "電子零組件業", "score": 63.7, "light": "黃燈", "rating": "中性", "quality": 80.0, "timing": 54.5, "risk": 52.9, "coverage": 0.909, "action": "觀察", "folder": "daily_pick/20261218"},
  {"date": "2026-12-19", "code": "2327", "name": "國巨*", "market": "TWSE", "industry": "電子零組件業", "score": 68.1, "light": "黃燈", "rating": "中性", "quality": 80.3, "timing": 63.2, "risk": 49.6, "coverage": 0.95, "action": "觀察", "folder": "daily_pick/20261219"},
  {"date": "2026-12-20", "code": "6505", "name": "台塑化", "market": "TWSE", "industry": "油電燃氣業", "score": 60.9, "light": "黃燈", "rating": "中性", "quality": 63.1, "timing": 58.9, "risk": 58.2, "coverage": 0.955, "action": "觀察", "folder": "daily_pick/20261220"},
- {"date": "2026-12-21", "code": "2395", "name": "研華", "market": "TWSE", "industry": "電腦及週邊設備業", "score": 60.0, "light": "黃燈", "rating": "中性", "quality": 76.4, "timing": 46.8, "risk": 65.2, "coverage": 0.95, "action": "觀察", "folder": "daily_pick/20261221"}
+ {"date": "2026-12-21", "code": "2395", "name": "研華", "market": "TWSE", "industry": "電腦及週邊設備業", "score": 60.0, "light": "黃燈", "rating": "中性", "quality": 76.4, "timing": 46.8, "risk": 65.2, "coverage": 0.95, "action": "觀察", "folder": "daily_pick/20261221"},
+ {"date": "2026-12-22", "code": "2884", "name": "玉山金", "market": "TWSE", "industry": "金融保險業", "score": 59.1, "light": "黃燈", "rating": "中性", "quality": 55.6, "timing": 55.5, "risk": 66.6, "coverage": 0.897, "action": "觀察", "folder": "daily_pick/20261222"}
 ]
