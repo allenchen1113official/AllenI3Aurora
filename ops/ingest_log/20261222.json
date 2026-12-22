@@ -2,6 +2,26 @@
   "date": "2026-12-22",
   "posts": [
     {
+      "id": "cs_txf-flash_20261222",
+      "topic": "txf-flash",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tsm-prebrief_20261222",
       "topic": "tsm-prebrief",
       "queueState": "done",
@@ -64,19 +84,19 @@
     {
       "id": "cs_pn-ailanren-20261222_20261222",
       "topic": "pn-ailanren-20261222",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117384871524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhPrxjvGqz2/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -172,7 +192,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_txf-flash_20261222",
+      "topic": "txf-flash",
+      "date": "20261222",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-22T16:56:37+08:00",
+      "title": "加權跌 853.20 點、外資賣超 158.11 億，台指淨空單卻減少 2,322 口：給期貨交易人的 3 個籌碼訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-22T06:15:52.055Z"
+  "generatedAt": "2026-12-22T09:04:43.922Z"
 }
