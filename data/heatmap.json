@@ -1,12 +1,12 @@
 {
-  "date": "2026.12.18",
-  "dateLabel": "2026.12.18（最新）",
+  "date": "2026.12.21",
+  "dateLabel": "2026.12.21（最新）",
   "asOf": "2026.12.22",
   "taiex": {
     "name": "加權指數 TAIEX",
-    "index": "38,437.38",
-    "change": "+170.15",
-    "changePct": "+0.44%",
+    "index": "39,520.69",
+    "change": "+1,083.31",
+    "changePct": "+2.82%",
     "up": true
   },
   "tpex": {
@@ -16,25 +16,25 @@
     "changePct": "",
     "up": true
   },
-  "summary": "【上市熱力圖 社群文案 2026-12-18】，（資料：Yahoo奇摩股市收盤價逐檔核對；上市100檔中98檔已查證當日收盤，其餘退回類股平均），加權指數收38,437.38點、漲170.15點（+0.44%），成交1.02兆元；盤中衝高39,40…",
+  "summary": "【上市熱力圖 社群文案 2026/12/21（週一） 12/22 補發】，加權指數 12/21 收 39,520.69 點，大漲 1,083.31 點（+2.82%），一般股票成交約 6,894 億元。半導體族群領軍，類股平均漲幅約 4.4%，面板…",
   "hashtags": "#台股 #台股熱力圖 #市值熱力圖 #上市 #上櫃 #台積電 #台光電 #群聯 #AI伺服器 #記憶體 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "listed": {
     "title": "上市 · TWSE",
     "subtitle": "市值前 100 大代表股",
     "local": "assets/heatmap/twse-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1M8T8llr-maSyOkZ31-J0yoW7ekW_ETtm&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1TTpF_013x17bgECk9-NmMRX07uzVH9PG&sz=w1600"
   },
   "otc": {
     "title": "上櫃 · TPEx",
     "subtitle": "市值前 50 大代表股",
     "local": "assets/heatmap/tpex-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=10cbUSyusxNon5u379zM-L4Ht_Arwcorn&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1L08tNtJKQ1IskD2-IvU3HiukRt5_FuV0&sz=w1600"
   },
-  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/18 收盤：加權指數收 38,437.38（+0.44%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261218）當日產出，資料僅供參考，不構成投資建議。",
-  "updatedAt": "2026-12-22T07:13:33.751Z",
+  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/21 收盤：加權指數收 39,520.69（+2.82%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261221）當日產出，資料僅供參考，不構成投資建議。",
+  "updatedAt": "2026-12-22T09:14:14.032Z",
   "notified": {
     "date": "2026.12.18",
     "at": "2026-12-18T11:00:52.012Z"
   },
-  "indexDate": "2026.12.18"
+  "indexDate": "2026.12.21"
 }
