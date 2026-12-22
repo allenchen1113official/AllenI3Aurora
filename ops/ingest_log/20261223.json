@@ -20,6 +20,26 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_yt-DUvM458rSL4_20261223",
+      "topic": "yt-DUvM458rSL4",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -36,7 +56,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_yt-DUvM458rSL4_20261223",
+      "topic": "yt-DUvM458rSL4",
+      "date": "20261223",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-23T07:51:24+08:00",
+      "title": "OpenAI 號稱解開 60 年 BSD 難題？3 個重點看懂",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-22T22:47:56.452Z"
+  "generatedAt": "2026-12-22T23:56:55.554Z"
 }
