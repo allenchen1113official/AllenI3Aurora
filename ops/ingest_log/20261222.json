@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_dailypick_20261222",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261222_20261222",
       "topic": "pn-ailanren-20261222",
       "queueState": "done",
@@ -151,6 +171,20 @@
       "auto": false,
       "producedAt": "2026-12-22T10:30:52+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/22（週二）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_dailypick_20261222",
+      "topic": "dailypick",
+      "date": "20261222",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-22T18:49:59+08:00",
+      "title": "極光日報・每日來一股｜玉山金 2884 12 面向健檢 2026/12/22",
       "channels": [
         "fb",
         "ig",
@@ -242,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-22T09:19:33.466Z"
+  "generatedAt": "2026-12-22T10:52:23.187Z"
 }
