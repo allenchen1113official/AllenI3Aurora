@@ -1,0 +1,12 @@
+OpenAI 號稱解開 60 年 BSD 難題？3 個重點看懂
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2026/12/23
+📺 影片來源：Two Minute Papers〈OpenAI 的百萬美元證明，比你想的更奇怪〉（YouTube・2026-12-22・7 分 58 秒｜原標題：OpenAI's Million Dollar Proof Is Stranger Than You Think）
+
+① OpenAI 的 AI 系統發表近 900 頁論文，宣稱證明了 BSD 猜想的「秩」部分。
+② 論文的 Lean 程式碼檢查已通過，但還在等同行審查，克雷數學研究所尚未標記為已解決。
+③ 核心難題是橢圓曲線上「乾淨的點」（整數或分數）可能有限也可能無限，暴力搜尋不可行。
+
+💡 一句話總結：OpenAI 宣稱用 AI 證明 BSD 猜想的秩部分，但仍待同行審查，尚不能視為定論。
+
+原片：https://www.youtube.com/watch?v=DUvM458rSL4
+#YouTube重點筆記

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-DUvM458rSL4",
+  "date": "2026-12-23",
+  "title": "OpenAI 號稱解開 60 年 BSD 難題？3 個重點看懂",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=DUvM458rSL4#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_DUvM458rSL4_20261223_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_DUvM458rSL4_20261223_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_DUvM458rSL4_20261223_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-23T07:51:24+08:00"
+}
