@@ -104,20 +104,20 @@
     {
       "id": "cs_stockradar_20261222",
       "topic": "stockradar",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117446305524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhQeU0RjrdF/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhQeV11FUwj",
         "error": null
       }
     },
@@ -158,6 +158,26 @@
       "th": {
         "state": "published",
         "url": "https://www.threads.com/@allenchen1113.official/post/DhQMvzJmwlv",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_ma-breakout_20261222",
+      "topic": "ma-breakout",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
         "error": null
       }
     },
@@ -300,6 +320,20 @@
       ]
     },
     {
+      "id": "cs_ma-breakout_20261222",
+      "topic": "ma-breakout",
+      "date": "20261222",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-22T16:08:27+08:00",
+      "title": "今天 0 檔過關：市值前 150 大裡，五條均線多頭排列的只有 9 檔",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_noon_20261222",
       "topic": "noon",
       "date": "20261222",
@@ -412,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-22T16:16:16.727Z"
+  "generatedAt": "2026-12-22T16:41:48.683Z"
 }
