@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "topic": "fin-revenue",
+ "date": "2026-12-23",
+ "title": "台股投資人必看：632 家公司 11 月營收創同期新高，3 個訊號看 AI 供應鏈熱度",
+ "autoPublish": false,
+ "verified": false,
+ "platforms": {
+  "fb": {
+   "caption": "fb.txt",
+   "images": [
+    "revenue202611_fb_1200x630.png",
+    "revenue202611_02_yoy_1080x1350.png",
+    "revenue202611_03_mom_1080x1350.png",
+    "revenue202611_04_keystocks_1080x1350.png"
+   ]
+  },
+  "ig": {
+   "caption": "ig.txt",
+   "images": [
+    "revenue202611_01_cover_1080x1350.png",
+    "revenue202611_02_yoy_1080x1350.png",
+    "revenue202611_03_mom_1080x1350.png",
+    "revenue202611_04_keystocks_1080x1350.png"
+   ]
+  },
+  "threads": {
+   "caption": "threads.txt",
+   "images": [
+    "revenue202611_01_cover_1080x1350.png",
+    "revenue202611_02_yoy_1080x1350.png"
+   ]
+  }
+ },
+ "producedBy": "claude-thread-monthly-revenue",
+ "producedAt": "2026-12-23T15:10:00+08:00"
+}
