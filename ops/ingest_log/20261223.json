@@ -102,6 +102,26 @@
       }
     },
     {
+      "id": "cs_stockradar_20261223",
+      "topic": "stockradar",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_dailypick_20261223",
       "topic": "dailypick",
       "queueState": "done",
@@ -472,6 +492,20 @@
       ]
     },
     {
+      "id": "cs_stockradar_20261223",
+      "topic": "stockradar",
+      "date": "20261223",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-23T23:56:32+08:00",
+      "title": "今日關注動態｜台股選股雷達 2026/12/23（週三）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261223",
       "topic": "tsm-prebrief",
       "date": "20261223",
@@ -514,5 +548,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-23T14:33:04.074Z"
+  "generatedAt": "2026-12-23T16:04:53.468Z"
 }
