@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261223",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261223_20261223",
       "topic": "pn-ailanren-20261223",
       "queueState": "done",
@@ -118,6 +138,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261223",
+      "topic": "noon",
+      "date": "20261223",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-23T11:50:40+08:00",
+      "title": "13 則午間必讀：晶片出口管制法為何讓台股重挫？給科技人的 AI×財經速讀",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-ailanren-20261223_20261223",
       "topic": "pn-ailanren-20261223",
       "date": "20261223",
@@ -174,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-23T03:23:41.717Z"
+  "generatedAt": "2026-12-23T03:54:38.859Z"
 }
