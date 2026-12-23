@@ -122,6 +122,26 @@
       }
     },
     {
+      "id": "cs_industryflow_20261223",
+      "topic": "industryflow",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_ma-breakout_20261223",
       "topic": "ma-breakout",
       "queueState": "done",
@@ -320,6 +340,20 @@
       ]
     },
     {
+      "id": "cs_industryflow_20261223",
+      "topic": "industryflow",
+      "date": "20261223",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-23T20:01:01+08:00",
+      "title": "極光日報・產業資金動能｜生技醫療業居冠 2026/12/23",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_ma-breakout_20261223",
       "topic": "ma-breakout",
       "date": "20261223",
@@ -446,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-23T11:58:33.830Z"
+  "generatedAt": "2026-12-23T12:06:04.721Z"
 }
