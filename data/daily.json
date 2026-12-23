@@ -1,12 +1,12 @@
 {
-  "date": "2026.12.22",
-  "dateLabel": "2026/12/22（二）",
-  "asOf": "2026.12.22",
+  "date": "2026.12.23",
+  "dateLabel": "2026/12/23（三）",
+  "asOf": "2026.12.23",
   "title": "艾倫極光日報",
   "subtitle": "每日科技與生活動態",
-  "summary": "【日報】艾倫極光日報｜2026.12.22 Shelly 雲端帳號備份遭入侵，使用者請盡快改密碼並重新連結語音助理。美國 Part 108 仍未定案，FAA 先以豁免讓四大電力公司一人最多飛 4 架無人機。農業方面，臺中農改場以數據決定灌溉量，甘藍最高省水 20.5%，冬裡作還增產 10.2%。 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+  "summary": "【日報】艾倫極光日報｜2026.12.23 法國無人機登錄平台個資遭竊，佛羅里達大學也證實農業機器人的 AI 鏡頭能被影像擾動騙過，資安成為智慧裝置落地的共同課題。冰島耶誕節前後天氣多變，自駕請先查路況。12/25 上午 9:28 月亮最圓，是近 9 年最大的超級月亮，愛攝影的朋友別錯過。 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
   "hashtags": "#艾倫極光日報 #日報 #智慧農業 #智慧家庭 #無人機 #冰島旅行 #攝影 #薩克斯風 #網球 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
-  "focusNote": "Shelly 雲端帳號備份遭入侵，使用者請盡快改密碼並重新連結語音助理。美國 Part 108 仍未定案，FAA 先以豁免讓四大電力公司一人最多飛 4 架無人機。農業方面，臺中農改場以數據決定灌溉量，甘藍最高省水 20.5%，冬裡作還增產 10.2%。",
+  "focusNote": "法國無人機登錄平台個資遭竊，佛羅里達大學也證實農業機器人的 AI 鏡頭能被影像擾動騙過，資安成為智慧裝置落地的共同課題。冰島耶誕節前後天氣多變，自駕請先查路況。12/25 上午 9:28 月亮最圓，是近 9 年最大的超級月亮，愛攝影的朋友別錯過。",
   "sections": [
     {
       "tag": "農業",
@@ -14,19 +14,19 @@
       "title": "智慧農業",
       "items": [
         {
-          "text": "甘藍精準灌溉最高省水 20.5%，冬裡作增產 10.2%：臺中區農業改良場以田間微氣候測站推估作物需水量，依實際需求供水；花椰菜再搭配土壤水分張力監測，產量增加 37.2%。",
-          "sourceName": "大紀元",
-          "source": "http://www.epochtimes.com.tw/n513930/%E8%BE%B2%E6%A5%AD%E9%83%A8%E6%8E%A8%E8%94%AC%E8%8F%9C%E7%B2%BE%E6%BA%96%E7%81%8C%E6%BA%89-%E7%94%98%E8%97%8D%E7%9C%81%E6%B0%B420%E3%80%825%EF%BC%85%E9%82%84%E5%A2%9E%E7%94%A2.html"
+          "text": "農業機器人的 AI 鏡頭可能被「看不見的雜訊」騙過：佛羅里達大學以果園平台 Agrosense v2 測試：影像遭刻意擾動後，樹幹偵測準確度（mAP）由 99% 掉到 16%，果實低於 1%；對抗式微調的防護效果最好。",
+          "sourceName": "佛羅里達大學論文（SSRN）",
+          "source": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7441894"
         },
         {
-          "text": "Deere See & Spray 2026 年作業約 650 萬英畝，年增 30%：DTN 年度十大農業新聞盤點 AI 與自主農機：Greeneye 的 AI 精準噴灑超過 50 萬英畝，肯塔基農友以自主設備種下 900 英畝玉米。",
-          "sourceName": "DTN Progressive Farmer",
-          "source": "https://www.dtnpf.com/agriculture/web/ag/equipment/article/2026/12/18/farmers-put-ai-autonomy-test-2026"
+          "text": "果園噴藥機器人：定位訊號變差也能沿樹行前進：12/21 上線的 arXiv 論文以兩組立體相機辨識作物，融合 RTK-GNSS、視覺里程計與 IMU，樹冠遮蔽或沒偵測到樹時不必切換控制模式，已在實際果園測試。",
+          "sourceName": "arXiv",
+          "source": "https://arxiv.org/abs/2612.33983"
         },
         {
-          "text": "雲林斗南有機稻田出動「科技鴨」機器人：外型像掃地機器人，模擬鴨子划水把田水攪濁，抑制雜草並驅趕福壽螺，不傷秧苗，用手機就能設定巡田範圍。",
-          "sourceName": "民視新聞（Yahoo 新聞）",
-          "source": "https://tw.news.yahoo.com/%E7%A7%91%E6%8A%80%E9%99%A4%E8%8D%89%E7%A5%9E%E5%85%B5-%E7%A7%91%E6%8A%80%E9%B4%A8%E5%B7%A1%E7%94%B0-%E6%94%AA%E6%B3%A5%E6%BB%85%E8%8D%89-%E6%96%B7%E7%A6%8F%E5%A3%BD%E8%9E%BA%E7%94%9F%E8%B7%AF-022524435.html"
+          "text": "Google 與美國農業事務聯合會簽多年合作：農會會員家庭可免費修 Google AI 專業證書課程，農業新創決賽隊伍每隊最高可獲 20 萬美元雲端額度（12/15 報導）。",
+          "sourceName": "National Hog Farmer",
+          "source": "https://www.nationalhogfarmer.com/farming-business-management/google-farm-bureau-partner-to-deliver-practical-ai-tools"
         }
       ]
     },
@@ -36,19 +36,19 @@
       "title": "智慧家庭 / IoT",
       "items": [
         {
-          "text": "Shelly 雲端遭入侵，官方請所有雲端用戶更改密碼：12/17 帳號資料庫備份遭存取，外洩電子郵件與裝置 IP；韌體更新暫停。改密碼後須重新連結 Alexa、Google Home 與 SmartThings，Matter 配對裝置不受影響。",
-          "sourceName": "matterhome.io",
-          "source": "https://matterhome.io/news/shelly-cloud-breach-password-change-firmware-pause"
+          "text": "Google Home 12/21 更新：Matter 裝置斷電後更快重連：使用 Google TV Streamer（4K）等相容中樞的家庭適用；另修正多項 Nest 攝影機問題。Ask Home 回答一般問題的新功能，目前僅限美國英文用戶。",
+          "sourceName": "JetStream",
+          "source": "https://jetstream.blog/en/whats-new-in-google-home-20261221"
         },
         {
-          "text": "Thread Group 公布 Tweed：把 Thread 帶進 Sub-GHz 頻段：使用 868／915 MHz，鎖定商辦、醫院與工業場域，與家用 2.4 GHz Thread 是各自獨立的網路，目標 2027 年底開放認證。",
-          "sourceName": "matterhome.io",
-          "source": "https://matterhome.io/news/thread-group-tweed-sub-ghz-commercial-buildings"
+          "text": "東京新建案全 33 戶標配 Matter 智慧家庭設備：東京建物與 Accel Lab 12/21 宣布，「Brillia 日本橋馬喰町」每戶附 Matter 認證閘道器、智慧門鎖、掃地機器人與電動窗簾，稱為日本新建分售公寓首例，2027 年 3 月開賣。",
+          "sourceName": "デジマガ",
+          "source": "https://digimaga.jp/95391/"
         },
         {
-          "text": "Eve 北美版溫控器 2027/1/4 出貨，售價 129.95 美元：採 Matter over Thread，僅支援 24V 系統；設定須有 iPhone 或 iPad，以及兼具 Thread 邊界路由器功能的 Apple 家庭中樞。",
-          "sourceName": "matterhome.io",
-          "source": "https://matterhome.io/news/eve-thermostat-north-america-ships-january-4"
+          "text": "IKEA Dubbelkisel 驅動器在美開賣，29.99 美元：能把 IKEA 櫥櫃燈條與投射燈變成 Matter 智慧燈，可接 Dirigera 或其他 Thread 路由器，並納入自動化、感測器與語音控制。",
+          "sourceName": "TechRadar",
+          "source": "https://techradar.com/home/smart-lights/ikeas-dubbelkisel-driver-turns-your-ordinary-integrated-lights-into-matter-compatible-smart-lights-and-you-can-finally-buy-it-in-the-us"
         }
       ]
     },
@@ -58,19 +58,19 @@
       "title": "無人機系統",
       "items": [
         {
-          "text": "美國眾院 413 比 9 通過 ROTOR 法案，送交總統：既有須廣播 ADS-B Out 的航空器，2031 年底前也要加裝 ADS-B In；但未擴大民用機的廣播義務，低空無人機與直升機的避讓盲點仍在。",
+          "text": "法國無人機登錄平台 AlphaTango 個資遭竊：法國民航安全主管機關 12/21 晚間通知用戶，姓名、住址、無人機序號與申報飛行地點可能外洩，平台已先關閉；受影響人數尚未公布。",
           "sourceName": "DroneXL",
-          "source": "https://dronexl.co/2026/12/18/rotor-act-passes-congress-ads-b-in-2031-drones"
+          "source": "https://dronexl.co/2026/12/22/france-alphatango-drone-registry-cyberattack-data-stolen/"
         },
         {
-          "text": "FAA 豁免四大電力公司：1 名遙控員最多操作 4 架：Dominion Energy、南加州愛迪生、AVANGRID 與 PG&E 於 12/8–10 取得超視距（BVLOS）多機豁免，效期至 2030 年底，Part 108 最終規則則仍未發布。",
+          "text": "美國 Meridian 警方通報 4 起與 Amazon 無人機的接近事件：警方說 11/25 那次若未目視察看，兩機可能只差約 100 英尺，並指試用的 UTM 軟體定位不夠準；Amazon 表示都不算險些相撞。",
+          "sourceName": "DroneXL",
+          "source": "https://dronexl.co/2026/12/22/meridian-police-four-amazon-drone-encounters-faa-utm/"
+        },
+        {
+          "text": "Wing 年度數據：活躍家庭 11.8 萬戶，成長 9.8 倍：2026 年美國累計配送突破 100 萬次，週日下午 1 點最忙；冰淇淋送出 4.7 萬份，感冒用品也有 1.1 萬筆訂單。",
           "sourceName": "DroneLife",
-          "source": "https://dronelife.com/2026/12/15/faa-bvlos-waivers-utility-drone-operations/"
-        },
-        {
-          "text": "阿布達比 2027 年初啟動醫療檢體無人機運送：LODD 與 PureLab 已完成 12 趟自主飛行、載運逾 100 份血液檢體，其中一趟醫院到實驗室只花 3 分鐘，走陸路約需 30 分鐘。",
-          "sourceName": "Unmanned Airspace",
-          "source": "https://www.unmannedairspace.info/uncategorized/lodd-and-purelab-to-start-healthcare-drone-delivery-service-in-abu-dhabi/"
+          "source": "https://dronelife.com/2026/12/22/wing-drone-delivery-2026-most-popular-items"
         }
       ]
     },
@@ -80,19 +80,19 @@
       "title": "冰島旅行",
       "items": [
         {
-          "text": "冰島北部強風降雪，山區道路恐惡化：冰島氣象局 12/21 提醒北部有強勁北風與降雪；自駕翻越山口前，先查 umferdin.is 即時路況與氣象局警報。",
+          "text": "耶誕節天氣多變：24 日低壓可能橫越冰島：25 日北部可能有暴風雪，南部較乾。Ólafsfjarðarmúli 路段 12/21 因雪崩封閉，自駕前請查 umferdin.is 路況與 vedur.is 預報。",
           "sourceName": "Iceland Review",
-          "source": "https://www.icelandreview.com/news/north-iceland-snow-wind-mountain-roads-december-21-2026/"
+          "source": "https://www.icelandreview.com/news/iceland-christmas-weather-forecast-december-2026/"
         },
         {
-          "text": "阿克雷里 Hlíðarfjall 滑雪場力拚耶誕前開放：雪場正在造雪，經理表示目標是耶誕前開放，但尚無確定日期，出發前請先看雪場的開放時間公告。",
-          "sourceName": "Iceland Review",
-          "source": "https://www.icelandreview.com/news/hlidarfjall-akureyri-ski-opening-christmas-2026/"
+          "text": "雷克雅維克耶誕餐廳名單：24、25 日哪裡有開：Kaffi Loki 24 日 8:00–16:00、25 日 10:00–22:00 營業，免訂位；Old Iceland、Kopar 等套餐餐廳須先訂位，出發前請再向店家確認。",
+          "sourceName": "Iceland Highlights",
+          "source": "https://www.iceland-highlights.com/restaurants-open-christmas-reykjavik/"
         },
         {
-          "text": "耶誕週活動：24 日教堂晚禱、27 日 Harpa 音樂會：12/24 23:30 哈爾格林姆教堂有合唱團耶誕晚禱；12/27 16:00 與 20:00，Harpa 音樂廳舉行 Elly Vilhjálms 致敬音樂會。",
+          "text": "冰島擬讓電動車快充直接刷卡，免下載 App：草案要求 50 kW 以上公共快充支援刷卡與感應付款，既有站點須在 2028/1/1 前符合；意見徵詢到 2027/1/18，對租電動車的旅客更方便。",
           "sourceName": "Iceland Review",
-          "source": "https://www.icelandreview.com/news/what-to-do-this-week-solstice-yoga-christmas-services-and-other-events/"
+          "source": "https://www.icelandreview.com/news/iceland-ev-charging-card-payments-proposal-december-2026/"
         }
       ]
     },
@@ -102,19 +102,19 @@
       "title": "攝影",
       "items": [
         {
-          "text": "紐約時報解除 Photoshop 禁令，條件是關閉生成式 AI：Adobe 新增可一次關閉所有生成式 AI 的設定後，紐時 12/21 通知攝影師可再用 Photoshop 28.1、Lightroom 等版本處理報導照片。",
+          "text": "耶誕夜超級月亮：近 9 年來最大：最圓時刻為台北時間 12/25 上午 9:28，比一般滿月亮約 16%。拍攝時可選月出前後、東方視野開闊處，用建築或樹木當前景襯托大小。",
           "sourceName": "PetaPixel",
-          "source": "https://petapixel.com/2026/12/21/the-new-york-times-lifts-its-photoshop-ban/"
+          "source": "https://petapixel.com/2026/12/22/a-bright-supermoon-will-shine-bright-the-night-before-christmas/"
         },
         {
-          "text": "Hasselblad XCD 65mm F1.7 E：X 系統最大光圈定焦鏡：等效 50mm，首度採用線性馬達對焦，葉片快門達 1/4000 秒，重 778g，售價 5,199 美元。",
-          "sourceName": "DPReview",
-          "source": "https://www.dpreview.com/news/hasselblad-xcd-65-1p7-e-announcement/"
+          "text": "Camera Raw 19.1 可把底片負片直接轉正片：新增 Analog Film（搶先體驗）、模擬光線方向的打光遮色片，以及眼鏡反光消除，更新 Photoshop 與 Bridge 即可使用。",
+          "sourceName": "PetaPixel",
+          "source": "https://petapixel.com/2026/12/21/adobe-camera-raw-19-1-arrives-with-analog-film-conversion-and-simulated-lighting-masks/"
         },
         {
-          "text": "16 歲攝影師以〈Tree of Life〉獲 NPOTY 年度青年攝影師：Parham Pourahmad 用黑白畫面拍下郊狼在大橡樹下獵捕囓齒動物，評審認為作品放到成人組也毫不遜色。",
-          "sourceName": "Digital Camera World",
-          "source": "https://digitalcameraworld.com/photography/awards-and-competitions/16-year-old-wildlife-photographer-captures-tree-of-life-and-wins-major-international-nature-award"
+          "text": "Sony 撤回收購 Tamron 提案：Tamron 12/21 接獲通知。Sony 表示雙方對收購是否互利未能取得共識，為避免協商拖長而撤回；Sony 目前持股略高於 15%。",
+          "sourceName": "PetaPixel",
+          "source": "https://petapixel.com/2026/12/21/sony-withdraws-proposal-to-acquire-tamron-report/"
         }
       ]
     },
@@ -124,19 +124,19 @@
       "title": "薩克斯風",
       "items": [
         {
-          "text": "TSO 室內沙龍 12/28 登場，薩氏管對話弦樂與鋼琴：中音薩氏管保羅・札博拉克將演奏德庫克《升C小調奏鳴曲》與布魯赫《八首小品》改編版，19:30 於國家兩廳院演奏廳演出。",
-          "sourceName": "EventGo",
-          "source": "https://eventgo.tw/event/2a6caee7-3ae9-468d-b998-4c2e5f1bd8cf"
+          "text": "Jeremy Carter：在樂器的紀律中找到自由：這位內布拉斯加出身的薩克斯風手融合爵士即興、放克與靈魂樂，12/22 在 WUSF 錄音室專訪中演奏並談創作曲〈Frequencies〉，鼓勵新人勇於保有個性。",
+          "sourceName": "WUSF",
+          "source": "https://wusf.org/arts-culture/2026-12-22/saxophonist-jeremy-carter-finds-freedom-through-jazz"
         },
         {
-          "text": "《風笙 SS Project》：薩克斯風與笙同台：林孟萱與楊智博的音樂會排定 12/21 於國家兩廳院演奏廳演出，節目含 Philippe Geiss 委託新作《Echoes of Lanyu》世界首演。",
-          "sourceName": "OPENTIX",
-          "source": "https://www.opentix.life/event/2102298802570960896"
+          "text": "蘇格蘭薩克斯風手 Brian Molley 年底雙喜：四重奏入選 1/12–13 愛丁堡 Jazz Promotion Network 年會展演；專輯《Tùs/Origin》獲《蘇格蘭人報》選入 2026 年五大爵士專輯。",
+          "sourceName": "UK Jazz News",
+          "source": "https://ukjazznews.com/brian-molley-an-early-merry-christmas/"
         },
         {
-          "text": "網紅薩克斯風手 Nathanial POV 走進密爾瓦基圖書館：12/16 他在中央圖書館圓形大廳做不插電演奏，全場滿座；這位 28 歲樂手在 Instagram 有逾 200 萬追蹤者。",
-          "sourceName": "Milwaukee Journal Sentinel（Yahoo）",
-          "source": "https://yahoo.com/entertainment/music/concerts/articles/viral-saxophonist-serenades-captivated-audience-190926683.html"
+          "text": "聆賞推薦：Eric Alexander 新專輯《Fifth Quadrant》：次中音薩克斯風四重奏，收錄向 Sonny Rollins 致敬的藍調〈Newk〉與 Stevie Wonder〈Ribbon in the Sky〉，抒情曲以旋律線條見長（12/15 報導）。",
+          "sourceName": "UK Jazz News",
+          "source": "https://ukjazznews.com/eric-alexander-new-album-fifth-quadrant/"
         }
       ]
     },
@@ -146,19 +146,19 @@
       "title": "網球",
       "items": [
         {
-          "text": "Wawrinka 日內瓦告別戰，與 Federer 搭檔雙打：12/19 約 1 萬名觀眾到場，41 歲的 Wawrinka 單打 6-4 勝 Monfils，再與 Federer 以 6-3、6-2 擊敗 Murray／Monfils。",
-          "sourceName": "Tennis Majors",
-          "source": "https://www.tennismajors.com/atp/wawrinka-bows-out-in-geneva-a-win-over-monfils-a-last-doubles-with-federer-and-a-standing-ovation-868432.html"
-        },
-        {
-          "text": "Djokovic 2027 開季賽程：阿德萊德、澳網、杜哈：他將以阿德萊德國際賽備戰澳網，短暫休息後參加 2/15–20 的卡達公開賽（ATP 500）。",
-          "sourceName": "Tennishead（Yahoo Sports）",
-          "source": "https://sports.yahoo.com/tennis/articles/novak-djokovic-plans-australian-open-180000214.html"
-        },
-        {
-          "text": "Six Kings Slam 再失兩將：Fritz、de Minaur 退賽：賽事延至 12/27–30 於利雅德舉行；Fritz 因訓練受傷退出，替補人選未公布，原參賽的 Sinner 也已因膝傷缺席。",
+          "text": "Ruud、Musetti 遞補 Six Kings Slam：兩人頂替退賽的 Fritz 與 de Minaur。12/27 起在利雅德開打，首輪 Zverev 對 Ruud、Medvedev 對 Musetti，Alcaraz 與 Djokovic 直接進四強。",
           "sourceName": "Tennis365",
-          "source": "https://www.tennis365.com/tennis-news/beleaguered-six-kings-slam-suffers-double-blow-two-atp-stars-pull-out"
+          "source": "https://tennis365.com/tennis-news/novak-djokovic-carlos-alcaraz-six-kings-slam-lineup-shakeup"
+        },
+        {
+          "text": "澳網會外賽名單：Dimitrov、Draper 得從資格賽打起：兩位前世界前五目前排名第 136 與第 159，須連贏 3 場才能進會內賽；資格賽 1/11–14 在墨爾本公園舉行，Kyrgios 不在名單上。",
+          "sourceName": "Tennis Majors",
+          "source": "https://tennismajors.com/atp/dimitrov-draper-stephens-and-kenin-in-australian-open-2027-qualifying-kyrgios-not-on-the-list-868463.html"
+        },
+        {
+          "text": "塞爾維亞媒體：Djokovic 與教練 Troicki 分手：Sportal 報導兩人 2027 年不再合作，Troicki 今年 5 月底法網前才加入；目前未見雙方公開證實。",
+          "sourceName": "TennisUpToDate",
+          "source": "https://tennisuptodate.com/atp/time-is-running-out-novak-djokovic-reportedly-splits-with-childhood-friend-in-pursuit-of-25th-grand-slam"
         }
       ]
     }
@@ -186,17 +186,17 @@
     }
   ],
   "highlights": [
-    "甘藍精準灌溉最高省水 20.5%，冬裡作增產 10.2%",
-    "Shelly 雲端遭入侵，官方請所有雲端用戶更改密碼",
-    "美國眾院 413 比 9 通過 ROTOR 法案，送交總統",
-    "冰島北部強風降雪，山區道路恐惡化"
+    "農業機器人的 AI 鏡頭可能被「看不見的雜訊」騙過",
+    "Google Home 12/21 更新",
+    "法國無人機登錄平台 AlphaTango 個資遭竊",
+    "耶誕節天氣多變"
   ],
   "cover": {
     "title": "今日日報封面",
     "drive": "",
     "local": "assets/rabbit-reading.jpeg"
   },
-  "source": "https://docs.google.com/document/d/1JZek9Oa0Qla6XrJzsD6zb7Uyb7u_uriC8m0JCvAJdcc/edit?usp=drivesdk",
+  "source": "https://docs.google.com/document/d/1YgMo9B-PbizqgLYT9FQEo94c_KH7GtoHvnQTk4u8Sew/edit?usp=drivesdk",
   "note": "每日日報彙整科技與生活動態，每則附原始來源連結。完整內容以 Google Drive 當日日報原文為準；本頁為一頁式彙整呈現。",
-  "updatedAt": "2026-12-22T01:55:57.093Z"
+  "updatedAt": "2026-12-23T00:21:19.246Z"
 }
