@@ -202,6 +202,26 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261223_20261223",
+      "topic": "pn-caijing-20261223",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-gooaye-20261223_20261223",
       "topic": "pn-gooaye-20261223",
       "queueState": "done",
@@ -396,6 +416,20 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261223_20261223",
+      "topic": "pn-caijing-20261223",
+      "date": "20261223",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-23T20:43:25+08:00",
+      "title": "130台AI伺服器如何轉運中國？3個重點看懂實體清單對台廠風險",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-gooaye-20261223_20261223",
       "topic": "pn-gooaye-20261223",
       "date": "20261223",
@@ -480,5 +514,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-23T12:06:04.721Z"
+  "generatedAt": "2026-12-23T12:49:23.218Z"
 }
