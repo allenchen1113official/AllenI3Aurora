@@ -4,12 +4,10 @@
  "files": 295,
  "lastRun": {
   "failures": [],
-  "requests": 2,
-  "written": [
-   "20261223"
-  ]
+  "requests": 0,
+  "written": []
  },
  "latest": "20261223",
  "oldest": "20251007",
- "updatedAt": "2026-12-23T18:28:33+08:00"
+ "updatedAt": "2026-12-23T21:29:28+08:00"
 }
