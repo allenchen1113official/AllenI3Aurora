@@ -44,6 +44,26 @@
     {
       "id": "cs_noon_20261223",
       "topic": "noon",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117543493524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhR-iJ8jfrj/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhR-i2HjnYU",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-revenue_20261223",
+      "topic": "fin-revenue",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -138,6 +158,20 @@
       ]
     },
     {
+      "id": "cs_fin-revenue_20261223",
+      "topic": "fin-revenue",
+      "date": "20261223",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-23T15:10:00+08:00",
+      "title": "台股投資人必看：632 家公司 11 月營收創同期新高，3 個訊號看 AI 供應鏈熱度",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_noon_20261223",
       "topic": "noon",
       "date": "20261223",
@@ -208,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-23T03:54:38.859Z"
+  "generatedAt": "2026-12-23T06:45:40.322Z"
 }
