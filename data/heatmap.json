@@ -1,12 +1,12 @@
 {
-  "date": "2026.12.22",
-  "dateLabel": "2026.12.22（最新）",
+  "date": "2026.12.23",
+  "dateLabel": "2026.12.23",
   "asOf": "2026.12.23",
   "taiex": {
     "name": "加權指數 TAIEX",
-    "index": "38,667.49",
-    "change": "-853.20",
-    "changePct": "-2.16%",
+    "index": "37,271.13",
+    "change": "-1,396.36",
+    "changePct": "-3.61%",
     "up": false
   },
   "tpex": {
@@ -16,25 +16,25 @@
     "changePct": "",
     "up": true
   },
-  "summary": "美國國會通過晶片出口管制法案，電子權值股遭賣壓：加權指數收 38,667.49 點，下跌 853.20 點（-2.16%），失守月線與 3.9 萬關卡，成交值約 7,000 億元。上市前100大熱力圖一片綠，電子零組件類股平均約 -4.2%最重。，…",
+  "summary": "美國晶片出口管制升級、輝達遭降評，費半前一夜重挫4.57%，加權指數收37,271.13點、跌1,396.36點（-3.61%），成交值7,081億元，失守38,000點。電子權值股與高價股重挫，生技、資安相對抗跌。，焦點個股：台積電 -3.73%…",
   "hashtags": "#台股 #台股熱力圖 #市值熱力圖 #上市 #上櫃 #台積電 #台光電 #群聯 #AI伺服器 #記憶體 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "listed": {
     "title": "上市 · TWSE",
     "subtitle": "市值前 100 大代表股",
     "local": "assets/heatmap/twse-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1l3AxDVz1-qFMICShdHTlvigI0ptdjMYK&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=18AsbH9JE_v4yzkIa67nKg6Yu7k5PIrwr&sz=w1600"
   },
   "otc": {
     "title": "上櫃 · TPEx",
     "subtitle": "市值前 50 大代表股",
     "local": "assets/heatmap/tpex-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1qF4zYGUYWMN2KuAMu-rtbbviecbBQEAA&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1zMI7LjYBmF687wC0Nh5MPaSDKzk2o-M6&sz=w1600"
   },
-  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/22 收盤：加權指數收 38,667.49（-2.16%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261222）當日產出，資料僅供參考，不構成投資建議。",
-  "updatedAt": "2026-12-23T09:57:02.567Z",
+  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/23 收盤：加權指數收 37,271.13（-3.61%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261223）當日產出，資料僅供參考，不構成投資建議。",
+  "updatedAt": "2026-12-23T11:02:13.677Z",
   "notified": {
-    "date": "2026.12.22",
-    "at": "2026-12-22T10:53:17.901Z"
+    "date": "2026.12.23",
+    "at": "2026-12-23T11:02:19.156Z"
   },
-  "indexDate": "2026.12.22"
+  "indexDate": "2026.12.23"
 }
