@@ -1,9 +1,9 @@
 {
-  "date": "2026.12.22",
-  "dateLabel": "2026.12.22（最新）",
-  "asOf": "2026.12.23",
+  "date": "2026.12.23",
+  "dateLabel": "2026.12.23（最新）",
+  "asOf": "2026.12.24",
   "desc": "台股選股雷達 TOP 10 2026…",
-  "summary": "台股選股雷達 TOP 10 2026-12-22（星期二），▸ 達發(6526) 9.99%、瑞昱(2379) 9.96% 收盤近漲停，中華資安(7765) 8.29%、上銀(2049) 7.45%、儒鴻(1476) 1.54%、東洋(4105) …",
+  "summary": "台股選股雷達 TOP 10 2026-12-23（星期三），▸ 收漲 3 檔：中華資安(7765) 9.93%（漲停）、東洋(4105) 2.00%、啟碁(6285) 0.89%，▸ 收跌 7 檔：盟立(2464) 7.85%、威強電(3022) …",
   "hashtags": "#台股 #台股分析 #技術分析 #基本面分析 #投資理財 #KD指標 #均線 #籌碼分析 #選股雷達 #艾倫報報 #AllenI3Aurora",
   "signals": [
     {
@@ -34,103 +34,106 @@
   ],
   "top10": [
     {
-      "code": "2464",
-      "name": "盟立",
-      "changePct": "-2.30%",
-      "up": false,
-      "signals": [
-        "eps"
-      ]
-    },
-    {
       "code": "2609",
       "name": "陽明",
-      "changePct": "+0.83%",
-      "up": true,
+      "changePct": "-0.99%",
+      "up": false,
       "signals": []
     },
     {
-      "code": "3661",
-      "name": "世芯-KY",
-      "changePct": "-0.64%",
+      "code": "2464",
+      "name": "盟立",
+      "changePct": "-7.85%",
       "up": false,
       "signals": [
-        "ma",
-        "om"
-      ]
-    },
-    {
-      "code": "7765",
-      "name": "中華資安",
-      "changePct": "+8.29%",
-      "up": true,
-      "signals": [
-        "ma",
-        "om"
-      ]
-    },
-    {
-      "code": "2379",
-      "name": "瑞昱",
-      "changePct": "+9.96%",
-      "up": true,
-      "signals": []
-    },
-    {
-      "code": "4105",
-      "name": "東洋",
-      "changePct": "+0.90%",
-      "up": true,
-      "signals": [
-        "ma",
-        "om"
-      ]
-    },
-    {
-      "code": "1476",
-      "name": "儒鴻",
-      "changePct": "+1.54%",
-      "up": true,
-      "signals": [
-        "gc",
-        "om"
-      ]
-    },
-    {
-      "code": "2049",
-      "name": "上銀",
-      "changePct": "+7.45%",
-      "up": true,
-      "signals": [
         "eps"
-      ]
-    },
-    {
-      "code": "6526",
-      "name": "達發",
-      "changePct": "+9.99%",
-      "up": true,
-      "signals": [
-        "om"
       ]
     },
     {
       "code": "6285",
       "name": "啟碁",
-      "changePct": "+0.90%",
+      "changePct": "+0.89%",
       "up": true,
       "signals": [
         "eps"
       ]
+    },
+    {
+      "code": "7765",
+      "name": "中華資安",
+      "changePct": "+9.93%",
+      "up": true,
+      "signals": [
+        "ma",
+        "om"
+      ]
+    },
+    {
+      "code": "4105",
+      "name": "東洋",
+      "changePct": "+2.00%",
+      "up": true,
+      "signals": [
+        "ma",
+        "om"
+      ]
+    },
+    {
+      "code": "2603",
+      "name": "長榮",
+      "changePct": "-1.16%",
+      "up": false,
+      "signals": [
+        "ma",
+        "om"
+      ]
+    },
+    {
+      "code": "6526",
+      "name": "達發",
+      "changePct": "-2.27%",
+      "up": false,
+      "signals": [
+        "ma",
+        "om"
+      ]
+    },
+    {
+      "code": "2355",
+      "name": "敬鵬",
+      "changePct": "-1.85%",
+      "up": false,
+      "signals": [
+        "ma",
+        "eps"
+      ]
+    },
+    {
+      "code": "2395",
+      "name": "研華",
+      "changePct": "-0.61%",
+      "up": false,
+      "signals": [
+        "ma",
+        "om",
+        "eps"
+      ]
+    },
+    {
+      "code": "3022",
+      "name": "威強電",
+      "changePct": "-3.67%",
+      "up": false,
+      "signals": []
     }
   ],
   "radar": {
     "title": "TOP 10 訊號雷達",
     "subtitle": "技術面轉強名單 · 依綜合訊號強度排序",
     "local": "assets/stockradar/stockradar-ig.png",
-    "drive": "https://drive.google.com/thumbnail?id=1v1NYJDDMIQdGZ4XjDYwAD1DXOyYH7ewW&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1Q6gcObEOMLE2-k5lROsXPBUvF7mxHKYo&sz=w1600"
   },
-  "source": "https://drive.google.com/file/d/1AC4J04z-5oZiQjeV3KsQsGD2PGpJlFfo/view?usp=drivesdk",
+  "source": "https://drive.google.com/file/d/1eXV7KeT-RtExor9gXNM_cJgq0y5j2PAK/view?usp=drivesdk",
   "note": "本報表所有數據皆為技術面與公開財務資訊之客觀整理，僅供研究參考，不構成任何投資建議或買賣邀約。過去表現不代表未來績效，投資人應自行判斷產業前景、公司體質與市場風險，並自負盈虧。資料日期為 2026.08.14（TOP10 排行與技術指標採最近可得交易日 2026.08.13 收盤資料）。",
-  "updatedAt": "2026-12-23T15:11:55.505Z"
+  "updatedAt": "2026-12-23T16:32:40.807Z"
 }
