@@ -42,6 +42,46 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261223_20261223",
+      "topic": "pn-ailanren-20261223",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-yutinghao-20261223_20261223",
+      "topic": "pn-yutinghao-20261223",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-DUvM458rSL4_20261223",
       "topic": "yt-DUvM458rSL4",
       "queueState": "draft",
@@ -78,6 +118,34 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261223_20261223",
+      "topic": "pn-ailanren-20261223",
+      "date": "20261223",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-23T10:36:19+08:00",
+      "title": "黃仁勳復職首度專訪：5 個重點看懂 NVIDIA 為何對有疑慮客戶「只租不賣」",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-yutinghao-20261223_20261223",
+      "topic": "pn-yutinghao-20261223",
+      "date": "20261223",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-23T10:42:20+08:00",
+      "title": "美出口管制＋AI新模型砍成本72%：投資人要看懂的3個擔憂與台灣缺工真相",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261223",
       "topic": "tsm-prebrief",
       "date": "20261223",
@@ -106,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-23T00:18:15.106Z"
+  "generatedAt": "2026-12-23T02:46:41.431Z"
 }
