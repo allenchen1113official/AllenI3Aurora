@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_dailypick_20261223",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_ma-breakout_20261223",
       "topic": "ma-breakout",
       "queueState": "done",
@@ -238,6 +258,20 @@
       ]
     },
     {
+      "id": "cs_dailypick_20261223",
+      "topic": "dailypick",
+      "date": "20261223",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-23T18:50:10+08:00",
+      "title": "極光日報・每日來一股｜兆豐金 2886 12 面向健檢 2026/12/23",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_fin-revenue_20261223",
       "topic": "fin-revenue",
       "date": "20261223",
@@ -378,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-23T09:56:56.410Z"
+  "generatedAt": "2026-12-23T11:01:16.909Z"
 }
