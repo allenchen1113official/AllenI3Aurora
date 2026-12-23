@@ -1,0 +1,25 @@
+13 則午間必讀：晶片出口管制法為何讓台股重挫？給科技人的 AI×財經速讀
+今日關注動態｜艾倫極光午報 2026/12/23
+
+午安！今天中午最重要的三個訊號👇
+美國參眾兩院一致通過 AI 晶片出口管制法，川普只說「拭目以待」，晶片股與亞洲股市同步承壓。
+Anthropic 推出 Claude Opus 5.6／Sonnet 5.6，「預設資料保留」在開發者社群掀起熱議；Mistral 則推出科研團隊 Mistral Discovery。
+台股盤中挫逾千點、38K 失守（PTT 社群熱議），晶片管制是今天台美市場的主線。
+
+🤖 AI：Opus 5.6 上線，預設資料保留引熱議
+🔗 https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+🚦 智慧交通：車載螢幕字體選錯，駕駛判讀錯誤多約六成
+🔗 https://www.ucf.edu/news/typeface-choice-affects-how-quickly-accurately-drivers-read-in-car-screens/
+💧 智慧水務：Xylem 推出水務 AI 代理治理層 Vue Harness
+🔗 https://www.wateronline.com/doc/xylem-vue-is-developing-ai-agents-to-improve-decision-making-and-data-governance-for-water-operators-0001
+💻 科技：SpaceX 星艦第 16 次飛行，首度完成雙重捕獲
+🔗 https://apnews.com/article/starship-spacex-elon-musk-rocket-40de4c4b968b6d17f1c874b0c1ea680d
+📈 財經：晶片出口管制法闖關，那斯達克跌約 1%（美東 12/22 收盤）
+🔗 https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170
+
+你覺得晶片管制對台股是短空還是長空？留言聊聊，覺得有用也分享給關心 AI 與美股、台股的朋友 🙌
+
+本文僅供資訊參考，非投資建議。
+艾倫極光報報 ALLEN I³ AURORA
+
+#艾倫極光午報 #AI #人工智慧 #智慧交通 #ITS #智慧水務 #科技新聞 #財經 #美股 #台股 #晶片管制 #Claude
