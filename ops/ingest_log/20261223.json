@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_ma-breakout_20261223",
+      "topic": "ma-breakout",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_fin-revenue_20261223",
       "topic": "fin-revenue",
       "queueState": "draft",
@@ -172,6 +192,20 @@
       ]
     },
     {
+      "id": "cs_ma-breakout_20261223",
+      "topic": "ma-breakout",
+      "date": "20261223",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-23T16:08:29+08:00",
+      "title": "今天 0 檔過關：市值前 150 大裡，五條均線多頭排列的只有 10 檔",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_noon_20261223",
       "topic": "noon",
       "date": "20261223",
@@ -242,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-23T06:45:40.322Z"
+  "generatedAt": "2026-12-23T08:18:16.818Z"
 }
