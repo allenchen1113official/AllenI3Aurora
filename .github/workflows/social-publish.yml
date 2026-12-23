@@ -218,6 +218,8 @@ jobs:
           reels_once() {
             local pre; pre=$(git -C .content rev-parse -q HEAD 2>/dev/null || echo none)
             timeout 300 node scripts/social/reels-build.mjs .content || echo "::warning::Reels 產生失敗或逾時（$(tpe)），下一輪再試"
+            # 手動 Reels 送審包（content/_manual_reels/*.json，2026-12-23）：已做好的影片直接建草稿送審；全部已送審時不讀 Firestore
+            timeout 120 node scripts/social/manual-reels.mjs .content || echo "::warning::手動 Reels 送審失敗或逾時（$(tpe)），下一輪再試"
             # Reels 自己推的提交不必觸發下一輪完整素材匯入（省 Firestore 讀取）
             if [[ "$ingest_head" == "$pre" ]]; then ingest_head=$(git -C .content rev-parse -q HEAD 2>/dev/null || echo none); fi
           }

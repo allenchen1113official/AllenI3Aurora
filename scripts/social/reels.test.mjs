@@ -102,3 +102,23 @@ test("FB Reels API：rupload 失敗丟錯，不送 finish", async () => {
   await assert.rejects(g.publish({ message: "x", videoUrl: "https://x/v.mp4" }), /Reels 影片上傳失敗/);
   assert.equal(n, 2);
 });
+
+test("手動 Reels 送審包：檢查欄位、建出只發 FB 的 Reels 草稿", async () => {
+  const { manualReelError, buildManualReelPost, manualReelIdOf } = await import("./reels-core.mjs");
+  const m = { id: "intro-ai3a", title: "品牌介紹", caption: "上班族沒空盯盤？", videoUrl: "https://raw.githubusercontent.com/a/b/main/assets/reels/manual/x.mp4", coverUrl: "https://raw.githubusercontent.com/a/b/main/x.jpg" };
+  assert.equal(manualReelError(m), null);
+  assert.equal(manualReelError({ ...m, id: "a b" }), "id 需為 2～60 個英數、底線或連字號");
+  assert.equal(manualReelError({ ...m, videoUrl: "http://x/y.mp4" }), "videoUrl 需為 https 開頭的 .mp4");
+  assert.equal(manualReelError({ ...m, caption: " " }), "缺少 caption");
+  assert.equal(manualReelError({ ...m, scheduledAt: "nope" }), "scheduledAt 不是有效時間");
+  assert.equal(manualReelIdOf("intro-ai3a"), "reel_manual_intro-ai3a");
+  const p = buildManualReelPost(m, "2026-12-23T14:00:00.000Z");
+  assert.equal(p.title, "［Reels］品牌介紹");
+  assert.equal(p.queueState, "draft");
+  assert.equal(p.scheduledAt, "");
+  assert.deepEqual([p.fb.enabled, p.fb.kind, p.fb.videoUrl, p.fb.state], [true, "reel", m.videoUrl, "draft"]);
+  assert.deepEqual([p.ig.enabled, p.th.enabled, p.yt.enabled], [false, false, false]);
+  assert.equal(p.source.type, "reel");
+  assert.ok(isReelPost(manualReelIdOf(m.id), p));
+  assert.equal(skipReason(manualReelIdOf(m.id), p, NOW), "本身是 Reels");
+});
