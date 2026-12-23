@@ -1,7 +1,7 @@
 {
  "date": "2026-12-23",
  "asof": "2026-12-22",
- "updatedAt": "2026-12-23T00:24:15.758Z",
+ "updatedAt": "2026-12-23T02:15:18.414Z",
  "rule": "指定下一檔 → 優先組（上市市值前 100＋上櫃市值前 50，依市值）→ 其餘上市櫃普通股（依市值）；已分析不重複、略過者排除",
  "counts": {
   "total": 1998,
@@ -11,7 +11,7 @@
   "tier1Pending": 123,
   "skipped": 0,
   "delisted": 2,
-  "newToday": 1
+  "newToday": 0
  },
  "next": [
   {
@@ -95,9 +95,7 @@
    "pinned": 0
   }
  ],
- "newToday": [
-  "7874"
- ],
+ "newToday": [],
  "items": [
 {"code":"2330","name":"台積電","market":"TWSE","industry":"半導體業","mcap":556249,"close":2145,"tier":1,"marketRank":1,"status":"done","pinned":0,"analyzedAt":"2026-11-24","score":69.9,"light":"黃燈","rating":"中性","folder":"daily_pick/20261124","addedAt":"2026-11-24","isNew":false,"listed":"1994-09-05","rank":1},
 {"code":"2454","name":"聯發科","market":"TWSE","industry":"半導體業","mcap":59864,"close":3730,"tier":1,"marketRank":2,"status":"done","pinned":0,"analyzedAt":"2026-11-25","score":51.9,"light":"橘燈","rating":"偏弱","folder":"daily_pick/20261125","addedAt":"2026-11-24","isNew":false,"listed":"2001-07-23","rank":2},
@@ -2087,7 +2085,7 @@
 {"code":"7743","name":"金利食安","market":"TPEx","industry":"食品工業","mcap":null,"close":null,"tier":2,"marketRank":null,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2025-05-20","rank":1986},
 {"code":"7760","name":"享溫馨","market":"TWSE","industry":"觀光餐旅","mcap":null,"close":null,"tier":2,"marketRank":null,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2026-04-28","rank":1987},
 {"code":"7842","name":"天能綠電","market":"TPEx","industry":"綠能環保","mcap":null,"close":null,"tier":2,"marketRank":null,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2026-05-11","rank":1988},
-{"code":"7874","name":"禾碩康-KY","market":"TWSE","industry":"","mcap":null,"close":84,"tier":2,"marketRank":null,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-23","isNew":true,"listed":"","rank":1989},
+{"code":"7874","name":"禾碩康-KY","market":"TWSE","industry":"","mcap":null,"close":84,"tier":2,"marketRank":null,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-12-23","isNew":false,"listed":"","rank":1989},
 {"code":"8077","name":"洛碁","market":"TPEx","industry":"觀光餐旅","mcap":null,"close":null,"tier":2,"marketRank":null,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2004-12-06","rank":1990},
 {"code":"8284","name":"三竹","market":"TPEx","industry":"資訊服務業","mcap":null,"close":null,"tier":2,"marketRank":null,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2020-05-18","rank":1991},
 {"code":"8423","name":"保綠-KY","market":"TPEx","industry":"綠能環保","mcap":null,"close":null,"tier":2,"marketRank":null,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2012-03-14","rank":1992},
