@@ -1,0 +1,40 @@
+name: 手動 Reels 送審（content/_manual_reels → PilotOne 草稿）
+
+# 2026-12-23：常駐輪詢（social-publish.yml）每輪也會處理手動 Reels 送審包，但新程式要等它下一次接力（最長約 5.5 小時）才生效；
+# 這支可隨時以 workflow_dispatch 立即跑一次。腳本只建草稿送審，不發布；全部送審包已標 done 時不讀 Firestore。
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: manual-reels
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # 送審包寫回 done 後推回 content 分支
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: 行為測試
+        run: node --test scripts/social/reels.test.mjs
+      - name: 安裝 firebase-admin
+        run: npm install --no-save --no-audit --no-fund firebase-admin@13
+      - name: 取出 content 分支
+        uses: actions/checkout@v6
+        with:
+          ref: content
+          path: .content
+      - name: 建立手動 Reels 草稿送審
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          git -C .content config user.name "github-actions[bot]"
+          git -C .content config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/social/manual-reels.mjs .content
