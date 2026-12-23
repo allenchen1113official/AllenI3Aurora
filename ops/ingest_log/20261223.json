@@ -2,6 +2,26 @@
   "date": "2026-12-23",
   "posts": [
     {
+      "id": "cs_txf-flash_20261223",
+      "topic": "txf-flash",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tsm-prebrief_20261223",
       "topic": "tsm-prebrief",
       "queueState": "draft",
@@ -262,6 +282,20 @@
       ]
     },
     {
+      "id": "cs_txf-flash_20261223",
+      "topic": "txf-flash",
+      "date": "20261223",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-23T16:56:37+08:00",
+      "title": "加權重挫 1,396.36 點、外資逆勢買超 103.90 億，台指淨空單再減 6,563 口：給期貨交易人的 3 個籌碼訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-DUvM458rSL4_20261223",
       "topic": "yt-DUvM458rSL4",
       "date": "20261223",
@@ -276,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-23T08:18:16.818Z"
+  "generatedAt": "2026-12-23T09:08:37.722Z"
 }
