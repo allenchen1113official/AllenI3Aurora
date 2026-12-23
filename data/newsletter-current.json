@@ -3,10 +3,10 @@
     "kind": "日報",
     "tone": "illumination",
     "note": "每日速報",
-    "date": "2026.12.22",
+    "date": "2026.12.23",
     "title": "智慧農業",
-    "summary": "甘藍精準灌溉最高省水 20.5%，冬裡作增產 10.2%，臺中區農業改良場以田間微氣候測站推估作物需水量，依實際需求供水；花椰菜再搭配土壤水分張力監測，產量增加 37.2%。，Deere See & Spray 2026 年作業約 650 萬英畝，…",
-    "link": "https://allenchen1113official.github.io/AllenI3Aurora/?issue=2026-12-22"
+    "summary": "農業機器人的 AI 鏡頭可能被「看不見的雜訊」騙過，佛羅里達大學以果園平台 Agrosense v2 測試：影像遭刻意擾動後，樹幹偵測準確度（mAP）由 99% 掉到 16%，果實低於 1%；對抗式微調的防護效果最好。，果園噴藥機器人：定位訊號變差…",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/?issue=2026-12-23"
   },
   "week": {
     "kind": "週報",
@@ -26,5 +26,5 @@
     "summary": "艾倫極光月報 社群文案 2026 年 11 月號，彙整 11/1–11/30。三平台文案各自撰寫；圖卡在 pilotone/。，艾倫極光月報 2026 年 11 月號 為什麼 11 月 252 則新聞，我只記住 5 個趨勢？給沒空天天追新聞的你，1…",
     "link": "https://allenchen1113official.github.io/AllenI3Aurora/?issue=2026-12-04"
   },
-  "updatedAt": "2026-12-22T20:59:33.579Z"
+  "updatedAt": "2026-12-23T00:59:44.641Z"
 }

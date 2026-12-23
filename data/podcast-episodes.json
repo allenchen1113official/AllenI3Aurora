@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T13:04:13.706Z",
+ "updatedAt": "2026-12-23T00:59:52.074Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP524 – AI 教父把存款分三家銀行：AI 真的會讓銀行倒嗎？台灣存款保險保多少",
-   "date": "2026.12.22",
-   "duration": "8m",
+   "title": "EP525 – 黃仁勳：有疑慮的客戶，AI 晶片只租不賣｜復職後第一次專訪重點 | NVIDIA下一步",
+   "date": "2026.12.23",
+   "duration": "9m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/9da27bbc-a200-46e0-9abb-25fb17739930",
-   "summary": "諾貝爾獎得主、AI 教父 Geoffrey Hinton 說，他把自己的存款和投資分在三家不同的銀行，因為他認為 AI 有不小的機會讓大型銀行倒下。他擔心的到底是什麼樣的攻擊？換成台灣，存款保險保障多少、分散存款到底有沒有用？\n這一集整理 Hinton 在 Future of Life Institute 訪談裡的重點：\n・他擔心的不是 AI 去搶銀行，而是資安攻擊：銀行防得住人類想得到的手法，超級聰明的 AI 卻想得出沒人想過的漏洞",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/a20ddb0e-435c-4c96-8e5a-ab881c9183a4",
+   "summary": "黃仁勳回到 NVIDIA 之後，第一次坐下來接受專訪。他先為自己的錯道歉，接著講了一個大改變：對有疑慮的客戶，AI 晶片以後只出租，所有權一直留在 NVIDIA 手上。\n這支影片整理他在 No Priors 節目上講的五個重點：美國的 AI 要拿下全世界九成、晶片為什麼改成出租、NVIDIA 怎麼把信任找回來、為什麼他說 99% 的資安工作可以交給免費模型，還有為什麼他故意不指定接班人。\n🎙 片中原聲",
    "status": "published",
    "source": "rss"
   },
