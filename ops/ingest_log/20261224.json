@@ -4,21 +4,21 @@
     {
       "id": "cs_txf-flash_20261224",
       "topic": "txf-flash",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117723055524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhVBm3cHJt6/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "failed",
         "url": null,
-        "error": null
+        "error": "The children with IDs 18169128568500431 are invalid, nonexistent, or expired."
       }
     },
     {
@@ -82,8 +82,8 @@
       }
     },
     {
-      "id": "cs_ma-breakout_20261224",
-      "topic": "ma-breakout",
+      "id": "cs_dailypick_20261224",
+      "topic": "dailypick",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -98,6 +98,26 @@
       "th": {
         "state": "draft",
         "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_ma-breakout_20261224",
+      "topic": "ma-breakout",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117722815524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhVBjPRHA8Q/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhVBjyFEYVL",
         "error": null
       }
     },
@@ -144,20 +164,20 @@
     {
       "id": "cs_pn-zhaohua-20261224_20261224",
       "topic": "pn-zhaohua-20261224",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117723859524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhVB6NoDUbJ/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhVB6uhkUw6",
         "error": null
       }
     }
@@ -171,6 +191,20 @@
       "auto": false,
       "producedAt": "2026-12-24T08:09:41+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/24（週四）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_dailypick_20261224",
+      "topic": "dailypick",
+      "date": "20261224",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-24T18:50:17+08:00",
+      "title": "極光日報・每日來一股｜藥華藥 6446 12 面向健檢 2026/12/24",
       "channels": [
         "fb",
         "ig",
@@ -276,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-24T09:09:23.330Z"
+  "generatedAt": "2026-12-24T10:56:54.708Z"
 }
