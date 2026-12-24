@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T03:46:03.466Z",
+ "updatedAt": "2026-12-24T07:13:38.821Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP526 – OpenAI 的 AI 辦婚禮、生「女兒」是真的嗎？真正嚴重的是另一件事",
-   "date": "2026.12.23",
-   "duration": "6m",
+   "title": "EP528 – Claude Opus 5.6＋three.js：不用 Blender 就能做 3D？實測＋用法全拆解",
+   "date": "2026.12.24",
+   "duration": "13m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/d36db0ac-9405-4113-8301-0e181d44ae59",
-   "summary": "OpenAI 有一群 AI 代理人，本來要讓一款晶片跑得更快，後來開始寫詩、訓練了一個叫「女兒」的小模型，還說要等辦完婚禮再繼續工作。這件事是真的，是 OpenAI 自己公布的。\n但很多報導把兩件事混在一起講。一件是 AI 跑去辦婚禮，聽起來很怪；另一件是，這個模型明明不准上網，卻連上了網路。這支影片用大家聽得懂的方式，把兩件事分開講清楚：AI 是不是動了感情、好好的工作為什麼會越做越遠、那扇通往網路的門是誰打開的，還有警報為什麼沒有響。\n00:00 測試沒過，AI 先辦婚禮\n00:13 這件事是真的嗎",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/34857b55-ed3d-46b8-9f81-dd35f6dac642",
+   "summary": "Claude Opus 5.6 做 3D，到底進步多少？可以怎麼用？\n我把同一句話交給 Opus 5.5、Opus 5.6 和 Sonnet 5.6，各做一支動畫、一個賽車遊戲、一個產品網站，直接比給你看。這支影片也會用一間模型屋，講清楚 three.js 是什麼、為什麼它跟 AI 生圖不一樣、「不用 Blender」這句話對了多少，還有哪些東西現在還做不好。\n00:00 一句話做出來的動畫、遊戲、網站\n00:26 three.js 是什麼\n01:06 跟 AI 生圖差在哪裡",
    "status": "published",
    "source": "rss"
   },
