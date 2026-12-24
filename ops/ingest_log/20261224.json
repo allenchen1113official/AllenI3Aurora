@@ -44,19 +44,39 @@
     {
       "id": "cs_noon_20261224",
       "topic": "noon",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117682705524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhUVOBGDRsN/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhUVPDbobH3",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-ailanren-20261224_20261224",
+      "topic": "pn-ailanren-20261224",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "approved",
+        "state": "draft",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "approved",
+        "state": "draft",
         "url": null,
         "error": null
       }
@@ -64,7 +84,7 @@
     {
       "id": "cs_pn-yutinghao-20261224_20261224",
       "topic": "pn-yutinghao-20261224",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122117682297524851",
@@ -76,8 +96,8 @@
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhUU4AVIcxs",
         "error": null
       }
     }
@@ -105,6 +125,20 @@
       "auto": false,
       "producedAt": "2026-12-24T11:34:34+08:00",
       "title": "13 則午間必讀：美中休兵延半年、輝達反彈 4.36%，給科技人的 AI 安全與晶片戰解讀",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-ailanren-20261224_20261224",
+      "topic": "pn-ailanren-20261224",
+      "date": "20261224",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-24T12:31:07+08:00",
+      "title": "不用 Blender 做 3D？3 個 Claude 模型實測＋3 件還做不好的事",
       "channels": [
         "fb",
         "ig",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-24T04:20:38.459Z"
+  "generatedAt": "2026-12-24T04:35:24.607Z"
 }
