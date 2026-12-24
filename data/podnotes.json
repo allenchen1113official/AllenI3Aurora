@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T02:42:48+00:00",
+ "updatedAt": "2026-12-24T04:31:07+00:00",
  "items": [
   {
    "id": "yutinghao-20261224",
@@ -52,6 +52,60 @@
    "cards": {
     "fb": "assets/podnotes/yutinghao-20261224_FB.png",
     "ig": "assets/podnotes/yutinghao-20261224_IG.png"
+   },
+   "added": "20261224"
+  },
+  {
+   "id": "ailanren-20261224",
+   "code": "ailanren",
+   "show": "AI懶人報",
+   "title": "EP528 – Claude Opus 5.6＋three.js：不用 Blender 就能做 3D？實測＋用法全拆解",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/34857b55-ed3d-46b8-9f81-dd35f6dac642",
+   "published": "2026-12-24",
+   "date": "2026.12.24",
+   "duration": "13 分",
+   "category": "科技",
+   "headline": "不用 Blender 做 3D？3 個 Claude 模型實測＋3 件還做不好的事",
+   "language": "zh",
+   "summary": [
+    "three.js 讓瀏覽器畫 3D，Claude 負責寫程式，一句話就能做出動畫、遊戲或網站。",
+    "做出來的是可修改的「模型屋」，不是 AI 生圖；改一個設定，其他部分不會跟著變。",
+    "三題同句測試，Opus 5.6 每題都最完整；Sonnet 5.6 快，適合先試點子。",
+    "真人角色、遊戲手感、聲音還做不好；「不用 Blender」只對一半。",
+    "第一句是 Claude 的想像，從第二句開始指定顏色、光線、鏡頭，才會變成你的作品。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "three.js 是什麼",
+      "note": "免費開源工具，讓瀏覽器把 3D 畫面算出來；寫程式的人換成 Claude，你只要把想看的說清楚。"
+     },
+     {
+      "cue": "跟 AI 生圖差在哪",
+      "note": "生圖給你一張照片；three.js 是真的擺好物件的模型屋，可換角度，改沙發顏色其他不動，重播 100 次都一樣。"
+     },
+     {
+      "cue": "模型屋四要素",
+      "note": "場景、形狀（mesh）、材質、燈光加鏡頭。畫面廉價先改燈光；鏡頭給誰控制，決定是影片、遊戲或網站。"
+     },
+     {
+      "cue": "三模型同題比較",
+      "note": "動畫、賽車、耳機網站三題，Opus 5.6 細節最完整，會自己補故事結局；Sonnet 5.6 快且比 5.5 好。"
+     },
+     {
+      "cue": "第二句才是重點",
+      "note": "要求機器人改藍色加披風、時間改傍晚，其他都沒動；適合產品展示、原理說明、反覆修改的作品。"
+     },
+     {
+      "cue": "還做不好的事",
+      "note": "真人臉與衣褶仍要靠 Blender；好不好玩要人試玩回饋；Claude 聽不到聲音，配樂建議用現成的。"
+     }
+    ],
+    "summary": "一句話能做出可玩可看的 3D，但要變成你的作品，得從第二句開始下指令。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/ailanren-20261224_FB.png",
+    "ig": "assets/podnotes/ailanren-20261224_IG.png"
    },
    "added": "20261224"
   },
@@ -3178,60 +3232,6 @@
    "cards": {
     "fb": "assets/podnotes/caijing-20261209_FB.png",
     "ig": "assets/podnotes/caijing-20261209_IG.png"
-   },
-   "added": "20261209"
-  },
-  {
-   "id": "ailanren-20261209",
-   "code": "ailanren",
-   "show": "AI懶人報",
-   "title": "EP506 – 別讓 Agent 每一步都叫大模型：Jev 決策模型放進 harness 的六個地方｜LangChain 演講重點",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/082f19bd-f4a0-4250-8ebf-7fe283458f6a",
-   "published": "2026-12-09",
-   "date": "2026.12.09",
-   "duration": "9 分",
-   "category": "科技",
-   "headline": "Agent 加了路由反而變慢？Jev 決策模型的 6 個放法與 3 種決定",
-   "language": "zh",
-   "summary": [
-    "LangChain 的 A/B 測試發現，加了路由的 agent 反而變慢，慢在「做決定」的那次大模型呼叫",
-    "harness 裡很多步驟只是在做決定，不需要每次都叫大模型生成文字",
-    "Jev 是決策模型，不生成文字，給狀態與問題就回答案與機率，官方寫 70–500 毫秒",
-    "三種決定：選哪一個、能不能做、做到了沒；要準得拆小問題、依代價設信心門檻並測試",
-    "原則是預設便宜、例外才用最強模型；Browserbase 早期測試單一動作中位數延遲由 1.97 秒降到 0.46 秒"
-   ],
-   "cornell": {
-    "rows": [
-     {
-      "cue": "為什麼路由變慢",
-      "note": "LangChain A/B 測試中，有路由那組較慢；慢在負責決定交給誰的那次大模型呼叫，要等它逐字生成。"
-     },
-     {
-      "cue": "harness 是什麼",
-      "note": "agent 迴圈外面那一層：選模型、挑工具、危險指令檢查、判斷做完沒、偵測卡住；很多步驟自己也叫大模型。"
-     },
-     {
-      "cue": "Jev 是什麼",
-      "note": "TypeSafe AI 的決策模型，不生成文字；給狀態加問題，回答案與機率，官方寫回應時間 70–500 毫秒。"
-     },
-     {
-      "cue": "三種決定",
-      "note": "選哪一個（路由、工具搜尋）、能不能做（auto mode、護欄）、做到了沒（/goal 的 rubric、卡住偵測）。"
-     },
-     {
-      "cue": "怎麼用才準",
-      "note": "這仍是 context engineering：把模糊問題拆成小問題，信心分數門檻照代價設，設完要寫測試驗證。"
-     },
-     {
-      "cue": "預設便宜",
-      "note": "Browserbase 早期測試，單一動作中位數延遲 1.97 秒降到 0.46 秒；信心低於 0.7 就退回大模型。"
-     }
-    ],
-    "summary": "harness 裡許多步驟只是在做決定，交給決策模型 Jev 處理，低信心再退回大模型，agent 就能變快。"
-   },
-   "cards": {
-    "fb": "assets/podnotes/ailanren-20261209_FB.png",
-    "ig": "assets/podnotes/ailanren-20261209_IG.png"
    },
    "added": "20261209"
   }
