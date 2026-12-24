@@ -202,6 +202,26 @@
       }
     },
     {
+      "id": "cs_pn-dcf-20261224_20261224",
+      "topic": "pn-dcf-20261224",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261224_20261224",
       "topic": "pn-yutinghao-20261224",
       "queueState": "done",
@@ -356,6 +376,20 @@
       ]
     },
     {
+      "id": "cs_pn-dcf-20261224_20261224",
+      "topic": "pn-dcf-20261224",
+      "date": "20261224",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-24T21:15:21+08:00",
+      "title": "輝達腰斬別慌？3階段看懂AI泡沫，專家預期1月出現轉折",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261224_20261224",
       "topic": "pn-yutinghao-20261224",
       "date": "20261224",
@@ -412,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-24T12:36:52.696Z"
+  "generatedAt": "2026-12-24T13:16:58.937Z"
 }
