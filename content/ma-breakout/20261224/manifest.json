@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "ma-breakout",
+  "date": "2026-12-24",
+  "title": "1 檔市值前段班今天剛站上均線：五條均線多頭排列＋量能過千張，清單一次看",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "MABreakout_FB_2026-12-24.png",
+        "MABreakout_TPEx_2026-12-24.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "MABreakout_TPEx_2026-12-24.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "MABreakout_TPEx_2026-12-24.png"
+      ]
+    }
+  },
+  "producedBy": "台股均線多頭突破排程",
+  "producedAt": "2026-12-24T16:08:31+08:00"
+}
