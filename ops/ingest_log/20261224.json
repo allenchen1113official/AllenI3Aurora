@@ -182,6 +182,26 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261224_20261224",
+      "topic": "pn-caijing-20261224",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261224_20261224",
       "topic": "pn-yutinghao-20261224",
       "queueState": "done",
@@ -322,6 +342,20 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261224_20261224",
+      "topic": "pn-caijing-20261224",
+      "date": "20261224",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-24T20:35:05+08:00",
+      "title": "台股跌破3萬5怎麼辦？5招避開頭重腳輕，不All-in也能穩穩布局",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261224_20261224",
       "topic": "pn-yutinghao-20261224",
       "date": "20261224",
@@ -378,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-24T12:08:17.066Z"
+  "generatedAt": "2026-12-24T12:36:52.696Z"
 }
