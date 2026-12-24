@@ -84,6 +84,26 @@
     {
       "id": "cs_heatmap_20261224",
       "topic": "heatmap",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117749809524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhVbaD9D4fa/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhVbcJ0FcO1",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_stockradar_20261224",
+      "topic": "stockradar",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -104,7 +124,7 @@
     {
       "id": "cs_dailypick_20261224",
       "topic": "dailypick",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122117748585524851",
@@ -116,28 +136,28 @@
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhVahGSlfdW",
         "error": null
       }
     },
     {
       "id": "cs_industryflow_20261224",
       "topic": "industryflow",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117750649524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhVbz4OnAQs/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhVb2VRlXLO",
         "error": null
       }
     },
@@ -184,40 +204,40 @@
     {
       "id": "cs_pn-caijing-20261224_20261224",
       "topic": "pn-caijing-20261224",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117750991524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhVb3XwjwPe/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhVb4ZZFQgf",
         "error": null
       }
     },
     {
       "id": "cs_pn-dcf-20261224_20261224",
       "topic": "pn-dcf-20261224",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117751417524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhVcKwADp8P/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhVcLrAFXd7",
         "error": null
       }
     },
@@ -418,6 +438,20 @@
       ]
     },
     {
+      "id": "cs_stockradar_20261224",
+      "topic": "stockradar",
+      "date": "20261224",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-24T22:55:30+08:00",
+      "title": "今日關注動態｜台股選股雷達 2026/12/24（週四）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261224",
       "topic": "tsm-prebrief",
       "date": "20261224",
@@ -446,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-24T14:29:20.890Z"
+  "generatedAt": "2026-12-24T15:00:12.987Z"
 }
