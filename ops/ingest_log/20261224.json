@@ -122,6 +122,26 @@
       }
     },
     {
+      "id": "cs_industryflow_20261224",
+      "topic": "industryflow",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_ma-breakout_20261224",
       "topic": "ma-breakout",
       "queueState": "done",
@@ -246,6 +266,20 @@
       ]
     },
     {
+      "id": "cs_industryflow_20261224",
+      "topic": "industryflow",
+      "date": "20261224",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-24T20:01:32+08:00",
+      "title": "極光日報・產業資金動能｜電子通路業居冠 2026/12/24",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_ma-breakout_20261224",
       "topic": "ma-breakout",
       "date": "20261224",
@@ -344,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-24T12:00:48.531Z"
+  "generatedAt": "2026-12-24T12:08:17.066Z"
 }
