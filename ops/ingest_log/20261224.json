@@ -2,6 +2,26 @@
   "date": "2026-12-24",
   "posts": [
     {
+      "id": "cs_txf-flash_20261224",
+      "topic": "txf-flash",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tsm-prebrief_20261224",
       "topic": "tsm-prebrief",
       "queueState": "done",
@@ -206,7 +226,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_txf-flash_20261224",
+      "topic": "txf-flash",
+      "date": "20261224",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-24T16:56:46+08:00",
+      "title": "加權彈升 768.89 點、外資買超 253.00 億，台指淨空單卻增加 881 口：給期貨交易人的 3 個籌碼訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-24T08:19:38.937Z"
+  "generatedAt": "2026-12-24T09:02:09.376Z"
 }
