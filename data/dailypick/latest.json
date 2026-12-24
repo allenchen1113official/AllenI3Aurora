@@ -1,179 +1,58 @@
 {
   "latest": {
-    "date": "2026-12-23",
-    "dateLabel": "2026.12.23",
-    "basis": "12/23（週三）",
-    "code": "2886",
-    "name": "兆豐金",
+    "date": "2026-12-24",
+    "dateLabel": "2026.12.24",
+    "basis": "12/24（週四）",
+    "code": "6446",
+    "name": "藥華藥",
     "market": "TWSE",
-    "industry": "金融保險業",
-    "score": 56.4,
+    "industry": "生技醫療業",
+    "score": 68.9,
     "light": "黃燈",
     "rating": "中性",
     "tone": "yellow",
-    "quality": 58.4,
-    "timing": 48,
-    "risk": 66.6,
-    "coverage": 0.895,
+    "quality": 82.6,
+    "timing": 60.8,
+    "risk": 65.3,
+    "coverage": 0.917,
     "action": "觀察",
-    "id": "20261223-2886",
-    "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261223-2886",
-    "headline": "兆豐金2886健檢56.4分：公司治理面最強、技術面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
-    "close": 42.7,
-    "chgPct": "+1.18%",
-    "strongest": {
-      "name": "公司治理面",
-      "score": 84
-    },
-    "weakest": {
-      "name": "技術面",
-      "score": 23.8
-    },
-    "dims": [
-      {
-        "code": "D01",
-        "name": "基本面",
-        "score": 53.6
-      },
-      {
-        "code": "D02",
-        "name": "籌碼面",
-        "score": 54.8
-      },
-      {
-        "code": "D03",
-        "name": "技術面",
-        "score": 23.8
-      },
-      {
-        "code": "D04",
-        "name": "產業面",
-        "score": 50.8
-      },
-      {
-        "code": "D05",
-        "name": "消息面",
-        "score": 55
-      },
-      {
-        "code": "D06",
-        "name": "估值面",
-        "score": 63.6
-      },
-      {
-        "code": "D07",
-        "name": "資金與市場面",
-        "score": 37.4
-      },
-      {
-        "code": "D08",
-        "name": "風險面",
-        "score": 73.9
-      },
-      {
-        "code": "D09",
-        "name": "公司治理面",
-        "score": 84
-      },
-      {
-        "code": "D10",
-        "name": "成長動能面",
-        "score": 57.5
-      },
-      {
-        "code": "D11",
-        "name": "總體經濟與政策面",
-        "score": 47.9
-      },
-      {
-        "code": "D12",
-        "name": "交易策略與投資適配面",
-        "score": 70.6
-      }
-    ],
-    "sections": [
-      {
-        "title": "基本面",
-        "score": 53.6,
-        "points": [
-          "11月營收 49.57 億元，年增 -13.87%、月增 -19.36%",
-          "單季 EPS 0.78 元（去年同季 0.68 元）、累計 2.21 元",
-          "年化 ROE 10.94%、ROA 0.82%（金融業不計毛利率）"
-        ]
-      },
-      {
-        "title": "籌碼面",
-        "score": 54.8,
-        "points": [
-          "近 5 日外資 +375,622 張、投信 -438,464 張、自營商 +7,849 張",
-          "千張大戶 82.55% → 82.38%；"
-        ]
-      },
-      {
-        "title": "技術面",
-        "score": 23.8,
-        "points": [
-          "月線 46.47、季線 50.4；均線糾結；RSI 31.02",
-          "個股 -14.1%／大盤 -2.4%"
-        ]
-      },
-      {
-        "title": "估值面",
-        "score": 63.6,
-        "points": [
-          "本益比 15.99 倍、淨值比 1.55 倍、殖利率 4.1%",
-          "合理價 45.3＝本益比法 47.5（近四季 EPS 2.66 × 一年本益比中位數 17.8）×30% ＋ 淨值比法 44.4（每股淨值 × 一年淨值比中位數 1.61）×70%"
-        ]
-      },
-      {
-        "title": "市場與風險",
-        "score": null,
-        "points": [
-          "資金與市場面 37.4 分：加權指數 37,271；MA20 38,986、MA60 42,811；20 日 -2.4%",
-          "風險面 73.9 分（越高越安全）：近一年最大回撤 -23.83%"
-        ]
-      }
-    ],
-    "levels": {
-      "fair": 45.25,
-      "entryLow": 40.85,
-      "entryHigh": 42.7,
-      "stop": 38.95,
-      "tp1": 50.2,
-      "target": 48.8
-    },
-    "indicators": "共 117 項指標：官方資料重算 64 項、AI 依公開資訊評估 38 項（圖卡標 ◇）、資料未取得 15 項（不當 0 分）。資料完整度 90%。",
-    "cards": [
-      {
-        "kind": "fb",
-        "label": "總覽（FB 版）",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261223/_publish/2886_FB_1200x630_20261223.jpg"
-      },
-      {
-        "kind": "ig",
-        "label": "總覽",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261223/_publish/2886_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261223.jpg"
-      },
-      {
-        "kind": "ig",
-        "label": "D01～D04 逐項指標",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261223/_publish/2886_IG_2_D01-D04_1080x1350_20261223.jpg"
-      },
-      {
-        "kind": "ig",
-        "label": "D05～D08 逐項指標",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261223/_publish/2886_IG_3_D05-D08_1080x1350_20261223.jpg"
-      },
-      {
-        "kind": "ig",
-        "label": "D09～D12 逐項指標",
-        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261223/_publish/2886_IG_4_D09-D12_1080x1350_20261223.jpg"
-      }
-    ],
-    "summary": "兆豐金（2886）12 面向健檢：綜合 56.4 分、黃燈・中性，模型判讀「觀察」；品質 58.4／時機 48.0／安全 66.6；最強 公司治理面 84.0 分、最弱 技術面 23.8 分；資料基準 12/23（週三）收盤，非投資建議。",
-    "hashtags": "#兆豐金 #2886 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+    "id": "20261224-6446",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261224-6446",
+    "headline": "",
+    "close": null,
+    "chgPct": "",
+    "strongest": null,
+    "weakest": null,
+    "dims": [],
+    "sections": [],
+    "levels": null,
+    "indicators": "",
+    "cards": [],
+    "summary": "藥華藥（6446）12 面向健檢：綜合 68.9 分、黃燈・中性，模型判讀「觀察」；品質 82.6／時機 60.8／安全 65.3；資料基準 12/24（週四）收盤，非投資建議。",
+    "hashtags": "#藥華藥 #6446 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
   },
   "history": [
+    {
+      "date": "2026-12-24",
+      "dateLabel": "2026.12.24",
+      "basis": "12/24（週四）",
+      "code": "6446",
+      "name": "藥華藥",
+      "market": "TWSE",
+      "industry": "生技醫療業",
+      "score": 68.9,
+      "light": "黃燈",
+      "rating": "中性",
+      "tone": "yellow",
+      "quality": 82.6,
+      "timing": 60.8,
+      "risk": 65.3,
+      "coverage": 0.917,
+      "action": "觀察",
+      "id": "20261224-6446",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261224-6446",
+      "cover": ""
+    },
     {
       "date": "2026-12-23",
       "dateLabel": "2026.12.23",
@@ -763,7 +642,7 @@
       "cover": ""
     }
   ],
-  "count": 28,
+  "count": 29,
   "page": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html",
-  "updatedAt": "2026-12-23T11:02:03.974Z"
+  "updatedAt": "2026-12-24T09:55:50.190Z"
 }
