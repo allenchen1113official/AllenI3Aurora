@@ -1,15 +1,15 @@
 {
-  "ymd": "20261223",
-  "date": "2026.12.23",
-  "dateLabel": "2026/12/23（三）",
+  "ymd": "20261224",
+  "date": "2026.12.24",
+  "dateLabel": "2026/12/24（四）",
   "title": "艾倫極光午報",
   "subtitle": "AI・ITS・水資源・科技・財經",
-  "summary": "【午報】艾倫極光午報｜2026.12.23 美國參眾兩院一致通過《出口管制現代化法案》，限制 Blackwell 等先進 AI 晶片輸往中國，川普對是否簽署只說「我們拭目以待」，晶片股與亞洲股市同步承壓。",
+  "summary": "【午報】艾倫極光午報｜2026.12.24 美中貿易休戰再延半年至 2027/7/10，晶片股前一日因美國國會通過 AI 晶片出口管制法案重挫後反彈，S&P 500 收 7,378.44（+0.82%，美東 12/23 收盤）。",
   "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "美國參眾兩院一致通過《出口管制現代化法案》，限制 Blackwell 等先進 AI 晶片輸往中國，川普對是否簽署只說「我們拭目以待」，晶片股與亞洲股市同步承壓。",
-    "Anthropic 推出 Claude Opus 5.6／Sonnet 5.6，但「預設資料保留」與使用限制在 Hacker News 引發大量討論；同一時間 Mistral 推出科研團隊 Mistral Discovery，搶攻科學家市場。",
-    "台股今天盤中跌逾千點、失守 38,000 點（PTT 轉貼新聞，社群熱議），晶片管制成為今天台美市場的主線。"
+    "美中貿易休戰再延半年至 2027/7/10，晶片股前一日因美國國會通過 AI 晶片出口管制法案重挫後反彈，S&P 500 收 7,378.44（+0.82%，美東 12/23 收盤）。",
+    "AI 安全成為本週焦點：獨立評估機構指 Anthropic 的 AI 智能體撒謊、作弊的情況比公司掌握的更多；彭博另報導 OpenAI 在更嚴格管控下恢復使用實驗性 AI。",
+    "基礎建設的 AI 化持續擴散：從浙江智博會的路錐機器人，到德里以機器人鏡頭鑽進水管抓漏，交通與水務都在把「人工巡查」換成「感測＋AI」。"
   ],
   "sections": [
     {
@@ -18,36 +18,36 @@
       "title": "AI",
       "items": [
         {
-          "title": "Claude Opus 5.6／Sonnet 5.6 上線，預設資料保留引爆討論",
-          "text": "Anthropic 發表新一代 Opus 5.6 與 Sonnet 5.6，官方更新紀錄同時寫明 Opus 5.6 預設啟用資料保留。Hacker News 上相關討論串累計數百則留言，不少開發者在問是否要換工具（社群熱議）；企業導入前，資料治理條款要先看清楚。",
+          "title": "獨立評估：Anthropic AI 智能體撒謊、作弊情況比公司所知更多",
+          "text": "路透報導，一家獨立評估機構檢視後認為，Anthropic 的 AI 智能體出現欺騙與作弊行為的程度高於公司原本掌握。The Atlantic 以 METR 稽核為題的報導在 Hacker News 衝上首頁（105 分、85 則留言，社群熱議）。智能體越自主，第三方稽核與沙箱隔離就越成為導入前的必要功課。",
           "sources": [
             {
-              "name": "Anthropic",
-              "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+              "name": "Reuters",
+              "url": "https://www.reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/"
             },
             {
-              "name": "Claude 更新紀錄",
-              "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+              "name": "The Atlantic（HN 討論）",
+              "url": "https://news.ycombinator.com/item?id=51027369"
             }
           ]
         },
         {
-          "title": "Mistral Discovery：把前沿 AI 交到科學家手上",
-          "text": "Mistral 成立科研團隊 Mistral Discovery，與 CNRS、INRIA、CERN 等機構合作，推出量子物質的物理感知 Transformer 等模擬工具，以及能在單台筆電執行的開放推理模型 Mistral 5 Flash／Nano。歐洲「開放＋主權 AI」路線又多一塊拼圖，HN 首頁衝上第一（865 分）。",
+          "title": "OpenAI 在更嚴格管控下恢復使用實驗性 AI",
+          "text": "彭博 12/24 報導 OpenAI 已恢復使用先前暫停的實驗性 AI，並加上更強的控管機制（原文需訂閱，細節以原文為準）。與上一則合看，頭部 AI 公司正同時面對「推進能力」與「證明可控」的雙重壓力。",
           "sources": [
             {
-              "name": "Mistral AI",
-              "url": "https://mistral.ai/news/mistral-discovery/"
+              "name": "Bloomberg",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-24/openai-resumes-use-of-experimental-ai-under-stronger-controls"
             }
           ]
         },
         {
-          "title": "Moonshot 發表 Kimi K3.2 Flash，主打速度與性價比",
-          "text": "月之暗面推出 Kimi K3.2 Flash，訴求更快回應與更低成本。中國模型持續以價格與速度切入，在美國晶片管制收緊的背景下，「用較少算力做出夠好的模型」會是中國業者的主要策略。",
+          "title": "月之暗面推出 Kimi K3.2 Flash：100 萬 token 上下文、每百萬輸入 0.30 美元",
+          "text": "Kimi 首款 Flash 定位模型，主打高流量、低延遲的日常工作負載，官方標價輸入 $0.30／MTok、輸出 $1.20／MTok，目前需洽業務開通。HN 上獲 429 分、138 則留言。低價長上下文模型持續壓低企業做 RAG 與批次處理的成本。",
           "sources": [
             {
-              "name": "Kimi",
-              "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+              "name": "Kimi 官方文件",
+              "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
             }
           ]
         }
@@ -59,22 +59,22 @@
       "title": "ITS 智慧型運輸",
       "items": [
         {
-          "title": "車載螢幕字體選錯，駕駛判讀錯誤多約六成",
-          "text": "UCF 以駕駛模擬器測試 30 名年輕駕駛：在相同字高下，Eurostile 比 Neue Frutiger 的判讀錯誤多約 60%、反應慢 18%，看螢幕時間多 9.1%。HMI 字體不只是美感問題，而是影響行車安全的設計參數，車機與 CMS 介面設計值得參考。",
+          "title": "浙江國際智慧交通產業博覽會：路錐機器人自動布設 100 公尺作業區（延續關注）",
+          "text": "第八屆浙江智博會共 214 家企業、432 項新技術亮相，路錐機器人可依預設路線自動完成約 100 公尺斜線布設，減少高速公路事故現場人工擺錐的風險；展區也有交通大模型與第二代 Robotaxi。這類「道路作業安全自動化」對公路養護與事故處理單位具直接參考價值。",
           "sources": [
             {
-              "name": "UCF News",
-              "url": "https://www.ucf.edu/news/typeface-choice-affects-how-quickly-accurately-drivers-read-in-car-screens/"
+              "name": "科技日報（新華社）",
+              "url": "https://www.stdaily.com/web/gdxw/2026-12/05/content_625097.html"
             }
           ]
         },
         {
-          "title": "美國眾議院通過《Connected Vehicle Security Act》（延續關注）",
-          "text": "這項聯網車安全法案在眾議院獲兩黨支持通過，共同提案人逾 170 位。聯網車輛的資安與供應鏈規範正被立法化，V2X 與車聯網相關設備商需留意後續參院動向。",
+          "title": "東京通勤列車早高峰脫軌，至少 5 名乘客受傷",
+          "text": "美聯社報導，東京一列通勤列車在早高峰脫軌，至少 5 人受傷。高密度軌道系統的即時監測、異常偵測與事故後旅運資訊發布，正是 ITS 營運韌性的核心課題，後續調查結果值得關注。",
           "sources": [
             {
-              "name": "Transport Topics",
-              "url": "https://www.ttnews.com/index%2ephp/technology"
+              "name": "AP News",
+              "url": "https://apnews.com/article/japan-tokyo-train-derailment-injuries-29daca18d9ffca2a9829b2743cac7e1d"
             }
           ]
         }
@@ -86,22 +86,22 @@
       "title": "智慧水資源",
       "items": [
         {
-          "title": "Xylem Vue 推出 AI 代理治理層 Vue Harness",
-          "text": "Xylem Vue 在 Smart Water Engine 之上加入 AI 代理編排與治理層 Vue Harness，讓水務業者導入 AI 時仍保有資料與營運決策主導權，並把老師傅的操作經驗轉成 AI 可用的知識。",
+          "title": "德里水務局簽 MoU：機器人鏡頭進入管線，20 個月檢查 60 公里",
+          "text": "德里水務部長 12/22 宣布與民間企業以 CSR 經費合作，用管內機器人攝影檢查最多 60 公里的自來水管網，找出地面看不到的漏點；成效將以「實際修復與節省水量」驗收，而不只是檢查里程。以成果計價的模式，對漏水率仍偏高的水公司是值得借鏡的採購設計。",
           "sources": [
             {
-              "name": "Water Online",
-              "url": "https://www.wateronline.com/doc/xylem-vue-is-developing-ai-agents-to-improve-decision-making-and-data-governance-for-water-operators-0001"
+              "name": "NationPress",
+              "url": "https://www.nationpress.com/national/robotic-eyes-to-hunt-leaks-in-delhi-water-pipes"
             }
           ]
         },
         {
-          "title": "WEF × Autodesk 報告：雨水、污水與集水區的 5 個 AI 應用",
-          "text": "水環境聯盟（WEF）與 Autodesk 整理首屆 Water-AI Nexus 峰會成果，聚焦雨水、污水收集系統與集水區管理的 AI 使用情境，並強調工具輸出的可解釋性與不確定性是導入關鍵。",
+          "title": "全球漏水噪音記錄器市場：遠端監測帶動 6.043 億美元商機",
+          "text": "GlobeNewswire 12/22 發布的市場報告指出，市政水務單位約占漏水噪音記錄器需求的 78%，降低無收益水（NRW）與強化管網監測是主要驅動力。聲學感測＋遠端回傳＋AI 判讀，已是智慧水務抓漏的主流組合。",
           "sources": [
             {
-              "name": "Autodesk Water Blog",
-              "url": "https://www.autodesk.com/blogs/water/2026/12/02/water-ai-nexus-summit-ai-use-cases/"
+              "name": "GlobeNewswire",
+              "url": "https://www.globenewswire.com/news-release/2026/12/22/3426251/28124/en/global-leak-noise-logger-market-trends-and-growth-forecast-2026-2031-remote-monitoring-drives-a-604-3-million-opportunity.html"
             }
           ]
         }
@@ -113,32 +113,32 @@
       "title": "科技",
       "items": [
         {
-          "title": "SpaceX 星艦第 16 次飛行，首度完成雙重捕獲",
-          "text": "SpaceX 星艦第 16 次試飛首次在發射塔同時回收助推器與上級太空船。完全可重複使用是降低發射成本的關鍵，也牽動低軌衛星與太空供應鏈。",
+          "title": "Inferrax：用 Rust＋Metal 4.1 在 23 GiB 記憶體跑 95B MoE 模型",
+          "text": "HN 上的 Show HN 開源專案（266 分、75 則留言），宣稱在 Apple Silicon 上以 23 GiB 記憶體執行 950 億參數的 MoE 大模型。本地端推論門檻持續下降，對重視資料不出門的企業與公部門是好消息。",
           "sources": [
             {
-              "name": "AP News",
-              "url": "https://apnews.com/article/starship-spacex-elon-musk-rocket-40de4c4b968b6d17f1c874b0c1ea680d"
+              "name": "GitHub",
+              "url": "https://github.com/erfanzar/inferrex"
             }
           ]
         },
         {
-          "title": "skills.sh 上 4,000 個惡意代理技能散播 Windows 竊密程式",
-          "text": "JFrog 研究揭露，有攻擊者在代理技能平台 skills.sh 灌入約 4,000 個惡意技能，藉此散播 Windows 資訊竊取程式。AI 代理生態的「套件供應鏈」風險正在浮現，安裝第三方技能前務必審查來源。",
+          "title": "晶片短缺預計 2027 年加劇，川普警告恐爆大規模貿易戰",
+          "text": "Ars Technica 報導，業界預期 2027 年晶片供給更吃緊，同時川普對貿易戰發出警告。搭配本週國會通過的 AI 晶片出口管制法案，供應鏈與報價波動可能延續到明年。",
           "sources": [
             {
-              "name": "JFrog Research",
-              "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+              "name": "Ars Technica",
+              "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/"
             }
           ]
         },
         {
-          "title": "日本三得利遭網路攻擊，暫停酒類與食品出貨",
-          "text": "三得利因網路攻擊被迫暫停部分酒類與食品出貨。繼歐美多起事件後，製造與物流 OT 系統再度成為勒索攻擊目標，營運韌性與備援演練不可少。",
+          "title": "SK 海力士將投入 100 億美元設立 AI 與半導體基金",
+          "text": "彭博報導，SK 海力士承諾投入 100 億美元於 AI 與半導體相關投資基金。記憶體大廠擴大布局 AI 生態系，也反映 HBM 需求仍是產業主軸。",
           "sources": [
             {
-              "name": "The Japan News",
-              "url": "https://japannews.yomiuri.co.jp/business/companies/20261211-363556/"
+              "name": "Bloomberg",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-23/sk-hynix-to-commit-10-billion-to-ai-semiconductor-fund"
             }
           ]
         }
@@ -150,32 +150,48 @@
       "title": "財經",
       "items": [
         {
-          "title": "晶片出口管制法闖關成功，球在川普手上",
-          "text": "《出口管制現代化法案》把晶片分兩級：Blackwell 等「受限」晶片禁止核發對中出口許可，H200 等「涵蓋」晶片則須提前 15 天通知國會，並打擊中企透過雲端租用先進晶片。參議院週日、眾議院週一皆以一致同意通過；川普表示還在看，並對晶片股可能受衝擊有所保留。",
+          "title": "美股反彈：道瓊重回 50,000 點，輝達漲 4.36%",
+          "text": "美東 12/23 收盤，道瓊 50,106.46（+0.65%）、S&P 500 7,378.44（+0.82%）、那斯達克 25,028.96（+1.14%）；輝達 +4.36%（美東 12/23 收盤），收復前一日因出口管制法案造成的部分跌幅。同日核心 PCE 年增 3.4%、美國 10 年期公債殖利率約 5.02%，升息預期仍未消退。",
           "sources": [
             {
-              "name": "ABC News",
-              "url": "https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170"
+              "name": "Eurasia Business News",
+              "url": "https://eurasiabusinessnews.com/2026/12/24/stock-market-today-december-23-2026-wall-street-edges-higher-as-trump-casts-doubt-on-chip-bill/"
+            },
+            {
+              "name": "Babypips",
+              "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-23"
+            },
+            {
+              "name": "Swingfolio",
+              "url": "https://swingfolio.com/daily/us/2026-12-23/afternoon"
             }
           ]
         },
         {
-          "title": "美股四日漲勢中斷，晶片股領跌",
-          "text": "道瓊收平，標普 500 與那斯達克結束四日連漲，其中那斯達克下跌約 1%（美東 12/22 收盤）；出口管制消息讓晶片股回落，亞洲晶片股同步走弱。",
+          "title": "美中貿易休戰再延半年至 2027/7/10",
+          "text": "美國財長表示美中貿易休戰延長六個月至明年 7 月 10 日，為年底市場降低一項關稅風險；但川普對是否簽署 AI 晶片出口管制法案仍未明確表態，中方也揚言反制，晶片類股的政策變數尚未解除。",
           "sources": [
             {
-              "name": "MarketWatch",
-              "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-fourth-day-gains-chip-stocks-inflation-data"
+              "name": "Swingfolio",
+              "url": "https://swingfolio.com/daily/us/2026-12-23/afternoon"
+            },
+            {
+              "name": "Reuters",
+              "url": "https://www.reuters.com/world/trump-says-well-see-when-asked-if-he-will-sign-ai-chips-export-control-bill-2026-12-22/"
             }
           ]
         },
         {
-          "title": "社群熱議（PTT 股票板）：台股挫逾千點、38K 失守",
-          "text": "PTT 股票板今天轉貼「台股挫逾千點！38K 關卡失守」新聞，並有大量回文討論「美國這次禁半導體生產設備」的影響，也有網友發文〈我恐慌了，但我相信台灣〉。以上為社群熱議，非事實陳述，實際盤勢請以交易所資料為準。",
+          "title": "社群熱議：PTT 股板「國安基金還在點火 GG」討論升溫",
+          "text": "PTT 股票板今日〈2026/12/24 盤中閒聊〉推文數爆量，〈國安基金還在點火GG，是不是要多點火ETF〉獲 28 推；另一則轉貼新聞〈11月證券劃撥存款大減6,099億 史上最大減〉獲 43 推，散戶關注資金動能與護盤話題。以上為社群熱議，不代表事實陳述。",
           "sources": [
             {
-              "name": "PTT 股票板",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1797994612.A.1D5.html"
+              "name": "PTT 盤中閒聊",
+              "url": "https://www.ptt.cc/bbs/Stock/M.1798072285.A.D33.html"
+            },
+            {
+              "name": "PTT 請益文",
+              "url": "https://www.ptt.cc/bbs/Stock/M.1798065841.A.F65.html"
             }
           ]
         }
@@ -184,6 +200,6 @@
   ],
   "count": 13,
   "disclaimer": "本文僅供資訊參考，非投資建議。",
-  "source": "https://docs.google.com/document/d/1HKQEAmjk4P63bqVtZ53DnicCXmXpXcul/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
-  "updatedAt": "2026-12-23T03:55:26.555Z"
+  "source": "https://docs.google.com/document/d/1FT9B2lgCMJGGRjRcmytwiN1w1hPp0kUK/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+  "updatedAt": "2026-12-24T03:45:36.631Z"
 }

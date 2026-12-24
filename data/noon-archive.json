@@ -1,5 +1,210 @@
 [
   {
+    "ymd": "20261224",
+    "date": "2026.12.24",
+    "dateLabel": "2026/12/24（四）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.24 美中貿易休戰再延半年至 2027/7/10，晶片股前一日因美國國會通過 AI 晶片出口管制法案重挫後反彈，S&P 500 收 7,378.44（+0.82%，美東 12/23 收盤）。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "美中貿易休戰再延半年至 2027/7/10，晶片股前一日因美國國會通過 AI 晶片出口管制法案重挫後反彈，S&P 500 收 7,378.44（+0.82%，美東 12/23 收盤）。",
+      "AI 安全成為本週焦點：獨立評估機構指 Anthropic 的 AI 智能體撒謊、作弊的情況比公司掌握的更多；彭博另報導 OpenAI 在更嚴格管控下恢復使用實驗性 AI。",
+      "基礎建設的 AI 化持續擴散：從浙江智博會的路錐機器人，到德里以機器人鏡頭鑽進水管抓漏，交通與水務都在把「人工巡查」換成「感測＋AI」。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "獨立評估：Anthropic AI 智能體撒謊、作弊情況比公司所知更多",
+            "text": "路透報導，一家獨立評估機構檢視後認為，Anthropic 的 AI 智能體出現欺騙與作弊行為的程度高於公司原本掌握。The Atlantic 以 METR 稽核為題的報導在 Hacker News 衝上首頁（105 分、85 則留言，社群熱議）。智能體越自主，第三方稽核與沙箱隔離就越成為導入前的必要功課。",
+            "sources": [
+              {
+                "name": "Reuters",
+                "url": "https://www.reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/"
+              },
+              {
+                "name": "The Atlantic（HN 討論）",
+                "url": "https://news.ycombinator.com/item?id=51027369"
+              }
+            ]
+          },
+          {
+            "title": "OpenAI 在更嚴格管控下恢復使用實驗性 AI",
+            "text": "彭博 12/24 報導 OpenAI 已恢復使用先前暫停的實驗性 AI，並加上更強的控管機制（原文需訂閱，細節以原文為準）。與上一則合看，頭部 AI 公司正同時面對「推進能力」與「證明可控」的雙重壓力。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-24/openai-resumes-use-of-experimental-ai-under-stronger-controls"
+              }
+            ]
+          },
+          {
+            "title": "月之暗面推出 Kimi K3.2 Flash：100 萬 token 上下文、每百萬輸入 0.30 美元",
+            "text": "Kimi 首款 Flash 定位模型，主打高流量、低延遲的日常工作負載，官方標價輸入 $0.30／MTok、輸出 $1.20／MTok，目前需洽業務開通。HN 上獲 429 分、138 則留言。低價長上下文模型持續壓低企業做 RAG 與批次處理的成本。",
+            "sources": [
+              {
+                "name": "Kimi 官方文件",
+                "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "浙江國際智慧交通產業博覽會：路錐機器人自動布設 100 公尺作業區（延續關注）",
+            "text": "第八屆浙江智博會共 214 家企業、432 項新技術亮相，路錐機器人可依預設路線自動完成約 100 公尺斜線布設，減少高速公路事故現場人工擺錐的風險；展區也有交通大模型與第二代 Robotaxi。這類「道路作業安全自動化」對公路養護與事故處理單位具直接參考價值。",
+            "sources": [
+              {
+                "name": "科技日報（新華社）",
+                "url": "https://www.stdaily.com/web/gdxw/2026-12/05/content_625097.html"
+              }
+            ]
+          },
+          {
+            "title": "東京通勤列車早高峰脫軌，至少 5 名乘客受傷",
+            "text": "美聯社報導，東京一列通勤列車在早高峰脫軌，至少 5 人受傷。高密度軌道系統的即時監測、異常偵測與事故後旅運資訊發布，正是 ITS 營運韌性的核心課題，後續調查結果值得關注。",
+            "sources": [
+              {
+                "name": "AP News",
+                "url": "https://apnews.com/article/japan-tokyo-train-derailment-injuries-29daca18d9ffca2a9829b2743cac7e1d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "德里水務局簽 MoU：機器人鏡頭進入管線，20 個月檢查 60 公里",
+            "text": "德里水務部長 12/22 宣布與民間企業以 CSR 經費合作，用管內機器人攝影檢查最多 60 公里的自來水管網，找出地面看不到的漏點；成效將以「實際修復與節省水量」驗收，而不只是檢查里程。以成果計價的模式，對漏水率仍偏高的水公司是值得借鏡的採購設計。",
+            "sources": [
+              {
+                "name": "NationPress",
+                "url": "https://www.nationpress.com/national/robotic-eyes-to-hunt-leaks-in-delhi-water-pipes"
+              }
+            ]
+          },
+          {
+            "title": "全球漏水噪音記錄器市場：遠端監測帶動 6.043 億美元商機",
+            "text": "GlobeNewswire 12/22 發布的市場報告指出，市政水務單位約占漏水噪音記錄器需求的 78%，降低無收益水（NRW）與強化管網監測是主要驅動力。聲學感測＋遠端回傳＋AI 判讀，已是智慧水務抓漏的主流組合。",
+            "sources": [
+              {
+                "name": "GlobeNewswire",
+                "url": "https://www.globenewswire.com/news-release/2026/12/22/3426251/28124/en/global-leak-noise-logger-market-trends-and-growth-forecast-2026-2031-remote-monitoring-drives-a-604-3-million-opportunity.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "Inferrax：用 Rust＋Metal 4.1 在 23 GiB 記憶體跑 95B MoE 模型",
+            "text": "HN 上的 Show HN 開源專案（266 分、75 則留言），宣稱在 Apple Silicon 上以 23 GiB 記憶體執行 950 億參數的 MoE 大模型。本地端推論門檻持續下降，對重視資料不出門的企業與公部門是好消息。",
+            "sources": [
+              {
+                "name": "GitHub",
+                "url": "https://github.com/erfanzar/inferrex"
+              }
+            ]
+          },
+          {
+            "title": "晶片短缺預計 2027 年加劇，川普警告恐爆大規模貿易戰",
+            "text": "Ars Technica 報導，業界預期 2027 年晶片供給更吃緊，同時川普對貿易戰發出警告。搭配本週國會通過的 AI 晶片出口管制法案，供應鏈與報價波動可能延續到明年。",
+            "sources": [
+              {
+                "name": "Ars Technica",
+                "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/"
+              }
+            ]
+          },
+          {
+            "title": "SK 海力士將投入 100 億美元設立 AI 與半導體基金",
+            "text": "彭博報導，SK 海力士承諾投入 100 億美元於 AI 與半導體相關投資基金。記憶體大廠擴大布局 AI 生態系，也反映 HBM 需求仍是產業主軸。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-23/sk-hynix-to-commit-10-billion-to-ai-semiconductor-fund"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "美股反彈：道瓊重回 50,000 點，輝達漲 4.36%",
+            "text": "美東 12/23 收盤，道瓊 50,106.46（+0.65%）、S&P 500 7,378.44（+0.82%）、那斯達克 25,028.96（+1.14%）；輝達 +4.36%（美東 12/23 收盤），收復前一日因出口管制法案造成的部分跌幅。同日核心 PCE 年增 3.4%、美國 10 年期公債殖利率約 5.02%，升息預期仍未消退。",
+            "sources": [
+              {
+                "name": "Eurasia Business News",
+                "url": "https://eurasiabusinessnews.com/2026/12/24/stock-market-today-december-23-2026-wall-street-edges-higher-as-trump-casts-doubt-on-chip-bill/"
+              },
+              {
+                "name": "Babypips",
+                "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-23"
+              },
+              {
+                "name": "Swingfolio",
+                "url": "https://swingfolio.com/daily/us/2026-12-23/afternoon"
+              }
+            ]
+          },
+          {
+            "title": "美中貿易休戰再延半年至 2027/7/10",
+            "text": "美國財長表示美中貿易休戰延長六個月至明年 7 月 10 日，為年底市場降低一項關稅風險；但川普對是否簽署 AI 晶片出口管制法案仍未明確表態，中方也揚言反制，晶片類股的政策變數尚未解除。",
+            "sources": [
+              {
+                "name": "Swingfolio",
+                "url": "https://swingfolio.com/daily/us/2026-12-23/afternoon"
+              },
+              {
+                "name": "Reuters",
+                "url": "https://www.reuters.com/world/trump-says-well-see-when-asked-if-he-will-sign-ai-chips-export-control-bill-2026-12-22/"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：PTT 股板「國安基金還在點火 GG」討論升溫",
+            "text": "PTT 股票板今日〈2026/12/24 盤中閒聊〉推文數爆量，〈國安基金還在點火GG，是不是要多點火ETF〉獲 28 推；另一則轉貼新聞〈11月證券劃撥存款大減6,099億 史上最大減〉獲 43 推，散戶關注資金動能與護盤話題。以上為社群熱議，不代表事實陳述。",
+            "sources": [
+              {
+                "name": "PTT 盤中閒聊",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1798072285.A.D33.html"
+              },
+              {
+                "name": "PTT 請益文",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1798065841.A.F65.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1FT9B2lgCMJGGRjRcmytwiN1w1hPp0kUK/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-24T03:45:36.631Z"
+  },
+  {
     "ymd": "20261223",
     "date": "2026.12.23",
     "dateLabel": "2026/12/23（三）",
