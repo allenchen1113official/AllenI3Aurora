@@ -1,40 +1,40 @@
 {
-  "date": "2026.12.23",
-  "dateLabel": "2026.12.23（最新）",
+  "date": "2026.12.24",
+  "dateLabel": "2026.12.24",
   "asOf": "2026.12.24",
   "taiex": {
     "name": "加權指數 TAIEX",
-    "index": "37,271.13",
-    "change": "-1,396.36",
-    "changePct": "-3.61%",
-    "up": false
+    "index": "38,040.02",
+    "change": "+768.89",
+    "changePct": "+2.06%",
+    "up": true
   },
   "tpex": {
     "name": "櫃買指數 TPEx",
-    "index": "",
+    "index": "290.22",
     "change": "",
-    "changePct": "",
+    "changePct": "+0.10%",
     "up": true
   },
-  "summary": "美國晶片出口管制升級、輝達遭降評，費半前一夜重挫4.57%，加權指數收37,271.13點、跌1,396.36點（-3.61%），成交值7,081億元，失守38,000點。電子權值股與高價股重挫，生技、資安相對抗跌。，焦點個股：台積電 -3.73%…",
+  "summary": "加權指數收38,040.02點、漲768.89點（+2.06%），成交值5,732億元，電子權值股與AI伺服器、PCB族群領漲，記憶體與CPO概念股偏弱。，焦點：台積電(2330)收2,120元、+2.66%；台達電(2308)+4.55%；聯發科…",
   "hashtags": "#台股 #台股熱力圖 #市值熱力圖 #上市 #上櫃 #台積電 #台光電 #群聯 #AI伺服器 #記憶體 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "listed": {
     "title": "上市 · TWSE",
     "subtitle": "市值前 100 大代表股",
     "local": "assets/heatmap/twse-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=18AsbH9JE_v4yzkIa67nKg6Yu7k5PIrwr&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1n9O9O-k3PXOq3mw6kmpEt4u2S1bJhzaW&sz=w1600"
   },
   "otc": {
     "title": "上櫃 · TPEx",
     "subtitle": "市值前 50 大代表股",
     "local": "assets/heatmap/tpex-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1zMI7LjYBmF687wC0Nh5MPaSDKzk2o-M6&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1VUHjKOHU_Xi-r9nUGRg6g5Mr6RR1DMAc&sz=w1600"
   },
-  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/23 收盤：加權指數收 37,271.13（-3.61%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261223）當日產出，資料僅供參考，不構成投資建議。",
-  "updatedAt": "2026-12-24T09:55:57.963Z",
+  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/24 收盤：加權指數收 38,040.02（+2.06%），櫃買指數收 290.22（+0.10%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261224）當日產出，資料僅供參考，不構成投資建議。",
+  "updatedAt": "2026-12-24T10:57:45.199Z",
   "notified": {
-    "date": "2026.12.23",
-    "at": "2026-12-23T11:02:19.156Z"
+    "date": "2026.12.24",
+    "at": "2026-12-24T10:57:49.627Z"
   },
-  "indexDate": "2026.12.23"
+  "indexDate": "2026.12.24"
 }
