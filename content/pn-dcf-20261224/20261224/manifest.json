@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-dcf-20261224",
+  "date": "2026-12-24",
+  "title": "輝達腰斬別慌？3階段看懂AI泡沫，專家預期1月出現轉折",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=dcf-20261224#pn-dcf-20261224",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_dcf-20261224_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_dcf-20261224_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_dcf-20261224_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-24T21:15:21+08:00"
+}
