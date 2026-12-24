@@ -140,6 +140,26 @@
         "url": "https://www.threads.com/@allenchen1113.official/post/DhUU4AVIcxs",
         "error": null
       }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261224_20261224",
+      "topic": "pn-zhaohua-20261224",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -214,6 +234,20 @@
       ]
     },
     {
+      "id": "cs_pn-zhaohua-20261224_20261224",
+      "topic": "pn-zhaohua-20261224",
+      "date": "20261224",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-24T17:08:26+08:00",
+      "title": "外資今年賣超3.5兆還一直降目標價？5個重點看懂下修邏輯與明年回補順序",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261224",
       "topic": "tsm-prebrief",
       "date": "20261224",
@@ -242,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-24T09:02:09.376Z"
+  "generatedAt": "2026-12-24T09:09:23.330Z"
 }
