@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261224",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261224_20261224",
       "topic": "pn-yutinghao-20261224",
       "queueState": "draft",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261224",
+      "topic": "noon",
+      "date": "20261224",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-24T11:34:34+08:00",
+      "title": "13 則午間必讀：美中休兵延半年、輝達反彈 4.36%，給科技人的 AI 安全與晶片戰解讀",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261224_20261224",
       "topic": "pn-yutinghao-20261224",
       "date": "20261224",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-24T02:47:54.200Z"
+  "generatedAt": "2026-12-24T03:44:51.481Z"
 }
