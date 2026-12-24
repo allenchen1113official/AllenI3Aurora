@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-24T09:48:33.399Z",
+ "updatedAt": "2026-12-24T13:04:31.651Z",
  "items": [
   {
    "show": "財經一路發",
-   "title": "美國擴大出口管制 實體清單出爐！台廠風險？ 2026.12.23",
-   "date": "2026.12.23",
-   "duration": "45m",
+   "title": "不投機、不躺平、不All-in，如何隱形致富？  2026.12.24",
+   "date": "2026.12.24",
+   "duration": "40m",
    "tone": "insight",
-   "url": "https://open.firstory.fm/story/cmy02wz8102t801z18t4zg75d",
-   "summary": "來賓：《天下雜誌》資深副總主筆 林宏達\n主題：美國擴大出口管制 實體清單出爐！台廠風險？",
+   "url": "https://open.firstory.fm/story/cmy1h8ylk014m01tqfnub6erq",
+   "summary": "來賓：台灣金融培訓協會理事長 / 期貨分析師 林昌興\n主題：不投機、不躺平、不All-in，如何隱形致富？\n📚好書推薦《隱形致富》",
    "status": "published",
    "source": "rss"
   },
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP528 – Claude Opus 5.6＋three.js：不用 Blender 就能做 3D？實測＋用法全拆解",
+   "title": "EP529 – AI到底怎麼運作的？3D 帶你走進資料中心",
    "date": "2026.12.24",
-   "duration": "13m",
+   "duration": "14m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/34857b55-ed3d-46b8-9f81-dd35f6dac642",
-   "summary": "Claude Opus 5.6 做 3D，到底進步多少？可以怎麼用？\n我把同一句話交給 Opus 5.5、Opus 5.6 和 Sonnet 5.6，各做一支動畫、一個賽車遊戲、一個產品網站，直接比給你看。這支影片也會用一間模型屋，講清楚 three.js 是什麼、為什麼它跟 AI 生圖不一樣、「不用 Blender」這句話對了多少，還有哪些東西現在還做不好。\n00:00 一句話做出來的動畫、遊戲、網站\n00:26 three.js 是什麼\n01:06 跟 AI 生圖差在哪裡",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/477599de-297e-4667-a58c-5ed8612a5d53",
+   "summary": "跟 ChatGPT 聊天，按下送出之後，背後到底發生了什麼？這支片用 3D 帶你走進資料中心，看它怎麼一個字一個字把答案算出來。\n我們用一個問題從頭走到尾：小林在公園拍到一朵菇，問 ChatGPT「這個可以吃嗎？」。下一格要填「可以」，還是「不能」？為了這兩個字，它在資料中心裡可能算了上兆次，還是有可能講錯。這支 14 分鐘的 3D 解說片，跟著照片和問題一路走：變成加密的小包、鑽過光纖和海底電纜、進到資料中心，然後把機櫃、托盤、GPU、記憶體一層一層拆開來看。",
    "status": "published",
    "source": "rss"
   },
@@ -91,12 +91,12 @@
   },
   {
    "show": "鈔錢部署",
-   "title": "台股一路漲到過年？這時5萬點！杜金龍揭3條件破底翻 套牢股別只攤平 1招幫拆彈   盧燕俐 ft.杜金龍",
-   "date": "2026.12.21",
-   "duration": "21m",
+   "title": "台股危機1月解套？AI金融海嘯3階段  輝達、台積電、Alphabet甜甜價長抱 為何外資也偷買  盧燕俐 ft.吳嘉隆",
+   "date": "2026.12.24",
+   "duration": "28m",
    "tone": "insight",
-   "url": "https://player.soundon.fm/p/3066dd74-f792-49dd-a506-4c6997f2dc8c/episodes/99eeea34-ecf0-495a-8c0a-a962fac8b163",
-   "summary": "股市動盪股民冷卻，杜大師卻認為台股仍能一路漲到過年？破底翻的3大條件一次搞懂，更教你不輕易殺低，保留基本持股、反彈調節，靠來回操作來降低套牢的台達電、欣興與南亞的持股均價，並布局作帳行情。\n來賓：資深分析師 #杜金龍\n🎬2026/12/21錄影 📺2026/12/21首播",
+   "url": "https://player.soundon.fm/p/3066dd74-f792-49dd-a506-4c6997f2dc8c/episodes/0eb7d583-103f-4471-8683-e3c2de6f362d",
+   "summary": "台股長達半年走空，何時迎曙光？總經專家認為：AI引發金融海嘯將有3階段，且判斷AI泡沫言之過早，最後點名輝達、台積電、Google母公司Alphabet現階段最適合長抱。\n來賓：總經專家 #吳嘉隆\n🎬2026/12/21錄影 📺2026/12/24首播",
    "status": "published",
    "source": "rss"
   }
