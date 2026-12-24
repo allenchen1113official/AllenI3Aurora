@@ -1,0 +1,12 @@
+不用 Blender 做 3D？3 個 Claude 模型實測＋3 件還做不好的事
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/24
+🎧 節目來源：AI懶人報〈EP528 – Claude Opus 5.6＋three…〉
+
+我本來以為 AI 做 3D 的重點是「第一句能做多漂亮」，聽完這集才發現不是。
+
+同一句話交給三個 Claude 模型，Opus 5.6 的確最完整，連招牌文字跟結局都自己補。但最有感的是第二句：「機器人改藍色，其他不要動」，結果鏡頭、節奏全部不變，只有機器人變色。這是生圖和生影片還很難做到的事。
+
+所以第一句只是 Claude 的想像，從第二句開始你才是導演。你會想先改哪一樣？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261224#pn-ailanren-20261224
+#Podcast重點筆記
