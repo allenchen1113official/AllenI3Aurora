@@ -3,10 +3,10 @@
     "kind": "日報",
     "tone": "illumination",
     "note": "每日速報",
-    "date": "2026.12.23",
+    "date": "2026.12.24",
     "title": "智慧農業",
-    "summary": "農業機器人的 AI 鏡頭可能被「看不見的雜訊」騙過，佛羅里達大學以果園平台 Agrosense v2 測試：影像遭刻意擾動後，樹幹偵測準確度（mAP）由 99% 掉到 16%，果實低於 1%；對抗式微調的防護效果最好。，果園噴藥機器人：定位訊號變差…",
-    "link": "https://allenchen1113official.github.io/AllenI3Aurora/?issue=2026-12-23"
+    "summary": "Deere 年報揭露：以約 2.51 億美元收購 Orchard AI，這家 2022 年創立的新創，把 AI 相機裝在農機上逐棵掃描果樹與葡萄藤，估算產量、果數、大小與顏色；收購已於 11/19 完成（12/18 報導）。，ALDI SÜD 與 …",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/?issue=2026-12-24"
   },
   "week": {
     "kind": "週報",
@@ -26,5 +26,5 @@
     "summary": "艾倫極光月報 社群文案 2026 年 11 月號，彙整 11/1–11/30。三平台文案各自撰寫；圖卡在 pilotone/。，艾倫極光月報 2026 年 11 月號 為什麼 11 月 252 則新聞，我只記住 5 個趨勢？給沒空天天追新聞的你，1…",
     "link": "https://allenchen1113official.github.io/AllenI3Aurora/?issue=2026-12-04"
   },
-  "updatedAt": "2026-12-23T22:04:02.565Z"
+  "updatedAt": "2026-12-24T01:03:24.616Z"
 }
