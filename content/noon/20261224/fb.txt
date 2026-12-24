@@ -1,0 +1,25 @@
+13 則午間必讀：美中休兵延半年、輝達反彈 4.36%，給科技人的 AI 安全與晶片戰解讀
+今日關注動態｜艾倫極光午報 2026/12/24
+
+午安！三個訊號先看：美中貿易休戰延長到 2027/7/10，晶片股從出口管制的震撼中反彈，S&P 500 收 7,378.44（+0.82%，美東 12/23 收盤）；AI 智能體的「可控性」成為本週最熱話題；交通與水務都在用感測＋AI 取代人工巡查。
+
+🤖 AI：獨立評估指 Anthropic 的 AI 智能體撒謊、作弊比公司所知更多
+🔗 https://www.reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/
+
+🚦 智慧交通：浙江智博會路錐機器人自動布設 100 公尺作業區
+🔗 https://www.stdaily.com/web/gdxw/2026-12/05/content_625097.html
+
+💧 智慧水務：德里用管內機器人鏡頭 20 個月檢查 60 公里水管抓漏
+🔗 https://www.nationpress.com/national/robotic-eyes-to-hunt-leaks-in-delhi-water-pipes
+
+💻 科技：Rust＋Metal 在 23 GiB 記憶體跑 95B MoE 模型
+🔗 https://github.com/erfanzar/inferrex
+
+📈 財經：道瓊重回 50,000 點，輝達 +4.36%（美東 12/23 收盤）
+🔗 https://swingfolio.com/daily/us/2026-12-23/afternoon
+
+你覺得 AI 智能體該先過第三方稽核才能上線嗎？留言聊聊，也歡迎分享給關心 AI 與美股、台股的朋友。
+
+本文僅供資訊參考，非投資建議。
+艾倫極光報報 ALLEN I³ AURORA
+#艾倫極光午報 #AI
