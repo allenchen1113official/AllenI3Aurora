@@ -40,6 +40,26 @@
         "url": "https://www.threads.com/@allenchen1113.official/post/DhXafxDm5BK",
         "error": null
       }
+    },
+    {
+      "id": "cs_pn-caijing-20261225_20261225",
+      "topic": "pn-caijing-20261225",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -70,7 +90,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_pn-caijing-20261225_20261225",
+      "topic": "pn-caijing-20261225",
+      "date": "20261225",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-25T20:39:08+08:00",
+      "title": "明年還能布局AI股？晶片三法衝擊下，投資人要看的3件事",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-25T09:09:41.124Z"
+  "generatedAt": "2026-12-25T12:42:09.403Z"
 }
