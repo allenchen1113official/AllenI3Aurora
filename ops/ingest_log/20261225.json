@@ -4,6 +4,26 @@
     {
       "id": "cs_daily_20261225",
       "topic": "daily",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122117828199524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhWqSe0FSWo/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhWqTAWCdPU",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-ailanren-20261225_20261225",
+      "topic": "pn-ailanren-20261225",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -36,7 +56,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_pn-ailanren-20261225_20261225",
+      "topic": "pn-ailanren-20261225",
+      "date": "20261225",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-25T10:35:23+08:00",
+      "title": "Claude Code 之父公開 12 個新用法：為什麼他很少開終端機了？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-25T00:15:11.196Z"
+  "generatedAt": "2026-12-25T02:36:47.071Z"
 }
