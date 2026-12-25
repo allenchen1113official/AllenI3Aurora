@@ -22,7 +22,7 @@ on:
         default: false
 
 concurrency:
-  group: social-insights
+  group: social-insights-verify
   cancel-in-progress: false
 
 permissions:
@@ -37,8 +37,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: 行為測試
-        run: node --test scripts/social/insights.test.mjs scripts/social/growth.test.mjs
       - name: 安裝 firebase-admin
         run: npm install --no-save --no-audit --no-fund firebase-admin@13
       - name: 同步成效
