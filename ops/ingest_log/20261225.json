@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-25",
+  "posts": [
+    {
+      "id": "cs_daily_20261225",
+      "topic": "daily",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_daily_20261225",
+      "topic": "daily",
+      "date": "20261225",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-25T08:09:35+08:00",
+      "title": "今日關注動態｜艾倫極光日報 2026/12/25（週五）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-25T00:15:11.196Z"
+}
