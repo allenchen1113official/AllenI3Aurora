@@ -45,6 +45,7 @@ social-publish.yml（常駐輪詢：每 2 分鐘發文、每 6 分鐘匯入）�
    - `pages_manage_posts`
    - `pages_read_engagement`
    - `pages_show_list`
+   - `read_insights`、`pages_read_user_content`（選用；成效同步讀一般貼文的觸及、心情與留言，見第九之一節）
 5. **換成粉專 Token**：系統使用者 Token 不能直接代表粉專發文，要再換一次（在本機終端機執行，`<SYSTEM_USER_TOKEN>` 換成上一步的值）：
    ```bash
    curl -s "https://graph.facebook.com/v25.0/me/accounts?access_token=<SYSTEM_USER_TOKEN>"
@@ -247,12 +248,16 @@ YouTube（`yt.state`）與 FB 相同集合：`approved` → 上傳中 `publishin
 
 | 平台 | 觸及 | 互動 | 需要的權限 |
 |------|------|------|------------|
-| Facebook | `post_impressions_unique`（取不到改用 `post_media_view`） | 心情＋留言＋分享（無 `pages_read_user_content` 時只計心情，取自 insights `post_reactions_by_type_total`） | `read_insights`（留言／分享另需 `pages_read_user_content`） |
+| Facebook 貼文 | `post_total_media_view_unique`（取不到改用 `post_media_view`） | 心情＋留言＋分享（無 `pages_read_user_content` 時心情改取 insights `post_reactions_by_type_total`） | 觸及 `read_insights`；心情／留言 `pages_read_user_content`；分享數不需額外權限 |
+| Facebook Reels | 影片節點 `views`（觀看次數） | 按讚＋留言 | `pages_read_engagement`（發文 Token 已有） |
 | Instagram | `reach` | 讚＋留言＋分享＋收藏 | 用 `IG_TOKEN`（Instagram 登入）：讚／留言 `instagram_business_basic`；觸及／分享／收藏 `instagram_business_manage_insights` |
 | Threads | `views` | 讚＋回覆＋轉發＋引用 | `threads_manage_insights`（App 加權限後須重新產生 Token、更新 `THREADS_TOKEN`） |
 
 - Meta 不時汰換指標名稱，所以每個指標個別請求，取不到的就略過，不會中斷整批。
 - 使用與發文排程器相同的 Secrets，不需另外設定；Threads 沿用排程器續期後的 Token。
+- 讀不到的數字記為 `null`，後台顯示「—」，不當成 0；FB 貼文與 Reels 分開處理，一般貼文被拒不影響 Reels。
+- 每輪先以 `debug_token` 查粉專 Token 的權限，缺少的寫入 `aurora_social_meta/insights.missing`，「近 30 天成效」卡下方會說明缺哪一項。缺 `read_insights` 時 Meta 只回空陣列、不會報錯。
+- **補 FB 權限**（2026-12-25 實測現用 Token 缺 `read_insights`、`pages_read_user_content`）：照第二節第 4、5 步重新產生系統使用者 Token，保留原有權限並加勾這兩項，換出新的粉專 Token 後更新 Secret `META_PAGE_TOKEN`。Meta 文件另註明 Page Insights 只提供給 100 個讚以上的粉專，未達之前一般貼文的觸及可能仍是空的，心情與留言不受此限。
 - 某平台權限不足時，該平台本輪只試一次就停用、發 workflow 警告並寫入 `aurora_social_meta/insights.denied`，其他平台照常寫入；所有平台都讀不到才讓 workflow 失敗。
 - 粉專未連結 IG，所以 IG 成效必須用 `IG_TOKEN` 讀（粉專 Token 查 IG 貼文會回「Object … does not exist」）。
 - 手動執行：Actions →「社群成效同步」→ Run workflow（可勾 dry_run 只看數字不寫入）。
@@ -445,7 +450,7 @@ YouTube 客戶端（token 換發、可續傳上傳、錯誤分類）：`node --t
 
 ```bash
 node --test scripts/social/publish.test.mjs   # 39 項行為測試（FB 22＋IG／Threads 17），不連外部服務
-node --test scripts/social/insights.test.mjs  # 7 項成效同步測試
+node --test scripts/social/insights.test.mjs  # 成效同步與後台成效卡測試
 ```
 
 workflow 每次執行前也會先跑這組測試；push 到 main 時以 dry_run 模式執行。

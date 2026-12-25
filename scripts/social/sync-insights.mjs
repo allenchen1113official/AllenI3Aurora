@@ -7,15 +7,16 @@
 
    環境變數：與 publish-social-posts.mjs 相同（未設定的平台自動略過）
      FIREBASE_SERVICE_ACCOUNT、META_PAGE_TOKEN、IG_TOKEN、THREADS_TOKEN、META_GRAPH_VERSION
-     FB 需 read_insights（心情／留言另需 pages_read_user_content，沒有時改用 insights 心情數）；
+     FB 貼文需 read_insights（觸及）與 pages_read_user_content（心情／留言）；缺權限時仍會讀 Reels
+     （觀看／按讚／留言）與貼文分享數，缺哪些權限寫入 aurora_social_meta/insights.missing 供後台說明；
      IG 有 IG_TOKEN 時走 Instagram 登入（讚／留言只需 instagram_business_basic，觸及等需
      instagram_business_manage_insights）；Threads 需 threads_manage_insights。
      缺權限的指標會被略過；某平台權限不足只停用該平台並發警告，其他平台照常寫入。
      SOCIAL_DRY_RUN = '1' 時只印出結果，不寫入。
    ===================================================================== */
-import { createInsightsClients, syncInsights } from "./insights.mjs";
+import { createInsightsClients, syncInsights, missingFbScopes, isPermissionError } from "./insights.mjs";
 import { threadsToken, instagramToken } from "./threads-token.mjs";
-import { makeCaller } from "./core.mjs";
+import { makeCaller, debugMetaToken } from "./core.mjs";
 import { fetchPageGrowth, mergeHistory, growthProgress, GROWTH_GOAL } from "./growth.mjs";
 
 const COLL = "aurora_social_posts";
@@ -42,7 +43,16 @@ async function main() {
   const th = thSeed ? await threadsToken(db, thSeed, { refresh: false }) : null;
   // 粉專未連結 IG：IG 貼文只能用 Instagram 登入的 Token 讀（與發文排程器相同）
   const ig = igSeed ? await instagramToken(db, igSeed, { refresh: false }) : null;
-  const clients = createInsightsClients({ metaToken, igToken: ig && ig.token, threadsToken: th && th.token, version: env("META_GRAPH_VERSION") || "v25.0" });
+  const version = env("META_GRAPH_VERSION") || "v25.0";
+  let fbScopes = null;
+  if (metaToken) {
+    try { fbScopes = (await debugMetaToken({ token: metaToken, version })).scopes; }
+    catch (e) { console.log(`::warning::查不到粉專 Token 的權限清單，改為逐項嘗試：${(e && e.message) || e}`); }
+  }
+  const missing = { fb: missingFbScopes(fbScopes), ig: [] };
+  let igErr = null; // IG 讚／留言讀得到、觸及卻被拒時，記下第一個權限錯誤
+  const clients = createInsightsClients({ metaToken, fbScopes, igToken: ig && ig.token, threadsToken: th && th.token, version,
+    onIgInsightsError: (e) => { if (!igErr && isPermissionError(e)) igErr = e; } });
   const store = {
     async listPublished() {
       const snap = await col.where("queueState", "==", "done").get();
@@ -52,17 +62,20 @@ async function main() {
   };
 
   const r = await syncInsights({ store, clients, dryRun });
+  if (igErr) missing.ig = ["instagram_business_manage_insights"];
+  if (missing.fb.length) console.log(`::warning::FB 一般貼文的觸及／心情／留言讀不到：粉專 Token 缺 ${missing.fb.join("、")}（SOCIAL_SOP 第九之一節）；Reels 與分享數照常同步。`);
+  if (igErr) console.log(`::warning::IG 觸及／分享／收藏讀不到（IG_TOKEN 可能缺 instagram_business_manage_insights）：${igErr.message}`);
   if (!dryRun) {
     await db.doc(META_DOC).set({
       lastRunAt: new Date().toISOString(),
-      scanned: r.scanned, updated: r.updated, denied: r.denied,
+      scanned: r.scanned, updated: r.updated, denied: r.denied, missing,
       errors: r.errors.slice(0, 20).map((e) => `${e.id}:${e.ch}:${e.error}`),
     });
   }
   // AI3A Agent：粉專層級成長快照（一天一筆；失敗只發警告，不影響貼文成效同步）
   if (metaToken) {
     try {
-      const call = makeCaller(`https://graph.facebook.com/${env("META_GRAPH_VERSION") || "v25.0"}`, metaToken, fetch);
+      const call = makeCaller(`https://graph.facebook.com/${version}`, metaToken, fetch);
       const snap = await fetchPageGrowth(call);
       const deadline = env("AI3A_GROWTH_DEADLINE") || DEFAULT_DEADLINE;
       const ref = db.doc(GROWTH_DOC);
