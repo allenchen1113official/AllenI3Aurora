@@ -2,7 +2,7 @@
    艾倫報報 · 後台管理 — 各區塊資料 CRUD（Firebase / Firestore）
    讀寫走 Firestore；寫入受安全規則保護，僅指定 email 登入後可異動。
    ===================================================================== */
-const { useState, useEffect, useCallback } = React;
+const { useState, useEffect, useCallback, useRef } = React;
 
 const FB = window.FIREBASE_CONFIG || {};
 const configured = !!(FB.apiKey && FB.projectId && window.firebase && window.firebase.firestore);
@@ -945,15 +945,22 @@ function NewsletterPanel() {
   /* PilotOne 已發布的日報：與中控台同一份佇列，唯讀；讀不到不影響電子報列表 */
   useEffect(() => {
     let dead = false;
-    db.collection("aurora_social_posts").get()
-      .then((snap) => {
-        if (dead) return;
-        const posts = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
-        setP1(pilotOneDaily(posts));
-        const wk = {}; for (const r of posts) if (/^cs_(weekly|monthly)_\d{8}$/.test(r.id)) wk[r.id] = r;   // 週報／月報各期的 PilotOne 審核狀態
-        setWkPosts(wk);
-      })
-      .catch((ex) => { if (!dead) { setP1([]); setP1Err("PilotOne 發布紀錄讀取失敗：" + errText(ex)); } });
+    const show = () => {
+      const posts = socStore.peek({ all: true });
+      if (dead || !posts) return;
+      setP1(pilotOneDaily(posts));
+      const wk = {}; for (const r of posts) if (/^cs_(weekly|monthly)_\d{8}$/.test(r.id)) wk[r.id] = r;   // 週報／月報各期的 PilotOne 審核狀態
+      setWkPosts(wk);
+    };
+    (async () => {
+      const user = (auth.currentUser && auth.currentUser.uid) || "";
+      try {
+        await socStore.hydrate(user); show();
+        await socStore.sync({ user, days: SOC_SYNC_DAYS }); show();
+        // 更早的日報：每台裝置只整包讀一次，之後都在快取裡
+        if (!dead && !socStore.covers({ all: true })) { await socStore.sync({ user, all: true }); show(); }
+      } catch (ex) { if (!dead) { setP1((x) => x || []); setP1Err("PilotOne 發布紀錄讀取失敗：" + errText(ex)); } }
+    })();
     return () => { dead = true; };
   }, []);
 
@@ -2184,22 +2191,53 @@ const SOC_NAV = "__social";
 const SOC_COLL = "aurora_social_posts";
 const SOC_META_DOC = "aurora_social_meta/runner";
 const SOC_SETTINGS_DOC = "aurora_social_meta/publish_settings"; // 各平台自動發布開關（排程器每輪讀取）
+const SOC_LIST_PAGE = 30;
 const SOC_NATIVE_MIN_MIN = 20; // 與 core.mjs FB_NATIVE_MIN_LEAD_MS 一致
 
 /* 省 Firestore 讀取（2026-12-17，Spark 免費額度每日 5 萬讀）：aurora_social_posts 每天約多 13 筆，
    審核列表／中控台每次開啟、每次核准後都整包重讀，讀取量隨時間無上限成長。
    預設只讀「最近 days 天有異動」＋所有排程中（queueState＝pending）兩個單欄位查詢（免複合索引）並依 id 合併；
    需要更早的資料時按「載入全部」（all=true）才整包讀。 */
-async function socLoadPosts({ days, all = false }) {
-  const col = db.collection(SOC_COLL);
-  if (all) return (await col.get()).docs;
-  const since = new Date(Date.now() - days * 86400000).toISOString();
-  const [recent, queued] = await Promise.all([col.where("updatedAt", ">=", since).get(), col.where("queueState", "==", "pending").get()]);
-  const byId = new Map();
-  for (const d of [...recent.docs, ...queued.docs]) byId.set(d.id, d);
-  return [...byId.values()];
-}
 const SOC_REVIEW_DAYS = 14;
+const SOC_SYNC_DAYS = 35; // 本機快取涵蓋的天數：中控台需要近 35 天，審核頁共用同一份、只顯示近 14 天
+
+/* 2026-12-25：上述範圍改由 admin/social-store.js 存在瀏覽器，開頁先畫快取、只抓異動；
+   畫面資料一律從 socStore 讀，寫入走 socStore.guardedUpdate（或寫完呼叫 socStore.put／patch／remove）。 */
+if (db && !window.AuroraSocialStore) { // 瀏覽器還留著改版前的 index.html（最多 10 分鐘）
+  document.getElementById("root").textContent = "後台剛更新，請重新整理頁面。";
+  throw new Error("social-store.js 未載入：請重新整理");
+}
+const socStore = db ? window.AuroraSocialStore.createSocialStore({
+  getCollection: () => db.collection(SOC_COLL),
+  runTransaction: (fn) => db.runTransaction(fn),
+  cache: window.indexedDB ? window.AuroraSocialStore.idbCache("aurora-admin-social") : null,
+}) : null;
+
+/* 貼文清單：rows（null＝還沒有任何資料）、syncing（背景同步中）、syncErr、reload() */
+function useSocPosts({ days, all = false }) {
+  const [, bump] = useState(0);
+  const [syncing, setSyncing] = useState(true);
+  const [syncErr, setSyncErr] = useState("");
+  const [tried, setTried] = useState(false); // 首次同步是否已有結果（失敗也算，才不會一直停在「載入中」）
+  const alive = useRef(true);
+  useEffect(() => { alive.current = true; const off = socStore.subscribe(() => bump((n) => n + 1)); return () => { alive.current = false; off(); }; }, []);
+  const reload = useCallback(async () => {
+    const user = (auth.currentUser && auth.currentUser.uid) || "";
+    setSyncing(true); setSyncErr("");
+    try {
+      await socStore.hydrate(user);
+      if (alive.current) bump((n) => n + 1); // 先畫快取
+      await socStore.sync({ user, days: SOC_SYNC_DAYS, all });
+    } catch (ex) { if (alive.current) setSyncErr("同步失敗：" + errText(ex)); }
+    if (alive.current) { setSyncing(false); setTried(true); }
+  }, [all]);
+  useEffect(() => { reload(); }, [reload]);
+  const rows = socStore.peek({ days, all });
+  return { rows: rows || (tried ? [] : null), syncing, syncErr, reload };
+}
+function SocSyncNote({ syncing, hasRows }) {
+  return syncing && hasRows ? <div role="status" style={{ color: "var(--text-3)", fontSize: 12.5, marginBottom: 10 }}>正在同步最新狀態…</div> : null;
+}
 
 /* 核准後請排程監控代理立即觸發 social-publish.yml（寫 aurora_ops_requests 佇列，欄位須符合 firestore.rules 的
    opsReqFields／validOpsRequest），常駐輪詢期間 2 分鐘內即會處理。失敗不影響核准，只是等下一輪排程。 */
@@ -2624,7 +2662,6 @@ function SocManualPublish({ p, busy, onCopy, onDownload, onMark, onUndo, autoOff
 }
 
 function SocialPanel() {
-  const [list, setList] = useState(null);
   const [meta, setMeta] = useState(null);
   const [pubSet, setPubSet] = useState(null); // 各平台自動發布開關
   const [sel, setSel] = useState(null);
@@ -2638,37 +2675,48 @@ function SocialPanel() {
   const isOwnerUser = who === OWNER_EMAIL;
 
   const [loadAll, setLoadAll] = useState(false); // false：只讀近 SOC_REVIEW_DAYS 天有異動＋排程中（省 Firestore 讀取）
-  const load = useCallback(async () => {
-    setErr("");
-    try {
-      const docs = await socLoadPosts({ days: SOC_REVIEW_DAYS, all: loadAll });
-      const rows = docs.map((d) => Object.assign({ id: d.id }, d.data()));
-      rows.sort((a, b) => String(b.scheduledAt || b.createdAt || "").localeCompare(String(a.scheduledAt || a.createdAt || "")));
-      setList(rows);
-    } catch (ex) { setErr("讀取失敗：" + errText(ex)); setList([]); }
-    try { const m = await db.doc(SOC_META_DOC).get(); setMeta(m.exists ? m.data() : {}); } catch (ex) { setMeta({}); }
-    try { const s = await db.doc(SOC_SETTINGS_DOC).get(); setPubSet(s.exists ? s.data() : {}); } catch (ex) { setPubSet({}); }
-  }, [loadAll]);
-  useEffect(() => { load(); }, [load]);
+  const posts = useSocPosts({ days: SOC_REVIEW_DAYS, all: loadAll });
+  const list = posts.rows && posts.rows.sort((a, b) => String(b.scheduledAt || b.createdAt || "").localeCompare(String(a.scheduledAt || a.createdAt || "")));
+  const loadMeta = useCallback(async () => {
+    await Promise.all([[SOC_META_DOC, setMeta], [SOC_SETTINGS_DOC, setPubSet]].map(async ([path, put]) => {
+      try { const d = await db.doc(path).get(); put(d.exists ? d.data() : {}); } catch (ex) { put({}); }
+    }));
+  }, []);
+  useEffect(() => { loadMeta(); }, [loadMeta]);
+  const syncPosts = posts.reload;
+  const load = () => { setErr(""); syncPosts(); loadMeta(); };
+  const [shown, setShown] = useState(SOC_LIST_PAGE); // 列表一次只畫一頁，避免同時下載上百張原尺寸圖卡
+  useEffect(() => { setShown(SOC_LIST_PAGE); }, [filter, loadAll]);
 
   const flash = (m) => { setToast(m); setTimeout(() => setToast(""), 3600); };
+  const selRef = useRef(null); selRef.current = sel;
+  const selOf = (r) => ({
+    id: r.id, updatedAt: r.updatedAt || "", // 寫入前比對版本用（socStore.guardedUpdate）
+    title: r.title || "", imageUrl: r.imageUrl || "", scheduledAt: r.scheduledAt || "",
+    queueState: r.queueState || "draft", note: r.note || "", source: r.source || { type: "manual" },
+    fb: Object.assign({ enabled: true, caption: "", link: "", state: "draft", attempts: 0 }, r.fb || {}),
+    ig: r.ig || null, th: r.th || null, // 內容中控台建立的 IG／Threads 頻道，核准與撤回時一併處理
+    pc: r.pc || null, // Podcast 單集（Drive 送審包或中控台建立），核准與撤回時一併處理
+    imageUrls: Array.isArray(r.imageUrls) ? r.imageUrls : null, // 手動發布下載圖卡時與排程器取圖順序一致
+    music: r.music || null, // PilotOne Reels 配樂與授權（reels-build.mjs 寫入）
+  });
   const open = (r) => {
-    setSel({
-      id: r.id, title: r.title || "", imageUrl: r.imageUrl || "", scheduledAt: r.scheduledAt || "",
-      queueState: r.queueState || "draft", note: r.note || "", source: r.source || { type: "manual" },
-      fb: Object.assign({ enabled: true, caption: "", link: "", state: "draft", attempts: 0 }, r.fb || {}),
-      ig: r.ig || null, th: r.th || null, // 內容中控台建立的 IG／Threads 頻道，核准與撤回時一併處理
-      pc: r.pc || null, // Podcast 單集（Drive 送審包或中控台建立），核准與撤回時一併處理
-      imageUrls: Array.isArray(r.imageUrls) ? r.imageUrls : null, // 手動發布下載圖卡時與排程器取圖順序一致
-      music: r.music || null, // PilotOne Reels 配樂與授權（reels-build.mjs 寫入）
-    });
+    setSel(selOf(r));
     setWhen(isoToLocalInput(r.scheduledAt));
     setErr(""); setToast("");
+    // 畫面先用快取，背景向伺服器確認這一筆是否為最新
+    socStore.refreshOne(r.id).then((n) => {
+      const cur = selRef.current;
+      if ((n && n.updatedAt === r.updatedAt) || !cur || cur.id !== r.id || cur.updatedAt !== (r.updatedAt || "")) return;
+      if (!n) { setSel(null); setErr("這則貼文已在別處刪除。"); }
+      else if (cur.__edited) setErr("這則貼文剛剛在別處更新過；你正在編輯的是舊版，請返回列表重新開啟後再修改。");
+      else { setSel(selOf(n)); setWhen(isoToLocalInput(n.scheduledAt)); }
+    }).catch(() => {});
   };
-  const setF = (k, v) => setSel((s) => ({ ...s, [k]: v }));
-  const setFb = (k, v) => setSel((s) => ({ ...s, fb: { ...s.fb, [k]: v } }));
+  const setF = (k, v) => setSel((s) => ({ ...s, __edited: true, [k]: v }));
+  const setFb = (k, v) => setSel((s) => ({ ...s, __edited: true, fb: { ...s.fb, [k]: v } }));
   /* 「返回審核列表」：回到列表並切到「待審核」，方便接著審下一則；核准／退回成功後也自動呼叫 */
-  const backToReview = () => { setSel(null); setErr(""); setFilter("review"); load(); };
+  const backToReview = () => { setSel(null); setFilter("review"); load(); };
 
   const st = sel ? socFbState(sel) : "draft";
   const editable = sel && isOwnerUser && (sel.__new || SOC_EDITABLE.includes(st) || sel.queueState === "rejected");
@@ -2679,27 +2727,28 @@ function SocialPanel() {
     updatedAt: new Date().toISOString(),
   });
 
-  /* 儲存；成功回傳文件 id（新貼文為剛建立的 id），失敗回傳 false */
+  /* 儲存；成功回傳 { id, updatedAt }（新貼文為剛建立的 id），失敗回傳 false */
   const saveDraft = async (silent) => {
     setBusy(true); setErr("");
-    let id = sel.id;
+    let id = sel.id, updatedAt = sel.updatedAt;
     try {
       if (sel.__new) {
         const now = new Date().toISOString();
-        const ref = await db.collection(SOC_COLL).add({
+        const doc = {
           title: sel.title || "", imageUrl: (sel.imageUrl || "").trim(), note: sel.note || "",
           scheduledAt: "", queueState: "draft", source: sel.source || { type: "manual" },
           fb: { enabled: !!sel.fb.enabled, caption: sel.fb.caption || "", link: (sel.fb.link || "").trim(), state: "draft", attempts: 0, error: null, postId: null },
           ig: { enabled: false, state: "skipped" }, lock: { by: null, at: null }, createdAt: now, updatedAt: now,
-        });
-        id = ref.id;
-        setSel((s) => ({ ...s, __new: false, id }));
+        };
+        id = (await db.collection(SOC_COLL).add(doc)).id;
+        socStore.put(id, doc); updatedAt = now;
       } else {
-        await db.collection(SOC_COLL).doc(sel.id).update(contentPayload(sel));
+        const upd = contentPayload(sel);
+        await socStore.guardedUpdate(id, sel.updatedAt, upd); updatedAt = upd.updatedAt;
       }
-      await load();
+      setSel((s) => ({ ...s, __new: false, __edited: false, id, updatedAt }));
       if (!silent) flash("已儲存草稿 ✓");
-      setBusy(false); return id;
+      setBusy(false); return { id, updatedAt };
     } catch (ex) { setErr("儲存失敗：" + errText(ex)); setBusy(false); return false; }
   };
 
@@ -2716,11 +2765,13 @@ function SocialPanel() {
   /* 核准：寫入時間、狀態，queueState=pending 交給排程器 */
   const approve = async (iso, msg) => {
     const v = validate(); if (v) { setErr(v); return; }
-    const id = await saveDraft(true);
-    if (!id) return;
-    setBusy(true);
+    // 既有貼文：內容與核准合併成一次寫入；新貼文先建立再核准
+    const saved = sel.__new ? await saveDraft(true) : { id: sel.id, updatedAt: sel.updatedAt };
+    if (!saved) return;
+    setBusy(true); setErr("");
     try {
       const upd = {
+        ...contentPayload(sel),
         scheduledAt: iso, queueState: "pending", "fb.state": "approved", "fb.attempts": 0, "fb.error": null,
         "review.approvedAt": new Date().toISOString(), "review.by": who, lock: { by: null, at: null },
         updatedAt: new Date().toISOString(),
@@ -2728,7 +2779,7 @@ function SocialPanel() {
       for (const ch of ["ig", "th", "pc"]) if (sel[ch] && sel[ch].enabled && sel[ch].state !== "published") {
         Object.assign(upd, { [ch + ".state"]: "approved", [ch + ".attempts"]: 0, [ch + ".error"]: null }, ch === "pc" ? {} : { [ch + ".containerId"]: null });
       }
-      await db.collection(SOC_COLL).doc(id).update(upd);
+      await socStore.guardedUpdate(saved.id, saved.updatedAt, upd);
       const kicked = await socRequestPublishRun(who);
       // 審核送出成功：直接導回審核列表（待審核），提示訊息顯示在列表上方
       backToReview(); flash(msg + (kicked ? "（已請排程器約 5 分鐘內執行）" : ""));
@@ -2755,18 +2806,17 @@ function SocialPanel() {
     setBusy(true); setErr("");
     const ref = db.collection(SOC_COLL).doc(sel.id);
     try {
-      const ok = await db.runTransaction(async (tx) => {
+      const done = await db.runTransaction(async (tx) => {
         const d = (await tx.get(ref)).data() || {};
         const lockAt = Date.parse((d.lock && d.lock.at) || "");
-        if ((d.fb && d.fb.state) !== "approved" || (d.lock && d.lock.by && isFinite(lockAt) && Date.now() - lockAt < 15 * 60000)) return false;
+        if ((d.fb && d.fb.state) !== "approved" || (d.lock && d.lock.by && isFinite(lockAt) && Date.now() - lockAt < 15 * 60000)) return null;
         const upd = { queueState: "draft", "fb.state": "draft", updatedAt: new Date().toISOString() };
         for (const ch of ["ig", "th", "pc"]) if (d[ch] && d[ch].state === "approved") upd[ch + ".state"] = "draft";
         tx.update(ref, upd);
-        return true;
+        return { d, upd };
       });
-      if (ok) { setSel((s) => ({ ...s, queueState: "draft", fb: { ...s.fb, state: "draft" } })); flash("已撤回核准，回到待審核"); }
-      else setErr("排程器正在處理或已送出，無法撤回；請重新整理查看最新狀態（若已交給 Meta 排程，可改按「取消 Meta 排程」）。");
-      await load();
+      if (done) { const n = socStore.applyPatch(Object.assign({ id: sel.id }, done.d), done.upd); socStore.put(sel.id, n); setSel(selOf(n)); flash("已撤回核准，回到待審核"); }
+      else { setErr("排程器正在處理或已送出，無法撤回；請重新整理查看最新狀態（若已交給 Meta 排程，可改按「取消 Meta 排程」）。"); socStore.refreshOne(sel.id).catch(() => {}); }
     } catch (ex) { setErr("撤回失敗：" + errText(ex)); }
     setBusy(false);
   };
@@ -2778,9 +2828,9 @@ function SocialPanel() {
       const upd = { queueState: "pending", "fb.state": "cancel_requested", updatedAt: new Date().toISOString() };
       // 尚未發出的 IG／Threads 一併取消（排程器退回草稿）
       for (const ch of ["ig", "th", "pc"]) if (sel[ch] && ["approved", "processing"].includes(sel[ch].state)) upd[ch + ".state"] = "cancel_requested";
-      await db.collection(SOC_COLL).doc(sel.id).update(upd);
-      setSel((s) => ({ ...s, queueState: "pending", fb: { ...s.fb, state: "cancel_requested" } }));
-      await load(); flash("已送出取消請求，約 10 分鐘內完成");
+      await socStore.guardedUpdate(sel.id, sel.updatedAt, upd);
+      setSel((s) => ({ ...s, updatedAt: upd.updatedAt, queueState: "pending", fb: { ...s.fb, state: "cancel_requested" } }));
+      flash("已送出取消請求，約 10 分鐘內完成");
     } catch (ex) { setErr("取消失敗：" + errText(ex)); }
     setBusy(false);
   };
@@ -2789,7 +2839,7 @@ function SocialPanel() {
     if (note === null) return;
     setBusy(true);
     try {
-      await db.collection(SOC_COLL).doc(sel.id).update({ queueState: "rejected", "fb.state": "draft", note, updatedAt: new Date().toISOString() });
+      await socStore.guardedUpdate(sel.id, sel.updatedAt, { queueState: "rejected", "fb.state": "draft", note, updatedAt: new Date().toISOString() });
       backToReview(); flash("已退回");
     } catch (ex) { setErr("退回失敗：" + errText(ex)); }
     setBusy(false);
@@ -2798,7 +2848,7 @@ function SocialPanel() {
     if (sel.__new) { setSel(null); return; }
     if (!window.confirm("確定刪除這則社群貼文草稿？")) return;
     setBusy(true);
-    try { await db.collection(SOC_COLL).doc(sel.id).delete(); setSel(null); await load(); }
+    try { await socStore.guardedUpdate(sel.id, sel.updatedAt, null); setSel(null); }
     catch (ex) { setErr("刪除失敗：" + errText(ex)); }
     setBusy(false);
   };
@@ -2829,14 +2879,14 @@ function SocialPanel() {
         if (why) return { why };
         const upd = socManualPatch(d, ch, { url, by: who });
         tx.update(ref, upd);
-        return { upd };
+        return { upd, d };
       });
       if (res.why) setErr("無法標記：" + res.why);
       else {
-        setSel((s) => ({ ...s, queueState: res.upd.queueState, [ch]: { ...s[ch], state: "published", manual: true, permalink: res.upd[ch + ".permalink"], publishedAt: res.upd[ch + ".publishedAt"], error: null } }));
+        socStore.put(sel.id, socStore.applyPatch(res.d, res.upd));
+        setSel((s) => ({ ...s, updatedAt: res.upd.updatedAt, queueState: res.upd.queueState, [ch]: { ...s[ch], state: "published", manual: true, permalink: res.upd[ch + ".permalink"], publishedAt: res.upd[ch + ".publishedAt"], error: null } }));
         flash(SOC_MANUAL_LABEL[ch] + " 已標記為手動發布 ✓");
       }
-      await load();
     } catch (ex) { setErr("標記失敗：" + errText(ex)); }
     setBusy(false);
   };
@@ -2844,16 +2894,17 @@ function SocialPanel() {
     if (!window.confirm(`取消 ${SOC_MANUAL_LABEL[ch]} 的手動標記？該平台會回到待審核。`)) return;
     setBusy(true); setErr("");
     const ref = db.collection(SOC_COLL).doc(sel.id);
+    let after = null;
     try {
       const upd = await db.runTransaction(async (tx) => {
         const d = Object.assign({ id: sel.id }, (await tx.get(ref)).data() || {});
         const u = socManualUndoPatch(d, ch, Date.now());
-        if (u) tx.update(ref, u);
+        if (u) { tx.update(ref, u); after = socStore.applyPatch(d, u); }
         return u;
       });
+      if (upd) socStore.put(sel.id, after);
       if (!upd) setErr("這個平台不是手動標記的發布，無法取消。");
-      else { setSel((s) => ({ ...s, queueState: upd.queueState, [ch]: { ...s[ch], state: "draft", manual: false, permalink: null, publishedAt: null } })); flash("已取消手動標記"); }
-      await load();
+      else { setSel((s) => ({ ...s, updatedAt: upd.updatedAt, queueState: upd.queueState, [ch]: { ...s[ch], state: "draft", manual: false, permalink: null, publishedAt: null } })); flash("已取消手動標記"); }
     } catch (ex) { setErr("取消失敗：" + errText(ex)); }
     setBusy(false);
   };
@@ -2916,8 +2967,9 @@ function SocialPanel() {
         {ownerBanner}
         {health}
         {isOwnerUser ? <div style={box}><SocAutoSwitches settings={pubSet} busy={busy} canEdit={isOwnerUser} onToggle={toggleAuto} /></div> : null}
-        {err && <div style={{ color: "var(--danger)", fontSize: 13, marginBottom: 12 }}>{err}</div>}
+        {(err || posts.syncErr) && <div style={{ color: "var(--danger)", fontSize: 13, marginBottom: 12 }}>{err || posts.syncErr}</div>}
         {toast && <div style={{ color: "var(--success)", fontSize: 13, marginBottom: 12 }}>{toast}</div>}
+        <SocSyncNote syncing={posts.syncing} hasRows={!!list} />
         <div style={{ display: "flex", gap: 6, marginBottom: 14, flexWrap: "wrap" }}>
           {SOC_FILTERS.map((x) => (
             <button key={x.id} className="ad-btn ghost" onClick={() => setFilter(x.id)}
@@ -2932,10 +2984,10 @@ function SocialPanel() {
         {list == null ? <div style={{ color: "var(--text-3)", padding: 20 }}>載入中…</div>
           : rows.length === 0 ? <div style={{ color: "var(--text-3)", padding: 20, fontSize: 13.5, lineHeight: 1.8 }}>這個分類沒有貼文。可按「新增貼文」，或在「電子報 → Facebook / IG 貼文」分頁把某一期送進審核佇列。</div>
           : (
-            <div style={{ display: "grid", gap: 10 }}>
-              {rows.map((r) => (
+            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 10 }}>
+              {rows.slice(0, shown).map((r) => (
                 <button key={r.id} onClick={() => open(r)} style={{ textAlign: "left", cursor: "pointer", background: "var(--night-800)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 14, display: "flex", gap: 14, alignItems: "center" }}>
-                  {r.imageUrl ? <img src={r.imageUrl} alt="" style={{ width: 64, height: 64, objectFit: "cover", borderRadius: 8, flex: "none", background: "var(--night-700)" }} /> : <div style={{ width: 64, height: 64, borderRadius: 8, flex: "none", background: "var(--night-700)", display: "grid", placeItems: "center", color: "var(--text-4)", fontSize: 11 }}>無圖</div>}
+                  {r.imageUrl ? <img src={r.imageUrl} alt="" loading="lazy" decoding="async" style={{ width: 64, height: 64, objectFit: "cover", borderRadius: 8, flex: "none", background: "var(--night-700)" }} /> : <div style={{ width: 64, height: 64, borderRadius: 8, flex: "none", background: "var(--night-700)", display: "grid", placeItems: "center", color: "var(--text-4)", fontSize: 11 }}>無圖</div>}
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginBottom: 4 }}>
                       <SocBadge r={r} />
@@ -2948,6 +3000,7 @@ function SocialPanel() {
                   </div>
                 </button>
               ))}
+              {rows.length > shown ? <button className="ad-btn ghost" onClick={() => setShown((n) => n + SOC_LIST_PAGE)}>再顯示 {Math.min(SOC_LIST_PAGE, rows.length - shown)} 則（共 {rows.length} 則）</button> : null}
             </div>
           )}
       </div>
@@ -2960,7 +3013,7 @@ function SocialPanel() {
     <div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14, flexWrap: "wrap", gap: 10 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <button className="ad-btn ghost" onClick={() => { setSel(null); setErr(""); load(); }}>← 返回列表</button>
+          <button className="ad-btn ghost" onClick={() => { setSel(null); load(); }}>← 返回列表</button>
           <div>
             <h2 style={{ fontFamily: "var(--font-display)", color: "var(--text-1)", fontSize: 20, margin: 0 }}>{sel.__new ? "新增社群貼文" : "審核社群貼文"}</h2>
             <div style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 4 }}><SocBadge r={sel} />
@@ -3262,7 +3315,7 @@ function App() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     if (!configured) { setReady(true); return; }
-    const unsub = auth.onAuthStateChanged((u) => { setUser(u); setReady(true); });
+    const unsub = auth.onAuthStateChanged((u) => { if (!u) socStore.clear(); /* 登出即清掉本機的未發布內容 */ setUser(u); setReady(true); });
     return () => unsub();
   }, []);
 
