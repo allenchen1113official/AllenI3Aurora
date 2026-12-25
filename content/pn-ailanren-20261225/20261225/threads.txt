@@ -1,0 +1,12 @@
+Claude Code 之父公開 12 個新用法：為什麼他很少開終端機了？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/25
+🎧 節目來源：AI懶人報〈EP530 – 重磅！！ Boris Cherny 公開 …〉
+
+聽完 Boris Cherny 的 12 個用法，我覺得最有感的一點是：Claude 做錯，不一定是它不夠聰明，而是它少看了資訊。
+
+Slack 的對話、系統錯誤、資料庫的數字，你看得到，它看不到。所以他先把工具接上去，把團隊原則寫進 repo，再請它自己驗收。
+
+你平常最常複製貼上給 AI 的是哪一種資料？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261225#pn-ailanren-20261225
+#Podcast重點筆記

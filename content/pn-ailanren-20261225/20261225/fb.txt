@@ -1,0 +1,32 @@
+Claude Code 之父公開 12 個新用法：為什麼他很少開終端機了？
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜今日關注動態｜常聽 Podcast 重點筆記 2026/12/25（週五）
+
+🎧 節目來源：AI懶人報〈EP530 – 重磅！！ Boris Cherny 公開 12 個最新 Claude Code 用法〉（2026-12-25・8 分）
+
+Claude Code 之父 Boris Cherny 說，他現在很少用終端機版了。
+那他到底怎麼用？他公開了 12 個最新用法，我在《AI懶人報》EP530 把它們整理成 4 組：
+
+1️⃣ 放手讓它跑
+不再開一堆終端機分頁來回切。用 Projects 派工，把工作搬到雲端，筆電合上也照樣跑。再開 auto mode，並把每週都該做卻會忘記的雜事排成定期任務。
+
+2️⃣ 讓它自己驗收
+不要每次都自己點按鈕檢查。讓 Claude 開瀏覽器、跑模擬器、打 API，再用 /verify 把有用的步驟存成 verify skill。你也可以給它一個明確目標，例如頁面要在 500 毫秒內開啟，讓它一直改到達標。
+
+3️⃣ 跟它看到一樣的東西
+Claude 做錯，常常是因為它少看了資訊。可以用 MCP 接上工具，把團隊原則寫進 repo，也可以請它做解說網頁，帶你看懂一個 PR。
+
+4️⃣ 敢交更大的任務
+只講目標、資料在哪、做到什麼程度，不用寫步驟。也可以把以前覺得太難的事再丟給它試試。
+
+如果今天只想試一個，就打開你的專案，打 /verify。
+
+你現在用 Claude Code 最卡的地方是什麼？留言告訴我，下一集可以一起聊聊 👇
+
+💡 一句話總結：讓 Claude 放手跑、能自己驗收、看到跟你一樣的資訊，你才敢交更大的任務。
+
+📝 康乃爾筆記全文：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261225#pn-ailanren-20261225
+🎧 收聽原節目：https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/601d6be7-6411-4055-8b5e-bf36e7bdfc22
+
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#ClaudeCode #AI工具 #BorisCherny #Anthropic #AI寫程式 #自動化 #MCP #生產力
