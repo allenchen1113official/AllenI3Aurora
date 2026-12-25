@@ -31,7 +31,7 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -51,4 +51,4 @@ jobs:
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION }}
           AI3A_GROWTH_DEADLINE: ${{ vars.AI3A_GROWTH_DEADLINE }}
           SOCIAL_DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '0' }}
-        run: node scripts/social/sync-insights.mjs
+        run: node scripts/social/probe-insights.mjs
