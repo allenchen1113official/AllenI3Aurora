@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T13:04:31.651Z",
+ "updatedAt": "2026-12-25T01:02:56.088Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP529 – AI到底怎麼運作的？3D 帶你走進資料中心",
-   "date": "2026.12.24",
-   "duration": "14m",
+   "title": "EP530 – 重磅！！ Boris Cherny 公開 12 個最新 Claude Code 用法",
+   "date": "2026.12.25",
+   "duration": "9m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/477599de-297e-4667-a58c-5ed8612a5d53",
-   "summary": "跟 ChatGPT 聊天，按下送出之後，背後到底發生了什麼？這支片用 3D 帶你走進資料中心，看它怎麼一個字一個字把答案算出來。\n我們用一個問題從頭走到尾：小林在公園拍到一朵菇，問 ChatGPT「這個可以吃嗎？」。下一格要填「可以」，還是「不能」？為了這兩個字，它在資料中心裡可能算了上兆次，還是有可能講錯。這支 14 分鐘的 3D 解說片，跟著照片和問題一路走：變成加密的小包、鑽過光纖和海底電纜、進到資料中心，然後把機櫃、托盤、GPU、記憶體一層一層拆開來看。",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/601d6be7-6411-4055-8b5e-bf36e7bdfc22",
+   "summary": "Claude Code 之父 Boris Cherny 說，自己現在很少用終端機版了。那 Boris 現在到底怎麼用 Claude Code？\n這支影片把 Boris 公開的 12 個最新用法整理成 4 組，每一個都講以前怎麼做、現在怎麼做，還有你今天打開 Claude Code 可以從哪裡開始。\n放手讓它跑：用 Projects 派工、搬到雲端跑、開 auto mode、排成定期任務\n讓它自己驗收：寫 verify skill、讓 Claude 做 code review、給目標一直優化",
    "status": "published",
    "source": "rss"
   },
