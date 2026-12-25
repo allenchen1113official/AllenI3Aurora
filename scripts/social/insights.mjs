@@ -6,10 +6,12 @@
    與 core.mjs 相同：fetch 可注入、store 由呼叫端提供，測試不連外部服務。
 
    各平台指標（Meta 會不定期汰換指標名稱，所以每個指標個別請求、取不到就略過）：
-     FB       reach = post_impressions_unique（或 post_media_view），互動 = 心情＋留言＋分享
-              （Token 無 pages_read_user_content 時，心情改用 insights post_reactions_by_type_total）
+     FB 貼文  reach = post_total_media_view_unique（或 post_media_view；需 read_insights），
+              互動 = 心情＋留言（需 pages_read_user_content）＋分享
+     FB Reels reach = 影片節點 views（觀看次數），互動 = 按讚＋留言；pages_read_engagement 即可
      IG       reach = reach，互動 = 讚＋留言＋分享＋收藏（有 IG_TOKEN 時走 graph.instagram.com）
      Threads  reach = views，互動 = 讚＋回覆＋轉發＋引用
+   讀不到的數字一律記 null（後台顯示「—」），不記 0。
    ===================================================================== */
 import { makeCaller, CHANNELS } from "./core.mjs";
 
@@ -34,14 +36,14 @@ async function firstMetric(call, id, names) {
   }
   return null;
 }
-async function metrics(call, id, names) {
+async function metrics(call, id, names, onError = () => {}) {
   const out = {};
   for (const m of names) {
     try {
       const r = await call("GET", `${id}/insights`, { metric: m });
       const v = metricValue((r.data || [])[0]);
       if (v != null) out[m] = v;
-    } catch { /* 略過不支援的指標 */ }
+    } catch (e) { onError(e); /* 略過不支援的指標 */ }
   }
   return out;
 }
@@ -55,6 +57,13 @@ function metricNumber(row) {
   if (typeof raw === "object") return Object.values(raw).reduce((a, b) => a + num(b), 0);
   return num(raw);
 }
+/* edge 的 summary.total_count；沒有該欄位時為 null */
+const summaryCount = (edge) => (edge && edge.summary && edge.summary.total_count != null ? num(edge.summary.total_count) : null);
+/* 只加總讀得到的值；全部讀不到時為 null */
+function sumKnown(vals) {
+  const xs = vals.filter((v) => v != null);
+  return xs.length ? xs.reduce((a, b) => a + num(b), 0) : null;
+}
 async function tryCall(call, path, params) {
   try { return { ok: await call("GET", path, params) }; } catch (e) { return { err: e }; }
 }
@@ -64,39 +73,56 @@ export const isPermissionError = (e) => !!e && ((e.code === 10 || (e.code >= 200
 
 /*
  * metaToken：粉專 Token（FB；未設定 igToken 時 IG 也沿用，走 graph.facebook.com）
+ * fbScopes：粉專 Token 已授權的權限清單（debugMetaToken 的 scopes；查不到時傳 null）
  * igToken：Instagram 登入的 IG Token（graph.instagram.com；粉專未連結 IG 時必須用這把）
  * 每個平台：能取得的欄位／指標各自取，只要有任何一項取得就算成功；全部取不到才丟出第一個錯誤。
  */
-export function createInsightsClients({ metaToken, igToken, threadsToken, version = "v25.0", fetchImpl = fetch }) {
+export function createInsightsClients({ metaToken, fbScopes = null, igToken, threadsToken, version = "v25.0", fetchImpl = fetch, onIgInsightsError }) {
   const fbCall = metaToken ? makeCaller(`https://graph.facebook.com/${version}`, metaToken, fetchImpl) : null;
   const igCall = igToken ? makeCaller(`https://graph.instagram.com/${version}`, igToken, fetchImpl)
     : fbCall;
   const thCall = threadsToken ? makeCaller("https://graph.threads.net/v1.0", threadsToken, fetchImpl) : null;
   const clients = {};
   if (fbCall) {
-    clients.fb = async (id) => {
-      // 心情／留言／分享欄位需 pages_read_user_content；沒有時改用 insights 的 post_reactions_by_type_total（read_insights）
-      const f = await tryCall(fbCall, id, { fields: "reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0),shares" });
-      let likes = null, comments = null, shares = null;
-      if (f.ok) {
-        const r = f.ok;
-        likes = num(r.reactions && r.reactions.summary && r.reactions.summary.total_count);
-        comments = num(r.comments && r.comments.summary && r.comments.summary.total_count);
-        shares = num(r.shares && r.shares.count);
-      } else {
-        const rx = await tryCall(fbCall, `${id}/insights`, { metric: "post_reactions_by_type_total" });
-        if (rx.ok) likes = metricNumber((rx.ok.data || [])[0]);
-      }
-      const reach = await firstMetric(fbCall, id, ["post_impressions_unique", "post_media_view"]);
-      if (likes == null && reach == null && f.err) throw f.err;
-      return { reach, likes: num(likes), comments: num(comments), shares: num(shares), engagement: num(likes) + num(comments) + num(shares) };
+    // fbScopes 未知（null）時照樣嘗試；已知缺權限就不發請求（缺 read_insights 時 insights 只會回空陣列，不會報錯）
+    const can = (scope) => !fbScopes || fbScopes.includes(scope);
+    let userContent = can("pages_read_user_content");
+    /* Reels 的 ID 是影片節點，欄位與貼文不同：觀看／按讚／留言直接讀得到（分享數沒有欄位） */
+    const reel = async (id) => {
+      const r = await fbCall("GET", id, { fields: "views,likes.summary(true).limit(0),comments.summary(total_count).limit(0)" });
+      const likes = summaryCount(r.likes), comments = summaryCount(r.comments);
+      return { reach: r.views != null ? num(r.views) : null, likes, comments, shares: null, engagement: sumKnown([likes, comments]) };
     };
+    const feedPost = async (id) => {
+      let f = null;
+      if (userContent) {
+        f = await tryCall(fbCall, id, { fields: "reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0),shares" });
+        if (isPermissionError(f.err)) userContent = false; // 同一輪其他貼文也一樣，直接改讀 shares
+      }
+      // 心情／留言需 pages_read_user_content；分享數不需要，單獨讀
+      if (!userContent) f = await tryCall(fbCall, id, { fields: "shares" });
+      if (f.err) throw f.err;
+      let likes = summaryCount(f.ok.reactions);
+      const comments = summaryCount(f.ok.comments);
+      let reach = null;
+      if (can("read_insights")) {
+        if (likes == null) {
+          const rx = await tryCall(fbCall, `${id}/insights`, { metric: "post_reactions_by_type_total" });
+          if (rx.ok) likes = metricNumber((rx.ok.data || [])[0]);
+        }
+        reach = await firstMetric(fbCall, id, ["post_total_media_view_unique", "post_media_view"]);
+      }
+      // 沒有分享時 Graph 不回 shares 欄位；心情與留言都讀不到時無法確認，記為無資料而不是 0
+      const shares = f.ok.shares ? num(f.ok.shares.count) : likes != null || comments != null ? 0 : null;
+      return { reach, likes, comments, shares, engagement: sumKnown([likes, comments, shares]) };
+    };
+    clients.fb = (id, c = {}) => (c.kind === "reel" ? reel(id) : feedPost(id));
   }
   if (igCall) {
     clients.ig = async (id) => {
       // like_count／comments_count 只需基本權限；reach／shares／saved 需 insights 權限，取不到就略過
       const f = await tryCall(igCall, id, { fields: "like_count,comments_count" });
-      const m = await metrics(igCall, id, ["reach", "shares", "saved"]);
+      const m = await metrics(igCall, id, ["reach", "shares", "saved"], onIgInsightsError);
       if (f.err && !Object.keys(m).length) throw f.err;
       const r = f.ok || {};
       const likes = num(r.like_count), comments = num(r.comments_count), shares = num(m.shares), saved = num(m.saved);
@@ -130,13 +156,17 @@ export function channelsToSync(post, now) {
   });
 }
 
-/* 各頻道加總（觸及只加有值的頻道；全部取不到時為 null） */
+/* 後台成效卡要說明「為什麼沒有數字」：FB 成效需要、但 Token 沒有的權限（scopes 未知時不下結論） */
+export const FB_INSIGHT_SCOPES = ["read_insights", "pages_read_user_content"];
+export const missingFbScopes = (scopes) => (Array.isArray(scopes) ? FB_INSIGHT_SCOPES.filter((s) => !scopes.includes(s)) : []);
+
+/* 各頻道加總（只加有值的頻道；全部取不到時為 null） */
 export function totalStats(byCh) {
   const vals = Object.values(byCh).filter(Boolean);
   const reachVals = vals.map((x) => x.reach).filter((x) => x != null);
   return {
     reach: reachVals.length ? reachVals.reduce((a, b) => a + b, 0) : null,
-    engagement: vals.reduce((a, x) => a + num(x.engagement), 0),
+    engagement: sumKnown(vals.map((x) => x.engagement)),
   };
 }
 
@@ -150,24 +180,29 @@ export async function syncInsights({ store, clients, now = Date.now(), dryRun = 
   let updated = 0;
   const errors = [];
   const denied = {}; // 平台 → 權限錯誤訊息；同一輪不再對該平台發請求
+  const blocked = new Set(); // FB 貼文與 Reels 走不同端點，一種被拒不連帶停掉另一種
+  const kindOf = (post, ch) => (post[ch] && post[ch].kind === "reel" ? ch + ":reel" : ch);
   for (const post of posts) {
-    const chs = channelsToSync(post, now).filter((ch) => clients[ch] && !denied[ch]);
+    const chs = channelsToSync(post, now).filter((ch) => clients[ch] && !blocked.has(kindOf(post, ch)));
     if (!chs.length) continue;
     const byCh = { ...((post.stats && post.stats.channels) || {}) };
     let changed = false;
     for (const ch of chs) {
+      if (blocked.has(kindOf(post, ch))) continue;
       try {
-        byCh[ch] = { ...(await clients[ch](mediaIdOf(post, ch))), at: new Date(now).toISOString() };
+        const s = await clients[ch](mediaIdOf(post, ch), post[ch]);
+        if (s.reach == null && s.engagement == null && byCh[ch]) continue; // 這次全部讀不到：保留先前的數字
+        byCh[ch] = { ...s, at: new Date(now).toISOString() };
         changed = true;
       } catch (e) {
         errors.push({ id: post.id, ch, error: (e && e.message) || String(e), code: e && e.code });
-        if (isPermissionError(e)) denied[ch] = (e && e.message) || String(e);
+        if (isPermissionError(e)) { denied[ch] = (e && e.message) || String(e); blocked.add(kindOf(post, ch)); }
         log(`[${post.id}] ${ch} 成效讀取失敗：${(e && e.message) || e}`);
       }
     }
     if (!changed) continue;
     const stats = { channels: byCh, ...totalStats(byCh), updatedAt: new Date(now).toISOString() };
-    if (dryRun) log(`[${post.id}] DRY-RUN 觸及 ${stats.reach ?? "—"}／互動 ${stats.engagement}`);
+    if (dryRun) log(`[${post.id}] DRY-RUN ${chs.map((ch) => `${ch} ${byCh[ch] ? `${byCh[ch].reach ?? "—"}/${byCh[ch].engagement ?? "—"}` : "無資料"}`).join("、")}；觸及 ${stats.reach ?? "—"}／互動 ${stats.engagement ?? "—"}`);
     else await store.update(post.id, { stats });
     updated++;
   }

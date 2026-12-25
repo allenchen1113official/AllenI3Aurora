@@ -339,15 +339,34 @@ function HubGrowth({ g }) {
   );
 }
 
+/* hub-perf:start 純函式，測試 scripts/social/insights.test.mjs */
+/* 只加總讀得到的值；全部讀不到時為 null（顯示「—」，不當成 0） */
+function hubSumKnown(vals) {
+  const xs = vals.filter((v) => v != null);
+  return xs.length ? xs.reduce((a, v) => a + (Number(v) || 0), 0) : null;
+}
+function hubPerf(rows, channels) {
+  const per = channels.map((ch) => {
+    const xs = rows.map((r) => r.stats.channels && r.stats.channels[ch]).filter(Boolean);
+    return { ch, posts: xs.length, reachPosts: xs.filter((x) => x.reach != null).length, reach: hubSumKnown(xs.map((x) => x.reach)), eng: hubSumKnown(xs.map((x) => x.engagement)) };
+  }).filter((x) => x.posts);
+  return { per, reach: hubSumKnown(per.map((x) => x.reach)), eng: hubSumKnown(per.map((x) => x.eng)) };
+}
+/* 數字不完整時的說明；missing 由 sync-insights.mjs 寫入 aurora_social_meta/insights */
+function hubPerfNotes(missing) {
+  const m = missing || {}, out = [];
+  if (m.fb && m.fb.length) out.push(`FB 目前只計入 Reels 觀看、按讚、留言與貼文分享；一般貼文的${[m.fb.includes("read_insights") && "觸及", m.fb.includes("pages_read_user_content") && "心情與留言"].filter(Boolean).join("、")}讀不到，粉專 Token 缺 ${m.fb.join("、")}`);
+  if (m.ig && m.ig.length) out.push(`IG 觸及讀不到，IG_TOKEN 可能缺 ${m.ig.join("、")}`);
+  return out;
+}
+/* hub-perf:end */
+
 /* 近 30 天成效：總觸及／總互動與各平台明細（資料由每日同步寫入） */
 function HubPerformance({ list, ins }) {
   const since = Date.now() - 30 * DAY;
   const rows = list.filter((r) => r.stats && Date.parse(hubWhen(r)) >= since);
-  const sum = (f) => rows.reduce((a, r) => a + (Number(f(r)) || 0), 0);
-  const per = HUB_LIVE.map((ch) => {
-    const xs = rows.map((r) => r.stats.channels && r.stats.channels[ch]).filter(Boolean);
-    return { ch, posts: xs.length, reach: xs.reduce((a, x) => a + (Number(x.reach) || 0), 0), eng: xs.reduce((a, x) => a + (Number(x.engagement) || 0), 0) };
-  }).filter((x) => x.posts);
+  const { per, reach, eng } = hubPerf(rows, HUB_LIVE);
+  const notes = hubPerfNotes(ins && ins.missing);
   const synced = ins && ins.lastRunAt;
   return (
     <section aria-label="近 30 天成效" style={{ ...card, padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
@@ -358,20 +377,21 @@ function HubPerformance({ list, ins }) {
       {!rows.length ? <div style={{ ...muted, padding: "6px 0" }}>還沒有成效資料。貼文發布後，下一次每日同步就會出現觸及與互動數字。</div> : (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, alignItems: "flex-end" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 12, color: "var(--text-3)" }}>總觸及</span>
-            <strong style={{ fontFamily: "var(--font-display)", fontSize: 26, color: "var(--text-1)" }}>{fmtN(sum((r) => r.stats.reach))}</strong></div>
+            <strong style={{ fontFamily: "var(--font-display)", fontSize: 26, color: "var(--text-1)" }}>{fmtN(reach)}</strong></div>
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 12, color: "var(--text-3)" }}>總互動</span>
-            <strong style={{ fontFamily: "var(--font-display)", fontSize: 26, color: "var(--text-1)" }}>{fmtN(sum((r) => r.stats.engagement))}</strong></div>
+            <strong style={{ fontFamily: "var(--font-display)", fontSize: 26, color: "var(--text-1)" }}>{fmtN(eng)}</strong></div>
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 12, color: "var(--text-3)" }}>篇數</span>
             <strong style={{ fontFamily: "var(--font-display)", fontSize: 26, color: "var(--text-1)" }}>{rows.length}</strong></div>
           <span style={{ flex: 1 }} />
           {per.map((x) => (
-            <div key={x.ch} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div key={x.ch} style={{ display: "flex", alignItems: "center", gap: 8 }} title={`${x.posts} 篇，其中 ${x.reachPosts} 篇有觸及數字`}>
               <PfChip pf={HUB_PF.find((p) => p.id === x.ch)} size={24} />
               <span style={{ fontSize: 12.5, color: "var(--text-2)", fontFamily: "var(--font-mono)" }}>觸及 {fmtN(x.reach)} · 互動 {fmtN(x.eng)}</span>
             </div>
           ))}
         </div>
       )}
+      {notes.map((t) => <div key={t} style={{ ...muted, fontSize: 12, lineHeight: 1.6 }}>{t}</div>)}
     </section>
   );
 }
@@ -1134,7 +1154,7 @@ function hubCsv(rows) {
   const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
   const head = ["標題", "分類", "平台", "排程/發布時間（台北）", "狀態", "觸及", "互動", "更新時間（台北）"];
   return "﻿" + [head, ...rows.map((r) => [r.title, hubCatLabel(r.hub, "/"), hubPlatforms(r).map((p) => p.short).join("/"), tpMdHm(hubWhen(r)), HUB_ST[hubStatus(r)].label,
-    r.stats && r.stats.reach != null ? r.stats.reach : "", r.stats ? r.stats.engagement : "", tpMdHm(r.updatedAt)])]
+    r.stats && r.stats.reach != null ? r.stats.reach : "", r.stats && r.stats.engagement != null ? r.stats.engagement : "", tpMdHm(r.updatedAt)])]
     .map((l) => l.map(esc).join(",")).join("\r\n");
 }
 function HubLibrary({ list, openPost, query, setQuery, reload }) {

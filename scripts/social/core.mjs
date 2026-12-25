@@ -354,6 +354,7 @@ export async function debugMetaToken({ token, version = "v25.0", fetchImpl = fet
     dataAccessExpiresAt: at(d.data_access_expires_at),
     appId: d.app_id ? String(d.app_id) : null,
     type: d.type || null,
+    scopes: Array.isArray(d.scopes) ? d.scopes : null,
   };
 }
 
