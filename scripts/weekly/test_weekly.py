@@ -186,6 +186,17 @@ class WeeklyTest(unittest.TestCase):
                     "posts.ig 內文不要放網址", "posts.ig 內文不要放 hashtag"):
             self.assertIn(key, joined)
 
+    def test_sunday_run_due_is_next_monday(self):
+        # 週日出刊（2026-12-05 起）：同一週資料，完成期限＝執行日＋1 天（週一），期別接續週六的第 2 週
+        self.assertEqual(mw.week_window(dt.date(2026, 12, 6)), (dt.date(2026, 11, 29), dt.date(2026, 12, 4)))
+        self.assertEqual(mw.week_no(dt.date(2026, 12, 6)), 2)
+        self.assertEqual(mw.week_no(dt.date(2026, 12, 27)), 5)
+        w = weekly()
+        w["runDate"] = "20261206"
+        self.assertEqual(mw.validate(w, mw.collect(self.root, dt.date(2026, 12, 6), self.noon))[0], [])
+        w["action"]["when"] = "12/8（二）晚上前"
+        self.assertTrue(any("執行日＋1 天的 12/7（一）" in e for e in mw.validate(w, self.g)[0]))
+
     def test_requires_three_days_of_dailies(self):
         g = mw.collect(self.root, dt.date(2026, 12, 12), self.noon)   # 12/6～12/11 沒有日報
         errs, _ = mw.validate(weekly(), g)

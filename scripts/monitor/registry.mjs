@@ -114,8 +114,8 @@ export const CLAUDE_TASKS = [
   //   改為每天 17:41 分析（不限交易日）＋18:49 PilotOne 送審包，兩者都綁定 Mac mini；推送由 Mac mini launchd official.allen.dailypick-sync 處理。
   { id: "trig_01JMUAXono7JQPPdog2D9byy", name: "極光日報・每日來一股",              cron: "CRON_TZ=Asia/Taipei 41 17 * * *",   check: "",           kind: "produce" },
   { id: "trig_01Ry179YweYhjcFnzmriGQao", name: "每日來一股｜PilotOne 送審",         cron: "CRON_TZ=Asia/Taipei 49 18 * * *",   check: "",           kind: "post", manual: true },
-  // 艾倫極光週報（2026-12-02）：每週六 07:49 彙整上週日～週五日報 → Drive newsletter/week/<YYYYMMDD>/pilotone/（主題 weekly），綁定 Mac mini；SOP docs/WEEKLY_SOP.md
-  { id: "trig_01Fc8rbze7tsazyhjvcGASYq", name: "艾倫極光週報｜PilotOne 送審",   cron: "CRON_TZ=Asia/Taipei 49 7 * * 6",   check: "",           kind: "post", manual: true },
+  // 艾倫極光週報（2026-12-02；2026-12-05 起改週日，排程移入 Claude 專案後換新 ID，舊 trig_01Fc8rbze7tsazyhjvcGASYq 已停用）：每週日 07:49 彙整上週日～週五日報 → Drive newsletter/week/<YYYYMMDD>/pilotone/（主題 weekly），綁定 Mac mini；SOP docs/WEEKLY_SOP.md
+  { id: "trig_01DiRv3Jj3J2Zamjj8PnnkeU", name: "艾倫極光週報｜PilotOne 送審",   cron: "CRON_TZ=Asia/Taipei 49 7 * * 0",   check: "",           kind: "post", manual: true },
   // 艾倫極光月報（2026-12-04）：每月 1 日 06:43 彙整上個月日報／午報／週報 → Drive newsletter/month/<YYYYMMDD>/pilotone/（主題 monthly），綁定 Mac mini；SOP docs/MONTHLY_SOP.md
   { id: "trig_012qZZqVetoHf1VkfnkiWmdR", name: "艾倫極光月報｜PilotOne 送審",   cron: "CRON_TZ=Asia/Taipei 43 6 1 * *",   check: "",           kind: "post", manual: true },
   { id: "aurora-agent", tid: "trig_014J2SYkJeqeJ8S2QvSM4WAH", name: "AllenI3Aurora Agent 巡檢",      cron: "CRON_TZ=Asia/Taipei 41 7,9,19,21,23 * * *", check: "", kind: "agent", agent: true },

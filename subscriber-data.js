@@ -69,7 +69,7 @@
   /* 週報／月報也可逐項選擇（2026-12-20；key 與 scripts/mail/template.mjs、admin.jsx、firestore.rules 一致）。
      舊訂閱沒有 weekly／monthly 欄位 → 全收。 */
   API.WEEKLY_TOPICS = [
-    { k: "aurora", label: "艾倫極光週報", desc: "一週日報的精選：3 則重點新聞、艾倫啟發與一個行動方案。" },
+    { k: "aurora", label: "艾倫極光週報", desc: "一週日報的精選：3 則重點新聞、艾倫啟發與一個行動方案。每週日。" },
     { k: "whale", label: "台股大戶籌碼週報", desc: "集保 400 張以上大戶持股比率週變化，一週加碼最多的個股。每週六。" },
   ];
   API.MONTHLY_TOPICS = [

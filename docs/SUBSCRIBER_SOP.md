@@ -233,7 +233,7 @@ Repo → Settings → Secrets and variables → Actions：
 - 寄送紀錄 `aurora_campaigns/週報-weekly-<期別日期>`，重跑不重複。
 - **自動寄送（2026-12-02）**：`social-publish.yml` 常駐輪詢每 2 分鐘跑 `scripts/mail/weekly-auto.mjs`，以下全部成立才寄：
   1. 台北 08:00–22:00；
-  2. `data/weekly.json` 最新一期出刊 3 天內（週六出刊 → 最晚週二）——更舊的期別不會被自動補寄；
+  2. `data/weekly.json` 最新一期出刊 3 天內（週日出刊 → 最晚週三）——更舊的期別不會被自動補寄；
   3. PilotOne 那筆週報貼文（`aurora_social_posts/cs_weekly_<送審資料夾>`）FB／IG／Threads 至少一個平台**已發布**。
      `data/weekly.json` 在送審包匯入時就更新、早於人工核准，所以以「你在 PilotOne 核准並發布」作為可以寄信的依據。
 - 每期只寄一次；寄信主機失敗最多試 3 次，狀態在 `aurora_subscribers_meta/runner.weeklyAuto`（`runDate／done／tries／note`）。
