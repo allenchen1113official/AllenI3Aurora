@@ -118,3 +118,49 @@ export function reelPaths(reelId, now = Date.now()) {
   return { video: `${base}.mp4`, cover: `${base}.jpg` };
 }
 export const rawUrl = (repo, sha, path) => `https://raw.githubusercontent.com/${repo}/${sha}/${path}`;
+
+/* =====================================================================
+   手動 Reels 送審包（2026-12-23）：已做好的直式 MP4，不必登入中控台也能送審。
+   在 content 分支放 content/_manual_reels/<id>.json：
+     { "id": "intro-ai3a", "title": "…", "caption": "…", "videoUrl": "https://…mp4", "coverUrl": "https://…jpg", "scheduledAt": "" }
+   排程器每輪（manual-reels.mjs）把還沒標 done 的送審包建成 aurora_social_posts/reel_manual_<id> 草稿，
+   建好後在送審包寫回 done／postId 並推回 content 分支：之後不再讀 Firestore，後台刪掉也不會重建。
+   ===================================================================== */
+export const MANUAL_REEL_DIR = "content/_manual_reels";
+export const manualReelIdOf = (id) => REEL_PREFIX + "manual_" + String(id).replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 100);
+
+/* 送審包檢查：可建 → null；不可建 → 原因字串 */
+export function manualReelError(m) {
+  if (!m || typeof m !== "object") return "不是 JSON 物件";
+  if (!/^[A-Za-z0-9_-]{2,60}$/.test(String(m.id || ""))) return "id 需為 2～60 個英數、底線或連字號";
+  if (!String(m.title || "").trim()) return "缺少 title";
+  if (!String(m.caption || "").trim()) return "缺少 caption";
+  if (!/^https:\/\/\S+\.mp4(\?\S*)?$/i.test(String(m.videoUrl || "").trim())) return "videoUrl 需為 https 開頭的 .mp4";
+  if (m.coverUrl && !/^https:\/\/\S+$/i.test(String(m.coverUrl).trim())) return "coverUrl 需為 https 開頭";
+  if (m.scheduledAt && !Number.isFinite(Date.parse(m.scheduledAt))) return "scheduledAt 不是有效時間";
+  return null;
+}
+
+/* 欄位比照 buildReelPost（fb.kind＝reel、只開 FB），中控台「手動新增 Reels 送審」表單建出的文件也是同一形狀 */
+export function buildManualReelPost(m, nowIso) {
+  const caption = String(m.caption).trim().slice(0, 2200);
+  const videoUrl = String(m.videoUrl).trim(), coverUrl = String(m.coverUrl || "").trim();
+  const off = (extra = {}) => ({ enabled: false, caption: "", state: "draft", attempts: 0, error: null, ...extra });
+  return {
+    title: ("［Reels］" + String(m.title).trim()).slice(0, 120),
+    imageUrl: coverUrl,
+    note: `手動 Reels 送審包：${MANUAL_REEL_DIR}/${m.id}.json`,
+    scheduledAt: m.scheduledAt ? new Date(Date.parse(m.scheduledAt)).toISOString() : "",
+    queueState: "draft",
+    source: { type: "reel", srcId: null, manual: true, manifest: `${MANUAL_REEL_DIR}/${m.id}.json` },
+    fb: { enabled: true, kind: "reel", caption, videoUrl, coverUrl, state: "draft", attempts: 0, error: null, postId: null, link: "", imageUrls: [] },
+    ig: off({ containerId: null }), th: off({ containerId: null }), yt: off({ videoId: null }),
+    music: null,
+    lock: { by: null, at: null },
+    review: { approvedAt: null, by: null },
+    hub: { stage: "review", body: caption, hashtags: "", category: "理財",
+      platforms: { fb: true, ig: false, th: false, yt: false, pc: false }, variants: { fb: "", ig: "", th: "", yt: "", pc: "" } },
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  };
+}

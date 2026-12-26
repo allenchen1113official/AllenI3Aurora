@@ -10,22 +10,26 @@
   const SUB = window.AURORA_SUB || {};
 
   const DAILY_TOPICS = SUB.DAILY_TOPICS || [];
-  const ALL_DAILY = () => { const o = {}; DAILY_TOPICS.forEach((t) => { o[t.k] = true; }); return o; };
+  const WEEKLY_TOPICS = SUB.WEEKLY_TOPICS || [];
+  const MONTHLY_TOPICS = SUB.MONTHLY_TOPICS || [];
+  const allOf = (defs) => () => { const o = {}; defs.forEach((t) => { o[t.k] = true; }); return o; };
+  const ALL_DAILY = allOf(DAILY_TOPICS), ALL_WEEKLY = allOf(WEEKLY_TOPICS), ALL_MONTHLY = allOf(MONTHLY_TOPICS);
+  const anyOf = (defs, v) => defs.some((t) => v[t.k]);
 
-  /* 日報主題：勾選要收的今日關注動態 */
-  function DailyTopics({ value, onChange }) {
-    const count = DAILY_TOPICS.filter((t) => value[t.k]).length;
+  /* 主題清單：勾選日報／週報／月報要收的項目 */
+  function TopicList({ defs, value, onChange, label, question }) {
+    const count = defs.filter((t) => value[t.k]).length;
     return (
-      <div role="group" aria-label="日報主題" style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid var(--border-subtle)" }}>
+      <div role="group" aria-label={label} style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid var(--border-subtle)" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 8 }}>
-          <span style={{ color: "var(--text-2)", fontSize: 13, fontWeight: 700 }}>想收哪些主題？<span style={{ color: "var(--text-4)", fontWeight: 400, marginLeft: 6 }}>已選 {count}／{DAILY_TOPICS.length}</span></span>
-          <button type="button" onClick={() => { const all = count === DAILY_TOPICS.length; const o = {}; DAILY_TOPICS.forEach((t) => { o[t.k] = !all; }); onChange(o); }}
+          <span style={{ color: "var(--text-2)", fontSize: 13, fontWeight: 700 }}>{question}<span style={{ color: "var(--text-4)", fontWeight: 400, marginLeft: 6 }}>已選 {count}／{defs.length}</span></span>
+          <button type="button" onClick={() => { const all = count === defs.length; const o = {}; defs.forEach((t) => { o[t.k] = !all; }); onChange(o); }}
             style={{ background: "none", border: 0, padding: 0, cursor: "pointer", color: "var(--insight)", fontSize: 12.5, fontWeight: 700 }}>
-            {count === DAILY_TOPICS.length ? "全部取消" : "全選"}
+            {count === defs.length ? "全部取消" : "全選"}
           </button>
         </div>
         <div style={{ display: "grid", gap: 6 }}>
-          {DAILY_TOPICS.map((t) => (
+          {defs.map((t) => (
             <label key={t.k} style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "9px 12px", borderRadius: 10, cursor: "pointer",
               border: "1px solid " + (value[t.k] ? "var(--border-aurora)" : "var(--border-subtle)"), background: value[t.k] ? "var(--illumination-soft)" : "transparent" }}>
               <input type="checkbox" checked={!!value[t.k]} onChange={(e) => onChange({ ...value, [t.k]: e.target.checked })}
@@ -65,6 +69,8 @@
     const I = window.Icons;
     const [state, setState] = React.useState({ day: false, week: true, month: true });
     const [daily, setDaily] = React.useState(ALL_DAILY);
+    const [weekly, setWeekly] = React.useState(ALL_WEEKLY);
+    const [monthly, setMonthly] = React.useState(ALL_MONTHLY);
     const [email, setEmail] = React.useState("");
     const [consent, setConsent] = React.useState(true);
     const [trap, setTrap] = React.useState("");        // honeypot：真人不會填
@@ -75,7 +81,8 @@
     React.useEffect(() => { setKnown(SUB.savedToken ? SUB.savedToken() : ""); }, []);
 
     const anyCadence = state.day || state.week || state.month;
-    const anyDaily = DAILY_TOPICS.some((t) => daily[t.k]);
+    const anyDaily = anyOf(DAILY_TOPICS, daily);
+    const anyWeekly = anyOf(WEEKLY_TOPICS, weekly), anyMonthly = anyOf(MONTHLY_TOPICS, monthly);
     const emailOk = SUB.validEmail ? SUB.validEmail(email) : /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
 
     const subscribe = async () => {
@@ -83,18 +90,22 @@
       if (!emailOk) { setErr("請輸入有效的 Email 地址。"); return; }
       if (!anyCadence) { setErr("請至少選擇一種閱讀節奏（日報／週報／月報）。"); return; }
       if (state.day && !anyDaily) { setErr("日報請至少勾選一個主題，或關掉日報。"); return; }
+      if (state.week && !anyWeekly) { setErr("週報請至少勾選一項，或關掉週報。"); return; }
+      if (state.month && !anyMonthly) { setErr("月報請至少勾選一項，或關掉月報。"); return; }
       if (!consent) { setErr("請勾選同意接收電子報，才能完成訂閱。"); return; }
       if (!SUB.configured) { setErr("訂閱服務尚未設定完成，請稍後再試。"); return; }
       if (trap) { setDone({ email: SUB.normalizeEmail(email) }); return; } // 機器人：假成功，不寫入
       setBusy(true);
       try {
-        const rec = await SUB.subscribe({ email, cadence: state, daily, source: "web" });
+        const rec = await SUB.subscribe({ email, cadence: state, daily, weekly, monthly, source: "web" });
         setDone({ email: rec.email, existing: rec.existing || "", token: rec.token }); setKnown(rec.token); setEmail("");
       } catch (e) {
         const code = (e && e.message) || "";
         setErr(code === "EMAIL_INVALID" ? "請輸入有效的 Email 地址。"
           : code === "CADENCE_EMPTY" ? "請至少選擇一種閱讀節奏。"
           : code === "DAILY_EMPTY" ? "日報請至少勾選一個主題，或關掉日報。"
+          : code === "WEEKLY_EMPTY" ? "週報請至少勾選一項，或關掉週報。"
+          : code === "MONTHLY_EMPTY" ? "月報請至少勾選一項，或關掉月報。"
           : "訂閱暫時失敗，請稍後再試。若持續發生，歡迎直接來信告訴我。");
         console.warn("[aurora] subscribe failed:", e);
       } finally { setBusy(false); }
@@ -130,12 +141,18 @@
             <Cadence icon="sparkle" tone="illumination" title="日報 · 今日關注動態" when="每日 · 主題自選" on={state.day}
               onToggle={(v) => { setState({ ...state, day: v }); setErr(""); if (v && !anyDaily) setDaily(ALL_DAILY()); }}
               desc="盤前速報、熱力圖、選股雷達、極光日報、每日來一股——只收你勾選的主題。">
-              {state.day ? <DailyTopics value={daily} onChange={(v) => { setDaily(v); setErr(""); }} /> : null}
+              {state.day ? <TopicList defs={DAILY_TOPICS} label="日報主題" question="想收哪些主題？" value={daily} onChange={(v) => { setDaily(v); setErr(""); }} /> : null}
             </Cadence>
-            <Cadence icon="paper" tone="insight" title="週報 · 深度彙整" when="每週六" on={state.week} onToggle={(v) => setState({ ...state, week: v })}
-              desc="艾倫極光週報：每週一個主題，從當週日報精選 3 則重點新聞、2 則艾倫啟發與 1 個行動方案。" />
-            <Cadence icon="rings" tone="intelligence" title="月報 · 沉澱回顧" when="每月 1 號" on={state.month} onToggle={(v) => setState({ ...state, month: v })}
-              desc="一個月的成長回顧與下月計畫，附個人年輪的新刻度。" />
+            <Cadence icon="paper" tone="insight" title="週報 · 深度彙整" when="每週六 · 自選" on={state.week}
+              onToggle={(v) => { setState({ ...state, week: v }); setErr(""); if (v && !anyWeekly) setWeekly(ALL_WEEKLY()); }}
+              desc="艾倫極光週報、台股大戶籌碼週報——只收你勾選的週報。">
+              {state.week ? <TopicList defs={WEEKLY_TOPICS} label="週報項目" question="想收哪些週報？" value={weekly} onChange={(v) => { setWeekly(v); setErr(""); }} /> : null}
+            </Cadence>
+            <Cadence icon="rings" tone="intelligence" title="月報 · 沉澱回顧" when="每月 · 自選" on={state.month}
+              onToggle={(v) => { setState({ ...state, month: v }); setErr(""); if (v && !anyMonthly) setMonthly(ALL_MONTHLY()); }}
+              desc="艾倫極光月報、極光月報・營收三升選股——只收你勾選的月報。">
+              {state.month ? <TopicList defs={MONTHLY_TOPICS} label="月報項目" question="想收哪些月報？" value={monthly} onChange={(v) => { setMonthly(v); setErr(""); }} /> : null}
+            </Cadence>
           </div>
 
           {/* Email form */}

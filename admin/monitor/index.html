@@ -10,9 +10,8 @@
 <link rel="icon" href="/AllenI3Aurora/assets/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/AllenI3Aurora/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/AllenI3Aurora/styles.css">
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
@@ -45,8 +44,6 @@
 </head>
 <body class="aurora-bg">
 <div id="root"></div>
-<script type="text/babel" src="../admin.jsx" data-presets="react"></script>
-<script type="text/babel" src="../schedule-monitor.jsx" data-presets="react"></script>
-<script type="text/babel" src="../news-sources.jsx" data-presets="react"></script>
+<script src="../boot.js" data-jsx="../social-store.js ../admin.jsx ../schedule-monitor.jsx ../news-sources.jsx"></script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 {
-  "date": "2026.12.20",
-  "dateLabel": "2026/12/20（日）",
-  "asOf": "2026.12.20",
+  "date": "2026.12.26",
+  "dateLabel": "2026/12/26（六）",
+  "asOf": "2026.12.26",
   "title": "艾倫極光日報",
   "subtitle": "每日科技與生活動態",
-  "summary": "【日報】艾倫極光日報｜2026.12.20 美國 BVLOS 最終規則錯過國會期限、仍卡在白宮審查，但 Wing、DoorDash 照樣宣布 2027 年擴大無人機外送，法規落後市場的落差愈拉愈大。智慧家庭方面，Apple HomeView 開放第三方 AI 聊天機器人、Google 讓 Gemini 記住家庭細節，… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+  "summary": "【日報】艾倫極光日報｜2026.12.26 科技、旅行、攝影與音樂的每日精選速報，用三分鐘掌握今天最值得知道的動態。洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
   "hashtags": "#艾倫極光日報 #日報 #智慧農業 #智慧家庭 #無人機 #冰島旅行 #攝影 #薩克斯風 #網球 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
-  "focusNote": "美國 BVLOS 最終規則錯過國會期限、仍卡在白宮審查，但 Wing、DoorDash 照樣宣布 2027 年擴大無人機外送，法規落後市場的落差愈拉愈大。智慧家庭方面，Apple HomeView 開放第三方 AI 聊天機器人、Google 讓 Gemini 記住家庭細節，AI 正成為控制家的主要入口。",
+  "focusNote": "美國無人機政策同時有鬆有緊：超視距飛行的 Part 108 規則通過白宮審查，但尚未公布或生效；FCC 則將禁止極飛 XAG 農噴機與 9 家 DJI 貼牌業者的新品銷售。冰島北部今天強風降雪，長途自駕宜延後。Six Kings Slam 則在臺灣時間 12/28 凌晨開打。",
   "sections": [
     {
       "tag": "農業",
@@ -14,19 +14,19 @@
       "title": "智慧農業",
       "items": [
         {
-          "text": "Agri Spray Drones 發表 2027 年款 AGRI 225 噴灑無人機：美國密蘇里州業者依機隊操作員回饋重新設計重載噴灑機，換上更快的泵浦、新機載電子與重寫的地面控制 App，預計 2027 年 1 月首批出貨。",
-          "sourceName": "Global Agriculture",
-          "source": "https://www.global-agriculture.com/ag-tech-research-news/agri-spray-drones-unveils-agri-225-a-redesigned-spray-drone-for-2027/"
+          "text": "美國 FCC 下禁售令：極飛 XAG 農噴機與 9 家 DJI 貼牌業者：12/22 發布，登上聯邦公報 60 天後生效；現有機主可繼續飛行，但受管制的零件不得進口或販售。某登錄平台的 11,780 架農用無人機中，XAG 約占 9%。",
+          "sourceName": "DroneXL",
+          "source": "https://dronexl.co/2026/12/23/fcc-bans-dji-white-label-drones-xag-imports/"
         },
         {
-          "text": "敘利亞測試 AI、土壤感測與自動灌溉對抗缺水：敘利亞農業科研總署（GCSAR）在 2026–2030 國家農業策略下試驗 AI、土壤感測器與自動灌溉，但設備成本與鄉村電網、網路仍是推廣瓶頸。",
-          "sourceName": "AF.NET / SANA",
-          "source": "https://af.net/realtime/syria-gcsar-tests-smart-farming-tools-under-2026-2030-agricultural-strategy/"
+          "text": "白宮備忘錄：優先推廣 AI 噴灑機、土壤感測器與自主除草：12/23 簽發，要求農業部擴大聯邦貸款等協助，讓中小型家庭農場購置先進農機，並減少對肥料的依賴；文件未列出金額。",
+          "sourceName": "白宮",
+          "source": "https://whitehouse.gov/presidential-actions/2026/12/continuing-to-promote-pro-science-pro-farmer-agricultural-practices-and-research"
         },
         {
-          "text": "日本 Tokuiten 吸取式番茄採收機器人擴大商業試驗：吸取式櫻桃番茄採收機器人已在自家農場常態運作，12 月擴大到兩家商業溫室（含可果美集團），計畫 2027 年起在日本販售。",
-          "sourceName": "HortiDaily",
-          "source": "https://www.hortidaily.com/article/9903345/year-overview-greenhouse-robots/"
+          "text": "冰島撥款 2.08 億克朗，補助 23 項溫室節能計畫：預估每年省電 18.5 GWh，約等於 4,600 戶家庭用電。補助上限為合格成本的 40%，每位申請者最多 2,000 萬克朗。",
+          "sourceName": "Iceland Review",
+          "source": "https://www.icelandreview.com/news/iceland-greenhouse-energy-efficiency-grants-december-2026/"
         }
       ]
     },
@@ -36,19 +36,19 @@
       "title": "智慧家庭 / IoT",
       "items": [
         {
-          "text": "Home Assistant 2026.12 把 Matter 支援擴及車庫門與大門：新版本讓 Matter 車庫門、電動大門可直接控制，也會主動建議加入尚未設定的電、瓦斯、水表，並顯示開機時各整合的載入進度。",
-          "sourceName": "Matter Alpha",
-          "source": "https://www.matteralpha.com/news/home-assistant-2026-12-expands-matter-support-to-garage-doors-and-gates"
+          "text": "Shelly 八款 Gen4 裝置可試用 Matter over Thread：12/23 推出 2.3.0-beta2 測試韌體，需有 Thread 邊界路由器。切換會清除多數設定、須重新配對，且 Wi-Fi 會關閉；重要迴路建議等正式版。",
+          "sourceName": "matterhome.io",
+          "source": "https://matterhome.io/news/shelly-gen4-matter-over-thread-beta"
         },
         {
-          "text": "Apple HomeView 27.3 開放 ChatGPT、Gemini、Claude 等聊天機器人：Apple 27.3 更新讓 HomeView 智慧家庭顯示器可改用第三方 AI 聊天機器人，並新增環境音、修正 Siri 控制車庫門的問題。",
-          "sourceName": "Digital Trends",
-          "source": "https://digitaltrends.com/home/apple-homeview-may-finally-let-you-ditch-siri-for-chatgpt-gemini-or-claude"
+          "text": "The Verge 年度檢討：2026 智慧家庭「光說不練」：Alexa Plus、Gemini for Home 與 Siri AI 變得更會聊天，卻仍缺乏對居家環境的理解；開關燈、計時已穩定，最實用的進步是 AI 攝影機的畫面描述。",
+          "sourceName": "TechBytes（轉述 The Verge）",
+          "source": "https://techbytes.app/posts/the-smart-home-in-2026-was-all-talk"
         },
         {
-          "text": "Google Home 12 月 9 日大改版：Gemini 記得家中細節：本次更新同時涵蓋 Gemini 助理、Home App 與裝置；Gemini 可記住使用者以語音告知的家庭資訊，用來個人化攝影機畫面搜尋。",
-          "sourceName": "GoogleWatchBlog",
-          "source": "https://www.googlewatchblog.de/2026/12/google-home-grosses-update-bringt-sehr-umfangreiche-neuerungen-auf-die-smart-home-plattform-und-die-app/amp/"
+          "text": "HomePod mini 2 透過 27.3 更新獲得 Siri AI 測試版：Apple 於 12/14 推出，一句話就能同時操作多個配件與場景；更新說明未提到 Matter 或 Thread，歐盟仍無法使用 Siri AI。",
+          "sourceName": "matterhome.io",
+          "source": "https://matterhome.io/news/apple-27-3-updates-homepod-mini-2-siri-ai-home-collection"
         }
       ]
     },
@@ -58,19 +58,19 @@
       "title": "無人機系統",
       "items": [
         {
-          "text": "FAA 錯過 12/7 國會期限，Part 108 BVLOS 最終規則仍未出爐：依 2024 年 FAA 授權法，超視距（BVLOS）最終規則應於 12 月 7 日前發布，但至今無公布日期，2027 年初的 BVLOS 任務仍需走現行豁免審批。",
-          "sourceName": "UAV Coach",
-          "source": "https://uavcoach.com/faa-misses-part-108-deadline/"
+          "text": "美國 Part 108 超視距規則通過白宮審查，內容有修改：審查於 12/22 結束，但修改處未公開，規則也尚未公布或生效；業者目前仍須逐案申請。聯邦公報下次更新待公布文件是美東 12/28 上午。",
+          "sourceName": "DroneXL",
+          "source": "https://dronexl.co/2026/12/24/part-108-clears-white-house-review-with-changes/"
         },
         {
-          "text": "Part 108 草案仍卡在白宮 OIRA 審查，業界呼籲法規確定性：草案自 7 月送交白宮資訊及法規事務辦公室後仍在審查，AUVSI 等產業團體要求政府盡速定案，給 BVLOS 與第三方交通管理服務明確規則。",
-          "sourceName": "The Drone U",
-          "source": "https://www.thedroneu.com/blog/faa-part-108-bvlos-deadline-passes-final-rule-still-at-oira-auvsi/"
-        },
-        {
-          "text": "Wing 與 DoorDash 宣布 2027 年無人機外送擴展到 10 大都會：雙方 12 月 7 日宣布，2027 年將把無人機外送合作擴大到全美 10 個主要都會區、共 50 個社區。",
+          "text": "愛達荷州 Nampa 市暫停受理新的無人機配送據點：市議會 12/21 全票通過，為期 182 天；居民反映噪音、隱私與安全問題。Amazon 既有配送不受影響，波特蘭日前也通過 120 天的類似措施。",
           "sourceName": "DroneLife",
-          "source": "https://dronelife.com/tag/last-mile-delivery/"
+          "source": "https://dronelife.com/2026/12/23/nampa-drone-delivery-moratorium/"
+        },
+        {
+          "text": "DJI 對 FCC 的訴訟：法院排定 2 月處理緊急聲請：第九巡迴法院把 DJI 要求 FCC 儘速裁決的聲請排入 2027 年 2 月；FCC 則表示，打算在 2 月底前就管制清單一案做出決定。",
+          "sourceName": "DroneXL",
+          "source": "https://dronexl.co/2026/12/24/dji-ninth-circuit-stays-lawsuit-expedites-mandamus-february-2027/"
         }
       ]
     },
@@ -80,19 +80,19 @@
       "title": "冰島旅行",
       "items": [
         {
-          "text": "冰島 11 月外國旅客出境 14.3 萬人次：冰島觀光局 12 月 10 日公布，11 月經凱夫拉維克機場出境的外國旅客約 14.3 萬人次，進入冬季極光淡季。",
-          "sourceName": "Ferðamálastofa 冰島觀光局",
-          "source": "https://www.ferdamalastofa.is/en/news"
+          "text": "耶誕節冰島北部強風降雪，長途自駕先緩一緩：氣象局預報 25 日清晨起北部西南風每秒 15–23 公尺，有雪或雨雪。旅遊媒體建議下午以後再上路，北部山路留到週六；行前查 umferdin.is。",
+          "sourceName": "Deep Arrival",
+          "source": "https://deeparrival.com/news/iceland-severe-gales-christmas-eve-ring-road-december-24-25-2026/"
         },
         {
-          "text": "凱夫拉維克機場預估 2027 年旅客 790 萬人次、成長 3.9%：KEF 機場最新預測 2027 年總旅客量約 790 萬人次，較今年成長 3.9%，顯示赴冰島需求維持穩定。",
-          "sourceName": "CAPA",
-          "source": "https://centreforaviation.com/news/reykjavik-keflavik-international-airport-forecasts-79m-pax-in-2027-up-39-1382877"
+          "text": "阿克雷里 Hlíðarfjall 滑雪場 12/23 開放：首日開放下層區域的 4 條纜索設施，上層仍關閉。積雪偏薄，雪下可能藏有岩石；耶誕假期的開放狀況請先查滑雪場當日公告。",
+          "sourceName": "Iceland Review",
+          "source": "https://www.icelandreview.com/news/hlidarfjall-akureyri-ski-season-opens-december-2026/"
         },
         {
-          "text": "雷克雅維克耶誕散步與跨年營火活動，12/26–30 交通照常：Icelandia 公布節慶班表：12 月特定日期有雷克雅維克耶誕散步導覽，12 月 31 日可參加跨年營火；12 月 26–30 日接駁全部照常行駛。",
-          "sourceName": "Icelandia",
-          "source": "https://www.icelandia.com/newsroom"
+          "text": "Icelandair 飛行員投票通過新約，效期到 2028 年底：12/22 公布結果，確認 12/11 達成的協議，當時工會已取消預定罷工。勞資面趨於穩定，但航班仍可能受天候影響。",
+          "sourceName": "Iceland Review",
+          "source": "https://www.icelandreview.com/news/icelandair-pilots-ratify-agreement-december-2026/"
         }
       ]
     },
@@ -102,19 +102,19 @@
       "title": "攝影",
       "items": [
         {
-          "text": "Fujifilm X-T6 登場，12 月罕見兩天三台新機：Fujifilm X-T6 延續 4020 萬畫素 APS-C 感光元件，強化自動對焦與機身設計；DPReview 形容這是今年最瘋狂的新機週之一。",
-          "sourceName": "DPReview",
-          "source": "https://www.dpreview.com/?p=684886"
+          "text": "AI 影像氾濫，攝影師開始「自證清白」：常見做法有三種：保留 RAW 檔、分享拍攝花絮，或用手機翻拍相機螢幕上的同一畫面。作者建議，平時就順手留下幾張拍攝過程的紀錄。",
+          "sourceName": "PetaPixel",
+          "source": "https://petapixel.com/2026/12/22/in-2026-being-a-photographer-means-proving-youre-real/"
         },
         {
-          "text": "Nikon Z70 發表：4100 萬畫素 DX 專業機與全新操控系統：被視為「無反版 D500」的 Nikon Z70 正式推出，採 4100 萬畫素 APS-C（DX）感光元件與全新操控設計。",
+          "text": "Panasonic Lumix S1H 在日本通路列為停產：Kitamura Camera 與 Map Camera 都已更新標示，後者仍有少量庫存。這台 2019 年的全片幅機以錄影見長，據報是首款獲 Netflix 認可拍攝原創作品的無反相機。",
+          "sourceName": "Photo Rumors",
+          "source": "https://photorumors.com/2026/12/23/panasonic-lumix-s1h-camera-is-now-listed-as-discontinued-in-japan/"
+        },
+        {
+          "text": "Canon 日本月底終止四款舊相機的維修服務：包括 PowerShot SX620 HS、SX430，以及 IXUS 175、185，都是 2016–2017 年機種。手邊還有這些相機、想送修的人，請先向當地 Canon 確認期限。",
           "sourceName": "Digital Camera World",
-          "source": "https://www.digitalcameraworld.com/uk/archive/2026/12"
-        },
-        {
-          "text": "紐約時報禁止攝影師使用 Photoshop 2027：因無法清楚分辨哪些功能使用生成式 AI，紐時依其新聞照片不得增刪移動內容的倫理規範，暫禁攝影師使用 Photoshop 2027。",
-          "sourceName": "Adorama ALC",
-          "source": "https://www.adorama.com/alc/2026-wrap-up/"
+          "source": "https://www.digitalcameraworld.com/cameras/compact-cameras/rip-canon-is-killing-a-bunch-of-compact-cameras-this-month"
         }
       ]
     },
@@ -124,19 +124,19 @@
       "title": "薩克斯風",
       "items": [
         {
-          "text": "放克薩克斯風先驅 Maceo Parker 辭世：曾任 James Brown 樂團薩克斯風手、開創靈魂與放克樂風的 Maceo Parker 辭世，其 1990 年專輯《Roots Revisited》奠定個人地位。",
-          "sourceName": "DownBeat",
-          "source": "https://downbeat.com/news/detail/its-a-kirk-whalum-christmas"
+          "text": "《迴響》陳品樺薩克斯風獨奏會，1/10 國家演奏廳：與鋼琴家王亞文合作，曲目含 Karel Husa《Postcard from Home》、多首臺灣首演作品，以及一首委託創作的世界首演。",
+          "sourceName": "OPENTIX",
+          "source": "https://www.opentix.life/event/2102676808717668353"
         },
         {
-          "text": "《Sax World Vol. 43》12/14 上市，Rayleigh 登封面：日本薩克斯風專刊最新一期由 Rayleigh 擔綱封面，專題揭露她 12 月 16 日發行第二張專輯的幕後故事，並試奏電子薩克斯風 Travel Sax 2。",
-          "sourceName": "Sound House",
-          "source": "https://www.soundhouse.co.jp/en/news/detail?NewsNo=24751"
+          "text": "音準練習：每天 5 分鐘，跟著持續音吹長音：先花 2 分鐘對準同一個音，聽到「哇哇」的拍音就調整氣流與嘴型；再用 1 分鐘吹五度、三度、二度，最後 2 分鐘慢速音階（10/23 文章）。",
+          "sourceName": "James Sax Corner",
+          "source": "https://www.jamessaxcorner.com/blog/long-tones-with-a-drone-the-5-minute-routine-that-fixes-your-intonation"
         },
         {
-          "text": "Yamaha 數位薩克斯風 YDS-152／YDS-122 上市：Yamaha 新款數位薩克斯風 YDS-152 與 YDS-122 於 12 月 3 日發售，適合夜間靜音練習與入門玩家。",
-          "sourceName": "Sound House",
-          "source": "https://www.soundhouse.co.jp/en/news/detail?NewsNo=24149"
+          "text": "第 9 屆 Adolphe Sax 國際大賽：預選影片 2/24 截止：2027/10/25–11/6 在比利時迪南舉行，限 1997/1/1 以後出生者參加；六位決賽者將與列日皇家愛樂合作，獎金 3,000 至 10,000 歐元。",
+          "sourceName": "Institut de Musique de Paris",
+          "source": "https://institutdemusiquedeparis.com/en/the-international-adolphe-sax-competition-in-dinant/"
         }
       ]
     },
@@ -146,19 +146,19 @@
       "title": "網球",
       "items": [
         {
-          "text": "Landaluce 不敗之姿奪 Next Gen ATP Finals 冠軍：20 歲西班牙頭號種子 Landaluce 在義大利 Reggio Calabria 決賽以 4-0、4-2、3-4(4)、4-2 擊敗 Darwin Blanch，成為繼 Alcaraz 後第二位西班牙得主。",
-          "sourceName": "ATP Tour",
-          "source": "https://www.atptour.com/en/news/landaluce-blanch-next-gen-atp-finals-2026-final-sunday"
+          "text": "Six Kings Slam 開打時間：臺灣 12/28 凌晨 0:30：首戰 Medvedev 對 Musetti，Zverev 對 Ruud 不早於 2:00；Alcaraz、Djokovic 12/29 凌晨登場，決賽 12/31 不早於 2:00。Netflix 直播（時間由美東換算）。",
+          "sourceName": "EssentiallySports",
+          "source": "https://www.essentiallysports.com/tennis-news-carlos-alcaraz-novak-djokovic-elena-rybakina-more-full-tennis-schedule-before-the-twenty-twenty-seven-season-begins/"
         },
         {
-          "text": "ATP 通過雙打改革：2028 年起獎金占比 20% 降為 15%：大師賽雙打籤表回到 24 組，約 920 萬美元轉投單打資格賽與前段輪次，大師賽資格賽首輪獎金增逾 60%。",
-          "sourceName": "ATP Tour",
-          "source": "https://www.atptour.com/en/news/doubles-press-release-december-2026"
+          "text": "Draper 確定缺席 2027 澳網：左臂傷勢恢復中，不想一復出就打五盤三勝；他預計 1 月中下旬在歐洲開季，再逐步加量。這將是他連續第五項缺席的大滿貫。",
+          "sourceName": "TennisUpToDate",
+          "source": "https://tennisuptodate.com/atp/christmas-eve-blow-for-british-tennis-as-jack-draper-confirms-withdrawal-from-fifth-consecutive-grand-slam"
         },
         {
-          "text": "Kyrgios 禁賽後 12/12 於墨爾本低階賽事復出：Kyrgios 選擇在墨爾本一項團隊型低階賽事重返賽場，目標爭取澳網參賽外卡。",
-          "sourceName": "Ahram Online / AFP",
-          "source": "https://english.ahram.org.eg/News/585083.aspx"
+          "text": "運動傷害專家：網球傷兵潮多屬「負荷問題」：Kitman Labs 創辦人 Stephen Smith 指出，骨骼需要時間適應負荷，現行賽程卻沒留下足夠的恢復期；Draper 的手臂與 Sinner 的髂脛束傷勢都屬此類。",
+          "sourceName": "Tennis365",
+          "source": "https://www.tennis365.com/tennis-features/leading-expert-warns-tennis-injury-crisis-worse-interview-alcaraz-sinner-raducanu"
         }
       ]
     }
@@ -186,17 +186,17 @@
     }
   ],
   "highlights": [
-    "Agri Spray Drones 發表 2027 年款 AGRI 225 噴灑無人機",
-    "Home Assistant 2026.12 把 Matter 支援擴及車庫門與大門",
-    "FAA 錯過 12/7 國會期限，Part 108 BVLOS 最終規則仍未出爐",
-    "冰島 11 月外國旅客出境 14.3 萬人次"
+    "美國 FCC 下禁售令",
+    "Shelly 八款 Gen4 裝置可試用 Matter over Thread",
+    "美國 Part 108 超視距規則通過白宮審查，內容有修改",
+    "耶誕節冰島北部強風降雪，長途自駕先緩一緩"
   ],
   "cover": {
     "title": "今日日報封面",
-    "drive": "",
-    "local": "assets/rabbit-reading.jpeg"
+    "local": "assets/rabbit-reading.jpeg",
+    "drive": ""
   },
-  "source": "https://docs.google.com/document/d/1zQRpHhExK57nWyYjuIGmmcwm85MmjWAPC5pW6Q5Pyx8/edit?usp=drivesdk",
+  "source": "https://docs.google.com/document/d/1-AgePV8TBg_oTqBHoeFasDBl_9h-dtsZrM_EJTuD7aE/edit?usp=drivesdk",
   "note": "每日日報彙整科技與生活動態，每則附原始來源連結。完整內容以 Google Drive 當日日報原文為準；本頁為一頁式彙整呈現。",
-  "updatedAt": "2026-12-19T23:20:54.009Z"
+  "updatedAt": "2026-12-26T02:02:21.401Z"
 }

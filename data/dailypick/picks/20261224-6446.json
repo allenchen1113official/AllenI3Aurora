@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-24",
+  "dateLabel": "2026.12.24",
+  "basis": "12/24（週四）",
+  "code": "6446",
+  "name": "藥華藥",
+  "market": "TWSE",
+  "industry": "生技醫療業",
+  "score": 68.9,
+  "light": "黃燈",
+  "rating": "中性",
+  "tone": "yellow",
+  "quality": 82.6,
+  "timing": 60.8,
+  "risk": 65.3,
+  "coverage": 0.917,
+  "action": "觀察",
+  "id": "20261224-6446",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261224-6446",
+  "headline": "藥華藥6446健檢68.9分：6 個面向達 70 分｜品質與走勢為何同步轉強？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 1440,
+  "chgPct": "-0.35%",
+  "strongest": {
+    "name": "基本面",
+    "score": 98.9
+  },
+  "weakest": {
+    "name": "估值面",
+    "score": 21.8
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 98.9
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 87.3
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 69.1
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 70.8
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 73.8
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 21.8
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 39.5
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 71.8
+    },
+    {
+      "code": "D09",
+      "name": "公司治理面",
+      "score": 65
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 76.8
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 47.9
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 25
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 98.9,
+      "points": [
+        "11月營收 31.37 億元，年增 101.96%、月增 10.6%",
+        "單季 EPS 7.08 元（去年同季 3.59 元）、累計 18.43 元",
+        "單季毛利率 96.84%（上季 94.23%、去年同季 91.58%）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 87.3,
+      "points": [
+        "近 5 日外資 +2,280 張、投信 +1,570 張、自營商 +109 張",
+        "千張大戶 42.57% → 42.84%；"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 69.1,
+      "points": [
+        "月線 1274.25、季線 1232.75；均線糾結；RSI 64.36",
+        "個股 +22.6%／大盤 -2.8%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 21.8,
+      "points": [
+        "本益比 65.72 倍、淨值比 14.58 倍、殖利率 0.18%",
+        "合理價 1,210.6＝本益比法 1,301.2（近四季 EPS 23.37 × 一年本益比中位數 55.7）×50% ＋ 淨值比法 1,120.0（每股淨值 × 一年淨值比中位數 11.34）×50%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 39.5 分：加權指數 38,040；MA20 38,931、MA60 42,645；20 日 -2.8%",
+        "風險面 71.8 分（越高越安全）：近一年最大回撤 -32.18%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 1210,
+    "entryLow": 1235,
+    "entryHigh": 1310,
+    "stop": 1125,
+    "tp1": 1695,
+    "target": 1360
+  },
+  "indicators": "共 101 項指標：官方資料重算 59 項、AI 依公開資訊評估 30 項（圖卡標 ◇）、資料未取得 12 項（不當 0 分）。資料完整度 92%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261224/_publish/6446_FB_1200x630_20261224.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261224/_publish/6446_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261224.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261224/_publish/6446_IG_2_D01-D04_1080x1350_20261224.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261224/_publish/6446_IG_3_D05-D08_1080x1350_20261224.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261224/_publish/6446_IG_4_D09-D12_1080x1350_20261224.jpg"
+    }
+  ],
+  "summary": "藥華藥（6446）12 面向健檢：綜合 68.9 分、黃燈・中性，模型判讀「觀察」；品質 82.6／時機 60.8／安全 65.3；最強 基本面 98.9 分、最弱 估值面 21.8 分；資料基準 12/24（週四）收盤，非投資建議。",
+  "hashtags": "#藥華藥 #6446 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
+}

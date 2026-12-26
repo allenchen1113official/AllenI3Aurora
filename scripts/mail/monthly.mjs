@@ -3,7 +3,7 @@
    純邏輯（與 Firestore／SMTP 解耦），比照 core.mjs 的週報：selectWeekly／runWeekly／runWeeklyAuto。
    寄送紀錄 aurora_campaigns/月報-monthly-<YYYYMM>。
    ===================================================================== */
-import { targetsFor, unsubHeaders, isTransportError, taipeiParts, postPublished, MAX_PER_RUN, SEND_INTERVAL_MS } from "./core.mjs";
+import { topicTargets, unsubHeaders, isTransportError, taipeiParts, postPublished, MAX_PER_RUN, SEND_INTERVAL_MS } from "./core.mjs";
 import { monthlyMail } from "./template.mjs";
 
 export function selectMonthly(data, no = "") {
@@ -33,12 +33,12 @@ export async function runMonthly({
     log(`試寄完成 → ${testTo}（未寫入寄送紀錄）`);
     return { test: true, issue: { kind: "月報", no: `monthly-${mo.month}` } };
   }
-  const targets = targetsFor(await store.listByField("status", "confirmed"), "月報");
+  const targets = topicTargets(await store.listByField("status", "confirmed"), "月報", "aurora");
   const campaignId = `月報-monthly-${mo.month}`;
   const camp = (await store.getCampaign(campaignId)) || null;
   const already = new Set((camp && camp.sentTo) || []);
   const queue = targets.filter((r) => !already.has(r.email));
-  log(`訂閱月報：${targets.length} 人；已寄過 ${already.size} 人；本輪待寄 ${queue.length} 人`);
+  log(`訂閱艾倫極光月報：${targets.length} 人；已寄過 ${already.size} 人；本輪待寄 ${queue.length} 人`);
   if (!queue.length) return { done: true, sent: 0, remain: 0, targets: targets.length };
   const sentNow = [], failures = [];
   for (const r of queue.slice(0, maxPerRun)) {

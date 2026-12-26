@@ -339,15 +339,34 @@ function HubGrowth({ g }) {
   );
 }
 
+/* hub-perf:start 純函式，測試 scripts/social/insights.test.mjs */
+/* 只加總讀得到的值；全部讀不到時為 null（顯示「—」，不當成 0） */
+function hubSumKnown(vals) {
+  const xs = vals.filter((v) => v != null);
+  return xs.length ? xs.reduce((a, v) => a + (Number(v) || 0), 0) : null;
+}
+function hubPerf(rows, channels) {
+  const per = channels.map((ch) => {
+    const xs = rows.map((r) => r.stats.channels && r.stats.channels[ch]).filter(Boolean);
+    return { ch, posts: xs.length, reachPosts: xs.filter((x) => x.reach != null).length, reach: hubSumKnown(xs.map((x) => x.reach)), eng: hubSumKnown(xs.map((x) => x.engagement)) };
+  }).filter((x) => x.posts);
+  return { per, reach: hubSumKnown(per.map((x) => x.reach)), eng: hubSumKnown(per.map((x) => x.eng)) };
+}
+/* 數字不完整時的說明；missing 由 sync-insights.mjs 寫入 aurora_social_meta/insights */
+function hubPerfNotes(missing) {
+  const m = missing || {}, out = [];
+  if (m.fb && m.fb.length) out.push(`FB 目前只計入 Reels 觀看、按讚、留言與貼文分享；一般貼文的${[m.fb.includes("read_insights") && "觸及", m.fb.includes("pages_read_user_content") && "心情與留言"].filter(Boolean).join("、")}讀不到，粉專 Token 缺 ${m.fb.join("、")}`);
+  if (m.ig && m.ig.length) out.push(`IG 觸及讀不到，IG_TOKEN 可能缺 ${m.ig.join("、")}`);
+  return out;
+}
+/* hub-perf:end */
+
 /* 近 30 天成效：總觸及／總互動與各平台明細（資料由每日同步寫入） */
 function HubPerformance({ list, ins }) {
   const since = Date.now() - 30 * DAY;
   const rows = list.filter((r) => r.stats && Date.parse(hubWhen(r)) >= since);
-  const sum = (f) => rows.reduce((a, r) => a + (Number(f(r)) || 0), 0);
-  const per = HUB_LIVE.map((ch) => {
-    const xs = rows.map((r) => r.stats.channels && r.stats.channels[ch]).filter(Boolean);
-    return { ch, posts: xs.length, reach: xs.reduce((a, x) => a + (Number(x.reach) || 0), 0), eng: xs.reduce((a, x) => a + (Number(x.engagement) || 0), 0) };
-  }).filter((x) => x.posts);
+  const { per, reach, eng } = hubPerf(rows, HUB_LIVE);
+  const notes = hubPerfNotes(ins && ins.missing);
   const synced = ins && ins.lastRunAt;
   return (
     <section aria-label="近 30 天成效" style={{ ...card, padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
@@ -358,20 +377,21 @@ function HubPerformance({ list, ins }) {
       {!rows.length ? <div style={{ ...muted, padding: "6px 0" }}>還沒有成效資料。貼文發布後，下一次每日同步就會出現觸及與互動數字。</div> : (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, alignItems: "flex-end" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 12, color: "var(--text-3)" }}>總觸及</span>
-            <strong style={{ fontFamily: "var(--font-display)", fontSize: 26, color: "var(--text-1)" }}>{fmtN(sum((r) => r.stats.reach))}</strong></div>
+            <strong style={{ fontFamily: "var(--font-display)", fontSize: 26, color: "var(--text-1)" }}>{fmtN(reach)}</strong></div>
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 12, color: "var(--text-3)" }}>總互動</span>
-            <strong style={{ fontFamily: "var(--font-display)", fontSize: 26, color: "var(--text-1)" }}>{fmtN(sum((r) => r.stats.engagement))}</strong></div>
+            <strong style={{ fontFamily: "var(--font-display)", fontSize: 26, color: "var(--text-1)" }}>{fmtN(eng)}</strong></div>
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 12, color: "var(--text-3)" }}>篇數</span>
             <strong style={{ fontFamily: "var(--font-display)", fontSize: 26, color: "var(--text-1)" }}>{rows.length}</strong></div>
           <span style={{ flex: 1 }} />
           {per.map((x) => (
-            <div key={x.ch} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div key={x.ch} style={{ display: "flex", alignItems: "center", gap: 8 }} title={`${x.posts} 篇，其中 ${x.reachPosts} 篇有觸及數字`}>
               <PfChip pf={HUB_PF.find((p) => p.id === x.ch)} size={24} />
               <span style={{ fontSize: 12.5, color: "var(--text-2)", fontFamily: "var(--font-mono)" }}>觸及 {fmtN(x.reach)} · 互動 {fmtN(x.eng)}</span>
             </div>
           ))}
         </div>
       )}
+      {notes.map((t) => <div key={t} style={{ ...muted, fontSize: 12, lineHeight: 1.6 }}>{t}</div>)}
     </section>
   );
 }
@@ -403,7 +423,7 @@ function HubTable({ rows, openPost, empty, compact, selected, onToggle, onToggle
   const stick = { position: "sticky", right: 0, background: "var(--night-800)", boxShadow: "-8px 0 10px -8px rgba(0,0,0,.6)" };
   const actLabel = (st) => st === "review" ? "審核" : st === "draft" || st === "rejected" ? "繼續編輯" : st === "failed" ? "查看重試" : "檢視";
   const thumb = (r, size) => r.imageUrl
-    ? <img src={r.imageUrl} alt="" style={{ width: size, height: size, borderRadius: "var(--radius-md)", objectFit: "cover", flex: "none", background: "var(--night-700)" }} />
+    ? <img src={r.imageUrl} alt="" loading="lazy" decoding="async" style={{ width: size, height: size, borderRadius: "var(--radius-md)", objectFit: "cover", flex: "none", background: "var(--night-700)" }} />
     : <span aria-hidden="true" style={{ width: size, height: size, borderRadius: "var(--radius-md)", flex: "none", background: "var(--aurora-gradient-soft)" }} />;
   const sub = (r, err, withCat) => err || [(withCat && hubCatLabel(r.hub)) || "", hubArchived(r) ? "已封存" : "", "更新於 " + tpMdHm(r.updatedAt || r.createdAt)].filter(Boolean).join(" · ");
   const ellip = { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };
@@ -633,7 +653,7 @@ function hubFromPost(r) {
   const fbCap = String((r.fb && r.fb.caption) || "").trim();
   const own = (c) => { const x = r[c] && r[c].enabled !== false ? String(r[c].caption || "").trim() : ""; return x && x !== fbCap ? x : ""; };
   const imgs = hubImgsOf(r);
-  return { __new: false, id: r.id, title: r.title || "", body: sp ? sp.body : h.body != null ? h.body : "", hashtags: (sp && sp.tags) || h.hashtags || "",
+  return { __new: false, id: r.id, updatedAt: r.updatedAt || "", title: r.title || "", body: sp ? sp.body : h.body != null ? h.body : "", hashtags: (sp && sp.tags) || h.hashtags || "",
     categories: hubCatsOf(h), catAuto: false, imageUrl: r.imageUrl || "", link: (r.fb && r.fb.link) || hubDefaultLink(r), note: r.note || "",
     imgs, imgPool: hubUniq([...imgs.fb, ...imgs.ig, ...imgs.th, r.imageUrl || ""]), source: r.source || null,
     platforms: Object.assign({ ig: false, th: false, yt: false, pc: false }, h.platforms || {},
@@ -751,7 +771,7 @@ function HubComposer({ init, reload, flash, go }) {
     try {
       let id = s.id;
       if (s.__new) {
-        const ref = await db.collection(SOC_COLL).add({
+        const doc = {
           title: s.title, imageUrl: hubThumb(s), note: s.note, scheduledAt: "", queueState: "draft", source: { type: "hub" },
           fb: { enabled: !!s.platforms.fb, caption: hubText(s, "fb"), link: s.link.trim(), imageUrls: s.imgs.fb, state: "draft", attempts: 0, error: null, postId: null },
           ig: { enabled: !!s.platforms.ig, caption: hubText(s, "ig"), imageUrls: s.imgs.ig, state: "draft", attempts: 0, error: null },
@@ -759,8 +779,9 @@ function HubComposer({ init, reload, flash, go }) {
           yt: { enabled: !!s.platforms.yt, caption: hubText(s, "yt"), ...ytFields(), state: "draft", attempts: 0, error: null, videoId: null },
           pc: { enabled: !!s.platforms.pc, caption: hubText(s, "pc"), ...pcFields(), state: "draft", attempts: 0, error: null },
           lock: { by: null, at: null }, hub: hubField(stage), createdAt: now, updatedAt: now,
-        });
-        id = ref.id;
+        };
+        id = (await db.collection(SOC_COLL).add(doc)).id;
+        socStore.put(id, doc);
       } else {
         const upd = { title: s.title, imageUrl: hubThumb(s), "fb.enabled": !!s.platforms.fb, "fb.caption": hubText(s, "fb"), "fb.link": s.link.trim(), hub: hubField(stage), updatedAt: now };
         for (const [ch] of HUB_IMG_CH) upd[ch + ".imageUrls"] = s.imgs[ch]; // 圖卡欄位（人工換圖）
@@ -768,11 +789,10 @@ function HubComposer({ init, reload, flash, go }) {
         for (const [k, v] of Object.entries(ytFields())) upd["yt." + k] = v;
         for (const [k, v] of Object.entries(pcFields())) upd["pc." + k] = v;
         if (s.queueState === "rejected") upd.queueState = "draft"; // 退回後重新編修，回到佇列
-        await db.collection(SOC_COLL).doc(id).update(upd);
+        await socStore.guardedUpdate(id, s.updatedAt, upd); // 版本不符（別處更新過）會丟錯，不覆蓋
       }
-      setS((x) => ({ ...x, __new: false, id, queueState: x.queueState === "rejected" ? "draft" : x.queueState }));
-      await reload();
-      setBusy(false); return id;
+      setS((x) => ({ ...x, __new: false, id, updatedAt: now, queueState: x.queueState === "rejected" ? "draft" : x.queueState }));
+      setBusy(false); return { id, updatedAt: now };
     } catch (ex) { setErr("儲存失敗：" + errText(ex)); setBusy(false); return false; }
   };
 
@@ -826,15 +846,15 @@ function HubComposer({ init, reload, flash, go }) {
       if (!iso) { setErr("請先選擇發布時間。"); return; }
       if (Date.parse(iso) < Date.now() - 60000) { setErr("發布時間已過；若要馬上發，請改選「立即發布」。"); return; }
     }
-    const id = await save("review");
-    if (!id) return;
+    const saved = await save("review");
+    if (!saved) return;
     setBusy(true);
     try {
       const upd = { scheduledAt: iso, queueState: "pending", "review.approvedAt": new Date().toISOString(), "review.by": who, lock: { by: null, at: null }, updatedAt: new Date().toISOString() };
       for (const ch of toSend) Object.assign(upd, { [ch + ".state"]: "approved", [ch + ".attempts"]: 0, [ch + ".error"]: null }, ch === "fb" || ch === "pc" ? {} : ch === "yt" ? { "yt.uploadUri": null } : { [ch + ".containerId"]: null });
-      await db.collection(SOC_COLL).doc(id).update(upd);
+      await socStore.guardedUpdate(saved.id, saved.updatedAt, upd);
       if (window.socRequestPublishRun) await window.socRequestPublishRun(who); // 請監控代理立即觸發 social-publish.yml
-      await reload();
+      reload(); // 背景同步，不擋畫面
       flash(s.mode === "now" ? "已核准立即發布 ✓ 排程器約 5 分鐘內送出" : `已核准 ✓ 將於 ${isoToTpInput(iso).replace("T", " ")}（台北）發布到 ${sendNames}`);
       go("calendar");
     } catch (ex) { setErr("核准失敗：" + errText(ex)); }
@@ -1053,8 +1073,7 @@ const HUB_OPS = {
       const now = new Date().toISOString();
       const upd = { scheduledAt: new Date(Date.parse(when)).toISOString(), queueState: "pending", "review.approvedAt": now, "review.by": who, lock: { by: null, at: null }, updatedAt: now };
       for (const ch of hubSendable(r)) Object.assign(upd, { [ch + ".state"]: "approved", [ch + ".attempts"]: 0, [ch + ".error"]: null }, ch === "fb" || ch === "pc" ? {} : ch === "yt" ? { "yt.uploadUri": null } : { [ch + ".containerId"]: null });
-      await db.collection(SOC_COLL).doc(r.id).update(upd);
-      return "";
+      return socStore.guardedUpdate(r.id, r.updatedAt, upd);
     },
   },
   /* 取消排程：尚未送出的退回草稿；已交給 Meta／平台處理中的改為取消請求，由排程器收尾 */
@@ -1062,7 +1081,8 @@ const HUB_OPS = {
     label: "取消排程",
     async run(r) {
       const ref = db.collection(SOC_COLL).doc(r.id);
-      return db.runTransaction(async (tx) => {
+      let after = null;
+      const why = await db.runTransaction(async (tx) => {
         const d = (await tx.get(ref)).data() || {};
         const lockAt = Date.parse((d.lock && d.lock.at) || "");
         if (d.lock && d.lock.by && isFinite(lockAt) && Date.now() - lockAt < 15 * 60000) return "排程器正在處理，稍後再試";
@@ -1080,8 +1100,11 @@ const HUB_OPS = {
         upd.queueState = states.includes("cancel_requested") ? "pending" : states.every((x) => x === "draft") ? "draft" : "done";
         upd.updatedAt = new Date().toISOString();
         tx.update(ref, upd);
+        after = socStore.applyPatch(d, upd);
         return "";
       });
+      if (!why && after) socStore.put(r.id, after);
+      return why;
     },
   },
   copy: {
@@ -1089,14 +1112,15 @@ const HUB_OPS = {
     async run(r) {
       const now = new Date().toISOString();
       const ch = (c, extra = {}) => ({ enabled: !!(r[c] && r[c].enabled !== false && (c === "fb" || r[c].enabled)), caption: (r[c] && r[c].caption) || "", state: "draft", attempts: 0, error: null, ...extra });
-      await db.collection(SOC_COLL).add({
+      const doc = {
         title: (r.title || "未命名") + "（複本）", imageUrl: r.imageUrl || "", note: "", scheduledAt: "", queueState: "draft",
         source: { type: "copy", from: r.id },
         fb: ch("fb", { link: (r.fb && r.fb.link) || "", postId: null }), ig: ch("ig"), th: ch("th"),
         yt: ch("yt", { title: (r.yt && r.yt.title) || "", videoUrl: (r.yt && r.yt.videoUrl) || "", privacy: (r.yt && r.yt.privacy) || "public", tags: (r.yt && r.yt.tags) || [], videoId: null }),
         pc: ch("pc", { title: (r.pc && r.pc.title) || "", audioUrl: (r.pc && r.pc.audioUrl) || "", audioDriveId: (r.pc && r.pc.audioDriveId) || "", link: (r.pc && r.pc.link) || "" }),
         lock: { by: null, at: null }, hub: { ...(r.hub || {}), stage: "draft", archived: false }, createdAt: now, updatedAt: now,
-      });
+      };
+      socStore.put((await db.collection(SOC_COLL).add(doc)).id, doc);
       return "";
     },
   },
@@ -1104,15 +1128,13 @@ const HUB_OPS = {
     label: "封存",
     async run(r) {
       if (hubBusy(r)) return "排程中的內容請先取消排程";
-      await db.collection(SOC_COLL).doc(r.id).update({ "hub.archived": true, updatedAt: new Date().toISOString() });
-      return "";
+      return socStore.guardedUpdate(r.id, r.updatedAt, { "hub.archived": true, updatedAt: new Date().toISOString() });
     },
   },
   unarchive: {
     label: "取消封存",
     async run(r) {
-      await db.collection(SOC_COLL).doc(r.id).update({ "hub.archived": false, updatedAt: new Date().toISOString() });
-      return "";
+      return socStore.guardedUpdate(r.id, r.updatedAt, { "hub.archived": false, updatedAt: new Date().toISOString() });
     },
   },
   remove: {
@@ -1121,7 +1143,7 @@ const HUB_OPS = {
       if (hubBusy(r)) return "排程中的內容請先取消排程";
       if (hubAnyPublished(r)) return "已發布的內容保留紀錄與成效，請改用封存";
       const ref = db.collection(SOC_COLL).doc(r.id);
-      await ref.delete();
+      await socStore.guardedUpdate(r.id, r.updatedAt, null);
       // 向伺服器確認真的刪掉了（離線或寫入被擋時不要回報成功）
       const after = await ref.get({ source: "server" });
       return after.exists ? "刪除未生效（伺服器上仍在），請重新整理後再試" : "";
@@ -1134,7 +1156,7 @@ function hubCsv(rows) {
   const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
   const head = ["標題", "分類", "平台", "排程/發布時間（台北）", "狀態", "觸及", "互動", "更新時間（台北）"];
   return "﻿" + [head, ...rows.map((r) => [r.title, hubCatLabel(r.hub, "/"), hubPlatforms(r).map((p) => p.short).join("/"), tpMdHm(hubWhen(r)), HUB_ST[hubStatus(r)].label,
-    r.stats && r.stats.reach != null ? r.stats.reach : "", r.stats ? r.stats.engagement : "", tpMdHm(r.updatedAt)])]
+    r.stats && r.stats.reach != null ? r.stats.reach : "", r.stats && r.stats.engagement != null ? r.stats.engagement : "", tpMdHm(r.updatedAt)])]
     .map((l) => l.map(esc).join(",")).join("\r\n");
 }
 function HubLibrary({ list, openPost, query, setQuery, reload }) {
@@ -1170,14 +1192,15 @@ function HubLibrary({ list, openPost, query, setQuery, reload }) {
     setBusy(true); setNote(null);
     const iso = tpInputToIso(when);
     let done = 0; const skipped = [];
-    for (const r of picked) {
+    // 每筆互不相干：一次送 5 筆，不必一筆等一筆
+    for (let i = 0; i < picked.length; i += 5) await Promise.all(picked.slice(i, i + 5).map(async (r) => {
       try {
         const why = await def.run(r, { iso, who });
         if (why) skipped.push(`「${r.title || "未命名"}」${why}`); else done++;
       } catch (ex) { skipped.push(`「${r.title || "未命名"}」失敗：${errText(ex)}`); }
-    }
+    }));
     if (op === "approve" && done && window.socRequestPublishRun) await window.socRequestPublishRun(who); // 立即觸發排程器
-    await reload();
+    reload(); // 背景同步；結果已套用在快取
     setSelected(new Set());
     setNote({ ok: done > 0, lines: [`${def.label}：完成 ${done} 筆` + (skipped.length ? `，略過 ${skipped.length} 筆` : "")].concat(skipped) });
     setBusy(false);
@@ -1881,6 +1904,73 @@ function HubYtProgress({ list }) {
    另建 reel_<來源id> 草稿送審；核准後排程器以 FB Reels API 發布。本分頁：開關、清單、預覽。
    ===================================================================== */
 const REELS_SETTINGS_DOC = "aurora_social_meta/reels_settings";
+/* 手動 Reels 送審：已做好的直式影片（https 可直接下載的 MP4，例如本站 assets/reels/manual/）建一筆 FB Reels 草稿，
+   欄位與 reels-core.mjs 的 buildReelPost 相同（fb.kind＝reel、只開 FB），核准後一樣由排程器以 FB Reels API 發布。 */
+const REEL_MANUAL_EMPTY = { title: "", videoUrl: "", coverUrl: "", caption: "", when: "" };
+function reelManualError(m) {
+  if (!m.title.trim()) return "請填寫標題。";
+  if (!/^https:\/\/\S+\.mp4(\?\S*)?$/i.test(m.videoUrl.trim())) return "影片網址需為 https:// 開頭、可直接下載的 .mp4。";
+  if (m.coverUrl.trim() && !/^https:\/\//i.test(m.coverUrl.trim())) return "封面網址需為 https:// 開頭。";
+  if (!m.caption.trim()) return "請填寫 Reels 說明文案。";
+  if (m.when && !localInputToIso(m.when)) return "預定時間格式不正確。";
+  return "";
+}
+function buildManualReelPost(m, nowIso) {
+  const caption = m.caption.trim(), videoUrl = m.videoUrl.trim(), coverUrl = m.coverUrl.trim();
+  const off = (extra = {}) => ({ enabled: false, caption: "", state: "draft", attempts: 0, error: null, ...extra });
+  return {
+    title: ("［Reels］" + m.title.trim()).slice(0, 120),
+    imageUrl: coverUrl,
+    note: "手動 Reels 送審（中控台「Reels」分頁）",
+    scheduledAt: m.when ? localInputToIso(m.when) : "",
+    queueState: "draft",
+    source: { type: "reel", srcId: null, manual: true },
+    fb: { enabled: true, kind: "reel", caption, videoUrl, coverUrl, state: "draft", attempts: 0, error: null, postId: null, link: "", imageUrls: [] },
+    ig: off({ containerId: null }), th: off({ containerId: null }), yt: off({ videoId: null }),
+    music: null,
+    lock: { by: null, at: null },
+    review: { approvedAt: null, by: null },
+    hub: { stage: "review", body: caption, hashtags: "", category: "理財",
+      platforms: { fb: true, ig: false, th: false, yt: false, pc: false }, variants: { fb: "", ig: "", th: "", yt: "", pc: "" } },
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  };
+}
+function HubReelManual({ owner, flash }) {
+  const [m, setM] = useState(REEL_MANUAL_EMPTY);
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const set = (k, v) => { setM((x) => ({ ...x, [k]: v })); setErr(""); };
+  const submit = async () => {
+    const e = reelManualError(m); if (e) { setErr(e); return; }
+    setBusy(true);
+    try {
+      const doc = buildManualReelPost(m, new Date().toISOString());
+      socStore.put((await db.collection(SOC_COLL).add(doc)).id, doc);
+      setM(REEL_MANUAL_EMPTY); flash("已建立 Reels 草稿，請到 PilotOne 審核");
+    } catch (ex) { setErr("建立失敗：" + errText(ex)); }
+    setBusy(false);
+  };
+  const row = { display: "flex", flexDirection: "column", gap: 4 };
+  return (
+    <section style={{ ...card, padding: 18, display: "flex", flexDirection: "column", gap: 10 }}>
+      <h3 style={h2s}>手動新增 Reels 送審</h3>
+      <span style={muted}>已做好的直式影片（1080x1920 MP4，需為 https 可直接下載的網址），建立一筆只發 FB Reels 的草稿；核准後依預定時間發布，未填時間則核准後立即發布。</span>
+      <div style={row}><label className="ad-lbl" htmlFor="reel-m-title">標題（後台辨識用）</label>
+        <input id="reel-m-title" className="ad-in" value={m.title} onChange={(e) => set("title", e.target.value)} /></div>
+      <div style={row}><label className="ad-lbl" htmlFor="reel-m-video">影片網址（.mp4）</label>
+        <input id="reel-m-video" className="ad-in" value={m.videoUrl} onChange={(e) => set("videoUrl", e.target.value)} placeholder="https://…/reel.mp4" /></div>
+      <div style={row}><label className="ad-lbl" htmlFor="reel-m-cover">封面圖網址（選填）</label>
+        <input id="reel-m-cover" className="ad-in" value={m.coverUrl} onChange={(e) => set("coverUrl", e.target.value)} placeholder="https://…/cover.jpg" /></div>
+      <div style={row}><label className="ad-lbl" htmlFor="reel-m-caption">Reels 說明文案</label>
+        <textarea id="reel-m-caption" className="ad-in" rows={7} value={m.caption} onChange={(e) => set("caption", e.target.value)} /></div>
+      <div style={row}><label className="ad-lbl" htmlFor="reel-m-when">預定發布時間（選填）</label>
+        <input id="reel-m-when" className="ad-in" type="datetime-local" value={m.when} onChange={(e) => set("when", e.target.value)} style={{ width: "auto" }} /></div>
+      {err ? <span style={{ fontSize: 12.5, color: "var(--danger)" }}>{err}</span> : null}
+      <div><button className="ad-btn primary" disabled={!owner || busy} onClick={submit} title={owner ? "" : "需管理者帳號"}>{busy ? "建立中…" : "建立草稿送審"}</button></div>
+    </section>
+  );
+}
 const REEL_STATE = { draft: "待審核", approved: "已核准・等待發布", publishing: "發布中", published: "已發布", failed: "失敗", cancel_requested: "取消中", skipped: "略過" };
 function HubReels({ list, flash }) {
   const [cfg, setCfg] = useState(null);
@@ -1916,6 +2006,7 @@ function HubReels({ list, flash }) {
           <a className="ad-btn primary" href={PILOTONE.url + "#review"} style={{ textDecoration: "none" }}>到 PilotOne 審核</a>
         </div>
       </section>
+      <HubReelManual owner={owner} flash={flash} />
       <section style={{ ...card, padding: 18, display: "flex", gap: 22, flexWrap: "wrap" }}>
         {[["待審核", count("draft")], ["等待發布", count("approved") + count("publishing")], ["已發布", count("published")], ["失敗", count("failed")]].map(([k, v]) => (
           <div key={k} style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 12, color: "var(--text-3)" }}>{k}</span>
@@ -1955,32 +2046,33 @@ const HUB_VIEWS = [
 
 function ContentHubPanel() {
   const [view, setView] = useState("dash");
-  const [list, setList] = useState(null);
   const [meta, setMeta] = useState(null);
   const [ins, setIns] = useState(null); // aurora_social_meta/insights：成效同步摘要
   const [growth, setGrowth] = useState(null); // aurora_social_meta/growth：AI3A Agent 成長看板
-  const [err, setErr] = useState("");
   const [toast, setToast] = useState("");
   const [draft, setDraft] = useState(hubBlank);
   const [query, setQuery] = useState("");
 
-  // 省 Firestore 讀取（2026-12-17）：預設只讀近 HUB_RECENT_DAYS 天有異動＋排程中（見 admin.jsx socLoadPosts），按「載入全部」才整包讀
+  // 省 Firestore 讀取（2026-12-17）：預設只讀近 HUB_RECENT_DAYS 天有異動＋排程中，按「載入全部」才整包讀；資料來自本機快取＋增量同步（admin.jsx 的 useSocPosts）
   const [loadAll, setLoadAll] = useState(false);
-  const load = useCallback(async () => {
-    setErr("");
-    try {
-      const docs = await socLoadPosts({ days: HUB_RECENT_DAYS, all: loadAll });
-      setList(docs.map((d) => Object.assign({ id: d.id }, d.data())));
-    } catch (ex) { setErr("讀取失敗：" + errText(ex)); setList([]); }
-    try { const m = await db.doc(SOC_META_DOC).get(); setMeta(m.exists ? m.data() : {}); } catch { setMeta({}); }
-    try { const m = await db.doc("aurora_social_meta/insights").get(); setIns(m.exists ? m.data() : {}); } catch { setIns({}); }
-    try { const m = await db.doc("aurora_social_meta/growth").get(); setGrowth(m.exists ? m.data() : null); } catch { setGrowth(null); }
-  }, [loadAll]);
-  useEffect(() => { load(); }, [load]);
+  const { rows: list, syncing, syncErr: err, reload: syncPosts } = useSocPosts({ days: HUB_RECENT_DAYS, all: loadAll });
+  const loadMeta = useCallback(async () => {
+    const one = async (path, put, none) => { try { const m = await db.doc(path).get(); put(m.exists ? m.data() : none); } catch { put(none); } };
+    await Promise.all([one(SOC_META_DOC, setMeta, {}), one("aurora_social_meta/insights", setIns, {}), one("aurora_social_meta/growth", setGrowth, null)]);
+  }, []);
+  useEffect(() => { loadMeta(); }, [loadMeta]);
+  const load = useCallback(async () => { await Promise.all([syncPosts(), loadMeta()]); }, [syncPosts, loadMeta]);
+  // 每日成效有新的一輪 → 清單同步完後在背景補抓，不擋畫面
+  const insAt = ins && ins.lastRunAt;
+  useEffect(() => { if (!syncing && insAt) socStore.syncStats(insAt).catch(() => {}); }, [syncing, insAt]);
 
   const flash = (m) => { setToast(m); setTimeout(() => setToast(""), 4200); };
   const live = (list || []).filter((r) => !hubArchived(r)); // 封存的內容只在內容庫「已封存」出現
-  const openPost = (r) => { setDraft(hubFromPost(r)); setView("compose"); setToast(""); };
+  const openPost = (r) => {
+    setDraft(hubFromPost(r)); setView("compose"); setToast("");
+    // 畫面先用快取；伺服器上若已是新版（別處剛更新），換成最新內容再編修
+    socStore.refreshOne(r.id).then((n) => { if (n && n.updatedAt !== r.updatedAt) setDraft((d) => (d.id === r.id && d.updatedAt === (r.updatedAt || "") ? hubFromPost(n) : d)); }).catch(() => {});
+  };
   const newPost = () => { setDraft(hubBlank()); setView("compose"); setToast(""); };
   const go = (v) => { if (v === "compose") newPost(); else setView(v); };
 
@@ -2005,6 +2097,7 @@ function ContentHubPanel() {
       </div>
       {err && <div style={{ color: "var(--danger)", fontSize: 13, marginBottom: 12 }}>{err}</div>}
       {toast && <div style={{ color: "var(--success)", fontSize: 13, marginBottom: 12 }}>{toast}</div>}
+      <SocSyncNote syncing={syncing} hasRows={!!list} />
       {list == null ? <div style={{ color: "var(--text-3)" }}>載入中…</div>
         : view === "dash" ? <HubDashboard list={live} meta={meta} ins={ins} growth={growth} go={go} openPost={openPost} />
         : view === "calendar" ? <HubCalendar list={live} openPost={openPost} newPost={newPost} />
@@ -2017,6 +2110,6 @@ function ContentHubPanel() {
   );
 }
 
-const HUB_RECENT_DAYS = 35; // 涵蓋儀表板／成效的近 30 天與排程日曆當月
+const HUB_RECENT_DAYS = SOC_SYNC_DAYS; // 涵蓋儀表板／成效的近 30 天與排程日曆當月
 window.ContentHubPanel = ContentHubPanel;
 })();

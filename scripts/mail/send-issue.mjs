@@ -10,12 +10,16 @@
      NL_NO        期號；留空＝該期別最新一期「可寄的」（草稿與未到時間的排程不算）
                   週報讀 data/weekly.json（艾倫極光週報）：留空＝最新一期，或填期別日期（20261128）／第幾週
                   月報讀 data/monthly.json（艾倫極光月報）：留空＝最新一期，或填月份（202611）／第幾期
+                  大戶籌碼週報讀 data/weekly-focus.json 的 whales[]：留空＝最新一期，或填期別日期（20261219）
+                  營收三升選股讀 data/revenue3up.json：留空＝最新一期，或填營收月份（202611）
+                  （兩者只寄給勾了該項的週報／月報讀者）
      NL_TEST_TO   只寄給這個地址（試寄，不寫寄送紀錄）
      MAIL_DRY_RUN=1  只列出收件人，不寄送
    ===================================================================== */
 import { readFileSync } from "node:fs";
 import { runIssue, runWeekly, maskedLog, maskEmails } from "./core.mjs";
 import { runMonthly } from "./monthly.mjs";
+import { runSeries, SERIES } from "./series.mjs";
 import { env, createFirestoreStore, createSmtpMailer } from "./adapters.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -37,6 +41,8 @@ async function main() {
   const local = (f) => async () => JSON.parse(readFileSync(new URL(`../../data/${f}`, import.meta.url), "utf8"));
   const r = kind === "週報" ? await runWeekly({ ...common, loadWeekly: local("weekly.json") })
     : kind === "月報" ? await runMonthly({ ...common, loadMonthly: local("monthly.json") })
+    : kind === "大戶籌碼週報" ? await runSeries({ ...common, def: SERIES.whale, load: local("weekly-focus.json") })
+    : kind === "營收三升選股" ? await runSeries({ ...common, def: SERIES.rev3, load: local("revenue3up.json") })
     : await runIssue({ ...common, kind });
   if (r.error) { console.log("::error::" + maskEmails(r.error)); process.exit(1); }
   if (r.test) return;

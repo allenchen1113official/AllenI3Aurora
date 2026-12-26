@@ -1,40 +1,40 @@
 {
-  "date": "2026.12.18",
-  "dateLabel": "2026.12.18（最新）",
-  "asOf": "2026.12.21",
+  "date": "2026.12.24",
+  "dateLabel": "2026.12.24（最新）",
+  "asOf": "2026.12.27",
   "taiex": {
     "name": "加權指數 TAIEX",
-    "index": "38,437.38",
-    "change": "+170.15",
-    "changePct": "+0.44%",
+    "index": "38,040.02",
+    "change": "+768.89",
+    "changePct": "+2.06%",
     "up": true
   },
   "tpex": {
     "name": "櫃買指數 TPEx",
-    "index": "",
+    "index": "290.22",
     "change": "",
-    "changePct": "",
+    "changePct": "+0.10%",
     "up": true
   },
-  "summary": "【上市熱力圖 社群文案 2026-12-18】，（資料：Yahoo奇摩股市收盤價逐檔核對；上市100檔中98檔已查證當日收盤，其餘退回類股平均），加權指數收38,437.38點、漲170.15點（+0.44%），成交1.02兆元；盤中衝高39,40…",
+  "summary": "加權指數收38,040.02點、漲768.89點（+2.06%），成交值5,732億元，電子權值股與AI伺服器、PCB族群領漲，記憶體與CPO概念股偏弱。，焦點：台積電(2330)收2,120元、+2.66%；台達電(2308)+4.55%；聯發科…",
   "hashtags": "#台股 #台股熱力圖 #市值熱力圖 #上市 #上櫃 #台積電 #台光電 #群聯 #AI伺服器 #記憶體 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "listed": {
     "title": "上市 · TWSE",
     "subtitle": "市值前 100 大代表股",
     "local": "assets/heatmap/twse-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1M8T8llr-maSyOkZ31-J0yoW7ekW_ETtm&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1n9O9O-k3PXOq3mw6kmpEt4u2S1bJhzaW&sz=w1600"
   },
   "otc": {
     "title": "上櫃 · TPEx",
     "subtitle": "市值前 50 大代表股",
     "local": "assets/heatmap/tpex-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=10cbUSyusxNon5u379zM-L4Ht_Arwcorn&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1VUHjKOHU_Xi-r9nUGRg6g5Mr6RR1DMAc&sz=w1600"
   },
-  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/18 收盤：加權指數收 38,437.38（+0.44%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261218）當日產出，資料僅供參考，不構成投資建議。",
-  "updatedAt": "2026-12-20T16:46:03.010Z",
+  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/24 收盤：加權指數收 38,040.02（+2.06%），櫃買指數收 290.22（+0.10%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261224）當日產出，資料僅供參考，不構成投資建議。",
+  "updatedAt": "2026-12-26T17:16:33.657Z",
   "notified": {
-    "date": "2026.12.18",
-    "at": "2026-12-18T11:00:52.012Z"
+    "date": "2026.12.24",
+    "at": "2026-12-24T10:57:49.627Z"
   },
-  "indexDate": "2026.12.18"
+  "indexDate": "2026.12.24"
 }

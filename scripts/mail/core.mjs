@@ -18,9 +18,16 @@
    ===================================================================== */
 
 import { stripInternal } from "./reader-safe.mjs";
-import { confirmMail, welcomeMail, duplicateMail, issueMail, digestMail, weeklyMail, manageUrl, DAILY_TOPICS, normalizeDaily } from "./template.mjs";
+import { confirmMail, welcomeMail, duplicateMail, issueMail, digestMail, weeklyMail, manageUrl, DAILY_TOPICS, normalizeDaily, normalizeWeekly, normalizeMonthly } from "./template.mjs";
 
-export { DAILY_TOPICS, normalizeDaily };
+export { DAILY_TOPICS, normalizeDaily, normalizeWeekly, normalizeMonthly };
+
+/* 週報／月報各項目的收件人（2026-12-20）：先依節奏（targetsFor），再看該項目有沒有勾。
+   kind＝"週報"｜"月報"，key＝WEEKLY_TOPICS／MONTHLY_TOPICS 的 k；沒有 weekly／monthly 欄位的舊訂閱＝全收。 */
+export function topicTargets(subs, kind, key) {
+  const norm = kind === "週報" ? (r) => normalizeWeekly(r.weekly) : (r) => normalizeMonthly(r.monthly);
+  return targetsFor(subs, kind).filter((r) => !!norm(r)[key]);
+}
 
 export const RESEND_COOLDOWN_MS = 10 * 60 * 1000;
 export const MAX_RETRIES = 3;
@@ -170,12 +177,12 @@ export async function runWeekly({
     log(`試寄完成 → ${testTo}（未寫入寄送紀錄）`);
     return { test: true, issue: { kind: "週報", no: `weekly-${wk.runDate}` } };
   }
-  const targets = targetsFor(await store.listByField("status", "confirmed"), "週報");
+  const targets = topicTargets(await store.listByField("status", "confirmed"), "週報", "aurora");
   const campaignId = `週報-weekly-${wk.runDate}`;
   const camp = (await store.getCampaign(campaignId)) || null;
   const already = new Set((camp && camp.sentTo) || []);
   const queue = targets.filter((r) => !already.has(r.email));
-  log(`訂閱週報：${targets.length} 人；已寄過 ${already.size} 人；本輪待寄 ${queue.length} 人`);
+  log(`訂閱艾倫極光週報：${targets.length} 人；已寄過 ${already.size} 人；本輪待寄 ${queue.length} 人`);
   if (!queue.length) return { done: true, sent: 0, remain: 0, targets: targets.length };
   const sentNow = [], failures = [];
   for (const r of queue.slice(0, maxPerRun)) {
@@ -319,6 +326,8 @@ export async function runTransactional({ store, mailer, now = () => new Date().t
       if (elder) {
         const merged = { cadence: normalizeCadence(rec.cadence), updatedAt: now() };
         if (rec.daily && typeof rec.daily === "object") merged.daily = normalizeDaily(rec.daily);
+        if (rec.weekly && typeof rec.weekly === "object") merged.weekly = normalizeWeekly(rec.weekly);
+        if (rec.monthly && typeof rec.monthly === "object") merged.monthly = normalizeMonthly(rec.monthly);
         const cooling = elder.confirmSentAt && nowMs() - Date.parse(elder.confirmSentAt) < RESEND_COOLDOWN_MS;
         if (cooling) { skipped++; }
         else {

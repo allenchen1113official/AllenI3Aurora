@@ -1,5 +1,41 @@
 [
   {
+    "no": "stockradar-20261223",
+    "kind": "選股",
+    "date": "2026.12.23",
+    "tone": "intelligence",
+    "title": "台股選股雷達 · TOP 10 訊號排行｜2026.12.23",
+    "desc": "台股選股雷達 TOP 10 2026…",
+    "cover": "https://drive.google.com/thumbnail?id=1Q6gcObEOMLE2-k5lROsXPBUvF7mxHKYo&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1Q6gcObEOMLE2-k5lROsXPBUvF7mxHKYo&sz=w1600",
+    "summary": "台股選股雷達 TOP 10 2026-12-23（星期三），▸ 收漲 3 檔：中華資安(7765) 9.93%（漲停）、東洋(4105) 2.00%、啟碁(6285) 0.89%，▸ 收跌 7 檔：盟立(2464) 7.85%、威強電(3022) …",
+    "items": 10
+  },
+  {
+    "no": "stockradar-20261222",
+    "kind": "選股",
+    "date": "2026.12.22",
+    "tone": "intelligence",
+    "title": "台股選股雷達 · TOP 10 訊號排行｜2026.12.22",
+    "desc": "台股選股雷達 TOP 10 2026…",
+    "cover": "https://drive.google.com/thumbnail?id=1v1NYJDDMIQdGZ4XjDYwAD1DXOyYH7ewW&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1v1NYJDDMIQdGZ4XjDYwAD1DXOyYH7ewW&sz=w1600",
+    "summary": "台股選股雷達 TOP 10 2026-12-22（星期二），▸ 達發(6526) 9.99%、瑞昱(2379) 9.96% 收盤近漲停，中華資安(7765) 8.29%、上銀(2049) 7.45%、儒鴻(1476) 1.54%、東洋(4105) …",
+    "items": 10
+  },
+  {
+    "no": "stockradar-20261218",
+    "kind": "選股",
+    "date": "2026.12.18",
+    "tone": "intelligence",
+    "title": "台股選股雷達 · TOP 10 訊號排行｜2026.12.18",
+    "desc": "台股選股雷達 TOP 10 2026…",
+    "cover": "https://drive.google.com/thumbnail?id=1e0H0HCBOaoaHUrFDdbPF2kAQLAzZf2_H&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1e0H0HCBOaoaHUrFDdbPF2kAQLAzZf2_H&sz=w1600",
+    "summary": "台股選股雷達 TOP 10 2026-12-18（星期五），▸ 盟立(2464) 9.97%、研華(2395) 9.92% 收盤近漲停，上銀(2049) 8.58%、瑞昱(2379) 3.38%、世芯-KY(3661) 2.34%、中華資安(776…",
+    "items": 10
+  },
+  {
     "no": "stockradar-20261217",
     "kind": "選股",
     "date": "2026.12.17",

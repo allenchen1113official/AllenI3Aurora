@@ -1,5 +1,57 @@
 [
   {
+    "no": "heatmap-20261223",
+    "kind": "熱力圖",
+    "date": "2026.12.23",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.23",
+    "cover": "https://drive.google.com/thumbnail?id=18AsbH9JE_v4yzkIa67nKg6Yu7k5PIrwr&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=18AsbH9JE_v4yzkIa67nKg6Yu7k5PIrwr&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=18AsbH9JE_v4yzkIa67nKg6Yu7k5PIrwr&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=1zMI7LjYBmF687wC0Nh5MPaSDKzk2o-M6&sz=w1600",
+    "summary": "美國晶片出口管制升級、輝達遭降評，費半前一夜重挫4.57%，加權指數收37,271.13點、跌1,396.36點（-3.61%），成交值7,081億元，失守38,000點。電子權值股與高價股重挫，生技、資安相對抗跌。，焦點個股：台積電 -3.73%…",
+    "items": 2
+  },
+  {
+    "no": "heatmap-20261222",
+    "kind": "熱力圖",
+    "date": "2026.12.22",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.22",
+    "cover": "https://drive.google.com/thumbnail?id=1l3AxDVz1-qFMICShdHTlvigI0ptdjMYK&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1l3AxDVz1-qFMICShdHTlvigI0ptdjMYK&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=1l3AxDVz1-qFMICShdHTlvigI0ptdjMYK&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=1qF4zYGUYWMN2KuAMu-rtbbviecbBQEAA&sz=w1600",
+    "summary": "美國國會通過晶片出口管制法案，電子權值股遭賣壓：加權指數收 38,667.49 點，下跌 853.20 點（-2.16%），失守月線與 3.9 萬關卡，成交值約 7,000 億元。上市前100大熱力圖一片綠，電子零組件類股平均約 -4.2%最重。，…",
+    "items": 2
+  },
+  {
+    "no": "heatmap-20261221",
+    "kind": "熱力圖",
+    "date": "2026.12.21",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.21",
+    "cover": "https://drive.google.com/thumbnail?id=1TTpF_013x17bgECk9-NmMRX07uzVH9PG&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1TTpF_013x17bgECk9-NmMRX07uzVH9PG&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=1TTpF_013x17bgECk9-NmMRX07uzVH9PG&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=1L08tNtJKQ1IskD2-IvU3HiukRt5_FuV0&sz=w1600",
+    "summary": "【上市熱力圖 社群文案 2026/12/21（週一） 12/22 補發】，加權指數 12/21 收 39,520.69 點，大漲 1,083.31 點（+2.82%），一般股票成交約 6,894 億元。半導體族群領軍，類股平均漲幅約 4.4%，面板…",
+    "items": 2
+  },
+  {
+    "no": "heatmap-20261218",
+    "kind": "熱力圖",
+    "date": "2026.12.18",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.18",
+    "cover": "https://drive.google.com/thumbnail?id=1M8T8llr-maSyOkZ31-J0yoW7ekW_ETtm&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1M8T8llr-maSyOkZ31-J0yoW7ekW_ETtm&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=1M8T8llr-maSyOkZ31-J0yoW7ekW_ETtm&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=10cbUSyusxNon5u379zM-L4Ht_Arwcorn&sz=w1600",
+    "summary": "【上市熱力圖 社群文案 2026-12-18】，（資料：Yahoo奇摩股市收盤價逐檔核對；上市100檔中98檔已查證當日收盤，其餘退回類股平均），加權指數收38,437.38點、漲170.15點（+0.44%），成交1.02兆元；盤中衝高39,40…",
+    "items": 2
+  },
+  {
     "no": "heatmap-20261217",
     "kind": "熱力圖",
     "date": "2026.12.17",
