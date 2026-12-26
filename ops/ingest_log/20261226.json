@@ -2,6 +2,26 @@
   "date": "2026-12-26",
   "posts": [
     {
+      "id": "cs_pn-ailanren-20261226_20261226",
+      "topic": "pn-ailanren-20261226",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-caijing-20261226_20261226",
       "topic": "pn-caijing-20261226",
       "queueState": "draft",
@@ -64,6 +84,20 @@
   ],
   "lastIngest": [
     {
+      "id": "cs_pn-ailanren-20261226_20261226",
+      "topic": "pn-ailanren-20261226",
+      "date": "20261226",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-26T20:03:18+08:00",
+      "title": "2027 上班族必學 8 個 AI 技能：不會寫程式，也能讓主管先找你",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-caijing-20261226_20261226",
       "topic": "pn-caijing-20261226",
       "date": "20261226",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-26T09:03:51.615Z"
+  "generatedAt": "2026-12-26T12:04:57.595Z"
 }
