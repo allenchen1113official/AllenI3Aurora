@@ -1,10 +1,10 @@
 {
-  "date": "2026.12.25",
-  "dateLabel": "2026/12/25（五）",
-  "asOf": "2026.12.25",
+  "date": "2026.12.26",
+  "dateLabel": "2026/12/26（六）",
+  "asOf": "2026.12.26",
   "title": "艾倫極光日報",
   "subtitle": "每日科技與生活動態",
-  "summary": "【日報】艾倫極光日報｜2026.12.25 美國無人機政策同時有鬆有緊：超視距飛行的 Part 108 規則通過白宮審查，但尚未公布或生效；FCC 則將禁止極飛 XAG 農噴機與 9 家 DJI 貼牌業者的新品銷售。冰島北部今天強風降雪，長途自駕宜延後。Six Kings Slam 則在臺灣時間 12/28 凌晨開打。 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+  "summary": "【日報】艾倫極光日報｜2026.12.26 科技、旅行、攝影與音樂的每日精選速報，用三分鐘掌握今天最值得知道的動態。洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
   "hashtags": "#艾倫極光日報 #日報 #智慧農業 #智慧家庭 #無人機 #冰島旅行 #攝影 #薩克斯風 #網球 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "focusNote": "美國無人機政策同時有鬆有緊：超視距飛行的 Part 108 規則通過白宮審查，但尚未公布或生效；FCC 則將禁止極飛 XAG 農噴機與 9 家 DJI 貼牌業者的新品銷售。冰島北部今天強風降雪，長途自駕宜延後。Six Kings Slam 則在臺灣時間 12/28 凌晨開打。",
   "sections": [
@@ -193,10 +193,10 @@
   ],
   "cover": {
     "title": "今日日報封面",
-    "drive": "",
-    "local": "assets/rabbit-reading.jpeg"
+    "local": "assets/rabbit-reading.jpeg",
+    "drive": ""
   },
   "source": "https://docs.google.com/document/d/1-AgePV8TBg_oTqBHoeFasDBl_9h-dtsZrM_EJTuD7aE/edit?usp=drivesdk",
   "note": "每日日報彙整科技與生活動態，每則附原始來源連結。完整內容以 Google Drive 當日日報原文為準；本頁為一頁式彙整呈現。",
-  "updatedAt": "2026-12-24T23:13:50.197Z"
+  "updatedAt": "2026-12-26T02:02:21.401Z"
 }
