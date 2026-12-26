@@ -1,27 +1,19 @@
 {
  "date": "2026-12-26",
  "asof": "2026-12-24",
- "updatedAt": "2026-12-25T16:42:11.215Z",
+ "updatedAt": "2026-12-26T09:53:08.463Z",
  "rule": "指定下一檔 → 優先組（上市市值前 100＋上櫃市值前 50，依市值）→ 其餘上市櫃普通股（依市值）；已分析不重複、略過者排除",
  "counts": {
   "total": 1998,
   "tier1": 150,
-  "done": 30,
-  "pending": 1965,
-  "tier1Pending": 120,
+  "done": 31,
+  "pending": 1964,
+  "tier1Pending": 119,
   "skipped": 0,
   "delisted": 3,
   "newToday": 0
  },
  "next": [
-  {
-   "code": "2603",
-   "name": "長榮",
-   "market": "TWSE",
-   "tier": 1,
-   "rank": 30,
-   "pinned": 0
-  },
   {
    "code": "2059",
    "name": "川湖",
@@ -93,6 +85,14 @@
    "tier": 1,
    "rank": 39,
    "pinned": 0
+  },
+  {
+   "code": "2344",
+   "name": "華邦電",
+   "market": "TWSE",
+   "tier": 1,
+   "rank": 40,
+   "pinned": 0
   }
  ],
  "newToday": [],
@@ -126,7 +126,7 @@
 {"code":"2886","name":"兆豐金","market":"TWSE","industry":"金融保險","mcap":6334,"close":42.7,"tier":1,"marketRank":27,"status":"done","pinned":0,"analyzedAt":"2026-12-23","score":56.4,"light":"黃燈","rating":"中性","folder":"daily_pick/20261223","addedAt":"2026-11-24","isNew":false,"listed":"2002-02-04","rank":27},
 {"code":"6446","name":"藥華藥","market":"TWSE","industry":"生技醫療業","mcap":6083,"close":1440,"tier":1,"marketRank":28,"status":"done","pinned":0,"analyzedAt":"2026-12-24","score":68.9,"light":"黃燈","rating":"中性","folder":"daily_pick/20261224","addedAt":"2026-11-24","isNew":false,"listed":"2024-01-25","rank":28},
 {"code":"2357","name":"華碩","market":"TWSE","industry":"電腦及週邊設備業","mcap":5831,"close":785,"tier":1,"marketRank":29,"status":"done","pinned":0,"analyzedAt":"2026-12-25","score":62.1,"light":"黃燈","rating":"中性","folder":"daily_pick/20261225","addedAt":"2026-11-24","isNew":false,"listed":"1996-11-14","rank":29},
-{"code":"2603","name":"長榮","market":"TWSE","industry":"航運業","mcap":5543,"close":256,"tier":1,"marketRank":30,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1987-09-21","rank":30},
+{"code":"2603","name":"長榮","market":"TWSE","industry":"航運業","mcap":5543,"close":256,"tier":1,"marketRank":30,"status":"done","pinned":0,"analyzedAt":"2026-12-26","score":73.7,"light":"綠燈","rating":"偏多","folder":"daily_pick/20261226","addedAt":"2026-11-24","isNew":false,"listed":"1987-09-21","rank":30},
 {"code":"2059","name":"川湖","market":"TWSE","industry":"電子零組件業","mcap":5265,"close":5525,"tier":1,"marketRank":31,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2008-06-25","rank":31},
 {"code":"2880","name":"華南金","market":"TWSE","industry":"金融保險","mcap":5152,"close":36.65,"tier":1,"marketRank":32,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2001-12-19","rank":32},
 {"code":"3008","name":"大立光","market":"TWSE","industry":"光電業","mcap":5062,"close":3870,"tier":1,"marketRank":33,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2002-03-11","rank":33},
@@ -776,7 +776,7 @@
 {"code":"2762","name":"世界健身-KY","market":"TWSE","industry":"運動休閒","mcap":85,"close":75.4,"tier":2,"marketRank":520,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2024-01-24","rank":677},
 {"code":"2852","name":"第一保","market":"TWSE","industry":"金融保險","mcap":85,"close":28.1,"tier":2,"marketRank":521,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2000-11-28","rank":678},
 {"code":"3545","name":"敦泰","market":"TWSE","industry":"半導體業","mcap":85,"close":38.05,"tier":2,"marketRank":522,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2007-07-03","rank":679},
-{"code":"3708","name":"上緯投控","market":"TWSE","industry":"綠能環保","mcap":85,"close":93.9,"tier":2,"marketRank":523,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2016-08-31","rank":680},
+{"code":"3708","name":"上緯控股","market":"TWSE","industry":"綠能環保","mcap":85,"close":93.9,"tier":2,"marketRank":523,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2016-08-31","rank":680},
 {"code":"4707","name":"磐亞","market":"TPEx","industry":"化學工業","mcap":85,"close":20.6,"tier":2,"marketRank":158,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1998-05-20","rank":681},
 {"code":"5515","name":"建國","market":"TWSE","industry":"建材營造","mcap":85,"close":42.35,"tier":2,"marketRank":524,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2003-10-06","rank":682},
 {"code":"2107","name":"厚生","market":"TWSE","industry":"橡膠工業","mcap":84,"close":27.7,"tier":2,"marketRank":525,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1992-03-03","rank":683},
