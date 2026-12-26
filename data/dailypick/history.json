@@ -28,5 +28,6 @@
  {"date": "2026-12-22", "code": "2884", "name": "玉山金", "market": "TWSE", "industry": "金融保險業", "score": 59.1, "light": "黃燈", "rating": "中性", "quality": 55.6, "timing": 55.5, "risk": 66.6, "coverage": 0.897, "action": "觀察", "folder": "daily_pick/20261222"},
  {"date": "2026-12-23", "code": "2886", "name": "兆豐金", "market": "TWSE", "industry": "金融保險業", "score": 56.4, "light": "黃燈", "rating": "中性", "quality": 58.4, "timing": 48.0, "risk": 66.6, "coverage": 0.895, "action": "觀察", "folder": "daily_pick/20261223"},
  {"date": "2026-12-24", "code": "6446", "name": "藥華藥", "market": "TWSE", "industry": "生技醫療業", "score": 68.9, "light": "黃燈", "rating": "中性", "quality": 82.6, "timing": 60.8, "risk": 65.3, "coverage": 0.917, "action": "觀察", "folder": "daily_pick/20261224"},
- {"date": "2026-12-25", "code": "2357", "name": "華碩", "market": "TWSE", "industry": "電腦及週邊設備業", "score": 62.1, "light": "黃燈", "rating": "中性", "quality": 59.6, "timing": 65.9, "risk": 53.9, "coverage": 0.956, "action": "觀察", "folder": "daily_pick/20261225"}
+ {"date": "2026-12-25", "code": "2357", "name": "華碩", "market": "TWSE", "industry": "電腦及週邊設備業", "score": 62.1, "light": "黃燈", "rating": "中性", "quality": 59.6, "timing": 65.9, "risk": 53.9, "coverage": 0.956, "action": "觀察", "folder": "daily_pick/20261225"},
+ {"date": "2026-12-26", "code": "2603", "name": "長榮", "market": "TWSE", "industry": "航運業", "score": 73.7, "light": "綠燈", "rating": "偏多", "quality": 79.0, "timing": 69.9, "risk": 75.0, "coverage": 0.961, "action": "分批布局區", "folder": "daily_pick/20261226"}
 ]
