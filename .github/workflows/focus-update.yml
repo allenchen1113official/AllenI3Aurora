@@ -22,6 +22,7 @@ on:
       - "scripts/weekly/site-core.mjs"
       - "scripts/weekly/update-weekly-focus.mjs"
       - "scripts/weekly/weekly-focus-core.mjs"
+      - "scripts/weekly/whale-core.mjs"
       - "scripts/monthly/update-monthly.mjs"
       - "scripts/monthly/site-core.mjs"
       - "scripts/revenue3up/update-revenue3up.mjs"
@@ -65,7 +66,7 @@ jobs:
           node scripts/dailypick/update-latest.mjs
       - name: 更新艾倫極光週報 data/weekly.json（content 分支送審包的 site 區塊）
         run: node scripts/weekly/update-weekly.mjs
-      - name: 更新首頁本週關注動態 data/weekly-focus.json（艾倫極光週報＋台股大戶籌碼週報；須在週報之後）
+      - name: 更新首頁本週關注動態 data/weekly-focus.json＋大戶籌碼週報成品頁 data/whale.json（須在週報之後）
         run: node scripts/weekly/update-weekly-focus.mjs
       - name: 更新艾倫極光月報 data/monthly.json（content 分支送審包的 site 區塊）
         run: node scripts/monthly/update-monthly.mjs
@@ -106,14 +107,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json data/dailypick/history.json data/dailypick/picks data/weekly.json data/weekly-focus.json data/monthly.json data/revenue3up.json data/monthly-focus.json data/noon.json data/noon-archive.json data/prebrief assets/ytnotes)" ]]; then
+          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json data/dailypick/history.json data/dailypick/picks data/weekly.json data/weekly-focus.json data/whale.json data/monthly.json data/revenue3up.json data/monthly-focus.json data/noon.json data/noon-archive.json data/prebrief assets/ytnotes)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A assets/ytnotes 2>/dev/null || true
             git add data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json
             backfilled=""
             if [[ -n "$(git status --porcelain data/dailypick/history.json)" ]]; then git add data/dailypick/history.json; backfilled=1; fi
-            git add data/weekly.json data/weekly-focus.json 2>/dev/null || true
+            git add data/weekly.json data/weekly-focus.json data/whale.json 2>/dev/null || true
             git add data/monthly.json 2>/dev/null || true
             git add data/revenue3up.json data/monthly-focus.json 2>/dev/null || true
             git add data/noon.json data/noon-archive.json 2>/dev/null || true
