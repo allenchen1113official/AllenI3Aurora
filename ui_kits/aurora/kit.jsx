@@ -389,8 +389,8 @@ window.KIT = {
 
 /* ---------- 側欄「本週報報」卡（艾倫極光週報） ----------
    讀同源 data/weekly.json（focus-update.yml → update-weekly.mjs 每期自動更新），不寫死期別：
-   · 最新一期出刊當天起 3 天（週六～週一，行動方案期限前）→「本週報報已出刊」＋該期連結
-   · 其餘時間 →「本週報報即將發送」＋下一期期別與發送日（每週六 08:00），按鈕連到最新一期
+   · 最新一期出刊當天起 3 天（週日～週二，涵蓋行動方案期限週一）→「本週報報已出刊」＋該期連結
+   · 其餘時間 →「本週報報即將發送」＋下一期期別與發送日（每週日 08:00；2026-12-05 起由週六改週日），按鈕連到最新一期
    期別依日曆週遞增（與 make_weekly.py 的 week_no 相同：每 7 天 +1）。日期一律台北時間。
    weeklyTeaser 為純函式，測試 scripts/weekly/site.test.mjs 直接取這一段執行（勿在標記內寫 JSX）。 */
 /* weekly-teaser:start */
@@ -399,15 +399,15 @@ function weeklyTeaser(latest, nowMs) {
   const tp = new Date((nowMs == null ? Date.now() : nowMs) + 8 * 3600 * 1000);            // 台北時間（取 UTC 欄位）
   const today = Date.UTC(tp.getUTCFullYear(), tp.getUTCMonth(), tp.getUTCDate());
   const md = (ms) => { const d = new Date(ms); return String(d.getUTCMonth() + 1).padStart(2, "0") + "/" + String(d.getUTCDate()).padStart(2, "0") + "（" + WD[d.getUTCDay()] + "）"; };
-  const sat = today + ((6 - new Date(today).getUTCDay() + 7) % 7) * DAY;                 // 今天起（含）最近的週六
+  const sun = today + ((7 - new Date(today).getUTCDay()) % 7) * DAY;                     // 今天起（含）最近的週日
   const y = latest && /^\d{8}$/.test(String(latest.runDate || "")) && Number.isInteger(latest.no) ? String(latest.runDate) : "";
   const BASE = "/AllenI3Aurora/weekly.html";
-  if (!y) return { state: "upcoming", label: "本週報報即將發送", title: "艾倫極光週報", sub: md(sat) + " 08:00 發送", cta: "看週報", href: BASE };
+  if (!y) return { state: "upcoming", label: "本週報報即將發送", title: "艾倫極光週報", sub: md(sun) + " 08:00 發送", cta: "看週報", href: BASE };
   const run = Date.UTC(+y.slice(0, 4), +y.slice(4, 6) - 1, +y.slice(6, 8));
   const href = BASE + "?wk=" + y;
   if (today >= run && today - run <= 2 * DAY)
     return { state: "published", no: latest.no, label: "本週報報已出刊", title: "週報 · 第 " + latest.no + " 期", sub: String(latest.headline || ""), cta: "立即閱讀", href };
-  const next = sat > run ? sat : run + 7 * DAY;
+  const next = sun > run ? sun : run + 7 * DAY;
   const no = latest.no + Math.max(1, Math.round((next - run) / (7 * DAY)));
   return { state: "upcoming", no, label: "本週報報即將發送", title: "週報 · 第 " + no + " 期", sub: md(next) + " 08:00 發送", cta: "預覽上一期（第 " + latest.no + " 期）", href };
 }

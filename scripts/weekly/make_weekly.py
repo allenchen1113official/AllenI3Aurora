@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """艾倫極光週報：日報彙整 → 驗證 → 三平台文案 → 品牌圖卡 → PilotOne 送審包。
 
-每週六 08:00（台北）由 Claude 排程執行；本檔照抄執行、不要重新設計。
+每週日 08:00（台北）由 Claude 排程執行（2026-12-05 起由週六改為週日）；本檔照抄執行、不要重新設計。
 引擎同時放在 repo scripts/weekly/ 與 Drive AllenI3Aurora/newsletter/week/_engine/
 （需與 render_social_card.py 同資料夾，或位於 repo 的 scripts/podcast/）。
 
@@ -39,7 +39,7 @@ weekly.json
                "goal": "…",                     #   明確目標
                "steps": ["…", "…"],             #   執行步驟 1～3 步
                "owner": "你自己",                #   負責人
-               "when": "12/7（一）晚上前",        #   完成期限＝執行日＋2 天（週六發布 → 週一：1 天假日思考、1 天平日行動），須含該日期 M/D
+               "when": "12/7（一）晚上前",        #   完成期限＝週日發布 → 週一（執行日＋1 天）；非週日執行＝執行日＋2 天；須含該日期 M/D
                "metric": "…",                   #   衡量指標
                "review": "…"},                  # Step7 追蹤與反思：何時回頭檢視、問自己什麼
     "posts": {"fb": "…", "ig": "…", "threads": "…"},   # 三平台各自撰寫的內文；不放網址、品牌列、hashtag（程式會補）
@@ -330,9 +330,11 @@ def validate(w, digest):
             errs.append(f"缺 action.{k}")
         elif clen(a.get(k)) > MAXLEN[f"action.{k}"]:
             errs.append(f"action.{k} {clen(a.get(k))} 字 > {MAXLEN[f'action.{k}']}")
-    due = parse_ymd(w["runDate"]) + dt.timedelta(days=2) if re.fullmatch(r"\d{8}", str(w.get("runDate") or "")) else None
+    run_d = parse_ymd(w["runDate"]) if re.fullmatch(r"\d{8}", str(w.get("runDate") or "")) else None
+    due_days = 1 if run_d and run_d.weekday() == 6 else 2   # 週日發布 → 週一（＋1 天）；其他日子（含舊制週六）＋2 天
+    due = run_d + dt.timedelta(days=due_days) if run_d else None
     if due and clen(a.get("when")) and not re.search(rf"(?<!\d){due.month}/{due.day}(?!\d)", str(a.get("when"))):
-        errs.append(f"action.when 須為執行日＋2 天的 {mdw(due)}（1 天假日思考＋1 天平日行動），例「{mdw(due)}晚上前」")
+        errs.append(f"action.when 須為執行日＋{due_days} 天的 {mdw(due)}，例「{mdw(due)}晚上前」")
     if not 1 <= len(steps) <= 3:
         errs.append(f"action.steps 須 1～3 步（目前 {len(steps)}）")
     for i, s in enumerate(steps, 1):
