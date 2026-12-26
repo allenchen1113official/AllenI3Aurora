@@ -423,7 +423,7 @@ function HubTable({ rows, openPost, empty, compact, selected, onToggle, onToggle
   const stick = { position: "sticky", right: 0, background: "var(--night-800)", boxShadow: "-8px 0 10px -8px rgba(0,0,0,.6)" };
   const actLabel = (st) => st === "review" ? "審核" : st === "draft" || st === "rejected" ? "繼續編輯" : st === "failed" ? "查看重試" : "檢視";
   const thumb = (r, size) => r.imageUrl
-    ? <img src={r.imageUrl} alt="" style={{ width: size, height: size, borderRadius: "var(--radius-md)", objectFit: "cover", flex: "none", background: "var(--night-700)" }} />
+    ? <img src={r.imageUrl} alt="" loading="lazy" decoding="async" style={{ width: size, height: size, borderRadius: "var(--radius-md)", objectFit: "cover", flex: "none", background: "var(--night-700)" }} />
     : <span aria-hidden="true" style={{ width: size, height: size, borderRadius: "var(--radius-md)", flex: "none", background: "var(--aurora-gradient-soft)" }} />;
   const sub = (r, err, withCat) => err || [(withCat && hubCatLabel(r.hub)) || "", hubArchived(r) ? "已封存" : "", "更新於 " + tpMdHm(r.updatedAt || r.createdAt)].filter(Boolean).join(" · ");
   const ellip = { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };
@@ -653,7 +653,7 @@ function hubFromPost(r) {
   const fbCap = String((r.fb && r.fb.caption) || "").trim();
   const own = (c) => { const x = r[c] && r[c].enabled !== false ? String(r[c].caption || "").trim() : ""; return x && x !== fbCap ? x : ""; };
   const imgs = hubImgsOf(r);
-  return { __new: false, id: r.id, title: r.title || "", body: sp ? sp.body : h.body != null ? h.body : "", hashtags: (sp && sp.tags) || h.hashtags || "",
+  return { __new: false, id: r.id, updatedAt: r.updatedAt || "", title: r.title || "", body: sp ? sp.body : h.body != null ? h.body : "", hashtags: (sp && sp.tags) || h.hashtags || "",
     categories: hubCatsOf(h), catAuto: false, imageUrl: r.imageUrl || "", link: (r.fb && r.fb.link) || hubDefaultLink(r), note: r.note || "",
     imgs, imgPool: hubUniq([...imgs.fb, ...imgs.ig, ...imgs.th, r.imageUrl || ""]), source: r.source || null,
     platforms: Object.assign({ ig: false, th: false, yt: false, pc: false }, h.platforms || {},
@@ -771,7 +771,7 @@ function HubComposer({ init, reload, flash, go }) {
     try {
       let id = s.id;
       if (s.__new) {
-        const ref = await db.collection(SOC_COLL).add({
+        const doc = {
           title: s.title, imageUrl: hubThumb(s), note: s.note, scheduledAt: "", queueState: "draft", source: { type: "hub" },
           fb: { enabled: !!s.platforms.fb, caption: hubText(s, "fb"), link: s.link.trim(), imageUrls: s.imgs.fb, state: "draft", attempts: 0, error: null, postId: null },
           ig: { enabled: !!s.platforms.ig, caption: hubText(s, "ig"), imageUrls: s.imgs.ig, state: "draft", attempts: 0, error: null },
@@ -779,8 +779,9 @@ function HubComposer({ init, reload, flash, go }) {
           yt: { enabled: !!s.platforms.yt, caption: hubText(s, "yt"), ...ytFields(), state: "draft", attempts: 0, error: null, videoId: null },
           pc: { enabled: !!s.platforms.pc, caption: hubText(s, "pc"), ...pcFields(), state: "draft", attempts: 0, error: null },
           lock: { by: null, at: null }, hub: hubField(stage), createdAt: now, updatedAt: now,
-        });
-        id = ref.id;
+        };
+        id = (await db.collection(SOC_COLL).add(doc)).id;
+        socStore.put(id, doc);
       } else {
         const upd = { title: s.title, imageUrl: hubThumb(s), "fb.enabled": !!s.platforms.fb, "fb.caption": hubText(s, "fb"), "fb.link": s.link.trim(), hub: hubField(stage), updatedAt: now };
         for (const [ch] of HUB_IMG_CH) upd[ch + ".imageUrls"] = s.imgs[ch]; // 圖卡欄位（人工換圖）
@@ -788,11 +789,10 @@ function HubComposer({ init, reload, flash, go }) {
         for (const [k, v] of Object.entries(ytFields())) upd["yt." + k] = v;
         for (const [k, v] of Object.entries(pcFields())) upd["pc." + k] = v;
         if (s.queueState === "rejected") upd.queueState = "draft"; // 退回後重新編修，回到佇列
-        await db.collection(SOC_COLL).doc(id).update(upd);
+        await socStore.guardedUpdate(id, s.updatedAt, upd); // 版本不符（別處更新過）會丟錯，不覆蓋
       }
-      setS((x) => ({ ...x, __new: false, id, queueState: x.queueState === "rejected" ? "draft" : x.queueState }));
-      await reload();
-      setBusy(false); return id;
+      setS((x) => ({ ...x, __new: false, id, updatedAt: now, queueState: x.queueState === "rejected" ? "draft" : x.queueState }));
+      setBusy(false); return { id, updatedAt: now };
     } catch (ex) { setErr("儲存失敗：" + errText(ex)); setBusy(false); return false; }
   };
 
@@ -846,15 +846,15 @@ function HubComposer({ init, reload, flash, go }) {
       if (!iso) { setErr("請先選擇發布時間。"); return; }
       if (Date.parse(iso) < Date.now() - 60000) { setErr("發布時間已過；若要馬上發，請改選「立即發布」。"); return; }
     }
-    const id = await save("review");
-    if (!id) return;
+    const saved = await save("review");
+    if (!saved) return;
     setBusy(true);
     try {
       const upd = { scheduledAt: iso, queueState: "pending", "review.approvedAt": new Date().toISOString(), "review.by": who, lock: { by: null, at: null }, updatedAt: new Date().toISOString() };
       for (const ch of toSend) Object.assign(upd, { [ch + ".state"]: "approved", [ch + ".attempts"]: 0, [ch + ".error"]: null }, ch === "fb" || ch === "pc" ? {} : ch === "yt" ? { "yt.uploadUri": null } : { [ch + ".containerId"]: null });
-      await db.collection(SOC_COLL).doc(id).update(upd);
+      await socStore.guardedUpdate(saved.id, saved.updatedAt, upd);
       if (window.socRequestPublishRun) await window.socRequestPublishRun(who); // 請監控代理立即觸發 social-publish.yml
-      await reload();
+      reload(); // 背景同步，不擋畫面
       flash(s.mode === "now" ? "已核准立即發布 ✓ 排程器約 5 分鐘內送出" : `已核准 ✓ 將於 ${isoToTpInput(iso).replace("T", " ")}（台北）發布到 ${sendNames}`);
       go("calendar");
     } catch (ex) { setErr("核准失敗：" + errText(ex)); }
@@ -1073,8 +1073,7 @@ const HUB_OPS = {
       const now = new Date().toISOString();
       const upd = { scheduledAt: new Date(Date.parse(when)).toISOString(), queueState: "pending", "review.approvedAt": now, "review.by": who, lock: { by: null, at: null }, updatedAt: now };
       for (const ch of hubSendable(r)) Object.assign(upd, { [ch + ".state"]: "approved", [ch + ".attempts"]: 0, [ch + ".error"]: null }, ch === "fb" || ch === "pc" ? {} : ch === "yt" ? { "yt.uploadUri": null } : { [ch + ".containerId"]: null });
-      await db.collection(SOC_COLL).doc(r.id).update(upd);
-      return "";
+      return socStore.guardedUpdate(r.id, r.updatedAt, upd);
     },
   },
   /* 取消排程：尚未送出的退回草稿；已交給 Meta／平台處理中的改為取消請求，由排程器收尾 */
@@ -1082,7 +1081,8 @@ const HUB_OPS = {
     label: "取消排程",
     async run(r) {
       const ref = db.collection(SOC_COLL).doc(r.id);
-      return db.runTransaction(async (tx) => {
+      let after = null;
+      const why = await db.runTransaction(async (tx) => {
         const d = (await tx.get(ref)).data() || {};
         const lockAt = Date.parse((d.lock && d.lock.at) || "");
         if (d.lock && d.lock.by && isFinite(lockAt) && Date.now() - lockAt < 15 * 60000) return "排程器正在處理，稍後再試";
@@ -1100,8 +1100,11 @@ const HUB_OPS = {
         upd.queueState = states.includes("cancel_requested") ? "pending" : states.every((x) => x === "draft") ? "draft" : "done";
         upd.updatedAt = new Date().toISOString();
         tx.update(ref, upd);
+        after = socStore.applyPatch(d, upd);
         return "";
       });
+      if (!why && after) socStore.put(r.id, after);
+      return why;
     },
   },
   copy: {
@@ -1109,14 +1112,15 @@ const HUB_OPS = {
     async run(r) {
       const now = new Date().toISOString();
       const ch = (c, extra = {}) => ({ enabled: !!(r[c] && r[c].enabled !== false && (c === "fb" || r[c].enabled)), caption: (r[c] && r[c].caption) || "", state: "draft", attempts: 0, error: null, ...extra });
-      await db.collection(SOC_COLL).add({
+      const doc = {
         title: (r.title || "未命名") + "（複本）", imageUrl: r.imageUrl || "", note: "", scheduledAt: "", queueState: "draft",
         source: { type: "copy", from: r.id },
         fb: ch("fb", { link: (r.fb && r.fb.link) || "", postId: null }), ig: ch("ig"), th: ch("th"),
         yt: ch("yt", { title: (r.yt && r.yt.title) || "", videoUrl: (r.yt && r.yt.videoUrl) || "", privacy: (r.yt && r.yt.privacy) || "public", tags: (r.yt && r.yt.tags) || [], videoId: null }),
         pc: ch("pc", { title: (r.pc && r.pc.title) || "", audioUrl: (r.pc && r.pc.audioUrl) || "", audioDriveId: (r.pc && r.pc.audioDriveId) || "", link: (r.pc && r.pc.link) || "" }),
         lock: { by: null, at: null }, hub: { ...(r.hub || {}), stage: "draft", archived: false }, createdAt: now, updatedAt: now,
-      });
+      };
+      socStore.put((await db.collection(SOC_COLL).add(doc)).id, doc);
       return "";
     },
   },
@@ -1124,15 +1128,13 @@ const HUB_OPS = {
     label: "封存",
     async run(r) {
       if (hubBusy(r)) return "排程中的內容請先取消排程";
-      await db.collection(SOC_COLL).doc(r.id).update({ "hub.archived": true, updatedAt: new Date().toISOString() });
-      return "";
+      return socStore.guardedUpdate(r.id, r.updatedAt, { "hub.archived": true, updatedAt: new Date().toISOString() });
     },
   },
   unarchive: {
     label: "取消封存",
     async run(r) {
-      await db.collection(SOC_COLL).doc(r.id).update({ "hub.archived": false, updatedAt: new Date().toISOString() });
-      return "";
+      return socStore.guardedUpdate(r.id, r.updatedAt, { "hub.archived": false, updatedAt: new Date().toISOString() });
     },
   },
   remove: {
@@ -1141,7 +1143,7 @@ const HUB_OPS = {
       if (hubBusy(r)) return "排程中的內容請先取消排程";
       if (hubAnyPublished(r)) return "已發布的內容保留紀錄與成效，請改用封存";
       const ref = db.collection(SOC_COLL).doc(r.id);
-      await ref.delete();
+      await socStore.guardedUpdate(r.id, r.updatedAt, null);
       // 向伺服器確認真的刪掉了（離線或寫入被擋時不要回報成功）
       const after = await ref.get({ source: "server" });
       return after.exists ? "刪除未生效（伺服器上仍在），請重新整理後再試" : "";
@@ -1190,14 +1192,15 @@ function HubLibrary({ list, openPost, query, setQuery, reload }) {
     setBusy(true); setNote(null);
     const iso = tpInputToIso(when);
     let done = 0; const skipped = [];
-    for (const r of picked) {
+    // 每筆互不相干：一次送 5 筆，不必一筆等一筆
+    for (let i = 0; i < picked.length; i += 5) await Promise.all(picked.slice(i, i + 5).map(async (r) => {
       try {
         const why = await def.run(r, { iso, who });
         if (why) skipped.push(`「${r.title || "未命名"}」${why}`); else done++;
       } catch (ex) { skipped.push(`「${r.title || "未命名"}」失敗：${errText(ex)}`); }
-    }
+    }));
     if (op === "approve" && done && window.socRequestPublishRun) await window.socRequestPublishRun(who); // 立即觸發排程器
-    await reload();
+    reload(); // 背景同步；結果已套用在快取
     setSelected(new Set());
     setNote({ ok: done > 0, lines: [`${def.label}：完成 ${done} 筆` + (skipped.length ? `，略過 ${skipped.length} 筆` : "")].concat(skipped) });
     setBusy(false);
@@ -1942,7 +1945,8 @@ function HubReelManual({ owner, flash }) {
     const e = reelManualError(m); if (e) { setErr(e); return; }
     setBusy(true);
     try {
-      await db.collection(SOC_COLL).add(buildManualReelPost(m, new Date().toISOString()));
+      const doc = buildManualReelPost(m, new Date().toISOString());
+      socStore.put((await db.collection(SOC_COLL).add(doc)).id, doc);
       setM(REEL_MANUAL_EMPTY); flash("已建立 Reels 草稿，請到 PilotOne 審核");
     } catch (ex) { setErr("建立失敗：" + errText(ex)); }
     setBusy(false);
@@ -2042,32 +2046,33 @@ const HUB_VIEWS = [
 
 function ContentHubPanel() {
   const [view, setView] = useState("dash");
-  const [list, setList] = useState(null);
   const [meta, setMeta] = useState(null);
   const [ins, setIns] = useState(null); // aurora_social_meta/insights：成效同步摘要
   const [growth, setGrowth] = useState(null); // aurora_social_meta/growth：AI3A Agent 成長看板
-  const [err, setErr] = useState("");
   const [toast, setToast] = useState("");
   const [draft, setDraft] = useState(hubBlank);
   const [query, setQuery] = useState("");
 
-  // 省 Firestore 讀取（2026-12-17）：預設只讀近 HUB_RECENT_DAYS 天有異動＋排程中（見 admin.jsx socLoadPosts），按「載入全部」才整包讀
+  // 省 Firestore 讀取（2026-12-17）：預設只讀近 HUB_RECENT_DAYS 天有異動＋排程中，按「載入全部」才整包讀；資料來自本機快取＋增量同步（admin.jsx 的 useSocPosts）
   const [loadAll, setLoadAll] = useState(false);
-  const load = useCallback(async () => {
-    setErr("");
-    try {
-      const docs = await socLoadPosts({ days: HUB_RECENT_DAYS, all: loadAll });
-      setList(docs.map((d) => Object.assign({ id: d.id }, d.data())));
-    } catch (ex) { setErr("讀取失敗：" + errText(ex)); setList([]); }
-    try { const m = await db.doc(SOC_META_DOC).get(); setMeta(m.exists ? m.data() : {}); } catch { setMeta({}); }
-    try { const m = await db.doc("aurora_social_meta/insights").get(); setIns(m.exists ? m.data() : {}); } catch { setIns({}); }
-    try { const m = await db.doc("aurora_social_meta/growth").get(); setGrowth(m.exists ? m.data() : null); } catch { setGrowth(null); }
-  }, [loadAll]);
-  useEffect(() => { load(); }, [load]);
+  const { rows: list, syncing, syncErr: err, reload: syncPosts } = useSocPosts({ days: HUB_RECENT_DAYS, all: loadAll });
+  const loadMeta = useCallback(async () => {
+    const one = async (path, put, none) => { try { const m = await db.doc(path).get(); put(m.exists ? m.data() : none); } catch { put(none); } };
+    await Promise.all([one(SOC_META_DOC, setMeta, {}), one("aurora_social_meta/insights", setIns, {}), one("aurora_social_meta/growth", setGrowth, null)]);
+  }, []);
+  useEffect(() => { loadMeta(); }, [loadMeta]);
+  const load = useCallback(async () => { await Promise.all([syncPosts(), loadMeta()]); }, [syncPosts, loadMeta]);
+  // 每日成效有新的一輪 → 清單同步完後在背景補抓，不擋畫面
+  const insAt = ins && ins.lastRunAt;
+  useEffect(() => { if (!syncing && insAt) socStore.syncStats(insAt).catch(() => {}); }, [syncing, insAt]);
 
   const flash = (m) => { setToast(m); setTimeout(() => setToast(""), 4200); };
   const live = (list || []).filter((r) => !hubArchived(r)); // 封存的內容只在內容庫「已封存」出現
-  const openPost = (r) => { setDraft(hubFromPost(r)); setView("compose"); setToast(""); };
+  const openPost = (r) => {
+    setDraft(hubFromPost(r)); setView("compose"); setToast("");
+    // 畫面先用快取；伺服器上若已是新版（別處剛更新），換成最新內容再編修
+    socStore.refreshOne(r.id).then((n) => { if (n && n.updatedAt !== r.updatedAt) setDraft((d) => (d.id === r.id && d.updatedAt === (r.updatedAt || "") ? hubFromPost(n) : d)); }).catch(() => {});
+  };
   const newPost = () => { setDraft(hubBlank()); setView("compose"); setToast(""); };
   const go = (v) => { if (v === "compose") newPost(); else setView(v); };
 
@@ -2092,6 +2097,7 @@ function ContentHubPanel() {
       </div>
       {err && <div style={{ color: "var(--danger)", fontSize: 13, marginBottom: 12 }}>{err}</div>}
       {toast && <div style={{ color: "var(--success)", fontSize: 13, marginBottom: 12 }}>{toast}</div>}
+      <SocSyncNote syncing={syncing} hasRows={!!list} />
       {list == null ? <div style={{ color: "var(--text-3)" }}>載入中…</div>
         : view === "dash" ? <HubDashboard list={live} meta={meta} ins={ins} growth={growth} go={go} openPost={openPost} />
         : view === "calendar" ? <HubCalendar list={live} openPost={openPost} newPost={newPost} />
@@ -2104,6 +2110,6 @@ function ContentHubPanel() {
   );
 }
 
-const HUB_RECENT_DAYS = 35; // 涵蓋儀表板／成效的近 30 天與排程日曆當月
+const HUB_RECENT_DAYS = SOC_SYNC_DAYS; // 涵蓋儀表板／成效的近 30 天與排程日曆當月
 window.ContentHubPanel = ContentHubPanel;
 })();
