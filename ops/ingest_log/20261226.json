@@ -24,40 +24,40 @@
     {
       "id": "cs_pn-caijing-20261226_20261226",
       "topic": "pn-caijing-20261226",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118091581524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhatEZdku4h/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhatFhFEbiF",
         "error": null
       }
     },
     {
       "id": "cs_pn-gooaye-20261226_20261226",
       "topic": "pn-gooaye-20261226",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118093939524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhauaH_DaQ0/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhaubReEYLP",
         "error": null
       }
     },
@@ -140,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-26T12:04:57.595Z"
+  "generatedAt": "2026-12-26T16:01:18.254Z"
 }
