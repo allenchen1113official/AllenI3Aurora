@@ -2,6 +2,26 @@
   "date": "2026-12-26",
   "posts": [
     {
+      "id": "cs_tw-whale-weekly_20261226",
+      "topic": "tw-whale-weekly",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-ailanren-20261226_20261226",
       "topic": "pn-ailanren-20261226",
       "queueState": "draft",
@@ -64,19 +84,19 @@
     {
       "id": "cs_pn-zhaohua-20261226_20261226",
       "topic": "pn-zhaohua-20261226",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -138,7 +158,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_tw-whale-weekly_20261226",
+      "topic": "tw-whale-weekly",
+      "date": "20261226",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-27T02:05:31+08:00",
+      "title": "9 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-26T16:01:18.254Z"
+  "generatedAt": "2026-12-26T18:29:58.046Z"
 }
