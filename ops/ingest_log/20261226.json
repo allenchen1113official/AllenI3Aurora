@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-26",
+  "posts": [
+    {
+      "id": "cs_pn-caijing-20261226_20261226",
+      "topic": "pn-caijing-20261226",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_pn-caijing-20261226_20261226",
+      "topic": "pn-caijing-20261226",
+      "date": "20261226",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-26T10:35:33+08:00",
+      "title": "中年後怎麼運動才有效？物理治療師講透5個觀念",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-26T02:39:02.170Z"
+}
