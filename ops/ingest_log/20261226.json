@@ -20,6 +20,46 @@
         "url": null,
         "error": null
       }
+    },
+    {
+      "id": "cs_pn-gooaye-20261226_20261226",
+      "topic": "pn-gooaye-20261226",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261226_20261226",
+      "topic": "pn-zhaohua-20261226",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
@@ -36,7 +76,35 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_pn-gooaye-20261226_20261226",
+      "topic": "pn-gooaye-20261226",
+      "date": "20261226",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-26T16:59:10+08:00",
+      "title": "美國改封中國 DUV 維修耗材：3 個重點看懂科技股新變數",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261226_20261226",
+      "topic": "pn-zhaohua-20261226",
+      "date": "20261226",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-26T16:53:15+08:00",
+      "title": "為什麼最後3個月績效翻車？權證小哥用處置戰法＋多空避險的3個教訓",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-26T02:39:02.170Z"
+  "generatedAt": "2026-12-26T09:03:51.615Z"
 }
