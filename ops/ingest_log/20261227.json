@@ -20,9 +20,43 @@
         "url": "https://www.threads.com/@allenchen1113.official/post/Dhb4MtnltzZ",
         "error": null
       }
+    },
+    {
+      "id": "cs_pn-ailanren-20261227_20261227",
+      "topic": "pn-ailanren-20261227",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
     }
   ],
   "lastIngest": [
+    {
+      "id": "cs_pn-ailanren-20261227_20261227",
+      "topic": "pn-ailanren-20261227",
+      "date": "20261227",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-27T14:08:23+08:00",
+      "title": "Claude 早期投資人喊「幾年內滅絕」？3 件有根據、2 件仍是推測",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
     {
       "id": "cs_weekly_20261227",
       "topic": "weekly",
@@ -38,5 +72,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-27T03:09:04.620Z"
+  "generatedAt": "2026-12-27T06:09:17.345Z"
 }
