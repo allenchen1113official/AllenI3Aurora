@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T09:53:53.300Z",
+ "updatedAt": "2026-12-27T04:07:22.312Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP532 – 2027 上班族必備的 8 個 AI 技能，不用會寫程式",
-   "date": "2026.12.26",
-   "duration": "10m",
+   "title": "EP533 – Claude 早期投資人：AI 幾年內會毀滅人類？他到底在怕什麼",
+   "date": "2026.12.27",
+   "duration": "9m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/991d8605-d497-4015-be67-6b717fba4c59",
-   "summary": "每天都在用 AI，工作卻沒有變少？這支影片整理 2027 年上班族必備的 8 個 AI 技能，用 ChatGPT 或 Claude 就能開始，不用會寫程式。\n跟著業務助理小雯的一份銷售週報，從讓 AI 先做第一版、把話講清楚、叫它檢查完再交，一路學到怎麼挑對問題、拆解成步驟，還有怎麼把成果整理成一頁，拿去談升職和加薪。\n00:00 用同一款 AI，主管為什麼先找小雯\n00:42 技能 1：讓 AI 先做第一版\n01:39 技能 2：把話講清楚\n02:53 技能 3：叫 AI 檢查完再交",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/488c6e6d-c4f6-4735-aa13-69d60fc55783",
+   "summary": "「如果政府再不出手，我預期人類幾年內就會滅絕。」說這句話的，是 Skype 創始工程師、2021 年領投 Anthropic 第一輪募資的早期投資人 Jaan Tallinn。他在 BBC《Sunday with Laura Kuenssberg》的專訪裡，把 AI 帶來的災難從「幾十年後」縮短成「幾年內」。\n這一集整理他在專訪裡講的重點，也把有根據的部分跟還在推測的部分分開來看：\n・RSI（遞迴自我改進）是什麼：AI 自己當自己的工程師，一代設計下一代，人被排除在迴圈外",
    "status": "published",
    "source": "rss"
   },
