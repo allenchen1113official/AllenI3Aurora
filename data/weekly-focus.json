@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-26T18:30:43.110Z",
+  "updatedAt": "2026-12-27T00:54:15.035Z",
   "items": [
+    {
+      "tag": "週報",
+      "tone": "insight",
+      "icon": "paper",
+      "title": "艾倫極光週報 第 5 週｜AI 代理越能幹越要設防：3 則新聞教我的權限課",
+      "desc": "本週主題：AI・12/20–12/25 日報精選",
+      "summary": "艾倫極光週報 第 5 週（12/20（日）–12/25（五））：AI 代理越能幹越要設防：3 則新聞教我的權限課。艾倫啟發：給 AI 的權限，要像給新人鑰匙；工具規則會變，流程別押單一家。本週行動：花 30 分鐘，收回 1 個 AI 工具用不到的權限",
+      "meta": "2026.12.27 · 每週六出刊",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/weekly.html?wk=20261227"
+    },
     {
       "tag": "籌碼",
       "tone": "intelligence",
@@ -20,19 +30,15 @@
       "summary": "艾倫極光週報 第 4 週（12/13（日）–12/18（五））：漏水率降到 11.99%：水務導入 AI 的 3 個務實做法。艾倫啟發：AI 出主意，按鈕留給人；把老師傅的耳朵存下來。本週行動：花 30 分鐘，把 1 個只有你會的判斷寫成檢查表",
       "meta": "2026.12.20 · 每週六出刊",
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/weekly.html?wk=20261220"
-    },
-    {
-      "tag": "籌碼",
-      "tone": "intelligence",
-      "icon": "compass",
-      "title": "台股大戶籌碼週報｜7 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
-      "desc": "集保 12/11（週五） vs 12/18（週五），≥400 張大戶持股比率：上市 4 檔、上櫃 3 檔一週增加超過 3 個百分點",
-      "summary": "台股大戶籌碼週報 2026/12/19：7 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏。集保 12/11（週五） vs 12/18（週五），≥400 張大戶持股比率：上市 4 檔、上櫃 3 檔一週增加超過 3 個百分點。集保 ≥400 張大戶持股比率週變化，公開資料彙整，非投資建議。",
-      "meta": "2026.12.19（六） · 每週集保資料更新",
-      "link": "https://allenchen1113official.github.io/AllenI3Aurora/whale.html?wk=20261219"
     }
   ],
   "archive": [
+    {
+      "date": "2026.12.19",
+      "tag": "籌碼",
+      "title": "台股大戶籌碼週報｜7 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/whale.html?wk=20261219"
+    },
     {
       "date": "2026.12.13",
       "tag": "週報",
@@ -82,7 +88,7 @@
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/whale.html?wk=20261119"
     }
   ],
-  "total": 11,
+  "total": 12,
   "whales": [
     {
       "folder": "20261226",

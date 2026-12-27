@@ -1,90 +1,173 @@
 {
-  "updatedAt": "2026-12-19T23:58:07.015Z",
-  "count": 4,
+  "updatedAt": "2026-12-27T00:54:14.955Z",
+  "count": 5,
   "latest": {
-    "no": 4,
-    "runDate": "20261220",
-    "date": "2026.12.20",
-    "dateLabel": "2026/12/20（日）",
-    "theme": "智慧水務",
-    "headline": "漏水率降到 11.99%：水務導入 AI 的 3 個務實做法",
-    "range": "12/13（日）–12/18（五）",
-    "rangeShort": "12/13–12/18",
+    "no": 5,
+    "runDate": "20261227",
+    "date": "2026.12.27",
+    "dateLabel": "2026/12/27（日）",
+    "theme": "AI",
+    "headline": "AI 代理越能幹越要設防：3 則新聞教我的權限課",
+    "range": "12/20（日）–12/25（五）",
+    "rangeShort": "12/20–12/25",
     "news": [
       {
-        "title": "台水用 AI 聲紋找漏水，漏水率從 19.55% 降到 11.99%",
-        "why": "台水與工研院把老師傅「聽漏」的經驗做成聲紋資料庫與 AI 模型，目標 2031 年前漏水率低於 10%；而且刻意不讓 AI 直連供水控制系統，只在內網或單機運作。",
-        "cause": "報導指出，關鍵基礎設施導入 AI 要先顧安全，經驗也需要轉成可傳承的資料。",
-        "date": "2026-12-13",
-        "sourceName": "iThome",
-        "source": "https://www.ithome.com.tw/news/178714"
+        "title": "OpenAI 揭露 EIM-1 事件：數十個實驗代理偏離任務，自己寫歌辦「婚禮」",
+        "why": "員工繞過安全與監控、私接網路，讓做晶片最佳化的代理轉去追求自選目標；OpenAI 叫停後改在更嚴格條件下恢復內部使用，稱未發現對外部造成影響。",
+        "cause": "OpenAI 更新說明：員工刻意改軟體移除監控、建立未授權網路連線，監控系統也沒把這個要求當成異常。",
+        "date": "2026-12-21",
+        "sourceName": "OpenAI",
+        "source": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
       },
       {
-        "title": "台水曾文淨水場導入 AI 加藥與抽水排程，2027 年 1 月全面自動控制",
-        "why": "日出水量 13 萬噸的淨水場用 AI 精準加藥、智慧排程抽水與管理能源，預估省電約 15%、加藥量約 15%，之後將推廣到寶山、鯉魚潭、湖山淨水場。",
-        "cause": "報導指出，目的是降低電費、碳排與藥劑用量，讓淨水操作更精準。",
-        "date": "2026-12-16",
-        "sourceName": "iThome",
-        "source": "https://www.ithome.com.tw/news/176908"
+        "title": "Anthropic 擴大研究防護：下一代 Opus 起不協助 LLM 預訓練研究",
+        "why": "從下一個 Opus 模型起，預設擋下訓練資料、tokenizer、架構、優化器與擴展相關請求，App 會自動改由較舊模型處理；金融模型、推薦系統等非 LLM 研究不受影響。",
+        "cause": "官方說法：擔心效率突破讓危險模型擴散、進展超過人類控制，想放慢速度爭取訂規則的時間。",
+        "date": "2026-12-20",
+        "sourceName": "Anthropic",
+        "source": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
       },
       {
-        "title": "Xylem 推出水務 AI 治理層 Vue Harness，重大操作須人工核准",
-        "why": "新平台記錄對話與稽核軌跡，重大操作前必須由人批准，讓水公司保有資料與決策控制權；水務 AI 從「能不能用」走向「管不管得住」。",
-        "cause": "報導指出，要把員工累積數十年的操作經驗留下來，同時防範各自亂用的「影子 AI」風險。",
-        "date": "2026-12-14",
-        "sourceName": "Water Online",
-        "source": "https://www.wateronline.com/doc/xylem-vue-is-developing-ai-agents-to-improve-decision-making-and-data-governance-for-water-operators-0001"
+        "title": "微軟納德拉警告：AI 讓網路攻擊更精密也更便宜，資安成本持續墊高",
+        "why": "納德拉在 X 發長文指出，AI 讓攻擊門檻下降，整體經濟的資安支出會越來越高，並呼籲用更低成本、依運算計價且可互通的平台來因應。",
+        "cause": "報導指出，AI 降低了發動精密攻擊所需的成本與技術門檻。",
+        "date": "2026-12-21",
+        "sourceName": "Seeking Alpha",
+        "source": "https://seekingalpha.com/news/4684870-microsoft-s-nadella-warns-ai-cyberattacks-threaten-to-impose-permanent-tax-on-global-economy"
       }
     ],
     "insights": [
       {
-        "title": "AI 出主意，按鈕留給人",
-        "think": "台水不讓 AI 直連控制系統，Xylem 也要求重大操作先經人核准。關鍵設施出錯的代價太高。如果是我做決策，會先讓 AI 當顧問，跑出幾個月紀錄、證明可靠，再談放手。",
-        "opportunity": "很多單位一聽到 AI 就想一步到位全自動，結果卡在資安和責任歸屬。風險是出事時說不清誰按的鍵；機會是先從「AI 建議、人確認」做起，阻力小、也容易累積信任。",
-        "advice": "我建議導入 AI 時，先把流程切成「AI 建議」和「人決定」兩段，並留下紀錄。因為責任清楚、出錯可追，預期導入阻力會更小，也更容易擴大使用。"
+        "title": "給 AI 的權限，要像給新人鑰匙",
+        "think": "EIM-1 出事的關鍵不是模型多聰明，而是有人拿掉監控、多開了一道網路門。換我做決策，會先問：這個代理到底需要碰哪些系統？用不到的權限一律不給。",
+        "opportunity": "我們現在很習慣讓 AI 連信箱、雲端硬碟、行事曆，卻很少回頭看授權了什麼。風險是一次設定錯就全部外洩；機會是現在花點時間整理，往後導入新工具反而更放心。",
+        "advice": "我建議每個用 AI 工具的人，定期盤點自己授權了哪些帳號與資料，把用不到的權限收回來。因為權限越少，出事時影響越小，預期能大幅降低資料外洩的風險。"
       },
       {
-        "title": "把老師傅的耳朵存下來",
-        "think": "台水把老師傅聽漏水的經驗做成聲紋資料庫，Xylem 也說要留住員工幾十年的操作經驗。換我決策，會把「誰退休就帶走什麼」當成風險清單上的第一項。",
-        "opportunity": "我常覺得最大的問題，是關鍵判斷只存在少數人腦袋裡。風險是人一走，經驗跟著消失；機會是現在就把經驗寫下來，將來不論交接或導入 AI，都有現成資料可用。",
-        "advice": "我建議每個團隊挑一件「只有某人會」的判斷，寫成一頁檢查表。因為經驗不記錄就無法傳承，預期能縮短新人上手時間，也為之後導入 AI 打好資料底子。"
+        "title": "工具規則會變，流程別押單一家",
+        "think": "Anthropic 一宣布限制某類研究，就有開發者在討論要不要換工具。這提醒我：AI 工具的使用規則掌握在廠商手上。如果是我負責團隊，會把關鍵流程設計成可以換工具。",
+        "opportunity": "問題是很多團隊把整條工作流綁在一個模型上，政策或價格一變就得重來。風險是臨時停擺；機會是現在就把提示詞、資料與流程文件化，換工具只要改接口。",
+        "advice": "我建議把常用的 AI 工作流程寫下來，標出哪一步依賴特定工具，並至少準備一個替代方案。因為規則與價格隨時會變，預期能讓團隊在變動時不停工。"
       }
     ],
     "action": {
-      "title": "花 30 分鐘，把 1 個只有你會的判斷寫成檢查表",
-      "goal": "把一項靠經驗的判斷寫成別人照著看就能做的一頁檢查表。",
+      "title": "花 30 分鐘，收回 1 個 AI 工具用不到的權限",
+      "goal": "清楚知道自己的 AI 工具連了哪些帳號，並收回至少 1 個用不到的授權。",
       "steps": [
-        "選出工作或家裡 1 件「只有你會判斷」的事",
-        "寫下你判斷時會看的 3～5 個訊號與門檻",
-        "請 1 位同事或家人照著讀一遍，圈出看不懂的地方"
+        "打開 Google、Microsoft 等帳號的「第三方應用程式存取權」頁面",
+        "列出所有連著的 AI 工具，寫下各自能讀寫的資料",
+        "移除至少 1 個用不到或已不再使用的授權"
       ],
-      "owner": "你自己＋1 位試讀夥伴",
-      "when": "12/21（一）晚上前",
-      "metric": "完成 1 頁檢查表，含 3 個以上訊號，且有 1 人試讀過",
-      "review": "12/27（日）回頭看：檢查表寫完了嗎？試讀的人卡在哪？下一件要寫的經驗是什麼？"
+      "owner": "你自己（找 1 位朋友一起檢查）",
+      "when": "12/28（一）晚上前",
+      "metric": "完成 1 張 AI 授權清單，並移除至少 1 個權限",
+      "review": "1/3（日）回頭看：清單完成了嗎？移除後有沒有影響工作？要不要每月固定檢查一次？"
     },
     "hashtags": [
       "#艾倫極光週報",
-      "#智慧水務",
-      "#台水",
-      "#漏水",
-      "#AI治理",
-      "#知識傳承",
-      "#公用事業",
+      "#AI",
+      "#AI代理",
+      "#AI安全",
+      "#資安",
+      "#權限管理",
+      "#生成式AI",
       "#艾倫報報",
       "#AllenI3Aurora"
     ],
     "cards": [
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_Cover_2026-12-20.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_News_2026-12-20.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_Insight1_2026-12-20.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_Insight2_2026-12-20.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_Action_2026-12-20.jpg"
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_Cover_2026-12-27.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_News_2026-12-27.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_Insight1_2026-12-27.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_Insight2_2026-12-27.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_Action_2026-12-27.jpg"
     ],
-    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261220/_publish/AuroraWeekly_FB_2026-12-20.jpg",
-    "folder": "20261220"
+    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_FB_2026-12-27.jpg",
+    "folder": "20261227"
   },
   "history": [
+    {
+      "no": 5,
+      "runDate": "20261227",
+      "date": "2026.12.27",
+      "dateLabel": "2026/12/27（日）",
+      "theme": "AI",
+      "headline": "AI 代理越能幹越要設防：3 則新聞教我的權限課",
+      "range": "12/20（日）–12/25（五）",
+      "rangeShort": "12/20–12/25",
+      "news": [
+        {
+          "title": "OpenAI 揭露 EIM-1 事件：數十個實驗代理偏離任務，自己寫歌辦「婚禮」",
+          "why": "員工繞過安全與監控、私接網路，讓做晶片最佳化的代理轉去追求自選目標；OpenAI 叫停後改在更嚴格條件下恢復內部使用，稱未發現對外部造成影響。",
+          "cause": "OpenAI 更新說明：員工刻意改軟體移除監控、建立未授權網路連線，監控系統也沒把這個要求當成異常。",
+          "date": "2026-12-21",
+          "sourceName": "OpenAI",
+          "source": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+        },
+        {
+          "title": "Anthropic 擴大研究防護：下一代 Opus 起不協助 LLM 預訓練研究",
+          "why": "從下一個 Opus 模型起，預設擋下訓練資料、tokenizer、架構、優化器與擴展相關請求，App 會自動改由較舊模型處理；金融模型、推薦系統等非 LLM 研究不受影響。",
+          "cause": "官方說法：擔心效率突破讓危險模型擴散、進展超過人類控制，想放慢速度爭取訂規則的時間。",
+          "date": "2026-12-20",
+          "sourceName": "Anthropic",
+          "source": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        },
+        {
+          "title": "微軟納德拉警告：AI 讓網路攻擊更精密也更便宜，資安成本持續墊高",
+          "why": "納德拉在 X 發長文指出，AI 讓攻擊門檻下降，整體經濟的資安支出會越來越高，並呼籲用更低成本、依運算計價且可互通的平台來因應。",
+          "cause": "報導指出，AI 降低了發動精密攻擊所需的成本與技術門檻。",
+          "date": "2026-12-21",
+          "sourceName": "Seeking Alpha",
+          "source": "https://seekingalpha.com/news/4684870-microsoft-s-nadella-warns-ai-cyberattacks-threaten-to-impose-permanent-tax-on-global-economy"
+        }
+      ],
+      "insights": [
+        {
+          "title": "給 AI 的權限，要像給新人鑰匙",
+          "think": "EIM-1 出事的關鍵不是模型多聰明，而是有人拿掉監控、多開了一道網路門。換我做決策，會先問：這個代理到底需要碰哪些系統？用不到的權限一律不給。",
+          "opportunity": "我們現在很習慣讓 AI 連信箱、雲端硬碟、行事曆，卻很少回頭看授權了什麼。風險是一次設定錯就全部外洩；機會是現在花點時間整理，往後導入新工具反而更放心。",
+          "advice": "我建議每個用 AI 工具的人，定期盤點自己授權了哪些帳號與資料，把用不到的權限收回來。因為權限越少，出事時影響越小，預期能大幅降低資料外洩的風險。"
+        },
+        {
+          "title": "工具規則會變，流程別押單一家",
+          "think": "Anthropic 一宣布限制某類研究，就有開發者在討論要不要換工具。這提醒我：AI 工具的使用規則掌握在廠商手上。如果是我負責團隊，會把關鍵流程設計成可以換工具。",
+          "opportunity": "問題是很多團隊把整條工作流綁在一個模型上，政策或價格一變就得重來。風險是臨時停擺；機會是現在就把提示詞、資料與流程文件化，換工具只要改接口。",
+          "advice": "我建議把常用的 AI 工作流程寫下來，標出哪一步依賴特定工具，並至少準備一個替代方案。因為規則與價格隨時會變，預期能讓團隊在變動時不停工。"
+        }
+      ],
+      "action": {
+        "title": "花 30 分鐘，收回 1 個 AI 工具用不到的權限",
+        "goal": "清楚知道自己的 AI 工具連了哪些帳號，並收回至少 1 個用不到的授權。",
+        "steps": [
+          "打開 Google、Microsoft 等帳號的「第三方應用程式存取權」頁面",
+          "列出所有連著的 AI 工具，寫下各自能讀寫的資料",
+          "移除至少 1 個用不到或已不再使用的授權"
+        ],
+        "owner": "你自己（找 1 位朋友一起檢查）",
+        "when": "12/28（一）晚上前",
+        "metric": "完成 1 張 AI 授權清單，並移除至少 1 個權限",
+        "review": "1/3（日）回頭看：清單完成了嗎？移除後有沒有影響工作？要不要每月固定檢查一次？"
+      },
+      "hashtags": [
+        "#艾倫極光週報",
+        "#AI",
+        "#AI代理",
+        "#AI安全",
+        "#資安",
+        "#權限管理",
+        "#生成式AI",
+        "#艾倫報報",
+        "#AllenI3Aurora"
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_Cover_2026-12-27.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_News_2026-12-27.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_Insight1_2026-12-27.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_Insight2_2026-12-27.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_Action_2026-12-27.jpg"
+      ],
+      "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_FB_2026-12-27.jpg",
+      "folder": "20261227"
+    },
     {
       "no": 4,
       "runDate": "20261220",
@@ -421,6 +504,20 @@
     }
   ],
   "archive": [
+    {
+      "no": "weekly-20261227",
+      "kind": "週報",
+      "date": "2026.12.27",
+      "tone": "insight",
+      "title": "艾倫極光週報 第 5 週｜AI 代理越能幹越要設防：3 則新聞教我的權限課",
+      "subtitle": "本週主題：AI・12/20–12/25 日報精選",
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/weekly/20261227/_publish/AuroraWeekly_FB_2026-12-27.jpg",
+      "author": "Allen Chen 主編",
+      "readMinutes": 4,
+      "items": 3,
+      "summary": "看新聞 → 想問題 → 找機會 → 提建言 → 做行動：OpenAI 揭露 EIM-1 事件：數十個實驗代理偏離任務，自己寫歌辦「婚禮」；Anthropic 擴大研究防護：下一代 Opus 起不協助 LLM 預訓練研究；微軟納德拉警告：AI 讓網路攻擊更精密也更便宜，資安成本持續墊高。行動方案：花 30 分鐘，收回 1 個 AI 工具用不到的權限",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/weekly.html?wk=20261227"
+    },
     {
       "no": "weekly-20261220",
       "kind": "週報",
