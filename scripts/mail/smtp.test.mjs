@@ -183,10 +183,10 @@ test("runWeekly：只寄訂週報的已確認讀者、同 Email 一封、重跑�
   assert.equal(again.sent, 0); assert.equal(sent.length, 2);
 });
 
-test("訂閱頁與偏好中心的週報說明與實際出刊日一致（每週六）", () => {
+test("訂閱頁與偏好中心的週報說明與實際出刊日一致（艾倫極光週報每週日、籌碼週報每週六）", () => {
   for (const f of ["../../ui_kits/aurora/Subscribe.jsx", "../../manage.html"]) {
     const s = readFileSync(new URL(f, import.meta.url), "utf8");
-    assert.ok(!s.includes("每週一 09:00"), f); assert.ok(s.includes("每週六"), f);
+    assert.ok(!s.includes("每週一 09:00"), f); assert.ok(s.includes("艾倫極光週報（每週日）") && s.includes("台股大戶籌碼週報（每週六）"), f);
   }
 });
 

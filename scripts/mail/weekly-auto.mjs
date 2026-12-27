@@ -3,7 +3,7 @@
 
    條件全部成立才寄（判斷在 core.mjs 的 weeklyAutoCandidate／runWeeklyAuto）：
      1. 台北 08:00–22:00
-     2. data/weekly.json 最新一期出刊 3 天內（週六出刊 → 最晚週二）；更舊的期別不自動補寄
+     2. data/weekly.json 最新一期出刊 3 天內（週日出刊 → 最晚週三）；更舊的期別不自動補寄
      3. PilotOne 那筆貼文（aurora_social_posts/cs_weekly_<送審資料夾>）至少一個平台已發布
         —— weekly.json 在送審包匯入時就更新，早於人工核准；核准發布才代表內容可以寄給讀者
    每期只寄一次（aurora_campaigns/週報-weekly-<期別日期>），失敗最多試 3 次，

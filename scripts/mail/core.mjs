@@ -210,7 +210,7 @@ export async function runWeekly({
 /* 週報自動寄送（2026-12-02）：social-publish.yml 常駐輪詢每 2 分鐘呼叫。
    data/weekly.json 在送審包匯入時就更新（早於人工核准），所以一定要等 PilotOne 那筆貼文
    （aurora_social_posts/cs_weekly_<送審資料夾>）至少一個平台「已發布」才寄——核准發布＝同意寄信。
-   只寄最新一期、出刊 3 天內（週六出刊→最晚週二）、台北 08:00–22:00；舊期別不會被自動補寄。
+   只寄最新一期、出刊 3 天內（週日出刊→最晚週三）、台北 08:00–22:00；舊期別不會被自動補寄。
    狀態 aurora_subscribers_meta/runner.weeklyAuto = { runDate, done, tries, at, note }，失敗最多試 3 次。 */
 export const WEEKLY_AUTO_WINDOW = { from: 8 * 60, until: 22 * 60 };
 export const WEEKLY_AUTO_MAX_AGE_DAYS = 3;

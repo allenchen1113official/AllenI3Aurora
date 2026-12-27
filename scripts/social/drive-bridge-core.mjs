@@ -21,7 +21,7 @@ export const DRIVE_PATHS = {
   heatmap: ["finance", "heatmap"],
   stockradar: ["finance", "stockradar"],
   "tw-whale-weekly": ["finance", "whale"],
-  weekly: ["newsletter", "week"],        // 艾倫極光週報（每週六 08:00；scripts/weekly/make_weekly.py 產出，SOP docs/WEEKLY_SOP.md）
+  weekly: ["newsletter", "week"],        // 艾倫極光週報（每週日 08:00；scripts/weekly/make_weekly.py 產出，SOP docs/WEEKLY_SOP.md）
   monthly: ["newsletter", "month"],      // 艾倫極光月報（每月 1 日 07:00；scripts/monthly/make_monthly.py 產出，SOP docs/MONTHLY_SOP.md）
   dailypick: ["finance", "dailypick"],   // 極光日報・每日來一股（StockAdvisor daily_pick 產出；送審包由 trig_01Ry179YweYhjcFnzmriGQao 每日 18:49 寫入）
   industryflow: ["finance", "industryflow"], // 極光日報・產業資金動能（StockAdvisor industry_flow 產出；Mac mini launchd 每日 20:00）

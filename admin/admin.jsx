@@ -1148,11 +1148,11 @@ function NewsletterPanel() {
           <div style={{ display: "grid", gap: 10 }}>
             {kindFilter === "週報" ? (
               <div style={{ color: "var(--text-3)", fontSize: 12.5, lineHeight: 1.7 }}>
-                週報各期＝透過 <b style={{ color: "var(--text-1)" }}>PilotOne</b> 發布的「艾倫極光週報」：每週六產出送審包，核准後發布到 FB／IG／Threads，前台 weekly.html 與歷期彙整同步顯示。
+                週報各期＝透過 <b style={{ color: "var(--text-1)" }}>PilotOne</b> 發布的「艾倫極光週報」：每週日產出送審包，核准後發布到 FB／IG／Threads，前台 weekly.html 與歷期彙整同步顯示。
               </div>
             ) : null}
             {showWk ? (weekly == null ? <div style={{ color: "var(--text-3)", padding: 12 }}>週報載入中…</div>
-              : wkRows.length === 0 ? (kindFilter === "週報" ? <div style={{ color: "var(--text-3)", padding: 12 }}>尚無透過 PilotOne 發布的週報；下一期於週六 08:00 產出。</div> : null)
+              : wkRows.length === 0 ? (kindFilter === "週報" ? <div style={{ color: "var(--text-3)", padding: 12 }}>尚無透過 PilotOne 發布的週報；下一期於週日 08:00 產出。</div> : null)
               : wkRows.map(weeklyCard)) : null}
             {kindFilter === "月報" ? (
               <div style={{ color: "var(--text-3)", fontSize: 12.5, lineHeight: 1.7 }}>

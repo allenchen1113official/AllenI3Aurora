@@ -31,7 +31,7 @@ export function weeklyItem(w) {
     title: `艾倫極光週報 第 ${w.no} 週｜${str(w.headline, 80)}`,
     desc: [w.theme ? `本週主題：${str(w.theme, 12)}` : "", w.rangeShort ? `${str(w.rangeShort, 20)} 日報精選` : ""].filter(Boolean).join("・"),
     summary: `艾倫極光週報 第 ${w.no} 週（${str(w.range, 30)}）：${str(w.headline, 80)}。${insights.length ? "艾倫啟發：" + insights.join("；") + "。" : ""}${w.action && w.action.title ? "本週行動：" + str(w.action.title, 80) : ""}`,
-    meta: `${dot(w.runDate)} · 每週六出刊`,
+    meta: `${dot(w.runDate)} · 每週日出刊`,
     link: `${SITE}weekly.html?wk=${w.runDate}`,
     date: w.runDate,
   };
