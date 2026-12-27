@@ -7,7 +7,7 @@
 （需與 render_social_card.py 同資料夾，或位於 repo 的 scripts/podcast/）。
 
 用法
-  1) 彙整日報＋午報（列出上週日～週五每則新聞，依五大主題分組，供挑選同一主題最重要 3 則）：
+  1) 彙整日報＋午報（列出上週日～週六共 7 天每則新聞，依五大主題分組，供挑選同一主題最重要 3 則）：
      python3 make_weekly.py collect --day-root <newsletter/day> [--noon-root <newsletter/noon>]
         [--week-root <newsletter/week>] [--run-date YYYYMMDD] [--out digest.json]
      主題（THEMES）：理財（午報「財經」）、AI（午報）、智慧交通（午報 ITS）、智慧水務（午報 智慧水資源）、UAV（日報 無人機系統）
@@ -20,7 +20,7 @@
 
 weekly.json
   {
-    "runDate": "20261205",                      # 週六（台北）
+    "runDate": "20261206",                      # 執行日，週日（台北）；收錄 11/29（日）–12/5（六）
     "theme": "AI",                              # 本週主題：理財／AI／智慧交通／智慧水務／UAV 擇一；3 則新聞都必須屬於這個主題
     "headline": "3 則本週必讀＋2 個大叔啟發：……",   # 依下標準則，≤ 38 字，須含數字
     "news": [                                   # 恰 3 則同主題，依重要性排序；source 必須是該週日報／午報「該主題」段落出現過的網址
@@ -62,7 +62,7 @@ MAXLEN = {"headline": 38, "news.title": 44, "news.why": 96, "news.cause": 60, "i
           "insight.think": 100, "insight.opportunity": 100, "insight.advice": 100,
           "action.title": 30, "action.goal": 50, "action.step": 46, "action.owner": 16, "action.when": 20,
           "action.metric": 46, "action.review": 70}
-FIRST_ISSUE = dt.date(2026, 11, 28)   # 第 1 週（Allen 2026-12-02 指定：11/28 為第 1 週，之後每週六 +1）
+FIRST_ISSUE = dt.date(2026, 11, 28)   # 第 1 週（Allen 2026-12-02 指定：11/28 為第 1 週，之後每 7 天 +1）
 
 
 def week_no(run):
@@ -100,11 +100,12 @@ def parse_ymd(s):
 
 
 def week_window(run):
-    """回傳 (週日, 週五)：執行日之前最近的週五，與它前 5 天的週日。週六執行＝剛結束的那一週。"""
-    fri = run - dt.timedelta(days=1)
-    while fri.weekday() != 4:
-        fri -= dt.timedelta(days=1)
-    return fri - dt.timedelta(days=5), fri
+    """回傳 (週日, 週六)：執行日之前（不含當天）最近的週六，與它前 6 天的週日，共 7 天。
+    例：2026-12-27（日）執行 → 12/20（日）–12/26（六）。"""
+    sat = run - dt.timedelta(days=1)
+    while sat.weekday() != 5:
+        sat -= dt.timedelta(days=1)
+    return sat - dt.timedelta(days=6), sat
 
 
 def md(d):
@@ -198,10 +199,10 @@ def parse_daily(text):
 
 
 def collect(day_root, run, noon_root=None, week_root=None):
-    sun, fri = week_window(run)
+    sun, sat = week_window(run)
     days, missing, unreadable = [], [], []
     d = sun
-    while d <= fri:
+    while d <= sat:
         day = {"date": d.isoformat(), "label": mdw(d), "files": [], "focus": [], "items": [], "urls": []}
         for kind, root, prefix, parser in (("日報", day_root, "艾倫極光日報", parse_daily), ("午報", noon_root, "艾倫極光午報", parse_noon)):
             p = daily_path(root, d, prefix) if root else None
@@ -237,8 +238,8 @@ def collect(day_root, run, noon_root=None, week_root=None):
                 pass
             if len(recent) >= 5:
                 break
-    return {"runDate": run.strftime("%Y%m%d"), "weekStart": sun.isoformat(), "weekEnd": fri.isoformat(),
-            "range": f"{mdw(sun)}–{mdw(fri)}", "days": days, "missing": missing, "unreadable": unreadable,
+    return {"runDate": run.strftime("%Y%m%d"), "weekStart": sun.isoformat(), "weekEnd": sat.isoformat(),
+            "range": f"{mdw(sun)}–{mdw(sat)}", "days": days, "missing": missing, "unreadable": unreadable,
             "recentThemes": recent}
 
 
@@ -257,7 +258,7 @@ def norm_url(u):
 
 def validate(w, digest):
     errs, warns = [], []
-    sun, fri = dt.date.fromisoformat(digest["weekStart"]), dt.date.fromisoformat(digest["weekEnd"])
+    sun, sat = dt.date.fromisoformat(digest["weekStart"]), dt.date.fromisoformat(digest["weekEnd"])
     known, themed = {}, {}
     for day in digest["days"]:
         for u in day["urls"]:
@@ -308,8 +309,8 @@ def validate(w, digest):
             seen.add(u)
         try:
             nd = dt.date.fromisoformat(str(n.get("date")))
-            if not (sun <= nd <= fri):
-                errs.append(f"news[{i}].date {nd} 不在 {sun}～{fri}（填該則所在日報／午報的日期）")
+            if not (sun <= nd <= sat):
+                errs.append(f"news[{i}].date {nd} 不在 {sun}～{sat}（填該則所在日報／午報的日期）")
         except ValueError:
             errs.append(f"news[{i}].date 格式須為 YYYY-MM-DD")
 
@@ -681,10 +682,10 @@ def write_outputs(w, digest, outdir, produced_by, cards=True, draft=False, publi
     now = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).strftime("%Y-%m-%dT%H:%M:%S+08:00")
     manifest = None
     if cards:
-        sun, fri = dt.date.fromisoformat(digest["weekStart"]), dt.date.fromisoformat(digest["weekEnd"])
+        sun, sat = dt.date.fromisoformat(digest["weekStart"]), dt.date.fromisoformat(digest["weekEnd"])
         site = {"no": info["no"], "runDate": ymd, "date": dash, "theme": w["theme"], "headline": w["headline"],
                 "range": digest["range"], "weekStart": digest["weekStart"], "weekEnd": digest["weekEnd"],
-                "rangeShort": f"{md(sun)}–{md(fri)}", "news": w["news"], "insights": w["insights"], "action": w["action"],
+                "rangeShort": f"{md(sun)}–{md(sat)}", "news": w["news"], "insights": w["insights"], "action": w["action"],
                 "hashtags": info["tags"], "cards": [names[k] for k in ("Cover", "News", "Insight1", "Insight2", "Action")],
                 "fbCard": names["FB"]}
         # site＝前台 weekly.html 用的結構化內容（scripts/weekly/update-weekly.mjs 從 content 分支的 manifest 讀取）
