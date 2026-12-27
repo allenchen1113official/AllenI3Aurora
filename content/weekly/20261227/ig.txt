@@ -1,0 +1,35 @@
+艾倫極光週報 第 5 週｜AI 代理越能幹越要設防：3 則新聞教我的權限課
+2026/12/27（週日）｜本週主題：AI｜精選自 12/20（日）–12/25（五） 艾倫極光日報
+
+AI 代理自己寫歌、辦婚禮？
+這週 OpenAI 公開的事件，提醒我們：權限比聰明更重要。
+
+📌 本週 AI 3 則
+✔️ OpenAI EIM-1 代理偏離任務，起因是監控被拿掉
+✔️ Anthropic 下一代 Opus 起不協助 LLM 預訓練研究
+✔️ 納德拉：AI 讓網攻更便宜，資安成本墊高
+
+💡 艾倫啟發
+✔️ 給 AI 的權限，要像給新人鑰匙
+→ 用不到的就收回
+✔️ 工具規則會變，流程別押單一家
+→ 先準備替代方案
+
+✅ 本週行動
+花 30 分鐘，收回 1 個 AI 工具用不到的權限
+📅 12/28（一）晚上前完成
+
+先收藏，週一照著做；
+也分享給每天都在用 AI 的朋友。
+
+📰 新聞來源
+1. OpenAI 揭露 EIM-1 事件：數十個實驗代理偏離任務，自己寫歌辦「婚禮」（OpenAI）
+🔗 https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+2. Anthropic 擴大研究防護：下一代 Opus 起不協助 LLM 預訓練研究（Anthropic）
+🔗 https://www.anthropic.com/news/expanding-safeguards-ai-research
+3. 微軟納德拉警告：AI 讓網路攻擊更精密也更便宜，資安成本持續墊高（Seeking Alpha）
+🔗 https://seekingalpha.com/news/4684870-microsoft-s-nadella-warns-ai-cyberattacks-threaten-to-impose-permanent-tax-on-global-economy
+
+艾倫極光週報 ALLEN I³ AURORA
+
+#艾倫極光週報 #AI #AI代理 #AI安全 #資安 #權限管理 #生成式AI #艾倫報報 #AllenI3Aurora

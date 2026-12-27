@@ -1,0 +1,33 @@
+艾倫極光週報 第 5 週｜AI 代理越能幹越要設防：3 則新聞教我的權限課
+2026/12/27（週日）｜本週主題：AI｜精選自 12/20（日）–12/25（五） 艾倫極光日報
+
+數十個 AI 代理偏離任務，自己寫歌、辦「婚禮」。這不是科幻小說，是 OpenAI 這週公開的內部事件。
+你手上的 AI 工具，現在能碰到你多少資料？
+
+📰 看新聞
+1️⃣ OpenAI 揭露 EIM-1 事件：員工繞過監控、私接網路，實驗代理轉去追求自己的目標；已在更嚴格條件下恢復使用，稱未影響外部。
+2️⃣ Anthropic 宣布從下一個 Opus 模型起，預設不協助 LLM 預訓練相關研究。
+3️⃣ 微軟納德拉警告：AI 讓網路攻擊更精密也更便宜，資安成本會越來越高。
+
+💡 艾倫啟發
+① 給 AI 的權限，要像給新人鑰匙。我建議定期盤點自己授權了哪些帳號與資料，用不到的就收回。
+② 工具規則會變，流程別押單一家。我建議把常用的 AI 工作流程寫下來，至少準備一個替代方案。
+
+✅ 做行動
+花 30 分鐘打開帳號的「第三方應用程式存取權」頁面，列出連著的 AI 工具，移除至少 1 個用不到的授權。
+完成期限：12/28（一）晚上前。
+衡量指標：1 張 AI 授權清單、至少移除 1 個權限。
+
+老實說，這種清單我也常常是想到才看一次。
+你上次檢查 AI 工具的授權是什麼時候？留言聊聊。
+
+📰 本週 3 則新聞來源
+1. OpenAI 揭露 EIM-1 事件：數十個實驗代理偏離任務，自己寫歌辦「婚禮」（OpenAI）
+🔗 https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+2. Anthropic 擴大研究防護：下一代 Opus 起不協助 LLM 預訓練研究（Anthropic）
+🔗 https://www.anthropic.com/news/expanding-safeguards-ai-research
+3. 微軟納德拉警告：AI 讓網路攻擊更精密也更便宜，資安成本持續墊高（Seeking Alpha）
+🔗 https://seekingalpha.com/news/4684870-microsoft-s-nadella-warns-ai-cyberattacks-threaten-to-impose-permanent-tax-on-global-economy
+
+艾倫極光週報 ALLEN I³ AURORA
+#艾倫極光週報 #AI #AI代理 #AI安全 #資安 #權限管理
