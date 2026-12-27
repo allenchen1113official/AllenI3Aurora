@@ -24,19 +24,19 @@
     {
       "id": "cs_pn-ailanren-20261227_20261227",
       "topic": "pn-ailanren-20261227",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -72,5 +72,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-27T06:09:17.345Z"
+  "generatedAt": "2026-12-27T09:14:16.163Z"
 }
