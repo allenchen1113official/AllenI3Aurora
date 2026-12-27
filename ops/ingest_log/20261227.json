@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-27",
+  "posts": [
+    {
+      "id": "cs_weekly_20261227",
+      "topic": "weekly",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_weekly_20261227",
+      "topic": "weekly",
+      "date": "20261227",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-27T07:59:22+08:00",
+      "title": "艾倫極光週報 第 5 週｜AI 代理越能幹越要設防：3 則新聞教我的權限課",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-27T00:53:06.063Z"
+}
