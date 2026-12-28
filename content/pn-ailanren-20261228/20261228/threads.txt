@@ -1,0 +1,8 @@
+「你是專家」為何可能讓答案變差？Claude 5 個要求大一點的做法
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/28
+🎧 節目來源：AI懶人報〈EP534 – 你對 Claude 的要求太小了！Anth…〉
+
+最反直覺的一點：提示詞開頭寫「你是某某專家」，最好的情況是沒差，更可能讓答案變差。Anthropic 工程主管 Felix 的建議是，不要講身分，講你要哪一種做法。再加上把目標開大、把名詞換成動詞，同一個 Claude 的表現差很多。你平常會寫「你是專家」嗎？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261228#pn-ailanren-20261228
+#Podcast重點筆記
