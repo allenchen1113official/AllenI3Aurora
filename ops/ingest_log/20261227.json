@@ -2,6 +2,26 @@
   "date": "2026-12-27",
   "posts": [
     {
+      "id": "cs_dailypick_20261227",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_weekly_20261227",
       "topic": "weekly",
       "queueState": "done",
@@ -44,6 +64,20 @@
   ],
   "lastIngest": [
     {
+      "id": "cs_dailypick_20261227",
+      "topic": "dailypick",
+      "date": "20261227",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-27T18:49:47+08:00",
+      "title": "極光日報・每日來一股｜川湖 2059 12 面向健檢 2026/12/27",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-ailanren-20261227_20261227",
       "topic": "pn-ailanren-20261227",
       "date": "20261227",
@@ -72,5 +106,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-27T09:49:28.538Z"
+  "generatedAt": "2026-12-28T09:31:21.448Z"
 }

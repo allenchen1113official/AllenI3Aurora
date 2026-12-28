@@ -2,8 +2,8 @@
   "date": "2026-12-28",
   "posts": [
     {
-      "id": "cs_pn-ailanren-20261228_20261228",
-      "topic": "pn-ailanren-20261228",
+      "id": "cs_txf-flash_20261228",
+      "topic": "txf-flash",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -18,6 +18,86 @@
       "th": {
         "state": "draft",
         "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_daily_20261228",
+      "topic": "daily",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_noon_20261228",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_ma-breakout_20261228",
+      "topic": "ma-breakout",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-ailanren-20261228_20261228",
+      "topic": "pn-ailanren-20261228",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118353439524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhfLFk0jdiY/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhfLGhtm30k",
         "error": null
       }
     },
@@ -43,6 +123,48 @@
     }
   ],
   "lastIngest": [
+    {
+      "id": "cs_daily_20261228",
+      "topic": "daily",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T08:09:35+08:00",
+      "title": "今日關注動態｜艾倫極光日報 2026/12/28（週一）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_ma-breakout_20261228",
+      "topic": "ma-breakout",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T16:08:29+08:00",
+      "title": "1 檔市值前段班今天剛站上均線：五條均線多頭排列＋量能過千張，清單一次看",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_noon_20261228",
+      "topic": "noon",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T11:34:44+08:00",
+      "title": "給科技人與投資人的 5 大午間訊號：川普晶片法案為什麼讓台股盤中震盪逾千點？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
     {
       "id": "cs_pn-ailanren-20261228_20261228",
       "topic": "pn-ailanren-20261228",
@@ -70,7 +192,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_txf-flash_20261228",
+      "topic": "txf-flash",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T16:56:00+08:00",
+      "title": "加權震盪收跌 169.68 點、外資小買 14.66 億，台指淨空單減少 852 口：給期貨交易人的 3 個籌碼訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-28T06:15:41.213Z"
+  "generatedAt": "2026-12-28T09:31:21.448Z"
 }
