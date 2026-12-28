@@ -14,6 +14,8 @@
      AllenI3Aurora/finance/stockradar/YYYYMMDD/   選股雷達
      AllenI3Aurora/newsletter/day/YYYYMMDD/       每日日報
    另有第五則「每日來一股」：讀同源 data/dailypick/latest.json（不經 Drive）。
+   產業資金動能（data/industryflow.json）與午報（data/noon.json）同樣讀同源檔。
+   熱力圖、選股雷達另以 content 分支送審包備援：日期比 Drive 新時採用（見 content-package.mjs）。
    若當日資料夾尚未產生，該來源退回「最近一個日期資料夾」，並於說明標註
    實際日期；全部皆無則保留現有 data/focus.json（不覆蓋）。
 
@@ -25,10 +27,13 @@ import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { focusItem as dailypickFocusItem, insertFocus } from "./dailypick/latest-core.mjs";
 import { noonFocusItem, insertNoonFocus } from "./noon/noon-core.mjs";
+import { industryFocusItem, insertIndustryFocus } from "./industryflow/site-core.mjs";
+import { listTree, readBlob, packageDates, packageFiles, preferPackage, parseRadarCaption } from "./content-package.mjs";
 import { cutInternalTail } from "./mail/reader-safe.mjs";
 import { parseTaiex, parseTpex, buildNote } from "./heatmap/index-parse.mjs";
 
 const OUT = "data/focus.json";
+const REPO = process.env.GITHUB_REPOSITORY || "allenchen1113official/AllenI3Aurora";
 const SA = process.env.GDRIVE_SERVICE_ACCOUNT;
 const DESC_MAX = 18; // 約 10 餘字上限
 const SUMMARY_MAX = 125; // 社群分享文字摘要上限（約 125 字元）
@@ -72,6 +77,7 @@ const SOURCES = [
     title: "台股熱力圖 · 上市／上櫃", note: "市值熱力圖", descFallback: "台股上市櫃市值熱力圖",
     // 連結改連本站前台熱力圖頁面（HTML 連結說明＋上市/上櫃熱力圖）；linkPatterns 僅供退回。
     site: true, sitePath: "heatmap.html",
+    pkg: { root: "content/heatmap", caption: "fb.txt", textName: "SocialPost_Listed_fb.txt" },
     linkPatterns: [/Heatmap.*Listed.*FB.*\.png$/i, /Heatmap.*\.png$/i],
     textPatterns: [/SocialPost.*Listed.*\.txt$/i, /SocialPost.*\.txt$/i],
     // 前台頁面以 data/heatmap.json 取得「Drive 最新圖」；以下樣式挑出上市／上櫃 FB 圖檔。
@@ -83,6 +89,7 @@ const SOURCES = [
     title: "台股選股雷達", note: "訊號雷達", descFallback: "台股 TOP10 訊號排行",
     // 連結改連本站前台選股雷達頁面（HTML 說明 TOP10 分析＋一鍵分享）；linkPatterns 供 stockradar.json 挑圖與退回。
     site: true, sitePath: "stockradar.html",
+    pkg: { root: "content/stockradar", caption: "ig.txt", textName: "caption_ig.txt" },
     linkPatterns: [/StockRadar_IG_\d{4}-\d{2}-\d{2}\.png$/i, /StockRadar.*\d{4}-\d{2}-\d{2}\.png$/i, /StockRadar.*\.png$/i],
     // stockradar.json 的 source（前台「查看完整訊號雷達原始資料」連結）優先指向當日
     // 完整 HTML 報表 StockRadar_TOP_YYYY-MM-DD.html，其次任一 StockRadar_TOP*.html。
@@ -319,6 +326,8 @@ async function main() {
   } catch (e) { keepExisting("Drive 讀取失敗：" + e.message); }
 
   const today = taipeiYmd();
+  const driveThumb = (f) => (f && f.url) || (f && f.id ? `https://drive.google.com/thumbnail?id=${f.id}&sz=w1600` : "");
+  const textOf = (f) => (f.text != null ? f.text : readText(f.id));
   const items = [];
 
   for (const src of SOURCES) {
@@ -337,7 +346,37 @@ async function main() {
         dateId = dates[0].id; dateYmd = dates[0].name;
       }
 
-      const files = await listChildren(`'${dateId}' in parents`, "id,name,mimeType,webViewLink");
+      let files = await listChildren(`'${dateId}' in parents`, "id,name,mimeType,webViewLink");
+
+      // 備援：content 分支送審包比 Drive 新（Drive 同步中斷）→ 改用送審包的圖卡與文案。
+      let fromPkg = false;
+      if (src.pkg) {
+        try {
+          const tree = listTree(src.pkg.root);
+          const ymd = packageDates(tree, src.pkg.root, today)[0];
+          const has = (pats) => !pats || files.some((f) => pats.some((p) => p.test(f.name)));
+          const ready = [src.imgListed, src.imgOtc, src.imgRadar, src.textPatterns].every(has);
+          if (preferPackage(ymd, dateYmd, ready)) {
+            const text = readBlob(`${src.pkg.root}/${ymd}/${src.pkg.caption}`);
+            files = packageFiles({ tree, ymd, repo: REPO, text, ...src.pkg });
+            console.log(`來源 ${src.key}：Drive 停在 ${dateYmd}，改用 content 分支送審包 ${ymd}`);
+            dateYmd = ymd; fromPkg = true;
+          }
+        } catch (e) { console.error(`來源 ${src.key} 送審包備援失敗（沿用 Drive）：`, e.message); }
+
+        // 不倒退：已上線的日期比這輪讀到的還新（content 分支偶發讀不到）→ 沿用已上線內容。
+        let live = null;
+        try { live = JSON.parse(readFileSync(`data/${src.key}.json`, "utf8")); } catch { live = null; }
+        const liveYmd = String((live && live.date) || "").replace(/\D/g, "");
+        if (/^\d{8}$/.test(liveYmd) && liveYmd > dateYmd && liveYmd <= today) {
+          console.log(`來源 ${src.key}：已上線 ${liveYmd} 比本輪讀到的 ${dateYmd} 新，沿用已上線內容`);
+          items.push({
+            tag: src.tag, tone: src.tone, title: src.title, desc: live.desc || src.descFallback, summary: live.summary || "",
+            meta: `${ymdDisplay(liveYmd)} · ${src.note}${liveYmd === today ? "" : "（最新）"}`, icon: src.icon, link: `${SITE_URL}${src.sitePath}`,
+          });
+          continue;
+        }
+      }
 
       // 連結：熱力圖等 site 來源連本站前台頁面；其餘（含艾倫極光日報）
       // 連 Drive 最近一日資料夾的代表檔，找不到就連到當日資料夾本身。
@@ -362,7 +401,7 @@ async function main() {
         let tf = null;
         for (const pat of src.textPatterns) { tf = files.find((x) => pat.test(x.name)); if (tf) break; }
         if (tf) {
-          const raw = await readText(tf.id);
+          const raw = await textOf(tf);
           rawText = raw;
           const ex = extractDesc(raw); if (ex) desc = ex;
           summary = extractSummary(raw);
@@ -379,7 +418,6 @@ async function main() {
       if (src.key === "prebrief") {
         try {
           const pick = (pats) => { for (const p of (pats || [])) { const f = files.find((x) => p.test(x.name)); if (f) return f; } return null; };
-          const driveThumb = (f) => (f && f.id) ? `https://drive.google.com/thumbnail?id=${f.id}&sz=w1600` : "";
           const fCard = pick(src.imgCard);
           const PB = "data/prebrief.json";
           const LOCAL_CARD = "/AllenI3Aurora/assets/prebrief/prebrief-card.png";
@@ -446,7 +484,6 @@ async function main() {
       if (src.key === "heatmap") {
         try {
           const pick = (pats) => { for (const p of (pats || [])) { const f = files.find((x) => p.test(x.name)); if (f) return f; } return null; };
-          const driveThumb = (f) => (f && f.id) ? `https://drive.google.com/thumbnail?id=${f.id}&sz=w1600` : "";
           const fListed = pick(src.imgListed);
           const fOtc = pick(src.imgOtc);
           const HM = "data/heatmap.json";
@@ -493,7 +530,7 @@ async function main() {
           try {
             const fOtcTxt = files.find((x) => /SocialPost.*(OTC|TPEx|上櫃).*\.txt$/i.test(x.name));
             let otcText = "";
-            if (fOtcTxt) { try { otcText = await readText(fOtcTxt.id); } catch { otcText = ""; } }
+            if (fOtcTxt) { try { otcText = await textOf(fOtcTxt); } catch { otcText = ""; } }
             const tx = parseTaiex(rawText) || parseTaiex(otcText);
             const tp = parseTpex(otcText) || parseTpex(rawText);
             const blank = { index: "", change: "", changePct: "", up: true };
@@ -514,7 +551,6 @@ async function main() {
       if (src.key === "stockradar") {
         try {
           const pick = (pats) => { for (const p of (pats || [])) { const f = files.find((x) => p.test(x.name)); if (f) return f; } return null; };
-          const driveThumb = (f) => (f && f.id) ? `https://drive.google.com/thumbnail?id=${f.id}&sz=w1600` : "";
           const fRadar = pick(src.imgRadar);
           const SR = "data/stockradar.json";
           let cur = {};
@@ -581,6 +617,11 @@ async function main() {
               if (score > bestScore) { bestScore = score; best = { f, rows }; }
             }
             if (best) { srcLink = best.f.webViewLink || ""; cur.top10 = best.rows; console.log(`選股雷達 TOP10：採用訊號最完整報表 ${best.f.name}（訊號總數 ${bestScore}）`); }
+            else if (fromPkg) {
+              // 送審包沒有 HTML 報表：由文案還原；還原不了就清空（不讓舊名單掛新日期）。
+              cur.top10 = parseRadarCaption(rawText);
+              console.log(`選股雷達 TOP10：由送審包文案還原 ${cur.top10.length} 檔`);
+            }
             else console.error("選股雷達 TOP10：無可解析報表（皆 <8 列），保留原 top10 不覆蓋。");
           } catch (e) { console.error("選股雷達 TOP10（多候選挑選）失敗（略過）：", e.message); }
           // source 退回：無完整報表候選時，用代表圖檔連結或當日資料夾。
@@ -627,6 +668,12 @@ async function main() {
     const dp = JSON.parse(readFileSync("data/dailypick/latest.json", "utf8"));
     finalItems = insertFocus(items, dailypickFocusItem(dp, today));
   } catch (e) { console.error("每日來一股卡片（data/dailypick/latest.json）讀取失敗（略過）：", e.message); }
+
+  // 極光日報・產業資金動能：讀同源 data/industryflow.json（scripts/industryflow/update-industryflow.mjs
+  // 於本腳本之前由 content 分支送審包產出），卡片排在熱力圖之後，連到前台 industryflow.html。
+  try {
+    finalItems = insertIndustryFocus(finalItems, industryFocusItem(JSON.parse(readFileSync("data/industryflow.json", "utf8")), today));
+  } catch (e) { console.error("產業資金動能卡片（data/industryflow.json）讀取失敗（略過）：", e.message); }
 
   // 艾倫極光午報：讀同源 data/noon.json（scripts/noon/update-noon.mjs 於本腳本之前產出），
   // 卡片排在「日報」之後，連到前台 noon.html。讀不到就不加，不影響其他來源。

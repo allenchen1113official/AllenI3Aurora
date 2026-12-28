@@ -33,6 +33,9 @@ on:
       - "scripts/prebrief/report-core.mjs"
       - "scripts/noon/update-noon.mjs"
       - "scripts/noon/noon-core.mjs"
+      - "scripts/content-package.mjs"
+      - "scripts/industryflow/site-core.mjs"
+      - "scripts/industryflow/update-industryflow.mjs"
       - "scripts/ytnotes/update-ytnotes.mjs"
       - "scripts/podcast/update-feeds.mjs"
       - "scripts/podcast/feeds-core.mjs"
@@ -72,7 +75,9 @@ jobs:
         run: node scripts/monthly/update-monthly.mjs
       - name: 更新極光月報・營收三升選股 data/revenue3up.json＋首頁本月關注動態 data/monthly-focus.json（須在月報之後）
         run: node scripts/revenue3up/update-revenue3up.mjs
-      - name: 讀取 Drive 並更新艾倫極光午報 data/noon.json（須在 focus.json 之前，卡片讀這份）
+      - name: 更新極光日報・產業資金動能 data/industryflow.json（content 分支送審包；須在 focus.json 之前，卡片讀這份）
+        run: node scripts/industryflow/update-industryflow.mjs
+      - name: 讀取 Drive（缺期時用 content 分支送審包）並更新艾倫極光午報 data/noon.json（須在 focus.json 之前，卡片讀這份）
         env:
           GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
         run: node scripts/noon/update-noon.mjs
@@ -107,7 +112,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json data/dailypick/history.json data/dailypick/picks data/weekly.json data/weekly-focus.json data/whale.json data/monthly.json data/revenue3up.json data/monthly-focus.json data/noon.json data/noon-archive.json data/prebrief assets/ytnotes)" ]]; then
+          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json data/dailypick/history.json data/dailypick/picks data/weekly.json data/weekly-focus.json data/whale.json data/monthly.json data/revenue3up.json data/monthly-focus.json data/noon.json data/noon-archive.json data/industryflow.json data/prebrief assets/ytnotes)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A assets/ytnotes 2>/dev/null || true
@@ -118,6 +123,7 @@ jobs:
             git add data/monthly.json 2>/dev/null || true
             git add data/revenue3up.json data/monthly-focus.json 2>/dev/null || true
             git add data/noon.json data/noon-archive.json 2>/dev/null || true
+            git add data/industryflow.json 2>/dev/null || true
             git add data/prebrief 2>/dev/null || true
             git add data/dailypick/picks 2>/dev/null || true
             git commit -m "chore(newsletter): 自動更新今日關注動態與本期報報 [skip ci]"

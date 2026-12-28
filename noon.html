@@ -202,7 +202,7 @@
 
     var src = $("source"), su = safeUrl(d.source);
     if (su) { src.href = su; src.hidden = false; } else { src.hidden = true; }
-    $("note").textContent = (d.disclaimer || "") + " 本頁為午報原文的一頁式呈現，每則附原始來源連結。";
+    $("note").textContent = (d.disclaimer || "") + (d.digest ? " 本期為摘要版，完整版上線後會自動更新；每則附原始來源連結。" : " 本頁為午報原文的一頁式呈現，每則附原始來源連結。");
   }
 
   function renderPast(arch, activeYmd) {
