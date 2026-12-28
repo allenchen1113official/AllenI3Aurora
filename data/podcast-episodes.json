@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T04:07:22.312Z",
+ "updatedAt": "2026-12-28T04:15:59.777Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,23 +25,23 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP533 – Claude 早期投資人：AI 幾年內會毀滅人類？他到底在怕什麼",
-   "date": "2026.12.27",
+   "title": "EP534 – 你對 Claude 的要求太小了！Anthropic 工程主管 Felix Rieseberg 教你 5 個做法",
+   "date": "2026.12.28",
    "duration": "9m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/488c6e6d-c4f6-4735-aa13-69d60fc55783",
-   "summary": "「如果政府再不出手，我預期人類幾年內就會滅絕。」說這句話的，是 Skype 創始工程師、2021 年領投 Anthropic 第一輪募資的早期投資人 Jaan Tallinn。他在 BBC《Sunday with Laura Kuenssberg》的專訪裡，把 AI 帶來的災難從「幾十年後」縮短成「幾年內」。\n這一集整理他在專訪裡講的重點，也把有根據的部分跟還在推測的部分分開來看：\n・RSI（遞迴自我改進）是什麼：AI 自己當自己的工程師，一代設計下一代，人被排除在迴圈外",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/1d415e0b-f132-4ebf-9679-e1dd333cd521",
+   "summary": "你在提示詞開頭寫的那句「你是專家」，可能正在讓答案變差。那現在用得最好的人，都在做什麼？\n這一集摘選整理自 Nate Herk 對 Anthropic 工程主管 Felix Rieseberg 的訪談。同樣是 Claude，有人拿它找新的行星，有人只拿它改信。Felix 說，差別在你敢要求多大的事。Claude 的網頁版、Cowork、Claude Code 桌面版，Felix 都帶過它們的工程團隊。\n我們挑出 5 個重點，都不用會寫程式：\n講真正的目標：別一件一件派工作，告訴 Claude 你最後要什麼",
    "status": "published",
    "source": "rss"
   },
   {
    "show": "游庭皓的財經皓角",
-   "title": "2026/12/24(四)中美休戰延長 年底聖誕劫 多頭能翻身?台股月線連三黑 美股到底了?【早晨財經速解讀】",
-   "date": "2026.12.24",
+   "title": "2026/12/28(一)2026封關周 台股力拚4萬點?金管會出手 2027槓桿牛市迎考驗?【早晨財經速解讀】",
+   "date": "2026.12.28",
    "duration": "33m",
    "tone": "insight",
-   "url": "https://soundcloud.com/l9j0totnyhgh/2026-12-24",
-   "summary": "主題：中美休戰延長 年底聖誕劫 多頭能翻身?台股月線連三黑 美股到底了?",
+   "url": "https://soundcloud.com/l9j0totnyhgh/2026-12-28-2026-4-2027",
+   "summary": "主題：2026封關周 台股力拚4萬點?金管會出手 2027槓桿牛市迎考驗?",
    "status": "published",
    "source": "rss"
   },
