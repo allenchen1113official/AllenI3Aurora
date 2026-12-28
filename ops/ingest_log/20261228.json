@@ -46,9 +46,9 @@
       "topic": "daily",
       "queueState": "done",
       "fb": {
-        "state": "failed",
+        "state": "published",
         "url": "https://www.facebook.com/122118366813524851",
-        "error": "(#100) Tried accessing nonexisting field (is_published)"
+        "error": null
       },
       "ig": {
         "state": "published",
@@ -106,9 +106,9 @@
       "topic": "fin-daily-20261226",
       "queueState": "done",
       "fb": {
-        "state": "failed",
+        "state": "published",
         "url": "https://www.facebook.com/122118363999524851",
-        "error": "(#100) Tried accessing nonexisting field (is_published)"
+        "error": null
       },
       "ig": {
         "state": "published",
@@ -446,9 +446,9 @@
       "topic": "fin-noon-20261225",
       "queueState": "done",
       "fb": {
-        "state": "failed",
+        "state": "published",
         "url": "https://www.facebook.com/122118366009524851",
-        "error": "(#100) Tried accessing nonexisting field (is_published)"
+        "error": null
       },
       "ig": {
         "state": "published",
@@ -466,9 +466,9 @@
       "topic": "fin-noon-20261226",
       "queueState": "done",
       "fb": {
-        "state": "failed",
+        "state": "published",
         "url": "https://www.facebook.com/122118366069524851",
-        "error": "(#100) Tried accessing nonexisting field (is_published)"
+        "error": null
       },
       "ig": {
         "state": "published",
@@ -546,9 +546,9 @@
       "topic": "pn-zhaohua-20261228",
       "queueState": "done",
       "fb": {
-        "state": "failed",
+        "state": "published",
         "url": "https://www.facebook.com/122118367437524851",
-        "error": "(#100) Tried accessing nonexisting field (is_published)"
+        "error": null
       },
       "ig": {
         "state": "published",
@@ -956,5 +956,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-28T11:50:48.346Z"
+  "generatedAt": "2026-12-28T12:25:28.125Z"
 }

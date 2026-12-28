@@ -6,9 +6,9 @@
       "topic": "daily",
       "queueState": "done",
       "fb": {
-        "state": "failed",
+        "state": "published",
         "url": "https://www.facebook.com/122118366765524851",
-        "error": "(#100) Tried accessing nonexisting field (is_published)"
+        "error": null
       },
       "ig": {
         "state": "published",
@@ -26,9 +26,9 @@
       "topic": "noon",
       "queueState": "done",
       "fb": {
-        "state": "failed",
+        "state": "published",
         "url": "https://www.facebook.com/122118367383524851",
-        "error": "(#100) Tried accessing nonexisting field (is_published)"
+        "error": null
       },
       "ig": {
         "state": "published",
@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-28T11:50:48.346Z"
+  "generatedAt": "2026-12-28T12:25:28.125Z"
 }
