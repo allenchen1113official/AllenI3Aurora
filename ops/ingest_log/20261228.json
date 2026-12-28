@@ -522,6 +522,46 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261228_20261228",
+      "topic": "pn-caijing-20261228",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-dcf-20261228_20261228",
+      "topic": "pn-dcf-20261228",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261228_20261228",
       "topic": "pn-yutinghao-20261228",
       "queueState": "done",
@@ -900,6 +940,34 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261228_20261228",
+      "topic": "pn-caijing-20261228",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T20:37:33+08:00",
+      "title": "就業機會一個月跌5.43點！3個訊號看懂明年內需與出口隱憂",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-dcf-20261228_20261228",
+      "topic": "pn-dcf-20261228",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T20:41:39+08:00",
+      "title": "AI財測恐下修？李鎮宇點名資安、機器人、傳產3大Q1接力題材",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261228_20261228",
       "topic": "pn-yutinghao-20261228",
       "date": "20261228",
@@ -956,5 +1024,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-28T12:25:28.125Z"
+  "generatedAt": "2026-12-28T12:46:27.710Z"
 }
