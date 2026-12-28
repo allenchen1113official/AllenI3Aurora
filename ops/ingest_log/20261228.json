@@ -2,6 +2,26 @@
   "date": "2026-12-28",
   "posts": [
     {
+      "id": "cs_pn-ailanren-20261228_20261228",
+      "topic": "pn-ailanren-20261228",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261228_20261228",
       "topic": "pn-yutinghao-20261228",
       "queueState": "done",
@@ -24,6 +44,20 @@
   ],
   "lastIngest": [
     {
+      "id": "cs_pn-ailanren-20261228_20261228",
+      "topic": "pn-ailanren-20261228",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T14:08:58+08:00",
+      "title": "「你是專家」為何可能讓答案變差？Claude 5 個要求大一點的做法",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261228_20261228",
       "topic": "pn-yutinghao-20261228",
       "date": "20261228",
@@ -38,5 +72,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-28T05:38:38.934Z"
+  "generatedAt": "2026-12-28T06:15:41.213Z"
 }
