@@ -94,7 +94,14 @@ export function createInsightsClients({ metaToken, fbScopes = null, igToken, thr
       const likes = summaryCount(r.likes), comments = summaryCount(r.comments);
       return { reach: r.views != null ? num(r.views) : null, likes, comments, shares: null, engagement: sumKnown([likes, comments]) };
     };
-    const feedPost = async (id) => {
+    /* 單張照片交給 Meta 原生排程時，發文 API 只回照片 ID（沒有底線、沒有 shares 等貼文欄位），先換成貼文 ID 再讀 */
+    const storyId = async (id) => {
+      if (String(id).includes("_")) return id;
+      const p = await tryCall(fbCall, id, { fields: "page_story_id" });
+      return (p.ok && p.ok.page_story_id) || id;
+    };
+    const feedPost = async (rawId) => {
+      const id = await storyId(rawId);
       let f = null;
       if (userContent) {
         f = await tryCall(fbCall, id, { fields: "reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0),shares" });

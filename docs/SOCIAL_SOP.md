@@ -45,7 +45,7 @@ social-publish.yml（常駐輪詢：每 2 分鐘發文、每 6 分鐘匯入）�
    - `pages_manage_posts`
    - `pages_read_engagement`
    - `pages_show_list`
-   - `read_insights`、`pages_read_user_content`（選用；成效同步讀一般貼文的觸及、心情與留言，見第九之一節）
+   - `read_insights`、`pages_read_user_content`、`instagram_manage_insights`（選用；成效同步讀 FB 一般貼文的觸及、心情與留言，以及 IG 觸及，見第九之一節）
 5. **換成粉專 Token**：系統使用者 Token 不能直接代表粉專發文，要再換一次（在本機終端機執行，`<SYSTEM_USER_TOKEN>` 換成上一步的值）：
    ```bash
    curl -s "https://graph.facebook.com/v25.0/me/accounts?access_token=<SYSTEM_USER_TOKEN>"
@@ -63,7 +63,7 @@ social-publish.yml（常駐輪詢：每 2 分鐘發文、每 6 分鐘匯入）�
 
 前提：IG 帳號已轉為**商業帳號**（或創作者帳號），並在 IG App「帳號中心」連結到「艾倫報報」粉專。
 
-1. 第二節第 4 步產生 Token 時，額外勾選：`instagram_basic`、`instagram_content_publish`，並在「指派資產」把 IG 帳號也指派給系統使用者。重新產生後照第 5 步換出新的粉專 Token，更新 `META_PAGE_TOKEN`。
+1. 第二節第 4 步產生 Token 時，額外勾選：`instagram_basic`、`instagram_content_publish`（成效同步要讀 IG 觸及再加 `instagram_manage_insights`），並在「指派資產」把 IG 帳號也指派給系統使用者。重新產生後照第 5 步換出新的粉專 Token，更新 `META_PAGE_TOKEN`。
 2. 取得 IG 商業帳號 ID（＝ **META_IG_USER_ID**）：
    ```bash
    curl -s "https://graph.facebook.com/v25.0/<META_PAGE_ID>?fields=instagram_business_account&access_token=<META_PAGE_TOKEN>"
@@ -250,17 +250,37 @@ YouTube（`yt.state`）與 FB 相同集合：`approved` → 上傳中 `publishin
 |------|------|------|------------|
 | Facebook 貼文 | `post_total_media_view_unique`（取不到改用 `post_media_view`） | 心情＋留言＋分享（無 `pages_read_user_content` 時心情改取 insights `post_reactions_by_type_total`） | 觸及 `read_insights`；心情／留言 `pages_read_user_content`；分享數不需額外權限 |
 | Facebook Reels | 影片節點 `views`（觀看次數） | 按讚＋留言 | `pages_read_engagement`（發文 Token 已有） |
-| Instagram | `reach` | 讚＋留言＋分享＋收藏 | 用 `IG_TOKEN`（Instagram 登入）：讚／留言 `instagram_business_basic`；觸及／分享／收藏 `instagram_business_manage_insights` |
+| Instagram | `reach` | 讚＋留言＋分享＋收藏 | 沿用粉專 Token（現行）：讚／留言 `instagram_basic`；觸及／分享／收藏 `instagram_manage_insights`。改用 `IG_TOKEN` 時：`instagram_business_basic`；`instagram_business_manage_insights` |
 | Threads | `views` | 讚＋回覆＋轉發＋引用 | `threads_manage_insights`（App 加權限後須重新產生 Token、更新 `THREADS_TOKEN`） |
 
 - Meta 不時汰換指標名稱，所以每個指標個別請求，取不到的就略過，不會中斷整批。
 - 使用與發文排程器相同的 Secrets，不需另外設定；Threads 沿用排程器續期後的 Token。
 - 讀不到的數字記為 `null`，後台顯示「—」，不當成 0；FB 貼文與 Reels 分開處理，一般貼文被拒不影響 Reels。
 - 每輪先以 `debug_token` 查粉專 Token 的權限，缺少的寫入 `aurora_social_meta/insights.missing`，「近 30 天成效」卡下方會說明缺哪一項。缺 `read_insights` 時 Meta 只回空陣列、不會報錯。
-- **補 FB 權限**（2026-12-25 實測現用 Token 缺 `read_insights`、`pages_read_user_content`）：照第二節第 4、5 步重新產生系統使用者 Token，保留原有權限並加勾這兩項，換出新的粉專 Token 後更新 Secret `META_PAGE_TOKEN`。Meta 文件另註明 Page Insights 只提供給 100 個讚以上的粉專，未達之前一般貼文的觸及可能仍是空的，心情與留言不受此限。
+- **補權限**：現用粉專 Token 缺 `read_insights`、`pages_read_user_content`（FB）與 `instagram_manage_insights`（IG），三項加在同一把 Token，操作步驟見下方「補成效權限」。
+- **FB 觸及的 100 讚門檻**：Meta 文件註明 Page Insights 只提供給 100 個讚以上的粉專。權限補齊後若一般貼文仍全部沒有觸及，同步會把目前讚數寫入 `aurora_social_meta/insights.fbReachGate`，成效卡下方說明原因；心情與留言不受此限。
 - 某平台權限不足時，該平台本輪只試一次就停用、發 workflow 警告並寫入 `aurora_social_meta/insights.denied`，其他平台照常寫入；所有平台都讀不到才讓 workflow 失敗。
-- 粉專未連結 IG，所以 IG 成效必須用 `IG_TOKEN` 讀（粉專 Token 查 IG 貼文會回「Object … does not exist」）。
-- 手動執行：Actions →「社群成效同步」→ Run workflow（可勾 dry_run 只看數字不寫入）。
+- IG 已連結粉專、未設 `IG_TOKEN`（2026-12-28 由執行紀錄確認），所以 IG 發文與成效都用粉專 Token，缺的權限是 `instagram_manage_insights`，不是 `instagram_business_manage_insights`。
+- 手動執行：Actions →「社群成效同步」→ Run workflow（可勾 dry_run 只看數字不寫入）；log 的「粉專 Token 權限」一行列出現用 Token 的權限與到期資訊。
+
+### 補成效權限（更新 `META_PAGE_TOKEN`，不中斷發文）
+
+只操作自己的粉專與 IG，且 Facebook 帳號在 App 有角色時，標準存取權即可，不需送審。舊 Token 不要撤銷，也不要移除 App 授權或原有權限；新 Token 驗證無誤才更新 Secret。
+
+1. developers.facebook.com → 我的應用程式 →「AI3A艾倫極光報報」→ 使用案例（畫面若是英文為 Use cases）：
+   - 「管理粉絲專頁的所有內容」（Manage everything on your Page）→ 自訂 → 新增 `read_insights`、`pages_read_user_content`。
+   - 「管理 Instagram 的訊息和內容」（Manage messaging & content on Instagram）→ 自訂 →「權限和功能」→ 新增 `instagram_manage_insights`。
+2. 開 https://developers.facebook.com/tools/explorer/ ，Meta App 選「AI3A艾倫極光報報」，「User or Page」選取得使用者權杖。權限勾齊下列 **11 項**再按產生（少勾任何一項舊權限，發文就可能失敗）：
+   - 原有：`pages_show_list`、`business_management`、`pages_read_engagement`、`pages_manage_posts`、`instagram_basic`、`instagram_content_publish`、`instagram_manage_comments`、`instagram_manage_messages`
+   - 新增：`read_insights`、`pages_read_user_content`、`instagram_manage_insights`
+   - 授權視窗要同時勾選「艾倫報報」粉專與 @allenchen1113.official。
+3. 把權杖貼到 https://developers.facebook.com/tools/debug/accesstoken/ → 偵錯 → 最下方「延伸存取權杖」（Extend Access Token），複製新的長效使用者權杖。
+4. 回到測試工具，貼上長效權杖，GET `me/accounts?fields=id,name,access_token`，複製「艾倫報報」那筆的 `access_token`。
+5. 再貼回偵錯工具確認：類型 Page、到期「永不」（Never）、上列 11 項權限都在。任何一項不符就不要更新 Secret。
+6. GitHub → Settings → Secrets and variables → Actions → 編輯 **`META_PAGE_TOKEN`**（`FB_PAGE_TOKEN` 是備用別名，程式優先讀前者，可不動）。
+7. Actions →「社群成效同步」→ Run workflow 勾 dry_run，確認 FB／IG 有數字，再不勾 dry_run 跑一次寫入。
+
+發文影響：常駐發文每輪約 5.5 小時，執行中與已排隊的輪次繼續用舊 Token（GitHub 在排入時讀取 Secret），之後才排入的輪次自動換新的，所以舊 Token 至少一天內不要撤銷。發文異常時把 Secret 換回舊 Token 即可（GitHub 不顯示已存的值，換之前若手邊沒有舊 Token，就以重新產生代替）。Token 不貼進對話、文件或 repo。
 
 ## 九之二、Claude 排程素材匯入（AllenI3Aurora 產出 → PilotOne）
 
@@ -308,7 +328,7 @@ social-publish.yml（常駐輪詢：每 2 分鐘發文、每 6 分鐘匯入）
 | 多圖 | 頻道欄位 `imageUrls`（陣列）優先於貼文 `imageUrl`；FB 以 `attached_media` 組多圖貼文，IG／Threads 為輪播容器 |
 | 編修 | 後台「PilotOne 審核」可改文字與核准；各平台圖卡列在圖片欄下方，圖片網址欄只作縮圖 |
 
-**Instagram 兩種登入方式**：沿用粉專 Token（`META_IG_USER_ID`，IG 必須連結粉專），或設定 `IG_TOKEN`（Instagram 登入的長效 Token，不需連結粉專；排程器每日續期，存 `aurora_social_secrets/instagram`）。有 `IG_TOKEN` 時優先使用。成效同步目前只支援前者。
+**Instagram 兩種登入方式**：沿用粉專 Token（`META_IG_USER_ID`，IG 必須連結粉專），或設定 `IG_TOKEN`（Instagram 登入的長效 Token，不需連結粉專；排程器每日續期，存 `aurora_social_secrets/instagram`）。有 `IG_TOKEN` 時優先使用，成效同步也依同樣順序選 Token。
 
 **Secrets 別名**：`FB_PAGE_TOKEN`／`FB_PAGE_ID`／`IG_USER_ID` 等同 `META_PAGE_TOKEN`／`META_PAGE_ID`／`META_IG_USER_ID`，兩組擇一設定即可。
 
@@ -408,7 +428,7 @@ PilotOne 審核（admin/pilotone/#review）── 核准 ──→ aurora_ops_re
 
 **粉專名稱防呆**：排程器會比對 `META_PAGE_ID` 的名稱，不是「艾倫報報」就暫停 FB（貼文保留、IG／Threads 照常），Actions 摘要顯示原因。2026-11-18 的檢查結果為「陳艾倫」：若「陳艾倫」不是要發文的粉專，請照第二節第 5 步重新取得「艾倫報報」的 `id` 與 `access_token`，更新 `META_PAGE_ID`／`META_PAGE_TOKEN`；若確定就是它，把 Repo Variable `META_PAGE_EXPECT_NAME` 設為「陳艾倫」。
 
-**Instagram**：粉專未連結 IG，所以用 `IG_TOKEN`（Instagram 登入，`graph.instagram.com`；IG 須為專業帳號，已確認）＋`META_IG_USER_ID`。取得方式：developers.facebook.com → App「AI3A艾倫極光報報」→ 使用案例「Instagram API（使用 Instagram 登入）」→ 權限 `instagram_business_basic`、`instagram_business_content_publish` → 「產生存取權杖」加入 @allenchen1113.official → 複製長效 Token（60 天，排程器每日自動續期，存 `aurora_social_secrets/instagram`）。
+**Instagram**：2026-12-28 確認 IG 已連結粉專，現行沿用粉專 Token（Secret `IG_USER_ID`，未設 `IG_TOKEN`）。若日後取消連結，改用 `IG_TOKEN`（Instagram 登入，`graph.instagram.com`；IG 須為專業帳號，已確認）＋`META_IG_USER_ID`。取得方式：developers.facebook.com → App「AI3A艾倫極光報報」→ 使用案例「Instagram API（使用 Instagram 登入）」→ 權限 `instagram_business_basic`、`instagram_business_content_publish` → 「產生存取權杖」加入 @allenchen1113.official → 複製長效 Token（60 天，排程器每日自動續期，存 `aurora_social_secrets/instagram`）。
 
 **自動發布**：預設全部人工審核。若日後想讓某主題免審，設 Repo Variable `SOCIAL_AUTO_TOPICS`（例如 `txf-flash`），且該主題送審包的 manifest 要寫 `autoPublish: true`、`verified: true`。
 

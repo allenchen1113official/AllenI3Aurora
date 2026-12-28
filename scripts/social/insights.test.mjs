@@ -246,6 +246,18 @@ test("syncInsights：回報 FB 一般貼文篇數與有觸及的篇數（不含 
   assert.deepEqual(seen, [100, 100]);
 });
 
+test("FB：存的是照片 ID 時先換成貼文 ID 再讀", async () => {
+  const f = async (url) => {
+    const u = new URL(url), path = u.pathname.replace(/^\/v[\d.]+\//, ""), fields = u.searchParams.get("fields");
+    if (path === "777" && fields === "page_story_id") return { ok: true, status: 200, json: async () => ({ id: "777", page_story_id: "PG_777" }) };
+    if (path === "PG_777") return { ok: true, status: 200, json: async () => ({ id: path, shares: { count: 2 } }) };
+    return { ok: false, status: 400, json: async () => ({ error: { message: "(#100) Tried accessing nonexisting field (shares)", code: 100 } }) };
+  };
+  const c = createInsightsClients({ metaToken: "T", fbScopes: [], fetchImpl: f });
+  assert.equal((await c.fb("777")).shares, 2);
+  await assert.rejects(() => c.fb("888"), /nonexisting field/);
+});
+
 test("FB：欄位與 insights 全部取不到才丟錯", async () => {
   const c = createInsightsClients({ metaToken: "T", fetchImpl: routeFetch({}) });
   await assert.rejects(() => c.fb("PG_3"));
