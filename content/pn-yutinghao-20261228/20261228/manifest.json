@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-yutinghao-20261228",
+  "date": "2026-12-28",
+  "title": "2026封關前必懂3件事：資產半漲半跌、EPS會不會下修、中國怎麼反制",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=yutinghao-20261228#pn-yutinghao-20261228",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_yutinghao-20261228_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_yutinghao-20261228_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_yutinghao-20261228_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-28T10:37:00+08:00"
+}
