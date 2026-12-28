@@ -93,7 +93,7 @@ bash "$HOME/Library/CloudStorage/GoogleDrive-allenchen1113.official@gmail.com/�
 1. 以管理者帳號登入後台 →「YouTube 頻道」→「筆記影片」分頁。
 2. 在輸入框貼影片網址（一行一支，可一次多支；支援 `watch?v=`、`youtu.be/`、`/shorts/`、`/live/`）→「＋ 加入清單」。重複的會略過；不是影片的網址（頻道、播放清單）會留在輸入框並提示，頻道請改到「常看頻道」。
 3. 需要的話填備註（只在後台顯示）→ 按「💾 儲存變更」。**沒按儲存 Mac mini 讀不到**，該列會標「未儲存」。
-4. 等 Mac mini 下一次執行（最慢 15 分鐘），狀態依序變為：等待 Mac mini 讀取 → 排隊中 → 轉錄中（附階段）→ 草稿完成・等筆記排程 → 已送審。草稿完成後由 Claude 筆記排程（台北 10:17／21:17）產筆記、圖卡、文案，到 PilotOne 審核。
+4. 等 Mac mini 下一次執行（最慢 15 分鐘），狀態依序變為：等待 Mac mini 讀取 → 排隊中 → 轉錄中（附階段）→ 草稿完成・等筆記排程 → 已送審。草稿完成後由雲端筆記排程 `ytnotes.yml`（台北 07:37／12:37／18:37／22:37）產筆記、圖卡、文案，到 PilotOne 審核。
 5. 維護：
    - **撤回**：還在「等待讀取／排隊中」的影片，按「移除」再「儲存變更」；已在轉錄的不會中斷、已有草稿或筆記的不受影響。
    - **重試**：狀態「失敗」的影片按「↻ 重試」再「儲存變更」（先看失敗原因；403 類多半要在 Mac mini `brew upgrade yt-dlp`）。
@@ -127,9 +127,9 @@ bash "$HOME/Library/CloudStorage/GoogleDrive-allenchen1113.official@gmail.com/�
 ## 轉錄進度面板（PilotOne 中控台 → 「YouTube 轉錄」分頁；儀表板也有一張小卡）
 
 - **進度檔**：`ytnotes.py` 在每次 `run` 開始／結束、每支影片換階段（讀取資訊 → 下載音訊 → 判斷語言 → 轉錄 → 第二意見〔中文 ≤15 分鐘〕→ 寫入草稿），以及轉錄等長步驟每 60 秒（心跳）原子覆寫 `_engine/progress.json`。只含標題、階段、時間、錯誤摘要，不含逐字稿。手動 `add` 或 `progress` 時若 launchd 的 run 正在跑（持有檔案鎖），不會蓋掉它寫的「處理中」狀態。`python3 ytnotes.py progress` 可立即重產並印出。
-- **同步**：`social-publish.yml` 常駐輪詢每 2 分鐘跑 `scripts/ytnotes/sync-progress.mjs`：以 `GDRIVE_SERVICE_ACCOUNT`（唯讀）讀進度檔，白名單精簡後寫 Firestore `aurora_ops/ytnotes_progress`（規則：管理者唯讀、僅服務帳戶寫，不需改規則）；內容沒變就不寫；失敗只印警告，不影響發文。
-- **面板狀態**：排隊中 → 轉錄中（顯示目前階段與已耗時；轉錄沒有百分比）→ 草稿完成（等 Claude 筆記排程 10:17／21:17）→ 已送審（`_inbox/_done`，14 天內）→ 對照 PilotOne 草稿 `cs_yt-<影片ID>_<日期>` 的審核／發布狀態；失敗附 `failed.txt` 原因。
-- **健康警示**：同步超過 15 分鐘沒更新 →「同步中斷」（social-publish 停了，看排程監控）；轉錄中超過 10 分鐘沒心跳 →「可能卡住」（Mac mini 睡眠、離線或 Drive 暫停同步）；閒置超過 35 分鐘沒回報 →「引擎沒回報」（launchd 沒在跑，重跑 `install.sh`）。
+- **同步**：`social-publish.yml` 常駐輪詢每 2 分鐘跑 `scripts/ytnotes/sync-progress.mjs`：以 `GDRIVE_SERVICE_ACCOUNT`（唯讀）讀進度檔，白名單精簡後寫 Firestore `aurora_ops/ytnotes_progress`（規則：管理者唯讀、僅服務帳戶寫，不需改規則）；內容沒變只更新心跳 `checkedAt`；失敗只印警告，不影響發文。
+- **面板狀態**：排隊中 → 轉錄中（顯示目前階段與已耗時；轉錄沒有百分比）→ 草稿完成（等雲端筆記排程 07:37／12:37／18:37／22:37）→ 已送審（`_inbox/_done`，14 天內）→ 對照 PilotOne 草稿 `cs_yt-<影片ID>_<日期>` 的審核／發布狀態；失敗附 `failed.txt` 原因。
+- **健康警示**（2026-12-29 修正）：先看同步心跳 `checkedAt`（內容沒變也約每 8～10 分鐘更新），超過 30 分鐘 →「同步中斷」（social-publish 停了或讀不到 Drive，看排程監控）；轉錄中超過 10 分鐘沒心跳 →「可能卡住」（Mac mini 睡眠、離線或 Drive 暫停同步）；閒置超過 35 分鐘沒回報 →「Mac mini 沒回報」，依序檢查 Google Drive 電腦版同步 → Mac mini 登入／睡眠 → launchd。`syncedAt` 只代表內容最後變動時間，不可拿來判斷輪詢是否停了。
 - **時效**：Mac mini 寫檔 → Google Drive 上傳（通常 1 分鐘內）→ 最慢 2 分鐘同步 → 面板即時更新（onSnapshot）。
 - **更新引擎**：repo 的 `scripts/ytnotes/ytnotes.py` 改版後，要複製到 Drive `notes/youtube/_engine/ytnotes.py`（launchd 跑的是 Drive 上那份；下一次 15 分鐘喚醒即生效，不必重裝）。
 
@@ -142,7 +142,7 @@ launchd 執行的是 Drive `notes/youtube/_engine/` 裡的檔案，repo 合併�
 1. 把 repo `scripts/ytnotes/ytnotes.py`（`funasr_run.py` 有改也一起）複製到 Drive `_engine/` 覆蓋同名檔。Claude 在綁定 Mac mini 的對話中以 device_commit_files 寫入；手動則直接在 Finder 覆蓋。
 2. 比對 sha256 與位元組數和 repo 版本完全一致（`shasum -a 256 ytnotes.py`）。2026-11-25 版：`ytnotes.py` `db8f67ad…5b4ba2`（53096 bytes）、`funasr_run.py` `dc94e30f…4d450d`。
 3. 不必重裝；下一次 15 分鐘喚醒即使用新版。
-4. 確認：`_engine/progress.json` 的 `updatedAt` 有更新、PilotOne「YouTube 轉錄」面板不再顯示「引擎沒回報」。
+4. 確認：`_engine/progress.json` 的 `updatedAt` 有更新、PilotOne「YouTube 轉錄」面板不再顯示「Mac mini 沒回報」。
 
 > 2026-11-25 檢查發現 Drive `_engine/ytnotes.py` 停在 11/23 的舊版（21926 bytes，無進度檔功能），11/24 的進度面板改版當時沒有部署到 Drive，已於 11/25 補上。**每次引擎改版都要做上面第 1～2 步並留下 sha256。**
 
@@ -167,6 +167,8 @@ launchctl kickstart -k gui/$(id -u)/official.allen.ytnotes           # 立即重
 - 讀不到 Drive 上的檔案（`Resource deadlock avoided`／`Operation timed out`）→ 開啟 Google Drive 電腦版確認已登入且同步未暫停。
 
 > 2026-11-25 事件：launchd 自 11/24 20:23（台北）後沒有再啟動（`run.lock`、`launchd.log` 皆未更新，11/25 沒有 06:00 頻道掃描），記錄檔無錯誤訊息；以上述指令重啟。
+
+> 2026-12-25 事件：Mac mini 經 Google Drive 電腦版同步的檔案（進度檔、git 目錄、Home Assistant 狀態檔）自 12/25 14:30（台北）起全部停止更新，面板卻誤報「social-publish 常駐輪詢可能停了」。**多個資料夾同時停在同一時間＝先查 Google Drive 電腦版或主機離線，不是 launchd。**
 
 ## 送審
 
