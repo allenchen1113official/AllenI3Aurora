@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-28",
+  "posts": [
+    {
+      "id": "cs_pn-yutinghao-20261228_20261228",
+      "topic": "pn-yutinghao-20261228",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_pn-yutinghao-20261228_20261228",
+      "topic": "pn-yutinghao-20261228",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T10:37:00+08:00",
+      "title": "2026封關前必懂3件事：資產半漲半跌、EPS會不會下修、中國怎麼反制",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-28T02:42:39.666Z"
+}
