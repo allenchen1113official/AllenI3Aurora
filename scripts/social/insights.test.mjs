@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createInsightsClients, channelsToSync, syncInsights, totalStats, mediaIdOf, missingFbScopes } from "./insights.mjs";
+import { createInsightsClients, channelsToSync, syncInsights, totalStats, mediaIdOf, missingFbScopes, missingIgScopes, fbReachGate } from "./insights.mjs";
 
 const T0 = Date.parse("2026-10-28T01:00:00Z");
 const DAY = 24 * 3600 * 1000;
@@ -193,7 +193,57 @@ test("成效卡說明：依缺少的權限列出讀不到的項目；都有時�
   assert.deepEqual(hubPerfNotes({ fb: [], ig: [] }), []);
   const [fb, ig] = hubPerfNotes({ fb: ["read_insights", "pages_read_user_content"], ig: ["instagram_business_manage_insights"] });
   assert.match(fb, /觸及、心情與留言讀不到，粉專 Token 缺 read_insights、pages_read_user_content/);
-  assert.match(ig, /IG 觸及讀不到/);
+  assert.match(ig, /IG 觸及讀不到，IG_TOKEN 可能缺 instagram_business_manage_insights/);
+  assert.deepEqual(hubPerfNotes({ fb: [], ig: ["instagram_manage_insights"] }), ["IG 觸及讀不到，粉專 Token 缺 instagram_manage_insights"]);
+  assert.deepEqual(hubPerfNotes({ fb: [], ig: [] }, { likes: 28, need: 100 }), ["FB 一般貼文的觸及還沒有數字：Meta 只對 100 個讚以上的粉專提供洞察報告，目前 28 個"]);
+  assert.deepEqual(hubPerfNotes({ fb: [], ig: [] }, null), []);
+});
+
+test("IG 沿用粉專 Token：缺 instagram_manage_insights 時只讀讚／留言，不發注定被拒的請求；補上後讀得到觸及", async () => {
+  const routes = { "IGM3": { like_count: 4, comments_count: 1 }, "IGM3/insights?reach": { data: [{ name: "reach", values: [{ value: 88 }] }] } };
+  const f = routeFetch(routes);
+  const c = createInsightsClients({ metaToken: "PAGE", fbScopes: ["instagram_basic"], fetchImpl: f });
+  const r = await c.ig("IGM3");
+  assert.equal(r.reach, null);
+  assert.equal(r.engagement, 5);
+  assert.equal(f.reqs.length, 1);
+  const f2 = routeFetch(routes);
+  const c2 = createInsightsClients({ metaToken: "PAGE", fbScopes: ["instagram_basic", "instagram_manage_insights"], fetchImpl: f2 });
+  assert.equal((await c2.ig("IGM3")).reach, 88);
+  assert.ok(f2.reqs[0].startsWith("https://graph.facebook.com/"));
+});
+
+test("missingIgScopes：依實際使用的 Token 報對的權限名稱", () => {
+  assert.deepEqual(missingIgScopes({ igToken: false, scopes: ["instagram_basic"] }), ["instagram_manage_insights"]);
+  assert.deepEqual(missingIgScopes({ igToken: false, scopes: ["instagram_manage_insights"], denied: true }), []);
+  assert.deepEqual(missingIgScopes({ igToken: false, scopes: null, denied: true }), ["instagram_manage_insights"]);
+  assert.deepEqual(missingIgScopes({ igToken: false, scopes: null }), []);
+  assert.deepEqual(missingIgScopes({ igToken: true, scopes: ["instagram_basic"], denied: true }), ["instagram_business_manage_insights"]);
+  assert.deepEqual(missingIgScopes({ igToken: true, scopes: ["instagram_basic"] }), []);
+});
+
+test("fbReachGate：權限齊全、一般貼文全無觸及且未滿 100 讚才成立", () => {
+  const base = { scopes: ["read_insights"], likes: 28, fbPosts: 10, fbPostReach: 0 };
+  assert.deepEqual(fbReachGate(base), { likes: 28, need: 100 });
+  assert.equal(fbReachGate({ ...base, scopes: [] }), null, "缺權限時由缺權限的說明處理");
+  assert.equal(fbReachGate({ ...base, fbPostReach: 1 }), null);
+  assert.equal(fbReachGate({ ...base, likes: 100 }), null);
+  assert.equal(fbReachGate({ ...base, likes: null }), null);
+  assert.equal(fbReachGate({ ...base, fbPosts: 0 }), null);
+});
+
+test("syncInsights：回報 FB 一般貼文篇數與有觸及的篇數（不含 Reels）；FB 觸及被拒會通知呼叫端", async () => {
+  const pub = new Date(T0 - DAY).toISOString();
+  const fb = (postId, kind) => ({ enabled: true, state: "published", postId, publishedAt: pub, ...(kind ? { kind } : {}) });
+  const posts = [{ id: "a", fb: fb("P1") }, { id: "b", fb: fb("P2") }, { id: "r", fb: fb("V1", "reel") }];
+  const clients = { fb: async (id) => ({ reach: id === "P2" || id === "V1" ? 5 : null, engagement: 1 }) };
+  const r = await syncInsights({ store: { listPublished: async () => posts, update: async () => {} }, clients, now: T0, log: () => {} });
+  assert.deepEqual([r.fbPosts, r.fbPostReach], [2, 1]);
+  const seen = [];
+  const c = createInsightsClients({ metaToken: "T", fbScopes: ["read_insights", "pages_read_user_content"], onFbInsightsError: (e) => seen.push(e.code),
+    fetchImpl: routeFetch({ "P1": { reactions: { summary: { total_count: 2 } }, comments: { summary: { total_count: 0 } } } }) });
+  assert.deepEqual(await c.fb("P1"), { reach: null, likes: 2, comments: 0, shares: 0, engagement: 2 });
+  assert.deepEqual(seen, [100, 100]);
 });
 
 test("FB：欄位與 insights 全部取不到才丟錯", async () => {

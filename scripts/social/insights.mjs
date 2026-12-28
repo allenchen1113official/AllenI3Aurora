@@ -9,7 +9,8 @@
      FB 貼文  reach = post_total_media_view_unique（或 post_media_view；需 read_insights），
               互動 = 心情＋留言（需 pages_read_user_content）＋分享
      FB Reels reach = 影片節點 views（觀看次數），互動 = 按讚＋留言；pages_read_engagement 即可
-     IG       reach = reach，互動 = 讚＋留言＋分享＋收藏（有 IG_TOKEN 時走 graph.instagram.com）
+     IG       reach = reach，互動 = 讚＋留言＋分享＋收藏。IG 已連結粉專時沿用粉專 Token（graph.facebook.com，
+              觸及需 instagram_manage_insights）；有 IG_TOKEN 時走 graph.instagram.com（觸及需 instagram_business_manage_insights）
      Threads  reach = views，互動 = 讚＋回覆＋轉發＋引用
    讀不到的數字一律記 null（後台顯示「—」），不記 0。
    ===================================================================== */
@@ -26,13 +27,13 @@ function metricValue(row) {
   return null;
 }
 /* 依序嘗試指標，回傳第一個取得的值（逐一請求，避免一個被汰換的指標讓整批失敗） */
-async function firstMetric(call, id, names) {
+async function firstMetric(call, id, names, onError = () => {}) {
   for (const m of names) {
     try {
       const r = await call("GET", `${id}/insights`, { metric: m });
       const v = metricValue((r.data || [])[0]);
       if (v != null) return v;
-    } catch { /* 該指標不支援，試下一個 */ }
+    } catch (e) { onError(e); /* 該指標不支援，試下一個 */ }
   }
   return null;
 }
@@ -73,19 +74,19 @@ export const isPermissionError = (e) => !!e && ((e.code === 10 || (e.code >= 200
 
 /*
  * metaToken：粉專 Token（FB；未設定 igToken 時 IG 也沿用，走 graph.facebook.com）
- * fbScopes：粉專 Token 已授權的權限清單（debugMetaToken 的 scopes；查不到時傳 null）
+ * fbScopes：粉專 Token 已授權的權限清單（debugMetaToken 的 scopes；查不到時傳 null）；IG 沿用粉專 Token 時也看這份
  * igToken：Instagram 登入的 IG Token（graph.instagram.com；粉專未連結 IG 時必須用這把）
  * 每個平台：能取得的欄位／指標各自取，只要有任何一項取得就算成功；全部取不到才丟出第一個錯誤。
  */
-export function createInsightsClients({ metaToken, fbScopes = null, igToken, threadsToken, version = "v25.0", fetchImpl = fetch, onIgInsightsError }) {
+export function createInsightsClients({ metaToken, fbScopes = null, igToken, threadsToken, version = "v25.0", fetchImpl = fetch, onIgInsightsError, onFbInsightsError }) {
   const fbCall = metaToken ? makeCaller(`https://graph.facebook.com/${version}`, metaToken, fetchImpl) : null;
   const igCall = igToken ? makeCaller(`https://graph.instagram.com/${version}`, igToken, fetchImpl)
     : fbCall;
   const thCall = threadsToken ? makeCaller("https://graph.threads.net/v1.0", threadsToken, fetchImpl) : null;
   const clients = {};
+  // fbScopes 未知（null）時照樣嘗試；已知缺權限就不發請求（缺 read_insights 時 insights 只會回空陣列，不會報錯）
+  const can = (scope) => !fbScopes || fbScopes.includes(scope);
   if (fbCall) {
-    // fbScopes 未知（null）時照樣嘗試；已知缺權限就不發請求（缺 read_insights 時 insights 只會回空陣列，不會報錯）
-    const can = (scope) => !fbScopes || fbScopes.includes(scope);
     let userContent = can("pages_read_user_content");
     /* Reels 的 ID 是影片節點，欄位與貼文不同：觀看／按讚／留言直接讀得到（分享數沒有欄位） */
     const reel = async (id) => {
@@ -110,7 +111,7 @@ export function createInsightsClients({ metaToken, fbScopes = null, igToken, thr
           const rx = await tryCall(fbCall, `${id}/insights`, { metric: "post_reactions_by_type_total" });
           if (rx.ok) likes = metricNumber((rx.ok.data || [])[0]);
         }
-        reach = await firstMetric(fbCall, id, ["post_total_media_view_unique", "post_media_view"]);
+        reach = await firstMetric(fbCall, id, ["post_total_media_view_unique", "post_media_view"], onFbInsightsError);
       }
       // 沒有分享時 Graph 不回 shares 欄位；心情與留言都讀不到時無法確認，記為無資料而不是 0
       const shares = f.ok.shares ? num(f.ok.shares.count) : likes != null || comments != null ? 0 : null;
@@ -119,10 +120,11 @@ export function createInsightsClients({ metaToken, fbScopes = null, igToken, thr
     clients.fb = (id, c = {}) => (c.kind === "reel" ? reel(id) : feedPost(id));
   }
   if (igCall) {
+    const igInsights = !!igToken || can(IG_PAGE_INSIGHT_SCOPE);
     clients.ig = async (id) => {
       // like_count／comments_count 只需基本權限；reach／shares／saved 需 insights 權限，取不到就略過
       const f = await tryCall(igCall, id, { fields: "like_count,comments_count" });
-      const m = await metrics(igCall, id, ["reach", "shares", "saved"], onIgInsightsError);
+      const m = igInsights ? await metrics(igCall, id, ["reach", "shares", "saved"], onIgInsightsError) : {};
       if (f.err && !Object.keys(m).length) throw f.err;
       const r = f.ok || {};
       const likes = num(r.like_count), comments = num(r.comments_count), shares = num(m.shares), saved = num(m.saved);
@@ -160,6 +162,23 @@ export function channelsToSync(post, now) {
 export const FB_INSIGHT_SCOPES = ["read_insights", "pages_read_user_content"];
 export const missingFbScopes = (scopes) => (Array.isArray(scopes) ? FB_INSIGHT_SCOPES.filter((s) => !scopes.includes(s)) : []);
 
+/* IG 觸及／分享／收藏的權限：依實際使用的 Token 而不同，名稱不可混用（粉專 Token 沒有 instagram_business_* 這組權限） */
+export const IG_PAGE_INSIGHT_SCOPE = "instagram_manage_insights";
+export const IG_LOGIN_INSIGHT_SCOPE = "instagram_business_manage_insights";
+/* denied＝本輪讀 IG 觸及時遇到權限錯誤；粉專 Token 的權限清單已知時以清單為準 */
+export function missingIgScopes({ igToken, scopes, denied = false } = {}) {
+  if (igToken) return denied ? [IG_LOGIN_INSIGHT_SCOPE] : [];
+  if (Array.isArray(scopes)) return scopes.includes(IG_PAGE_INSIGHT_SCOPE) ? [] : [IG_PAGE_INSIGHT_SCOPE];
+  return denied ? [IG_PAGE_INSIGHT_SCOPE] : [];
+}
+
+/* Meta 只對 100 個讚以上的粉專提供 Page Insights：權限都有、一般貼文卻全部沒有觸及時，回傳目前讚數供後台說明；否則 null */
+export const FB_INSIGHTS_MIN_LIKES = 100;
+export function fbReachGate({ scopes, likes, fbPosts = 0, fbPostReach = 0 } = {}) {
+  const granted = !scopes || scopes.includes("read_insights");
+  return granted && fbPosts > 0 && fbPostReach === 0 && likes != null && likes < FB_INSIGHTS_MIN_LIKES ? { likes, need: FB_INSIGHTS_MIN_LIKES } : null;
+}
+
 /* 各頻道加總（只加有值的頻道；全部取不到時為 null） */
 export function totalStats(byCh) {
   const vals = Object.values(byCh).filter(Boolean);
@@ -177,7 +196,7 @@ export function totalStats(byCh) {
  */
 export async function syncInsights({ store, clients, now = Date.now(), dryRun = false, log = console.log }) {
   const posts = await store.listPublished();
-  let updated = 0;
+  let updated = 0, fbPosts = 0, fbPostReach = 0; // fbPosts：本輪讀到的 FB 一般貼文（不含 Reels），fbPostReach：其中有觸及的篇數
   const errors = [];
   const denied = {}; // 平台 → 權限錯誤訊息；同一輪不再對該平台發請求
   const blocked = new Set(); // FB 貼文與 Reels 走不同端點，一種被拒不連帶停掉另一種
@@ -191,6 +210,7 @@ export async function syncInsights({ store, clients, now = Date.now(), dryRun = 
       if (blocked.has(kindOf(post, ch))) continue;
       try {
         const s = await clients[ch](mediaIdOf(post, ch), post[ch]);
+        if (kindOf(post, ch) === "fb") { fbPosts++; if (s.reach != null) fbPostReach++; }
         if (s.reach == null && s.engagement == null && byCh[ch]) continue; // 這次全部讀不到：保留先前的數字
         byCh[ch] = { ...s, at: new Date(now).toISOString() };
         changed = true;
@@ -206,5 +226,5 @@ export async function syncInsights({ store, clients, now = Date.now(), dryRun = 
     else await store.update(post.id, { stats });
     updated++;
   }
-  return { scanned: posts.length, updated, errors, denied };
+  return { scanned: posts.length, updated, errors, denied, fbPosts, fbPostReach };
 }

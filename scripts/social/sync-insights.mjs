@@ -9,12 +9,13 @@
      FIREBASE_SERVICE_ACCOUNT、META_PAGE_TOKEN、IG_TOKEN、THREADS_TOKEN、META_GRAPH_VERSION
      FB 貼文需 read_insights（觸及）與 pages_read_user_content（心情／留言）；缺權限時仍會讀 Reels
      （觀看／按讚／留言）與貼文分享數，缺哪些權限寫入 aurora_social_meta/insights.missing 供後台說明；
-     IG 有 IG_TOKEN 時走 Instagram 登入（讚／留言只需 instagram_business_basic，觸及等需
-     instagram_business_manage_insights）；Threads 需 threads_manage_insights。
+     IG 沒設 IG_TOKEN 時沿用粉專 Token（讚／留言 instagram_basic，觸及／分享／收藏需 instagram_manage_insights）；
+     有 IG_TOKEN 時走 Instagram 登入（instagram_business_basic／instagram_business_manage_insights）；
+     Threads 需 threads_manage_insights。
      缺權限的指標會被略過；某平台權限不足只停用該平台並發警告，其他平台照常寫入。
      SOCIAL_DRY_RUN = '1' 時只印出結果，不寫入。
    ===================================================================== */
-import { createInsightsClients, syncInsights, missingFbScopes, isPermissionError } from "./insights.mjs";
+import { createInsightsClients, syncInsights, missingFbScopes, missingIgScopes, fbReachGate, isPermissionError } from "./insights.mjs";
 import { threadsToken, instagramToken } from "./threads-token.mjs";
 import { makeCaller, debugMetaToken } from "./core.mjs";
 import { fetchPageGrowth, mergeHistory, growthProgress, GROWTH_GOAL } from "./growth.mjs";
@@ -44,15 +45,17 @@ async function main() {
   // 粉專未連結 IG：IG 貼文只能用 Instagram 登入的 Token 讀（與發文排程器相同）
   const ig = igSeed ? await instagramToken(db, igSeed, { refresh: false }) : null;
   const version = env("META_GRAPH_VERSION") || "v25.0";
-  let fbScopes = null;
+  let fbScopes = null, fbDataUntil = null;
   if (metaToken) {
-    try { fbScopes = (await debugMetaToken({ token: metaToken, version })).scopes; }
+    try { const d = await debugMetaToken({ token: metaToken, version }); fbScopes = d.scopes; fbDataUntil = `Token ${d.neverExpires ? "不會過期" : `到期 ${d.expiresAt || "未知"}`}；資料存取到期 ${d.dataAccessExpiresAt || "無期限"}`; }
     catch (e) { console.log(`::warning::查不到粉專 Token 的權限清單，改為逐項嘗試：${(e && e.message) || e}`); }
   }
   const missing = { fb: missingFbScopes(fbScopes), ig: [] };
-  let igErr = null; // IG 讚／留言讀得到、觸及卻被拒時，記下第一個權限錯誤
+  // IG／FB 觸及被拒時，記下第一個權限錯誤（讚／留言可能仍讀得到）
+  let igErr = null, fbErr = null;
   const clients = createInsightsClients({ metaToken, fbScopes, igToken: ig && ig.token, threadsToken: th && th.token, version,
-    onIgInsightsError: (e) => { if (!igErr && isPermissionError(e)) igErr = e; } });
+    onIgInsightsError: (e) => { if (!igErr && isPermissionError(e)) igErr = e; },
+    onFbInsightsError: (e) => { if (!fbErr && isPermissionError(e)) fbErr = e; } });
   const store = {
     async listPublished() {
       const snap = await col.where("queueState", "==", "done").get();
@@ -62,13 +65,22 @@ async function main() {
   };
 
   const r = await syncInsights({ store, clients, dryRun });
-  if (igErr) missing.ig = ["instagram_business_manage_insights"];
+  missing.ig = metaToken || igSeed ? missingIgScopes({ igToken: !!igSeed, scopes: fbScopes, denied: !!igErr }) : [];
+  let likes = null;
+  if (metaToken && r.fbPosts && !r.fbPostReach) {
+    try { const p = await makeCaller(`https://graph.facebook.com/${version}`, metaToken, fetch)("GET", "me", { fields: "fan_count" }); likes = p.fan_count ?? null; }
+    catch (e) { console.log(`::warning::查不到粉專讚數：${(e && e.message) || e}`); }
+  }
+  const gate = fbReachGate({ scopes: fbScopes, likes, fbPosts: r.fbPosts, fbPostReach: r.fbPostReach });
+  if (metaToken) console.log(`粉專 Token 權限：${fbScopes ? fbScopes.join("、") : "（查不到）"}${fbDataUntil ? `｜${fbDataUntil}` : ""}`);
   if (missing.fb.length) console.log(`::warning::FB 一般貼文的觸及／心情／留言讀不到：粉專 Token 缺 ${missing.fb.join("、")}（SOCIAL_SOP 第九之一節）；Reels 與分享數照常同步。`);
-  if (igErr) console.log(`::warning::IG 觸及／分享／收藏讀不到（IG_TOKEN 可能缺 instagram_business_manage_insights）：${igErr.message}`);
+  if (fbErr) console.log(`::warning::FB 一般貼文觸及被拒：${fbErr.message}`);
+  if (gate) console.log(`::warning::FB 一般貼文沒有觸及數字：Meta 只對 ${gate.need} 個讚以上的粉專提供洞察報告，目前 ${gate.likes} 個。`);
+  if (missing.ig.length || igErr) console.log(`::warning::IG 觸及／分享／收藏讀不到：${igSeed ? "IG_TOKEN" : "粉專 Token"} 缺 ${missing.ig.join("、") || "（權限清單齊全，仍被拒）"}（SOCIAL_SOP 第九之一節）${igErr ? `：${igErr.message}` : ""}`);
   if (!dryRun) {
     await db.doc(META_DOC).set({
       lastRunAt: new Date().toISOString(),
-      scanned: r.scanned, updated: r.updated, denied: r.denied, missing,
+      scanned: r.scanned, updated: r.updated, denied: r.denied, missing, fbReachGate: gate,
       errors: r.errors.slice(0, 20).map((e) => `${e.id}:${e.ch}:${e.error}`),
     });
   }
@@ -90,7 +102,7 @@ async function main() {
   console.log(`掃描 ${r.scanned} 筆，更新 ${r.updated} 筆成效；讀取失敗 ${r.errors.length} 次${dryRun ? "（DRY-RUN）" : ""}`);
   const NEED = {
     fb: "粉專 Token 需 read_insights（心情／留言另需 pages_read_user_content）",
-    ig: "IG_TOKEN 需 instagram_business_basic（觸及另需 instagram_business_manage_insights）",
+    ig: igSeed ? "IG_TOKEN 需 instagram_business_basic（觸及另需 instagram_business_manage_insights）" : "粉專 Token 需 instagram_basic（觸及另需 instagram_manage_insights）",
     th: "THREADS_TOKEN 需 threads_manage_insights（App 使用案例加權限後重新產生 Token，更新 Secret）",
   };
   for (const [ch, msg] of Object.entries(r.denied)) console.log(`::warning::${ch.toUpperCase()} 成效權限不足，本輪略過：${msg}｜${NEED[ch] || ""}`);

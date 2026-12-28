@@ -55,6 +55,19 @@ test("快照：沒有 followers_count 時用 fan_count；個別項目失敗只�
   assert.equal(s.errors.length, 2);
 });
 
+test("快照：Meta 回空資料時說明原因，不查已移除的 page_impressions_unique", async () => {
+  const asked = [];
+  const call = async (m, path, params = {}) => {
+    if (params.metric) { asked.push(params.metric); return { data: [] }; }
+    return path === "me" ? { followers_count: 28 } : { data: [] };
+  };
+  const s = await fetchPageGrowth(call, NOW);
+  assert.equal(s.views28, null);
+  assert.equal(s.errors.length, 1);
+  assert.match(s.errors[0], /read_insights.*100 個讚/);
+  assert.ok(!asked.includes("page_impressions_unique"));
+});
+
 test("快照：三項都取不到才丟錯", async () => {
   await assert.rejects(fetchPageGrowth(fakeCall({}), NOW), /unsupported me/);
 });

@@ -332,7 +332,7 @@ function HubGrowth({ g }) {
           [p.gain7 != null ? `近 7 天 ${p.gain7 >= 0 ? "+" : ""}${fmtN(p.gain7)}` : "累積 2 天以上才有趨勢",
            p.needPerDay != null ? `期限內每日需 +${fmtN(p.needPerDay)}` : null,
            p.etaDate ? `照目前速度 ${p.etaDate} 達標` : null].filter(Boolean).join(" · "))}
-        {item("過去 28 天不重複瀏覽", s.views28, goal.views28, p.views28Pct, s.viewsMetric ? `指標 ${s.viewsMetric}` : "權杖缺 read_insights 時取不到")}
+        {item("過去 28 天不重複瀏覽", s.views28, goal.views28, p.views28Pct, s.viewsMetric ? `指標 ${s.viewsMetric}` : "權杖缺 read_insights 或粉專未滿 100 個讚時取不到")}
         {item("過去 90 天 Reels", s.reels90, goal.reels90, s.reels90 == null ? 0 : (s.reels90 / goal.reels90) * 100, p.reelsOk ? "已達標" : "至少 3 支 Reels")}
       </div>
     </section>
@@ -352,11 +352,12 @@ function hubPerf(rows, channels) {
   }).filter((x) => x.posts);
   return { per, reach: hubSumKnown(per.map((x) => x.reach)), eng: hubSumKnown(per.map((x) => x.eng)) };
 }
-/* 數字不完整時的說明；missing 由 sync-insights.mjs 寫入 aurora_social_meta/insights */
-function hubPerfNotes(missing) {
+/* 數字不完整時的說明；missing／fbReachGate 由 sync-insights.mjs 寫入 aurora_social_meta/insights */
+function hubPerfNotes(missing, gate) {
   const m = missing || {}, out = [];
   if (m.fb && m.fb.length) out.push(`FB 目前只計入 Reels 觀看、按讚、留言與貼文分享；一般貼文的${[m.fb.includes("read_insights") && "觸及", m.fb.includes("pages_read_user_content") && "心情與留言"].filter(Boolean).join("、")}讀不到，粉專 Token 缺 ${m.fb.join("、")}`);
-  if (m.ig && m.ig.length) out.push(`IG 觸及讀不到，IG_TOKEN 可能缺 ${m.ig.join("、")}`);
+  if (gate && gate.need) out.push(`FB 一般貼文的觸及還沒有數字：Meta 只對 ${gate.need} 個讚以上的粉專提供洞察報告，目前 ${gate.likes} 個`);
+  if (m.ig && m.ig.length) out.push(`IG 觸及讀不到，${m.ig.includes("instagram_manage_insights") ? "粉專 Token 缺" : "IG_TOKEN 可能缺"} ${m.ig.join("、")}`);
   return out;
 }
 /* hub-perf:end */
@@ -366,7 +367,7 @@ function HubPerformance({ list, ins }) {
   const since = Date.now() - 30 * DAY;
   const rows = list.filter((r) => r.stats && Date.parse(hubWhen(r)) >= since);
   const { per, reach, eng } = hubPerf(rows, HUB_LIVE);
-  const notes = hubPerfNotes(ins && ins.missing);
+  const notes = hubPerfNotes(ins && ins.missing, ins && ins.fbReachGate);
   const synced = ins && ins.lastRunAt;
   return (
     <section aria-label="近 30 天成效" style={{ ...card, padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
