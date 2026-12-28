@@ -119,7 +119,7 @@ async function main() {
       made++;
     } catch (e) {
       failed++;
-      const msg = String((e && (e.stderr || e.message)) || e).slice(0, 300);
+      const msg = String((e && (e.stderr || e.message)) || e).trim().slice(-300); // 取尾段：Python traceback 的錯誤在最後一行
       console.log(`::warning::Reels ${rid} 產生失敗：${msg}`);
       // 推送失敗是環境問題，不計入這則貼文的重試次數
       if (!dryRun && !(e instanceof InfraError)) await d.ref.update({ reelTries: (src.reelTries || 0) + 1, reelError: msg });

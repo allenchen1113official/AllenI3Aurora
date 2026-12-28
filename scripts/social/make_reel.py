@@ -62,16 +62,14 @@ def background():
     """霧藍漸層＋淡淡的極光弧（低飽和青綠／紫／霧金），畫一次重複使用"""
     global _BG
     if _BG is None:
-        import numpy as np
-        y = np.linspace(0, 1, H)[:, None, None]
-        top, bot = np.array(BG_TOP, float), np.array(BG_BOT, float)
-        arr = np.broadcast_to(top * (1 - y) + bot * y, (H, W, 3)).copy()
-        xs = np.arange(W)[None, :]; ys = np.arange(H)[:, None]
+        # 只用 Pillow（GitHub runner 以 apt 裝 python3-pil，沒有 numpy；2026-12-28 修正 12/21 起產片全失敗）
+        g = Image.linear_gradient("L").resize((W, H))
+        bg = Image.composite(Image.new("RGB", (W, H), BG_BOT), Image.new("RGB", (W, H), BG_TOP), g)
         for cx, cy, r, col, a in [(200, 260, 620, (150, 200, 190), 0.22), (900, 520, 700, (170, 160, 205), 0.18), (540, 1700, 760, (215, 200, 165), 0.16)]:
-            dist = np.sqrt((xs - cx) ** 2 + (ys - cy) ** 2)
-            m = np.clip(1 - dist / r, 0, 1) ** 2 * a
-            arr = arr * (1 - m[..., None]) + np.array(col, float) * m[..., None]
-        _BG = Image.fromarray(arr.astype("uint8"), "RGB")
+            # radial_gradient：中心 0、半徑 128 處 255 → 換成 (1 - 距離/半徑)² × 透明度
+            m = Image.radial_gradient("L").resize((2 * r, 2 * r)).point(lambda v, a=a: int(max(0.0, 1 - v / 255) ** 2 * a * 255))
+            bg.paste(Image.new("RGB", (2 * r, 2 * r), col), (cx - r, cy - r), m)
+        _BG = bg
     return _BG.copy()
 
 def center(d, y, text, f, fill):
