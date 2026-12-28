@@ -1,0 +1,26 @@
+13 則週末午間必讀：AI 模型榜為什麼一夜換人？晶片禁令又怎麼牽動台股？給科技人的週六午報
+今日關注動態｜艾倫極光午報 2026/12/26
+
+週末訊號沒放假！Claude Opus 5.6 以 65 分登上 Artificial Analysis 智能指數第一，騰訊也開源 220B 的 Hy4.1 Flash；另一邊，晶片出口管制法案待川普簽署，中國警告全球供應鏈將陷「混亂」，下週一台股、美股開盤是最大變數。
+
+🤖 AI：Claude Opus 5.6 登上智能指數第一，成本只有對手一成
+🔗 https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6
+
+🚦 智慧交通：法國交通罰款線上繳費遭入侵暫停，273 萬筆罰單資料外流
+🔗 https://hol.org/blog/france-antai-amendes-fine-payment-suspended
+
+💧 智慧水務：聖嬰暴雨，巴拉圭河達災害級水位，距歷史紀錄僅 33 公分
+🔗 https://smartwatermagazine.com/news/smart-water-magazine/paraguay-river-reaches-disaster-level-in-asuncion
+
+💻 科技：NixOS 筆電驚見偽裝成更新服務的後門，開發機也要防供應鏈攻擊
+🔗 https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793
+
+📈 財經：晶片法案待簽、中國警告「混亂」，美股／台股下週怎麼走？
+🔗 https://www.aljazeera.com/economy/2026/12/25/supply-chain-chaos-china-warns-us-against-signing-export-bill
+
+你最常用哪個 AI 模型？會因為排行榜換人就換嗎？留言聊聊，也分享給關心 AI 與台股的朋友 👇
+
+本文僅供資訊參考，非投資建議。
+艾倫極光報報 ALLEN I³ AURORA
+
+#艾倫極光午報 #AI
