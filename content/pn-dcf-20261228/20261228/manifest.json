@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-dcf-20261228",
+  "date": "2026-12-28",
+  "title": "AI財測恐下修？李鎮宇點名資安、機器人、傳產3大Q1接力題材",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=dcf-20261228#pn-dcf-20261228",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_dcf-20261228_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_dcf-20261228_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_dcf-20261228_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2026-12-28T20:41:39+08:00"
+}
