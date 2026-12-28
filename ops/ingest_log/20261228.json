@@ -22,6 +22,26 @@
       }
     },
     {
+      "id": "cs_tsm-prebrief_20261228",
+      "topic": "tsm-prebrief",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_daily_20261228",
       "topic": "daily",
       "queueState": "draft",
@@ -64,6 +84,346 @@
     {
       "id": "cs_ma-breakout_20261228",
       "topic": "ma-breakout",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-dailypick-20261204_20261228",
+      "topic": "fin-dailypick-20261204",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-dailypick-20261206_20261228",
+      "topic": "fin-dailypick-20261206",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-dailypick-20261211_20261228",
+      "topic": "fin-dailypick-20261211",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-dailypick-20261212_20261228",
+      "topic": "fin-dailypick-20261212",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-dailypick-20261225_20261228",
+      "topic": "fin-dailypick-20261225",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-dailypick-20261226_20261228",
+      "topic": "fin-dailypick-20261226",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-mabreakout-20261209_20261228",
+      "topic": "fin-mabreakout-20261209",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-mabreakout-20261210_20261228",
+      "topic": "fin-mabreakout-20261210",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-mabreakout-20261211_20261228",
+      "topic": "fin-mabreakout-20261211",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-mabreakout-20261214_20261228",
+      "topic": "fin-mabreakout-20261214",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-mabreakout-20261215_20261228",
+      "topic": "fin-mabreakout-20261215",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-mabreakout-20261216_20261228",
+      "topic": "fin-mabreakout-20261216",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-mabreakout-20261217_20261228",
+      "topic": "fin-mabreakout-20261217",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-mabreakout-20261218_20261228",
+      "topic": "fin-mabreakout-20261218",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-mabreakout-20261221_20261228",
+      "topic": "fin-mabreakout-20261221",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-noon-20261124_20261228",
+      "topic": "fin-noon-20261124",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-tsmprebrief-20261127_20261228",
+      "topic": "fin-tsmprebrief-20261127",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -138,6 +498,244 @@
       ]
     },
     {
+      "id": "cs_fin-dailypick-20261204_20261228",
+      "topic": "fin-dailypick-20261204",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/4｜極光日報・每日來一股｜欣興 3037 12 面向健檢 2026/12/04",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-dailypick-20261206_20261228",
+      "topic": "fin-dailypick-20261206",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/6｜極光日報・每日來一股｜中信金 2891 12 面向健檢 2026/12/06",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-dailypick-20261211_20261228",
+      "topic": "fin-dailypick-20261211",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/11｜極光日報・每日來一股｜聯電 2303 12 面向健檢 2026/12/11",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-dailypick-20261212_20261228",
+      "topic": "fin-dailypick-20261212",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/12｜極光日報・每日來一股｜奇鋐 3017 12 面向健檢 2026/12/12",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-dailypick-20261225_20261228",
+      "topic": "fin-dailypick-20261225",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/25｜極光日報・每日來一股｜華碩 2357 12 面向健檢 2026/12/25",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-dailypick-20261226_20261228",
+      "topic": "fin-dailypick-20261226",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/26｜極光日報・每日來一股｜長榮 2603 12 面向健檢 2026/12/26",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-mabreakout-20261209_20261228",
+      "topic": "fin-mabreakout-20261209",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/9｜今天 0 檔過關：市值前 150 大裡，五條均線多頭排列的只剩 3 檔",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-mabreakout-20261210_20261228",
+      "topic": "fin-mabreakout-20261210",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/10｜今天 0 檔過關：市值前 150 大裡，五條均線多頭排列的只有 4 檔",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-mabreakout-20261211_20261228",
+      "topic": "fin-mabreakout-20261211",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/11｜今天 0 檔過關：市值前 150 大裡，五條均線多頭排列的只有 5 檔",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-mabreakout-20261214_20261228",
+      "topic": "fin-mabreakout-20261214",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/14｜今天 0 檔過關：市值前 150 大裡，五條均線多頭排列的只有 5 檔",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-mabreakout-20261215_20261228",
+      "topic": "fin-mabreakout-20261215",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/15｜今天 0 檔過關：市值前 150 大裡，五條均線多頭排列的只有 5 檔",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-mabreakout-20261216_20261228",
+      "topic": "fin-mabreakout-20261216",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/16｜1 檔市值前段班今天剛站上均線：五條均線多頭排列＋量能過千張，清單一次看",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-mabreakout-20261217_20261228",
+      "topic": "fin-mabreakout-20261217",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/17｜1 檔市值前段班今天剛站上均線：五條均線多頭排列＋量能過千張，清單一次看",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-mabreakout-20261218_20261228",
+      "topic": "fin-mabreakout-20261218",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/18｜今天 0 檔過關：市值前 150 大裡，五條均線多頭排列的只有 7 檔",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-mabreakout-20261221_20261228",
+      "topic": "fin-mabreakout-20261221",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/21｜今天 0 檔過關：市值前 150 大裡，五條均線多頭排列的只有 6 檔",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-noon-20261124_20261228",
+      "topic": "fin-noon-20261124",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 11/24｜艾倫極光午報 2026/11/24：黃仁勳回鍋、台股飆 3,310 點，為何仍藏 3 大變數？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-tsmprebrief-20261127_20261228",
+      "topic": "fin-tsmprebrief-20261127",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 11/27｜台股盤前速報 2026/11/27",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_ma-breakout_20261228",
       "topic": "ma-breakout",
       "date": "20261228",
@@ -194,6 +792,20 @@
       ]
     },
     {
+      "id": "cs_tsm-prebrief_20261228",
+      "topic": "tsm-prebrief",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T06:52:00+08:00",
+      "title": "今日關注動態｜台股盤前速報 2026/12/28（週一）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_txf-flash_20261228",
       "topic": "txf-flash",
       "date": "20261228",
@@ -208,5 +820,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-28T09:31:21.448Z"
+  "generatedAt": "2026-12-28T09:39:21.375Z"
 }
