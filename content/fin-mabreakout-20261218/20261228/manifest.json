@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "fin-mabreakout-20261218",
+  "date": "2026-12-28",
+  "title": "補發 12/18｜今天 0 檔過關：市值前 150 大裡，五條均線多頭排列的只有 7 檔",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "MABreakout_FB_2026-12-18.png",
+        "MABreakout_Summary_2026-12-18.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "MABreakout_Summary_2026-12-18.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "MABreakout_Summary_2026-12-18.png"
+      ]
+    }
+  },
+  "producedBy": "台股均線多頭突破排程（補發）",
+  "producedAt": "2026-12-28T17:37:00+08:00"
+}

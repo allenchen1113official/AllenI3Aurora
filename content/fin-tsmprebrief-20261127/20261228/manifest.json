@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "topic": "fin-tsmprebrief-20261127",
+  "date": "2026-12-28",
+  "title": "補發 11/27｜台股盤前速報 2026/11/27",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "TSMPreBrief_FB_2026-11-27.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "TSMPreBrief_IG_2026-11-27.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "TSMPreBrief_IG_2026-11-27.png"
+      ]
+    }
+  },
+  "producedBy": "台股盤前速報排程（補發）",
+  "producedAt": "2026-12-28T17:37:00+08:00"
+}
