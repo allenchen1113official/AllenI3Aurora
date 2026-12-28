@@ -443,6 +443,14 @@ PilotOne 審核（admin/pilotone/#review）── 核准 ──→ aurora_ops_re
 3. 「API 權限」不必另外設定：個人 OneDrive 挑選器以 `OneDrive.ReadWrite` 範圍登入，第一次使用會跳 Microsoft 同意畫面，按接受即可。
 4. 把「應用程式（用戶端）識別碼」填進 `admin/pickers-config.js` 的 `onedrive.clientId`。不需要任何用戶端密碼。
 
+## 九之六、Reels 直接發布（2026-12-29 起不再送審）
+
+- FB 貼文**核准後**（含自動發布主題），排程器約 6 分鐘內自動產生 Reels 並直接發布到 FB，不進待審、不寄審核通知。貼文排在未來時，Reels 同一時間發。
+- 文章未核准、被退回、取消或發布失敗時，不會產生 Reels；Reels 文案沿用該則 FB 文案。
+- Meta 限制粉專每 24 小時最多以 API 發 30 支 Reels；達 28 支時，後面的會自動順延到有空位再發。
+- 手動新增的 Reels（中控台表單、`content/_manual_reels/`）沒有來源文章可審，仍需在 PilotOne 核准。
+- 想暫停：PilotOne 中控台「Reels」分頁關閉自動產生。
+
 ## 十、測試
 
 YouTube 客戶端（token 換發、可續傳上傳、錯誤分類）：`node --test scripts/social/youtube.test.mjs`。

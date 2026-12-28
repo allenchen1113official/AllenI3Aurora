@@ -1901,7 +1901,7 @@ function HubYtProgress({ list }) {
 /* =====================================================================
    PilotOne Reels 發布平台（2026-12-20，AI3A Agent）
    每則要發 FB 的貼文由排程器 reels-build.mjs 自動產生直式 24 秒 Reels（原創配樂），
-   另建 reel_<來源id> 草稿送審；核准後排程器以 FB Reels API 發布。本分頁：開關、清單、預覽。
+   來源貼文核准後才產片，建好直接由排程器以 FB Reels API 發布，不再送審（2026-12-29）。本分頁：開關、清單、預覽。
    ===================================================================== */
 const REELS_SETTINGS_DOC = "aurora_social_meta/reels_settings";
 /* 手動 Reels 送審：已做好的直式影片（https 可直接下載的 MP4，例如本站 assets/reels/manual/）建一筆 FB Reels 草稿，
@@ -1986,7 +1986,7 @@ function HubReels({ list, flash }) {
     try {
       const next = { enabled: !on, updatedAt: new Date().toISOString(), updatedBy: who };
       await db.doc(REELS_SETTINGS_DOC).set(next);
-      setCfg(next); flash(next.enabled ? "已開啟：新的 FB 貼文會自動產生 Reels 送審" : "已關閉 Reels 自動產生");
+      setCfg(next); flash(next.enabled ? "已開啟：FB 貼文核准後會自動產生 Reels 並直接發布" : "已關閉 Reels 自動產生");
     } catch (ex) { flash("設定失敗：" + errText(ex)); }
     setBusy(false);
   };
@@ -1998,7 +1998,7 @@ function HubReels({ list, flash }) {
       <section style={{ ...card, padding: 18, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 640 }}>
           <h3 style={h2s}>Reels 發布平台</h3>
-          <span style={muted}>每則要發 FB 的 PilotOne 貼文，排程器會自動產生一支直式 24 秒 Reels（開場鉤子＋圖卡＋追蹤呼籲，配樂為艾倫報報原創曲），另建一筆送審；核准後於預定時間以 FB Reels 發布。</span>
+          <span style={muted}>每則要發 FB 的 PilotOne 貼文，排程器會自動產生一支直式 24 秒 Reels（開場鉤子＋圖卡＋追蹤呼籲，配樂為艾倫報報原創曲）。來源貼文核准後才產片，做好直接發布到 FB Reels，不再另外送審；手動新增的 Reels 仍需審核。</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ fontSize: 13, color: on ? "var(--success)" : "var(--text-3)", fontWeight: 700 }}>{cfg == null ? "讀取中…" : on ? "自動產生：開啟" : "自動產生：關閉"}</span>
@@ -2014,7 +2014,7 @@ function HubReels({ list, flash }) {
         ))}
         <span style={{ ...muted, alignSelf: "flex-end" }}>近 {HUB_RECENT_DAYS} 天</span>
       </section>
-      {!reels.length ? <div style={{ ...card, padding: 18, ...muted }}>還沒有 Reels。下一則 FB 貼文進入 PilotOne 後約 6 分鐘內會自動產生。</div> : (
+      {!reels.length ? <div style={{ ...card, padding: 18, ...muted }}>還沒有 Reels。下一則 FB 貼文核准後約 6 分鐘內會自動產生並發布。</div> : (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 14 }}>
           {reels.map((r) => {
             const fb = r.fb || {}, st = fb.state || "draft";

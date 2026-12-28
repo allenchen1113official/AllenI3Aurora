@@ -213,7 +213,7 @@ jobs:
             notify_once
             weekly_sync
           }
-          # PilotOne Reels（2026-12-20）：替每則要發 FB 的新貼文產生直式 24 秒 Reels（原創配樂）並另建一筆送審。
+          # PilotOne Reels（2026-12-20）：替每則已核准要發 FB 的貼文產生直式 24 秒 Reels（原創配樂），做好直接發布、不送審（2026-12-29）。
           # 增量掃描＋每輪最多 3 支；後台 PilotOne 中控台「Reels」分頁可關閉自動產生。
           reels_once() {
             local pre; pre=$(git -C .content rev-parse -q HEAD 2>/dev/null || echo none)
