@@ -2,6 +2,46 @@
   "date": "2026-12-27",
   "posts": [
     {
+      "id": "cs_daily_20261227",
+      "topic": "daily",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_noon_20261227",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_dailypick_20261227",
       "topic": "dailypick",
       "queueState": "draft",
@@ -64,6 +104,20 @@
   ],
   "lastIngest": [
     {
+      "id": "cs_daily_20261227",
+      "topic": "daily",
+      "date": "20261227",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-27T08:09:33+08:00",
+      "title": "今日關注動態｜艾倫極光日報 2026/12/27（週日）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_dailypick_20261227",
       "topic": "dailypick",
       "date": "20261227",
@@ -71,6 +125,20 @@
       "auto": false,
       "producedAt": "2026-12-27T18:49:47+08:00",
       "title": "極光日報・每日來一股｜川湖 2059 12 面向健檢 2026/12/27",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_noon_20261227",
+      "topic": "noon",
+      "date": "20261227",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-27T11:34:34+08:00",
+      "title": "13 則週日午間必讀：AI 模型下載要驗身分？中國債市為何亮紅燈？給科技人的聖誕週末午報",
       "channels": [
         "fb",
         "ig",
@@ -106,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-28T09:31:21.448Z"
+  "generatedAt": "2026-12-28T09:55:08.663Z"
 }

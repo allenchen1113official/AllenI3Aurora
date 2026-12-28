@@ -4,19 +4,19 @@
     {
       "id": "cs_txf-flash_20261228",
       "topic": "txf-flash",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -64,19 +64,19 @@
     {
       "id": "cs_noon_20261228",
       "topic": "noon",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118357261524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhfOUw1CSYa/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -84,6 +84,26 @@
     {
       "id": "cs_ma-breakout_20261228",
       "topic": "ma-breakout",
+      "queueState": "pending",
+      "fb": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-daily-20261226_20261228",
+      "topic": "fin-daily-20261226",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -422,6 +442,46 @@
       }
     },
     {
+      "id": "cs_fin-noon-20261225_20261228",
+      "topic": "fin-noon-20261225",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-noon-20261226_20261228",
+      "topic": "fin-noon-20261226",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_fin-tsmprebrief-20261127_20261228",
       "topic": "fin-tsmprebrief-20261127",
       "queueState": "draft",
@@ -491,6 +551,20 @@
       "auto": false,
       "producedAt": "2026-12-28T08:09:35+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/28（週一）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-daily-20261226_20261228",
+      "topic": "fin-daily-20261226",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/26｜今日關注動態｜艾倫極光日報 2026/12/26（週六）",
       "channels": [
         "fb",
         "ig",
@@ -722,6 +796,34 @@
       ]
     },
     {
+      "id": "cs_fin-noon-20261225_20261228",
+      "topic": "fin-noon-20261225",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/25｜5 大領域午間必讀：川普晶片禁令為什麼讓台股下週承壓？給科技人的聖誕午報",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_fin-noon-20261226_20261228",
+      "topic": "fin-noon-20261226",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T17:37:00+08:00",
+      "title": "補發 12/26｜13 則週末午間必讀：AI 模型榜為什麼一夜換人？晶片禁令又怎麼牽動台股？給科技人的週六午報",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_fin-tsmprebrief-20261127_20261228",
       "topic": "fin-tsmprebrief-20261127",
       "date": "20261228",
@@ -820,5 +922,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-28T09:39:21.375Z"
+  "generatedAt": "2026-12-28T09:55:08.663Z"
 }
