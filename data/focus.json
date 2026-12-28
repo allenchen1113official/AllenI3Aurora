@@ -6,7 +6,7 @@
       "title": "台股盤前速報",
       "desc": "權值反彈，夜盤先倒跌…",
       "summary": "權值反彈，夜盤先倒跌。，上一交易日（12/24，週四）加權指數收 38,040.02 點，上漲 768.89 點、漲幅 2.06%，站回 38,000 關卡，成交 5,732.27 億元；櫃買指數僅收 290.22 點、上漲 0.10%，中小型股明…",
-      "meta": "2026.12.28 · 盤前速報",
+      "meta": "2026.12.28 · 盤前速報（最新）",
       "icon": "bell",
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html"
     },
@@ -37,7 +37,7 @@
       "title": "每日來一股｜華南金 2880",
       "desc": "綜合 57.7 分・黃燈中性・觀察",
       "summary": "華南金（2880）12 面向健檢：綜合 57.7 分、黃燈・中性，模型判讀「觀察」；品質 63.5／時機 46.6／安全 61.7；資料基準 12/28（週一）收盤，非投資建議。",
-      "meta": "2026.12.28 · 12 面向健檢",
+      "meta": "2026.12.28 · 12 面向健檢（最新）",
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html"
     },
     {
@@ -61,6 +61,6 @@
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/noon.html"
     }
   ],
-  "asOf": "2026.12.28",
-  "updatedAt": "2026-12-28T15:04:37.946Z"
+  "asOf": "2026.12.29",
+  "updatedAt": "2026-12-28T16:41:18.510Z"
 }
