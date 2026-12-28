@@ -877,9 +877,9 @@ function blankIssue(maxSort, kind) {
 }
 /* nl-pilotone:start */
 /* 電子報「日報」分頁：併入透過 PilotOne 發布的日報（aurora_social_posts 內已發布的今日關注動態主題）。
-   主題與前台本期報報日報分頁（data/focus.json 六則）一致；純函式，測試 scripts/admin-daily.test.mjs。 */
+   主題與前台本期報報日報分頁（data/focus.json 七則）一致；純函式，測試 scripts/admin-daily.test.mjs。 */
 const NL_P1_DAILY = {
-  "tsm-prebrief": "台股盤前速報", heatmap: "台股熱力圖", stockradar: "台股選股雷達",
+  "tsm-prebrief": "台股盤前速報", heatmap: "台股熱力圖", industryflow: "產業資金動能", stockradar: "台股選股雷達",
   dailypick: "每日來一股", daily: "艾倫極光日報", noon: "艾倫極光午報",
 };
 const NL_P1_CH = [["fb", "Facebook"], ["ig", "Instagram"], ["th", "Threads"]];

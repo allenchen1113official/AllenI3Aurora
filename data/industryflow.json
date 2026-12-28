@@ -1,0 +1,2040 @@
+{
+  "updatedAt": "2026-12-28T16:35:04.399Z",
+  "count": 13,
+  "latest": {
+    "ymd": "20261228",
+    "date": "2026.12.28",
+    "dateLabel": "2026/12/28（一）",
+    "title": "34 大產業資金動能排行：電子通路業 85 分居冠",
+    "headline": "34 大產業資金動能排行：電子通路業 85 分居冠",
+    "hook": "為什麼資金轉向生技醫療業？5 個產業站上偏多區",
+    "market": "加權 37870（-0.45%）、櫃買 288.87（-0.47%），成交 6141 億，漲跌家數 535：1256；三大法人 +118.3 億（外資 +62.5、投信 +60.5）",
+    "top": [
+      {
+        "name": "電子通路業",
+        "score": 85,
+        "state": "強勢流入",
+        "chg5": 6.9,
+        "leaders": [
+          "3036 文曄",
+          "3702 大聯大"
+        ]
+      },
+      {
+        "name": "生技醫療業",
+        "score": 76,
+        "state": "偏多",
+        "chg5": 5.2,
+        "leaders": [
+          "6446 藥華藥",
+          "6919 康霈*"
+        ]
+      },
+      {
+        "name": "建材營造業",
+        "score": 66,
+        "state": "偏多",
+        "chg5": 0.8,
+        "leaders": [
+          "2542 興富發",
+          "2597 潤弘"
+        ]
+      },
+      {
+        "name": "電機機械",
+        "score": 65,
+        "state": "偏多",
+        "chg5": -1.7,
+        "leaders": [
+          "1519 華城",
+          "1590 亞德客-KY"
+        ]
+      },
+      {
+        "name": "電腦及週邊設備業",
+        "score": 65,
+        "state": "偏多",
+        "chg5": 1.4,
+        "leaders": [
+          "2382 廣達",
+          "3017 奇鋐"
+        ]
+      }
+    ],
+    "bottom": [
+      {
+        "name": "造紙工業",
+        "score": 28,
+        "state": "弱勢"
+      },
+      {
+        "name": "塑膠工業",
+        "score": 28,
+        "state": "弱勢"
+      },
+      {
+        "name": "玻璃陶瓷",
+        "score": 30,
+        "state": "弱勢"
+      }
+    ],
+    "notes": [
+      {
+        "label": "今日主流",
+        "text": "電子通路業 IMS 85（強勢流入，法人動向 100、投信動能 100）；生技醫療業 IMS 76（偏多，成交金額動能 92、投信動能 90）；建材營造業 IMS 66（偏多，投信動能 100、法人動向 99）"
+      },
+      {
+        "label": "可能接棒",
+        "text": "農業科技業（5 日 +21 分）、光電業（5 日 +16 分）"
+      },
+      {
+        "label": "資金相對移動（估算）",
+        "text": "成交占比上升：通信網路業 +3.85pp、電機機械 +2.01pp、電腦及週邊設備業 +1.85pp；下降：電子零組件業 -5.80pp、半導體業 -3.97pp、光電業 -0.76pp"
+      },
+      {
+        "label": "風險",
+        "text": "動能衰退／資金撤出：電腦及週邊設備業（動能衰退）、資訊服務業（動能衰退）、金融保險業（資金撤出）、玻璃陶瓷（資金撤出）"
+      },
+      {
+        "label": "明日觀察",
+        "text": "電子通路業 量能是否延續（今日量比 2.06 倍）；生技醫療業 量能是否延續（今日量比 1.42 倍）；農業科技業 能否站穩 65 分以上；外資動向（今日全市場外資 +62.5 億）"
+      }
+    ],
+    "states": [
+      {
+        "label": "持續強勢",
+        "names": [
+          "電子通路業",
+          "建材營造業",
+          "電機機械"
+        ]
+      },
+      {
+        "label": "新轉強",
+        "names": [
+          "生技醫療業"
+        ]
+      },
+      {
+        "label": "動能衰退",
+        "names": [
+          "電腦及週邊設備業",
+          "資訊服務業",
+          "塑膠工業"
+        ]
+      },
+      {
+        "label": "轉強中",
+        "names": [
+          "光電業",
+          "農業科技業"
+        ]
+      },
+      {
+        "label": "資金撤出",
+        "names": [
+          "金融保險業",
+          "玻璃陶瓷",
+          "造紙工業"
+        ]
+      }
+    ],
+    "cards": [
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261228/_publish/FB_1200x630_20261228.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261228/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261228.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261228/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261228.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261228/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261228.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261228/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261228.jpg"
+    ]
+  },
+  "history": [
+    {
+      "ymd": "20261228",
+      "date": "2026.12.28",
+      "dateLabel": "2026/12/28（一）",
+      "title": "34 大產業資金動能排行：電子通路業 85 分居冠",
+      "headline": "34 大產業資金動能排行：電子通路業 85 分居冠",
+      "hook": "為什麼資金轉向生技醫療業？5 個產業站上偏多區",
+      "market": "加權 37870（-0.45%）、櫃買 288.87（-0.47%），成交 6141 億，漲跌家數 535：1256；三大法人 +118.3 億（外資 +62.5、投信 +60.5）",
+      "top": [
+        {
+          "name": "電子通路業",
+          "score": 85,
+          "state": "強勢流入",
+          "chg5": 6.9,
+          "leaders": [
+            "3036 文曄",
+            "3702 大聯大"
+          ]
+        },
+        {
+          "name": "生技醫療業",
+          "score": 76,
+          "state": "偏多",
+          "chg5": 5.2,
+          "leaders": [
+            "6446 藥華藥",
+            "6919 康霈*"
+          ]
+        },
+        {
+          "name": "建材營造業",
+          "score": 66,
+          "state": "偏多",
+          "chg5": 0.8,
+          "leaders": [
+            "2542 興富發",
+            "2597 潤弘"
+          ]
+        },
+        {
+          "name": "電機機械",
+          "score": 65,
+          "state": "偏多",
+          "chg5": -1.7,
+          "leaders": [
+            "1519 華城",
+            "1590 亞德客-KY"
+          ]
+        },
+        {
+          "name": "電腦及週邊設備業",
+          "score": 65,
+          "state": "偏多",
+          "chg5": 1.4,
+          "leaders": [
+            "2382 廣達",
+            "3017 奇鋐"
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "name": "造紙工業",
+          "score": 28,
+          "state": "弱勢"
+        },
+        {
+          "name": "塑膠工業",
+          "score": 28,
+          "state": "弱勢"
+        },
+        {
+          "name": "玻璃陶瓷",
+          "score": 30,
+          "state": "弱勢"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "電子通路業 IMS 85（強勢流入，法人動向 100、投信動能 100）；生技醫療業 IMS 76（偏多，成交金額動能 92、投信動能 90）；建材營造業 IMS 66（偏多，投信動能 100、法人動向 99）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "農業科技業（5 日 +21 分）、光電業（5 日 +16 分）"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：通信網路業 +3.85pp、電機機械 +2.01pp、電腦及週邊設備業 +1.85pp；下降：電子零組件業 -5.80pp、半導體業 -3.97pp、光電業 -0.76pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：電腦及週邊設備業（動能衰退）、資訊服務業（動能衰退）、金融保險業（資金撤出）、玻璃陶瓷（資金撤出）"
+        },
+        {
+          "label": "明日觀察",
+          "text": "電子通路業 量能是否延續（今日量比 2.06 倍）；生技醫療業 量能是否延續（今日量比 1.42 倍）；農業科技業 能否站穩 65 分以上；外資動向（今日全市場外資 +62.5 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "持續強勢",
+          "names": [
+            "電子通路業",
+            "建材營造業",
+            "電機機械"
+          ]
+        },
+        {
+          "label": "新轉強",
+          "names": [
+            "生技醫療業"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "電腦及週邊設備業",
+            "資訊服務業",
+            "塑膠工業"
+          ]
+        },
+        {
+          "label": "轉強中",
+          "names": [
+            "光電業",
+            "農業科技業"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "金融保險業",
+            "玻璃陶瓷",
+            "造紙工業"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261228/_publish/FB_1200x630_20261228.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261228/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261228.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261228/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261228.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261228/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261228.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261228/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261228.jpg"
+      ]
+    },
+    {
+      "ymd": "20261224",
+      "date": "2026.12.24",
+      "dateLabel": "2026/12/24（四）",
+      "title": "34 大產業資金動能排行：電子通路業 79 分居冠",
+      "headline": "34 大產業資金動能排行：電子通路業 79 分居冠",
+      "hook": "為什麼資金轉向橡膠工業？6 個產業站上偏多區",
+      "market": "加權 38040（+2.06%）、櫃買 290.22（+0.10%），成交 6823 億，漲跌家數 1128：625；三大法人 +210.7 億（外資 +289.6、投信 -112.3）",
+      "top": [
+        {
+          "name": "電子通路業",
+          "score": 79,
+          "state": "偏多",
+          "chg5": 6.4,
+          "leaders": [
+            "3036 文曄",
+            "3702 大聯大"
+          ]
+        },
+        {
+          "name": "生技醫療業",
+          "score": 76,
+          "state": "偏多",
+          "chg5": 6.7,
+          "leaders": [
+            "6446 藥華藥",
+            "6919 康霈*"
+          ]
+        },
+        {
+          "name": "橡膠工業",
+          "score": 69,
+          "state": "偏多",
+          "chg5": 3.6,
+          "leaders": [
+            "2105 正新",
+            "2101 南港"
+          ]
+        },
+        {
+          "name": "數位雲端",
+          "score": 68,
+          "state": "偏多",
+          "chg5": 6.7,
+          "leaders": [
+            "8454 富邦媒",
+            "7765 中華資安"
+          ]
+        },
+        {
+          "name": "建材營造業",
+          "score": 68,
+          "state": "偏多",
+          "chg5": 4.1,
+          "leaders": [
+            "2542 興富發",
+            "2597 潤弘"
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "name": "玻璃陶瓷",
+          "score": 28,
+          "state": "弱勢"
+        },
+        {
+          "name": "造紙工業",
+          "score": 32,
+          "state": "弱勢"
+        },
+        {
+          "name": "電子零組件業",
+          "score": 38,
+          "state": "轉弱"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "電子通路業 IMS 79（偏多，投信動能 100、法人動向 93）；生技醫療業 IMS 76（偏多，成交金額動能 90、技術動能 82）；橡膠工業 IMS 69（偏多，外資動能 100、成交量動能 98）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "水泥工業（5 日 +29 分）、建材營造業（5 日 +16 分）、油電燃氣業（5 日 +12 分）"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：通信網路業 +3.51pp、電腦及週邊設備業 +2.06pp、電機機械 +2.05pp；下降：電子零組件業 -5.34pp、半導體業 -3.79pp、光電業 -0.98pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：通信網路業（動能衰退）、資訊服務業（動能衰退）、造紙工業（資金撤出）、玻璃陶瓷（資金撤出）；橡膠工業：股價走高但法人 5 日偏賣，留意籌碼背離；通信網路業：價跌量增（5 日 -3.3%、量為 20 日均量 1.48 倍）"
+        },
+        {
+          "label": "明日觀察",
+          "text": "電子通路業 量能是否延續（今日量比 1.70 倍）；生技醫療業 量能是否延續（今日量比 1.36 倍）；水泥工業 能否站穩 65 分以上；外資動向（今日全市場外資 +289.6 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "持續強勢",
+          "names": [
+            "電子通路業",
+            "生技醫療業",
+            "數位雲端"
+          ]
+        },
+        {
+          "label": "新轉強",
+          "names": [
+            "橡膠工業",
+            "建材營造業",
+            "電腦及週邊設備業"
+          ]
+        },
+        {
+          "label": "轉強中",
+          "names": [
+            "油電燃氣業",
+            "其他電子業",
+            "水泥工業",
+            "食品工業"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "通信網路業",
+            "資訊服務業"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "造紙工業",
+            "玻璃陶瓷"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261224/_publish/FB_1200x630_20261224.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261224/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261224.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261224/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261224.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261224/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261224.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261224/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261224.jpg"
+      ]
+    },
+    {
+      "ymd": "20261223",
+      "date": "2026.12.23",
+      "dateLabel": "2026/12/23（三）",
+      "title": "34 大產業資金動能排行：生技醫療業 86 分居冠",
+      "headline": "34 大產業資金動能排行：生技醫療業 86 分居冠",
+      "hook": "為什麼資金轉向生技醫療業？6 個產業站上偏多區",
+      "market": "加權 37271（-3.61%）、櫃買 289.94（-4.63%），成交 7978 億，漲跌家數 405：1421；三大法人 -3.4 億（外資 +130.4、投信 -107.5）",
+      "top": [
+        {
+          "name": "生技醫療業",
+          "score": 86,
+          "state": "強勢流入",
+          "chg5": 9.9,
+          "leaders": [
+            "6446 藥華藥",
+            "6919 康霈*"
+          ]
+        },
+        {
+          "name": "資訊服務業",
+          "score": 71,
+          "state": "偏多",
+          "chg5": 12.3,
+          "leaders": [
+            "6214 精誠",
+            "3029 零壹"
+          ]
+        },
+        {
+          "name": "電子通路業",
+          "score": 69,
+          "state": "偏多",
+          "chg5": 5.4,
+          "leaders": [
+            "3036 文曄",
+            "3702 大聯大"
+          ]
+        },
+        {
+          "name": "數位雲端",
+          "score": 69,
+          "state": "偏多",
+          "chg5": 11.7,
+          "leaders": [
+            "8454 富邦媒",
+            "7765 中華資安"
+          ]
+        },
+        {
+          "name": "油電燃氣業",
+          "score": 66,
+          "state": "偏多",
+          "chg5": 6.6,
+          "leaders": [
+            "6505 台塑化",
+            "8926 台汽電"
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "name": "玻璃陶瓷",
+          "score": 22,
+          "state": "弱勢"
+        },
+        {
+          "name": "造紙工業",
+          "score": 30,
+          "state": "弱勢"
+        },
+        {
+          "name": "電子零組件業",
+          "score": 32,
+          "state": "弱勢"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "生技醫療業 IMS 86（強勢流入，成交金額動能 98、價格趨勢 94）；資訊服務業 IMS 71（偏多，價格趨勢 91、技術動能 91）；電子通路業 IMS 69（偏多，投信動能 100、成交金額動能 87）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "油電燃氣業（5 日 +22 分）、運動休閒（5 日 +20 分）、建材營造業（5 日 +5 分）"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：通信網路業 +2.94pp、電腦及週邊設備業 +1.98pp、電機機械 +1.70pp；下降：電子零組件業 -4.72pp、半導體業 -2.30pp、光電業 -1.04pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：其他業（動能衰退）、其他電子業（動能衰退）、半導體業（動能衰退）、電子零組件業（資金撤出）；鋼鐵工業：價漲量縮（5 日 +2.9%、量僅 20 日均量 0.70 倍）；居家生活：股價走高但法人 5 日偏賣，留意籌碼背離"
+        },
+        {
+          "label": "明日觀察",
+          "text": "生技醫療業 量能是否延續（今日量比 1.57 倍）；資訊服務業 量能是否延續（今日量比 1.20 倍）；油電燃氣業 能否站穩 65 分以上；外資動向（今日全市場外資 +130.4 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "新轉強",
+          "names": [
+            "生技醫療業",
+            "油電燃氣業",
+            "建材營造業"
+          ]
+        },
+        {
+          "label": "持續強勢",
+          "names": [
+            "資訊服務業",
+            "電子通路業",
+            "數位雲端"
+          ]
+        },
+        {
+          "label": "轉強中",
+          "names": [
+            "運動休閒"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "其他業",
+            "其他電子業",
+            "半導體業"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "電子零組件業",
+            "造紙工業",
+            "玻璃陶瓷"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261223/_publish/FB_1200x630_20261223.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261223/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261223.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261223/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261223.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261223/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261223.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261223/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261223.jpg"
+      ]
+    },
+    {
+      "ymd": "20261222",
+      "date": "2026.12.22",
+      "dateLabel": "2026/12/22（二）",
+      "title": "34 大產業資金動能排行：電機機械 71 分居冠",
+      "headline": "34 大產業資金動能排行：電機機械 71 分居冠",
+      "hook": "為什麼資金轉向電機機械？5 個產業站上偏多區",
+      "market": "加權 38667（-2.16%）、櫃買 304.01（-0.26%），成交 8643 億，漲跌家數 833：912；三大法人 -143.0 億（外資 -149.5、投信 -2.7）",
+      "top": [
+        {
+          "name": "電機機械",
+          "score": 71,
+          "state": "偏多",
+          "chg5": 16.4,
+          "leaders": [
+            "1519 華城",
+            "1590 亞德客-KY"
+          ]
+        },
+        {
+          "name": "汽車工業",
+          "score": 70,
+          "state": "偏多",
+          "chg5": 6,
+          "leaders": [
+            "2207 和泰車",
+            "2206 三陽工業"
+          ]
+        },
+        {
+          "name": "通信網路業",
+          "score": 67,
+          "state": "偏多",
+          "chg5": 4.2,
+          "leaders": [
+            "2412 中華電",
+            "2345 智邦"
+          ]
+        },
+        {
+          "name": "資訊服務業",
+          "score": 66,
+          "state": "偏多",
+          "chg5": 11.2,
+          "leaders": [
+            "6214 精誠",
+            "3029 零壹"
+          ]
+        },
+        {
+          "name": "生技醫療業",
+          "score": 65,
+          "state": "偏多",
+          "chg5": 7.3,
+          "leaders": [
+            "6446 藥華藥",
+            "6919 康霈*"
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "name": "玻璃陶瓷",
+          "score": 28,
+          "state": "弱勢"
+        },
+        {
+          "name": "塑膠工業",
+          "score": 30,
+          "state": "弱勢"
+        },
+        {
+          "name": "造紙工業",
+          "score": 30,
+          "state": "弱勢"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "電機機械 IMS 71（偏多，成交金額動能 87、價格趨勢 86）；汽車工業 IMS 70（偏多，法人動向 85、投信動能 82）；通信網路業 IMS 67（偏多，成交量動能 92、成交金額動能 87）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "電腦及週邊設備業（5 日 +23 分）、電子通路業（5 日 +18 分）、運動休閒（5 日 +16 分）"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：通信網路業 +1.93pp、電腦及週邊設備業 +1.78pp、電機機械 +1.45pp；下降：電子零組件業 -4.30pp、半導體業 -1.46pp、光電業 -0.89pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：數位雲端（動能衰退）、貿易百貨業（資金撤出）、水泥工業（資金撤出）、造紙工業（資金撤出）；鋼鐵工業：價漲量縮（5 日 +3.5%、量僅 20 日均量 0.54 倍）；航運業：價漲量縮（5 日 +5.4%、量僅 20 日均量 0.79 倍）"
+        },
+        {
+          "label": "明日觀察",
+          "text": "電機機械 量能是否延續（今日量比 1.74 倍）；汽車工業 量能是否延續（今日量比 1.45 倍）；電腦及週邊設備業 能否站穩 65 分以上；外資動向（今日全市場外資 -149.5 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "新轉強",
+          "names": [
+            "電機機械",
+            "汽車工業",
+            "生技醫療業"
+          ]
+        },
+        {
+          "label": "持續強勢",
+          "names": [
+            "通信網路業",
+            "資訊服務業"
+          ]
+        },
+        {
+          "label": "轉強中",
+          "names": [
+            "電腦及週邊設備業",
+            "電子通路業",
+            "紡織纖維",
+            "油電燃氣業"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "數位雲端"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "貿易百貨業",
+            "水泥工業",
+            "造紙工業",
+            "塑膠工業"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261222/_publish/FB_1200x630_20261222.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261222/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261222.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261222/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261222.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261222/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261222.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261222/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261222.jpg"
+      ]
+    },
+    {
+      "ymd": "20261221",
+      "date": "2026.12.21",
+      "dateLabel": "2026/12/21（一）",
+      "title": "34 大產業資金動能排行：建材營造業 83 分居冠",
+      "headline": "34 大產業資金動能排行：建材營造業 83 分居冠",
+      "hook": "為什麼資金轉向建材營造業？5 個產業站上偏多區",
+      "market": "加權 39521（+2.82%）、櫃買 304.80（+1.55%），成交 8266 億，漲跌家數 1459：380；三大法人 +637.5 億（外資 +485.4、投信 +22.9）",
+      "top": [
+        {
+          "name": "建材營造業",
+          "score": 83,
+          "state": "強勢流入",
+          "chg5": 3.1,
+          "leaders": [
+            "2542 興富發",
+            "2597 潤弘"
+          ]
+        },
+        {
+          "name": "電機機械",
+          "score": 72,
+          "state": "偏多",
+          "chg5": 13.3,
+          "leaders": [
+            "1519 華城",
+            "1590 亞德客-KY"
+          ]
+        },
+        {
+          "name": "電腦及週邊設備業",
+          "score": 67,
+          "state": "偏多",
+          "chg5": 11.4,
+          "leaders": [
+            "2382 廣達",
+            "3017 奇鋐"
+          ]
+        },
+        {
+          "name": "資訊服務業",
+          "score": 65,
+          "state": "偏多",
+          "chg5": 11.1,
+          "leaders": [
+            "6214 精誠",
+            "3029 零壹"
+          ]
+        },
+        {
+          "name": "通信網路業",
+          "score": 65,
+          "state": "偏多",
+          "chg5": 6.1,
+          "leaders": [
+            "2412 中華電",
+            "2345 智邦"
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "name": "玻璃陶瓷",
+          "score": 26,
+          "state": "弱勢"
+        },
+        {
+          "name": "造紙工業",
+          "score": 35,
+          "state": "轉弱"
+        },
+        {
+          "name": "貿易百貨業",
+          "score": 36,
+          "state": "轉弱"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "建材營造業 IMS 83（強勢流入，法人動向 100、投信動能 100）；電機機械 IMS 72（偏多，成交金額動能 89、價格趨勢 83）；電腦及週邊設備業 IMS 67（偏多，投信動能 100、成交金額動能 81）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "其他電子業（5 日 +17 分）、電子通路業（5 日 +14 分）、運動休閒（5 日 +12 分）"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：電腦及週邊設備業 +1.23pp、通信網路業 +1.10pp、電機機械 +1.07pp；下降：電子零組件業 -3.10pp、半導體業 -1.56pp、光電業 -0.84pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：生技醫療業（動能衰退）、數位雲端（動能衰退）、貿易百貨業（動能衰退）、造紙工業（資金撤出）；數位雲端：價漲量縮（5 日 +6.7%、量僅 20 日均量 0.65 倍）；電器電纜：價漲量縮（5 日 +5.2%、量僅 20 日均量 0.69 倍）"
+        },
+        {
+          "label": "明日觀察",
+          "text": "建材營造業 量能是否延續（今日量比 2.35 倍）；電機機械 量能是否延續（今日量比 2.18 倍）；其他電子業 能否站穩 65 分以上；外資動向（今日全市場外資 +485.4 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "新轉強",
+          "names": [
+            "建材營造業",
+            "電機機械",
+            "電腦及週邊設備業"
+          ]
+        },
+        {
+          "label": "持續強勢",
+          "names": [
+            "資訊服務業",
+            "通信網路業"
+          ]
+        },
+        {
+          "label": "轉強中",
+          "names": [
+            "其他電子業",
+            "電子通路業",
+            "運動休閒"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "生技醫療業",
+            "數位雲端",
+            "貿易百貨業"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "造紙工業",
+            "玻璃陶瓷"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261221/_publish/FB_1200x630_20261221.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261221/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261221.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261221/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261221.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261221/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261221.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261221/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261221.jpg"
+      ]
+    },
+    {
+      "ymd": "20261218",
+      "date": "2026.12.18",
+      "dateLabel": "2026/12/18（五）",
+      "title": "34 大產業資金動能排行：電機機械 72 分居冠",
+      "headline": "34 大產業資金動能排行：電機機械 72 分居冠",
+      "hook": "為什麼資金轉向電機機械？4 個產業站上偏多區",
+      "market": "加權 38437（+0.44%）、櫃買 300.16（-1.14%），成交 11634 億，漲跌家數 987：823；三大法人 +302.7 億（外資 +289.2、投信 -3.9）",
+      "top": [
+        {
+          "name": "電機機械",
+          "score": 72,
+          "state": "偏多",
+          "chg5": 10.8,
+          "leaders": [
+            "1519 華城",
+            "1590 亞德客-KY"
+          ]
+        },
+        {
+          "name": "電子通路業",
+          "score": 68,
+          "state": "偏多",
+          "chg5": 7.9,
+          "leaders": [
+            "3036 文曄",
+            "3702 大聯大"
+          ]
+        },
+        {
+          "name": "電腦及週邊設備業",
+          "score": 67,
+          "state": "偏多",
+          "chg5": 8.3,
+          "leaders": [
+            "2382 廣達",
+            "3017 奇鋐"
+          ]
+        },
+        {
+          "name": "建材營造業",
+          "score": 66,
+          "state": "偏多",
+          "chg5": 0.9,
+          "leaders": [
+            "2542 興富發",
+            "2597 潤弘"
+          ]
+        },
+        {
+          "name": "通信網路業",
+          "score": 64,
+          "state": "中性",
+          "chg5": 6.5,
+          "leaders": [
+            "2412 中華電",
+            "2345 智邦"
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "name": "農業科技業",
+          "score": 31,
+          "state": "弱勢"
+        },
+        {
+          "name": "造紙工業",
+          "score": 32,
+          "state": "弱勢"
+        },
+        {
+          "name": "玻璃陶瓷",
+          "score": 34,
+          "state": "弱勢"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "電機機械 IMS 72（偏多，價格趨勢 96、成交金額動能 89）；電子通路業 IMS 68（偏多，投信動能 100、成交金額動能 91）；電腦及週邊設備業 IMS 67（偏多，投信動能 100、成交金額動能 83）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "通信網路業（5 日 +21 分）、建材營造業（5 日 +4 分）"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：數位雲端 +1.14pp、通信網路業 +1.12pp、資訊服務業 +0.91pp；下降：電子零組件業 -1.45pp、半導體業 -1.31pp、光電業 -0.94pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：數位雲端（動能衰退）、資訊服務業（動能衰退）、生技醫療業（動能衰退）、文化創意業（動能衰退）；油電燃氣業：價跌量增（5 日 -5.1%、量為 20 日均量 2.49 倍）；油電燃氣業：股價走弱但法人 5 日逢低承接"
+        },
+        {
+          "label": "明日觀察",
+          "text": "電機機械 量能是否延續（今日量比 2.04 倍）；電子通路業 量能是否延續（今日量比 2.30 倍）；通信網路業 能否站穩 65 分以上；外資動向（今日全市場外資 +289.2 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "新轉強",
+          "names": [
+            "電機機械",
+            "電子通路業",
+            "電腦及週邊設備業",
+            "建材營造業"
+          ]
+        },
+        {
+          "label": "轉強中",
+          "names": [
+            "通信網路業"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "數位雲端",
+            "資訊服務業",
+            "生技醫療業",
+            "文化創意業"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "玻璃陶瓷",
+            "造紙工業",
+            "農業科技業"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261218/_publish/FB_1200x630_20261218.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261218/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261218.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261218/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261218.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261218/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261218.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261218/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261218.jpg"
+      ]
+    },
+    {
+      "ymd": "20261217",
+      "date": "2026.12.17",
+      "dateLabel": "2026/12/17（四）",
+      "title": "34 大產業資金動能排行：資訊服務業 74 分居冠",
+      "headline": "34 大產業資金動能排行：資訊服務業 74 分居冠",
+      "hook": "為什麼資金轉向資訊服務業？6 個產業站上偏多區",
+      "market": "加權 38267（+3.80%）、櫃買 303.62（+4.37%），成交 8236 億，漲跌家數 1544：308；三大法人 +100.8 億（外資 -176.6、投信 +215.9）",
+      "top": [
+        {
+          "name": "資訊服務業",
+          "score": 74,
+          "state": "偏多",
+          "chg5": 7.3,
+          "leaders": [
+            "6214 精誠",
+            "3029 零壹"
+          ]
+        },
+        {
+          "name": "數位雲端",
+          "score": 73,
+          "state": "偏多",
+          "chg5": 0.2,
+          "leaders": [
+            "8454 富邦媒",
+            "7765 中華資安"
+          ]
+        },
+        {
+          "name": "電子通路業",
+          "score": 72,
+          "state": "偏多",
+          "chg5": 3.3,
+          "leaders": [
+            "3036 文曄",
+            "3702 大聯大"
+          ]
+        },
+        {
+          "name": "通信網路業",
+          "score": 67,
+          "state": "偏多",
+          "chg5": 1.8,
+          "leaders": [
+            "2412 中華電",
+            "2345 智邦"
+          ]
+        },
+        {
+          "name": "生技醫療業",
+          "score": 67,
+          "state": "偏多",
+          "chg5": -0.9,
+          "leaders": [
+            "6446 藥華藥",
+            "6919 康霈*"
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "name": "造紙工業",
+          "score": 25,
+          "state": "弱勢"
+        },
+        {
+          "name": "水泥工業",
+          "score": 27,
+          "state": "弱勢"
+        },
+        {
+          "name": "玻璃陶瓷",
+          "score": 27,
+          "state": "弱勢"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "資訊服務業 IMS 74（偏多，市場廣度 89、價格趨勢 89）；數位雲端 IMS 73（偏多，成交量動能 100、成交金額動能 94）；電子通路業 IMS 72（偏多，投信動能 100、成交金額動能 100）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "電腦及週邊設備業（5 日 +21 分）、半導體業（5 日 +18 分）"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：數位雲端 +1.44pp、資訊服務業 +1.15pp、通信網路業 +0.76pp；下降：電子零組件業 -1.90pp、光電業 -1.03pp、半導體業 -0.60pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：文化創意業（動能衰退）、建材營造業（動能衰退）、食品工業（動能衰退）、農業科技業（動能衰退）；建材營造業：股價走弱但法人 5 日逢低承接；貿易百貨業：價跌量增（5 日 -3.5%、量為 20 日均量 2.32 倍）"
+        },
+        {
+          "label": "明日觀察",
+          "text": "資訊服務業 量能是否延續（今日量比 1.32 倍）；數位雲端 量能是否延續（今日量比 2.57 倍）；電腦及週邊設備業 能否站穩 65 分以上；外資動向（今日全市場外資 -176.6 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "新轉強",
+          "names": [
+            "資訊服務業",
+            "數位雲端",
+            "電子通路業",
+            "電腦及週邊設備業"
+          ]
+        },
+        {
+          "label": "持續強勢",
+          "names": [
+            "通信網路業",
+            "生技醫療業"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "文化創意業",
+            "建材營造業",
+            "食品工業",
+            "農業科技業"
+          ]
+        },
+        {
+          "label": "轉強中",
+          "names": [
+            "半導體業"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "塑膠工業",
+            "金融保險業",
+            "觀光餐旅",
+            "橡膠工業"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261217/_publish/FB_1200x630_20261217.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261217/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261217.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261217/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261217.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261217/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261217.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261217/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261217.jpg"
+      ]
+    },
+    {
+      "ymd": "20261216",
+      "date": "2026.12.16",
+      "dateLabel": "2026/12/16（三）",
+      "title": "34 大產業資金動能排行：資訊服務業 75 分居冠",
+      "headline": "34 大產業資金動能排行：資訊服務業 75 分居冠",
+      "hook": "為什麼資金轉向電子通路業？3 個產業站上偏多區",
+      "market": "加權 36867（+2.12%）、櫃買 290.92（+3.62%），成交 9402 億，漲跌家數 1283：522；三大法人 +242.9 億（外資 +73.5、投信 -0.9）",
+      "top": [
+        {
+          "name": "資訊服務業",
+          "score": 75,
+          "state": "偏多",
+          "chg5": 5.1,
+          "leaders": [
+            "6214 精誠",
+            "3029 零壹"
+          ]
+        },
+        {
+          "name": "電子通路業",
+          "score": 70,
+          "state": "偏多",
+          "chg5": 2.6,
+          "leaders": [
+            "3036 文曄",
+            "3702 大聯大"
+          ]
+        },
+        {
+          "name": "數位雲端",
+          "score": 65,
+          "state": "偏多",
+          "chg5": -3.3,
+          "leaders": [
+            "8454 富邦媒",
+            "7765 中華資安"
+          ]
+        },
+        {
+          "name": "通信網路業",
+          "score": 64,
+          "state": "中性",
+          "chg5": 0.3,
+          "leaders": [
+            "2412 中華電",
+            "2345 智邦"
+          ]
+        },
+        {
+          "name": "汽車工業",
+          "score": 60,
+          "state": "中性",
+          "chg5": 1.6,
+          "leaders": [
+            "2207 和泰車",
+            "2206 三陽工業"
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "name": "造紙工業",
+          "score": 27,
+          "state": "弱勢"
+        },
+        {
+          "name": "水泥工業",
+          "score": 29,
+          "state": "弱勢"
+        },
+        {
+          "name": "觀光餐旅",
+          "score": 30,
+          "state": "弱勢"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "資訊服務業 IMS 75（偏多，成交金額動能 96、成交量動能 87）；電子通路業 IMS 70（偏多，投信動能 100、成交金額動能 94）；數位雲端 IMS 65（偏多，成交金額動能 100、成交量動能 100）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "汽車工業（5 日 +13 分）、其他電子業（5 日 +12 分）"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：數位雲端 +1.34pp、通信網路業 +1.23pp、資訊服務業 +0.98pp；下降：電子零組件業 -1.36pp、半導體業 -1.35pp、光電業 -1.05pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：通信網路業（動能衰退）、建材營造業（動能衰退）、生技醫療業（動能衰退）、文化創意業（動能衰退）；數位雲端：價跌量增（5 日 -3.3%、量為 20 日均量 2.70 倍）；建材營造業：股價走弱但法人 5 日逢低承接"
+        },
+        {
+          "label": "明日觀察",
+          "text": "資訊服務業 量能是否延續（今日量比 1.67 倍）；電子通路業 量能是否延續（今日量比 1.65 倍）；汽車工業 能否站穩 65 分以上；外資動向（今日全市場外資 +73.5 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "持續強勢",
+          "names": [
+            "資訊服務業",
+            "數位雲端"
+          ]
+        },
+        {
+          "label": "新轉強",
+          "names": [
+            "電子通路業"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "通信網路業",
+            "建材營造業",
+            "生技醫療業",
+            "文化創意業"
+          ]
+        },
+        {
+          "label": "轉強中",
+          "names": [
+            "汽車工業",
+            "其他電子業"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "玻璃陶瓷",
+            "觀光餐旅",
+            "水泥工業",
+            "造紙工業"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261216/_publish/FB_1200x630_20261216.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261216/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261216.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261216/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261216.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261216/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261216.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261216/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261216.jpg"
+      ]
+    },
+    {
+      "ymd": "20261215",
+      "date": "2026.12.15",
+      "dateLabel": "2026/12/15（二）",
+      "title": "34 大產業資金動能排行：資訊服務業 78 分居冠",
+      "headline": "34 大產業資金動能排行：資訊服務業 78 分居冠",
+      "hook": "為什麼資金轉向資訊服務業？3 個產業站上偏多區",
+      "market": "加權 36102（-2.50%）、櫃買 280.77（-2.16%），成交 6697 億，漲跌家數 406：1398；三大法人 -94.6 億（外資 +25.2、投信 -220.5）",
+      "top": [
+        {
+          "name": "資訊服務業",
+          "score": 78,
+          "state": "偏多",
+          "chg5": 4.2,
+          "leaders": [
+            "6214 精誠",
+            "3029 零壹"
+          ]
+        },
+        {
+          "name": "數位雲端",
+          "score": 70,
+          "state": "偏多",
+          "chg5": -2.1,
+          "leaders": [
+            "8454 富邦媒",
+            "7765 中華資安"
+          ]
+        },
+        {
+          "name": "通信網路業",
+          "score": 70,
+          "state": "偏多",
+          "chg5": 1,
+          "leaders": [
+            "2412 中華電",
+            "2345 智邦"
+          ]
+        },
+        {
+          "name": "生技醫療業",
+          "score": 62,
+          "state": "中性",
+          "chg5": -1.9,
+          "leaders": [
+            "6446 藥華藥",
+            "6919 康霈*"
+          ]
+        },
+        {
+          "name": "建材營造業",
+          "score": 58,
+          "state": "中性",
+          "chg5": -4.5,
+          "leaders": [
+            "2542 興富發",
+            "2597 潤弘"
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "name": "電器電纜",
+          "score": 31,
+          "state": "弱勢"
+        },
+        {
+          "name": "金融保險業",
+          "score": 32,
+          "state": "弱勢"
+        },
+        {
+          "name": "半導體業",
+          "score": 34,
+          "state": "弱勢"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "資訊服務業 IMS 78（偏多，成交金額動能 100、成交量動能 100）；數位雲端 IMS 70（偏多，成交金額動能 100、成交量動能 100）；通信網路業 IMS 70（偏多，成交金額動能 86、投信動能 77）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "暫無明顯接棒產業"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：通信網路業 +1.98pp、數位雲端 +1.14pp、資訊服務業 +1.04pp；下降：半導體業 -1.26pp、光電業 -1.20pp、電子零組件業 -1.14pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：生技醫療業（動能衰退）、建材營造業（動能衰退）、紡織纖維（動能衰退）、其他電子業（動能衰退）；數位雲端：價跌量增（5 日 -2.1%、量為 20 日均量 1.97 倍）；建材營造業：股價走弱但法人 5 日逢低承接"
+        },
+        {
+          "label": "明日觀察",
+          "text": "資訊服務業 量能是否延續（今日量比 1.65 倍）；數位雲端 量能是否延續（今日量比 1.97 倍）；外資動向（今日全市場外資 +25.2 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "新轉強",
+          "names": [
+            "資訊服務業",
+            "數位雲端"
+          ]
+        },
+        {
+          "label": "持續強勢",
+          "names": [
+            "通信網路業"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "生技醫療業",
+            "建材營造業",
+            "紡織纖維",
+            "其他電子業"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "半導體業",
+            "金融保險業",
+            "電器電纜"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261215/_publish/FB_1200x630_20261215.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261215/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261215.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261215/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261215.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261215/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261215.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261215/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261215.jpg"
+      ]
+    },
+    {
+      "ymd": "20261214",
+      "date": "2026.12.14",
+      "dateLabel": "2026/12/14（一）",
+      "title": "34 大產業資金動能排行：資訊服務業 71 分居冠",
+      "headline": "34 大產業資金動能排行：資訊服務業 71 分居冠",
+      "hook": "為什麼資金轉向生技醫療業？4 個產業站上偏多區",
+      "market": "加權 37028（+0.58%）、櫃買 286.98（-1.28%），成交 6932 億，漲跌家數 634：1168；三大法人 +325.7 億（外資 +267.3、投信 -24.7）",
+      "top": [
+        {
+          "name": "資訊服務業",
+          "score": 71,
+          "state": "偏多",
+          "chg5": 2.8,
+          "leaders": [
+            "6214 精誠",
+            "3029 零壹"
+          ]
+        },
+        {
+          "name": "通信網路業",
+          "score": 69,
+          "state": "偏多",
+          "chg5": 2.9,
+          "leaders": [
+            "2412 中華電",
+            "2345 智邦"
+          ]
+        },
+        {
+          "name": "數位雲端",
+          "score": 66,
+          "state": "偏多",
+          "chg5": -0.8,
+          "leaders": [
+            "8454 富邦媒",
+            "7765 中華資安"
+          ]
+        },
+        {
+          "name": "生技醫療業",
+          "score": 65,
+          "state": "偏多",
+          "chg5": 3.1,
+          "leaders": [
+            "6446 藥華藥",
+            "6919 康霈*"
+          ]
+        },
+        {
+          "name": "建材營造業",
+          "score": 60,
+          "state": "中性",
+          "chg5": -2,
+          "leaders": [
+            "2542 興富發",
+            "2597 潤弘"
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "name": "電器電纜",
+          "score": 27,
+          "state": "弱勢"
+        },
+        {
+          "name": "造紙工業",
+          "score": 32,
+          "state": "弱勢"
+        },
+        {
+          "name": "光電業",
+          "score": 36,
+          "state": "轉弱"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "資訊服務業 IMS 71（偏多，成交金額動能 88、價格趨勢 84）；通信網路業 IMS 69（偏多，投信動能 97、價格趨勢 85）；數位雲端 IMS 66（偏多，成交金額動能 95、成交量動能 88）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "汽車工業（5 日 +14 分）、橡膠工業（5 日 +14 分）、航運業（5 日 +13 分）"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：通信網路業 +2.11pp、數位雲端 +0.83pp、資訊服務業 +0.69pp；下降：光電業 -1.30pp、金融保險業 -0.98pp、電子零組件業 -0.71pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：文化創意業（動能衰退）、油電燃氣業（動能衰退）、農業科技業（動能衰退）、觀光餐旅（動能衰退）；食品工業：價漲量縮（5 日 +2.2%、量僅 20 日均量 0.59 倍）；油電燃氣業：價跌量增（5 日 -12.4%、量為 20 日均量 1.35 倍）"
+        },
+        {
+          "label": "明日觀察",
+          "text": "資訊服務業 量能是否延續（今日量比 1.12 倍）；通信網路業 量能是否延續（今日量比 0.88 倍）；汽車工業 能否站穩 65 分以上；外資動向（今日全市場外資 +267.3 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "持續強勢",
+          "names": [
+            "資訊服務業",
+            "通信網路業",
+            "數位雲端"
+          ]
+        },
+        {
+          "label": "新轉強",
+          "names": [
+            "生技醫療業"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "文化創意業",
+            "油電燃氣業",
+            "農業科技業",
+            "觀光餐旅"
+          ]
+        },
+        {
+          "label": "轉強中",
+          "names": [
+            "汽車工業",
+            "航運業",
+            "橡膠工業"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "造紙工業",
+            "電器電纜"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261214/_publish/FB_1200x630_20261214.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261214/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261214.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261214/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261214.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261214/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261214.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261214/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261214.jpg"
+      ]
+    },
+    {
+      "ymd": "20261211",
+      "date": "2026.12.11",
+      "dateLabel": "2026/12/11（五）",
+      "title": "34 大產業資金動能排行：生技醫療業 76 分居冠",
+      "headline": "34 大產業資金動能排行：生技醫療業 76 分居冠",
+      "hook": "為什麼資金轉向生技醫療業？3 個產業站上偏多區",
+      "market": "加權 36814（-5.31%）、櫃買 290.70（-6.31%），成交 5693 億，漲跌家數 144：1733；三大法人 -463.5 億（外資 -297.9、投信 -88.8）",
+      "top": [
+        {
+          "name": "生技醫療業",
+          "score": 76,
+          "state": "偏多",
+          "chg5": 2.9,
+          "leaders": [
+            "6446 藥華藥",
+            "6919 康霈*"
+          ]
+        },
+        {
+          "name": "資訊服務業",
+          "score": 67,
+          "state": "偏多",
+          "chg5": -5.1,
+          "leaders": [
+            "6214 精誠",
+            "3029 零壹"
+          ]
+        },
+        {
+          "name": "數位雲端",
+          "score": 66,
+          "state": "偏多",
+          "chg5": -4.8,
+          "leaders": [
+            "8454 富邦媒",
+            "8932 智通*"
+          ]
+        },
+        {
+          "name": "文化創意業",
+          "score": 64,
+          "state": "中性",
+          "chg5": -1.6,
+          "leaders": [
+            "3293 鈊象",
+            "5478 智冠"
+          ]
+        },
+        {
+          "name": "食品工業",
+          "score": 64,
+          "state": "中性",
+          "chg5": 2.1,
+          "leaders": [
+            "1216 統一",
+            "1229 聯華"
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "name": "塑膠工業",
+          "score": 20,
+          "state": "弱勢"
+        },
+        {
+          "name": "電子零組件業",
+          "score": 25,
+          "state": "弱勢"
+        },
+        {
+          "name": "造紙工業",
+          "score": 30,
+          "state": "弱勢"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "生技醫療業 IMS 76（偏多，成交金額動能 99、成交量動能 92）；資訊服務業 IMS 67（偏多，成交金額動能 97、成交量動能 86）；數位雲端 IMS 66（偏多，成交金額動能 100、成交量動能 100）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "食品工業（5 日 +24 分）、汽車工業（5 日 +13 分）"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：通信網路業 +1.94pp、數位雲端 +1.15pp、資訊服務業 +1.12pp；下降：光電業 -1.27pp、金融保險業 -1.00pp、電子零組件業 -0.99pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：建材營造業（動能衰退）、電機機械（動能衰退）、通信網路業（動能衰退）、半導體業（動能衰退）；數位雲端：價跌量增（5 日 -4.8%、量為 20 日均量 1.51 倍）；建材營造業：股價走弱但法人 5 日逢低承接"
+        },
+        {
+          "label": "明日觀察",
+          "text": "生技醫療業 量能是否延續（今日量比 1.38 倍）；資訊服務業 量能是否延續（今日量比 1.29 倍）；食品工業 能否站穩 65 分以上；外資動向（今日全市場外資 -297.9 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "新轉強",
+          "names": [
+            "生技醫療業"
+          ]
+        },
+        {
+          "label": "持續強勢",
+          "names": [
+            "資訊服務業",
+            "數位雲端"
+          ]
+        },
+        {
+          "label": "轉強中",
+          "names": [
+            "食品工業",
+            "汽車工業"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "建材營造業",
+            "電機機械",
+            "通信網路業",
+            "半導體業"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "電子零組件業",
+            "塑膠工業"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261211/_publish/FB_1200x630_20261211.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261211/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261211.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261211/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261211.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261211/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261211.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261211/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261211.jpg"
+      ]
+    },
+    {
+      "ymd": "20261210",
+      "date": "2026.12.10",
+      "dateLabel": "2026/12/10（四）",
+      "title": "34 大產業資金動能排行：生技醫療業 77 分居冠",
+      "headline": "34 大產業資金動能排行：生技醫療業 77 分居冠",
+      "hook": "為什麼資金轉向生技醫療業？4 個產業站上偏多區",
+      "market": "加權 38880（+0.64%）、櫃買 310.27（+2.69%），成交 6928 億，漲跌家數 1488：308；三大法人 +12.9 億（外資 -31.2、投信 +37.7）",
+      "top": [
+        {
+          "name": "生技醫療業",
+          "score": 77,
+          "state": "偏多",
+          "chg5": 4.2,
+          "leaders": [
+            "6446 藥華藥",
+            "6919 康霈*"
+          ]
+        },
+        {
+          "name": "建材營造業",
+          "score": 71,
+          "state": "偏多",
+          "chg5": 0.4,
+          "leaders": [
+            "2542 興富發",
+            "2597 潤弘"
+          ]
+        },
+        {
+          "name": "通信網路業",
+          "score": 67,
+          "state": "偏多",
+          "chg5": 2.6,
+          "leaders": [
+            "2412 中華電",
+            "2345 智邦"
+          ]
+        },
+        {
+          "name": "文化創意業",
+          "score": 66,
+          "state": "偏多",
+          "chg5": 0.6,
+          "leaders": [
+            "3293 鈊象",
+            "5478 智冠"
+          ]
+        },
+        {
+          "name": "數位雲端",
+          "score": 62,
+          "state": "中性",
+          "chg5": -0.1,
+          "leaders": [
+            "8454 富邦媒",
+            "8932 智通*"
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "name": "造紙工業",
+          "score": 29,
+          "state": "弱勢"
+        },
+        {
+          "name": "金融保險業",
+          "score": 32,
+          "state": "弱勢"
+        },
+        {
+          "name": "半導體業",
+          "score": 37,
+          "state": "轉弱"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "生技醫療業 IMS 77（偏多，投信動能 81、法人動向 81）；建材營造業 IMS 71（偏多，法人動向 100、外資動能 100）；通信網路業 IMS 67（偏多，投信動能 96、成交金額動能 89）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "食品工業（5 日 +18 分）、貿易百貨業（5 日 +16 分）、居家生活（5 日 +16 分）"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：通信網路業 +2.37pp、電子零組件業 +1.81pp、資訊服務業 +1.09pp；下降：光電業 -1.35pp、金融保險業 -1.27pp、半導體業 -1.11pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：資訊服務業（動能衰退）、電機機械（動能衰退）、電子零組件業（動能衰退）、半導體業（動能衰退）；食品工業：價漲量縮（5 日 +2.2%、量僅 20 日均量 0.60 倍）"
+        },
+        {
+          "label": "明日觀察",
+          "text": "生技醫療業 量能是否延續（今日量比 1.10 倍）；建材營造業 量能是否延續（今日量比 0.83 倍）；食品工業 能否站穩 65 分以上；外資動向（今日全市場外資 -31.2 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "新轉強",
+          "names": [
+            "生技醫療業"
+          ]
+        },
+        {
+          "label": "持續強勢",
+          "names": [
+            "建材營造業",
+            "通信網路業",
+            "文化創意業"
+          ]
+        },
+        {
+          "label": "轉強中",
+          "names": [
+            "汽車工業",
+            "食品工業",
+            "居家生活",
+            "觀光餐旅"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "資訊服務業",
+            "電機機械",
+            "電子零組件業",
+            "半導體業"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "金融保險業",
+            "造紙工業"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261210/_publish/FB_1200x630_20261210.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261210/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261210.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261210/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261210.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261210/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261210.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261210/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261210.jpg"
+      ]
+    },
+    {
+      "ymd": "20261209",
+      "date": "2026.12.09",
+      "dateLabel": "2026/12/09（三）",
+      "title": "34 大產業資金動能排行：文化創意業 78 分居冠",
+      "headline": "34 大產業資金動能排行：文化創意業 78 分居冠",
+      "hook": "為什麼資金轉向建材營造業？6 個產業站上偏多區",
+      "market": "加權 38633（-0.88%）、櫃買 302.13（-0.74%），成交 6542 億，漲跌家數 590：1180；三大法人 -283.1 億（外資 -315.0、投信 +43.5）",
+      "top": [
+        {
+          "name": "文化創意業",
+          "score": 78,
+          "state": "偏多",
+          "chg5": 0.6,
+          "leaders": []
+        },
+        {
+          "name": "通信網路業",
+          "score": 76,
+          "state": "偏多",
+          "chg5": 4.6,
+          "leaders": []
+        },
+        {
+          "name": "建材營造業",
+          "score": 70,
+          "state": "偏多",
+          "chg5": 0.9,
+          "leaders": []
+        },
+        {
+          "name": "資訊服務業",
+          "score": 69,
+          "state": "偏多",
+          "chg5": 2.8,
+          "leaders": []
+        },
+        {
+          "name": "數位雲端",
+          "score": 68,
+          "state": "偏多",
+          "chg5": 1.4,
+          "leaders": []
+        }
+      ],
+      "bottom": [
+        {
+          "name": "玻璃陶瓷",
+          "score": 30,
+          "state": "弱勢"
+        },
+        {
+          "name": "水泥工業",
+          "score": 30,
+          "state": "弱勢"
+        },
+        {
+          "name": "造紙工業",
+          "score": 34,
+          "state": "弱勢"
+        }
+      ],
+      "notes": [
+        {
+          "label": "今日主流",
+          "text": "文化創意業 IMS 78（偏多，投信動能 100、法人動向 97）；通信網路業 IMS 76（偏多，成交金額動能 100、成交量動能 98）；建材營造業 IMS 70（偏多，法人動向 100、外資動能 100）"
+        },
+        {
+          "label": "可能接棒",
+          "text": "生技醫療業（5 日 +29 分）、食品工業（5 日 +20 分）、塑膠工業（5 日 +20 分）"
+        },
+        {
+          "label": "資金相對移動（估算）",
+          "text": "成交占比上升：電子零組件業 +3.21pp、通信網路業 +2.04pp、資訊服務業 +1.09pp；下降：半導體業 -1.97pp、光電業 -1.42pp、金融保險業 -0.83pp"
+        },
+        {
+          "label": "風險",
+          "text": "動能衰退／資金撤出：紡織纖維（動能衰退）、其他電子業（動能衰退）、電子零組件業（動能衰退）、電器電纜（資金撤出）"
+        },
+        {
+          "label": "明日觀察",
+          "text": "文化創意業 量能是否延續（今日量比 0.78 倍）；通信網路業 量能是否延續（今日量比 1.10 倍）；生技醫療業 能否站穩 65 分以上；外資動向（今日全市場外資 -315.0 億）"
+        }
+      ],
+      "states": [
+        {
+          "label": "持續強勢",
+          "names": [
+            "文化創意業",
+            "通信網路業"
+          ]
+        },
+        {
+          "label": "新轉強",
+          "names": [
+            "建材營造業",
+            "資訊服務業",
+            "數位雲端",
+            "生技醫療業"
+          ]
+        },
+        {
+          "label": "轉強中",
+          "names": [
+            "電腦及週邊設備業",
+            "塑膠工業",
+            "運動休閒",
+            "食品工業"
+          ]
+        },
+        {
+          "label": "動能衰退",
+          "names": [
+            "紡織纖維",
+            "其他電子業",
+            "電子零組件業"
+          ]
+        },
+        {
+          "label": "資金撤出",
+          "names": [
+            "電器電纜",
+            "造紙工業",
+            "水泥工業",
+            "玻璃陶瓷"
+          ]
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261209/_publish/FB_1200x630_20261209.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261209/_publish/IG_1_IMS%E6%8E%92%E8%A1%8C_1080x1350_20261209.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261209/_publish/IG_2_%E8%B3%87%E9%87%91%E7%86%B1%E5%8A%9B%E5%9C%96_1080x1350_20261209.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261209/_publish/IG_3_%E8%BC%AA%E5%8B%95%E8%B1%A1%E9%99%90_1080x1350_20261209.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/industryflow/20261209/_publish/IG_4_%E6%B3%95%E4%BA%BA%E8%88%87%E4%B8%BB%E9%A1%8C_1080x1350_20261209.jpg"
+      ]
+    }
+  ]
+}

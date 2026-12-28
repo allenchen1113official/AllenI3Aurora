@@ -234,7 +234,8 @@ jobs:
           # 艾倫極光月報比照辦理：content/monthly 有新一期 → 觸發 focus-update.yml 重建 data/monthly.json（monthly.html、歷期彙整、本期報報月報分頁）。
           # 台股大戶籌碼週報：content/tw-whale-weekly 有新一期 → 觸發 focus-update.yml 重建首頁本週關注動態 data/weekly-focus.json。
           # 極光月報・營收三升選股比照辦理：content/revenue3up 有新一期 → 觸發 focus-update.yml 重建 data/revenue3up.json 與首頁本月關注動態。
-          weekly_tree() { echo "$(content_tree weekly)+$(content_tree noon)+$(content_tree dailypick)+$(content_tree monthly)+$(content_tree revenue3up)+$(content_tree tw-whale-weekly)"; }
+          # 產業資金動能、熱力圖、選股雷達：content 分支有新送審包 → 觸發 focus-update.yml（前者是唯一來源，後兩者在 Drive 同步中斷時備援）。
+          weekly_tree() { echo "$(content_tree weekly)+$(content_tree noon)+$(content_tree dailypick)+$(content_tree monthly)+$(content_tree revenue3up)+$(content_tree tw-whale-weekly)+$(content_tree industryflow)+$(content_tree heatmap)+$(content_tree stockradar)"; }
           weekly_sync() {
             local cur; cur=$(weekly_tree)
             [[ "$cur" != "$weekly_seen" ]] || return 0

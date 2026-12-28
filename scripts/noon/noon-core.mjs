@@ -100,6 +100,46 @@ export function parseNoonMarkdown(md) {
   return { ymd, highlights, sections: sections.filter((s) => s.items.length), disclaimer };
 }
 
+/* ---------- 送審包社群文案（content 分支 noon 的 fb.txt）→ 與 parseNoonMarkdown 同形 ----------
+   Drive 沒有當期完整 md 時的備援：前言＝午間重點，五個主題各一則（標題＋來源連結），不補寫內文。
+     （標題行）／今日關注動態｜艾倫極光午報 2026/12/28／前言段落
+     🤖 AI：標題
+     🔗 https://…                                                        */
+export function parseNoonCaption(text) {
+  const lines = String(text || "").split(/\r?\n/).map((s) => s.trim());
+  const at = lines.findIndex((l) => /^今日關注動態｜艾倫極光午報/.test(l));
+  const d = at >= 0 && lines[at].match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+  if (!d) return { ymd: null, highlights: [], sections: [], disclaimer: "" };
+  const intro = [];
+  const sections = [];
+  let pending = null;
+  let disclaimer = "";
+  for (const l of lines.slice(at + 1)) {
+    const link = l.match(/^🔗\s*(\S+)$/u);
+    if (link) {
+      const url = httpUrl(link[1]);
+      if (pending && url) {
+        sections.push({ tag: sectionTag(pending.topic), title: pending.topic, items: [{ title: pending.title, text: "", sources: [{ name: new URL(url).hostname.replace(/^www\./, ""), url }] }] });
+      }
+      pending = null;
+      continue;
+    }
+    const m = l.match(/^\p{Extended_Pictographic}\uFE0F?\s*([^：:]{1,12})[：:]\s*(.+)$/u);
+    if (m) { pending = { topic: plain(m[1]), title: plain(m[2]) }; continue; }
+    if (/非投資建議/.test(l)) { disclaimer = plain(l); continue; }
+    if (l && !pending && !sections.length) intro.push(plain(l));
+  }
+  // 逐句成條；過短的句子（如「封關週第一天就不平靜。」）併入下一句
+  const highlights = [];
+  let buf = "";
+  for (const s of intro.flatMap((p) => p.match(/[^。！？]+[。！？]?/g) || [])) {
+    buf += s.trim();
+    if (buf.length >= 24) { highlights.push(buf); buf = ""; }
+  }
+  if (buf) { if (highlights.length) highlights[highlights.length - 1] += buf; else highlights.push(buf); }
+  return { ymd: d[1] + d[2].padStart(2, "0") + d[3].padStart(2, "0"), highlights, sections, disclaimer };
+}
+
 /* 濃縮成摘要（於句末標點收尾）。 */
 export function condense(text, max = 120) {
   const t = String(text || "").replace(/\s+/g, " ").trim();
@@ -128,6 +168,7 @@ export function buildNoonJson(parsed, ymd, opts = {}) {
     highlights, sections, count,
     disclaimer: parsed.disclaimer || "本文僅供資訊參考，非投資建議。",
     source: opts.source || "",
+    ...(opts.digest ? { digest: true } : {}),
     updatedAt: opts.updatedAt || new Date().toISOString(),
   };
 }

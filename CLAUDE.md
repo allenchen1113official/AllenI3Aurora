@@ -39,7 +39,7 @@
 | `firestore-rules.md` | Firestore 安全規則：版次與部署 |
 | `skills.md` | Skill 建立、測試與 Google Drive 備份 |
 | `taiex.md` | 首頁 TAIEX 加權指數 |
-| `daily-focus.md` | 今日關注動態、日報、盤前速報、午報、本期報報 |
+| `daily-focus.md` | 今日關注動態、日報、盤前速報、午報、產業資金動能、本期報報 |
 | `site-pages.md` | 獨立內容頁共通事項：贊助連結、前台連結檢查 |
 | `annuli.md` | 個人年輪（AllenAnnuli 整合） |
 | `podcast.md` | Podcast 節目系統、常聽 Podcast 重點筆記 |
