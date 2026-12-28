@@ -44,19 +44,19 @@
     {
       "id": "cs_daily_20261228",
       "topic": "daily",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/122118366813524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -104,19 +104,19 @@
     {
       "id": "cs_fin-daily-20261226_20261228",
       "topic": "fin-daily-20261226",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/122118363999524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -164,19 +164,19 @@
     {
       "id": "cs_fin-dailypick-20261211_20261228",
       "topic": "fin-dailypick-20261211",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/1370390972829118_122118364245524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -184,19 +184,19 @@
     {
       "id": "cs_fin-dailypick-20261212_20261228",
       "topic": "fin-dailypick-20261212",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/1370390972829118_122118364521524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -204,19 +204,19 @@
     {
       "id": "cs_fin-dailypick-20261225_20261228",
       "topic": "fin-dailypick-20261225",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/1370390972829118_122118364917524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -224,19 +224,19 @@
     {
       "id": "cs_fin-dailypick-20261226_20261228",
       "topic": "fin-dailypick-20261226",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/1370390972829118_122118367323524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -244,59 +244,59 @@
     {
       "id": "cs_fin-mabreakout-20261209_20261228",
       "topic": "fin-mabreakout-20261209",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118361785524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhfQx4KFMKT/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhfQzFkobiL",
         "error": null
       }
     },
     {
       "id": "cs_fin-mabreakout-20261210_20261228",
       "topic": "fin-mabreakout-20261210",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118361965524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhfQ0WPDckJ/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhfQ1W3oRk5",
         "error": null
       }
     },
     {
       "id": "cs_fin-mabreakout-20261211_20261228",
       "topic": "fin-mabreakout-20261211",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/1370390972829118_122118365073524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -304,19 +304,19 @@
     {
       "id": "cs_fin-mabreakout-20261214_20261228",
       "topic": "fin-mabreakout-20261214",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/1370390972829118_122118365199524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -324,19 +324,19 @@
     {
       "id": "cs_fin-mabreakout-20261215_20261228",
       "topic": "fin-mabreakout-20261215",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/1370390972829118_122118365361524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -344,19 +344,19 @@
     {
       "id": "cs_fin-mabreakout-20261216_20261228",
       "topic": "fin-mabreakout-20261216",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/1370390972829118_122118365493524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -364,19 +364,19 @@
     {
       "id": "cs_fin-mabreakout-20261217_20261228",
       "topic": "fin-mabreakout-20261217",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/1370390972829118_122118365655524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -384,19 +384,19 @@
     {
       "id": "cs_fin-mabreakout-20261218_20261228",
       "topic": "fin-mabreakout-20261218",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/1370390972829118_122118365787524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -404,19 +404,19 @@
     {
       "id": "cs_fin-mabreakout-20261221_20261228",
       "topic": "fin-mabreakout-20261221",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/1370390972829118_122118365925524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -444,19 +444,19 @@
     {
       "id": "cs_fin-noon-20261225_20261228",
       "topic": "fin-noon-20261225",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/122118366009524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -464,19 +464,19 @@
     {
       "id": "cs_fin-noon-20261226_20261228",
       "topic": "fin-noon-20261226",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/122118366069524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -484,20 +484,20 @@
     {
       "id": "cs_fin-tsmprebrief-20261127_20261228",
       "topic": "fin-tsmprebrief-20261127",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118362103524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhfQ2kFJes0/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhfQ3rgoY_E",
         "error": null
       }
     },
@@ -544,19 +544,19 @@
     {
       "id": "cs_pn-zhaohua-20261228_20261228",
       "topic": "pn-zhaohua-20261228",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/122118367437524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -956,5 +956,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-28T10:12:55.024Z"
+  "generatedAt": "2026-12-28T10:44:05.039Z"
 }

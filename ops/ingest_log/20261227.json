@@ -4,19 +4,19 @@
     {
       "id": "cs_daily_20261227",
       "topic": "daily",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/122118366765524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -24,19 +24,19 @@
     {
       "id": "cs_noon_20261227",
       "topic": "noon",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/122118367383524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -44,19 +44,19 @@
     {
       "id": "cs_dailypick_20261227",
       "topic": "dailypick",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "scheduled",
+        "url": "https://www.facebook.com/1370390972829118_122118367059524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-28T09:55:08.663Z"
+  "generatedAt": "2026-12-28T10:44:05.039Z"
 }
