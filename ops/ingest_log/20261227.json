@@ -4,60 +4,60 @@
     {
       "id": "cs_daily_20261227",
       "topic": "daily",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "scheduled",
+        "state": "failed",
         "url": "https://www.facebook.com/122118366765524851",
-        "error": null
+        "error": "(#100) Tried accessing nonexisting field (is_published)"
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhfYTORFKo1/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhfYTuVlQDD",
         "error": null
       }
     },
     {
       "id": "cs_noon_20261227",
       "topic": "noon",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "scheduled",
+        "state": "failed",
         "url": "https://www.facebook.com/122118367383524851",
-        "error": null
+        "error": "(#100) Tried accessing nonexisting field (is_published)"
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhfYcd7ERNR/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhfYdl4Fbyi",
         "error": null
       }
     },
     {
       "id": "cs_dailypick_20261227",
       "topic": "dailypick",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "scheduled",
-        "url": "https://www.facebook.com/1370390972829118_122118367059524851",
+        "state": "published",
+        "url": "https://www.facebook.com/122118370623524851/posts/122118367059524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhfY1aMDvHV/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhfY4V5Fe5h",
         "error": null
       }
     },
@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-28T10:44:05.039Z"
+  "generatedAt": "2026-12-28T11:50:48.346Z"
 }
