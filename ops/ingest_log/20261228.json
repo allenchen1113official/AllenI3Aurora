@@ -84,20 +84,20 @@
     {
       "id": "cs_industryflow_20261228",
       "topic": "industryflow",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118414921524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dhf6wHoiX60/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/Dhf6zFolbrw",
         "error": null
       }
     },
@@ -1058,5 +1058,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-28T16:02:54.607Z"
+  "generatedAt": "2026-12-28T16:39:33.048Z"
 }
