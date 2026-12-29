@@ -7,7 +7,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import * as core from "./core.mjs";
-import { WORKFLOWS, DATA_CHECKS, CLAUDE_TASKS, policyFor } from "./registry.mjs";
+import { WORKFLOWS, DATA_CHECKS, CLAUDE_TASKS, MACMINI, policyFor } from "./registry.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const T = (s) => Date.parse(s);            // ISO（UTC）
@@ -349,4 +349,36 @@ test("Firebase 使用情形：依美西午夜切配額日並彙整今日、近 2
   assert.equal(core.summarizeFirestoreUsage({}, now).status, "ok");
   assert.ok(!core.usageIsStale(u, now));
   assert.ok(core.usageIsStale(u, T("2026-12-17T08:00:00Z")));
+});
+
+/* ---------------- Mac mini → Google Drive 同步（2026-12-29） ---------------- */
+test("Mac mini 同步：12/25 14:23 停擺的情境會判異常並附處理步驟；正常與讀不到時不誤報", () => {
+  const last = "2026-12-25T14:23:43+08:00";
+  const at = (s) => core.evaluateMacMini({ updatedAt: last }, TPE(s)).eval;
+  assert.equal(at("2026-12-25T14:40").status, "ok");           // 每 15 分鐘回報一次
+  assert.equal(at("2026-12-25T17:00").status, "warn");
+  const bad = core.evaluateMacMini({ updatedAt: last }, TPE("2026-12-25T21:00"));
+  assert.equal(bad.eval.status, "fail");                        // 當晚就告警，不必等 4 天
+  assert.match(bad.eval.reason, /12\/25（五）14:23/);
+  const msg = core.macMiniMessage(bad, { adminUrl: "https://example.com/admin/" });
+  assert.match(msg.text, /1\. .*Google Drive/);
+  assert.match(msg.html, /<a href="https:\/\/example\.com\/admin\/">/);
+  assert.equal(core.evaluateMacMini(null, TPE("2026-12-29T12:00")), null);   // Drive 讀不到：不列入
+  assert.equal(core.evaluateMacMini({ updatedAt: "" }, TPE("2026-12-29T12:00")).eval.status, "warn");
+});
+
+test("Mac mini 同步：整體彙整有資料才多一列，且計入異常數", () => {
+  const now = TPE("2026-12-29T12:00"), base = core.evaluateAll({ workflows: [], data: {} }, now);
+  assert.ok(!base.checks.some((c) => c.key === MACMINI.key));
+  const r = core.evaluateAll({ workflows: [], data: {}, macMini: { updatedAt: "2026-12-25T14:23:43+08:00" } }, now);
+  assert.equal(r.checks.length, base.checks.length + 1);
+  assert.equal(r.counts.fail, base.counts.fail + 1);
+  assert.equal(r.overall, "fail");
+});
+
+test("Mac mini 同步：監控代理會讀進度檔、存進快照，後台面板讀同一欄位", () => {
+  const run = readFileSync(join(ROOT, "scripts/monitor/run-monitor.mjs"), "utf8"), ui = readFileSync(join(ROOT, "admin/schedule-monitor.jsx"), "utf8");
+  assert.match(run, /macMini: snap\.macMini \|\| null/);
+  assert.match(ui, /macMini: \(snap && snap\.macMini\) \|\| null/);
+  assert.deepEqual(MACMINI.drivePath, ["notes", "youtube", "_engine", "progress.json"]);
 });

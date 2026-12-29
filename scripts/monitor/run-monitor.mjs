@@ -30,7 +30,7 @@ import { readFileSync, readdirSync, existsSync, appendFileSync, writeFileSync } 
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as core from "./core.mjs";
-import { REPO, policyFor, DATA_CHECKS, AGENT_REPORT } from "./registry.mjs";
+import { REPO, policyFor, DATA_CHECKS, AGENT_REPORT, MACMINI } from "./registry.mjs";
 import * as ns from "./news-sources.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -40,6 +40,7 @@ const ISSUES_ON = env("MONITOR_ISSUES") !== "off";
 const HEAL_ON = env("MONITOR_AUTOHEAL") !== "off";
 const [OWNER, NAME] = (env("GITHUB_REPOSITORY") || `${REPO.owner}/${REPO.repo}`).split("/");
 const RUN_URL = env("GITHUB_RUN_ID") ? `https://github.com/${OWNER}/${NAME}/actions/runs/${env("GITHUB_RUN_ID")}` : "";
+const SITE = `https://${OWNER.toLowerCase()}.github.io/${NAME}`;
 const AGENT = `gha-${env("GITHUB_RUN_ID") || "local"}`;
 const SNAP_DOC = "aurora_ops/schedule_status";
 const AGENT_DOC = "aurora_ops/agent";
@@ -112,8 +113,8 @@ async function collect() {
     try { data[chk.file] = { json: JSON.parse(readFileSync(join(ROOT, chk.file), "utf8")) }; }
     catch (e) { data[chk.file] = { json: null, err: existsSync(join(ROOT, chk.file)) ? "JSON 解析失敗" : "檔案不存在" }; }
   }
-  const [claudeAgent, firebaseUsage, newsFetch] = await Promise.all([collectAgentReport(), collectFirebaseUsage(), collectFetchReports()]);
-  return { workflows: list, data, claudeAgent, firebaseUsage, newsFetch };
+  const [claudeAgent, firebaseUsage, newsFetch, macMini] = await Promise.all([collectAgentReport(), collectFirebaseUsage(), collectFetchReports(), collectMacMini()]);
+  return { workflows: list, data, claudeAgent, firebaseUsage, newsFetch, macMini };
 }
 
 /* AllenI3Aurora Agent（Claude 排程）寫在 Drive 的巡檢報告；讀不到不影響其他監控 */
@@ -135,6 +136,28 @@ async function collectAgentReport() {
     if (!rep) log("::warning::Agent 巡檢報告格式不符，已忽略");
     return rep;
   } catch (e) { log(`::warning::讀取 Agent 巡檢報告失敗：${e.message}`); return null; }
+}
+
+/* Mac mini 經 Google Drive 電腦版上傳的進度檔：只取引擎時間。讀取失敗回 null（不列入檢查，避免把 Drive API 的問題當成 Mac mini 停擺） */
+async function collectMacMini() {
+  const sa = env("GDRIVE_SERVICE_ACCOUNT");
+  if (!sa) return null;
+  try {
+    const { google } = await import("googleapis");
+    const auth = new google.auth.GoogleAuth({ credentials: JSON.parse(sa), scopes: ["https://www.googleapis.com/auth/drive.readonly"] });
+    const drive = google.drive({ version: "v3", auth });
+    let id = env("GDRIVE_ROOT_ID") || "1dkY_552wJqQtzi-xXa5K_aNb6ka1iKO8";
+    for (const name of MACMINI.drivePath) {
+      const r = await drive.files.list({ q: `'${id}' in parents and name = '${name}' and trashed = false`, orderBy: "modifiedTime desc", pageSize: 1,
+        fields: "files(id)", supportsAllDrives: true, includeItemsFromAllDrives: true });
+      const f = (r.data.files || [])[0];
+      if (!f) { log(`::warning::Drive 找不到 ${MACMINI.file}（${name}）`); return null; }
+      id = f.id;
+    }
+    const body = await drive.files.get({ fileId: id, alt: "media", supportsAllDrives: true }, { responseType: "text" });
+    const p = typeof body.data === "string" ? JSON.parse(body.data) : body.data;
+    return { updatedAt: String((p && p.updatedAt) || "").slice(0, 40) };
+  } catch (e) { log(`::warning::讀取 Mac mini 進度檔失敗：${e.message}`); return null; }
 }
 
 /* 各排程的逐筆來源抓取回報（Drive ops/fetch/fetch_report_<id>.json，排程每輪覆寫）；讀不到不影響其他監控 */
@@ -382,7 +405,11 @@ async function alerts(result) {
   for (const i of open || []) { const m = (i.body || "").match(/<!-- monitor-key:([^ ]+) -->/); if (m) byKey.set(m[1], i); }
   const items = [
     ...result.workflows.map((w) => ({ key: `wf:${w.file}`, title: w.label, status: w.eval.status, reasons: w.eval.reasons, link: w.eval.lastDone ? w.eval.lastDone.url : w.html })),
-    ...result.checks.map((c) => ({ key: `data:${c.key}`, title: `資料：${c.label}`, status: c.eval.status, reasons: [c.eval.reason], link: `https://github.com/${OWNER}/${NAME}/blob/main/${c.file}` })),
+    ...result.checks.map((c) => ({ key: `data:${c.key}`, title: `資料：${c.label}`, status: c.eval.status, reasons: [c.eval.reason],
+      ...(c.key === MACMINI.key
+        ? { link: `${SITE}/admin/pilotone/`, reasons: [c.eval.reason, ...(c.eval.status === "fail" ? MACMINI.steps : [])],
+            notify: () => notifyAll(`data:${c.key}`, core.macMiniMessage(c, { runUrl: RUN_URL, adminUrl: `${SITE}/admin/monitor/` })) }
+        : { link: `https://github.com/${OWNER}/${NAME}/blob/main/${c.file}` }) })),
     // Claude 排程：只在有 Agent 巡檢報告時告警（沒有報告時已由 data 檢查涵蓋，避免重複開單）
     ...(result.claudeAgent ? result.claude.map((c) => ({ key: `claude:${c.id}`, title: `Claude：${c.name}`, status: c.eval.status, reasons: [c.eval.reason], link: `https://${OWNER.toLowerCase()}.github.io/${NAME}/admin/monitor/` })) : []),
   ];
@@ -399,6 +426,7 @@ async function alerts(result) {
             "", "恢復正常後本 Issue 會自動關閉。", `<!-- monitor-key:${it.key} -->`].join("\n"),
         });
         opened++; act("issue", it.key, true, "開立告警");
+        if (it.notify) await it.notify(); // 只在開單當下通知一次
       } else if (!bad && existing && (it.status === "ok" || it.status === "running" || it.status === "idle")) {
         await gh("POST", `/issues/${existing.number}/comments`, { body: `✅ ${core.fmtTpe(Date.now())}（台北）已恢復正常：${it.reasons.join("；")}` });
         await gh("PATCH", `/issues/${existing.number}`, { state: "closed", state_reason: "completed" });
@@ -420,17 +448,16 @@ async function sendLine(text) {
   });
   if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`);
 }
-async function notifyQuota(ev) {
-  const msg = core.quotaMessage(ev, { runUrl: RUN_URL, consoleUrl: FS_CONSOLE });
+async function notifyAll(key, msg) {
   if (env("LINE_CHANNEL_TOKEN") && env("LINE_USER_ID")) {
-    try { await sendLine(msg.text); act("notify", QUOTA_KEY, true, "LINE 已通知"); } catch (e) { act("notify", QUOTA_KEY, false, `LINE：${e.message}`); }
+    try { await sendLine(msg.text); act("notify", key, true, "LINE 已通知"); } catch (e) { act("notify", key, false, `LINE：${e.message}`); }
   }
   if (env("SMTP_HOST") && env("SMTP_USER")) {
     try {
       const { createSmtpMailer } = await import("../mail/adapters.mjs");
       await createSmtpMailer().send({ to: env("PILOTONE_NOTIFY_EMAIL") || "allenchen1113.official@gmail.com", subject: msg.subject, html: msg.html, text: msg.text });
-      act("notify", QUOTA_KEY, true, "Email 已通知");
-    } catch (e) { act("notify", QUOTA_KEY, false, `Email：${e.message}`); }
+      act("notify", key, true, "Email 已通知");
+    } catch (e) { act("notify", key, false, `Email：${e.message}`); }
   }
 }
 async function quotaAlert() {
@@ -449,7 +476,7 @@ async function quotaAlert() {
         "", `用量：${FS_CONSOLE}`, RUN_URL ? `代理執行：${RUN_URL}` : "", "", "恢復讀寫後本 Issue 會自動關閉。", `<!-- monitor-key:${QUOTA_KEY} -->`].join("\n"),
     });
     act("issue", QUOTA_KEY, true, "開立告警");
-    await notifyQuota(ev);
+    await notifyAll(QUOTA_KEY, core.quotaMessage(ev, { runUrl: RUN_URL, consoleUrl: FS_CONSOLE }));
   } else if (ev.status === "ok" && existing) {
     await gh("POST", `/issues/${existing.number}/comments`, { body: `✅ ${core.fmtTpe(Date.now())}（台北）Firestore 讀寫已恢復。` });
     await gh("PATCH", `/issues/${existing.number}`, { state: "closed", state_reason: "completed" });
@@ -502,6 +529,7 @@ function buildStatus(snap, result, startedAt) {
     }),
     data: Object.fromEntries(Object.entries(snap.data).map(([k, v]) => [k, { err: v.err || "", json: v.json ? pickData(v.json) : null }])),
     claudeAgent: snap.claudeAgent || null,
+    macMini: snap.macMini || null,
     firebaseUsage: snap.firebaseUsage || null,
     newsFetch: snap.newsFetch || null,
     newsSync: snap.newsSync || null,
