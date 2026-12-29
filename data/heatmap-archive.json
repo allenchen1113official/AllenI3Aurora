@@ -1,5 +1,18 @@
 [
   {
+    "no": "heatmap-20261228",
+    "kind": "熱力圖",
+    "date": "2026.12.28",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.28",
+    "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/heatmap/20261228/_publish/TaiwanStock_Heatmap_Listed_2026-12-28_FB.jpg",
+    "link": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/heatmap/20261228/_publish/TaiwanStock_Heatmap_Listed_2026-12-28_FB.jpg",
+    "listed": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/heatmap/20261228/_publish/TaiwanStock_Heatmap_Listed_2026-12-28_FB.jpg",
+    "otc": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/heatmap/20261228/_publish/TaiwanStock_Heatmap_OTC_2026-12-28_FB.jpg",
+    "summary": "封關倒數週開局，加權指數收37,870.34點、跌169.68點（-0.45%），盤中震盪逾千點；上市260檔漲、735檔跌，電子權值股多數走弱。台積電收平盤2,120元，聯發科-1.14%、鴻海-0.89%，台達電逆勢+0.97%。，櫃買指數收2…",
+    "items": 2
+  },
+  {
     "no": "heatmap-20261224",
     "kind": "熱力圖",
     "date": "2026.12.24",
