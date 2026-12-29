@@ -1,11 +1,12 @@
 /* =====================================================================
-   PilotOne Reels 發布平台 · 產片＋送審（social-publish.yml 每輪匯入後執行）
+   PilotOne Reels 發布平台 · 產片＋直接發布（social-publish.yml 每輪匯入後執行）
    ---------------------------------------------------------------------
    用法：node scripts/social/reels-build.mjs .content
    1. 讀開關 aurora_social_meta/reels_settings（enabled=false 就略過；預設開啟）
    2. 增量掃描 aurora_social_posts（updatedAt ≥ 上次掃描點往前 15 分鐘，最多 72 小時；帳本 aurora_social_meta/reels_build）
-   3. 每筆要發 FB、還沒產過 Reels 的貼文：下載 FB 圖卡 → scripts/social/make_reel.py 產 24 秒直式影片（原創配樂）
-      → 推到 content 分支 content/_reels/<台北YYYYMMDD>/ → 建 aurora_social_posts/reel_<id>（草稿送審，審核通知照常寄出）
+   3. 每筆已核准要發 FB、還沒產過 Reels 的貼文：下載 FB 圖卡 → scripts/social/make_reel.py 產 24 秒直式影片（原創配樂）
+      → 推到 content 分支 content/_reels/<台北YYYYMMDD>/ → 建 aurora_social_posts/reel_<id>（2026-12-29 起直接為已核准，
+      排程器下一輪發布，不送審、不寄審核通知；24 小時內 Reels 太多時順延，見 reelSlot）
       → 來源貼文記 reel.id（不動 updatedAt，避免觸發重複通知）
    每輪最多 REEL_MAX_PER_RUN 支；失敗的貼文記 reel.error 與次數，3 次後不再重試。
    純邏輯在 reels-core.mjs（測試 scripts/social/reels.test.mjs）。
@@ -15,7 +16,7 @@ import { existsSync, mkdirSync, writeFileSync, copyFileSync, mkdtempSync, rmSync
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
-import { skipReason, reelText, buildReelPost, reelIdOf, scanSince, reelsEnabled, reelPaths, rawUrl, fbImages,
+import { skipReason, reelText, buildReelPost, reelIdOf, scanSince, reelsEnabled, reelPaths, rawUrl, fbImages, reelSlot,
   REEL_MAX_PER_RUN, SETTINGS_DOC, LEDGER_DOC } from "./reels-core.mjs";
 
 const POSTS = "aurora_social_posts";
@@ -42,6 +43,17 @@ function pushContent(dir, branch) {
   git(dir, "push", "origin", `HEAD:${branch}`);
 }
 class InfraError extends Error {}
+
+/* 過去 24 小時已發布＋佇列中已排定的 Reels 時間（算每日上限用；只有要產片時才讀，兩個單欄位查詢免複合索引） */
+async function reelTimes(db, now) {
+  const [pub, pend] = await Promise.all([
+    db.collection(POSTS).where("fb.publishedAt", ">=", new Date(now - 24 * 3600 * 1000).toISOString()).select("fb.kind", "fb.publishedAt").get(),
+    db.collection(POSTS).where("queueState", "==", "pending").select("fb.kind", "scheduledAt").get(),
+  ]);
+  const reel = (d) => (d.data().fb || {}).kind === "reel";
+  return [...pub.docs.filter(reel).map((d) => d.data().fb.publishedAt),
+    ...pend.docs.filter(reel).map((d) => d.data().scheduledAt || new Date(now).toISOString())];
+}
 
 async function download(url, path) {
   const r = await fetch(url, { signal: AbortSignal.timeout(30000) });
@@ -93,6 +105,7 @@ async function main() {
     todo.push(d);
   }
   let made = 0, failed = 0;
+  const used = todo.length ? await reelTimes(db, now) : [];
   for (const d of todo.slice(0, REEL_MAX_PER_RUN)) {
     const src = d.data();
     const rid = reelIdOf(d.id);
@@ -113,9 +126,14 @@ async function main() {
       } catch (e) { throw new InfraError("推上 content 分支失敗：" + ((e && e.message) || e)); }
       const sha = git(dir, "rev-parse", "HEAD");
       const nowIso = new Date().toISOString();
-      await rref.set(buildReelPost(d.id, src, { videoUrl: rawUrl(repo, sha, paths.video), coverUrl: rawUrl(repo, sha, paths.cover), track: v.track, nowIso }));
+      // 產片期間來源可能被取消或退回：寫入前重讀一次，已不符合就不發（影片留在 content 分支，不影響）
+      const why = skipReason(d.id, (await d.ref.get()).data(), Date.now());
+      if (why) { console.log(`Reels ${rid}：來源貼文已變更（${why}），不發布`); continue; }
+      const scheduledAt = reelSlot(src.scheduledAt, used, Date.now());
+      await rref.set(buildReelPost(d.id, src, { videoUrl: rawUrl(repo, sha, paths.video), coverUrl: rawUrl(repo, sha, paths.cover), track: v.track, nowIso, scheduledAt }));
+      used.push(scheduledAt || nowIso);
       await d.ref.update({ reel: { id: rid, at: nowIso } });
-      console.log(`Reels：已產生 ${rid}（配樂「${v.track ? v.track.title : "無"}」）並送審`);
+      console.log(`Reels：已產生 ${rid}（配樂「${v.track ? v.track.title : "無"}」），${scheduledAt ? `排定 ${scheduledAt} 發布` : "下一輪直接發布"}`);
       made++;
     } catch (e) {
       failed++;
