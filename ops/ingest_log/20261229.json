@@ -82,8 +82,8 @@
       }
     },
     {
-      "id": "cs_dailypick_20261229",
-      "topic": "dailypick",
+      "id": "cs_heatmap_20261229",
+      "topic": "heatmap",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -98,6 +98,26 @@
       "th": {
         "state": "draft",
         "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_dailypick_20261229",
+      "topic": "dailypick",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118542493524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhiBQukD6Fo/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhiBSzJGwjH",
         "error": null
       }
     },
@@ -192,6 +212,20 @@
       ]
     },
     {
+      "id": "cs_heatmap_20261229",
+      "topic": "heatmap",
+      "date": "20261229",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-29T19:57:15+08:00",
+      "title": "今日關注動態｜台股熱力圖．上市／上櫃 2026/12/29（週二）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_ma-breakout_20261229",
       "topic": "ma-breakout",
       "date": "20261229",
@@ -276,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-29T11:45:55.854Z"
+  "generatedAt": "2026-12-29T12:01:16.248Z"
 }
