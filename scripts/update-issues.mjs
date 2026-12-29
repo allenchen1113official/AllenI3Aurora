@@ -140,10 +140,10 @@ async function main() {
       const dates = (await listChildren(`'${parent}' in parents and mimeType='application/vnd.google-apps.folder'`, "id,name"))
         .filter((f) => /^\d{8}$/.test(f.name)).sort((a, b) => (a.name < b.name ? 1 : -1));
       if (!dates.length) continue;
-      const dateId = dates[0].id;
       const dateYmd = dates[0].name;
 
-      const files = await listChildren(`'${dateId}' in parents`, "id,name,mimeType");
+      const files = []; // 同一天可能有兩個同名資料夾（Mac 同步＋雲端連接器），一起讀
+      for (const f of dates.filter((x) => x.name === dateYmd)) files.push(...await listChildren(`'${f.id}' in parents`, "id,name,mimeType"));
 
       // 標題與摘要：自 markdown／文字檔擷取，失敗用預設。
       let title = cad.titleFallback;
