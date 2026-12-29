@@ -70,7 +70,7 @@ test("日報主題：前台、信件版型與規則的主題 key 一致，create
   const tpl = readFileSync(join(ROOT, "scripts/mail/template.mjs"), "utf8");
   const tplKeys = [...tpl.match(/export const DAILY_TOPICS = \[([\s\S]*?)\];/)[1].matchAll(/k: "([a-z]+)"/g)].map((x) => x[1]);
   const adminKeys = [...adminJsx.match(/const SUB_DAILY_DEFS = \[([\s\S]*?)\];/)[1].matchAll(/k: "([a-z]+)"/g)].map((x) => x[1]);
-  assert.equal(ruleKeys.length, 7);
+  assert.equal(ruleKeys.length, 8);
   assert.deepEqual(clientKeys, ruleKeys); assert.deepEqual(tplKeys, ruleKeys); assert.deepEqual(adminKeys, ruleKeys);
   assert.ok(WHITELIST.has("daily"));
   assert.equal((rules.match(/dailyShape\(d\.get\('daily', \{\}\)\)/g) || []).length, 2, "newSubscriber 與 selfService 都要驗 daily");

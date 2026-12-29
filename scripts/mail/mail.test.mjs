@@ -317,6 +317,7 @@ const focusFixture = (dates = {}) => ({ items: [
   { title: "每日來一股｜日月光投控 3711", summary: "健檢摘要", meta: `${dates.pick || "2026.11.27"} · 12 面向健檢（最新）`, link: SITE_URL + "dailypick.html" },
   { title: "艾倫極光日報", summary: "日報摘要", meta: `${dates.aurora || "2026.11.30"} · 每日速報`, link: SITE_URL + "daily.html" },
   { title: "極光日報・產業資金動能", desc: "IMS 前 3", summary: "資金摘要", meta: `${dates.flow || "2026.11.30"} · 盤後資金動能`, link: SITE_URL + "industryflow.html" },
+  { title: "台股均線多頭突破", desc: "6 檔剛突破均線", summary: "均線摘要", meta: `${dates.breakout || "2026.11.30"} · 盤後均線篩選`, link: SITE_URL + "mabreakout.html" },
   { title: "艾倫極光午報", summary: "午報摘要", meta: `${dates.noon || "2026.11.30"} · 午間速報`, link: SITE_URL + "noon.html" },
   { title: "不認得的卡片", meta: "2026.11.30", link: SITE_URL + "other.html" },
 ] });
@@ -328,16 +329,16 @@ const DSUBS = () => ({
   pend:   { email: "pend@x.io",   status: "pending",   cadence: { day: true } },
 });
 
-test("日報主題七項齊全，且舊訂閱（無 daily）視為全收", () => {
-  assert.deepEqual(DAILY_TOPICS.map((t) => t.label), ["台股盤前速報", "台股熱力圖 · 上市／上櫃", "極光日報・產業資金動能", "台股選股雷達", "艾倫極光日報", "艾倫極光午報", "每日來一股"]);
+test("日報主題八項齊全，且舊訂閱（無 daily）視為全收", () => {
+  assert.deepEqual(DAILY_TOPICS.map((t) => t.label), ["台股盤前速報", "台股熱力圖 · 上市／上櫃", "極光日報・產業資金動能", "台股均線多頭突破", "台股選股雷達", "艾倫極光日報", "艾倫極光午報", "每日來一股"]);
   assert.ok(Object.values(normalizeDaily(undefined)).every(Boolean));
-  assert.deepEqual(normalizeDaily({ radar: true }), { prebrief: false, heatmap: false, flow: false, radar: true, aurora: false, noon: false, pick: false });
+  assert.deepEqual(normalizeDaily({ radar: true }), { prebrief: false, heatmap: false, flow: false, breakout: false, radar: true, aurora: false, noon: false, pick: false });
 });
 
 test("focus.json 依連結對應到主題，依固定順序，不認得的卡片略過", () => {
   const items = focusItems(focusFixture());
-  assert.deepEqual(items.map((i) => i.k), ["prebrief", "heatmap", "flow", "radar", "aurora", "noon", "pick"]);
-  assert.equal(items[3].date, "2026.11.27");
+  assert.deepEqual(items.map((i) => i.k), ["prebrief", "heatmap", "flow", "breakout", "radar", "aurora", "noon", "pick"]);
+  assert.equal(items[4].date, "2026.11.27");
 });
 
 test("交付連結、寫入結果、本機路徑等內部作業資訊不寄給讀者", async () => {
@@ -362,7 +363,7 @@ test("交付連結、寫入結果、本機路徑等內部作業資訊不寄給�
 test("讀者只收到自己勾選的主題；沒訂日報或未確認者不收", () => {
   const items = focusItems(focusFixture()); const s = DSUBS();
   assert.deepEqual(digestItemsFor(s.two, items).map((i) => i.k), ["prebrief", "pick"]);
-  assert.equal(digestItemsFor(s.all, items).length, 7);
+  assert.equal(digestItemsFor(s.all, items).length, 8);
   assert.equal(digestItemsFor(s.week, items).length, 0);
   assert.equal(digestItemsFor(s.pend, items).length, 0);
 });

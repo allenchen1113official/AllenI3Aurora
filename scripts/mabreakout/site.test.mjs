@@ -68,7 +68,7 @@ test("歷期彙整：maBreakoutIssue 卡片與分頁", () => {
   assert.match(read("ui_kits/aurora/Archive.jsx"), /mabreakout: "均線突破"/);
 });
 
-test("卡片：排在產業之後、冪等、0 檔也顯示；不進電子報", () => {
+test("卡片：排在產業之後、冪等、0 檔也顯示；是電子報日報的訂閱主題 breakout", () => {
   const mk = (fb) => ({ latest: { ymd: "20261228", date: "2026.12.28", ...parseBreakoutFb(fb) } });
   const it = breakoutFocusItem(mk(HIT), "20261228");
   assert.equal(it.link, MAB_PAGE);
@@ -81,7 +81,7 @@ test("卡片：排在產業之後、冪等、0 檔也顯示；不進電子報", 
   assert.deepEqual(once.map((x) => x.tag), ["盤前", "理財", "產業", "均線", "選股"]);
   assert.equal(insertBreakoutFocus(once, it).length, 5);
   assert.equal(breakoutFocusItem({}, "20261228"), null);
-  assert.deepEqual(focusItems({ items: [it] }), []);
+  assert.deepEqual(focusItems({ items: [it] }).map((x) => x.k), ["breakout"]);
 });
 
 test("串接：workflow 順序與提交清單、輪詢、監控、成品頁", () => {
