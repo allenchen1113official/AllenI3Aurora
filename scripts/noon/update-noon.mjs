@@ -57,11 +57,14 @@ async function fromDrive(today) {
   let dates = [];
   try {
     dates = (await list(`'${parent}' in parents and mimeType='application/vnd.google-apps.folder'`, "id,name"))
-      .filter((f) => /^\d{8}$/.test(f.name) && f.name <= today).sort((a, b) => (a.name < b.name ? 1 : -1)).slice(0, 5);
+      .filter((f) => /^\d{8}$/.test(f.name) && f.name <= today).sort((a, b) => (a.name < b.name ? 1 : -1));
+    const recent = [...new Set(dates.map((f) => f.name))].slice(0, 5); // 同一天可能有兩個同名資料夾，以「天」計
+    dates = recent.map((name) => ({ name, ids: dates.filter((f) => f.name === name).map((f) => f.id) }));
   } catch (e) { return stop("Drive 讀取失敗：" + e.message); }
   for (const d of dates) {
     try {
-      const files = await list(`'${d.id}' in parents`, "id,name,mimeType,webViewLink");
+      const files = [];
+      for (const id of d.ids) files.push(...await list(`'${id}' in parents`, "id,name,mimeType,webViewLink"));
       const f = files.find((x) => new RegExp("^艾倫極光午報_" + d.name + "\\.md$").test(x.name)) || files.find((x) => /午報.*\.md$/i.test(x.name));
       if (!f) continue;
       const res = await drive.files.get({ fileId: f.id, alt: "media", supportsAllDrives: true }, { responseType: "text" });

@@ -52,7 +52,36 @@ export function packageFiles({ tree, root, ymd, repo, caption, textName, text })
 /* 選股雷達社群文案（ig.txt，2026-12-23 起的格式）→ TOP10 明細。
    文案只有名單，列的順序＝漲跌幅排序。十檔與五項訊號行缺任何一項就回傳空陣列，不猜。 */
 const SIGNAL_LINES = [["gc", /KD\s*黃金交叉[:：](.*)/], ["ma", /均線多頭排列[:：](.*)/], ["om", /營益率達標[:：](.*)/], ["rev", /營收年增達標[:：](.*)/], ["eps", /EPS\s*年增達標[:：](.*)/]];
+const SIGNAL_LINES_NUM = [["gc", /KD\s*黃金交叉/], ["ma", /均線多頭/], ["om", /營益率/], ["rev", /營收年增/], ["eps", /EPS\s*年增/]];
+
+/* 2026-12-28 起的格式：【今日排行】「1. 2464 盟立　193.00 元　🔺2.39%」＋【五項訊號】「🔸 名稱（說明）：代號 股名、…｜無」。 */
+function parseRadarNumbered(text) {
+  const lines = String(text || "").split(/\r?\n/);
+  const rows = [];
+  for (const l of lines) {
+    const m = l.match(/^\s*(\d{1,2})\.\s*(\d{4,6})\s+(\S+)\s+[\d,.]+\s*元\s+(?:(🔺|🔻)\s*(\d+(?:\.\d+)?)%|平盤)/u);
+    if (!m) continue;
+    if (Number(m[1]) !== rows.length + 1) return [];
+    rows.push({ code: m[2], name: m[3], changePct: m[5] ? (m[4] === "🔻" ? "-" : "+") + m[5] + "%" : "0.00%", up: m[4] !== "🔻", signals: [] });
+  }
+  if (rows.length !== 10) return [];
+  const sig = lines.filter((l) => /^\s*🔸/u.test(l));
+  for (const [key, pat] of SIGNAL_LINES_NUM) {
+    const hit = sig.map((l) => l.match(/^\s*🔸\s*([^（(：:]+)(?:[（(][^）)]*[）)])?\s*[：:]\s*(.+)$/u)).find((m) => m && pat.test(m[1]));
+    if (!hit) return [];
+    if (/^(本期)?無/.test(hit[2].trim())) continue;
+    for (const raw of hit[2].split("、")) {
+      const row = rows.find((r) => r.code === (raw.match(/\d{4,6}/) || [])[0]);
+      if (!row) return [];
+      row.signals.push(key);
+    }
+  }
+  return rows;
+}
+
 export function parseRadarCaption(text) {
+  const numbered = parseRadarNumbered(text);
+  if (numbered.length) return numbered;
   const lines = String(text || "").split(/\r?\n/).filter((l) => /^\s*▸/.test(l));
   const rows = [];
   const re = /([^\s、，：:▸()（）]+)[(（](\d{4,6})[)）]\s*(?:(🔺|🔻)\s*(\d+(?:\.\d+)?)%|平盤)/gu;
