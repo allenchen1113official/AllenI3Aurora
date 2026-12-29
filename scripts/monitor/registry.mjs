@@ -74,6 +74,8 @@ export const DATA_CHECKS = [
     source: "Claude 排程 21:30 → focus-update 23:30 帶入", lagGraceDays: 1 },
   { key: "industryflow", label: "產業資金動能",     file: "data/industryflow.json",       type: "date", field: "latest.date", cadence: "weekday", readyAt: "23:59",
     source: "Mac mini 20:00 → PilotOne 送審包（content 分支）→ focus-update 帶入", lagGraceDays: 1 },
+  { key: "mabreakout", label: "台股均線多頭突破",   file: "data/mabreakout.json",         type: "date", field: "latest.date", cadence: "weekday", readyAt: "23:59",
+    source: "Claude 排程 16:08 → PilotOne 送審包（content 分支）→ focus-update 帶入", lagGraceDays: 1 },
   { key: "marketdaily", label: "台股全市場日 K",    file: "market-data/daily/status.json", type: "date", field: "date",   cadence: "weekday", readyAt: "23:59",
     source: "market-daily 17:25／20:25／23:25／03:13（盤前速報選股用）", lagGraceDays: 1 },
   { key: "taiex",      label: "加權指數快照",       file: "data/taiex.json",              type: "age",  field: "updatedAt", warnHours: 26, failHours: 74,

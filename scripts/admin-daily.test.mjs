@@ -12,7 +12,7 @@ const post = (id, topic, date, ch) => ({ id, title: topic + " " + date, source: 
 
 test("日報主題都是 PilotOne 的固定主題，且涵蓋今日關注動態七則", () => {
   for (const k of Object.keys(NL_P1_DAILY)) assert.ok(KNOWN_TOPICS[k], k);
-  assert.deepEqual(Object.keys(NL_P1_DAILY).sort(), ["daily", "dailypick", "heatmap", "industryflow", "noon", "stockradar", "tsm-prebrief"]);
+  assert.deepEqual(Object.keys(NL_P1_DAILY).sort(), ["daily", "dailypick", "heatmap", "industryflow", "ma-breakout", "noon", "stockradar", "tsm-prebrief"]);
 });
 
 test("只列已發布的日報主題；草稿、排程中、週報與其他主題不列", () => {

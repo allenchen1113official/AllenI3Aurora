@@ -31,6 +31,16 @@
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/industryflow.html"
     },
     {
+      "tag": "均線",
+      "tone": "insight",
+      "icon": "chart",
+      "title": "台股均線多頭突破",
+      "desc": "6 檔剛突破均線：中華電・研華・長榮 等",
+      "summary": "【台股均線多頭突破】2026.12.29 上市市值前 100 大、上櫃前 50 大中，五條均線多頭排列 9 檔（上市 6、上櫃 3），其中 6 檔 20 日均量達 1,000 張且收盤剛突破均線：中華電 2412（+1.78%，突破 5 日線）、研華 2395（+3.97%，突破 5 日線）、長榮 2603（+2.15%，突破 5 日線、突破 20 日線）、長榮航 2618（+0.22%，突破 5 日線）、達發 6526（+4.33%，突破 5 日線）、鈊象 3293（+2.89%，突破 5 日線、突破 20 日線）。僅供研究參考，非投資建議。",
+      "meta": "2026.12.29 · 盤後均線篩選",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/mabreakout.html"
+    },
+    {
       "tag": "選股",
       "tone": "intelligence",
       "title": "台股選股雷達",
