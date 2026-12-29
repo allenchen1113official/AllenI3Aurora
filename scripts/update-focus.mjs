@@ -28,6 +28,7 @@ import { dirname } from "node:path";
 import { focusItem as dailypickFocusItem, insertFocus } from "./dailypick/latest-core.mjs";
 import { noonFocusItem, insertNoonFocus } from "./noon/noon-core.mjs";
 import { industryFocusItem, insertIndustryFocus } from "./industryflow/site-core.mjs";
+import { breakoutFocusItem, insertBreakoutFocus } from "./mabreakout/site-core.mjs";
 import { listTree, readBlob, packageDates, packageFiles, preferPackage, parseRadarCaption } from "./content-package.mjs";
 import { extractDesc, extractSummary, extractLines } from "./focus-text.mjs";
 import { mergeDayFolders } from "./drive-days.mjs";
@@ -516,6 +517,12 @@ async function main() {
   try {
     finalItems = insertIndustryFocus(finalItems, industryFocusItem(JSON.parse(readFileSync("data/industryflow.json", "utf8")), today));
   } catch (e) { console.error("產業資金動能卡片（data/industryflow.json）讀取失敗（略過）：", e.message); }
+
+  // 台股均線多頭突破：讀同源 data/mabreakout.json（scripts/mabreakout/update-mabreakout.mjs
+  // 於本腳本之前由 content 分支送審包產出），卡片排在產業資金動能之後，連到前台 mabreakout.html。
+  try {
+    finalItems = insertBreakoutFocus(finalItems, breakoutFocusItem(JSON.parse(readFileSync("data/mabreakout.json", "utf8")), today));
+  } catch (e) { console.error("均線多頭突破卡片（data/mabreakout.json）讀取失敗（略過）：", e.message); }
 
   // 艾倫極光午報：讀同源 data/noon.json（scripts/noon/update-noon.mjs 於本腳本之前產出），
   // 卡片排在「日報」之後，連到前台 noon.html。讀不到就不加，不影響其他來源。
