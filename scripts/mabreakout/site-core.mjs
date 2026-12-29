@@ -2,7 +2,8 @@
    台股均線多頭突破 — 成品頁 mabreakout.html 與今日關注動態卡片的純邏輯（無 I/O）
 
    來源：content 分支 content/ma-breakout/<YYYYMMDD>/manifest.json＋fb.txt＋圖卡
-   （Claude 排程交易日 16:08 產出的 PilotOne 送審包）。fb.txt 兩種格式：
+   （Claude 排程交易日 16:08 產出的 PilotOne 送審包）；12/9～12/21 各期當時未匯入，讀 12/28 的補發包
+   content/fin-mabreakout-<原刊出日>/<補發日>/。同一天兩邊都有時以前者為準。fb.txt 兩種格式：
      有入選：多頭排列的有 9 檔（上市 6、上櫃 3），三項都符合的是上市 5 檔、上櫃 1 檔。
              📊 上市 / 2412 中華電｜172.00｜🔺1.78%｜突破 5 日線（該市場 0 檔時寫「今日無符合」）
      0 檔　：結果是三項都符合的 0 檔。…「多頭排列」，上市只有 7 檔、上櫃 3 檔；…
@@ -14,7 +15,8 @@ import { ymdDisplay, dateLabel } from "../industryflow/site-core.mjs";
 
 export const MAB_ROOT = "content/ma-breakout";
 export const MAB_PAGE = "https://allenchen1113official.github.io/AllenI3Aurora/mabreakout.html";
-export const HISTORY_MAX = 30;
+const REISSUE = /^content\/fin-mabreakout-(\d{8})\/(\d{8})\/manifest\.json$/;
+export const HISTORY_MAX = 250; // 約一年交易日；歷期彙整「均線突破」分頁讀同一份
 const TAG = "均線";
 const str = (v, max = 80) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, max);
 
@@ -47,12 +49,22 @@ export function parseBreakoutFb(fb) {
   return null;
 }
 
-export function buildIssue({ ymd, manifest, fb, tree, repo }) {
+/* 各期資料夾 [{ ymd, dir }]，日期新到舊、同日只留一份（不收未來日期）。 */
+export function issueDirs(tree, today) {
+  const out = packageDates(tree, MAB_ROOT, today).map((ymd) => ({ ymd, dir: `${MAB_ROOT}/${ymd}` }));
+  for (const p of [...tree].sort().reverse()) {
+    const m = p.match(REISSUE);
+    if (m && m[1] <= today && m[2] <= today && !out.some((x) => x.ymd === m[1])) out.push({ ymd: m[1], dir: p.slice(0, -"/manifest.json".length) });
+  }
+  return out.sort((a, b) => (a.ymd < b.ymd ? 1 : -1));
+}
+
+export function buildIssue({ ymd, dir = `${MAB_ROOT}/${ymd}`, manifest, fb, tree, repo }) {
   const p = parseBreakoutFb(fb);
   if (!p) return null;
   const pf = (manifest && manifest.platforms) || {};
   const names = [...new Set([pf.fb, pf.ig, pf.threads].flatMap((x) => (x && Array.isArray(x.images) ? x.images : [])).map(String))];
-  const cards = names.map((n) => imageUrl(tree, `${MAB_ROOT}/${ymd}`, n, repo)).filter(Boolean);
+  const cards = names.map((n) => imageUrl(tree, dir, n, repo)).filter(Boolean);
   const bull = p.bull.twse + p.bull.tpex;
   const title = p.hits.length ? `${bull} 檔多頭排列中，${p.hits.length} 檔剛突破均線` : `${bull} 檔多頭排列，當日 0 檔符合突破條件`;
   return { ymd, date: ymdDisplay(ymd), dateLabel: dateLabel(ymd), title, ...p, cards };
@@ -61,11 +73,11 @@ export function buildIssue({ ymd, manifest, fb, tree, repo }) {
 /* read(path) 讀 content 分支檔案；單一期壞掉只略過該期。沒有任何一期回 null。 */
 export function buildBreakout({ tree, today, repo, read, onError = () => {} }) {
   const history = [];
-  for (const ymd of packageDates(tree, MAB_ROOT, today)) {
+  for (const { ymd, dir } of issueDirs(tree, today)) {
     if (history.length >= HISTORY_MAX) break;
     try {
-      const manifest = JSON.parse(read(`${MAB_ROOT}/${ymd}/manifest.json`));
-      const issue = buildIssue({ ymd, manifest, fb: read(`${MAB_ROOT}/${ymd}/fb.txt`), tree, repo });
+      const manifest = JSON.parse(read(`${dir}/manifest.json`));
+      const issue = buildIssue({ ymd, dir, manifest, fb: read(`${dir}/fb.txt`), tree, repo });
       if (issue) history.push(issue); else onError(ymd, new Error("fb.txt 名單與檔數解析不出來或對不起來"));
     } catch (e) { onError(ymd, e); }
   }

@@ -194,6 +194,51 @@ window.useDailyPickArchive = function (enabled) {
   return ready;
 };
 
+/* ---------- 歷期台股均線多頭突破（歷期彙整用，2026-12-29） ----------
+   同源 data/mabreakout.json 的 history（focus-update.yml 由送審包重建）。於「歷期彙整」按需載入，
+   併入 window.KIT.issues（依 no 去重），kind「均線突破」；卡片點擊開啟 mabreakout.html?d=<YYYYMMDD>。 */
+/* mabreakout-issue:start */
+function maBreakoutIssue(h) {
+  if (!h || !/^\d{8}$/.test(String(h.ymd || "")) || !Array.isArray(h.hits)) return null;
+  return {
+    no: "mabreakout-" + h.ymd, kind: "均線突破", date: h.date || "", tone: "insight",
+    title: "台股均線多頭突破｜" + (h.title || ""),
+    subtitle: h.hits.map((x) => x.name + " " + x.code).join("、") || "當日無符合",
+    cover: (Array.isArray(h.cards) && h.cards[0]) || "https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg",
+    items: h.hits.length,
+    link: "https://allenchen1113official.github.io/AllenI3Aurora/mabreakout.html?d=" + h.ymd,
+  };
+}
+/* mabreakout-issue:end */
+window.__maBreakoutArchive = null;
+window.__maBreakoutArchivePromise = null;
+window.loadMaBreakoutArchive = function () {
+  if (window.__maBreakoutArchivePromise) return window.__maBreakoutArchivePromise;
+  window.__maBreakoutArchivePromise = fetch("/AllenI3Aurora/data/mabreakout.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      const rows = (d && Array.isArray(d.history) ? d.history : []).map(maBreakoutIssue).filter(Boolean);
+      const list = (window.KIT.issues = window.KIT.issues || []);
+      const seen = new Set(list.map((i) => String(i.no)));
+      for (const p of rows) { if (!seen.has(String(p.no))) { list.push(p); seen.add(String(p.no)); } }
+      window.__maBreakoutArchive = rows;
+      return rows;
+    })
+    .catch(() => (window.__maBreakoutArchive = []));
+  return window.__maBreakoutArchivePromise;
+};
+window.useMaBreakoutArchive = function (enabled) {
+  const on = enabled !== false;
+  const [ready, setReady] = React.useState(!!window.__maBreakoutArchive);
+  React.useEffect(() => {
+    if (!on) return;
+    let alive = true;
+    window.loadMaBreakoutArchive().then(() => { if (alive) setReady(true); });
+    return () => { alive = false; };
+  }, [on]);
+  return ready;
+};
+
 /* ---------- 歷期艾倫極光日報（歷期彙整用） ----------
    同源 data/daily-archive.json（今日關注動態的艾倫極光日報每更新一日，前一日即
    移入此彙整）。於「歷期彙整」按需載入，併入 window.KIT.issues（依 no 去重），
