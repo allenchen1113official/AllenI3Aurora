@@ -4,7 +4,7 @@
    content 分支讀不到或沒有任何可用的一期 → 維持現有檔案。
    ===================================================================== */
 import { readFileSync, writeFileSync } from "node:fs";
-import { buildBreakout, MAB_ROOT } from "./site-core.mjs";
+import { buildBreakout } from "./site-core.mjs";
 import { listTree, readBlob } from "../content-package.mjs";
 
 const OUT = "data/mabreakout.json";
@@ -12,7 +12,7 @@ const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei" }).form
 const stable = (o) => JSON.stringify({ ...o, updatedAt: "" });
 
 const data = buildBreakout({
-  tree: listTree(MAB_ROOT), today, read: (p) => readBlob(p),
+  tree: listTree("content"), today, read: (p) => readBlob(p),
   repo: process.env.GITHUB_REPOSITORY || "allenchen1113official/AllenI3Aurora",
   onError: (ymd, e) => console.error(`略過台股均線多頭突破 ${ymd}：${e.message}`),
 });

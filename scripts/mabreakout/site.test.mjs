@@ -49,6 +49,25 @@ test("buildBreakout：不收未來日期、壞掉的一期略過、圖卡用 _pu
   assert.deepEqual(d.latest.cards, [`https://raw.githubusercontent.com/o/r/content/${R}/20261228/_publish/a.jpg`]);
 });
 
+test("補發包：依原刊出日補入，同日以 ma-breakout 為準，圖卡取補發包路徑", () => {
+  const B = "content/fin-mabreakout-20261209/20261228";
+  const tree = [`${R}/20261222/manifest.json`, "content/fin-mabreakout-20261222/20261228/manifest.json", `${B}/manifest.json`, `${B}/a.png`, "content/fin-mabreakout-20261210/20261231/manifest.json"];
+  const read = (p) => (p.endsWith("manifest.json") ? '{"platforms":{"fb":{"images":["a.png"]}}}' : p.startsWith(R) ? HIT : NONE);
+  const d = buildBreakout({ tree, today: "20261229", repo: "o/r", read });
+  assert.deepEqual(d.history.map((h) => [h.ymd, h.hits.length]), [["20261222", 3], ["20261209", 0]]);
+  assert.deepEqual(d.history[1].cards, [`https://raw.githubusercontent.com/o/r/content/${B}/a.png`]);
+});
+
+test("歷期彙整：maBreakoutIssue 卡片與分頁", () => {
+  const src = read("ui_kits/aurora/kit.jsx").split("/* mabreakout-issue:start */")[1].split("/* mabreakout-issue:end */")[0];
+  const f = new Function(src + "; return maBreakoutIssue;")();
+  const it = f({ ymd: "20261209", date: "2026.12.09", title: "t", hits: [], cards: ["https://x/a.jpg"] });
+  assert.deepEqual([it.no, it.kind, it.cover, it.items], ["mabreakout-20261209", "均線突破", "https://x/a.jpg", 0]);
+  assert.equal(it.link, MAB_PAGE + "?d=20261209");
+  assert.equal(f({}), null);
+  assert.match(read("ui_kits/aurora/Archive.jsx"), /mabreakout: "均線突破"/);
+});
+
 test("卡片：排在產業之後、冪等、0 檔也顯示；不進電子報", () => {
   const mk = (fb) => ({ latest: { ymd: "20261228", date: "2026.12.28", ...parseBreakoutFb(fb) } });
   const it = breakoutFocusItem(mk(HIT), "20261228");

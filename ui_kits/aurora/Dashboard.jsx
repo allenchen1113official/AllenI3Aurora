@@ -468,6 +468,42 @@
     );
   }
 
+  /* 台股均線多頭突破「歷期彙整」：比照選股雷達，讀 data/mabreakout.json 的 history，每列連該日名單頁。 */
+  function MaBreakoutArchive() {
+    const I = window.Icons;
+    const [rows, setRows] = React.useState([]);
+    const [open, setOpen] = React.useState(false);
+    React.useEffect(() => {
+      let alive = true;
+      window.loadMaBreakoutArchive().then((a) => { if (alive) setRows(a || []); });
+      return () => { alive = false; };
+    }, []);
+    if (!rows.length) return null;
+    return (
+      <div style={{ marginLeft: 60 }}>
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}
+          style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", cursor: "pointer", color: "var(--insight)", fontWeight: 700, fontSize: 12.5, padding: "4px 2px" }}
+          title="展開台股均線多頭突破歷期彙整">
+          <I.archive size={14} /> 歷期彙整（{rows.length} 期）
+          <span style={{ transform: open ? "rotate(90deg)" : "none", transition: "transform .15s", display: "inline-flex" }}><I.arrow size={13} /></span>
+        </button>
+        {open ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 4, paddingLeft: 2 }}>
+            {rows.map((r) => (
+              <a key={r.no} href={r.link} target="_blank" rel="noopener noreferrer"
+                style={{ display: "flex", alignItems: "baseline", gap: 10, textDecoration: "none", color: "inherit", padding: "6px 10px", borderRadius: 8, border: "1px solid var(--night-700)" }}
+                title="開啟該日名單">
+                <span style={{ fontFamily: "var(--font-mono)", color: "var(--text-3)", fontSize: 12.5, flex: "none" }}>{r.date}</span>
+                <span style={{ color: "var(--text-2)", fontSize: 13, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.items ? r.items + " 檔：" + r.subtitle : r.subtitle}</span>
+                <span style={{ color: "var(--insight)", flex: "none", display: "inline-flex" }}><I.ext size={13} /></span>
+              </a>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
   /* ── 一鍵分享（Facebook / Instagram / Threads）────────────────────────────
      針對每則今日關注動態提供社群分享，皆會帶入「摘要文字＋來源連結」。
      · Threads：官方 intent/post 可預填文案與連結。
@@ -1262,6 +1298,8 @@
                 // 選股雷達卡下方附「歷期彙整」可展開清單（列出過往日期的雷達圖）。
                 return f.tag === "選股"
                   ? <div key={i} style={{ display: "flex", flexDirection: "column", gap: 8 }}>{node}<StockradarArchive /></div>
+                  : f.tag === "均線"
+                  ? <div key={i} style={{ display: "flex", flexDirection: "column", gap: 8 }}>{node}<MaBreakoutArchive /></div>
                   : <div key={i}>{node}</div>;
               })}
             </div>
