@@ -44,20 +44,20 @@
     {
       "id": "cs_pn-yutinghao-20261229_20261229",
       "topic": "pn-yutinghao-20261229",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118478749524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhhLj5sD4fD/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhhLlIGDjSr",
         "error": null
       }
     }
@@ -106,5 +106,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-29T02:51:45.290Z"
+  "generatedAt": "2026-12-29T04:32:41.449Z"
 }
