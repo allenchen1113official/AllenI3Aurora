@@ -1433,7 +1433,7 @@ function subNewToken() {
 /* 日報主題（今日關注動態）；key 與 subscriber-data.js／firestore.rules 一致。舊文件沒有 daily 欄位＝全收。 */
 const SUB_DAILY_DEFS = [
   { k: "prebrief", label: "盤前速報" }, { k: "heatmap", label: "熱力圖" }, { k: "flow", label: "極光日報・產業資金動能" },
-  { k: "radar", label: "選股雷達" }, { k: "aurora", label: "極光日報" }, { k: "noon", label: "極光午報" }, { k: "pick", label: "每日來一股" },
+  { k: "breakout", label: "均線多頭突破" }, { k: "radar", label: "選股雷達" }, { k: "aurora", label: "極光日報" }, { k: "noon", label: "極光午報" }, { k: "pick", label: "每日來一股" },
 ];
 /* 週報／月報項目（2026-12-20）；key 與 subscriber-data.js／scripts/mail/template.mjs／firestore.rules 一致。舊文件沒有欄位＝全收。 */
 const SUB_WEEKLY_DEFS = [{ k: "aurora", label: "艾倫極光週報" }, { k: "whale", label: "大戶籌碼週報" }];

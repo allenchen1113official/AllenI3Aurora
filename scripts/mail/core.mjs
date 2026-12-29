@@ -8,7 +8,7 @@
      token 為 32 字元亂數 doc id，同時是讀者的自助憑證（信中連結 ?t=token）。
      status     pending | confirmed | unsubscribed | duplicate
      cadence    { day, week, month } 布林
-     daily      { prebrief, heatmap, flow, radar, aurora, noon, pick } 布林 — 日報（今日關注動態）要收的主題；無此欄位＝全收
+     daily      { prebrief, heatmap, flow, breakout, radar, aurora, noon, pick } 布林 — 日報（今日關注動態）要收的主題；無此欄位＝全收
      mailState  need_confirm | need_welcome | idle | failed   ← 單欄位查詢佇列
      consent, source, createdAt, updatedAt, confirmedAt, unsubscribedAt,
      confirmSentAt, welcomeSentAt, retries, lastError, note

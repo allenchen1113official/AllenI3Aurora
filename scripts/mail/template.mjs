@@ -63,6 +63,7 @@ export const DAILY_TOPICS = [
   { k: "prebrief", label: "台股盤前速報", page: "prebrief.html" },
   { k: "heatmap", label: "台股熱力圖 · 上市／上櫃", page: "heatmap.html" },
   { k: "flow", label: "極光日報・產業資金動能", page: "industryflow.html" },
+  { k: "breakout", label: "台股均線多頭突破", page: "mabreakout.html" },
   { k: "radar", label: "台股選股雷達", page: "stockradar.html" },
   { k: "aurora", label: "艾倫極光日報", page: "daily.html" },
   { k: "noon", label: "艾倫極光午報", page: "noon.html" },

@@ -140,7 +140,7 @@
           <div style={{ display: "grid", gap: "var(--space-4)", marginBottom: "var(--space-8)" }}>
             <Cadence icon="sparkle" tone="illumination" title="日報 · 今日關注動態" when="每日 · 主題自選" on={state.day}
               onToggle={(v) => { setState({ ...state, day: v }); setErr(""); if (v && !anyDaily) setDaily(ALL_DAILY()); }}
-              desc="盤前速報、熱力圖、產業資金動能、選股雷達、極光日報、極光午報、每日來一股——只收你勾選的主題。">
+              desc="盤前速報、熱力圖、產業資金動能、均線多頭突破、選股雷達、極光日報、極光午報、每日來一股——只收你勾選的主題。">
               {state.day ? <TopicList defs={DAILY_TOPICS} label="日報主題" question="想收哪些主題？" value={daily} onChange={(v) => { setDaily(v); setErr(""); }} /> : null}
             </Cadence>
             <Cadence icon="paper" tone="insight" title="週報 · 深度彙整" when="每週六、日 · 自選" on={state.week}
