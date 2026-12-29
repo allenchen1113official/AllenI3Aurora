@@ -162,8 +162,9 @@ Repo → Settings → Secrets and variables → Actions：
 
 - **後台 → 訂閱用戶**：統計（含待確認／各節奏收件人數）、搜尋、篩選、調整節奏、退訂／復訂、
   **重寄確認信**（pending 者）、**複製管理連結**（讀者弄丟信時給他）、手動新增（視為已確認）、匯出 CSV。
-- **日報主題**：有訂日報的讀者，列上多一排「日報主題」（盤前速報／熱力圖／選股雷達／極光日報／每日來一股），
-  可代為增減；CSV 有 `day_prebrief`…`day_pick` 五欄。舊訂閱沒有 `daily` 欄位，一律視為五項全收。
+- **日報主題**：有訂日報的讀者，列上多一排「日報主題」（盤前速報／熱力圖／產業資金動能／選股雷達／極光日報／極光午報／每日來一股），
+  可代為增減；CSV 有 `day_prebrief`…`day_pick` 七欄。舊訂閱沒有 `daily` 欄位，一律視為全收；
+  已有 `daily` 但沒有某個 key（例如 2026-12-29 新增的 `flow`／`noon`）視為未勾選，不會自動加收。
 - **退訂 vs 刪除**：預設用「退訂」。刪除會抹掉同意／撤回軌跡；只有當事人要求刪除資料時才刪。
 - **寄送失敗**：列上顯示 `寄送失敗 N 次：錯誤`，連續 3 次後停手；修好設定再按「重寄確認信」。
 - **讀者弄丟所有信**：請他在首頁重新訂閱一次，worker 會偵測到同 Email 已確認、改寄「已在名單」通知附管理連結。
@@ -247,8 +248,10 @@ Repo → Settings → Secrets and variables → Actions：
 |---|---|---|
 | `prebrief` | 台股盤前速報 | `prebrief.html` |
 | `heatmap` | 台股熱力圖 · 上市／上櫃 | `heatmap.html` |
+| `flow` | 極光日報・產業資金動能 | `industryflow.html` |
 | `radar` | 台股選股雷達 | `stockradar.html` |
 | `aurora` | 艾倫極光日報 | `daily.html` |
+| `noon` | 艾倫極光午報 | `noon.html` |
 | `pick` | 每日來一股 | `dailypick.html` |
 
 **自動寄送（2026-12-01 起，一天兩輪，台北時間）**：`social-publish.yml` 常駐輪詢每 2 分鐘呼叫 `scripts/mail/digest-auto.mjs`
@@ -257,7 +260,7 @@ Repo → Settings → Secrets and variables → Actions：
 | 輪次 | 開始 | 等待 | 補寄期限 | 通常帶到的主題 |
 |---|---|---|---|---|
 | 早上 `am` | 08:20 | 平日等**當天的台股盤前速報**上線，最晚等到 08:50，逾時先寄其他主題 | 11:00 | 當天盤前速報＋前一交易日的熱力圖、選股雷達、每日來一股＋前一天的極光日報 |
-| 晚上 `pm` | 21:15 | 不等 | 23:30 | 當天的熱力圖、每日來一股、極光日報 |
+| 晚上 `pm` | 21:15 | 不等 | 23:30 | 當天的熱力圖、產業資金動能、每日來一股、極光日報、極光午報 |
 
 - 內容取自 main 上最新的 `data/focus.json`（與首頁「今日關注動態」同一份），每位讀者只收到自己勾選的主題；沒勾到本輪任何主題的人不寄。
 - 每輪結果記在 `aurora_subscribers_meta/runner.digestAuto.{am,pm}`（`date`／`done`／`tries`／`note`）：寄完不再寄；有寄送失敗時最多試 3 次；
@@ -268,7 +271,7 @@ Repo → Settings → Secrets and variables → Actions：
 - 熱力圖若晚於 21:15 才上線（實測 19:51～20:53），會併入隔天早上那封。
 
 手動寄送：Actions → **寄送本期電子報** → `kind` 選 **今日關注動態**（`no` 不用填）→ `scripts/mail/send-digest.mjs`。
-規則與自動寄送相同；先 `dry_run`（log 會列每個人會收到哪些主題）→ `test_to`（五項全帶）→ 正式。
+規則與自動寄送相同；先 `dry_run`（log 會列每個人會收到哪些主題）→ `test_to`（全部主題都帶）→ 正式。
 
 - **只寄新的**：每個主題記「上次寄到哪一天」（`aurora_subscribers_meta/runner.digestLastSent`），只帶比它新的內容。
   選股雷達 23:00 才產出，隔天那封會帶到；週末沒有新盤後資料的主題自動略過；全部沒更新時整輪不寄。

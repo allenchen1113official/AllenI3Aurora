@@ -62,11 +62,13 @@ export function esc(s) {
 export const DAILY_TOPICS = [
   { k: "prebrief", label: "台股盤前速報", page: "prebrief.html" },
   { k: "heatmap", label: "台股熱力圖 · 上市／上櫃", page: "heatmap.html" },
+  { k: "flow", label: "極光日報・產業資金動能", page: "industryflow.html" },
   { k: "radar", label: "台股選股雷達", page: "stockradar.html" },
   { k: "aurora", label: "艾倫極光日報", page: "daily.html" },
+  { k: "noon", label: "艾倫極光午報", page: "noon.html" },
   { k: "pick", label: "每日來一股", page: "dailypick.html" },
 ];
-/** 舊訂閱沒有 daily 欄位 → 五項全收。 */
+/** 舊訂閱沒有 daily 欄位 → 全收。 */
 export function normalizeDaily(d) {
   const legacy = !d || typeof d !== "object";
   return Object.fromEntries(DAILY_TOPICS.map((t) => [t.k, legacy ? true : !!d[t.k]]));
