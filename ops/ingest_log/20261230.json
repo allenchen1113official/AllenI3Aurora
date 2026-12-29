@@ -4,19 +4,19 @@
     {
       "id": "cs_tsm-prebrief_20261230",
       "topic": "tsm-prebrief",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "approved",
         "url": null,
         "error": null
       }
@@ -38,5 +38,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-29T22:40:07.068Z"
+  "generatedAt": "2026-12-29T23:49:25.892Z"
 }
