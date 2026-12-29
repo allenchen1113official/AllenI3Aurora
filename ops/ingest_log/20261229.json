@@ -104,19 +104,19 @@
     {
       "id": "cs_stockradar_20261229",
       "topic": "stockradar",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118562599524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -412,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-29T14:00:54.185Z"
+  "generatedAt": "2026-12-29T14:37:16.723Z"
 }
