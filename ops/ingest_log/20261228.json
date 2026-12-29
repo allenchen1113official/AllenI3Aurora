@@ -1135,15 +1135,9 @@
       "id": "cs_tsm-prebrief_20261228",
       "topic": "tsm-prebrief",
       "date": "20261228",
-      "status": "created",
-      "auto": false,
-      "producedAt": "2026-12-28T06:52:00+08:00",
-      "title": "今日關注動態｜台股盤前速報 2026/12/28（週一）",
-      "channels": [
-        "fb",
-        "ig",
-        "th"
-      ]
+      "status": "skipped",
+      "reason": "已核准、發布中或已發布，不覆蓋（如需改稿請在後台處理）",
+      "producedAt": "2026-12-28T06:52:00+08:00"
     },
     {
       "id": "cs_txf-flash_20261228",
@@ -1160,5 +1154,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-29T02:09:00.546Z"
+  "generatedAt": "2026-12-29T13:00:39.600Z"
 }
