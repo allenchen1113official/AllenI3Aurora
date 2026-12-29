@@ -43,12 +43,14 @@
     return { day: !!c.day, week: !!c.week, month: !!c.month };
   };
   /* 日報＝今日關注動態，可逐項選擇要收哪些主題（key 與 scripts/mail/template.mjs、firestore.rules 一致）。
-     舊訂閱沒有 daily 欄位 → 視為五項全收。 */
+     舊訂閱沒有 daily 欄位 → 視為全收。 */
   API.DAILY_TOPICS = [
     { k: "prebrief", label: "台股盤前速報", desc: "開盤前的美股、夜盤與法人動向重點。" },
     { k: "heatmap", label: "台股熱力圖 · 上市／上櫃", desc: "收盤後的大型股市值熱力圖與盤勢摘要。" },
+    { k: "flow", label: "極光日報・產業資金動能", desc: "收盤後 34 大產業的資金動能排行與輪動。" },
     { k: "radar", label: "台股選股雷達", desc: "技術面與基本面訊號的每日排行。" },
     { k: "aurora", label: "艾倫極光日報", desc: "科技、旅行、攝影與音樂的每日精選速報。" },
+    { k: "noon", label: "艾倫極光午報", desc: "AI、智慧交通、水資源、科技與財經的午間重點。" },
     { k: "pick", label: "每日來一股", desc: "每個交易日一檔個股的 12 面向健檢。" },
   ];
   API.normalizeDaily = function (d) {

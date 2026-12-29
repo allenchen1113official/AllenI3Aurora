@@ -522,7 +522,7 @@ export async function runDigest({
 
   if (testTo) {
     await send(testTo, "TEST-TOKEN", all);
-    log(`試寄完成 → ${testTo}（五項主題全帶，未寫入寄送紀錄）`);
+    log(`試寄完成 → ${testTo}（全部主題都帶，未寫入寄送紀錄）`);
     return { test: true };
   }
 

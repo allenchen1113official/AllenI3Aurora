@@ -2,12 +2,12 @@
    日報 · 今日關注動態 寄送 worker（GitHub Actions：newsletter-send.yml，僅手動觸發）
 
    把 data/focus.json 的今日關注動態（台股盤前速報、台股熱力圖、台股選股雷達、
-   艾倫極光日報、每日來一股）寄給訂閱日報的已確認讀者；每位讀者只收到自己勾選的主題。
+   產業資金動能、艾倫極光日報、艾倫極光午報、每日來一股）寄給訂閱日報的已確認讀者；每位讀者只收到自己勾選的主題。
    每個主題只寄「比上次寄過的更新」的內容；同一天重跑不重複、名單大時分輪續寄。
    決策邏輯在 core.mjs 的 runDigest（node --test scripts/mail/mail.test.mjs）。
 
    環境變數：同 send-issue.mjs（不需 NL_KIND／NL_NO），
-     NL_TEST_TO   只寄給這個地址（試寄，五項主題全帶，不寫寄送紀錄）
+     NL_TEST_TO   只寄給這個地址（試寄，全部主題都帶，不寫寄送紀錄）
      MAIL_DRY_RUN=1  只列出收件人與各自會收到的主題，不寄送
    ===================================================================== */
 import { readFileSync } from "node:fs";
