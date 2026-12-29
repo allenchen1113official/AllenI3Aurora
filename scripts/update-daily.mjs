@@ -22,6 +22,7 @@
    金鑰（JSON 全文）由 GitHub Actions Secrets 提供：GDRIVE_SERVICE_ACCOUNT。
    詳見 docs/GDRIVE_SETUP_SOP.md。未設定或讀取失敗時，維持現有檔案不變（不會失敗）。
    ===================================================================== */
+import { dayFolderIds } from "./drive-days.mjs";
 import { writeFileSync, readFileSync, mkdirSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -388,7 +389,7 @@ async function main() {
   } catch (e) { keep("服務帳戶金鑰無效：" + e.message); }
 
   const list = async (q, fields) => (await drive.files.list({
-    q: q + " and trashed=false", fields: `files(${fields})`, pageSize: 200,
+    q: q + " and trashed=false", fields: `files(${fields})`, pageSize: 1000,
     supportsAllDrives: true, includeItemsFromAllDrives: true,
   })).data.files || [];
   const childFolder = async (name, parentId) => {
@@ -411,12 +412,15 @@ async function main() {
   for (const seg of ["newsletter", "day"]) { dayParent = dayParent && (await childFolder(seg, dayParent)); }
   if (!dayParent) keep("找不到 newsletter/day 資料夾");
 
-  // 同名資料夾全部都要（Drive 上同一天可能有兩個同名日期資料夾）。
-  const childFolders = async (name, parentId) =>
-    (await list(`name='${name.replace(/'/g, "\\'")}' and '${parentId}' in parents and mimeType='application/vnd.google-apps.folder'`, "id,name")).map((f) => f.id);
+  // 同一天的資料夾全部都要（Drive 上可能有兩個，撞名的會被改成「20261229 2」）。
+  let dayFolders = null;
+  const childFolders = async (ymd) => {
+    if (!dayFolders) dayFolders = await list(`'${dayParent}' in parents and mimeType='application/vnd.google-apps.folder'`, "id,name");
+    return dayFolderIds(dayFolders, ymd);
+  };
   const filesOf = async (ymd) => {
     const out = [];
-    for (const id of await childFolders(ymd, dayParent)) out.push(...await list(`'${id}' in parents`, "id,name,mimeType,webViewLink"));
+    for (const id of await childFolders(ymd)) out.push(...await list(`'${id}' in parents`, "id,name,mimeType,webViewLink"));
     return out;
   };
   const downloadText = async (fileId) => {

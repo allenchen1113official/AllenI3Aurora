@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { extractDesc, extractSummary, extractLines, mergeDayFolders } from "./focus-text.mjs";
+import { extractDesc, extractSummary, extractLines } from "./focus-text.mjs";
+import { dayOf, mergeDayFolders } from "./drive-days.mjs";
 import { parseRadarCaption } from "./content-package.mjs";
 
 const HEAT = `【台股上市｜2026-12-29 社群文案】
@@ -54,6 +55,11 @@ test("說明：整句不加「…」、短句在標點收尾、硬切不切斷�
   assert.equal(extractDesc("夜盤與美股訊號分歧，開盤先驗證價差。\n"), "夜盤與美股訊號分歧，開盤先驗證價差");
   assert.equal(extractDesc("封關倒數週開局，加權指數收37,870.34點、跌169.68點"), "封關倒數週開局…");
   assert.equal(extractDesc("本日加權指數終場收在歷史新高 138,774.44 點附近"), "本日加權指數終場收在歷史新高…");
+});
+
+test("dayOf：桌面版改名的「20261229 2」視為同一天；其他名稱不收", () => {
+  assert.deepEqual(["20261229", "20261229 2", "20261229 (1)", "20261229(1)", "20261229-old", "pilotone", "2026122", "202612290"].map(dayOf), ["20261229", "20261229", "20261229", "20261229", "", "", "", ""]);
+  assert.deepEqual(mergeDayFolders([{ id: "b", name: "20261229 2" }, { id: "a", name: "20261229" }, { id: "o", name: "20261228" }], "20261230"), { ymd: "20261229", ids: ["a", "b"] });
 });
 
 test("mergeDayFolders：同名日期資料夾全部納入；沒有今日取最近一天", () => {

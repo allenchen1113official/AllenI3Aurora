@@ -4,14 +4,6 @@ import { cutInternalTail } from "./mail/reader-safe.mjs";
 const DESC_MAX = 18; // 約 10 餘字上限
 const SUMMARY_MAX = 125; // 社群分享文字摘要上限（約 125 字元）
 
-/** 日期資料夾清單 → 最新一天與其全部資料夾 id。同名資料夾可能不只一個（Mac 同步與雲端連接器各建一個、
-    成品分散在兩邊），要一起讀，不能只取第一個。today 有資料夾就用 today。 */
-export function mergeDayFolders(folders, today) {
-  const days = folders.filter((f) => /^\d{8}$/.test(f.name));
-  const ymd = days.some((f) => f.name === today) ? today : days.map((f) => f.name).sort().pop();
-  return ymd ? { ymd, ids: days.filter((f) => f.name === ymd).map((f) => f.id) } : null;
-}
-
 /* 清理一行文字：移除 URL、markdown 記號、表情符號、多餘空白。 */
 export function cleanLine(s) {
   return String(s)
