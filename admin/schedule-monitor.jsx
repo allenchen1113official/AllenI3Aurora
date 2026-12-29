@@ -248,7 +248,7 @@ function ScheduleMonitorPanel() {
       return { ...w, runs: [...map.values()].sort((a, b) => Date.parse(b.created) - Date.parse(a.created)).slice(0, 20) };
     });
     const data = { ...((snap && snap.data) || {}), ...((live && live.data) || {}) };
-    return core.evaluateAll({ workflows, data, claudeAgent: (snap && snap.claudeAgent) || null }, now);
+    return core.evaluateAll({ workflows, data, claudeAgent: (snap && snap.claudeAgent) || null, macMini: (snap && snap.macMini) || null }, now);
   }, [core, snap, live, now]);
 
   const pending = useMemo(() => new Set(reqs.filter((r) => ["queued", "dispatching", "dispatched", "running"].includes(r.state)).map((r) => r.workflow)), [reqs]);

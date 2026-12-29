@@ -8,7 +8,7 @@
    - 後台頁（admin/schedule-monitor.jsx）以 <script type="module"> 載入本檔，
      監控代理（run-monitor.mjs）在 Node 端使用同一份邏輯，兩邊判斷一致。
    ===================================================================== */
-import { policyFor, DATA_CHECKS, CLAUDE_TASKS, AGENT_REPORT } from "./registry.mjs";
+import { policyFor, DATA_CHECKS, CLAUDE_TASKS, AGENT_REPORT, MACMINI } from "./registry.mjs";
 
 export const MIN = 60 * 1000;
 export const HOUR = 60 * MIN;
@@ -343,6 +343,29 @@ export function evaluateDataCheck(chk, data, now = Date.now(), err = "") {
   return out;
 }
 
+/* ---------------- Mac mini → Google Drive 同步（2026-12-29） ---------------- */
+/* m：{ updatedAt }＝雲端讀到的 progress.json 引擎時間；null＝本輪讀不到 Drive（不列入，避免誤報） */
+export function evaluateMacMini(m, now = Date.now()) {
+  if (!m) return null;
+  const { steps, drivePath, ...chk } = MACMINI;
+  const ev = evaluateDataCheck({ ...chk, type: "age", field: "updatedAt" }, m, now);
+  if (ev.status === "idle") { ev.status = "warn"; ev.reason = "進度檔沒有時間戳"; }
+  if (ev.status === "fail" || ev.status === "warn") ev.reason = `Mac mini 最後回報 ${ev.value || "不明"}（台北），${ev.reason}`;
+  return { ...chk, eval: ev };
+}
+export function macMiniMessage(chk, { runUrl = "", adminUrl = "" } = {}) {
+  const lines = [
+    "⚠️ 艾倫報報 Mac mini 的雲端硬碟停止同步",
+    chk.eval.reason,
+    "影響：常看 YouTube 重點筆記收不到新草稿，其他在 Mac mini 產出的文章也進不了 PilotOne。",
+    ...MACMINI.steps.map((s, i) => `${i + 1}. ${s}`),
+    "恢復上傳後 YouTube 筆記會自動補做；其他送審包只會自動匯入今天和昨天的，更早的要另外補送。",
+    adminUrl ? `後台監控頁：${adminUrl}` : "",
+    runUrl ? `監控代理：${runUrl}` : "",
+  ].filter(Boolean);
+  return { subject: "【艾倫報報】Mac mini 雲端硬碟停止同步", text: lines.join("\n"), html: linesToHtml(lines) };
+}
+
 /* ---------------- AllenI3Aurora Agent 巡檢報告 ---------------- */
 /* 報告由 Claude 排程寫入 Drive，屬外部輸入：只保留白名單欄位、限制長度與筆數，再進 Firestore／畫面。 */
 const AGENT_STATUS = new Set(["ok", "warn", "fail", "pending", "running", "idle", "skipped"]);
@@ -449,6 +472,9 @@ export function evaluateQuota(q, now = Date.now()) {
   if (q && q.checked) return { status: "ok", reset, reason: "Firestore 讀寫正常" };
   return { status: "idle", reset, reason: "本輪未連線 Firestore" };
 }
+function linesToHtml(lines) {
+  return lines.map((l) => `<p>${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/(https:\/\/\S+)/g, '<a href="$1">$1</a>')}</p>`).join("");
+}
 export function quotaMessage(ev, { runUrl = "", consoleUrl = "" } = {}) {
   const lines = [
     "⚠️ 艾倫報報 Firestore 每日配額已用完",
@@ -457,8 +483,7 @@ export function quotaMessage(ev, { runUrl = "", consoleUrl = "" } = {}) {
     consoleUrl ? `用量：${consoleUrl}` : "",
     runUrl ? `監控代理：${runUrl}` : "",
   ].filter(Boolean);
-  return { subject: "【艾倫報報】Firestore 每日配額已用完", text: lines.join("\n"),
-    html: lines.map((l) => `<p>${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/(https:\/\/\S+)/g, '<a href="$1">$1</a>')}</p>`).join("") };
+  return { subject: "【艾倫報報】Firestore 每日配額已用完", text: lines.join("\n"), html: linesToHtml(lines) };
 }
 
 /* ---------------- Firebase 使用情形（2026-12-17） ----------------
@@ -526,7 +551,7 @@ export function usageIsStale(u, now = Date.now()) {
 }
 
 /* ---------------- 整體彙整 ---------------- */
-/* snap：{ workflows:[{file,name,state,crons,runs,html}], data:{ "data/x.json": {json|null, err} }, claudeAgent?: 巡檢報告（已 normalize） } */
+/* snap：{ workflows:[{file,name,state,crons,runs,html}], data:{ "data/x.json": {json|null, err} }, claudeAgent?: 巡檢報告（已 normalize）, macMini?: { updatedAt } } */
 export function evaluateAll(snap, now = Date.now()) {
   const byFile = new Map((snap.workflows || []).map((w) => [w.file, w]));
   const workflows = (snap.workflows || []).map((w) => {
@@ -539,6 +564,8 @@ export function evaluateAll(snap, now = Date.now()) {
     const d = data[chk.file] || {};
     return { ...chk, eval: evaluateDataCheck(chk, d.json || null, now, d.err || "") };
   });
+  const mac = evaluateMacMini(snap.macMini || null, now);
+  if (mac) checks.push(mac);
   const report = snap.claudeAgent || null;
   const claude = CLAUDE_TASKS.map((t) => ({ ...t, eval: evaluateClaudeTask(t, checks, now, report) }));
   const counts = { ok: 0, running: 0, warn: 0, fail: 0, idle: 0 };

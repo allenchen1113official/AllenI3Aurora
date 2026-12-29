@@ -123,6 +123,18 @@ export const CLAUDE_TASKS = [
   { id: "aurora-agent", tid: "trig_014J2SYkJeqeJ8S2QvSM4WAH", name: "AllenI3Aurora Agent 巡檢",      cron: "CRON_TZ=Asia/Taipei 41 7,9,19,21,23 * * *", check: "", kind: "agent", agent: true },
 ];
 
+/* Mac mini → Google Drive 同步（2026-12-29）：ytnotes.py 由 launchd 每 15 分鐘執行一次，每次都覆寫 progress.json，
+   所以雲端看到的 updatedAt 停住＝Google Drive 電腦版停止上傳、Mac mini 離線／睡眠，或 launchd 沒在跑。
+   2026-12-25 14:23 起停擺 4 天沒有告警：ytnotes.yml 讀到「0 支草稿」仍算成功。此檢查只在監控代理讀得到 Drive 時出現。 */
+export const MACMINI = {
+  key: "macmini", label: "Mac mini 雲端硬碟同步", drivePath: ["notes", "youtube", "_engine", "progress.json"],
+  warnHours: 2, failHours: 6, file: "Drive notes/youtube/_engine/progress.json",
+  source: "Mac mini 每 15 分鐘回報（常看 YouTube 筆記、日報、午報、熱力圖等都靠這台上傳）",
+  steps: ["在 Mac mini 看選單列的 Google Drive 圖示：沒開就打開，暫停就按繼續，要求登入就登入",
+    "確認 Mac mini 沒有睡眠、已登入使用者帳號",
+    "Drive 正常 20 分鐘後仍沒回報，在終端機執行 launchctl kickstart -k gui/$(id -u)/official.allen.ytnotes"],
+};
+
 /* AllenI3Aurora Agent 巡檢報告（Drive 檔案；監控代理以 GDRIVE_SERVICE_ACCOUNT 唯讀讀取）
    報告超過 warnHours 未更新 → 注意；超過 failHours → 異常（代理本身可能停擺）。 */
 export const AGENT_REPORT = { driveName: "status_latest.json", driveFolder: "AllenI3Aurora/ops/agent", warnHours: 11, failHours: 26 };

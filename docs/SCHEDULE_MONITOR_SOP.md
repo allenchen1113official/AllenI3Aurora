@@ -28,6 +28,7 @@ Claude 排程任務（產出）─┘   schedule-monitor.yml   │   「重新�
    - **自動重試**：`autoRetry` 的排程失敗（排程觸發、第一次嘗試、3 小時內）→ 重跑失敗的工作一次；再失敗就判定異常並告警。
    - **補跑**：GitHub 尖峰時會延遲甚至丟棄排程（實測 `*/10` 的社群發文、訂閱信常數小時才跑一次）。`catchUp` 的工作超過應觸發時間仍未執行 → 以 `workflow_dispatch` 補跑（dispatch 不受排程節流）。每輪最多 6 個動作。
 4. 告警（`MONITOR_ISSUES=off` 可關）：狀態為「異常／已停用」時開 Issue，恢復後留言並自動關閉。
+   - **Mac mini 雲端硬碟同步（2026-12-29）**：讀 Drive `notes/youtube/_engine/progress.json` 的 `updatedAt`（`ytnotes.py` 每 15 分鐘覆寫一次）。超過 2 小時＝注意，超過 6 小時＝異常：開 Issue，並在開單當下以 LINE／Email 通知一次（附處理步驟），恢復後自動關閉。讀不到 Drive 時不列入。門檻與步驟在 `registry.mjs` 的 `MACMINI`。起因：12/25 14:23 起 Google Drive 電腦版停止上傳，`ytnotes.yml` 讀到 0 支草稿仍顯示成功，4 天沒有人發現。
 5. Firebase 使用情形（2026-12-17）：以 Cloud Monitoring API 讀 Firestore 每小時讀／寫／刪次數（`document/*_ops_count`，沒資料時退回舊版 `*_count`）與連線數／即時監聽數，依配額日（美西午夜起算）彙整今日用量對免費額度的百分比、近 24 小時與近 7 日（`core.mjs` 的 `summarizeFirestoreUsage`），存在快照的 `firebaseUsage`，後台「Firebase 用量」分頁顯示。用到 80% 顯示「注意」、100% 顯示「異常」（只在面板與 Step Summary，配額真的用完仍由配額告警開 Issue）。
 6. 快照寫入 Firestore `aurora_ops/schedule_status`，代理日誌寫 `aurora_ops/agent`；Step Summary 也有一份表格。
 
