@@ -82,6 +82,66 @@
       }
     },
     {
+      "id": "cs_heatmap_20261228",
+      "topic": "heatmap",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_stockradar_20261228",
+      "topic": "stockradar",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_dailypick_20261228",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_industryflow_20261228",
       "topic": "industryflow",
       "queueState": "done",
@@ -638,6 +698,20 @@
       ]
     },
     {
+      "id": "cs_dailypick_20261228",
+      "topic": "dailypick",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T18:49:56+08:00",
+      "title": "極光日報・每日來一股｜華南金 2880 12 面向健檢 2026/12/28",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_fin-daily-20261226_20261228",
       "topic": "fin-daily-20261226",
       "date": "20261228",
@@ -918,6 +992,20 @@
       ]
     },
     {
+      "id": "cs_heatmap_20261228",
+      "topic": "heatmap",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T19:57:30+08:00",
+      "title": "今日關注動態｜台股熱力圖．上市／上櫃 2026/12/28（週一）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_industryflow_20261228",
       "topic": "industryflow",
       "date": "20261228",
@@ -1030,6 +1118,20 @@
       ]
     },
     {
+      "id": "cs_stockradar_20261228",
+      "topic": "stockradar",
+      "date": "20261228",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-28T23:56:49+08:00",
+      "title": "今日關注動態｜台股選股雷達 2026/12/28（週一）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261228",
       "topic": "tsm-prebrief",
       "date": "20261228",
@@ -1058,5 +1160,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-28T16:39:33.048Z"
+  "generatedAt": "2026-12-29T01:33:26.193Z"
 }
