@@ -127,12 +127,12 @@ test("noonFocusItem／insertNoonFocus：卡片排在日報之後、冪等、沒�
   assert.equal(noonFocusItem({ ymd: "20261201", sections: [] }, "20261201"), null);
 });
 
-test("電子報日報寄送不受影響：午報卡片不屬於五個訂閱主題，寄送時略過", () => {
+test("午報卡片是電子報日報的訂閱主題 noon，寄送時會帶到", () => {
   const d = buildNoonJson(parseNoonMarkdown(MD), "20261201");
   const focus = { items: insertNoonFocus([
     { tag: "日報", title: "艾倫極光日報", meta: "2026.12.01 · 每日速報", link: "https://allenchen1113official.github.io/AllenI3Aurora/daily.html", summary: "s" },
   ], noonFocusItem(d, "20261201")) };
-  assert.deepEqual(focusItems(focus).map((x) => x.k), ["aurora"]);
+  assert.deepEqual(focusItems(focus).map((x) => x.k), ["aurora", "noon"]);
 });
 
 test("sectionTag", () => {
