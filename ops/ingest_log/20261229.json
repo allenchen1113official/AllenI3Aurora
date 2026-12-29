@@ -84,20 +84,20 @@
     {
       "id": "cs_heatmap_20261229",
       "topic": "heatmap",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118544251524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhiCeIzj53B/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhiCgdzm5eG",
         "error": null
       }
     },
@@ -118,6 +118,26 @@
       "th": {
         "state": "published",
         "url": "https://www.threads.com/@allenchen1113.official/post/DhiBSzJGwjH",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_industryflow_20261229",
+      "topic": "industryflow",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
         "error": null
       }
     },
@@ -226,6 +246,20 @@
       ]
     },
     {
+      "id": "cs_industryflow_20261229",
+      "topic": "industryflow",
+      "date": "20261229",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-29T20:01:08+08:00",
+      "title": "極光日報・產業資金動能｜電子通路業居冠 2026/12/29",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_ma-breakout_20261229",
       "topic": "ma-breakout",
       "date": "20261229",
@@ -310,5 +344,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-29T12:01:16.248Z"
+  "generatedAt": "2026-12-29T12:16:46.272Z"
 }
