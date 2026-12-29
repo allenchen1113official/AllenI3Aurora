@@ -1,14 +1,14 @@
 {
-  "ymd": "20261228",
-  "date": "2026.12.28",
-  "dateLabel": "2026/12/28（一）",
+  "ymd": "20261229",
+  "date": "2026.12.29",
+  "dateLabel": "2026/12/29（二）",
   "title": "艾倫極光午報",
   "subtitle": "AI・ITS・水資源・科技・財經",
-  "summary": "【午報】艾倫極光午報｜2026.12.28 封關週第一天就不平靜。川普改口「不簽也不否決」美國晶片出口管制法案，法案仍將在 1 月初自動生效，台股早盤一度重挫逾 800 點、跌破 38,000 點。",
+  "summary": "【午報】艾倫極光午報｜2026.12.29 給科技人和投資人的午間快讀 👇美國 AI 晶片對中出口限制法案將在川普不簽署下生效，加上美軍空襲古巴，美股三大指數美東 12/28 小幅收低。",
   "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "封關週第一天就不平靜。川普改口「不簽也不否決」美國晶片出口管制法案，法案仍將在 1 月初自動生效，台股早盤一度重挫逾 800 點、跌破 38,000 點。",
-    "AI 治理同步收緊，美國擬要求下載特定外國 AI 模型須實名登記；華邦電凌晨也證實系統遭駭，科技業資安警報再響。"
+    "給科技人和投資人的午間快讀 👇美國 AI 晶片對中出口限制法案將在川普不簽署下生效，加上美軍空襲古巴，美股三大指數美東 12/28 小幅收低。",
+    "同時，台灣智慧交通正走向「AI 主動預測」，高雄 AI 號控已上線 219 處。"
   ],
   "sections": [
     {
@@ -17,12 +17,12 @@
       "title": "AI",
       "items": [
         {
-          "title": "筆電跑得動的開放模型，約 11 個月追上前沿 AI",
+          "title": "美國 AI 晶片對中出口限制法案將不經簽署生效",
           "text": "",
           "sources": [
             {
-              "name": "epoch.ai",
-              "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+              "name": "bbc.co.uk",
+              "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo"
             }
           ]
         }
@@ -34,12 +34,12 @@
       "title": "智慧交通",
       "items": [
         {
-          "title": "中國 20 個車路雲試點城市，智慧路口逾 5,500 個",
+          "title": "高雄智運中心 AI 號控上線 219 處，明年擴至 330 處",
           "text": "",
           "sources": [
             {
-              "name": "cn-its.com.cn",
-              "url": "http://www.cn-its.com.cn/news/"
+              "name": "news.pchome.com.tw",
+              "url": "https://news.pchome.com.tw/living/nownews/20261228/index-79845254032660207009.html"
             }
           ]
         }
@@ -51,12 +51,12 @@
       "title": "智慧水務",
       "items": [
         {
-          "title": "AI 為 6,100 英里水管打分數，預測破管優先汰換",
+          "title": "台水導入 AI 管網調度、漏水聲音辨識與數位孿生",
           "text": "",
           "sources": [
             {
-              "name": "effluentco.com",
-              "url": "https://effluentco.com/blog/ai-in-water-utilities-2026-what-works-what-stalls-and-why"
+              "name": "news.pchome.com.tw",
+              "url": "https://news.pchome.com.tw/society/pronews/20261220/index-79777706967362353002.html"
             }
           ]
         }
@@ -68,12 +68,12 @@
       "title": "科技",
       "items": [
         {
-          "title": "華邦電證實遭駭，一週 7 家上市櫃科技廠爆資安事件",
+          "title": "輝達 AI 晶片已用掉全球 EUV 產能 6–9%",
           "text": "",
           "sources": [
             {
-              "name": "news.nextapple.com",
-              "url": "https://news.nextapple.com/finance/20261228/D2A3D6D8E0F8A68AAF1E856C97889709"
+              "name": "epoch.ai",
+              "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
             }
           ]
         }
@@ -85,12 +85,12 @@
       "title": "財經",
       "items": [
         {
-          "title": "川普不簽不否決晶片法案，台股盤中一度跌 821 點",
+          "title": "那斯達克跌 0.38% 至 25,090.63（美東 12/28 收盤）",
           "text": "",
           "sources": [
             {
-              "name": "axios.com",
-              "url": "https://www.axios.com/2026/12/27/trump-chip-exports-china-bill"
+              "name": "thebostonreport.com",
+              "url": "https://thebostonreport.com/2026/12/28/stocks-oil-bonds-december-28-2026-cuba-strike"
             }
           ]
         }
@@ -101,5 +101,5 @@
   "disclaimer": "本文僅供資訊參考，非投資建議。",
   "source": "",
   "digest": true,
-  "updatedAt": "2026-12-28T16:35:32.916Z"
+  "updatedAt": "2026-12-29T09:07:08.086Z"
 }

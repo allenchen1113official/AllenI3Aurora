@@ -1,5 +1,110 @@
 [
   {
+    "ymd": "20261229",
+    "date": "2026.12.29",
+    "dateLabel": "2026/12/29（二）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.29 給科技人和投資人的午間快讀 👇美國 AI 晶片對中出口限制法案將在川普不簽署下生效，加上美軍空襲古巴，美股三大指數美東 12/28 小幅收低。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "給科技人和投資人的午間快讀 👇美國 AI 晶片對中出口限制法案將在川普不簽署下生效，加上美軍空襲古巴，美股三大指數美東 12/28 小幅收低。",
+      "同時，台灣智慧交通正走向「AI 主動預測」，高雄 AI 號控已上線 219 處。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "美國 AI 晶片對中出口限制法案將不經簽署生效",
+            "text": "",
+            "sources": [
+              {
+                "name": "bbc.co.uk",
+                "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "智慧交通",
+        "items": [
+          {
+            "title": "高雄智運中心 AI 號控上線 219 處，明年擴至 330 處",
+            "text": "",
+            "sources": [
+              {
+                "name": "news.pchome.com.tw",
+                "url": "https://news.pchome.com.tw/living/nownews/20261228/index-79845254032660207009.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水務",
+        "items": [
+          {
+            "title": "台水導入 AI 管網調度、漏水聲音辨識與數位孿生",
+            "text": "",
+            "sources": [
+              {
+                "name": "news.pchome.com.tw",
+                "url": "https://news.pchome.com.tw/society/pronews/20261220/index-79777706967362353002.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "輝達 AI 晶片已用掉全球 EUV 產能 6–9%",
+            "text": "",
+            "sources": [
+              {
+                "name": "epoch.ai",
+                "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "那斯達克跌 0.38% 至 25,090.63（美東 12/28 收盤）",
+            "text": "",
+            "sources": [
+              {
+                "name": "thebostonreport.com",
+                "url": "https://thebostonreport.com/2026/12/28/stocks-oil-bonds-december-28-2026-cuba-strike"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 5,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "",
+    "digest": true,
+    "updatedAt": "2026-12-29T09:07:08.086Z"
+  },
+  {
     "ymd": "20261228",
     "date": "2026.12.28",
     "dateLabel": "2026/12/28（一）",
