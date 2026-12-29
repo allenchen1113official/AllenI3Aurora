@@ -18,17 +18,159 @@
     "action": "暫避",
     "id": "20261229-3008",
     "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261229-3008",
-    "headline": "",
-    "close": null,
-    "chgPct": "",
-    "strongest": null,
-    "weakest": null,
-    "dims": [],
-    "sections": [],
-    "levels": null,
-    "indicators": "",
-    "cards": [],
-    "summary": "大立光（3008）12 面向健檢：綜合 53.3 分、橘燈・偏弱，模型判讀「暫避」；品質 56.1／時機 53.5／安全 45.3；資料基準 12/29（週二）收盤，非投資建議。",
+    "headline": "大立光3008健檢53.3分：公司治理面最強、估值面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+    "close": 4255,
+    "chgPct": "+4.80%",
+    "strongest": {
+      "name": "公司治理面",
+      "score": 72.5
+    },
+    "weakest": {
+      "name": "估值面",
+      "score": 35.4
+    },
+    "dims": [
+      {
+        "code": "D01",
+        "name": "基本面",
+        "score": 58.9
+      },
+      {
+        "code": "D02",
+        "name": "籌碼面",
+        "score": 62.8
+      },
+      {
+        "code": "D03",
+        "name": "技術面",
+        "score": 63.9
+      },
+      {
+        "code": "D04",
+        "name": "產業面",
+        "score": 60.4
+      },
+      {
+        "code": "D05",
+        "name": "消息面",
+        "score": 54.2
+      },
+      {
+        "code": "D06",
+        "name": "估值面",
+        "score": 35.4
+      },
+      {
+        "code": "D07",
+        "name": "資金與市場面",
+        "score": 41.7
+      },
+      {
+        "code": "D08",
+        "name": "風險面",
+        "score": 46.2
+      },
+      {
+        "code": "D09",
+        "name": "公司治理面",
+        "score": 72.5
+      },
+      {
+        "code": "D10",
+        "name": "成長動能面",
+        "score": 43.5
+      },
+      {
+        "code": "D11",
+        "name": "總體經濟與政策面",
+        "score": 47.9
+      },
+      {
+        "code": "D12",
+        "name": "交易策略與投資適配面",
+        "score": 47.3
+      }
+    ],
+    "sections": [
+      {
+        "title": "基本面",
+        "score": 58.9,
+        "points": [
+          "11月營收 49.79 億元，年增 -6.28%、月增 -14.83%",
+          "單季 EPS 39.62 元（去年同季 53.05 元）、累計 121.98 元",
+          "單季毛利率 42.21%（上季 49.42%、去年同季 47.25%）"
+        ]
+      },
+      {
+        "title": "籌碼面",
+        "score": 62.8,
+        "points": [
+          "近 5 日外資 -76 張、投信 +105 張、自營商 +4 張",
+          "千張大戶 40.4% → 40.85%；"
+        ]
+      },
+      {
+        "title": "技術面",
+        "score": 63.9,
+        "points": [
+          "月線 4179.5、季線 5036.08；均線糾結；RSI 49.41",
+          "個股 -7.3%／大盤 -5.7%"
+        ]
+      },
+      {
+        "title": "估值面",
+        "score": 35.4,
+        "points": [
+          "本益比 24.52 倍、淨值比 2.91 倍、殖利率 1.88%",
+          "合理價 4,011.5＝本益比法 4,032.5（近四季 EPS 172.33 × 一年本益比中位數 23.4）×70% ＋ 淨值比法 3,962.6（每股淨值 × 一年淨值比中位數 2.71）×30%"
+        ]
+      },
+      {
+        "title": "市場與風險",
+        "score": null,
+        "points": [
+          "資金與市場面 41.7 分：加權指數 38,774；MA20 38,742、MA60 42,330；20 日 -5.7%",
+          "風險面 46.2 分（越高越安全）：近一年最大回撤 -53.65%"
+        ]
+      }
+    ],
+    "levels": {
+      "fair": 4010,
+      "entryLow": 3665,
+      "entryHigh": 4255,
+      "stop": 3615,
+      "tp1": 5535,
+      "target": 4245
+    },
+    "indicators": "共 113 項指標：官方資料重算 60 項、AI 依公開資訊評估 39 項（圖卡標 ◇）、資料未取得 14 項（不當 0 分）。資料完整度 91%。",
+    "cards": [
+      {
+        "kind": "fb",
+        "label": "總覽（FB 版）",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261229/_publish/3008_FB_1200x630_20261229.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "總覽",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261229/_publish/3008_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261229.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D01～D04 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261229/_publish/3008_IG_2_D01-D04_1080x1350_20261229.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D05～D08 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261229/_publish/3008_IG_3_D05-D08_1080x1350_20261229.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D09～D12 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261229/_publish/3008_IG_4_D09-D12_1080x1350_20261229.jpg"
+      }
+    ],
+    "summary": "大立光（3008）12 面向健檢：綜合 53.3 分、橘燈・偏弱，模型判讀「暫避」；品質 56.1／時機 53.5／安全 45.3；最強 公司治理面 72.5 分、最弱 估值面 35.4 分；資料基準 12/29（週二）收盤，非投資建議。",
     "hashtags": "#大立光 #3008 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
   },
   "history": [
@@ -51,7 +193,7 @@
       "action": "暫避",
       "id": "20261229-3008",
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261229-3008",
-      "cover": ""
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261229/_publish/3008_FB_1200x630_20261229.jpg"
     },
     {
       "date": "2026-12-28",
@@ -749,5 +891,5 @@
   ],
   "count": 34,
   "page": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html",
-  "updatedAt": "2026-12-29T09:55:40.136Z"
+  "updatedAt": "2026-12-29T11:46:55.945Z"
 }
