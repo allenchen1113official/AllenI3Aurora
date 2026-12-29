@@ -1,9 +1,9 @@
 {
-  "date": "2026.12.28",
-  "dateLabel": "2026.12.28（最新）",
+  "date": "2026.12.29",
+  "dateLabel": "2026.12.29",
   "asOf": "2026.12.29",
-  "desc": "TOP 10 中 3 檔上漲、7 檔下跌",
-  "summary": "TOP 10 中 3 檔上漲、7 檔下跌。漲幅最大為 3653 健策 +3.96%，跌幅最大為 3661 世芯-KY -7.64%。均線多頭排列有 5 檔，今日沒有個股出現 KD 黃金交叉。註：2464 盟立去年同期 EPS 基期過小或為負，EPS…",
+  "desc": "TOP 10 全數上漲",
+  "summary": "TOP 10 全數上漲。漲幅最大為 7765 中華資安 +9.95%，其次為 3022 威強電 +8.70%；漲幅最小為 3028 增你強 +0.56%。KD 黃金交叉有 3 檔，均線多頭排列有 4 檔。註：2464 盟立、2492 華新科、302…",
   "hashtags": "#台股 #台股分析 #技術分析 #基本面分析 #投資理財 #KD指標 #均線 #籌碼分析 #選股雷達 #艾倫報報 #AllenI3Aurora",
   "signals": [
     {
@@ -34,66 +34,55 @@
   ],
   "top10": [
     {
-      "code": "2464",
-      "name": "盟立",
-      "changePct": "+2.39%",
-      "up": true,
-      "signals": [
-        "eps"
-      ]
-    },
-    {
       "code": "2609",
       "name": "陽明",
-      "changePct": "-0.83%",
-      "up": false,
+      "changePct": "+1.84%",
+      "up": true,
       "signals": []
     },
     {
       "code": "7765",
       "name": "中華資安",
-      "changePct": "-6.54%",
-      "up": false,
+      "changePct": "+9.95%",
+      "up": true,
       "signals": [
         "ma",
         "om"
       ]
     },
     {
-      "code": "2395",
-      "name": "研華",
-      "changePct": "-0.12%",
-      "up": false,
+      "code": "2464",
+      "name": "盟立",
+      "changePct": "+4.15%",
+      "up": true,
       "signals": [
-        "ma",
-        "om",
         "eps"
       ]
     },
     {
-      "code": "3653",
-      "name": "健策",
-      "changePct": "+3.96%",
+      "code": "2492",
+      "name": "華新科",
+      "changePct": "+7.42%",
       "up": true,
       "signals": [
-        "om",
+        "gc",
         "eps"
       ]
     },
     {
       "code": "3029",
       "name": "零壹",
-      "changePct": "-0.91%",
-      "up": false,
+      "changePct": "+3.96%",
+      "up": true,
       "signals": [
         "ma",
         "eps"
       ]
     },
     {
-      "code": "6526",
-      "name": "達發",
-      "changePct": "+0.80%",
+      "code": "2603",
+      "name": "長榮",
+      "changePct": "+2.15%",
       "up": true,
       "signals": [
         "ma",
@@ -101,31 +90,43 @@
       ]
     },
     {
-      "code": "3661",
-      "name": "世芯-KY",
-      "changePct": "-7.64%",
-      "up": false,
+      "code": "3022",
+      "name": "威強電",
+      "changePct": "+8.70%",
+      "up": true,
       "signals": [
-        "om"
+        "gc"
       ]
     },
     {
       "code": "6285",
       "name": "啟碁",
-      "changePct": "-5.92%",
-      "up": false,
+      "changePct": "+1.15%",
+      "up": true,
       "signals": [
         "eps"
       ]
     },
     {
-      "code": "2603",
-      "name": "長榮",
-      "changePct": "-0.20%",
-      "up": false,
+      "code": "2395",
+      "name": "研華",
+      "changePct": "+3.97%",
+      "up": true,
       "signals": [
+        "gc",
         "ma",
-        "om"
+        "om",
+        "eps"
+      ]
+    },
+    {
+      "code": "3028",
+      "name": "增你強",
+      "changePct": "+0.56%",
+      "up": true,
+      "signals": [
+        "rev",
+        "eps"
       ]
     }
   ],
@@ -133,9 +134,9 @@
     "title": "TOP 10 訊號雷達",
     "subtitle": "技術面轉強名單 · 依綜合訊號強度排序",
     "local": "assets/stockradar/stockradar-ig.png",
-    "drive": "https://drive.google.com/thumbnail?id=1rmzjcKK8EOVEogAWA1KMXLUKE-8U6P_l&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1Ky3rAxv-DWKGZzuRJg9JuHAEkwQXCw8D&sz=w1600"
   },
-  "source": "https://drive.google.com/file/d/1D4Vg_H0-f6JDdgZ5VMm7bX0xV0IBpa9I/view?usp=drivesdk",
-  "note": "本報表所有數據皆為技術面與公開財務資訊之客觀整理，僅供研究參考，不構成任何投資建議或買賣邀約。過去表現不代表未來績效，投資人應自行判斷產業前景、公司體質與市場風險，並自負盈虧。資料日期為 2026.12.28。",
-  "updatedAt": "2026-12-29T13:22:45.230Z"
+  "source": "https://drive.google.com/file/d/13VqhlvyjocRqJeO2GBZNVGxYjIHdDmfW/view?usp=drivesdk",
+  "note": "本報表所有數據皆為技術面與公開財務資訊之客觀整理，僅供研究參考，不構成任何投資建議或買賣邀約。過去表現不代表未來績效，投資人應自行判斷產業前景、公司體質與市場風險，並自負盈虧。資料日期為 2026.12.29。",
+  "updatedAt": "2026-12-29T14:02:09.967Z"
 }
