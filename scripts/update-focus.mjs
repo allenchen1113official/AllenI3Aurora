@@ -29,7 +29,8 @@ import { focusItem as dailypickFocusItem, insertFocus } from "./dailypick/latest
 import { noonFocusItem, insertNoonFocus } from "./noon/noon-core.mjs";
 import { industryFocusItem, insertIndustryFocus } from "./industryflow/site-core.mjs";
 import { listTree, readBlob, packageDates, packageFiles, preferPackage, parseRadarCaption } from "./content-package.mjs";
-import { extractDesc, extractSummary, extractLines, mergeDayFolders } from "./focus-text.mjs";
+import { extractDesc, extractSummary, extractLines } from "./focus-text.mjs";
+import { mergeDayFolders } from "./drive-days.mjs";
 import { parseStockradarTop10, reconcileSignals } from "./stockradar-report.mjs";
 import { parseTaiex, parseTpex, buildNote } from "./heatmap/index-parse.mjs";
 

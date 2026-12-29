@@ -10,6 +10,7 @@
    未設定 GDRIVE_SERVICE_ACCOUNT 或讀取失敗時只做 1、2，不會失敗。
    純邏輯在 report-core.mjs，測試 node --test scripts/prebrief/report.test.mjs。
    ===================================================================== */
+import { dayFolderIds } from "../drive-days.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { parseReport, archiveEntryOf, migrateArchive, upsertArchive, missingDays } from "./report-core.mjs";
 
@@ -45,7 +46,7 @@ async function main() {
   } catch (e) { console.error("無法使用 Drive：" + e.message); return; }
 
   const list = async (q, fields) => (await drive.files.list({
-    q: q + " and trashed=false", fields: `files(${fields})`, pageSize: 200, supportsAllDrives: true, includeItemsFromAllDrives: true,
+    q: q + " and trashed=false", fields: `files(${fields})`, pageSize: 1000, supportsAllDrives: true, includeItemsFromAllDrives: true,
   })).data.files || [];
   const FOLDER = "mimeType='application/vnd.google-apps.folder'";
   const folders = async (name, parentId) => (await list(`name='${name.replace(/'/g, "\\'")}' and '${parentId}' in parents and ${FOLDER}`, "id")).map((f) => f.id);
@@ -65,10 +66,13 @@ async function main() {
   if (todayYmd.length === 8) want.push(todayYmd);
   for (const y of missingDays(arch, have, taipeiYmd())) if (!want.includes(y)) want.push(y);
 
+  let dayFolders = [];
+  try { dayFolders = await list(`'${parent}' in parents and ${FOLDER}`, "id,name"); } catch (e) { console.error("Drive 讀取失敗：" + e.message); return; }
+
   for (const ymd of want) {
     try {
       const files = [];
-      for (const id of await folders(ymd, parent)) files.push(...await list(`'${id}' in parents`, "id,name"));
+      for (const id of dayFolderIds(dayFolders, ymd)) files.push(...await list(`'${id}' in parents`, "id,name"));
       let f = null;
       for (const p of HTML_PATTERNS) { f = files.find((x) => p.test(x.name)); if (f) break; }
       if (!f) { console.log(`${ymd}：資料夾內沒有完整報告 HTML，略過。`); continue; }

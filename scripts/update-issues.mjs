@@ -18,6 +18,7 @@
    授權同 update-focus.mjs：GDRIVE_SERVICE_ACCOUNT（服務帳戶金鑰 JSON 全文）。
    未設定或讀取失敗時，維持現有 data/newsletter-current.json 不變（不會失敗）。
    ===================================================================== */
+import { mergeDayFolders } from "./drive-days.mjs";
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 
@@ -106,7 +107,7 @@ async function main() {
 
   const listChildren = async (q, fields) => {
     const res = await drive.files.list({
-      q: q + " and trashed=false", fields: `files(${fields})`, pageSize: 200,
+      q: q + " and trashed=false", fields: `files(${fields})`, pageSize: 1000,
       supportsAllDrives: true, includeItemsFromAllDrives: true,
     });
     return res.data.files || [];
@@ -137,13 +138,12 @@ async function main() {
       if (!parent) continue;
 
       // 取最近一個 YYYYMMDD 日期資料夾為當期。
-      const dates = (await listChildren(`'${parent}' in parents and mimeType='application/vnd.google-apps.folder'`, "id,name"))
-        .filter((f) => /^\d{8}$/.test(f.name)).sort((a, b) => (a.name < b.name ? 1 : -1));
-      if (!dates.length) continue;
-      const dateYmd = dates[0].name;
+      const day = mergeDayFolders(await listChildren(`'${parent}' in parents and mimeType='application/vnd.google-apps.folder'`, "id,name"), "");
+      if (!day) continue;
+      const dateYmd = day.ymd;
 
       const files = []; // 同一天可能有兩個同名資料夾（Mac 同步＋雲端連接器），一起讀
-      for (const f of dates.filter((x) => x.name === dateYmd)) files.push(...await listChildren(`'${f.id}' in parents`, "id,name,mimeType"));
+      for (const id of day.ids) files.push(...await listChildren(`'${id}' in parents`, "id,name,mimeType"));
 
       // 標題與摘要：自 markdown／文字檔擷取，失敗用預設。
       let title = cad.titleFallback;

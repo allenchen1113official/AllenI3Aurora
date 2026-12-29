@@ -8,6 +8,7 @@
    Drive 補上完整版後自動取代。
    授權同 update-focus.mjs：GDRIVE_SERVICE_ACCOUNT。未設定或讀取失敗時維持現有檔案（不會失敗）。
    ===================================================================== */
+import { folderDays, dayFolderIds } from "../drive-days.mjs";
 import { writeFileSync, readFileSync } from "node:fs";
 import { parseNoonMarkdown, parseNoonCaption, buildNoonJson, mergeArchive } from "./noon-core.mjs";
 import { listTree, readBlob } from "../content-package.mjs";
@@ -37,7 +38,7 @@ async function fromDrive(today) {
   } catch (e) { return stop("服務帳戶金鑰無效：" + e.message); }
 
   const list = async (q, fields) => (await drive.files.list({
-    q: q + " and trashed=false", fields: `files(${fields})`, pageSize: 200,
+    q: q + " and trashed=false", fields: `files(${fields})`, pageSize: 1000,
     supportsAllDrives: true, includeItemsFromAllDrives: true,
   })).data.files || [];
   const childFolder = async (name, parentId) => {
@@ -56,10 +57,9 @@ async function fromDrive(today) {
 
   let dates = [];
   try {
-    dates = (await list(`'${parent}' in parents and mimeType='application/vnd.google-apps.folder'`, "id,name"))
-      .filter((f) => /^\d{8}$/.test(f.name) && f.name <= today).sort((a, b) => (a.name < b.name ? 1 : -1));
-    const recent = [...new Set(dates.map((f) => f.name))].slice(0, 5); // 同一天可能有兩個同名資料夾，以「天」計
-    dates = recent.map((name) => ({ name, ids: dates.filter((f) => f.name === name).map((f) => f.id) }));
+    const folders = await list(`'${parent}' in parents and mimeType='application/vnd.google-apps.folder'`, "id,name");
+    // 同一天可能有兩個資料夾，以「天」計
+    dates = folderDays(folders).filter((d) => d <= today).slice(0, 5).map((name) => ({ name, ids: dayFolderIds(folders, name) }));
   } catch (e) { return stop("Drive 讀取失敗：" + e.message); }
   for (const d of dates) {
     try {
