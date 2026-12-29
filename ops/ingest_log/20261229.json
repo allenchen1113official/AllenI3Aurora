@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_dailypick_20261229",
+      "topic": "dailypick",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_ma-breakout_20261229",
       "topic": "ma-breakout",
       "queueState": "done",
@@ -151,6 +171,20 @@
       "auto": false,
       "producedAt": "2026-12-29T08:13:01+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/29（週二）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_dailypick_20261229",
+      "topic": "dailypick",
+      "date": "20261229",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-29T18:49:56+08:00",
+      "title": "極光日報・每日來一股｜大立光 3008 12 面向健檢 2026/12/29",
       "channels": [
         "fb",
         "ig",
@@ -242,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-29T10:35:29.550Z"
+  "generatedAt": "2026-12-29T11:45:55.854Z"
 }
