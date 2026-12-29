@@ -4,40 +4,40 @@
     {
       "id": "cs_tsm-prebrief_20261229",
       "topic": "tsm-prebrief",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118465993524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dhg9C5pl_ST/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/Dhg9DcoFmo2",
         "error": null
       }
     },
     {
       "id": "cs_daily_20261229",
       "topic": "daily",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118466275524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dhg9YExlzSJ/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/Dhg9YwLlvYS",
         "error": null
       }
     }
@@ -72,5 +72,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-29T01:33:26.193Z"
+  "generatedAt": "2026-12-29T02:09:00.546Z"
 }
