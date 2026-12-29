@@ -1,6 +1,60 @@
 {
- "updatedAt": "2026-12-29T02:44:48+00:00",
+ "updatedAt": "2026-12-29T09:52:56+00:00",
  "items": [
+  {
+   "id": "zhaohua-20261229",
+   "code": "zhaohua",
+   "show": "兆華與股惑仔",
+   "title": "EP1255｜2026年的利空沒解決，但利多也沒消失，底就在這？新舊AI的抉擇，打3折的PCB、還是強恆強的資安、機器人？ft.操盤手 黃豐凱",
+   "url": "https://player.soundon.fm/p/91be014b-9f55-4bf3-a910-b232eda82d11/episodes/a21bb466-1e4a-4b11-8e78-db4252ef8b9f",
+   "published": "2026-12-29",
+   "date": "2026.12.29",
+   "duration": "38 分",
+   "category": "理財",
+   "headline": "利空沒解決、利多也還在：3個觀察點看懂新舊AI資金怎麼輪動",
+   "language": "zh",
+   "summary": [
+    "指數用時間換空間，盤面反覆打底，利空出來跌不動。",
+    "短線資金集中在資安、網通、機器人、生技等新AI應用。",
+    "載板、銅箔基板評價大幅下修，但訂單未見明顯流失。",
+    "觀察點：一月台積電法說、輝達與台積電月線、農曆年後資金。",
+    "來賓提醒要有紀律：週大量低點跌破減碼，站上再加碼。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "盤勢怎麼看",
+      "note": "利空未解，但指數沒有直接破底，國安基金在場，市場用時間換空間，呈現反覆打底。"
+     },
+     {
+      "cue": "舊AI為何弱",
+      "note": "載板、銅箔基板評價被砍，投信停損、外資承接；來賓認為訂單未大減，但仍有人在停損。"
+     },
+     {
+      "cue": "新AI主流",
+      "note": "資安、網通、機器人、生技等應用題材吸金；資安股本小、籌碼集中，容易連續亮燈。"
+     },
+     {
+      "cue": "兩大關鍵觀察",
+      "note": "一月台積電法說的口氣，以及輝達、台積電月線能否勾頭，是舊AI回溫的訊號。"
+     },
+     {
+      "cue": "操作心態",
+      "note": "舊AI不急著砍也不急著追，可抽出部分資金做新題材；漲停多，要清楚自己買什麼。"
+     },
+     {
+      "cue": "紀律與展望",
+      "note": "週大量低點跌破要減碼、週大量高點站上再加碼；明年先觀察到農曆年後資金回流。"
+     }
+    ],
+    "summary": "利空未解但盤勢反覆打底，新AI領漲，舊AI要等關鍵訊號與耐心。"
+   },
+   "cards": {
+    "fb": "assets/podnotes/zhaohua-20261229_FB.png",
+    "ig": "assets/podnotes/zhaohua-20261229_IG.png"
+   },
+   "added": "20261229"
+  },
   {
    "id": "yutinghao-20261229",
    "code": "yutinghao",
@@ -3177,60 +3231,6 @@
    "cards": {
     "fb": "assets/podnotes/caijing-20261214_FB.png",
     "ig": "assets/podnotes/caijing-20261214_IG.png"
-   },
-   "added": "20261214"
-  },
-  {
-   "id": "ailanren-20261214",
-   "code": "ailanren",
-   "show": "AI懶人報",
-   "title": "EP512 – 刪掉 90% 的 harness，Agent 反而更好？Google DeepMind 工程師的實驗｜AI Engineer 演講重點",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/3e7df70f-a44e-4708-8a4c-65f8cd90839b",
-   "published": "2026-12-14",
-   "date": "2026.12.14",
-   "duration": "8 分",
-   "category": "科技",
-   "headline": "刪掉 90% harness，Agent 為何更省？分數同為 70%、每題成本差 3 美元",
-   "language": "zh",
-   "summary": [
-    "Google DeepMind 工程師把 harness 刪掉九成，只留一個 bash 工具",
-    "模型後訓練只看最後的分數，沒人規定它非用哪個工具不可",
-    "約 350 題測四種 harness，分數都約 70%，每題成本 2.33～5.33 美元",
-    "越強的模型越會在一次 bash 呼叫串指令，Carbon 的 token 少一半以上",
-    "每個新模型出來，都該重測一次工具與 system prompt，並加測 token 效率"
-   ],
-   "cornell": {
-    "rows": [
-     {
-      "cue": "harness 是什麼",
-      "note": "包在模型外的一整層：工具定義、system prompt，以及執行工具再把結果丟回模型的迴圈。"
-     },
-     {
-      "cue": "為什麼能刪",
-      "note": "後訓練時模型只看驗證器的最終分數，沒人指定工具；專用工具與 bash 一次改完，分數可以一樣。"
-     },
-     {
-      "cue": "一個 bash 夠嗎",
-      "note": "bash 加很短的 system prompt；subagent 叫自己，計畫與記憶寫進檔案系統。"
-     },
-     {
-      "cue": "四種 harness 實測",
-      "note": "約 350 題、四種 harness，分數都在 70% 左右，每題成本從 2.33 美元到 5.33 美元。"
-     },
-     {
-      "cue": "Demo：Carbon vs Flash",
-      "note": "Carbon 只用 bash，token 少一半以上；3.5 Flash 幾乎沒差，因為它較少串指令。"
-     },
-     {
-      "cue": "接下來怎麼做",
-      "note": "業界轉向 Code Mode；每個新模型出來都重測工具與 system prompt，並測 token 效率。"
-     }
-    ],
-    "summary": "模型越強，harness 越該精簡；只看準確率看不出成本差異。"
-   },
-   "cards": {
-    "fb": "assets/podnotes/ailanren-20261214_FB.png",
-    "ig": "assets/podnotes/ailanren-20261214_IG.png"
    },
    "added": "20261214"
   }
