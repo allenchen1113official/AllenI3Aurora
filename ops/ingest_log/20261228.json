@@ -1009,15 +1009,9 @@
       "id": "cs_industryflow_20261228",
       "topic": "industryflow",
       "date": "20261228",
-      "status": "created",
-      "auto": false,
-      "producedAt": "2026-12-28T23:56:34+08:00",
-      "title": "極光日報・產業資金動能｜電子通路業居冠 2026/12/28",
-      "channels": [
-        "fb",
-        "ig",
-        "th"
-      ]
+      "status": "skipped",
+      "reason": "已核准、發布中或已發布，不覆蓋（如需改稿請在後台處理）",
+      "producedAt": "2026-12-28T23:56:34+08:00"
     },
     {
       "id": "cs_ma-breakout_20261228",
@@ -1143,16 +1137,10 @@
       "id": "cs_txf-flash_20261228",
       "topic": "txf-flash",
       "date": "20261228",
-      "status": "created",
-      "auto": false,
-      "producedAt": "2026-12-28T16:56:00+08:00",
-      "title": "加權震盪收跌 169.68 點、外資小買 14.66 億，台指淨空單減少 852 口：給期貨交易人的 3 個籌碼訊號",
-      "channels": [
-        "fb",
-        "ig",
-        "th"
-      ]
+      "status": "skipped",
+      "reason": "已核准、發布中或已發布，不覆蓋（如需改稿請在後台處理）",
+      "producedAt": "2026-12-28T16:56:00+08:00"
     }
   ],
-  "generatedAt": "2026-12-29T13:00:39.600Z"
+  "generatedAt": "2026-12-29T13:08:24.759Z"
 }
