@@ -1,5 +1,18 @@
 [
   {
+    "no": "heatmap-20261224",
+    "kind": "熱力圖",
+    "date": "2026.12.24",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.24",
+    "cover": "https://drive.google.com/thumbnail?id=1n9O9O-k3PXOq3mw6kmpEt4u2S1bJhzaW&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1n9O9O-k3PXOq3mw6kmpEt4u2S1bJhzaW&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=1n9O9O-k3PXOq3mw6kmpEt4u2S1bJhzaW&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=1VUHjKOHU_Xi-r9nUGRg6g5Mr6RR1DMAc&sz=w1600",
+    "summary": "加權指數收38,040.02點、漲768.89點（+2.06%），成交值5,732億元，電子權值股與AI伺服器、PCB族群領漲，記憶體與CPO概念股偏弱。，焦點：台積電(2330)收2,120元、+2.66%；台達電(2308)+4.55%；聯發科…",
+    "items": 2
+  },
+  {
     "no": "heatmap-20261223",
     "kind": "熱力圖",
     "date": "2026.12.23",
