@@ -4,9 +4,9 @@
   "asOf": "2026.12.29",
   "title": "艾倫極光日報",
   "subtitle": "每日科技與生活動態",
-  "summary": "【日報】艾倫極光日報｜2026.12.29 科技、旅行、攝影與音樂的每日精選速報，用三分鐘掌握今天最值得知道的動態。洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+  "summary": "【日報】艾倫極光日報｜2026.12.29 要空拍跨年夜的人請注意：臺北市政府周邊半徑 2 公里，12/31 凌晨 0 點起禁飛到 1/1 清晨 5 點。網球方面，Djokovic 與 Musetti 爭奪 Six Kings Slam 冠軍，臺灣時間 12/31 凌晨 2:00 後開打。美國 FCC 定案禁售部分 DJI 換牌產品，… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
   "hashtags": "#艾倫極光日報 #日報 #智慧農業 #智慧家庭 #無人機 #冰島旅行 #攝影 #薩克斯風 #網球 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
-  "focusNote": "美國無人機政策同時有鬆有緊：超視距飛行的 Part 108 規則通過白宮審查，但尚未公布或生效；FCC 則將禁止極飛 XAG 農噴機與 9 家 DJI 貼牌業者的新品銷售。冰島北部今天強風降雪，長途自駕宜延後。Six Kings Slam 則在臺灣時間 12/28 凌晨開打。",
+  "focusNote": "要空拍跨年夜的人請注意：臺北市政府周邊半徑 2 公里，12/31 凌晨 0 點起禁飛到 1/1 清晨 5 點。網球方面，Djokovic 與 Musetti 爭奪 Six Kings Slam 冠軍，臺灣時間 12/31 凌晨 2:00 後開打。美國 FCC 定案禁售部分 DJI 換牌產品，已合法購買的人仍可使用。",
   "sections": [
     {
       "tag": "農業",
@@ -14,19 +14,19 @@
       "title": "智慧農業",
       "items": [
         {
-          "text": "美國 FCC 下禁售令：極飛 XAG 農噴機與 9 家 DJI 貼牌業者：12/22 發布，登上聯邦公報 60 天後生效；現有機主可繼續飛行，但受管制的零件不得進口或販售。某登錄平台的 11,780 架農用無人機中，XAG 約占 9%。",
-          "sourceName": "DroneXL",
-          "source": "https://dronexl.co/2026/12/23/fcc-bans-dji-white-label-drones-xag-imports/"
+          "text": "越南咖啡小農：滴灌再加天氣指數保險：以色列 Netafim 與夥伴在得農省推出方案，涵蓋 100 公頃，遇乾旱、雨量異常或高溫時保障農民收入。另一項得樂省評估顯示，與噴灌相比，生產每公噸咖啡的用水少約 56%。",
+          "sourceName": "VietnamPlus",
+          "source": "https://en.vietnamplus.vn/israeli-firm-partners-with-vietnam-to-advance-smart-agriculture-post357912.vnp"
         },
         {
-          "text": "白宮備忘錄：優先推廣 AI 噴灑機、土壤感測器與自主除草：12/23 簽發，要求農業部擴大聯邦貸款等協助，讓中小型家庭農場購置先進農機，並減少對肥料的依賴；文件未列出金額。",
-          "sourceName": "白宮",
-          "source": "https://whitehouse.gov/presidential-actions/2026/12/continuing-to-promote-pro-science-pro-farmer-agricultural-practices-and-research"
+          "text": "RC FarmBot：替現有曳引機加裝遙控，不用改車：用致動器操作離合器、煞車、方向盤與換向桿，可遙控，也能沿導引路線半自動行駛，操作者隨時可接手。售價 30,500 英鎊，目前只做了 3 套；報導未提到障礙物偵測。",
+          "sourceName": "Farmers Weekly",
+          "source": "https://fwi.co.uk/machinery/tractors/rc-farmbot-takes-mechanical-approach-to-tractor-automation"
         },
         {
-          "text": "冰島撥款 2.08 億克朗，補助 23 項溫室節能計畫：預估每年省電 18.5 GWh，約等於 4,600 戶家庭用電。補助上限為合格成本的 40%，每位申請者最多 2,000 萬克朗。",
-          "sourceName": "Iceland Review",
-          "source": "https://www.icelandreview.com/news/iceland-greenhouse-energy-efficiency-grants-december-2026/"
+          "text": "美國起司農場 Jasper Hill 試用小農版 AI：與矽谷新創 FarmBot Tech 合作，測試用 NASA 衛星資料看土壤狀況，並用語音整理每日紀錄與法規文件。產品還在開發，上市時間未定。",
+          "sourceName": "NHPR",
+          "source": "https://nhpr.org/2026-12-28/cheesemaker-ai-technology-rural-communities"
         }
       ]
     },
@@ -36,19 +36,19 @@
       "title": "智慧家庭 / IoT",
       "items": [
         {
-          "text": "Shelly 八款 Gen4 裝置可試用 Matter over Thread：12/23 推出 2.3.0-beta2 測試韌體，需有 Thread 邊界路由器。切換會清除多數設定、須重新配對，且 Wi-Fi 會關閉；重要迴路建議等正式版。",
-          "sourceName": "matterhome.io",
-          "source": "https://matterhome.io/news/shelly-gen4-matter-over-thread-beta"
+          "text": "IKEA DUBBELKISEL：櫥櫃燈換個驅動器就能接 Matter：英國售價 15 英鎊、美國 29.99 美元，一個最多帶 8 盞燈、合計 30W。家裡要先有 Thread 邊界路由器，而且只能接 IKEA 自家接頭的燈，不支援其他品牌燈條。",
+          "sourceName": "Smart Home Addict",
+          "source": "https://smarthomeaddict.co.uk/2026/12/ikea-dubbelkisel-matter-thread-led-driver-uk/"
         },
         {
-          "text": "The Verge 年度檢討：2026 智慧家庭「光說不練」：Alexa Plus、Gemini for Home 與 Siri AI 變得更會聊天，卻仍缺乏對居家環境的理解；開關燈、計時已穩定，最實用的進步是 AI 攝影機的畫面描述。",
-          "sourceName": "TechBytes（轉述 The Verge）",
-          "source": "https://techbytes.app/posts/the-smart-home-in-2026-was-all-talk"
+          "text": "飛利浦仿天窗吸頂燈，傳 2027 年推出 Hue 版：今年 6 月上市的 Skylight 能模擬天空光線，但沒有智慧功能。Hue Blog 指出，Signify 正在開發外觀相同的智慧版，將支援 Hue 與主要智慧家庭平台。",
+          "sourceName": "AppleInsider",
+          "source": "https://appleinsider.com/articles/26/12/28/new-ikea-controller-hue-skylight-is-coming-and-best-devices-of-2026-on-smart-home-insider"
         },
         {
-          "text": "HomePod mini 2 透過 27.3 更新獲得 Siri AI 測試版：Apple 於 12/14 推出，一句話就能同時操作多個配件與場景；更新說明未提到 Matter 或 Thread，歐盟仍無法使用 Siri AI。",
-          "sourceName": "matterhome.io",
-          "source": "https://matterhome.io/news/apple-27-3-updates-homepod-mini-2-siri-ai-home-collection"
+          "text": "實際住家經驗：Matter 新裝置可以和 Zigbee 並存：作者用 Home Assistant 加一支獨立的 Thread 接收器，原有 40 多個 Zigbee 裝置都不用動。他的心得是：簡單感測器用哪種都行，燈光進階功能仍是 Zigbee 較完整。",
+          "sourceName": "Markus Haack",
+          "source": "https://markus-haack.com/jama-villa-2026"
         }
       ]
     },
@@ -58,19 +58,19 @@
       "title": "無人機系統",
       "items": [
         {
-          "text": "美國 Part 108 超視距規則通過白宮審查，內容有修改：審查於 12/22 結束，但修改處未公開，規則也尚未公布或生效；業者目前仍須逐案申請。聯邦公報下次更新待公布文件是美東 12/28 上午。",
-          "sourceName": "DroneXL",
-          "source": "https://dronexl.co/2026/12/24/part-108-clears-white-house-review-with-changes/"
+          "text": "臺北跨年禁飛：市政府周邊半徑 2 公里：12/31 凌晨 0 點起，到 1/1 清晨 5 點為止，不是只有放煙火時才禁飛。其他縣市範圍不同，出門前請先查民航局的無人機圖資。",
+          "sourceName": "復興高中轉知臺北市政府公告](https://www.fhsh.tp.edu.tw/news/%E3%80%8C%E8%87%BA%E5%8C%97%E6%9C%80high%E6%96%B0%E5%B9%B4%E5%9F%8E-2027%E8%B7%A8%E5%B9%B4%E6%99%9A%E6%9C%83%E3%80%8D%E7%A6%81%E6%AD%A2%E9%81%99%E6%8E%A7%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%A3%9B/)　[來源：民航局",
+          "source": "https://drone.caa.gov.tw/"
         },
         {
-          "text": "愛達荷州 Nampa 市暫停受理新的無人機配送據點：市議會 12/21 全票通過，為期 182 天；居民反映噪音、隱私與安全問題。Amazon 既有配送不受影響，波特蘭日前也通過 120 天的類似措施。",
-          "sourceName": "DroneLife",
-          "source": "https://dronelife.com/2026/12/23/nampa-drone-delivery-moratorium/"
+          "text": "美國 FCC 定案：禁止進口與販售 DJI 換牌產品：點名 Xtra、Anzu Robotics 等 9 家公司的部分相機與無人機，刊登聯邦公報後有 60 天緩衝。已合法購買的人可以繼續使用。",
+          "sourceName": "PetaPixel",
+          "source": "https://petapixel.com/2026/12/28/fcc-finalizes-import-and-sales-ban-on-rebranded-dji-products-including-xtra/"
         },
         {
-          "text": "DJI 對 FCC 的訴訟：法院排定 2 月處理緊急聲請：第九巡迴法院把 DJI 要求 FCC 儘速裁決的聲請排入 2027 年 2 月；FCC 則表示，打算在 2 月底前就管制清單一案做出決定。",
-          "sourceName": "DroneXL",
-          "source": "https://dronexl.co/2026/12/24/dji-ninth-circuit-stays-lawsuit-expedites-mandamus-february-2027/"
+          "text": "美國超視距新規還沒公布，一人多機許可先增加：Part 108 已在 12/22 通過白宮審查，但到 12/28 仍未刊登公報。7/10 以來，FAA 已核發 59 件「一人操控多架、超視距飛行」的個案許可，其中 24 件是換發。",
+          "sourceName": "Drone Intelligence",
+          "source": "https://droneintelligence.ai/insights/part-108-clears-white-house-review"
         }
       ]
     },
@@ -80,19 +80,19 @@
       "title": "冰島旅行",
       "items": [
         {
-          "text": "耶誕節冰島北部強風降雪，長途自駕先緩一緩：氣象局預報 25 日清晨起北部西南風每秒 15–23 公尺，有雪或雨雪。旅遊媒體建議下午以後再上路，北部山路留到週六；行前查 umferdin.is。",
-          "sourceName": "Deep Arrival",
-          "source": "https://deeparrival.com/news/iceland-severe-gales-christmas-eve-ring-road-december-24-25-2026/"
+          "text": "雷克雅維克跨年夜：全市 10 處營火，多在 20:30 點燃：免費參加，但風速超過每秒 10 公尺就取消，當天中午前會確認。公車末班約 15:00，晚上沒有班次，請先訂計程車或選走得到的地點。",
+          "sourceName": "Iceland Highlights](https://www.iceland-highlights.com/new-years-eve-bonfires-reykjavik/)　[來源：All Things Nordic",
+          "source": "https://all-things-nordic.com/2026/12/27/reykjavik-prepares-for-ten-new-years-eve-bonfires-and-a-landmark-winter-run/"
         },
         {
-          "text": "阿克雷里 Hlíðarfjall 滑雪場 12/23 開放：首日開放下層區域的 4 條纜索設施，上層仍關閉。積雪偏薄，雪下可能藏有岩石；耶誕假期的開放狀況請先查滑雪場當日公告。",
-          "sourceName": "Iceland Review",
-          "source": "https://www.icelandreview.com/news/hlidarfjall-akureyri-ski-season-opens-december-2026/"
+          "text": "阿克雷里滑雪場纜椅故障，受困遊客全數獲救：Hlíðarfjall 的纜椅 12/27 上午停擺，搜救隊約一小時內把人全部接下來。初報 44 人，搜救單位後來更正為 30 人。想去滑雪，請先確認纜椅是否恢復營運。",
+          "sourceName": "RÚV",
+          "source": "https://www.ruv.is/english/2026-12-28-ski-lift-breakdown-leaves-30-people-stranded-497069"
         },
         {
-          "text": "Icelandair 飛行員投票通過新約，效期到 2028 年底：12/22 公布結果，確認 12/11 達成的協議，當時工會已取消預定罷工。勞資面趨於穩定，但航班仍可能受天候影響。",
-          "sourceName": "Iceland Review",
-          "source": "https://www.icelandreview.com/news/icelandair-pilots-ratify-agreement-december-2026/"
+          "text": "草帽山配「飛碟雲」，拿下國際風景攝影獎：德國攝影師 Carl Thomas Loveall 拍下莢狀雲罩在 Kirkjufell 山頂的畫面，獲國際年度風景攝影師大賽雲景特別獎。這座山位在冰島西部的 Grundarfjörður。",
+          "sourceName": "Visit West Iceland",
+          "source": "https://www.west.is/en/moya/news/kirkjufell-west-iceland-landscape-photography-international-landscape-photographer-of-the-year-grundarfjordur-iceland-photography"
         }
       ]
     },
@@ -102,19 +102,19 @@
       "title": "攝影",
       "items": [
         {
-          "text": "AI 影像氾濫，攝影師開始「自證清白」：常見做法有三種：保留 RAW 檔、分享拍攝花絮，或用手機翻拍相機螢幕上的同一畫面。作者建議，平時就順手留下幾張拍攝過程的紀錄。",
+          "text": "DJI SkyPixel 攝影大賽開始收件，總獎值逾 26 萬美元：分風景、人物兩類，照片和影片都收，空拍與手持作品一起評比，禁用 AI 生成內容。2027/4/16 截止，5/25 公布得獎名單；器材限制請看官方規則。",
+          "sourceName": "DroneXL",
+          "source": "https://dronexl.co/2026/12/28/dji-skypixel-12th-contest-260000-prizes/"
+        },
+        {
+          "text": "花豹躍過鱷魚血口：關鍵是手指沒離開快門：嚮導兼攝影師 Aaron Pincus 在南非克魯格拍花豹跳石時，尼羅鱷突然撲出。他來不及反應，只是按住快門連拍，留下這組照片。",
           "sourceName": "PetaPixel",
-          "source": "https://petapixel.com/2026/12/22/in-2026-being-a-photographer-means-proving-youre-real/"
+          "source": "https://petapixel.com/2026/12/28/photographer-captures-heart-stopping-moment-leopard-leaps-over-crocodile-to-escape-its-jaws/"
         },
         {
-          "text": "Panasonic Lumix S1H 在日本通路列為停產：Kitamura Camera 與 Map Camera 都已更新標示，後者仍有少量庫存。這台 2019 年的全片幅機以錄影見長，據報是首款獲 Netflix 認可拍攝原創作品的無反相機。",
-          "sourceName": "Photo Rumors",
-          "source": "https://photorumors.com/2026/12/23/panasonic-lumix-s1h-camera-is-now-listed-as-discontinued-in-japan/"
-        },
-        {
-          "text": "Canon 日本月底終止四款舊相機的維修服務：包括 PowerShot SX620 HS、SX430，以及 IXUS 175、185，都是 2016–2017 年機種。手邊還有這些相機、想送修的人，請先向當地 Canon 確認期限。",
-          "sourceName": "Digital Camera World",
-          "source": "https://www.digitalcameraworld.com/cameras/compact-cameras/rip-canon-is-killing-a-bunch-of-compact-cameras-this-month"
+          "text": "自己做底片沖洗機：PanterLA 1.1 開源圖紙：可沖黑白、C-41 彩色負片與 E-6 正片，機器負責控溫和轉動，藥水要自己倒。共有 37 個 3D 列印零件，約印 38 小時；只限非商業使用。",
+          "sourceName": "PetaPixel",
+          "source": "https://petapixel.com/2026/12/28/you-can-build-this-open-source-film-processor-at-home/"
         }
       ]
     },
@@ -124,19 +124,19 @@
       "title": "薩克斯風",
       "items": [
         {
-          "text": "《迴響》陳品樺薩克斯風獨奏會，1/10 國家演奏廳：與鋼琴家王亞文合作，曲目含 Karel Husa《Postcard from Home》、多首臺灣首演作品，以及一首委託創作的世界首演。",
-          "sourceName": "OPENTIX",
-          "source": "https://www.opentix.life/event/2102676808717668353"
+          "text": "《眾聲匯聚》1/3 兩廳院：三個世代的薩克斯風合奏：米特菁英、青年與青少年團同台，下午 2:30 在國家兩廳院演奏廳登場。曲目有葛里格《霍爾堡組曲》與伯恩斯坦《坎迪德序曲》，張晏瑋擔任獨奏。",
+          "sourceName": "WeKengo",
+          "source": "https://wekengo.tw/event/QbeIA4/zhong-sheng-hui-ju-mi-te-jing-ying-pei-xun-ji-hua-nian-du-yi"
         },
         {
-          "text": "音準練習：每天 5 分鐘，跟著持續音吹長音：先花 2 分鐘對準同一個音，聽到「哇哇」的拍音就調整氣流與嘴型；再用 1 分鐘吹五度、三度、二度，最後 2 分鐘慢速音階（10/23 文章）。",
-          "sourceName": "James Sax Corner",
-          "source": "https://www.jamessaxcorner.com/blog/long-tones-with-a-drone-the-5-minute-routine-that-fixes-your-intonation"
+          "text": "聆賞推薦：四支薩克斯風即興的《Reed Conclave》：Ivo Perelman 吹次中音，另有上低音、加了特殊裝置的高音，以及少見的 stritch。全程沒有樂譜，也不打暗號，只靠彼此聆聽。",
+          "sourceName": "Something Else!",
+          "source": "https://somethingelsereviews.com/2026/12/28/improvising-saxophone-master-ivo-perelman-dishes-on-his-new-all-sax-quartet-album-reed-conclave-something-else-interview-part-2-of-3"
         },
         {
-          "text": "第 9 屆 Adolphe Sax 國際大賽：預選影片 2/24 截止：2027/10/25–11/6 在比利時迪南舉行，限 1997/1/1 以後出生者參加；六位決賽者將與列日皇家愛樂合作，獎金 3,000 至 10,000 歐元。",
+          "text": "音準練習：先聽，再看調音器：每個音吹長音，請人記下偏高或偏低，做成自己的「音準地圖」；再跟著持續音微調。用氣息、口腔形狀與嘴型修正，不要靠移動吹嘴（9 月文章）。",
           "sourceName": "Institut de Musique de Paris",
-          "source": "https://institutdemusiquedeparis.com/en/the-international-adolphe-sax-competition-in-dinant/"
+          "source": "https://institutdemusiquedeparis.com/en/how-to-improve-saxophone-intonation/"
         }
       ]
     },
@@ -146,19 +146,19 @@
       "title": "網球",
       "items": [
         {
-          "text": "Six Kings Slam 開打時間：臺灣 12/28 凌晨 0:30：首戰 Medvedev 對 Musetti，Zverev 對 Ruud 不早於 2:00；Alcaraz、Djokovic 12/29 凌晨登場，決賽 12/31 不早於 2:00。Netflix 直播（時間由美東換算）。",
-          "sourceName": "EssentiallySports",
-          "source": "https://www.essentiallysports.com/tennis-news-carlos-alcaraz-novak-djokovic-elena-rybakina-more-full-tennis-schedule-before-the-twenty-twenty-seven-season-begins/"
+          "text": "Six Kings Slam 決賽：Djokovic 對 Musetti：Musetti 以 6-4、7-5 擊敗 Alcaraz，Djokovic 以 6-3、6-4 擊敗世界第一 Zverev。決賽最早在臺灣時間 12/31 凌晨 2:00 開打，Netflix 直播，冠軍獎金 600 萬美元。",
+          "sourceName": "Forbes](https://www.forbes.com/sites/adamzagoria/2026/12/28/djokovic-dominates-world-no-1-zverev-will-play-for-6m-prize-in-six-kings-slam-final/)　[來源：Bleacher Report",
+          "source": "https://bleacherreport.com/articles/25549880-six-kings-slam-2026-semis-scores-bracket-results-highlights-and-final-schedule"
         },
         {
-          "text": "Draper 確定缺席 2027 澳網：左臂傷勢恢復中，不想一復出就打五盤三勝；他預計 1 月中下旬在歐洲開季，再逐步加量。這將是他連續第五項缺席的大滿貫。",
-          "sourceName": "TennisUpToDate",
-          "source": "https://tennisuptodate.com/atp/christmas-eve-blow-for-british-tennis-as-jack-draper-confirms-withdrawal-from-fifth-consecutive-grand-slam"
+          "text": "United Cup 元旦開打，18 國混合團體賽：1/1–10 在伯斯與雪梨舉行，衛冕軍波蘭首戰瑞士，但 Swiatek 這次不參加。頭號種子美國由 Gauff 與 Shelton 領軍，決賽 1/10 在雪梨。",
+          "sourceName": "Tennisnerd",
+          "source": "https://www.tennisnerd.net/news/united-cup-2027-preview-teams-groups-and-matches-to-watch/71394"
         },
         {
-          "text": "運動傷害專家：網球傷兵潮多屬「負荷問題」：Kitman Labs 創辦人 Stephen Smith 指出，骨骼需要時間適應負荷，現行賽程卻沒留下足夠的恢復期；Draper 的手臂與 Sinner 的髂脛束傷勢都屬此類。",
-          "sourceName": "Tennis365",
-          "source": "https://www.tennis365.com/tennis-features/leading-expert-warns-tennis-injury-crisis-worse-interview-alcaraz-sinner-raducanu"
+          "text": "護肩練習：一條彈力帶，每週兩次、每次 10 分鐘：手肘貼身的外旋和雙手拉開彈力帶各 3 組 15 下，靠牆滑手 3 組 10 下，俯臥 Y 字上舉 3 組 12 下。肩膀已經會痛的人，請先看醫師或物理治療師（8 月文章）。",
+          "sourceName": "Claire Carter Tennis",
+          "source": "https://clairecartertennis.com/tennis-fitness-off-court-training/"
         }
       ]
     }
@@ -186,17 +186,17 @@
     }
   ],
   "highlights": [
-    "美國 FCC 下禁售令",
-    "Shelly 八款 Gen4 裝置可試用 Matter over Thread",
-    "美國 Part 108 超視距規則通過白宮審查，內容有修改",
-    "耶誕節冰島北部強風降雪，長途自駕先緩一緩"
+    "越南咖啡小農",
+    "IKEA DUBBELKISEL",
+    "臺北跨年禁飛",
+    "雷克雅維克跨年夜"
   ],
   "cover": {
     "title": "今日日報封面",
-    "local": "assets/rabbit-reading.jpeg",
-    "drive": ""
+    "drive": "",
+    "local": "assets/rabbit-reading.jpeg"
   },
-  "source": "https://docs.google.com/document/d/1-AgePV8TBg_oTqBHoeFasDBl_9h-dtsZrM_EJTuD7aE/edit?usp=drivesdk",
+  "source": "https://docs.google.com/document/d/1V6UXrNELCb6_lLCYYcWfDMddsznlDn0o/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
   "note": "每日日報彙整科技與生活動態，每則附原始來源連結。完整內容以 Google Drive 當日日報原文為準；本頁為一頁式彙整呈現。",
-  "updatedAt": "2026-12-29T02:01:06.570Z"
+  "updatedAt": "2026-12-29T13:09:42.385Z"
 }
