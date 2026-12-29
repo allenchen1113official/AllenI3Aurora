@@ -54,7 +54,7 @@ test("buildFlow：不收未來日期，壞掉的一期略過，圖卡用 _publis
   assert.deepEqual(d.latest.cards, [`https://raw.githubusercontent.com/o/r/content/${R}/20261228/_publish/${encodeURIComponent("圖")}.jpg`]);
 });
 
-test("今日關注動態卡片：排在熱力圖之後、冪等，電子報五主題不受影響", () => {
+test("今日關注動態卡片：排在熱力圖之後、冪等，並是電子報日報的訂閱主題 flow", () => {
   const d = { latest: { ymd: "20261228", date: "2026.12.28", ...parseFlowFb(FB) } };
   const it = industryFocusItem(d, "20261229");
   assert.equal(it.link, FLOW_PAGE);
@@ -66,7 +66,7 @@ test("今日關注動態卡片：排在熱力圖之後、冪等，電子報五�
   assert.equal(insertIndustryFocus(once, it).length, 4);
   assert.deepEqual(insertIndustryFocus([{ tag: "選股" }], it).map((x) => x.tag), ["產業", "選股"]);
   assert.equal(industryFocusItem({}, "20261228"), null);
-  assert.equal(focusItems({ items: [it] }).length, 0);
+  assert.deepEqual(focusItems({ items: [it] }).map((x) => x.k), ["flow"]);
 });
 
 test("送審包備援：日期較新、或同日 Drive 資料夾不齊全才採用", () => {
