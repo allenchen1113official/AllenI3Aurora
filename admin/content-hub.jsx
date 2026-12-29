@@ -1410,10 +1410,10 @@ function HubPlatforms({ list, meta, reload }) {
    06 YouTube 轉錄進度（常看 YouTube 重點筆記）
    資料：Firestore aurora_ops/ytnotes_progress（管理者唯讀）← social-publish.yml 每 2 分鐘
    以 scripts/ytnotes/sync-progress.mjs 讀 Drive notes/youtube/_engine/progress.json（Mac mini ytnotes.py 寫）。
-   流程：排隊中 → 轉錄中（各階段）→ 草稿完成（等 Claude 筆記排程 10:17／21:17）→ 已送審 → PilotOne 審核／發布。
+   流程：排隊中 → 轉錄中（各階段）→ 草稿完成（等雲端筆記排程 ytnotes.yml 07:37／12:37／18:37／22:37）→ 已送審 → PilotOne 審核／發布。
    ===================================================================== */
 const YTP_DOC = "aurora_ops/ytnotes_progress";
-const YTP_NOTE_TIMES = [[10, 17], [21, 17]]; // Claude 排程 trig_01FQDvHmuqhvUm1MbFNNq2D9（CRON_TZ=Asia/Taipei 17 10,21 * * *）
+const YTP_NOTE_TIMES = [[7, 37], [12, 37], [18, 37], [22, 37]]; // 台北時間，須與 scripts/ytnotes/slot.mjs 的 SLOTS（ytnotes.yml cron）一致
 const YTP_STEPS = [["meta", "讀取資訊"], ["download", "下載音訊"], ["lang", "判斷語言"], ["transcribe", "轉錄"], ["second", "第二意見"], ["write", "寫入草稿"]];
 const YTP_ST = {
   processing: { label: "轉錄中", color: "var(--info)", bg: "var(--info-soft)" },
@@ -1432,20 +1432,26 @@ const ytpFor = (iso, now) => { const t = Date.parse(iso || ""); if (!isFinite(t)
   return m < 1 ? "不到 1 分鐘" : m < 60 ? m + " 分鐘" : Math.floor(m / 60) + " 小時 " + (m % 60) + " 分"; };
 const ytpDur = (sec) => { sec = Number(sec) || 0; if (!sec) return "—"; const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
   return h ? h + ":" + p2(m) + ":" + p2(s) : m + ":" + p2(s); };
-/* 下一次 Claude 筆記排程（台北時間） */
+/* 下一次雲端筆記排程（台北時間） */
 function ytpNextNote(now) {
   const base = tpMidnight(now);
   for (let d = 0; d < 2; d++) for (const [h, m] of YTP_NOTE_TIMES) { const t = base + d * DAY + (h * 60 + m) * 60000; if (t > now) return t; }
   return base + DAY + (YTP_NOTE_TIMES[0][0] * 60 + YTP_NOTE_TIMES[0][1]) * 60000;
 }
-/* 健康判斷：引擎心跳（running 每 60 秒、idle 每 15 分鐘）＋伺服器同步（每 2 分鐘） */
+/* 健康判斷：先看同步心跳 checkedAt（輪詢每 8～10 分鐘更新一次，與內容有沒有變無關），再看引擎回報 updatedAt
+   （running 每 60 秒、idle 每 15 分鐘）。syncedAt 只在內容變動時更新，不能拿來判斷輪詢是否停了；
+   還沒有 checkedAt 的舊文件略過同步判斷。 */
 function ytpHealth(p, now) {
   if (!p) return { tone: "rejected", label: "尚無資料", tip: "Mac mini 引擎更新後，第一次執行就會出現進度。" };
-  const beat = now - Date.parse(p.updatedAt || ""), sync = now - Date.parse(p.syncedAt || "");
-  if (!(sync < 15 * 60000)) return { tone: "failed", label: "同步中斷", tip: "超過 15 分鐘沒有同步：social-publish 常駐輪詢可能停了（看「排程監控」）。" };
+  const beat = now - Date.parse(p.updatedAt || "");
+  if (p.checkedAt && !(now - Date.parse(p.checkedAt) < 30 * 60000)) return { tone: "failed", label: "同步中斷",
+    tip: "雲端超過 30 分鐘沒有讀到進度檔：social-publish 常駐輪詢可能停了，或讀取 Google Drive 失敗（看「排程監控」）。" };
   const running = p.engine && p.engine.state === "running";
   if (running && !(beat < 10 * 60000)) return { tone: "failed", label: "可能卡住", tip: "轉錄中但超過 10 分鐘沒有心跳：Mac mini 可能睡眠、離線，或 Google Drive 暫停同步。" };
-  if (!running && !(beat < 35 * 60000)) return { tone: "failed", label: "引擎沒回報", tip: "超過 35 分鐘沒有回報：launchd 可能沒在跑，請在 Mac mini 執行 _engine/install.sh。" };
+  if (!running && !(beat < 35 * 60000)) return { tone: "failed", label: "Mac mini 沒回報",
+    tip: `最後回報 ${ytpAgo(p.updatedAt, now)}，雲端讀到的進度檔一直沒有更新。請在 Mac mini 依序檢查：`,
+    steps: ["Google Drive 電腦版：是否開啟、已登入，且同步沒有暫停或錯誤", "Mac mini：是否已登入使用者帳號、沒有進入睡眠",
+      "轉錄引擎：Drive 正常後仍沒回報，在終端機執行 launchctl kickstart -k gui/$(id -u)/official.allen.ytnotes；找不到服務就重跑 _engine/install.sh"] };
   return running ? { tone: "scheduled", label: "執行中", tip: "Mac mini 正在處理佇列。" } : { tone: "published", label: "閒置・待命", tip: "每 15 分鐘檢查一次佇列。" };
 }
 /* 對照 PilotOne 草稿：ingest 建立的 id 為 cs_yt-<影片ID>_<YYYYMMDD> */
@@ -1740,10 +1746,13 @@ function HubYtProgress({ list }) {
         <Kpi label="Mac mini 引擎" value={<StTag st={h.tone} text={h.label} />} sub={<span title={h.tip}>最後回報 {ytpAgo(p.updatedAt, now)}{p.host ? " · " + p.host : ""}</span>} />
         <Kpi label="排隊中" value={c.queued || 0} sub={e.state === "running" ? `本輪已處理 ${e.processed || 0} 支` : e.endedAt ? "上一輪結束 " + ytpAgo(e.endedAt, now) : "每 15 分鐘檢查佇列"} />
         <Kpi label="草稿完成・待筆記" value={c.drafted || 0} sub={"下一次筆記排程 " + tpMdHm(new Date(next).toISOString())} />
-        <Kpi label="已送審（14 日）" value={c.done || 0} sub={"失敗 " + (c.failed || 0) + " · 同步 " + ytpAgo(p.syncedAt, now)} tone={c.failed ? "var(--danger)" : undefined} />
+        <Kpi label="已送審（14 日）" value={c.done || 0} sub={"失敗 " + (c.failed || 0) + (p.checkedAt ? " · 雲端檢查 " + ytpAgo(p.checkedAt, now) : "")} tone={c.failed ? "var(--danger)" : undefined} />
       </section>
 
-      {h.tone === "failed" ? <div role="alert" style={{ ...card, padding: "12px 16px", borderColor: "var(--danger)", background: "var(--danger-soft)", color: "var(--danger)", fontSize: 13.5 }}>{h.tip}</div> : null}
+      {h.tone === "failed" ? <div role="alert" style={{ ...card, padding: "12px 16px", borderColor: "var(--danger)", background: "var(--danger-soft)", color: "var(--danger)", fontSize: 13.5, lineHeight: 1.7 }}>
+        {h.tip}
+        {h.steps ? <ol style={{ margin: "6px 0 0", paddingLeft: 22, overflowWrap: "anywhere" }}>{h.steps.map((s) => <li key={s}>{s}</li>)}</ol> : null}
+      </div> : null}
 
       <section style={{ ...card, padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
         <SecHead title="目前處理中" />

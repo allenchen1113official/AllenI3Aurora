@@ -134,3 +134,44 @@ test("接線：失敗原因分類在引擎與面板是同一組規則；會員�
   assert.match(hub, /const saveEdit = async/);
   assert.ok(!hub.includes("下載失敗多半是 yt-dlp 過舊"));
 });
+
+/* ---------- 同步心跳與健康判斷（2026-12-29） ---------- */
+import { heartbeatDue, HEARTBEAT_MS } from "./sync-progress.mjs";
+import { SLOTS } from "./slot.mjs";
+
+const hubSrc = () => read("admin/content-hub.jsx");
+const loadHealth = () => {
+  const src = hubSrc();
+  const ago = src.match(/const ytpAgo = [\s\S]*?\n\};/)[0], fn = src.match(/function ytpHealth\(p, now\) \{[\s\S]*?\n\}/)[0];
+  return new Function(`${ago}\n${fn}\nreturn ytpHealth;`)();
+};
+
+test("heartbeatDue：沒有心跳或滿間隔才寫；心跳不算內容變動", () => {
+  const now = Date.parse("2026-12-28T16:00:00Z"), at = (ms) => new Date(now - ms).toISOString();
+  assert.equal(heartbeatDue(null, now), true);
+  assert.equal(heartbeatDue({ syncedAt: at(0) }, now), true);
+  assert.equal(heartbeatDue({ checkedAt: at(HEARTBEAT_MS - 1000) }, now), false);
+  assert.equal(heartbeatDue({ checkedAt: at(HEARTBEAT_MS) }, now), true);
+  const a = slimProgress(sample());
+  assert.equal(a.checkedAt, a.syncedAt);
+  assert.equal(changed(a, { ...a, checkedAt: "later" }), false);
+});
+
+test("面板健康判斷：輪詢正常但 Mac mini 停止回報時，不可怪罪 social-publish", () => {
+  const health = loadHealth(), now = Date.parse("2026-12-28T16:00:00Z"), ago = (min) => new Date(now - min * 60000).toISOString();
+  const doc = (o) => ({ engine: { state: "idle" }, updatedAt: ago(5), syncedAt: ago(5), checkedAt: ago(5), ...o });
+  assert.equal(health(doc(), now).label, "閒置・待命");
+  assert.equal(health(doc({ updatedAt: ago(20), syncedAt: ago(18) }), now).label, "閒置・待命");        // 引擎每 15 分鐘才回報，不算中斷
+  const stale = health(doc({ updatedAt: ago(4400), syncedAt: ago(4390) }), now);                          // 2026-12-25 事件
+  assert.equal(stale.label, "Mac mini 沒回報");
+  assert.ok(!stale.tip.includes("social-publish"));
+  assert.match(stale.steps[0], /Google Drive/);
+  assert.equal(health(doc({ updatedAt: ago(4400), checkedAt: undefined }), now).label, "Mac mini 沒回報"); // 尚無心跳的舊文件
+  assert.equal(health(doc({ checkedAt: ago(31) }), now).label, "同步中斷");
+  assert.equal(health(doc({ engine: { state: "running" }, updatedAt: ago(11) }), now).label, "可能卡住");
+});
+
+test("接線：面板「下一次筆記排程」時點與 slot.mjs 一致", () => {
+  const pairs = JSON.parse(hubSrc().match(/const YTP_NOTE_TIMES = (\[\[.*?\]\]);/)[1]);
+  assert.deepEqual(pairs.map(([h, m]) => `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`), SLOTS);
+});

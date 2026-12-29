@@ -251,7 +251,7 @@ function NoteVideos({ box, flash, setErr }) {
   };
   const doneCount = items.filter((x) => stateOf(x) === "done").length;
   const pending = items.filter((x) => ["waiting", "queued", "processing"].includes(stateOf(x))).length;
-  const syncAge = prog && prog.syncedAt ? (Date.now() - Date.parse(prog.syncedAt)) / 60000 : null;
+  const beatAge = prog && prog.updatedAt ? (Date.now() - Date.parse(prog.updatedAt)) / 60000 : null; // 引擎閒置時每 15 分鐘回報一次
 
   return (
     <div>
@@ -259,7 +259,7 @@ function NoteVideos({ box, flash, setErr }) {
         在這裡貼<b style={{ color: "var(--text-1)" }}>單支 YouTube 影片</b>網址，Mac mini 的 <code>ytnotes.py</code> 每 15 分鐘執行時會讀這份清單並排入轉錄佇列 →
         草稿完成後由雲端筆記排程（GitHub Actions，台北 07:37／12:37／18:37／22:37）校正、產圖卡與三平台文案 → 每支影片一筆 PilotOne 草稿待審。
         這裡指定的影片不受 180 分鐘長度限制；做過的影片不會重複處理。還在排隊、尚未開始的影片，從清單移除並儲存即可撤回。
-        {syncAge != null && syncAge > 15 ? <div style={{ marginTop: 6, color: "var(--illumination)" }}>⚠ 轉錄進度已 {Math.round(syncAge)} 分鐘沒同步，下方狀態可能不是最新（看「PilotOne 中控台 → YouTube 轉錄」）。</div> : null}
+        {beatAge != null && beatAge > 35 ? <div style={{ marginTop: 6, color: "var(--illumination)" }}>⚠ Mac mini 最後回報是 {ago(prog.updatedAt)}，下方狀態可能不是最新（看「PilotOne 中控台 → YouTube 轉錄」）。</div> : null}
       </div>
 
       <div style={{ ...box }}>
