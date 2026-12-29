@@ -4,11 +4,12 @@
   "dateLabel": "2026/12/29（二）",
   "title": "艾倫極光午報",
   "subtitle": "AI・ITS・水資源・科技・財經",
-  "summary": "【午報】艾倫極光午報｜2026.12.29 給科技人和投資人的午間快讀 👇美國 AI 晶片對中出口限制法案將在川普不簽署下生效，加上美軍空襲古巴，美股三大指數美東 12/28 小幅收低。",
+  "summary": "【午報】艾倫極光午報｜2026.12.29 美國 AI 晶片對中出口限制法案將在川普不簽署的情況下生效，加上美軍空襲古巴，美股三大指數在美東 12/28 小幅收低，那斯達克跌 0.38%。",
   "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "給科技人和投資人的午間快讀 👇美國 AI 晶片對中出口限制法案將在川普不簽署下生效，加上美軍空襲古巴，美股三大指數美東 12/28 小幅收低。",
-    "同時，台灣智慧交通正走向「AI 主動預測」，高雄 AI 號控已上線 219 處。"
+    "美國 AI 晶片對中出口限制法案將在川普不簽署的情況下生效，加上美軍空襲古巴，美股三大指數在美東 12/28 小幅收低，那斯達克跌 0.38%。",
+    "AI 治理路線出現分歧：Hinton 主張禁止開放權重模型，中國則推出 81 條 AI 法律草案、強調國際合作。",
+    "台灣城市交通進入「AI 主動預測」階段：高雄 AI 號控已上線 219 處，新北事故排除時間縮短到約 25 分鐘。"
   ],
   "sections": [
     {
@@ -18,11 +19,35 @@
       "items": [
         {
           "title": "美國 AI 晶片對中出口限制法案將不經簽署生效",
-          "text": "",
+          "text": "川普表態不簽署國會通過的 AI 晶片出口限制法案，但依程序法案仍將自動生效，對中國出貨的先進晶片與設備管制更嚴。這是 2027 年 AI 供應鏈最直接的變數，輝達、美光等晶片股近日承壓。",
           "sources": [
             {
-              "name": "bbc.co.uk",
+              "name": "BBC",
               "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo"
+            },
+            {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/markets/stocks/article/chip-stocks-fall-as-trump-lets-ai-chip-export-limits-on-china-become-law-152101656.html"
+            }
+          ]
+        },
+        {
+          "title": "Geoffrey Hinton 主張禁止開放權重模型",
+          "text": "「AI 教父」Hinton 警告 AI 可能出現類似車諾比的重大事故，主張禁止發布開放權重模型。開源與閉源之爭將直接影響企業自建模型、地端部署的選擇空間。",
+          "sources": [
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban"
+            }
+          ]
+        },
+        {
+          "title": "中國推出 81 條 AI 法律草案，呼籲國際合作",
+          "text": "中國公布涵蓋面廣的 AI 法律草案，共 81 條，並在條文中納入「國際合作」，相關規範自 2017 年起醞釀。全球 AI 監管框架正分頭成形，跨國產品須同時應對多套規則。",
+          "sources": [
+            {
+              "name": "Tom's Hardware",
+              "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/china-calls-for-international-cooperation-in-new-all-encompassing-ai-bill-draft-guardrails-have-been-in-development-since-2017"
             }
           ]
         }
@@ -31,15 +56,25 @@
     {
       "tag": "ITS",
       "tone": "insight",
-      "title": "智慧交通",
+      "title": "ITS 智慧型運輸",
       "items": [
         {
-          "title": "高雄智運中心 AI 號控上線 219 處，明年擴至 330 處",
-          "text": "",
+          "title": "高雄智慧運輸中心：AI 號控上線 219 處，明年擴至 330 處",
+          "text": "高雄市長賴瑞隆 12/28 視察交通局智慧運輸中心，中心已整合 128 組 API，集中掌握影像、車流、號誌與公共運輸動態。跨年與元旦連假疏運由「城市交通大腦」統一調度，是地方 ITS 規模化的實例。",
           "sources": [
             {
-              "name": "news.pchome.com.tw",
+              "name": "NOWNEWS／PChome 新聞",
               "url": "https://news.pchome.com.tw/living/nownews/20261228/index-79845254032660207009.html"
+            }
+          ]
+        },
+        {
+          "title": "新北 AI 交通治理：事故排除由 40–50 分鐘縮短至約 25 分鐘",
+          "text": "新北市智慧運輸中心導入 AI 專員（交評交維審查）、AI 語音客服（號誌維修通報）、AI 路廊動態號誌與旅行速率預測、AI 會勘小助手四大應用，交通治理從被動應變轉向主動預測。",
+          "sources": [
+            {
+              "name": "知新聞",
+              "url": "https://www.knews.com.tw/news/B34D35394304C532A7AB5ABD7EE3F791"
             }
           ]
         }
@@ -48,14 +83,24 @@
     {
       "tag": "水資源",
       "tone": "illumination",
-      "title": "智慧水務",
+      "title": "智慧水資源",
       "items": [
         {
-          "title": "台水導入 AI 管網調度、漏水聲音辨識與數位孿生",
-          "text": "",
+          "title": "舊金山與加州沿岸備戰強風暴洪水",
+          "text": "強烈風暴登陸加州，舊金山與沿岸地區預先因應洪水風險。極端降雨愈來愈集中，排水、滯洪與即時水情監測系統的韌性成為城市基礎設施的關鍵指標。",
           "sources": [
             {
-              "name": "news.pchome.com.tw",
+              "name": "Bloomberg",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-28/san-francisco-california-coast-brace-for-floods-as-heavy-storm-arrives"
+            }
+          ]
+        },
+        {
+          "title": "台水導入 AI 管網調度、漏水聲音辨識與數位孿生（延續關注）",
+          "text": "台中「AI 永續水務論壇」中，台水分享正導入 AI 管網調度、漏水聲音辨識、數位孿生及智慧加藥等技術，兼顧供水安全與節能減碳；台中市環保局也以「水管家」說明科技化水質管理。",
+          "sources": [
+            {
+              "name": "創新聞／PChome 新聞",
               "url": "https://news.pchome.com.tw/society/pronews/20261220/index-79777706967362353002.html"
             }
           ]
@@ -69,11 +114,39 @@
       "items": [
         {
           "title": "輝達 AI 晶片已用掉全球 EUV 產能 6–9%",
-          "text": "",
+          "text": "Epoch AI 估算，輝達 AI 晶片占全球 EUV 微影產能的比重已從 2023 年約 1% 升到 6–9%。AI 需求正在重新分配先進製程產能，對台積電與整個晶圓代工排程都有連動。",
           "sources": [
             {
-              "name": "epoch.ai",
+              "name": "Epoch AI",
               "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+            }
+          ]
+        },
+        {
+          "title": "Anthropic 移除 Claude 一項欺詐防範測試，社群熱議",
+          "text": "Anthropic 在支援頁面說明移除 Claude 中的一項欺詐防範測試。Hacker News 上相關討論分數破千，社群熱議焦點在桌面端元件的透明度與使用者知情權（社群熱議，非事實認定）。",
+          "sources": [
+            {
+              "name": "Claude 支援中心",
+              "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+            },
+            {
+              "name": "HN 討論",
+              "url": "https://news.ycombinator.com/item?id=51080837"
+            }
+          ]
+        },
+        {
+          "title": "資安連環警訊：Mistral AI 與 Ansible Galaxy 相繼出事",
+          "text": "Mistral AI 披露 Vibe 沙盒資料外洩，要求用戶更換憑證；Ansible 官方註冊表 Galaxy 也遭入侵、服務中斷逾 24 小時。AI 工具與自動化供應鏈已成攻擊熱點，維運團隊應盤點金鑰與相依套件。",
+          "sources": [
+            {
+              "name": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+            },
+            {
+              "name": "Lava Security",
+              "url": "https://lava.security/blog/ansible-galaxy-compromise"
             }
           ]
         }
@@ -85,21 +158,44 @@
       "title": "財經",
       "items": [
         {
-          "title": "那斯達克跌 0.38% 至 25,090.63（美東 12/28 收盤）",
-          "text": "",
+          "title": "美股小幅收低：古巴空襲＋晶片出口法夾擊（美東 12/28 收盤）",
+          "text": "S&P 500 跌 0.16% 至 7,418.97，那斯達克跌 0.38% 至 25,090.63，道瓊跌 57.23 點（−0.11%）至 50,481.92（皆為美東 12/28 收盤）。盤中跌幅一度更深，收盤前收斂；年底最後一週量能偏薄，地緣政治與晶片管制是主要變數。",
           "sources": [
             {
-              "name": "thebostonreport.com",
+              "name": "The Boston Report",
               "url": "https://thebostonreport.com/2026/12/28/stocks-oil-bonds-december-28-2026-cuba-strike"
+            }
+          ]
+        },
+        {
+          "title": "美國商品貿易逆差創紀錄，AI 相關進口激增",
+          "text": "路透報導，AI 資料中心建置帶動伺服器等進口暴增，美國商品貿易逆差創下紀錄。對台灣而言代表 AI 伺服器出口動能仍強，但也可能招來更多貿易政策壓力。",
+          "sources": [
+            {
+              "name": "Reuters",
+              "url": "https://www.reuters.com/business/us-goods-trade-deficit-hits-record-ai-led-imports-surge-2026-12-28/"
+            }
+          ]
+        },
+        {
+          "title": "社群熱議：PTT 股票板盤中閒聊爆文，矽晶圓「春燕」話題升溫",
+          "text": "PTT 股票板〈2026/12/29 盤中閒聊〉推文數達「爆」；另一篇 [新聞]〈矽晶圓春燕回來了！環球晶秒填息〉也引發討論。以上為社群熱議，不代表事實或投資建議。",
+          "sources": [
+            {
+              "name": "PTT 盤中閒聊",
+              "url": "https://www.ptt.cc/bbs/Stock/M.1798504203.A.7A8.html"
+            },
+            {
+              "name": "PTT 矽晶圓新聞",
+              "url": "https://www.ptt.cc/bbs/Stock/M.1798513361.A.E1C.html"
             }
           ]
         }
       ]
     }
   ],
-  "count": 5,
+  "count": 13,
   "disclaimer": "本文僅供資訊參考，非投資建議。",
-  "source": "",
-  "digest": true,
-  "updatedAt": "2026-12-29T09:07:08.086Z"
+  "source": "https://docs.google.com/document/d/1hfk0NaFJiAf6q2s2mTpeR30AqZEZNllI/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+  "updatedAt": "2026-12-29T13:09:26.732Z"
 }

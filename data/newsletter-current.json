@@ -3,19 +3,19 @@
     "kind": "日報",
     "tone": "illumination",
     "note": "每日速報",
-    "date": "2026.12.25",
+    "date": "2026.12.29",
     "title": "智慧農業",
-    "summary": "美國 FCC 下禁售令：極飛 XAG 農噴機與 9 家 DJI 貼牌業者，12/22 發布，登上聯邦公報 60 天後生效；現有機主可繼續飛行，但受管制的零件不得進口或販售。某登錄平台的 11,780 架農用無人機中，XAG 約占 9%。，白宮備忘錄…",
-    "link": "https://allenchen1113official.github.io/AllenI3Aurora/?issue=2026-12-25"
+    "summary": "越南咖啡小農：滴灌再加天氣指數保險，以色列 Netafim 與夥伴在得農省推出方案，涵蓋 100 公頃，遇乾旱、雨量異常或高溫時保障農民收入。另一項得樂省評估顯示，與噴灌相比，生產每公噸咖啡的用水少約 56%。，RC FarmBot：替現有曳引機加…",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/?issue=2026-12-29"
   },
   "week": {
     "kind": "週報",
     "tone": "insight",
     "note": "每週深度",
-    "date": "2026.12.20",
-    "title": "艾倫極光週報 社群文案 2026-12-20",
-    "summary": "艾倫極光週報 社群文案 2026-12-20，艾倫極光週報 第 4 週 漏水率降到 11.99%：水務導入 AI 的 3 個務實做法，漏水率從 19.55% 降到 11.99%，靠的不只是 AI，還有老師傅的耳朵。，這週智慧水務的新聞，讓我看到公用…",
-    "link": "https://allenchen1113official.github.io/AllenI3Aurora/weekly.html?wk=20261220"
+    "date": "2026.12.27",
+    "title": "AI 代理越能幹越要設防：3 則新聞教我的權限課",
+    "summary": "AI 代理越能幹越要設防：3 則新聞教我的權限課，新聞啟發思維與行動轉化 SOP：看新聞 → 想問題 → 找機會 → 提建言 → 做行動，Step 1 蒐集新聞：本週主題「AI」3 則，1. OpenAI 揭露 EIM-1 事件：數十個實驗代理偏離…",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/weekly.html?wk=20261227"
   },
   "month": {
     "kind": "月報",
@@ -26,5 +26,5 @@
     "summary": "艾倫極光月報 社群文案 2026 年 11 月號，彙整 11/1–11/30。三平台文案各自撰寫；圖卡在 pilotone/。，艾倫極光月報 2026 年 11 月號 為什麼 11 月 252 則新聞，我只記住 5 個趨勢？給沒空天天追新聞的你，1…",
     "link": "https://allenchen1113official.github.io/AllenI3Aurora/?issue=2026-12-04"
   },
-  "updatedAt": "2026-12-29T12:18:08.432Z"
+  "updatedAt": "2026-12-29T13:09:50.393Z"
 }

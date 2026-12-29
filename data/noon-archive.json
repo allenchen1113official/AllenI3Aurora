@@ -5,11 +5,12 @@
     "dateLabel": "2026/12/29（二）",
     "title": "艾倫極光午報",
     "subtitle": "AI・ITS・水資源・科技・財經",
-    "summary": "【午報】艾倫極光午報｜2026.12.29 給科技人和投資人的午間快讀 👇美國 AI 晶片對中出口限制法案將在川普不簽署下生效，加上美軍空襲古巴，美股三大指數美東 12/28 小幅收低。",
+    "summary": "【午報】艾倫極光午報｜2026.12.29 美國 AI 晶片對中出口限制法案將在川普不簽署的情況下生效，加上美軍空襲古巴，美股三大指數在美東 12/28 小幅收低，那斯達克跌 0.38%。",
     "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
     "highlights": [
-      "給科技人和投資人的午間快讀 👇美國 AI 晶片對中出口限制法案將在川普不簽署下生效，加上美軍空襲古巴，美股三大指數美東 12/28 小幅收低。",
-      "同時，台灣智慧交通正走向「AI 主動預測」，高雄 AI 號控已上線 219 處。"
+      "美國 AI 晶片對中出口限制法案將在川普不簽署的情況下生效，加上美軍空襲古巴，美股三大指數在美東 12/28 小幅收低，那斯達克跌 0.38%。",
+      "AI 治理路線出現分歧：Hinton 主張禁止開放權重模型，中國則推出 81 條 AI 法律草案、強調國際合作。",
+      "台灣城市交通進入「AI 主動預測」階段：高雄 AI 號控已上線 219 處，新北事故排除時間縮短到約 25 分鐘。"
     ],
     "sections": [
       {
@@ -19,11 +20,35 @@
         "items": [
           {
             "title": "美國 AI 晶片對中出口限制法案將不經簽署生效",
-            "text": "",
+            "text": "川普表態不簽署國會通過的 AI 晶片出口限制法案，但依程序法案仍將自動生效，對中國出貨的先進晶片與設備管制更嚴。這是 2027 年 AI 供應鏈最直接的變數，輝達、美光等晶片股近日承壓。",
             "sources": [
               {
-                "name": "bbc.co.uk",
+                "name": "BBC",
                 "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo"
+              },
+              {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/markets/stocks/article/chip-stocks-fall-as-trump-lets-ai-chip-export-limits-on-china-become-law-152101656.html"
+              }
+            ]
+          },
+          {
+            "title": "Geoffrey Hinton 主張禁止開放權重模型",
+            "text": "「AI 教父」Hinton 警告 AI 可能出現類似車諾比的重大事故，主張禁止發布開放權重模型。開源與閉源之爭將直接影響企業自建模型、地端部署的選擇空間。",
+            "sources": [
+              {
+                "name": "The Next Web",
+                "url": "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban"
+              }
+            ]
+          },
+          {
+            "title": "中國推出 81 條 AI 法律草案，呼籲國際合作",
+            "text": "中國公布涵蓋面廣的 AI 法律草案，共 81 條，並在條文中納入「國際合作」，相關規範自 2017 年起醞釀。全球 AI 監管框架正分頭成形，跨國產品須同時應對多套規則。",
+            "sources": [
+              {
+                "name": "Tom's Hardware",
+                "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/china-calls-for-international-cooperation-in-new-all-encompassing-ai-bill-draft-guardrails-have-been-in-development-since-2017"
               }
             ]
           }
@@ -32,15 +57,25 @@
       {
         "tag": "ITS",
         "tone": "insight",
-        "title": "智慧交通",
+        "title": "ITS 智慧型運輸",
         "items": [
           {
-            "title": "高雄智運中心 AI 號控上線 219 處，明年擴至 330 處",
-            "text": "",
+            "title": "高雄智慧運輸中心：AI 號控上線 219 處，明年擴至 330 處",
+            "text": "高雄市長賴瑞隆 12/28 視察交通局智慧運輸中心，中心已整合 128 組 API，集中掌握影像、車流、號誌與公共運輸動態。跨年與元旦連假疏運由「城市交通大腦」統一調度，是地方 ITS 規模化的實例。",
             "sources": [
               {
-                "name": "news.pchome.com.tw",
+                "name": "NOWNEWS／PChome 新聞",
                 "url": "https://news.pchome.com.tw/living/nownews/20261228/index-79845254032660207009.html"
+              }
+            ]
+          },
+          {
+            "title": "新北 AI 交通治理：事故排除由 40–50 分鐘縮短至約 25 分鐘",
+            "text": "新北市智慧運輸中心導入 AI 專員（交評交維審查）、AI 語音客服（號誌維修通報）、AI 路廊動態號誌與旅行速率預測、AI 會勘小助手四大應用，交通治理從被動應變轉向主動預測。",
+            "sources": [
+              {
+                "name": "知新聞",
+                "url": "https://www.knews.com.tw/news/B34D35394304C532A7AB5ABD7EE3F791"
               }
             ]
           }
@@ -49,14 +84,24 @@
       {
         "tag": "水資源",
         "tone": "illumination",
-        "title": "智慧水務",
+        "title": "智慧水資源",
         "items": [
           {
-            "title": "台水導入 AI 管網調度、漏水聲音辨識與數位孿生",
-            "text": "",
+            "title": "舊金山與加州沿岸備戰強風暴洪水",
+            "text": "強烈風暴登陸加州，舊金山與沿岸地區預先因應洪水風險。極端降雨愈來愈集中，排水、滯洪與即時水情監測系統的韌性成為城市基礎設施的關鍵指標。",
             "sources": [
               {
-                "name": "news.pchome.com.tw",
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-28/san-francisco-california-coast-brace-for-floods-as-heavy-storm-arrives"
+              }
+            ]
+          },
+          {
+            "title": "台水導入 AI 管網調度、漏水聲音辨識與數位孿生（延續關注）",
+            "text": "台中「AI 永續水務論壇」中，台水分享正導入 AI 管網調度、漏水聲音辨識、數位孿生及智慧加藥等技術，兼顧供水安全與節能減碳；台中市環保局也以「水管家」說明科技化水質管理。",
+            "sources": [
+              {
+                "name": "創新聞／PChome 新聞",
                 "url": "https://news.pchome.com.tw/society/pronews/20261220/index-79777706967362353002.html"
               }
             ]
@@ -70,11 +115,39 @@
         "items": [
           {
             "title": "輝達 AI 晶片已用掉全球 EUV 產能 6–9%",
-            "text": "",
+            "text": "Epoch AI 估算，輝達 AI 晶片占全球 EUV 微影產能的比重已從 2023 年約 1% 升到 6–9%。AI 需求正在重新分配先進製程產能，對台積電與整個晶圓代工排程都有連動。",
             "sources": [
               {
-                "name": "epoch.ai",
+                "name": "Epoch AI",
                 "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+              }
+            ]
+          },
+          {
+            "title": "Anthropic 移除 Claude 一項欺詐防範測試，社群熱議",
+            "text": "Anthropic 在支援頁面說明移除 Claude 中的一項欺詐防範測試。Hacker News 上相關討論分數破千，社群熱議焦點在桌面端元件的透明度與使用者知情權（社群熱議，非事實認定）。",
+            "sources": [
+              {
+                "name": "Claude 支援中心",
+                "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+              },
+              {
+                "name": "HN 討論",
+                "url": "https://news.ycombinator.com/item?id=51080837"
+              }
+            ]
+          },
+          {
+            "title": "資安連環警訊：Mistral AI 與 Ansible Galaxy 相繼出事",
+            "text": "Mistral AI 披露 Vibe 沙盒資料外洩，要求用戶更換憑證；Ansible 官方註冊表 Galaxy 也遭入侵、服務中斷逾 24 小時。AI 工具與自動化供應鏈已成攻擊熱點，維運團隊應盤點金鑰與相依套件。",
+            "sources": [
+              {
+                "name": "BleepingComputer",
+                "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+              },
+              {
+                "name": "Lava Security",
+                "url": "https://lava.security/blog/ansible-galaxy-compromise"
               }
             ]
           }
@@ -86,23 +159,46 @@
         "title": "財經",
         "items": [
           {
-            "title": "那斯達克跌 0.38% 至 25,090.63（美東 12/28 收盤）",
-            "text": "",
+            "title": "美股小幅收低：古巴空襲＋晶片出口法夾擊（美東 12/28 收盤）",
+            "text": "S&P 500 跌 0.16% 至 7,418.97，那斯達克跌 0.38% 至 25,090.63，道瓊跌 57.23 點（−0.11%）至 50,481.92（皆為美東 12/28 收盤）。盤中跌幅一度更深，收盤前收斂；年底最後一週量能偏薄，地緣政治與晶片管制是主要變數。",
             "sources": [
               {
-                "name": "thebostonreport.com",
+                "name": "The Boston Report",
                 "url": "https://thebostonreport.com/2026/12/28/stocks-oil-bonds-december-28-2026-cuba-strike"
+              }
+            ]
+          },
+          {
+            "title": "美國商品貿易逆差創紀錄，AI 相關進口激增",
+            "text": "路透報導，AI 資料中心建置帶動伺服器等進口暴增，美國商品貿易逆差創下紀錄。對台灣而言代表 AI 伺服器出口動能仍強，但也可能招來更多貿易政策壓力。",
+            "sources": [
+              {
+                "name": "Reuters",
+                "url": "https://www.reuters.com/business/us-goods-trade-deficit-hits-record-ai-led-imports-surge-2026-12-28/"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：PTT 股票板盤中閒聊爆文，矽晶圓「春燕」話題升溫",
+            "text": "PTT 股票板〈2026/12/29 盤中閒聊〉推文數達「爆」；另一篇 [新聞]〈矽晶圓春燕回來了！環球晶秒填息〉也引發討論。以上為社群熱議，不代表事實或投資建議。",
+            "sources": [
+              {
+                "name": "PTT 盤中閒聊",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1798504203.A.7A8.html"
+              },
+              {
+                "name": "PTT 矽晶圓新聞",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1798513361.A.E1C.html"
               }
             ]
           }
         ]
       }
     ],
-    "count": 5,
+    "count": 13,
     "disclaimer": "本文僅供資訊參考，非投資建議。",
-    "source": "",
-    "digest": true,
-    "updatedAt": "2026-12-29T09:07:08.086Z"
+    "source": "https://docs.google.com/document/d/1hfk0NaFJiAf6q2s2mTpeR30AqZEZNllI/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-29T13:09:26.732Z"
   },
   {
     "ymd": "20261228",
@@ -110,11 +206,12 @@
     "dateLabel": "2026/12/28（一）",
     "title": "艾倫極光午報",
     "subtitle": "AI・ITS・水資源・科技・財經",
-    "summary": "【午報】艾倫極光午報｜2026.12.28 封關週第一天就不平靜。川普改口「不簽也不否決」美國晶片出口管制法案，法案仍將在 1 月初自動生效，台股早盤一度重挫逾 800 點、跌破 38,000 點。",
+    "summary": "【午報】艾倫極光午報｜2026.12.28 川普改口「不簽也不否決」美國晶片出口管制法案，法案仍將在 2027 年 1 月初自動生效；台股封關週第一天早盤一度重挫逾 800 點、跌破 38,000 點，半導體權值股承壓。",
     "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
     "highlights": [
-      "封關週第一天就不平靜。川普改口「不簽也不否決」美國晶片出口管制法案，法案仍將在 1 月初自動生效，台股早盤一度重挫逾 800 點、跌破 38,000 點。",
-      "AI 治理同步收緊，美國擬要求下載特定外國 AI 模型須實名登記；華邦電凌晨也證實系統遭駭，科技業資安警報再響。"
+      "川普改口「不簽也不否決」美國晶片出口管制法案，法案仍將在 2027 年 1 月初自動生效；台股封關週第一天早盤一度重挫逾 800 點、跌破 38,000 點，半導體權值股承壓。",
+      "AI 治理同步收緊：美國兩黨議員提出 TRACE 法案，擬要求下載特定外國 AI 模型須實名登記；Google 也為 Gemini 加上防止破解密碼學的護欄。",
+      "資安成年底關鍵字：華邦電凌晨證實系統遭未經授權存取，媒體統計一週內已有 7 家上市櫃科技廠爆出資安事件。"
     ],
     "sections": [
       {
@@ -123,133 +220,59 @@
         "title": "AI",
         "items": [
           {
-            "title": "筆電跑得動的開放模型，約 11 個月追上前沿 AI",
-            "text": "",
+            "title": "筆電跑得動的開放模型，約 11 個月就追上前沿 AI",
+            "text": "Epoch AI 分析指出，自 2024 年 1 月起，40B 參數以下最強開放權重模型平均落後前沿約 11.2 個月追上同等能力，並推估 2027 年中可望追上 Claude Fable 5 等級。但差距不均：代理式寫程式與 STEM 推理約落後 5–7 個月，離線事實記憶則落後約 28 個月。對企業而言，本地端部署 AI 的成本門檻正快速下降。在 Hacker News 獲近 900 分、360 多則留言熱議。",
             "sources": [
               {
-                "name": "epoch.ai",
+                "name": "Epoch AI",
                 "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
               }
             ]
-          }
-        ]
-      },
-      {
-        "tag": "ITS",
-        "tone": "insight",
-        "title": "智慧交通",
-        "items": [
+          },
           {
-            "title": "中國 20 個車路雲試點城市，智慧路口逾 5,500 個",
-            "text": "",
+            "title": "美國 TRACE 法案：下載特定外國 AI 模型擬須實名登記",
+            "text": "民主黨眾議員 Josh Gottheimer 與共和黨眾議員 John Moolenaar 於 12 月 9 日提出 TRACE 法案，範圍涵蓋「受關注外國實體」的 AI 模型、自主代理工具及其衍生模型。散布平台須在上傳或下載前登記使用者姓名、國家，並驗證電子郵件與手機。開源模型的取得方式恐因此改變，值得模型平台與企業開發者留意。",
             "sources": [
               {
-                "name": "cn-its.com.cn",
-                "url": "http://www.cn-its.com.cn/news/"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "tag": "水資源",
-        "tone": "illumination",
-        "title": "智慧水務",
-        "items": [
-          {
-            "title": "AI 為 6,100 英里水管打分數，預測破管優先汰換",
-            "text": "",
-            "sources": [
-              {
-                "name": "effluentco.com",
-                "url": "https://effluentco.com/blog/ai-in-water-utilities-2026-what-works-what-stalls-and-why"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "tag": "科技",
-        "tone": "intelligence",
-        "title": "科技",
-        "items": [
-          {
-            "title": "華邦電證實遭駭，一週 7 家上市櫃科技廠爆資安事件",
-            "text": "",
-            "sources": [
-              {
-                "name": "news.nextapple.com",
-                "url": "https://news.nextapple.com/finance/20261228/D2A3D6D8E0F8A68AAF1E856C97889709"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "tag": "財經",
-        "tone": "insight",
-        "title": "財經",
-        "items": [
-          {
-            "title": "川普不簽不否決晶片法案，台股盤中一度跌 821 點",
-            "text": "",
-            "sources": [
-              {
-                "name": "axios.com",
-                "url": "https://www.axios.com/2026/12/27/trump-chip-exports-china-bill"
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    "count": 5,
-    "disclaimer": "本文僅供資訊參考，非投資建議。",
-    "source": "",
-    "digest": true,
-    "updatedAt": "2026-12-28T16:35:32.916Z"
-  },
-  {
-    "ymd": "20261227",
-    "date": "2026.12.27",
-    "dateLabel": "2026/12/27（日）",
-    "title": "艾倫極光午報",
-    "subtitle": "AI・ITS・水資源・科技・財經",
-    "summary": "【午報】艾倫極光午報｜2026.12.27 週末訊號照常更新！美國有法案想讓「下載 AI 模型」也要先驗身分，偏偏前沿能力約 11 個月就會跑進筆電級開放模型；美股在美東 12/24 半日盤三大指數齊揚，S&P 500 收 +0.71%，但中國債市殖利率探底、央行示警，…",
-    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
-    "highlights": [
-      "週末訊號照常更新！美國有法案想讓「下載 AI 模型」也要先驗身分，偏偏前沿能力約 11 個月就會跑進筆電級開放模型；美股在美東 12/24 半日盤三大指數齊揚，S&P 500 收 +0.71%，但中國債市殖利率探底、央行示警，跨年行情多了一個變數。"
-    ],
-    "sections": [
-      {
-        "tag": "AI",
-        "tone": "intelligence",
-        "title": "AI",
-        "items": [
-          {
-            "title": "美國法案擬要求下載特定 AI 模型須驗身分",
-            "text": "",
-            "sources": [
-              {
-                "name": "biometricupdate.com",
+                "name": "Biometric Update",
                 "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models"
               }
             ]
+          },
+          {
+            "title": "Google 為 Gemini 加裝護欄，禁止用於破解密碼學",
+            "text": "Google 表示將從 Gemini 最新模型開始，阻擋破解廣泛使用之密碼系統的請求，並把禁止條款明文寫入生成式 AI 使用政策。此舉呼應近期 AI 業者對密碼學弱點研究所引發的疑慮，該疑慮曾一度帶動比特幣等加密貨幣賣壓。Google 坦言可能出現少量誤拒，將持續調整。",
+            "sources": [
+              {
+                "name": "TechCrunch",
+                "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+              }
+            ]
           }
         ]
       },
       {
         "tag": "ITS",
         "tone": "insight",
-        "title": "智慧交通",
+        "title": "ITS 智慧型運輸",
         "items": [
           {
-            "title": "美國會通過聯網車安全法，中國車在美禁售至少 15 年",
-            "text": "",
+            "title": "中國首批 20 個車路雲試點城市：智慧路口逾 5,500 個",
+            "text": "首批 20 個車路雲一體化應用試點城市（聯合體）已部署智慧道路逾 4,000 公里、智慧路口逾 5,500 個、智慧停車場約 40 個；交通運輸部 12 月 2 日也啟動第二批「人工智慧＋交通運輸」典型場景徵集。車路協同正從示範走向規模化，路側感知與邊緣運算設備需求可望延續。",
             "sources": [
               {
-                "name": "techcrunch.com",
-                "url": "https://techcrunch.com/2026/12/20/techcrunch-mobility-from-a-beer-run-to-a-driverless-truck-business/"
+                "name": "智能交通網",
+                "url": "http://www.cn-its.com.cn/news/"
+              }
+            ]
+          },
+          {
+            "title": "香港啟德將導入智慧交通管理系統，自動調節號誌",
+            "text": "香港警方東九龍總區繼觀塘、新蒲崗後，將在啟德體育園周邊推行智慧交通管理系統，以固定與移動鏡頭即時分析車流與人流，新增自動調節交通燈功能，預計 2027 年第二季完成。大型活動散場疏運是城市 ITS 的典型痛點，此案可作為國內場館周邊交控的參考。",
+            "sources": [
+              {
+                "name": "星島日報",
+                "url": "https://www.singtaousa.com/2026/12/20/news/china/smart-traffic-management-kai-tak-2/"
               }
             ]
           }
@@ -258,14 +281,24 @@
       {
         "tag": "水資源",
         "tone": "illumination",
-        "title": "智慧水務",
+        "title": "智慧水資源",
         "items": [
           {
-            "title": "滑雪場改用處理後廢水造雪，再生水應用再擴張",
-            "text": "",
+            "title": "AI 預測水管破裂：美國蘇福克郡水務局用風險評分排序汰換",
+            "text": "美國紐約長島蘇福克郡水務局核准兩年 13.5 萬美元合約，委託 BlueConduit 以破管歷史、管齡、管材、土壤化學、氣候與土地利用等資料，為約 6,100 英里主管線評分，並提高醫院、學校、洗腎中心周邊管線權重。同文也提醒：AI 系統若裝了不開，節省效果會大打折扣。",
             "sources": [
               {
-                "name": "bloomberg.com",
+                "name": "Effluent Co.",
+                "url": "https://effluentco.com/blog/ai-in-water-utilities-2026-what-works-what-stalls-and-why"
+              }
+            ]
+          },
+          {
+            "title": "滑雪場開始用處理後廢水造雪",
+            "text": "面對氣候暖化與水源壓力，部分滑雪產業轉向利用處理後的廢水造雪，凸顯再生水應用場景正持續擴大。水質監測與處理流程的透明度，是這類應用能否被公眾接受的關鍵。",
+            "sources": [
+              {
+                "name": "Bloomberg",
                 "url": "https://www.bloomberg.com/news/features/2026-12-26/why-the-ski-industry-is-resorting-to-wastewater-to-make-snow"
               }
             ]
@@ -278,12 +311,32 @@
         "title": "科技",
         "items": [
           {
-            "title": "Coinbase 平台漏洞遭利用，分析師追蹤約 8,000 萬美元",
-            "text": "",
+            "title": "華邦電凌晨重訊：部分資訊系統遭未經授權存取",
+            "text": "記憶體大廠華邦電 12 月 28 日凌晨發布重大訊息，證實部分資訊系統遭不明人士未經授權存取，公司稱目前對營運及財務無重大影響，是否涉及資料外洩仍在調查。媒體統計一週內已有 7 家上市櫃科技廠爆出資安事件，年底供應鏈資安防護需提高警覺。",
             "sources": [
               {
-                "name": "finance.yahoo.com",
-                "url": "https://finance.yahoo.com/markets/crypto/articles/coinbase-says-platform-bug-let-081600730.html"
+                "name": "壹蘋新聞網",
+                "url": "https://news.nextapple.com/finance/20261228/D2A3D6D8E0F8A68AAF1E856C97889709"
+              }
+            ]
+          },
+          {
+            "title": "Proxmox VE 漏洞：容器主控台使用者可取得宿主機 root",
+            "text": "資安業者揭露 Proxmox VE 漏洞（CVE-2026-157312），擁有容器主控台權限的使用者可在宿主機上以 root 執行指令。Proxmox 廣泛用於中小企業與家用實驗室虛擬化，管理者應盡快確認版本並更新。",
+            "sources": [
+              {
+                "name": "StepSecurity",
+                "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：「人人都在做東西，卻沒人在用」",
+            "text": "Hacker News 一則 Tell HN 貼文獲近 1,500 分、上千則留言，討論 AI 工具大幅降低開發門檻後，個人專案大量湧現、使用者卻稀少的現象。留言多聚焦於分發、需求驗證比寫程式更難，屬社群看法，非事實陳述。",
+            "sources": [
+              {
+                "name": "Hacker News",
+                "url": "https://news.ycombinator.com/item?id=51061881"
               }
             ]
           }
@@ -295,23 +348,235 @@
         "title": "財經",
         "items": [
           {
-            "title": "美股聖誕前夕齊揚，S&P 500 收 7,430.93（+0.71%，美東 12/24 收盤）",
-            "text": "",
+            "title": "川普不簽不否決晶片法案，台股早盤一度重挫逾 800 點",
+            "text": "川普 12 月 27 日改口不簽署《出口管制現代化法案》，但不行使否決權，法案將在 1 月初自動生效，限縮先進 AI 晶片銷往中國。台股開盤 37,965.71 點，9 點 30 分前後一度跌 821.98 點至 37,218.04 點，台積電一度跌 30 元至 2,090 元，盤中震盪逾千點，機器人概念股相對抗跌。美股方面，標普 500 漲 0.71% 收 7,430.93 點、費半跌 0.90% 收 9,743.25 點（美東 12/24 收盤），美股 12/25 休市。",
             "sources": [
               {
-                "name": "kalkine.com",
-                "url": "https://kalkine.com/news/general-news/did-the-dow-hold-above-50000-after-a-432-point-gain-on-christmas-eve"
+                "name": "Yahoo 新聞／中央社",
+                "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%97%A9%E7%9B%A4%E8%B7%8C%E9%80%BE800%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B7%8C30%E5%85%83-013458977.html"
+              },
+              {
+                "name": "Axios",
+                "url": "https://www.axios.com/2026/12/27/trump-chip-exports-china-bill"
+              },
+              {
+                "name": "中央社",
+                "url": "https://www.cna.com.tw/news/afe/202612250006.aspx"
+              }
+            ]
+          },
+          {
+            "title": "中國債市殖利率創新低，華爾街關注衰退風險",
+            "text": "中國公債殖利率持續下滑，人民銀行已公開提示債市風險；Fortune 報導指出，債市訊號被市場解讀為中國經濟走弱的警訊。對台股出口與原物料族群而言，中國需求的變化仍是 2027 年的重要變數。",
+            "sources": [
+              {
+                "name": "Fortune",
+                "url": "https://fortune.com/2026/12/26/bond-market-record-low-yields-china-economy-freefall-recession-risk-central-bank/"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：PTT 股板〈2026/12/28 盤中閒聊〉推文爆量",
+            "text": "PTT 股票板今日盤中閒聊推文數達「爆」，同時〈大盤利空出盡（多）〉回文、華邦電遭駭新聞與「槓桿少年買股當財力」話題也受關注，散戶對晶片法案衝擊看法分歧。以上為社群熱議，不代表事實或市場共識。",
+            "sources": [
+              {
+                "name": "PTT Stock 板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1798417803.A.BBC.html"
               }
             ]
           }
         ]
       }
     ],
-    "count": 5,
-    "disclaimer": "本文僅供資訊參考，非投資建議",
-    "source": "",
-    "digest": true,
-    "updatedAt": "2026-12-28T16:35:32.913Z"
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1iyUYnD8jouPzyfB2Mu_FgjRkQ-aAGi2l/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-29T13:09:27.598Z"
+  },
+  {
+    "ymd": "20261227",
+    "date": "2026.12.27",
+    "dateLabel": "2026/12/27（日）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.27 AI 治理轉向「模型分發端」：美國有法案提議下載特定 AI 模型須做身分核驗，同時 Epoch AI 估算前沿能力約 11 個月就會下放到筆電可跑的開放模型，管制與擴散正在賽跑。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "AI 治理轉向「模型分發端」：美國有法案提議下載特定 AI 模型須做身分核驗，同時 Epoch AI 估算前沿能力約 11 個月就會下放到筆電可跑的開放模型，管制與擴散正在賽跑。",
+      "美股在美東 12/24 半日盤三大指數齊揚，S&P 500 收 7,430.93 點（+0.71%），但中國債市殖利率創低、央行示警，跨年資金面多了一個東方變數。",
+      "美國國會通過《聯網車安全法》，中國車輛在美禁售至少 15 年；聯網車與 V2X 供應鏈「去風險」已從資安議題變成產業規則。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "美國法案擬要求下載特定 AI 模型前先做身分核驗",
+            "text": "一項美國法案提議，對某些 AI 模型的下載加上身分驗證要求，等於把管制從「誰能用」推到「誰能拿到權重」。若成真，開放模型生態、研究社群與企業內部部署都要重新評估取得流程。",
+            "sources": [
+              {
+                "name": "Biometric Update",
+                "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models"
+              }
+            ]
+          },
+          {
+            "title": "前沿 AI 能力約 11 個月後就出現在筆電級開放模型",
+            "text": "Epoch AI 比較前沿模型與可在筆電執行的開放模型能力差距，估計時間落差約 11 個月。這意味著邊緣運算、地端部署（例如機關內網、IoT 閘道）能用的 AI 能力，正以年為單位快速追上。",
+            "sources": [
+              {
+                "name": "Epoch AI",
+                "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+              }
+            ]
+          },
+          {
+            "title": "中國將加快出台數據規則以支持 AI 訓練",
+            "text": "據 CCTV 報導，中國將加速制定數據相關規則，為 AI 模型訓練提供資料供給基礎。資料治理規則往往決定一國 AI 產業的訓練成本與速度，值得與美國的出口管制動向對照觀察。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "美國國會通過《聯網車安全法》，中國車在美禁售至少 15 年",
+            "text": "TechCrunch 報導，國會本週通過 Connected Vehicle Security Act of 2026，將禁止中國車輛在美銷售至少 15 年，法案待總統簽署。聯網車的軟硬體、通訊模組與 V2X 設備供應鏈，勢必加速重組。",
+            "sources": [
+              {
+                "name": "TechCrunch",
+                "url": "https://techcrunch.com/2026/12/20/techcrunch-mobility-from-a-beer-run-to-a-driverless-truck-business/"
+              }
+            ]
+          },
+          {
+            "title": "Robotaxi 規模化：Waymo 車隊逾 7,000 輛、單週逾 92.5 萬趟",
+            "text": "產業追蹤頁整理（12/22 查核）指出，Waymo 車隊已超過 7,000 輛、一週提供逾 92.5 萬趟服務，Tesla Cybercab 也已在奧斯汀、達拉斯與邁阿密開放乘客。自駕車從試點進入營運規模，路口號誌、路側設備與交控中心的協同需求跟著放大。",
+            "sources": [
+              {
+                "name": "Electric Vehicles · Robotaxi news",
+                "url": "https://eletric-vehicles.com/topics/robotaxis/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "滑雪產業開始用處理後廢水造雪",
+            "text": "彭博專題指出，降雪減少與水資源吃緊，讓部分滑雪場改用處理後的廢水造雪。這是「再生水」應用場景擴張的具體案例，也牽動水質監測與公眾接受度的討論。",
+            "sources": [
+              {
+                "name": "Bloomberg",
+                "url": "https://www.bloomberg.com/news/features/2026-12-26/why-the-ski-industry-is-resorting-to-wastewater-to-make-snow"
+              }
+            ]
+          },
+          {
+            "title": "延續關注：用數據找出「無收益水」漏在哪",
+            "text": "Water Online（12/18）刊出 Fracta 的文章，討論如何以數據分析定位無收益水（NRW）的流失位置。管網老化下，AI 風險評估搭配聲學偵漏，正成為水公司降漏的主流作法。",
+            "sources": [
+              {
+                "name": "Water Online",
+                "url": "https://www.wateronline.com/doc/where-is-it-going-the-secret-to-locating-non-revenue-water-0001"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "Coinbase 平台漏洞遭利用，分析師追蹤約 8,000 萬美元",
+            "text": "Coinbase 表示平台漏洞讓攻擊者得以轉移公司資金，公司稱被竊金額不大，但鏈上分析師追蹤到約 8,000 萬美元流向。交易所資安事件再次提醒：平台營運面的邏輯漏洞，風險不亞於用戶帳號被盜。",
+            "sources": [
+              {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/markets/crypto/articles/coinbase-says-platform-bug-let-081600730.html"
+              }
+            ]
+          },
+          {
+            "title": "Blackboard 全球服務因安全事件中斷",
+            "text": "教育平台 Blackboard 的狀態頁顯示，其全球服務因安全事件中斷。關鍵 SaaS 一旦停擺，影響的是整個學期的教學流程，也凸顯機關導入雲端服務時備援與事件通報機制的重要。",
+            "sources": [
+              {
+                "name": "Blackboard Status",
+                "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq"
+              }
+            ]
+          },
+          {
+            "title": "Freenet 1.0 正式發布，衝上 Hacker News 榜首",
+            "text": "去中心化網路專案 Freenet 發布 1.0 版，在 Hacker News 獲 821 分、277 則留言（擷取時）。社群熱議點在去中心化應用能否走出小眾，以及抗審查網路的實用性。",
+            "sources": [
+              {
+                "name": "Freenet",
+                "url": "https://freenet.org/about/news/freenet-1-0/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "美股聖誕前夕半日盤齊揚，S&P 500 回到 7,430 點",
+            "text": "S&P 500 收 7,430.93 點、漲 0.71%，道瓊收 50,539.15 點、漲 0.86%，那斯達克收 25,187.15 點、漲 0.63%（皆為美東 12/24 收盤）。S&P 500 創六週來收盤高點，但仍比 10/6 紀錄低約 5%；12/25 休市，聖誕行情觀察期延續到 1/5。",
+            "sources": [
+              {
+                "name": "Kalkine Media",
+                "url": "https://kalkine.com/news/general-news/did-the-dow-hold-above-50000-after-a-432-point-gain-on-christmas-eve"
+              }
+            ]
+          },
+          {
+            "title": "中國債市殖利率探底，央行示警債市風險",
+            "text": "Fortune 報導，中國債市殖利率創新低，被市場解讀為經濟急速下滑與衰退風險升溫的訊號；彭博則指出中國人民銀行已就債市風險發出警示。這對亞洲資金流向與台股的出口鏈預期都是跨年變數。",
+            "sources": [
+              {
+                "name": "Fortune",
+                "url": "https://fortune.com/2026/12/26/bond-market-record-low-yields-china-economy-freefall-recession-risk-central-bank/"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：PTT 股板熱議「NVIDIA 宣告成為前沿 AI 模型公司」",
+            "text": "PTT 股票板今日多篇回文討論黃仁勳的說法，其中一篇獲 39 推；起因是黃仁勳在 No Priors 播客表示，除了語言模型外，NVIDIA 的開放模型在其他領域「定義前沿」。版友爭論點在晶片商做模型會不會與客戶競爭（以上為社群熱議，不代表事實判斷）。同週美國散戶在 X 與 r/WallStreetBets 熱議 AST SpaceMobile 等個股（社群熱議，媒體轉述：[Benzinga／Webull](https://www.webull.ca/news-detail/14099096595170304)）。",
+            "sources": [
+              {
+                "name": "PTT 股票板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1798337972.A.3D1.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1Cr5ZRtd0fWjmv8pqkgUn5lQyY1EWCDID/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-29T13:09:28.709Z"
   },
   {
     "ymd": "20261226",
@@ -319,10 +584,12 @@
     "dateLabel": "2026/12/26（六）",
     "title": "艾倫極光午報",
     "subtitle": "AI・ITS・水資源・科技・財經",
-    "summary": "【午報】艾倫極光午報｜2026.12.26 週末訊號沒放假！Claude Opus 5.6 以 65 分登上 Artificial Analysis 智能指數第一，騰訊也開源 220B 的 Hy4.1 Flash；另一邊，晶片出口管制法案待川普簽署，中國警告全球供應鏈將陷「混亂」，…",
+    "summary": "【午報】艾倫極光午報｜2026.12.26 AI 模型排行一夜換人：Claude Opus 5.6 以 65 分登上 Artificial Analysis 智能指數第一，騰訊同步開源總參數約 220B 的 Hy4.1 Flash，前沿閉源與開源兩條線同時加速。",
     "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
     "highlights": [
-      "週末訊號沒放假！Claude Opus 5.6 以 65 分登上 Artificial Analysis 智能指數第一，騰訊也開源 220B 的 Hy4.1 Flash；另一邊，晶片出口管制法案待川普簽署，中國警告全球供應鏈將陷「混亂」，下週一台股、美股開盤是最大變數。"
+      "AI 模型排行一夜換人：Claude Opus 5.6 以 65 分登上 Artificial Analysis 智能指數第一，騰訊同步開源總參數約 220B 的 Hy4.1 Flash，前沿閉源與開源兩條線同時加速。",
+      "晶片出口管制法案已過國會、待川普簽署，中國商務部警告將造成全球供應鏈「混亂」；美中貿易休戰雖已延長至 2027/7/10，下週一台股開盤仍是最大變數。",
+      "聖誕週資安警報接連：法國交通罰款線上繳費因付款商遭入侵而暫停、NixOS 使用者發現偽裝成更新服務的後門、Coinbase 證實公司資金遭竊。"
     ],
     "sections": [
       {
@@ -331,12 +598,32 @@
         "title": "AI",
         "items": [
           {
-            "title": "Claude Opus 5.6 登上智能指數第一，成本只有對手一成",
-            "text": "",
+            "title": "Claude Opus 5.6 登上 Artificial Analysis 智能指數第一",
+            "text": "獨立評測機構 Artificial Analysis 公布，Opus 5.6（max）以 65 分排名第一，比前代 Opus 5.5 高 10 分、比 Fable 5.2 高 3 分；xhigh 設定與 Fable 5.2（max）分數相同，但單任務成本約只有一成（3.35 對 32.63 美元）。訂價為每百萬 token 輸入／輸出 4／20 美元，對企業選型的「性價比」計算影響很大。",
             "sources": [
               {
-                "name": "artificialanalysis.ai",
+                "name": "Artificial Analysis",
                 "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+              }
+            ]
+          },
+          {
+            "title": "騰訊開源 Hy4.1 Flash：220B MoE、每 token 只啟用約 12B",
+            "text": "騰訊 Hy 團隊在 GitHub 釋出 Hy4.1 Flash，總參數約 220B（含 64B Engram 參數），每個 token 約啟用 12B，支援圖文輸入與 1M 上下文，OSWorld 2.1 電腦操作成功率 74.9%。中國開源模型持續主打「低啟用、長上下文、會操作電腦」，是在地部署與代理應用的新選項；授權為 Tencent Hy License，商用前要看條款。",
+            "sources": [
+              {
+                "name": "GitHub",
+                "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+              }
+            ]
+          },
+          {
+            "title": "Inference Cooperative：會員共治的 AI 推論服務",
+            "text": "Inference Cooperative 由成員共同治理，會員依浮動級距繳費，即可透過共享基礎設施使用 AI 聊天與 API，財務由非營利組織 Metagov 代管。這則在 Hacker News 獲近 300 分，社群熱議「合作社模式」能否成為大型 AI 平台之外的另一條路。",
+            "sources": [
+              {
+                "name": "Inference Cooperative",
+                "url": "https://docs.inference.coop/"
               }
             ]
           }
@@ -345,15 +632,25 @@
       {
         "tag": "ITS",
         "tone": "insight",
-        "title": "智慧交通",
+        "title": "ITS 智慧型運輸",
         "items": [
           {
-            "title": "法國交通罰款線上繳費遭入侵暫停，273 萬筆罰單資料外流",
-            "text": "",
+            "title": "法國交通罰款線上繳費因付款商遭入侵而暫停",
+            "text": "法國 12/24 暫停 Amendes.gouv.fr 的交通罰單線上繳費，法國國家網路安全局（ANSSI）確認與罰單處理機關 ANTAI 合作的付款服務商遭入侵；外流資料約含 273 萬筆罰單編號與約 112 萬筆部分信用卡號紀錄，巴黎檢方已立案。自動化執法（測速照相到線上繳費）是 ITS 的重要一環，第三方供應鏈的資安同樣是交通系統的韌性問題。",
             "sources": [
               {
-                "name": "hol.org",
+                "name": "HOL",
                 "url": "https://hol.org/blog/france-antai-amendes-fine-payment-suspended"
+              }
+            ]
+          },
+          {
+            "title": "廣州黃埔 Robotaxi 已融入日常：一鍵叫車、33 個感測器即時感知",
+            "text": "中國日報報導，廣州黃埔區民眾用滴滴 App 就能叫到自駕計程車，車輛以 33 個感測器即時感知路口混合車流與盲區，並預測車流自動調整駕駛策略。自駕服務從示範區走向日常通勤，路側設施、車路協同與監管標準的配套是下一步關鍵。",
+            "sources": [
+              {
+                "name": "China Daily",
+                "url": "https://www.chinadaily.com.cn/a/202612/23/WS6b2b1e7de4b03ebf851a3e04.html"
               }
             ]
           }
@@ -362,15 +659,25 @@
       {
         "tag": "水資源",
         "tone": "illumination",
-        "title": "智慧水務",
+        "title": "智慧水資源",
         "items": [
           {
-            "title": "聖嬰暴雨，巴拉圭河達災害級水位，距歷史紀錄僅 33 公分",
-            "text": "",
+            "title": "聖嬰暴雨：巴拉圭河亞松森達災害級水位，距 1983 年紀錄僅 33 公分",
+            "text": "巴拉圭河 12/22 在首都亞松森水位 8.68 公尺，達災害等級，距 1983 年 9.01 公尺紀錄只差 33 公分，沿河 7 個測站同達災害級，康塞普西翁站 9.50 公尺更創該站歷史新高。官方水文技術委員會預估 12/27 可能升至 8.90 公尺；全國約 12.1 萬人受影響，測站網與水文預報成為疏散決策的核心依據。",
             "sources": [
               {
-                "name": "smartwatermagazine.com",
+                "name": "Smart Water Magazine",
                 "url": "https://smartwatermagazine.com/news/smart-water-magazine/paraguay-river-reaches-disaster-level-in-asuncion"
+              }
+            ]
+          },
+          {
+            "title": "用 AI 找出「看不見的漏水」：無收益水（NRW）定位新做法",
+            "text": "Water Online 刊出 Fracta 的文章指出，水表、泵站與 SCADA 數據只能看出整體漏損，難以定位個別漏點，小漏水也不一定觸發警報；以 AI 建模評估管線脆弱性，可讓中小型水務從大範圍巡查轉為針對性調查。對預算有限的地方水務，這是降漏成本最實際的切入點。",
+            "sources": [
+              {
+                "name": "Water Online",
+                "url": "https://www.wateronline.com/doc/where-is-it-going-the-secret-to-locating-non-revenue-water-0001"
               }
             ]
           }
@@ -382,12 +689,32 @@
         "title": "科技",
         "items": [
           {
-            "title": "NixOS 筆電驚見偽裝成更新服務的後門，開發機也要防供應鏈攻擊",
-            "text": "",
+            "title": "NixOS 筆電驚見偽裝成「nix-update」的後門（社群熱議）",
+            "text": "NixOS 論壇使用者在家目錄發現 12MB 的 Go 程式，搭配 systemd 使用者服務與計時器定期執行，初步逆向疑似改造過的 ligolo-ng，可遠端執行指令與內網穿透；另有偽裝成 fwupd 的惡意腳本。入侵途徑未確定（懷疑第三方 flake 輸入或 AI 中轉服務），HN 上 400 多則留言討論開發機的供應鏈風險。",
             "sources": [
               {
-                "name": "discourse.nixos.org",
+                "name": "NixOS Discourse",
                 "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793"
+              }
+            ]
+          },
+          {
+            "title": "Freenet 1.0 正式發布：不需伺服器的去中心化網路",
+            "text": "Freenet 1.0 由使用者電腦共同託管，開發者不需伺服器就能打造即時應用，每個節點貢獻頻寬、儲存與運算，使用者越多容量越大，且承諾向後相容。HN 單日近 800 分，反映開發者對「去平台化」架構的持續興趣。",
+            "sources": [
+              {
+                "name": "Freenet",
+                "url": "https://freenet.org/about/news/freenet-1-0/"
+              }
+            ]
+          },
+          {
+            "title": "Coinbase 證實公司資金遭竊，稱客戶資產未受影響",
+            "text": "Coinbase 12/25 在 X 聲明，有人利用平台漏洞盜走「少量」公司資金，漏洞已修補，客戶資產、帳戶與營運均未受影響；外傳約 8,000 萬美元的金額，Coinbase 未證實。",
+            "sources": [
+              {
+                "name": "crypto.news",
+                "url": "https://crypto.news/coinbase-confirms-corporate-funds-theft/"
               }
             ]
           }
@@ -399,23 +726,46 @@
         "title": "財經",
         "items": [
           {
-            "title": "晶片法案待簽、中國警告「混亂」，美股／台股下週怎麼走？",
-            "text": "",
+            "title": "晶片出口管制法案待簽，中國警告全球供應鏈將陷「混亂」",
+            "text": "法案已於週一通過美國國會，內容收緊中國取得先進 AI 晶片，堵住透過海外資料中心遠端使用美國算力的漏洞，並擴大限制未跟進管制國家企業的半導體設備銷售。中國商務部警告將衝擊國際產業與供應鏈；美中貿易休戰則已延長六個月至 2027/7/10，兩條訊號拉扯下週科技股走向。",
             "sources": [
               {
-                "name": "aljazeera.com",
+                "name": "Al Jazeera",
                 "url": "https://www.aljazeera.com/economy/2026/12/25/supply-chain-chaos-china-warns-us-against-signing-export-bill"
+              },
+              {
+                "name": "1News／AP",
+                "url": "https://www.1news.co.nz/2026/12/24/white-house-us-and-china-have-agreed-to-extend-trade-truce-for-6-months/"
+              }
+            ]
+          },
+          {
+            "title": "美股聖誕前夕收紅，下一個正規盤在週一",
+            "text": "道瓊漲 0.86% 收約 50,539 點、那斯達克漲 0.63% 收約 25,187 點、S&P 500 收約 7,431 點（皆為美東 12/24 收盤），12/25 美股休市，週末無正規盤。晶片法案簽署時點與北京反制，將是下週一的主要變數。",
+            "sources": [
+              {
+                "name": "The Motley Fool",
+                "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/"
+              }
+            ]
+          },
+          {
+            "title": "PTT 股板熱議：威剛董座批美晶片管制是「反向七傷拳」（社群熱議）",
+            "text": "聯合報報導，威剛董事長陳立白批評美方晶片管制只會加速中國自主 AI 晶片與 LLM 發展，並估斷鏈對記憶體市場的短期干擾最多兩個月。PTT 原文推文 50，鄉民多空交錯：有人佩服敢言，有人擔心公司遭外資倒貨、下週被空。社群看法不代表事實，僅反映散戶情緒。",
+            "sources": [
+              {
+                "name": "PTT 股票板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1798215870.A.B26.html"
               }
             ]
           }
         ]
       }
     ],
-    "count": 5,
+    "count": 13,
     "disclaimer": "本文僅供資訊參考，非投資建議。",
-    "source": "",
-    "digest": true,
-    "updatedAt": "2026-12-28T16:35:32.909Z"
+    "source": "https://docs.google.com/document/d/1PRhyXbnytwp6_09wu7r6OuueWQvUCXOw/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-29T13:09:29.724Z"
   },
   {
     "ymd": "20261225",
@@ -423,11 +773,12 @@
     "dateLabel": "2026/12/25（五）",
     "title": "艾倫極光午報",
     "subtitle": "AI・ITS・水資源・科技・財經",
-    "summary": "【午報】艾倫極光午報｜2026.12.25 聖誕快樂！台美股今天同步休市，但訊號沒有放假：川普表示很快簽署 AI 晶片出口管制法案，費半（美東 12/24 收盤）跌 0.90%、台指期夜盤跌 299 點；另一邊美中休戰延長六個月，…",
+    "summary": "【午報】艾倫極光午報｜2026.12.25 川普表示很快簽署限制中國取得先進 AI 晶片的出口管制法案，費半（美東 12/24 收盤）跌 0.90%，台指期夜盤跌 299 點，台美股今日同步休市，壓力留待下週一。",
     "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
     "highlights": [
-      "聖誕快樂！台美股今天同步休市，但訊號沒有放假：川普表示很快簽署 AI 晶片出口管制法案，費半（美東 12/24 收盤）跌 0.90%、台指期夜盤跌 299 點；另一邊美中休戰延長六個月，道瓊仍收在 50,539 點（美東 12/24 收盤）。",
-      "AI 圈則因黃仁勳一句「輝達要做前沿模型」炸鍋。"
+      "川普表示很快簽署限制中國取得先進 AI 晶片的出口管制法案，費半（美東 12/24 收盤）跌 0.90%，台指期夜盤跌 299 點，台美股今日同步休市，壓力留待下週一。",
+      "美中貿易休戰延長六個月撐住大盤，美股聖誕前夕半日盤三大指數全面收紅（美東 12/24 收盤），道瓊站上 50,539 點。",
+      "黃仁勳宣示輝達要成為「前沿 AI 模型公司」，晶片商跨足模型層；開源 AI 陣營同時在華府集結，AI 治理與產業版圖同步重劃。"
     ],
     "sections": [
       {
@@ -436,12 +787,32 @@
         "title": "AI",
         "items": [
           {
-            "title": "黃仁勳宣示輝達將成為前沿 AI 模型公司",
-            "text": "",
+            "title": "黃仁勳：輝達將成為前沿 AI 模型公司",
+            "text": "輝達執行長黃仁勳表示，公司將不只賣 GPU，也要自建前沿級 AI 模型。這代表輝達從「軍火商」轉向與自家客戶（OpenAI、Anthropic 等）在模型層正面競爭，在 Hacker News 獲近千分、600 多則留言，是今天最熱的 AI 話題。",
             "sources": [
               {
-                "name": "vectorwire.ai",
+                "name": "VectorWire",
                 "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+              }
+            ]
+          },
+          {
+            "title": "開源 AI 支持者在華府集結，準備政策攻防",
+            "text": "Semafor 報導，支持開源 AI 的企業與團體正組織起來，因應華府可能收緊開放權重模型的立法。這場攻防將決定開源模型能否持續自由發布，也影響台灣等地以開源模型為基礎的 AI 應用開發。",
+            "sources": [
+              {
+                "name": "Semafor",
+                "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+              }
+            ]
+          },
+          {
+            "title": "OpenAI Codex 被指拒絕透過 MIDI、樂譜與程式碼創作原創音樂（社群熱議）",
+            "text": "GitHub 上有開發者回報，Codex 開始拒絕以 MIDI、樂譜或程式碼生成原創音樂，HN 社群熱議這是版權風險導致的過度限制。對用 AI 寫程式做音樂、遊戲配樂的創作者而言，工具政策變動值得留意。",
+            "sources": [
+              {
+                "name": "GitHub Issue",
+                "url": "https://github.com/openai/codex/issues/70477"
               }
             ]
           }
@@ -450,15 +821,25 @@
       {
         "tag": "ITS",
         "tone": "insight",
-        "title": "智慧交通",
+        "title": "ITS 智慧型運輸",
         "items": [
           {
-            "title": "高盛 4.49 億美元收購韓國第一導航 App，移動資料成新資產",
-            "text": "",
+            "title": "高盛以 4.49 億美元收購韓國第一導航 App",
+            "text": "彭博報導，高盛將收購韓國最大導航應用（TMAP Mobility）控股權。導航 App 擁有大量即時路況與行車資料，金融資本看中的是移動資料在自駕、車聯網與 AI 服務上的長期價值。",
             "sources": [
               {
-                "name": "bloomberg.com",
+                "name": "Bloomberg",
                 "url": "https://www.bloomberg.com/news/articles/2026-12-24/goldman-sachs-to-buy-korea-s-top-navigation-app-for-449-million"
+              }
+            ]
+          },
+          {
+            "title": "聖誕前夕暴風雪致美國數千航班延誤",
+            "text": "冬季風暴在聖誕前夕襲擊美國東北部，造成數千架次航班延誤，明尼亞波利斯機場也有客機滑出滑行道。極端天氣下的交通韌性、即時旅運資訊與調度能力，再次成為運輸系統的考驗。",
+            "sources": [
+              {
+                "name": "BBC",
+                "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o"
               }
             ]
           }
@@ -467,15 +848,25 @@
       {
         "tag": "水資源",
         "tone": "illumination",
-        "title": "智慧水務",
+        "title": "智慧水資源",
         "items": [
           {
-            "title": "阿布達比打造 AI 供水預警系統，抓漏與藻華提前示警",
-            "text": "",
+            "title": "阿布達比打造 AI 水資源預警系統",
+            "text": "阿布達比品質與合格委員會（ADQCC）與醫療集團 M42 公布以 AI 監測供水網路的系統，可提前偵測管線漏水、海水淡化廠附近藻華等威脅。這是把 AI 從「事後分析」推進到「事前預警」的供水安全案例。",
             "sources": [
               {
-                "name": "gulfnews.com",
+                "name": "Gulf News",
                 "url": "https://gulfnews.com/uae/environment/abu-dhabi-develops-ai-early-warning-system-to-protect-its-water-supply-1.500789172"
+              }
+            ]
+          },
+          {
+            "title": "FIDO Tech 與 AqVerium 合作：把 AI 抓漏省下的水變成可交易額度",
+            "text": "英國 AI 聲學抓漏公司 FIDO Tech 宣布與 AqVerium 合作，將經驗證的漏水改善水量轉為可交易的「AquaKredits」，回頭資助更多降漏工程。為無收益水（NRW）改善找到新的財務模式。",
+            "sources": [
+              {
+                "name": "FIDO Tech",
+                "url": "https://fido.tech/"
               }
             ]
           }
@@ -487,12 +878,32 @@
         "title": "科技",
         "items": [
           {
-            "title": "TLS 漏洞串成零點擊 AirDrop 攻擊鏈，蘋果用戶快更新",
-            "text": "",
+            "title": "TLS 漏洞串成零點擊 AirDrop 攻擊鏈",
+            "text": "資安研究團隊公布一條從 TLS 漏洞出發、無需使用者互動即可透過 AirDrop 入侵裝置的完整攻擊鏈。零點擊攻擊防不勝防，蘋果用戶應盡快更新系統。",
             "sources": [
               {
-                "name": "calif.io",
+                "name": "Calif",
                 "url": "https://calif.io/research/airdrop"
+              }
+            ]
+          },
+          {
+            "title": "荷蘭法院下令 Meta 停售智慧眼鏡",
+            "text": "荷蘭法院以隱私疑慮為由，命令 Meta 立即停止在荷蘭銷售智慧眼鏡，HN 上近千則留言熱議。穿戴式 AI 裝置的鏡頭與資料蒐集，正面臨歐洲更嚴格的法律檢驗。",
+            "sources": [
+              {
+                "name": "Reuters",
+                "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/"
+              }
+            ]
+          },
+          {
+            "title": "上游 anacron 被發現自 2025 年 12 月起藏有後門",
+            "text": "oss-security 郵件列表揭露，Linux 排程工具 anacron 的上游程式碼自 2025 年 12 月起被植入後門。這是繼 xz 事件後又一起開源供應鏈攻擊，維運人員應檢查系統套件版本。",
+            "sources": [
+              {
+                "name": "Openwall oss-security",
+                "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
               }
             ]
           }
@@ -504,23 +915,46 @@
         "title": "財經",
         "items": [
           {
-            "title": "川普將簽晶片出口管制法案，費半、台積電 ADR 走低，美股／台股下週怎麼走？",
-            "text": "",
+            "title": "美中休戰延長六個月，美股聖誕前夕半日盤全面收紅",
+            "text": "道瓊漲 0.86% 收 50,539.15 點、S&P 500 漲 0.71% 收 7,430.93 點、那斯達克漲 0.63% 收 25,187.15 點（皆為美東 12/24 收盤）。美中同意貿易休戰延長六個月，帶動「聖誕老人行情」開跑；美股 12/25 休市。",
             "sources": [
               {
-                "name": "reuters.com",
+                "name": "The Motley Fool",
+                "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/"
+              }
+            ]
+          },
+          {
+            "title": "川普將簽晶片出口管制法案，費半與台積電 ADR 走低",
+            "text": "川普接受 NBC 訪問表示將簽署限制中國取得先進 AI 晶片的法案，北京警告將反制。費半跌 0.90% 收 9,743.25 點、台積電 ADR 跌 0.50% 收 348.11 美元（皆為美東 12/24 收盤）；台股 12/24 大漲 768.89 點站回 3 萬 8，但台指期夜盤跌 299 點收 37,988 點。",
+            "sources": [
+              {
+                "name": "Reuters",
                 "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/"
+              },
+              {
+                "name": "中時新聞網",
+                "url": "https://www.chinatimes.com/realtimenews/20261225001344-260410"
+              }
+            ]
+          },
+          {
+            "title": "PTT 股板熱議：晶片禁令是利空還是「早就反應」？（社群熱議）",
+            "text": "PTT 股票板〈台股下周不妙！川普要簽晶片禁令〉一文推文多空交錯：有人認為法案早已反應、國安基金加碼到 1 兆元可護盤，也有人擔心下週開盤承壓。社群看法不代表事實，僅反映散戶情緒。",
+            "sources": [
+              {
+                "name": "PTT 股票板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1798168722.A.77D.html"
               }
             ]
           }
         ]
       }
     ],
-    "count": 5,
+    "count": 13,
     "disclaimer": "本文僅供資訊參考，非投資建議。",
-    "source": "",
-    "digest": true,
-    "updatedAt": "2026-12-28T16:35:32.906Z"
+    "source": "https://docs.google.com/document/d/1MPewK7rm5Of47ATb5UBmdI1fO11ilr2m/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-29T13:09:30.860Z"
   },
   {
     "ymd": "20261224",
