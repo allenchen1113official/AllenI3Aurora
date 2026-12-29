@@ -124,20 +124,20 @@
     {
       "id": "cs_industryflow_20261229",
       "topic": "industryflow",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118546261524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhiEkQOD8ud/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhiEmW_m6Z8",
         "error": null
       }
     },
@@ -158,6 +158,26 @@
       "th": {
         "state": "published",
         "url": "https://www.threads.com/@allenchen1113.official/post/DhhuuqLFsNg",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-caijing-20261229_20261229",
+      "topic": "pn-caijing-20261229",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
         "error": null
       }
     },
@@ -288,6 +308,20 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261229_20261229",
+      "topic": "pn-caijing-20261229",
+      "date": "20261229",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-29T20:39:09+08:00",
+      "title": "全球房市亮黃燈！盯緊 5 個指標，看黃燈會不會轉紅燈",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261229_20261229",
       "topic": "pn-yutinghao-20261229",
       "date": "20261229",
@@ -344,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-29T12:16:46.272Z"
+  "generatedAt": "2026-12-29T12:46:23.345Z"
 }
