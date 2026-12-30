@@ -5,6 +5,7 @@
 import { accessToken, createGoogle, SCOPES } from "./google.mjs";
 import { searchRanges, buildReport, buildMail } from "./report-core.mjs";
 import { createSmtpMailer } from "../mail/adapters.mjs";
+import { maskEmails } from "../mail/core.mjs";
 
 const env = (n) => (process.env[n] || "").trim();
 const now = Date.now(), DAY = 86400e3;
@@ -55,6 +56,6 @@ if (env("HIVE_DRY_RUN") === "1") console.log("試跑：報告已組好，未寄�
 else {
   const to = env("PILOTONE_NOTIFY_EMAIL") || env("SMTP_USER");
   if (!to || !env("SMTP_HOST")) { console.log("::error::未設定 SMTP Secrets，無法寄送"); process.exit(1); }
-  await createSmtpMailer().send({ to, ...mail });
-  console.log("已寄出每週成效報告");
+  try { await createSmtpMailer().send({ to, ...mail }); console.log("已寄出每週成效報告"); }
+  catch (e) { console.log(`::error::寄送失敗：${maskEmails((e && e.message) || e)}`); process.exit(1); }
 }

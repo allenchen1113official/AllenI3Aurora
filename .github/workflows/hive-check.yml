@@ -1,0 +1,33 @@
+name: 回饋蜂檢查
+
+# 手動檢查，不寄信：驗證網站（服務帳戶重新取得 Search Console 權限），再試跑一次每週報告（只組信）。
+on:
+  push:
+    branches: [feat/feedback-bee]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: 驗證網站
+        env:
+          GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
+        run: node scripts/hive/gsc-setup.mjs
+      - name: 試跑每週報告
+        if: always()
+        env:
+          GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          HIVE_DRY_RUN: "1"
+        run: |
+          npm install --no-save --no-audit --no-fund firebase-admin@13
+          node scripts/hive/weekly-report.mjs
