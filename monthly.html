@@ -125,6 +125,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/AllenI3Aurora/issue-link.js"></script>
 <script>
 (function () {
   var SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
@@ -136,7 +137,7 @@
   function ext(href, cls, text) { var a = el("a", cls, text); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }
   function md(ymd) { return ymd ? Number(ymd.slice(4, 6)) + "/" + Number(ymd.slice(6, 8)) : ""; }
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 1800); }
-  function pageUrl(it) { return SITE + "monthly.html?m=" + encodeURIComponent(it.month); }
+  function pageUrl(it) { return AuroraIssue.best(SITE + "monthly.html?m=" + encodeURIComponent(it.month)); }
 
   function render(it, all) {
     document.title = "艾倫極光月報 " + it.label + "｜" + it.headline + " — 艾倫報報";
@@ -174,7 +175,7 @@
       if ((w.insights || []).length) d.appendChild(kv("艾倫啟發", w.insights.join("；")));
       if (w.action) d.appendChild(kv("行動方案", w.action + (w.when ? "（期限 " + w.when + "）" : "")));
       if (w.review) { var r = el("div", "review"); r.appendChild(el("b", "", "行動覆盤｜")); r.appendChild(document.createTextNode(w.review)); d.appendChild(r); }
-      var a = el("a", "wk-link", "看這一期週報 →"); a.href = "weekly.html?wk=" + encodeURIComponent(w.runDate); var p = el("p", "wnote"); p.appendChild(a); d.appendChild(p);
+      var a = el("a", "wk-link", "看這一期週報 →"); a.href = "/AllenI3Aurora/weekly.html?wk=" + encodeURIComponent(w.runDate); var p = el("p", "wnote"); p.appendChild(a); d.appendChild(p);
       wk.appendChild(d);
     });
     if (!wk.children.length) wk.appendChild(el("p", "kv", "本月沒有週報。"));
@@ -214,13 +215,14 @@
 
     var hist = $("hist"); hist.textContent = "";
     all.forEach(function (x) {
-      var li = el("li", x.month === it.month ? "on" : ""), a = el("a"); a.href = "monthly.html?m=" + encodeURIComponent(x.month);
+      var li = el("li", x.month === it.month ? "on" : ""), a = el("a"); a.href = "/AllenI3Aurora/monthly.html?m=" + encodeURIComponent(x.month);
       a.appendChild(el("span", "no", "第 " + x.no + " 期"));
       var b = el("span"); b.appendChild(el("span", "tt", x.headline)); b.appendChild(el("span", "mt", x.label + "・" + x.dateLabel + " 出刊"));
       a.appendChild(b); li.appendChild(a); hist.appendChild(li);
     });
     $("histPanel").hidden = all.length < 1;
 
+    pageUrl(it); // 先確認單期靜態頁是否已產生，按分享時才有結果可用
     $("share").onclick = function () {
       var u = pageUrl(it);
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { toast("已複製本期連結"); }, function () { toast(u); });

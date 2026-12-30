@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>艾倫極光午報｜2026.12.20 — 艾倫報報</title>
+<meta name="description" content="AI 模型廠商開始對「誰能拿 AI 做什麼研究」設限：Anthropic 宣布下一代 Opus 起擋下 LLM 預訓練研究協助，Hacker News 上的討論與反彈同步升溫。 美國國會兩院通過《聯網車輛安全法》，至少 15 年禁止中國車輛與特定車用軟硬體，聯網車與 V2X 供應鏈要重新盤點。 美股本週靠晶片股反彈止跌（S&amp;P 500 美東 12/17 收盤 +3.2%），台股 12/18 外資回補逾 207 億元，但 PTT 鄉民多認為是指數調整效應。">
+<link rel="icon" href="/AllenI3Aurora/assets/favicon-32x32.png">
+<link rel="stylesheet" href="/AllenI3Aurora/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="艾倫極光午報｜2026.12.20 — 艾倫報報">
+<meta property="og:description" content="AI 模型廠商開始對「誰能拿 AI 做什麼研究」設限：Anthropic 宣布下一代 Opus 起擋下 LLM 預訓練研究協助，Hacker News 上的討論與反彈同步升溫。 美國國會兩院通過《聯網車輛安全法》，至少 15 年禁止中國車輛與特定車用軟硬體，聯網車與 V2X 供應鏈要重新盤點。 美股本週靠晶片股反彈止跌（S&amp;P 500 美東 12/17 收盤 +3.2%），台股 12/18 外資回補逾 207 億元，但 PTT 鄉民多認為是指數調整效應。">
+<meta property="og:image" content="https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  html, body { height: auto; }
+  body { margin: 0; min-height: 100vh; color: var(--text-2); }
+  a { color: inherit; }
+  /* hidden 屬性需勝過 .topics/.chips/.sections 等的 display 設定，確保切換版面時能真正隱藏。 */
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-8, 28px) var(--gutter, 20px) var(--space-24, 96px); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand .mark { width: 36px; height: 36px; border-radius: 11px; background: var(--aurora-gradient); display: grid; place-items: center; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 15px; color: var(--text-on-accent); }
+  .brand .name { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 18px; color: var(--text-1); letter-spacing: .02em; }
+  .back { font-size: 14px; color: var(--text-3); text-decoration: none; border: 1px solid var(--border); border-radius: var(--radius-pill, 999px); padding: 7px 15px; transition: .18s; }
+  .back:hover { color: var(--text-1); border-color: var(--border-strong); }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .badge { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; padding: 5px 12px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border); color: var(--text-2); background: var(--night-800); }
+  .badge.tag { background: var(--illumination-soft); color: var(--illumination); border-color: transparent; }
+  h1 { font-family: var(--font-display, system-ui); font-weight: 900; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.1; letter-spacing: -.02em; color: var(--text-1); margin: 0 0 14px; }
+  h1 .accent { background: var(--aurora-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .dek { color: var(--text-2); font-size: 1.05rem; line-height: 1.7; margin: 0 0 22px; max-width: 68ch; }
+  .topics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 26px; }
+  .topic { border: 1px solid var(--border); border-radius: var(--radius-lg, 18px); padding: 15px 17px; background: var(--night-800); }
+  .topic .h { display: flex; align-items: center; gap: 9px; font-weight: 800; color: var(--text-1); font-size: 1.02rem; margin-bottom: 6px; }
+  .topic .sw { width: 13px; height: 13px; border-radius: 4px; flex: none; }
+  .topic .d { font-size: 13px; color: var(--text-3); line-height: 1.5; }
+  .panel { border: 1px solid var(--border); border-radius: var(--radius-xl, 24px); overflow: hidden; background: var(--night-800); box-shadow: var(--shadow-card); margin: 0 0 26px; }
+  .panel .hd { display: flex; align-items: baseline; gap: 10px; padding: 16px 20px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border-subtle); }
+  .panel .hd .t { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.15rem; color: var(--text-1); }
+  .panel .hd .s { font-size: 13px; color: var(--text-3); }
+  .img-box { position: relative; background: #0b0d12; }
+  .img-box img { display: block; width: 100%; height: auto; }
+  .cap { padding: 12px 20px 18px; font-size: 12.5px; color: var(--text-3); line-height: 1.5; }
+  .highlights { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 10px; }
+  .highlights li { position: relative; border: 1px solid var(--border); border-radius: var(--radius-lg, 18px); padding: 14px 18px 14px 40px; background: var(--night-800); color: var(--text-2); font-size: 14.5px; line-height: 1.6; }
+  .highlights li::before { content: ""; position: absolute; left: 17px; top: 20px; width: 8px; height: 8px; border-radius: 3px; background: var(--illumination); }
+  /* 一頁式：分類快速導覽 chips */
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 22px; }
+  .chips a { font-size: 13px; font-weight: 700; letter-spacing: .02em; padding: 6px 13px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border); color: var(--text-2); background: var(--night-800); text-decoration: none; transition: .18s; }
+  .chips a:hover { color: var(--text-1); border-color: var(--border-strong); }
+  /* 一頁式：主題區塊（標題＋條列＋來源） */
+  .sections { display: grid; gap: 18px; margin: 0 0 26px; }
+  .section { border: 1px solid var(--border); border-radius: var(--radius-xl, 24px); background: var(--night-800); box-shadow: var(--shadow-card); overflow: hidden; scroll-margin-top: 16px; }
+  .section > .sh { display: flex; align-items: center; gap: 10px; padding: 15px 20px; border-bottom: 1px solid var(--border-subtle); }
+  .section > .sh .dot { width: 11px; height: 11px; border-radius: 4px; flex: none; }
+  .section > .sh .tag { font-size: 12px; font-weight: 800; letter-spacing: .06em; padding: 3px 9px; border-radius: var(--radius-pill, 999px); background: var(--night-700); color: var(--text-3); border: 1px solid var(--border); }
+  .section > .sh .t { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.12rem; color: var(--text-1); }
+  .section ul { list-style: none; margin: 0; padding: 8px 20px 16px; display: grid; gap: 4px; }
+  .section li { position: relative; padding: 12px 0 12px 20px; border-bottom: 1px solid var(--border-subtle); }
+  .section li:last-child { border-bottom: 0; }
+  .section li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 7px; height: 7px; border-radius: 3px; background: var(--illumination); }
+  .section li .x { color: var(--text-2); font-size: 14.5px; line-height: 1.66; }
+  .section li .src { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--intelligence); text-decoration: none; }
+  .section li .src:hover { text-decoration: underline; }
+  .section li .src svg { opacity: .8; }
+  /* 一頁式：今日重點 callout */
+  .focus { border: 1px solid color-mix(in srgb, var(--illumination) 34%, transparent); border-radius: var(--radius-xl, 24px); background: var(--illumination-soft); padding: 18px 22px; margin: 0 0 26px; }
+  .focus .fh { display: flex; align-items: center; gap: 8px; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.05rem; color: var(--illumination); margin-bottom: 8px; }
+  .focus p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 1.72; }
+  .hashtags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 26px; }
+  .hashtags .ht { font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--illumination) 32%, transparent); color: var(--illumination); white-space: nowrap; }
+  .source-link { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; color: var(--illumination); text-decoration: none; border: 1px solid color-mix(in srgb, var(--illumination) 35%, transparent); border-radius: var(--radius-pill, 999px); padding: 8px 15px; margin: 0 0 26px; transition: .18s; }
+  .source-link:hover { background: var(--illumination-soft); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 30px 0 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border-strong); background: var(--night-800); color: var(--text-1); cursor: pointer; transition: .18s; font-family: inherit; }
+  .btn:hover { border-color: var(--brand); box-shadow: var(--focus-ring); }
+  .btn.primary { background: var(--aurora-gradient); color: var(--text-on-accent); border-color: transparent; }
+  .btn.fb { background: #1877F2; color: #fff; border-color: transparent; }
+  .btn.ig { background: linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF 85%); color: #fff; border-color: transparent; }
+  .btn.th { background: #000; color: #fff; border-color: #2a2a2a; }
+  .note { margin-top: 22px; font-size: 12.5px; color: var(--text-4); line-height: 1.6; border-top: 1px solid var(--border-subtle); padding-top: 16px; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 500; background: var(--night-700); color: var(--text-1); border: 1px solid var(--border); border-radius: var(--radius-md, 14px); padding: 12px 18px; font-size: 14px; line-height: 1.4; box-shadow: var(--shadow-lg); max-width: min(90vw, 460px); text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 720px) { .topics { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .wrap { padding-left: 16px; padding-right: 16px; } }
+
+  .section li .nt { color: var(--text-1); font-weight: 800; font-size: 15.5px; line-height: 1.5; margin-bottom: 5px; }
+  .section li .srcs { display: flex; gap: 6px 14px; flex-wrap: wrap; }
+  .hl { border: 1px solid color-mix(in srgb, var(--illumination) 34%, transparent); border-radius: var(--radius-xl, 24px); background: var(--illumination-soft); padding: 18px 22px; margin: 0 0 26px; }
+  .hl .fh { display: flex; align-items: center; gap: 8px; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.05rem; color: var(--illumination); margin-bottom: 8px; }
+  .hl ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; color: var(--text-2); font-size: 14.5px; line-height: 1.72; }
+  .past { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+  .past a { font-size: 13px; font-weight: 700; padding: 6px 13px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border); color: var(--text-2); background: var(--night-800); text-decoration: none; }
+  .past a.on, .past a:hover { color: var(--text-1); border-color: var(--border-strong); }
+  .h3 { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.05rem; color: var(--text-1); margin: 30px 0 12px; }
+  .empty { border: 1px dashed var(--border); border-radius: var(--radius-xl, 24px); padding: 28px 22px; color: var(--text-3); text-align: center; margin: 0 0 26px; }
+</style>
+<meta property="og:url" content="https://allenchen1113official.github.io/AllenI3Aurora/issues/noon/20261220.html">
+<meta property="og:site_name" content="艾倫報報 · Allen I³ Aurora">
+<meta property="article:published_time" content="2026-12-20">
+<link rel="canonical" href="https://allenchen1113official.github.io/AllenI3Aurora/issues/noon/20261220.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"艾倫極光午報｜2026.12.20","description":"AI 模型廠商開始對「誰能拿 AI 做什麼研究」設限：Anthropic 宣布下一代 Opus 起擋下 LLM 預訓練研究協助，Hacker News 上的討論與反彈同步升溫。 美國國會兩院通過《聯網車輛安全法》，至少 15 年禁止中國車輛與特定車用軟硬體，聯網車與 V2X 供應鏈要重新盤點。 美股本週靠晶片股反彈止跌（S&P 500 美東 12/17 收盤 +3.2%），台股 12/18 外資回補逾 207 億元，但 PTT 鄉民多認為是指數調整效應。","image":["https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg"],"datePublished":"2026-12-20","inLanguage":"zh-Hant","mainEntityOfPage":"https://allenchen1113official.github.io/AllenI3Aurora/issues/noon/20261220.html","author":{"@type":"Person","name":"Allen Chen"},"publisher":{"@type":"Organization","name":"艾倫報報","url":"https://allenchen1113official.github.io/AllenI3Aurora/"}}</script>
+</head>
+<body class="aurora-bg">
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/AllenI3Aurora/">
+      <span class="mark">I³</span><span class="name">艾倫報報</span>
+    </a>
+    <a class="back" href="/AllenI3Aurora/">← 回儀表板</a>
+  </div>
+
+  <div class="badges">
+    <span class="badge tag">午報 · ILLUMINATION</span>
+    <span class="badge" id="b-date">2026/12/20（日）</span>
+    <span class="badge" id="b-count">共 13 則</span>
+  </div>
+
+  <h1>艾倫極光<span class="accent">午報</span></h1>
+  <p class="dek" id="dek">AI、智慧型運輸、智慧水資源、科技與財經的午間重點，每則附原始來源連結。</p>
+
+  <div class="empty" id="empty" hidden="">午報內容尚未就緒，請稍後再回來看看。</div>
+
+  <div class="hl" id="hl">
+    <div class="fh">✦ 午間重點</div>
+    <ol id="hl-list"><li>AI 模型廠商開始對「誰能拿 AI 做什麼研究」設限：Anthropic 宣布下一代 Opus 起擋下 LLM 預訓練研究協助，Hacker News 上的討論與反彈同步升溫。</li><li>美國國會兩院通過《聯網車輛安全法》，至少 15 年禁止中國車輛與特定車用軟硬體，聯網車與 V2X 供應鏈要重新盤點。</li><li>美股本週靠晶片股反彈止跌（S&amp;P 500 美東 12/17 收盤 +3.2%），台股 12/18 外資回補逾 207 億元，但 PTT 鄉民多認為是指數調整效應。</li></ol>
+  </div>
+
+  <nav class="chips" id="chips"><a href="#sec-1">AI</a><a href="#sec-2">ITS</a><a href="#sec-3">水資源</a><a href="#sec-4">科技</a><a href="#sec-5">財經</a></nav>
+  <div class="sections" id="sections"><section class="section" id="sec-1"><div class="sh"><span class="dot" style="background: var(--intelligence);"></span><span class="tag">AI</span><span class="t">AI</span></div><ul><li><div class="nt">Anthropic 擴大 AI 研究防護：下一代 Opus 起不協助 LLM 預訓練研究</div><div class="x">Anthropic 12/18 公告，將封鎖 Claude 協助大型語言模型預訓練相關工作（訓練資料、tokenizer、架構、優化器與擴展），從下一代 Opus 開始預設套用，被擋的請求會改由較舊模型處理；金融模型、推薦系統等非 LLM 研究不在目標內。這是模型廠商首次大規模按「研究類型」限制用途，HN 原站該則超過 600 分、650 則留言，社群熱議多聚焦開放研究與誤擋風險。</div><div class="srcs"><a class="src" href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener noreferrer">↗ Anthropic</a></div></li><li><div class="nt">Google 推出 Gemini Helium：主打低延遲與省 token</div><div class="x">Google 12/18 發布 Gemini Helium，鎖定高流量、平行子代理與日常任務，官方稱在與 Gemini Hydrogen 相當的智能分數下少用逾 40% 輸出 token，內部程式測試估計成本降低 20%–30%。對大量呼叫 API 的企業來說，推論成本仍是 AI 落地的關鍵變數。</div><div class="srcs"><a class="src" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener noreferrer">↗ Google Blog</a></div></li><li><div class="nt">OpenAI 發布 GPT-Live-1.2，加入全雙工視訊對話</div><div class="x">OpenAI 推出 GPT-Live-1.2，標題主打「全雙工視訊」，即使用者與模型可同時說話、看畫面而不必輪流。即時語音／視訊代理是客服、教育與車載介面的下一個戰場，HN 原站約 460 分。</div><div class="srcs"><a class="src" href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener noreferrer">↗ OpenAI</a></div></li></ul></section><section class="section" id="sec-2"><div class="sh"><span class="dot" style="background: var(--insight);"></span><span class="tag">ITS</span><span class="t">ITS 智慧型運輸</span></div><ul><li><div class="nt">美國國會通過《聯網車輛安全法》：至少 15 年禁中國車</div><div class="x">眾議院 12/18 上午、參議院同日深夜通過，法案禁止與中國、俄羅斯、伊朗、北韓相關的車輛及特定車用軟硬體在美進口、製造與銷售，至少 15 年；法案已送川普簽署，報導稱可能週一舉行簽署儀式。這把 2025 年 1 月的行政規定法制化，聯網車、車載通訊與 V2X 設備供應鏈都要重新做來源審查。</div><div class="srcs"><a class="src" href="https://www.wbbjtv.com/2026/12/19/congress-votes-ban-chinese-vehicles-least-15-years/" target="_blank" rel="noopener noreferrer">↗ WBBJ</a></div></li><li><div class="nt">FAA 空管 AI 工具 SMART 遭吹哨：建議與管制員判斷相衝突</div><div class="x">一名空中交通管制員向國會提出吹哨揭露，指 FAA 匆促上線的 AI 工具 SMART 今年秋季多次給出與現場專家判斷矛盾的建議，增加工作負擔與風險。交通控制導入 AI 時，人機分工與責任歸屬仍是 ITS 系統設計的核心問題。</div><div class="srcs"><a class="src" href="https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/" target="_blank" rel="noopener noreferrer">↗ TechCrunch</a></div></li></ul></section><section class="section" id="sec-3"><div class="sh"><span class="dot" style="background: var(--illumination);"></span><span class="tag">水資源</span><span class="t">智慧水資源</span></div><ul><li><div class="nt">斐濟聖嬰乾旱延長災害狀態</div><div class="x">斐濟 11 月中因聖嬰現象引發的乾旱宣布全國災害狀態，近日再延長。今年聖嬰被預測可能是數十年來最強之一，島國供水韌性與緊急配水調度成為焦點，也提醒水務單位要把氣候極端值納入供水規劃。</div><div class="srcs"><a class="src" href="https://www.bbc.co.uk/news/articles/cknv4v5pg1leo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">↗ BBC</a></div></li><li><div class="nt">美國 Central Alabama Water 評估智慧水表計畫，安裝估價近 7,000 萬美元</div><div class="x">該水公司 12 月董事會聽取智慧水表（AMI）簡報，目標是在下一期帳單前就通知用戶漏水，並把抄表人力轉向檢漏與維護；但經費尚未到位，對用戶水費的影響也還沒估算。中型水務投資 AMI 的效益與財務壓力，正是各地水公司共同的課題。</div><div class="srcs"><a class="src" href="https://abc3340.com/news/local/central-alabama-water-weighs-smart-meter-plan-with-nearly-70m-installation-estimate" target="_blank" rel="noopener noreferrer">↗ ABC 33/40</a></div></li></ul></section><section class="section" id="sec-4"><div class="sh"><span class="dot" style="background: var(--intelligence);"></span><span class="tag">科技</span><span class="t">科技</span></div><ul><li><div class="nt">Redis 證實 GitHub 遭入侵，被劫持帳號波及套件簽章金鑰</div><div class="x">Redis 證實其 GitHub 帳號被劫持，攻擊觸及套件簽章金鑰，HN 原站逾 320 分。簽章金鑰是軟體供應鏈信任的根，使用 Redis 套件的團隊應留意官方的金鑰輪替與驗證公告。</div><div class="srcs"><a class="src" href="https://knoxcall.com/blog/article/redis-github-breach-package-signing-key" target="_blank" rel="noopener noreferrer">↗ KnoxCall</a></div></li><li><div class="nt">CockroachDB 新版本將轉為閉源</div><div class="x">Cockroach Labs 宣布新版本原始碼不再公開，HN 原站逾 400 分、245 則留言。繼多個資料庫改授權後，又一例開源商業模式的轉向，自建部署的團隊需評估長期授權風險。</div><div class="srcs"><a class="src" href="https://www.cockroachlabs.com/blog/source-code-protection/" target="_blank" rel="noopener noreferrer">↗ Cockroach Labs</a></div></li><li><div class="nt">1Password 因假求職面試釀資安事件，將停用企業 Linux 設備</div><div class="x">The Register 報導，1Password 在一次以假面試為手法的入侵後，決定淘汰公司內部的 Linux 設備。社交工程鎖定工程師的手法越來越精緻，端點管控政策也跟著收緊。</div><div class="srcs"><a class="src" href="https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662" target="_blank" rel="noopener noreferrer">↗ The Register</a></div></li></ul></section><section class="section" id="sec-5"><div class="sh"><span class="dot" style="background: var(--insight);"></span><span class="tag">財經</span><span class="t">財經</span></div><ul><li><div class="nt">美股晶片股大反彈：S&amp;P 500 單日 +3.2%（美東 12/17 收盤）</div><div class="x">美東 12/17 收盤，S&amp;P 500 漲 3.2% 至 7,196.60 點，那斯達克漲 4.1% 至 24,420.18 點，道瓊漲 2.2% 至 48,973.79 點，由輝達領漲、美光財報前走強。這是三週多來最好的一天，但本月 AI 獲利疑慮與升息預期仍讓指數大幅震盪。（今天週日，美股休市，無夜盤數字。）</div><div class="srcs"><a class="src" href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12172026-nid17122026/" target="_blank" rel="noopener noreferrer">↗ La Nación／AP</a></div></li><li><div class="nt">台股 12/18 收 38,437 點，外資由賣轉買 207 億元</div><div class="x">台股 12/18 上漲 170.15 點，收 38,437.38 點，早盤一度漲逾千點；外資買超 207.71 億元，主要買金融股並買超台積電 6,480 張，調節台塑、聯電、華邦電。當天適逢富時台灣指數季度調整生效，尾盤量能放大。</div><div class="srcs"><a class="src" href="https://www.cna.com.tw/news/afe/202612180287.aspx" target="_blank" rel="noopener noreferrer">↗ 中央社</a></div></li><li><div class="nt">社群熱議：PTT 鄉民看外資買超——「賣超 3 兆、買超 207 億」</div><div class="x">PTT 股票板轉貼外資買超新聞的討論串中，多數推文認為這是 ETF 與指數換股帶動、參考意義不大，也有人提到外資今年累積賣超規模龐大；同板另有〈Anthropic 擬貸 170 億美元購輝達晶片〉等 AI 資本支出話題受關注。美國散戶方面，[媒體整理](https://www.aol.com/articles/pypl-djt-mu-more-5-143052981.html)本週（12/15–12/19） X 與 r/WallStreetBets 熱門標的包括 PYPL、DJT、MU（社群熱議，媒體轉述）。以上為社群看法，非事實陳述。</div><div class="srcs"><a class="src" href="https://www.ptt.cc/bbs/Stock/M.1797687209.A.3C4.html" target="_blank" rel="noopener noreferrer">↗ PTT 股票板</a></div></li></ul></section></div>
+  <div class="hashtags" id="hashtags"><span class="ht">#艾倫極光午報</span><span class="ht">#午報</span><span class="ht">#AI</span><span class="ht">#ITS</span><span class="ht">#水資源</span><span class="ht">#科技</span><span class="ht">#財經</span><span class="ht">#艾倫報報</span><span class="ht">#AllenI3Aurora</span></div>
+
+  <a class="source-link" id="source" href="https://docs.google.com/document/d/1fUixhJOQlF9D8rs50FTzcuHw9d_mHPFK/edit?usp=drivesdk&amp;ouid=112608277029379603207&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">查看午報原文</a>
+
+  <div class="actions">
+    <button class="btn primary" id="share">🔗 一鍵分享</button>
+    <button class="btn fb" id="fb">Facebook</button>
+    <button class="btn th" id="th">Threads</button>
+  </div>
+
+  
+
+  <p class="note" id="note">本文僅供資訊參考，非投資建議。 本頁為午報原文的一頁式呈現，每則附原始來源連結。</p>
+<nav class="actions" aria-label="其他期別"><a class="btn" style="text-decoration: none;" href="/AllenI3Aurora/issues/noon/20261219.html">← 上一期</a><a class="btn" style="text-decoration: none;" href="/AllenI3Aurora/issues/noon/20261221.html">下一期 →</a><a class="btn" style="text-decoration: none;" href="/AllenI3Aurora/noon.html">最新一期與歷期清單</a></nav></div>
+<div class="toast" id="toast"></div>
+
+
+
+<script src="/AllenI3Aurora/support-link.js"></script>
+<script src="/AllenI3Aurora/web-analytics.js" defer=""></script>
+
+
+<script src="/AllenI3Aurora/issue-page.js" defer=""></script>
+</body></html>

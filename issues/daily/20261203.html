@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>艾倫極光日報｜2026.12.03：Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現 — 艾倫報報</title>
+<meta name="description" content="【日報】艾倫極光日報｜2026.12.03 Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現。無人機物流與公共安全同步加速：Amazon 每日 6,000 趟配送、Tucson 啟動 DFR 試辦；… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇">
+<link rel="icon" href="/AllenI3Aurora/assets/favicon-32x32.png">
+<link rel="stylesheet" href="/AllenI3Aurora/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="艾倫極光日報｜2026.12.03：Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現 — 艾倫報報">
+<meta property="og:description" content="【日報】艾倫極光日報｜2026.12.03 Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現。無人機物流與公共安全同步加速：Amazon 每日 6,000 趟配送、Tucson 啟動 DFR 試辦；… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇">
+<meta property="og:image" content="https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 版面與 weekly.html／monthly.html 相同（徽章、標題、區塊卡、編號條目、歷期清單、分享）。 -->
+<style>
+  html, body { height: auto; }
+  body { margin: 0; min-height: 100vh; color: var(--text-2); }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-8, 28px) var(--gutter, 20px) var(--space-24, 96px); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand .mark { width: 36px; height: 36px; border-radius: 11px; background: var(--aurora-gradient); display: grid; place-items: center; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 15px; color: var(--text-on-accent, #06131a); }
+  .brand .name { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 18px; color: var(--text-1); letter-spacing: .02em; }
+  .back { font-size: 14px; color: var(--text-3); text-decoration: none; border: 1px solid var(--border); border-radius: var(--radius-pill, 999px); padding: 7px 15px; transition: .18s; }
+  .back:hover { color: var(--text-1); border-color: var(--border-strong); }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .badge { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; padding: 5px 12px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border); color: var(--text-2); background: var(--night-800); }
+  .badge.tag { background: var(--insight-soft, rgba(126,217,168,.14)); color: var(--insight); border-color: transparent; }
+  h1 { font-family: var(--font-display, system-ui); font-weight: 900; font-size: clamp(1.7rem, 4.6vw, 2.5rem); line-height: 1.18; letter-spacing: -.01em; color: var(--text-1); margin: 0 0 14px; }
+  .dek { color: var(--text-2); font-size: 1.02rem; line-height: 1.7; margin: 0 0 18px; max-width: 70ch; }
+  .flow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 26px; font-size: 13px; font-weight: 800; color: var(--illumination); }
+  .flow span { padding: 6px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--illumination) 34%, transparent); background: var(--illumination-soft); }
+  .flow i { font-style: normal; color: var(--text-4); }
+  .section { border: 1px solid var(--border); border-radius: var(--radius-xl, 24px); background: var(--night-800); box-shadow: var(--shadow-card); overflow: hidden; margin: 0 0 20px; }
+  .section > .sh { display: flex; align-items: center; gap: 10px; padding: 15px 20px; border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; }
+  .section > .sh .step { font-size: 12px; font-weight: 800; letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; background: var(--night-700); color: var(--text-3); border: 1px solid var(--border); }
+  .section > .sh .t { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.12rem; color: var(--text-1); }
+  .body { padding: 6px 20px 18px; }
+  .item { padding: 14px 0; border-bottom: 1px solid var(--border-subtle); }
+  .item:last-child { border-bottom: 0; }
+  .item h3 { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.5; color: var(--text-1); font-weight: 800; }
+  .item h3 .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--illumination); color: #1b1408; font-size: 13px; font-weight: 900; margin-right: 8px; vertical-align: 1px; }
+  .kv { margin: 0 0 6px; font-size: 14.5px; line-height: 1.7; color: var(--text-2); }
+  .kv b { color: var(--illumination); font-weight: 800; margin-right: 6px; white-space: nowrap; }
+  .src { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--intelligence); text-decoration: none; }
+  .src:hover { text-decoration: underline; }
+  ol.steps { margin: 4px 0 10px; padding-left: 22px; color: var(--text-2); font-size: 14.5px; line-height: 1.75; }
+  .review { margin-top: 10px; border-radius: 16px; padding: 12px 16px; background: var(--illumination-soft); border: 1px solid color-mix(in srgb, var(--illumination) 30%, transparent); font-size: 14px; line-height: 1.7; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 16px 20px 20px; }
+  .cards a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #0b0d12; }
+  .cards img { display: block; width: 100%; height: auto; }
+  .hashtags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 22px; }
+  .hashtags .ht { font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--illumination) 32%, transparent); color: var(--illumination); white-space: nowrap; }
+  .hist { list-style: none; margin: 0; padding: 6px 20px 14px; }
+  .hist li { border-bottom: 1px solid var(--border-subtle); }
+  .hist li:last-child { border-bottom: 0; }
+  .hist a { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; text-decoration: none; color: var(--text-2); font-size: 14.5px; line-height: 1.5; }
+  .hist a:hover .tt { text-decoration: underline; }
+  .hist .no { flex: none; font-weight: 800; color: var(--illumination); font-size: 13px; min-width: 62px; }
+  .hist .tt { color: var(--text-1); font-weight: 700; }
+  .hist .mt { display: block; font-size: 12.5px; color: var(--text-3); margin-top: 2px; }
+  .hist li.on .tt::after { content: "（目前）"; color: var(--text-3); font-weight: 400; font-size: 12.5px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border-strong); background: var(--night-800); color: var(--text-1); cursor: pointer; font-family: inherit; }
+  .btn:hover { border-color: var(--brand); box-shadow: var(--focus-ring); }
+  .btn.primary { background: var(--aurora-gradient); color: var(--text-on-accent); border-color: transparent; }
+  .btn.fb { background: #1877F2; color: #fff; border-color: transparent; }
+  .note { margin-top: 22px; font-size: 12.5px; color: var(--text-4); line-height: 1.6; border-top: 1px solid var(--border-subtle); padding-top: 16px; }
+  .empty { border: 1px dashed var(--border); border-radius: 18px; padding: 28px 22px; color: var(--text-3); font-size: 14.5px; line-height: 1.7; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 500; background: var(--night-700); color: var(--text-1); border: 1px solid var(--border); border-radius: var(--radius-md, 14px); padding: 10px 16px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 640px) { .wrap { padding-left: 16px; padding-right: 16px; } .body { padding-left: 16px; padding-right: 16px; } }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 22px; }
+  .chips a { font-size: 13px; font-weight: 800; padding: 6px 13px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--illumination) 34%, transparent); background: var(--illumination-soft); color: var(--illumination); text-decoration: none; }
+  .chips a:hover { border-color: var(--illumination); }
+  .section { scroll-margin-top: 16px; }
+  .focus-text { margin: 10px 0 2px; font-size: 15px; line-height: 1.8; color: var(--text-1); }
+  .item p.tx { margin: 0 0 6px; font-size: 14.5px; line-height: 1.75; color: var(--text-2); }
+  .orig { display: inline-flex; margin: 0 0 6px; font-size: 13px; color: var(--text-3); }
+</style>
+<meta property="og:url" content="https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261203.html">
+<meta property="og:site_name" content="艾倫報報 · Allen I³ Aurora">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="canonical" href="https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261203.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"艾倫極光日報｜2026.12.03：Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現","description":"【日報】艾倫極光日報｜2026.12.03 Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現。無人機物流與公共安全同步加速：Amazon 每日 6,000 趟配送、Tucson 啟動 DFR 試辦；… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇","image":["https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg"],"datePublished":"2026-12-03","inLanguage":"zh-Hant","mainEntityOfPage":"https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261203.html","author":{"@type":"Person","name":"Allen Chen"},"publisher":{"@type":"Organization","name":"艾倫報報","url":"https://allenchen1113official.github.io/AllenI3Aurora/"}}</script>
+</head>
+<body class="aurora-bg">
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/AllenI3Aurora/"><span class="mark">I³</span><span class="name">艾倫報報</span></a>
+    <a class="back" href="/AllenI3Aurora/">← 回儀表板</a>
+  </div>
+
+  <div class="badges">
+    <span class="badge tag">日報 · ILLUMINATION</span>
+    <span class="badge" id="b-date">2026/12/03（四）</span>
+    <span class="badge" id="b-count">7 個主題・21 則</span>
+  </div>
+
+  <h1 id="headline">艾倫極光日報｜2026.12.03</h1>
+  <p class="dek" id="dek">今天 7 個主題、21 則精選，每則附原始來源連結，三分鐘掌握最值得知道的動態。</p>
+  <nav class="chips" id="chips" aria-label="主題導覽"><a href="#sec-1">農業</a><a href="#sec-2">家庭</a><a href="#sec-3">無人機</a><a href="#sec-4">冰島</a><a href="#sec-5">攝影</a><a href="#sec-6">薩克斯風</a><a href="#sec-7">網球</a></nav>
+
+  <div class="empty" id="empty" hidden="">日報資料尚未就緒，請稍後再回來看看。</div>
+
+  <div id="content">
+    <section class="section" id="focusPanel"><div class="sh"><span class="step">FOCUS</span><span class="t">今日重點</span></div><div class="body"><p class="focus-text" id="focus-text">Home Assistant 2026.12 正式支援 Matter 1.5 開合裝置，但 SmartThings API 改收費、舊整合 12/15 停用，跨生態整合的成本開始浮現。無人機物流與公共安全同步加速：Amazon 每日 6,000 趟配送、Tucson 啟動 DFR 試辦；攝影圈則迎來 Fujifilm X-T6 與輕量化 XF50-140 II。</p></div></section>
+    <div id="sections"><section class="section" id="sec-1"><div class="sh"><span class="step">農業</span><span class="t">智慧農業</span></div><div class="body"><div class="item"><h3><span class="n">1</span>Calyx 完成 1,000 萬美元 B 輪</h3><p class="tx">AI 鏡頭管理雞舍：以雞舍攝影機估算雞隻體重與健康指標，10 天產量預測準確度達 97.5%，每年監測約 1.65 億隻、服務 14 國 20 家整合業者（12/2 報導）。</p><a class="src" href="https://growinagri.substack.com/p/2nd-december-2026-growinagri-daily" target="_blank" rel="noopener noreferrer">來源：GrowinAgri Daily</a></div><div class="item"><h3><span class="n">2</span>StoneX 收購加拿大農業平台 GrainFox</h3><p class="tx">GrainFox 提供 AI 穀物行情助理 Sinoa 與考量現金流、倉儲與風險的農場管理工具，將強化 StoneX 北美數位農業與市場情報服務（11/23）。</p><a class="src" href="https://www.stonex.com/en-us/media-room/press-releases/stonex-group-inc-acquires-grainfox-expanding-agricultural-technology-and-market-intelligence-capabilities/" target="_blank" rel="noopener noreferrer">來源：StoneX</a></div><div class="item"><h3><span class="n">3</span>Aranet × Priva 推溫室無線感測器聯合網購</h3><p class="tx">可直接訂購相容 Priva 溫室氣候電腦的無線環境感測器，由 Aranet 出貨以縮短交期，歐洲與美國皆可線上訂購（12/2 報導）。</p><a class="src" href="https://growinagri.substack.com/p/2nd-december-2026-growinagri-daily" target="_blank" rel="noopener noreferrer">來源：GrowinAgri Daily</a></div></div></section><section class="section" id="sec-2"><div class="sh"><span class="step">家庭</span><span class="t">智慧家庭 / IoT</span></div><div class="body"><div class="item"><h3><span class="n">1</span>Home Assistant 2026.12「Under cover」正式釋出</h3><p class="tx">支援 Matter 1.5 車庫門、柵門、天窗等開合裝置；延長線每個插座可獨立成裝置；Home Assistant Cloud 更名為 Home Assistant Link，並可透過 MCP 讓 AI 助理協助管理（12/2）。</p><a class="src" href="https://home-assistant.io/blog/2026/12/02/release-202612" target="_blank" rel="noopener noreferrer">來源：Home Assistant</a></div><div class="item"><h3><span class="n">2</span>SmartThings API 改收費，舊整合 12/15 停止運作</h3><p class="tx">Developer Plan 月費 4.99 美元（僅 9 國販售）；Home Assistant 用戶需購買方案並改用個人存取權杖重新設定，Matter 裝置分享至 HA 仍免費。</p><a class="src" href="https://matterhome.io/news/smartthings-api-paid-plans-december-cutoff" target="_blank" rel="noopener noreferrer">來源：Matterhome</a></div><div class="item"><h3><span class="n">3</span>Alarm.com 平台首度支援 Matter 智慧照明</h3><p class="tx">Surety Home 用戶可加入 Jasco、Leviton、Philips Hue、IKEA 等 Matter 燈具並納入警報自動化；目前僅支援 Matter over Wi-Fi，不支援 Thread（12/2）。</p><a class="src" href="https://homekitnews.com/2026/12/02/alarm-com-introduces-matter-support-for-smart-lighting/" target="_blank" rel="noopener noreferrer">來源：HomeKit News</a></div></div></section><section class="section" id="sec-3"><div class="sh"><span class="step">無人機</span><span class="t">無人機系統</span></div><div class="body"><div class="item"><h3><span class="n">1</span>Amazon</h3><p class="tx">Prime Air 每天全美 6,000 趟無人機配送：俄亥俄 Etna 據點 11/17 啟用、7.5 英里內可配送、包裹上限 5 磅；11/20 一架 MK30 於密西根撞電線墜落車庫屋頂，FAA 調查中（12/2）。</p><a class="src" href="https://dronexl.co/2026/12/02/amazon-drones-columbus-6000-a-day/" target="_blank" rel="noopener noreferrer">來源：DroneXL</a></div><div class="item"><h3><span class="n">2</span>美國 Tucson 啟動無人機先遣應變（DFR）試辦</h3><p class="tx">11/30 起以 Skydio 機庫試辦一年，FAA 豁免允許 200 英尺以下、免目視觀察員的超視距飛行；「91% 先於警員抵達」為模擬推估、非實飛成果。</p><a class="src" href="https://dronexl.co/2026/12/01/tucson-renton-drone-first-responder-launches-91-percent-claim/" target="_blank" rel="noopener noreferrer">來源：DroneXL</a></div><div class="item"><h3><span class="n">3</span>Amazon 無人機配送將進駐佛州 Jacksonville</h3><p class="tx">規劃委員會核准將起降場退縮距離由 500 英尺降至 29 英尺，聽證會無人反對，預計未來數月開航（12/2）。</p><a class="src" href="https://jaxtoday.org/2026/12/02/amazon-drone-delivery-jacksonville/" target="_blank" rel="noopener noreferrer">來源：Jax Today</a></div></div></section><section class="section" id="sec-4"><div class="sh"><span class="step">冰島</span><span class="t">冰島旅行</span></div><div class="body"><div class="item"><h3><span class="n">1</span>北部、東部與高地暴風雪警報（11/28）</h3><p class="tx">西北、東北降雪吹雪，東南與高地陣風可達 35–45 m/s；自駕前查 road.is、safetravel.is，必要時延後行程，高車身車輛特別注意側風。</p><a class="src" href="https://www.icelandreview.com/news/iceland-weather-warnings-saturday-november-28-2026/" target="_blank" rel="noopener noreferrer">來源：Iceland Review</a></div><div class="item"><h3><span class="n">2</span>雷克雅維克點亮奧斯陸聖誕樹，揭開將臨期</h3><p class="tx">11/29 於 Austurvöllur 廣場點燈，12 公尺錫特卡雲杉掛 2 萬顆燈，延續 1951 年起的奧斯陸贈樹傳統，聖誕小矮人也到場同樂。</p><a class="src" href="https://www.icelandreview.com/news/reykjavik-oslo-tree-lit-advent-2026/" target="_blank" rel="noopener noreferrer">來源：Iceland Review</a></div><div class="item"><h3><span class="n">3</span>冬季環島怎麼玩？六日環島實錄提醒</h3><p class="tx">日照短需精簡行程、黑沙灘 Reynisfjara 遠離浪區、冰川健行須穿冰爪、極光看天不保證；溫泉入池前須先裸身淋浴（11/30 專欄）。</p><a class="src" href="https://www.icelandreview.com/why-would-you-ever/why-would-you-ever-drive-ring-road-winter/" target="_blank" rel="noopener noreferrer">來源：Iceland Review</a></div></div></section><section class="section" id="sec-5"><div class="sh"><span class="step">攝影</span><span class="t">攝影</span></div><div class="body"><div class="item"><h3><span class="n">1</span>Fujifilm X-T6 於巴黎 X Summit 發表</h3><p class="tx">40.2MP X-Trans CMOS 6 HR、8 級機身防震、8K 錄影，新增第 21 款底片模擬「Fortia Chrome」，售價 2,099.95 美元，預計 12 月下旬上市（12/2）。</p><a class="src" href="https://photoinduced.com/32463/fujifilm-finishes-2026-strong-with-new-products/" target="_blank" rel="noopener noreferrer">來源：Photoinduced</a></div><div class="item"><h3><span class="n">2</span>XF50-140mm F2.8 II 紅標鏡大幅瘦身</h3><p class="tx">較前代短約 40mm、輕 38%（約 615g），最近對焦由 1m 縮至 0.5m，新增光圈無段切換，售價 1,799.95 美元，2027 年 2 月上市。</p><a class="src" href="https://photoinduced.com/32463/fujifilm-finishes-2026-strong-with-new-products/" target="_blank" rel="noopener noreferrer">來源：Photoinduced</a></div><div class="item"><h3><span class="n">3</span>攝影賞析</h3><p class="tx">村上惠〈Sacred Fire Ritual〉：2026 Global Photography Awards 專業組年度攝影師，紀錄鳥羽神明社流傳 1,200 年的神道火祭；本賽評審逾 6,000 件作品（9/25 公布，近 7 天無新賽事結果故沿用）。</p><a class="src" href="https://www.artsdigestjapan.com/agp-article/945106217-global-photography-awards-names-2026-winners" target="_blank" rel="noopener noreferrer">來源：Arts Digest Japan</a></div></div></section><section class="section" id="sec-6"><div class="sh"><span class="step">薩克斯風</span><span class="t">薩克斯風</span></div><div class="body"><div class="item"><h3><span class="n">1</span>次中音 Ralph Moore 睽違多年新專輯《Convergence》</h3><p class="tx">Cellar Music 發行，由 Dave Kikoski 鋼琴三重奏（Peter Washington、Lewis Nash）伴奏，是聆聽純正 hard bop 次中音語法的好範本（11/30 新片）。</p><a class="src" href="https://www.wtju.net/new-jazz-releases-11-30-2026/" target="_blank" rel="noopener noreferrer">來源：WTJU 91.1 FM</a></div><div class="item"><h3><span class="n">2</span>Stan Getz 1975 舊金山現場錄音出土</h3><p class="tx">Resonance 發行《The Sound Of San Francisco: Live At Keystone Korner》，半場由 João Gilberto 同台，後半有 Joanne Brackeen、Billy Hart。</p><a class="src" href="https://www.wtju.net/new-jazz-releases-11-30-2026/" target="_blank" rel="noopener noreferrer">來源：WTJU 91.1 FM</a></div><div class="item"><h3><span class="n">3</span>古典薩克斯風家 Steven Banks 12/9 費城演出</h3><p class="tx">與 Verona Quartet 合作《Dialogismós》，含 Banks 自作〈Reflections and Exaltations〉；他是首位贏得 YCA 國際試演首獎的薩克斯風手。</p><a class="src" href="https://www.pcmsconcerts.org/concerts/verona-quartet-banks/" target="_blank" rel="noopener noreferrer">來源：PCMS</a></div></div></section><section class="section" id="sec-7"><div class="sh"><span class="step">網球</span><span class="t">網球</span></div><div class="body"><div class="item"><h3><span class="n">1</span>ATP 公布 2026 年度獎項提名</h3><p class="tx">年度突破獎提名 Blockx、Buse、Fery、Jodar；運動家精神獎含 Alcaraz、Monfils、Ruud、Wawrinka；得主 12/14 起公布，球迷票選 12/3 截止（12/1）。</p><a class="src" href="https://www.atptour.com/en/news/atp-awards-2026-categories-nominees" target="_blank" rel="noopener noreferrer">來源：ATP Tour</a></div><div class="item"><h3><span class="n">2</span>Alcaraz 休賽季行程</h3><p class="tx">12/12 聖保羅對 Fonseca：休兵兩週後 12/14 展開季前訓練，12/27–30 出戰 Six Kings Slam，澳網（1/17 開打）前不打正式賽；2026 年單打 49 勝 5 敗（12/1）。</p><a class="src" href="https://www.tennis365.com/tennis-news/carlos-alcarazs-plans-before-2027-australian-open-exhibition-events" target="_blank" rel="noopener noreferrer">來源：Tennis365</a></div><div class="item"><h3><span class="n">3</span>研究回顧</h3><p class="tx">網球與健康老化：哥本哈根世代研究中打網球者預期壽命差距達 9.7 年（觀察性、非因果）；作者認為網球可作為終身運動，但防失智、骨鬆證據仍不足（11/19）。</p><a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13797603/" target="_blank" rel="noopener noreferrer">來源：PMC / JFMK</a></div></div></section></div>
+    <section class="section" id="summaryPanel" hidden=""><div class="sh"><span class="step">SUMMARY</span><span class="t">本期摘要</span></div><div class="body"><p class="focus-text" id="summary-text"></p></div></section>
+    <div class="hashtags" id="hashtags"><span class="ht">#艾倫極光日報</span><span class="ht">#日報</span><span class="ht">#智慧農業</span><span class="ht">#智慧家庭</span><span class="ht">#無人機</span><span class="ht">#冰島旅行</span><span class="ht">#攝影</span><span class="ht">#薩克斯風</span><span class="ht">#網球</span><span class="ht">#艾倫報報</span><span class="ht">#AllenI3Aurora</span><span class="ht">#洞察世界</span><span class="ht">#累積智慧</span><span class="ht">#點亮未來</span></div>
+    <div class="actions">
+      <button class="btn primary" id="share">🔗 複製本期連結</button>
+      <button class="btn fb" id="fb">分享到 Facebook</button>
+    </div>
+    <a class="src orig" id="orig" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/document/d/1wdS1wo6BwEvAmotKY3bwgXbpJzBKKtfewKBJmD1qPhc/edit?usp=drivesdk">查看原始文件（Google 雲端硬碟）</a>
+  </div>
+
+  
+
+  <p class="note" id="note">每日日報彙整科技與生活動態，新聞來源連結附於各則之後。</p>
+<nav class="actions" aria-label="其他期別"><a class="btn" style="text-decoration: none;" href="/AllenI3Aurora/issues/daily/20261202.html">← 上一期</a><a class="btn" style="text-decoration: none;" href="/AllenI3Aurora/issues/daily/20261204.html">下一期 →</a><a class="btn" style="text-decoration: none;" href="/AllenI3Aurora/daily.html">最新一期與歷期清單</a></nav></div>
+<div class="toast" id="toast"></div>
+
+
+
+<script src="/AllenI3Aurora/support-link.js"></script>
+<script src="/AllenI3Aurora/web-analytics.js" defer=""></script>
+
+
+<script src="/AllenI3Aurora/issue-page.js" defer=""></script>
+</body></html>

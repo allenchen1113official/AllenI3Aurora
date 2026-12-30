@@ -146,6 +146,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/AllenI3Aurora/issue-link.js"></script>
 <script>
 (function () {
   var SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
@@ -154,7 +155,7 @@
   // 一律用 DOM API 建節點（textContent），不把報告的 HTML 拼進頁面。
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function ymdOf(date) { return String(date || "").replace(/\D/g, ""); }
-  function pageUrl(ymd) { return SITE + "prebrief.html" + (ymd ? "?d=" + encodeURIComponent(ymd) : ""); }
+  function pageUrl(ymd) { return AuroraIssue.best(SITE + "prebrief.html" + (ymd ? "?d=" + encodeURIComponent(ymd) : "")); }
 
   var toastTimer = null;
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600); }
@@ -257,7 +258,8 @@
     var hs = $("hashtags"); hs.textContent = "";
     String(meta.hashtags || "").split(/\s+/).filter(Boolean).forEach(function (t) { hs.appendChild(el("span", "ht", t)); });
 
-    SHARE = { url: pageUrl(ymd), title: document.title, text: [meta.summary, meta.hashtags].filter(Boolean).join("\n\n") };
+    pageUrl(ymd); // 先確認單期靜態頁是否已產生
+    SHARE = { get url() { return pageUrl(ymd); }, title: document.title, text: [meta.summary, meta.hashtags].filter(Boolean).join("\n\n") };
     CUR = ymd; drawHist();
     $("content").hidden = false; $("empty").hidden = true;
   }
@@ -266,7 +268,7 @@
   function drawHist() {
     var hist = $("hist"); hist.textContent = "";
     HIST.slice(0, 31).forEach(function (x) {
-      var y = String(x.no).slice(9), li = el("li", y === CUR ? "on" : ""), a = el("a"); a.href = "prebrief.html?d=" + y;
+      var y = String(x.no).slice(9), li = el("li", y === CUR ? "on" : ""), a = el("a"); a.href = "/AllenI3Aurora/prebrief.html?d=" + y;
       a.appendChild(el("span", "no", String(x.date || "").slice(5)));
       var b = el("span"); b.appendChild(el("span", "tt", String(x.desc || x.title || "台股盤前速報").replace(/…$/, ""))); b.appendChild(el("span", "mt", x.date || ""));
       a.appendChild(b); li.appendChild(a); hist.appendChild(li);

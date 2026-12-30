@@ -168,13 +168,14 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/AllenI3Aurora/issue-link.js"></script>
 <script>
 (function () {
   var SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
   var PAGE = SITE + "dailypick.html";
   // 歷期單檔（歷期彙整「每日來一股」分頁）：dailypick.html?id=<送審包 YYYYMMDD>-<代號>，讀 data/dailypick/picks/<id>.json。
   var PICK_ID = (function () { try { var v = new URLSearchParams(location.search).get("id") || ""; return /^\d{8}-[0-9A-Z]{4,6}$/.test(v) ? v : ""; } catch (e) { return ""; } })();
-  if (PICK_ID) PAGE = PAGE + "?id=" + PICK_ID;
+  function pageUrl() { return CUR_ID ? AuroraIssue.best(PAGE + "?id=" + CUR_ID) : PAGE; }
   var TITLE = "極光日報・每日來一股 · 12 面向個股健檢 — 艾倫報報";
   var DEFAULT_SHARE = {
     summary: "極光日報・每日來一股：每個交易日盤後 1 檔台股，12 面向、100 分制逐項評分，綜合分數、燈號、最強與最弱面向一次看。非投資建議。",
@@ -257,7 +258,7 @@
     var rows = list.map(function (r) {
       var cover = safeUrl(r.cover);
       var cur = r.id && r.id === CUR_ID;
-      var nm = r.id ? '<a href="?id=' + esc(r.id) + '" style="text-decoration:none' + (cur ? ';color:var(--brand)' : '') + '">' + esc(r.name) + "</a>" : esc(r.name);
+      var nm = r.id ? '<a href="/AllenI3Aurora/dailypick.html?id=' + esc(r.id) + '" style="text-decoration:none' + (cur ? ';color:var(--brand)' : '') + '">' + esc(r.name) + "</a>" : esc(r.name);
       return '<tr class="lt-' + esc(r.tone || "gray") + '"><td class="n" style="width:auto;white-space:nowrap">' + esc(r.dateLabel) + '</td>' +
         '<td class="nm">' + nm + "<small>" + esc(r.code) + (r.industry ? " · " + esc(r.industry) : "") + "</small></td>" +
         '<td><span class="dot"></span>' + esc(r.light) + "・" + esc(r.rating) + "</td>" +
@@ -288,21 +289,20 @@
   function openShareWindow(url) { var w = window.open(url, "_blank", "noopener,noreferrer,width=640,height=720"); if (!w) window.open(url, "_blank", "noopener,noreferrer"); }
 
   // 貼文文字：摘要 ＋ 來源連結 ＋ 主題標籤（Facebook／Instagram 用）。
-  function socialPost(d) { return [d.summary, "🔗 " + PAGE, d.hashtags].join("\n\n"); }
+  function socialPost(d) { return [d.summary, "🔗 " + pageUrl(), d.hashtags].join("\n\n"); }
   // Threads intent 需 text 與 url 分開帶入。
   function threadsText(d) { return [d.summary, d.hashtags].join("\n\n"); }
 
   function wireShare(d) {
-    var post = socialPost(d);
-
+    pageUrl(); // 先確認單期靜態頁是否已產生
     // 一鍵分享：優先系統原生分享（行動裝置可直接選 IG／FB／Threads，帶入摘要與連結），
     // 桌面退回複製完整貼文供貼上。
     function nativeOrCopy(okMsg) {
       if (navigator.share) {
-        navigator.share({ title: TITLE, text: post, url: PAGE }).catch(function () {});
+        navigator.share({ title: TITLE, text: socialPost(d), url: pageUrl() }).catch(function () {});
         return true;
       }
-      copyText(post).then(function (ok) { notify(ok ? okMsg : "請手動複製貼文內容分享 📋"); });
+      copyText(socialPost(d)).then(function (ok) { notify(ok ? okMsg : "請手動複製貼文內容分享 📋"); });
       return false;
     }
 
@@ -312,17 +312,17 @@
 
     // Facebook：sharer.php 僅能附連結，無法預填貼文文字，故先複製完整貼文再開分享視窗。
     document.getElementById("fb").addEventListener("click", function () {
-      if (navigator.share) { navigator.share({ title: TITLE, text: post, url: PAGE }).catch(function () {}); return; }
-      copyText(post).then(function (ok) {
-        openShareWindow("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(PAGE));
+      if (navigator.share) { navigator.share({ title: TITLE, text: socialPost(d), url: pageUrl() }).catch(function () {}); return; }
+      copyText(socialPost(d)).then(function (ok) {
+        openShareWindow("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl()));
         notify(ok ? "已複製完整貼文（摘要＋hashtag），在 Facebook 貼上（Ctrl/⌘+V）即可發表 📋" : "請手動複製貼文內容，貼到 Facebook 發表 📋");
       });
     });
 
     // Instagram：無網頁預填介面；行動裝置優先系統原生分享，否則複製貼文後開啟 Instagram。
     document.getElementById("ig").addEventListener("click", function () {
-      if (navigator.share) { navigator.share({ title: TITLE, text: post, url: PAGE }).catch(function () {}); return; }
-      copyText(post).then(function (ok) {
+      if (navigator.share) { navigator.share({ title: TITLE, text: socialPost(d), url: pageUrl() }).catch(function () {}); return; }
+      copyText(socialPost(d)).then(function (ok) {
         openShareWindow("https://www.instagram.com/");
         notify(ok ? "已複製摘要與 hashtag，Instagram 貼文貼上即可完成分享 📋" : "請手動複製貼文內容，貼到 Instagram 分享 📋");
       });
@@ -330,7 +330,7 @@
 
     // Threads：官方 intent/post 可預填文案與連結。
     document.getElementById("th").addEventListener("click", function () {
-      openShareWindow("https://www.threads.net/intent/post?text=" + encodeURIComponent(threadsText(d)) + "&url=" + encodeURIComponent(PAGE));
+      openShareWindow("https://www.threads.net/intent/post?text=" + encodeURIComponent(threadsText(d)) + "&url=" + encodeURIComponent(pageUrl()));
     });
   }
 

@@ -127,6 +127,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/AllenI3Aurora/issue-link.js"></script>
 <script>
 (function () {
   var SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
@@ -136,7 +137,7 @@
   function isHttp(u) { return /^https?:\/\//i.test(String(u || "")); }
   function ext(href, cls, text) { var a = el("a", cls, text); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 1800); }
-  function pageUrl(it) { return SITE + "revenue3up.html?m=" + encodeURIComponent(it.month); }
+  function pageUrl(it) { return AuroraIssue.best(SITE + "revenue3up.html?m=" + encodeURIComponent(it.month)); }
   function num(v) { return typeof v === "number" && isFinite(v); }
   function pct(v) { return num(v) ? (v > 0 ? "+" : "") + v.toFixed(1) + "%" : "—"; }
   function pctTd(v) { var td = el("td", num(v) ? (v > 0 ? "up" : v < 0 ? "dn" : "") : "", pct(v)); return td; }
@@ -205,7 +206,7 @@
 
     var hist = $("hist"); hist.textContent = "";
     all.forEach(function (x) {
-      var li = el("li", x.month === it.month ? "on" : ""), a = el("a"); a.href = "revenue3up.html?m=" + encodeURIComponent(x.month);
+      var li = el("li", x.month === it.month ? "on" : ""), a = el("a"); a.href = "/AllenI3Aurora/revenue3up.html?m=" + encodeURIComponent(x.month);
       a.appendChild(el("span", "no", x.ym));
       var b = el("span"); b.appendChild(el("span", "tt", x.label + " " + x.picks.length + " 檔過五關"));
       b.appendChild(el("span", "mt", x.dateLabel + " 更新" + (x.picks.length ? "・" + x.picks.slice(0, 5).map(function (p) { return p.code + " " + p.name; }).join("、") : "")));
@@ -213,6 +214,7 @@
     });
     $("histPanel").hidden = all.length < 1;
 
+    pageUrl(it); // 先確認單期靜態頁是否已產生，按分享時才有結果可用
     $("share").onclick = function () {
       var u = pageUrl(it);
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { toast("已複製本期連結"); }, function () { toast(u); });
