@@ -58,7 +58,7 @@ jobs:
         run: node scripts/hive/gsc-setup.mjs
       - name: 安裝套件
         if: steps.sent.outputs.skip != '1' && inputs.mode != '驗證網站'
-        run: npm install --no-save --no-audit --no-fund firebase-admin@13 nodemailer@7
+        run: npm install --no-save --no-audit --no-fund firebase-admin@13 nodemailer@6
       - name: 彙整並寄出
         if: steps.sent.outputs.skip != '1' && inputs.mode != '驗證網站'
         env:
