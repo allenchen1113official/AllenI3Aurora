@@ -44,6 +44,18 @@ on:
       - "scripts/podcast/feeds.json"
       - "scripts/seo/seo-core.mjs"
       - "scripts/seo/build-seo.mjs"
+      - "scripts/seo/build-issues.mjs"
+      - "scripts/seo/load-data.mjs"
+      - "daily.html"   # 欄目頁改版 → 重產該欄目的單期靜態頁
+      - "prebrief.html"
+      - "noon.html"
+      - "weekly.html"
+      - "monthly.html"
+      - "whale.html"
+      - "industryflow.html"
+      - "mabreakout.html"
+      - "revenue3up.html"
+      - "dailypick.html"
   workflow_dispatch: {}
 
 # 避免多個排程重疊執行造成 push 衝突。
@@ -66,7 +78,7 @@ jobs:
         with:
           node-version: 24
       - name: 安裝相依套件
-        run: npm install --no-save googleapis nodemailer@6
+        run: npm install --no-save googleapis nodemailer@6 jsdom@26
       - name: 更新每日來一股分析成果 data/dailypick/latest.json（分析紀錄＋content 分支送審包）
         run: |
           git fetch --depth 1 origin content:refs/remotes/origin/content || echo "content 分支讀不到，只用分析紀錄摘要"
@@ -114,13 +126,15 @@ jobs:
         run: node scripts/ytnotes/update-ytnotes.mjs
       - name: 抓常聽 Podcast 官方 RSS 並更新 data/podcast-episodes.json（各節目最新一集）
         run: node scripts/podcast/update-feeds.mjs
+      - name: 產生單期靜態頁 issues/<欄目>/<期別>.html（各期有自己的標題與分享圖；須在所有 data/*.json 更新之後、sitemap 之前）
+        run: node scripts/seo/build-issues.mjs || echo "::warning::單期靜態頁產生失敗，本輪沿用現有頁面"
       - name: 重產 sitemap.xml（搜尋引擎網站地圖）與 feed.xml（各期報報 RSS；須在所有 data/*.json 更新之後）
         run: node scripts/seo/build-seo.mjs
       - name: 有變動才提交
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json data/dailypick/history.json data/dailypick/picks data/weekly.json data/weekly-focus.json data/whale.json data/monthly.json data/revenue3up.json data/monthly-focus.json data/noon.json data/noon-archive.json data/industryflow.json data/mabreakout.json data/prebrief assets/ytnotes sitemap.xml feed.xml)" ]]; then
+          if [[ -n "$(git status --porcelain data/focus.json data/newsletter-current.json data/prebrief.json data/prebrief-archive.json data/heatmap.json data/heatmap-archive.json data/stockradar.json data/stockradar-archive.json data/daily.json data/daily-archive.json data/ytnotes.json data/podcast-episodes.json data/dailypick/latest.json data/dailypick/history.json data/dailypick/picks data/weekly.json data/weekly-focus.json data/whale.json data/monthly.json data/revenue3up.json data/monthly-focus.json data/noon.json data/noon-archive.json data/industryflow.json data/mabreakout.json data/prebrief assets/ytnotes sitemap.xml feed.xml issues)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A assets/ytnotes 2>/dev/null || true
@@ -136,6 +150,7 @@ jobs:
             git add data/prebrief 2>/dev/null || true
             git add data/dailypick/picks 2>/dev/null || true
             git add sitemap.xml feed.xml 2>/dev/null || true
+            git add issues 2>/dev/null || true
             git commit -m "chore(newsletter): 自動更新今日關注動態與本期報報 [skip ci]"
             # 這些都是整份重產的檔案：rebase 衝突時以本次產出為準（-X theirs＝正在重放的本次 commit）。
             ok=""

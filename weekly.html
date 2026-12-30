@@ -113,6 +113,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/AllenI3Aurora/issue-link.js"></script>
 <script>
 (function () {
   var SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
@@ -122,7 +123,7 @@
   function kv(label, text) { var p = el("p", "kv"); p.appendChild(el("b", "", label)); p.appendChild(document.createTextNode(text || "")); return p; }
   function isHttp(u) { return /^https?:\/\//i.test(String(u || "")); }
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 1800); }
-  function pageUrl(it) { return SITE + "weekly.html?wk=" + encodeURIComponent(it.runDate); }
+  function pageUrl(it) { return AuroraIssue.best(SITE + "weekly.html?wk=" + encodeURIComponent(it.runDate)); }
 
   function render(it, all) {
     document.title = "艾倫極光週報 第 " + it.no + " 週｜" + it.headline + " — 艾倫報報";
@@ -173,13 +174,14 @@
 
     var hist = $("hist"); hist.textContent = "";
     all.forEach(function (x) {
-      var li = el("li", x.runDate === it.runDate ? "on" : ""), a = el("a"); a.href = "weekly.html?wk=" + encodeURIComponent(x.runDate);
+      var li = el("li", x.runDate === it.runDate ? "on" : ""), a = el("a"); a.href = "/AllenI3Aurora/weekly.html?wk=" + encodeURIComponent(x.runDate);
       a.appendChild(el("span", "no", "第 " + x.no + " 週"));
       var box2 = el("span"); box2.appendChild(el("span", "tt", x.headline)); box2.appendChild(el("span", "mt", x.dateLabel + "・主題：" + x.theme));
       a.appendChild(box2); li.appendChild(a); hist.appendChild(li);
     });
     $("histPanel").hidden = all.length < 1;
 
+    pageUrl(it); // 先確認單期靜態頁是否已產生，按分享時才有結果可用
     $("share").onclick = function () {
       var u = pageUrl(it);
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { toast("已複製本期連結"); }, function () { toast(u); });

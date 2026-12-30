@@ -153,6 +153,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/AllenI3Aurora/issue-link.js"></script>
 <script>
 (function () {
   var SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
@@ -163,7 +164,7 @@
   function isHttp(u) { return /^https?:\/\//i.test(String(u || "")); }
   function ext(href, cls, text) { var a = el("a", cls, text); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 1800); }
-  function pageUrl(it) { return SITE + "mabreakout.html?d=" + it.ymd; }
+  function pageUrl(it) { return AuroraIssue.best(SITE + "mabreakout.html?d=" + it.ymd); }
 
   function pct(x) { return (x > 0 ? "+" : "") + x.toFixed(2) + "%"; }
   function stat(k, v, hi) { var d = el("div", "stat" + (hi ? " hi" : "")), n = el("div", "v", String(v)); n.appendChild(el("small", "", "檔")); d.appendChild(el("div", "k", k)); d.appendChild(n); return d; }
@@ -204,7 +205,7 @@
 
     $("hist").replaceChildren.apply($("hist"), all.map(function (x) {
       var li = el("li", x.ymd === it.ymd ? "on" : ""), a = el("a"), b = el("span");
-      a.href = "mabreakout.html?d=" + x.ymd;
+      a.href = "/AllenI3Aurora/mabreakout.html?d=" + x.ymd;
       a.appendChild(el("span", "no", x.date));
       b.appendChild(el("span", "tt", x.title));
       b.appendChild(el("span", "mt", x.hits.length ? x.hits.map(function (p) { return p.name + " " + p.code; }).join("・") : "今日無符合"));
@@ -212,6 +213,7 @@
     }));
     $("histPanel").hidden = false;
 
+    pageUrl(it); // 先確認單期靜態頁是否已產生，按分享時才有結果可用
     $("share").onclick = function () {
       var u = pageUrl(it);
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { toast("已複製本期連結"); }, function () { toast(u); });

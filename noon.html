@@ -144,6 +144,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/AllenI3Aurora/issue-link.js"></script>
 <script>
 (function () {
   var SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
@@ -155,7 +156,7 @@
   function wantYmd() { try { var d = new URLSearchParams(location.search).get("d") || ""; return /^\d{8}$/.test(d) ? d : ""; } catch (e) { return ""; } }
 
   var current = null;
-  function pageUrl() { return SITE + "noon.html" + (current && current.ymd && wantYmd() ? "?d=" + current.ymd : ""); }
+  function pageUrl() { return AuroraIssue.best(SITE + "noon.html" + (current && current.ymd ? "?d=" + current.ymd : "")); }
 
   function render(d) {
     current = d;
@@ -246,7 +247,7 @@
     var pick = want ? (arch.filter(function (x) { return x && x.ymd === want; })[0] || (latest && latest.ymd === want ? latest : null)) : null;
     var d = pick || latest;
     if (!d) { $("empty").hidden = false; return; }
-    render(d); renderPast(arch, d.ymd);
+    render(d); renderPast(arch, d.ymd); pageUrl(); // 先確認單期靜態頁是否已產生
   });
 })();
 </script>

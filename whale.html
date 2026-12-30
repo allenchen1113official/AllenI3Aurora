@@ -153,6 +153,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/AllenI3Aurora/issue-link.js"></script>
 <script>
 (function () {
   var SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
@@ -166,7 +167,7 @@
   function num(v) { return typeof v === "number" && isFinite(v); }
   function pp(v) { return num(v) ? (v > 0 ? "+" : "") + v.toFixed(2) + "pp" : "—"; }
   function pc(v) { return num(v) ? v.toFixed(2) + "%" : "—"; }
-  function pageUrl(it) { return SITE + "whale.html?wk=" + encodeURIComponent(it.folder); }
+  function pageUrl(it) { return AuroraIssue.best(SITE + "whale.html?wk=" + encodeURIComponent(it.folder)); }
   function stat(k, v, unit, hi) { var s = el("div", "stat" + (hi ? " hi" : "")); s.appendChild(el("div", "k", k)); var vv = el("div", "v", String(v)); if (unit) vv.appendChild(el("small", "", unit)); s.appendChild(vv); return s; }
 
   function bar(p) {
@@ -247,7 +248,7 @@
 
     var hist = $("hist"); hist.textContent = "";
     all.forEach(function (x) {
-      var li = el("li", x.folder === it.folder ? "on" : ""), a = el("a"); a.href = "whale.html?wk=" + encodeURIComponent(x.folder);
+      var li = el("li", x.folder === it.folder ? "on" : ""), a = el("a"); a.href = "/AllenI3Aurora/whale.html?wk=" + encodeURIComponent(x.folder);
       a.appendChild(el("span", "no", x.date));
       var b = el("span"); b.appendChild(el("span", "tt", x.title));
       var names = x.twse.top.concat(x.tpex.top).filter(function (p) { return p.qualified; }).slice(0, 4).map(function (p) { return p.code + " " + p.name; });
@@ -256,6 +257,7 @@
     });
     $("histPanel").hidden = all.length < 1;
 
+    pageUrl(it); // 先確認單期靜態頁是否已產生，按分享時才有結果可用
     $("share").onclick = function () {
       var u = pageUrl(it);
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { toast("已複製本期連結"); }, function () { toast(u); });

@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>艾倫極光日報｜2026.11.03：Matter 生態系持續演進（matter.js 0.18、IKEA 溫控器、Aliro）；美國反無人機補助 11/16 截止；Nitto ATP 年終賽 11/15 杜林開打；Canon 預告 2027… — 艾倫報報</title>
+<meta name="description" content="【日報】艾倫極光日報｜2026.11.03 Matter 生態系持續演進（matter.js 0.18、IKEA 溫控器、Aliro）；美國反無人機補助 11/16 截止；Nitto ATP 年終賽 11/15 杜林開打；Canon 預告 2027 年可能漲價，值得提早規劃器材預算。 洞察世界·累積智慧·點亮未來，完整日報看這裡👇">
+<link rel="icon" href="/AllenI3Aurora/assets/favicon-32x32.png">
+<link rel="stylesheet" href="/AllenI3Aurora/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="艾倫極光日報｜2026.11.03：Matter 生態系持續演進（matter.js 0.18、IKEA 溫控器、Aliro）；美國反無人機補助 11/16 截止；Nitto ATP 年終賽 11/15 杜林開打；Canon 預告 2027… — 艾倫報報">
+<meta property="og:description" content="【日報】艾倫極光日報｜2026.11.03 Matter 生態系持續演進（matter.js 0.18、IKEA 溫控器、Aliro）；美國反無人機補助 11/16 截止；Nitto ATP 年終賽 11/15 杜林開打；Canon 預告 2027 年可能漲價，值得提早規劃器材預算。 洞察世界·累積智慧·點亮未來，完整日報看這裡👇">
+<meta property="og:image" content="https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 版面與 weekly.html／monthly.html 相同（徽章、標題、區塊卡、編號條目、歷期清單、分享）。 -->
+<style>
+  html, body { height: auto; }
+  body { margin: 0; min-height: 100vh; color: var(--text-2); }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-8, 28px) var(--gutter, 20px) var(--space-24, 96px); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand .mark { width: 36px; height: 36px; border-radius: 11px; background: var(--aurora-gradient); display: grid; place-items: center; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 15px; color: var(--text-on-accent, #06131a); }
+  .brand .name { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 18px; color: var(--text-1); letter-spacing: .02em; }
+  .back { font-size: 14px; color: var(--text-3); text-decoration: none; border: 1px solid var(--border); border-radius: var(--radius-pill, 999px); padding: 7px 15px; transition: .18s; }
+  .back:hover { color: var(--text-1); border-color: var(--border-strong); }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .badge { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; padding: 5px 12px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border); color: var(--text-2); background: var(--night-800); }
+  .badge.tag { background: var(--insight-soft, rgba(126,217,168,.14)); color: var(--insight); border-color: transparent; }
+  h1 { font-family: var(--font-display, system-ui); font-weight: 900; font-size: clamp(1.7rem, 4.6vw, 2.5rem); line-height: 1.18; letter-spacing: -.01em; color: var(--text-1); margin: 0 0 14px; }
+  .dek { color: var(--text-2); font-size: 1.02rem; line-height: 1.7; margin: 0 0 18px; max-width: 70ch; }
+  .flow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 26px; font-size: 13px; font-weight: 800; color: var(--illumination); }
+  .flow span { padding: 6px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--illumination) 34%, transparent); background: var(--illumination-soft); }
+  .flow i { font-style: normal; color: var(--text-4); }
+  .section { border: 1px solid var(--border); border-radius: var(--radius-xl, 24px); background: var(--night-800); box-shadow: var(--shadow-card); overflow: hidden; margin: 0 0 20px; }
+  .section > .sh { display: flex; align-items: center; gap: 10px; padding: 15px 20px; border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; }
+  .section > .sh .step { font-size: 12px; font-weight: 800; letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; background: var(--night-700); color: var(--text-3); border: 1px solid var(--border); }
+  .section > .sh .t { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.12rem; color: var(--text-1); }
+  .body { padding: 6px 20px 18px; }
+  .item { padding: 14px 0; border-bottom: 1px solid var(--border-subtle); }
+  .item:last-child { border-bottom: 0; }
+  .item h3 { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.5; color: var(--text-1); font-weight: 800; }
+  .item h3 .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--illumination); color: #1b1408; font-size: 13px; font-weight: 900; margin-right: 8px; vertical-align: 1px; }
+  .kv { margin: 0 0 6px; font-size: 14.5px; line-height: 1.7; color: var(--text-2); }
+  .kv b { color: var(--illumination); font-weight: 800; margin-right: 6px; white-space: nowrap; }
+  .src { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--intelligence); text-decoration: none; }
+  .src:hover { text-decoration: underline; }
+  ol.steps { margin: 4px 0 10px; padding-left: 22px; color: var(--text-2); font-size: 14.5px; line-height: 1.75; }
+  .review { margin-top: 10px; border-radius: 16px; padding: 12px 16px; background: var(--illumination-soft); border: 1px solid color-mix(in srgb, var(--illumination) 30%, transparent); font-size: 14px; line-height: 1.7; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 16px 20px 20px; }
+  .cards a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #0b0d12; }
+  .cards img { display: block; width: 100%; height: auto; }
+  .hashtags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 22px; }
+  .hashtags .ht { font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--illumination) 32%, transparent); color: var(--illumination); white-space: nowrap; }
+  .hist { list-style: none; margin: 0; padding: 6px 20px 14px; }
+  .hist li { border-bottom: 1px solid var(--border-subtle); }
+  .hist li:last-child { border-bottom: 0; }
+  .hist a { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; text-decoration: none; color: var(--text-2); font-size: 14.5px; line-height: 1.5; }
+  .hist a:hover .tt { text-decoration: underline; }
+  .hist .no { flex: none; font-weight: 800; color: var(--illumination); font-size: 13px; min-width: 62px; }
+  .hist .tt { color: var(--text-1); font-weight: 700; }
+  .hist .mt { display: block; font-size: 12.5px; color: var(--text-3); margin-top: 2px; }
+  .hist li.on .tt::after { content: "（目前）"; color: var(--text-3); font-weight: 400; font-size: 12.5px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border-strong); background: var(--night-800); color: var(--text-1); cursor: pointer; font-family: inherit; }
+  .btn:hover { border-color: var(--brand); box-shadow: var(--focus-ring); }
+  .btn.primary { background: var(--aurora-gradient); color: var(--text-on-accent); border-color: transparent; }
+  .btn.fb { background: #1877F2; color: #fff; border-color: transparent; }
+  .note { margin-top: 22px; font-size: 12.5px; color: var(--text-4); line-height: 1.6; border-top: 1px solid var(--border-subtle); padding-top: 16px; }
+  .empty { border: 1px dashed var(--border); border-radius: 18px; padding: 28px 22px; color: var(--text-3); font-size: 14.5px; line-height: 1.7; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 500; background: var(--night-700); color: var(--text-1); border: 1px solid var(--border); border-radius: var(--radius-md, 14px); padding: 10px 16px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 640px) { .wrap { padding-left: 16px; padding-right: 16px; } .body { padding-left: 16px; padding-right: 16px; } }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 22px; }
+  .chips a { font-size: 13px; font-weight: 800; padding: 6px 13px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--illumination) 34%, transparent); background: var(--illumination-soft); color: var(--illumination); text-decoration: none; }
+  .chips a:hover { border-color: var(--illumination); }
+  .section { scroll-margin-top: 16px; }
+  .focus-text { margin: 10px 0 2px; font-size: 15px; line-height: 1.8; color: var(--text-1); }
+  .item p.tx { margin: 0 0 6px; font-size: 14.5px; line-height: 1.75; color: var(--text-2); }
+  .orig { display: inline-flex; margin: 0 0 6px; font-size: 13px; color: var(--text-3); }
+</style>
+<meta property="og:url" content="https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261103.html">
+<meta property="og:site_name" content="艾倫報報 · Allen I³ Aurora">
+<meta property="article:published_time" content="2026-11-03">
+<link rel="canonical" href="https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261103.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"艾倫極光日報｜2026.11.03：Matter 生態系持續演進（matter.js 0.18、IKEA 溫控器、Aliro）；美國反無人機補助 11/16 截止；Nitto ATP 年終賽 11/15 杜林開打；Canon 預告 2027…","description":"【日報】艾倫極光日報｜2026.11.03 Matter 生態系持續演進（matter.js 0.18、IKEA 溫控器、Aliro）；美國反無人機補助 11/16 截止；Nitto ATP 年終賽 11/15 杜林開打；Canon 預告 2027 年可能漲價，值得提早規劃器材預算。 洞察世界·累積智慧·點亮未來，完整日報看這裡👇","image":["https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg"],"datePublished":"2026-11-03","inLanguage":"zh-Hant","mainEntityOfPage":"https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261103.html","author":{"@type":"Person","name":"Allen Chen"},"publisher":{"@type":"Organization","name":"艾倫報報","url":"https://allenchen1113official.github.io/AllenI3Aurora/"}}</script>
+</head>
+<body class="aurora-bg">
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/AllenI3Aurora/"><span class="mark">I³</span><span class="name">艾倫報報</span></a>
+    <a class="back" href="/AllenI3Aurora/">← 回儀表板</a>
+  </div>
+
+  <div class="badges">
+    <span class="badge tag">日報 · ILLUMINATION</span>
+    <span class="badge" id="b-date">2026/11/03（二）</span>
+    <span class="badge" id="b-count">7 個主題・21 則</span>
+  </div>
+
+  <h1 id="headline">艾倫極光日報｜2026.11.03</h1>
+  <p class="dek" id="dek">今天 7 個主題、21 則精選，每則附原始來源連結，三分鐘掌握最值得知道的動態。</p>
+  <nav class="chips" id="chips" aria-label="主題導覽"><a href="#sec-1">農業</a><a href="#sec-2">家庭</a><a href="#sec-3">無人機</a><a href="#sec-4">冰島</a><a href="#sec-5">攝影</a><a href="#sec-6">薩克斯風</a><a href="#sec-7">網球</a></nav>
+
+  <div class="empty" id="empty" hidden="">日報資料尚未就緒，請稍後再回來看看。</div>
+
+  <div id="content">
+    <section class="section" id="focusPanel"><div class="sh"><span class="step">FOCUS</span><span class="t">今日重點</span></div><div class="body"><p class="focus-text" id="focus-text">Matter 生態系持續演進（matter.js 0.18、IKEA 溫控器、Aliro）；美國反無人機補助 11/16 截止；Nitto ATP 年終賽 11/15 杜林開打；Canon 預告 2027 年可能漲價，值得提早規劃器材預算。</p></div></section>
+    <div id="sections"><section class="section" id="sec-1"><div class="sh"><span class="step">農業</span><span class="t">智慧農業</span></div><div class="body"><div class="item"><h3><span class="n">1</span>DJI 農業無人機全球使用量破 60 萬架</h3><p class="tx">DJI Agriculture 於 Agrishow 2026 發布年度報告：截至 2025 年底全球逾 60 萬架農業無人機，估計節水約 4.1 億噸、減碳約 5,100 萬噸（發布日 2026/4/29，近 7 天無更新，沿用最新可得內容）。</p><a class="src" href="https://www.farms.com/news/dji-agriculture-reveals-global-adoption-of-agricultural-drones-cuts-51mt-in-carbon-emissions-and-saves-410mts-of-water-for-farmers-globally-241373.aspx" target="_blank" rel="noopener noreferrer">來源：Farms.com</a></div><div class="item"><h3><span class="n">2</span>AI 無人機精準噴藥可減少 30–70% 用藥</h3><p class="tx">《AgriEngineering》綜述指出 AI 無人機已能即時決策與定點噴藥，部分案例農藥用量減少 30–70%，但成本、基礎建設與法規仍限制普及（2026/4/10）。</p><a class="src" href="https://www.devdiscourse.com/article/technology/3865344-precision-farming-surges-with-ai-drones-opportunities-and-challenges" target="_blank" rel="noopener noreferrer">來源：Devdiscourse</a></div><div class="item"><h3><span class="n">3</span>GEODASH 無人機達約 1 公分噴灑精度</h3><p class="tx">結合 DroneDash AI 視覺與 GEODNET 定位，免事前建圖即可依作物冠層即時調整高度與噴量，預計 2026 年第三季商用（2026/4/15）。</p><a class="src" href="https://www.pulse.bot/robotics/news/drones-get-smarter-for-large-farm-holdings-caa819d0-b5d2-415d-9492-866859729317/" target="_blank" rel="noopener noreferrer">來源：Pulse</a></div></div></section><section class="section" id="sec-2"><div class="sh"><span class="step">家庭</span><span class="t">智慧家庭 / IoT</span></div><div class="body"><div class="item"><h3><span class="n">1</span>matter.js 0.18.0 發布，支援 Matter 1.6.1</h3><p class="tx">JavaScript 版 Matter SDK matter.js 釋出 0.18.0，新增 Matter 1.6.1 支援（2026/10/21）。</p><a class="src" href="https://matter-smarthome.de/en/news-ticker/matter-news-from-the-web/" target="_blank" rel="noopener noreferrer">來源：Matter-Smarthome.de</a></div><div class="item"><h3><span class="n">2</span>IKEA Matter 溫控器將於 2027 年 1 月開賣</h3><p class="tx">據 Heise Online 報導，IKEA 計畫 2027 年 1 月起販售 Matter 溫控器（2026/10/19）。</p><a class="src" href="https://matter-smarthome.de/en/news-ticker/matter-news-from-the-web/" target="_blank" rel="noopener noreferrer">來源：Matter-Smarthome.de</a></div><div class="item"><h3><span class="n">3</span>Aliro 標準入選《時代》2026 最佳發明</h3><p class="tx">連網標準聯盟（CSA）的 Aliro 數位門鎖互通標準獲《時代》雜誌選為 2026 年最佳創新之一（2026/10/15）。</p><a class="src" href="https://time.com/collection/best-inventions/2026/connectivity-standards-alliance-aliro/" target="_blank" rel="noopener noreferrer">來源：TIME</a></div></div></section><section class="section" id="sec-3"><div class="sh"><span class="step">無人機</span><span class="t">無人機系統</span></div><div class="body"><div class="item"><h3><span class="n">1</span>FEMA 2.5 億美元反無人機補助 11/16 截止</h3><p class="tx">FEMA 針對州與地方反無人機能力的全國性補助申請將於 11 月 16 日截止，外界不確定經費是否足以滿足需求（2026/11/1）。</p><a class="src" href="https://dronelife.com/2026/11/01/fema-counter-drone-grants-2027-deadline/" target="_blank" rel="noopener noreferrer">來源：DroneLife</a></div><div class="item"><h3><span class="n">2</span>美國無人機製造業扶植政策成效待觀察</h3><p class="tx">外國業者尋求在美設廠、國內廠商吸引投資、五角大廈訂單增加，但能否形成長期規模仍不明（2026/11/2）。</p><a class="src" href="https://dronelife.com/2026/11/02/us-drone-manufacturing-trump-policy-progress/" target="_blank" rel="noopener noreferrer">來源：DroneLife</a></div><div class="item"><h3><span class="n">3</span>無人機連兩晚擾亂澤西機場</h3><p class="tx">10 月 30、31 日多架無人機闖入機場管制空域，警方徵求目擊者，澤西政府考慮加強管制措施（2026/11/2）。</p><a class="src" href="https://dronelife.com/2026/11/02/drone-activity-disrupts-jersey-airport-for-two-consecutive-nights/" target="_blank" rel="noopener noreferrer">來源：DroneLife</a></div></div></section><section class="section" id="sec-4"><div class="sh"><span class="step">冰島</span><span class="t">冰島旅行</span></div><div class="body"><div class="item"><h3><span class="n">1</span>冬季自駕</h3><p class="tx">每日先看 Vedur.is 與 Road.is：Saga Car Rental 指南建議每天出發前查天氣與路況、放慢車速並保持車距；12 月日照僅約 4–5 小時，宜提早出發、日落前抵達（2026/4/22 更新）。</p><a class="src" href="https://sagacarrental.is/travel-blog/driving-in-iceland/driving-in-iceland-in-winter-your-complete-guide" target="_blank" rel="noopener noreferrer">來源：Saga Car Rental</a></div><div class="item"><h3><span class="n">2</span>出發前登錄 Safe Travel 行程並備妥行動電源</h3><p class="tx">同份指南提醒加滿油、攜帶充飽電的行動電源，並於 Safe Travel 登錄路線，以便緊急時被找到（2026/4/22 更新）。</p><a class="src" href="https://sagacarrental.is/travel-blog/driving-in-iceland/driving-in-iceland-in-winter-your-complete-guide" target="_blank" rel="noopener noreferrer">來源：Saga Car Rental</a></div><div class="item"><h3><span class="n">3</span>自駕追極光的安全路線與常見錯誤（2026 指南）</h3><p class="tx">Aurora Reykjavik 整理 2026 年自駕賞極光的安全路線、技巧與須避免的錯誤（2025/12/15）。</p><a class="src" href="https://aurorareykjavik.is/2025/12/15/driving-yourself-to-see-the-northern-lights-safe-routes-tips-and-mistakes-to-avoid-iceland-2026-guide" target="_blank" rel="noopener noreferrer">來源：Aurora Reykjavik</a></div></div></section><section class="section" id="sec-5"><div class="sh"><span class="step">攝影</span><span class="t">攝影</span></div><div class="body"><div class="item"><h3><span class="n">1</span>Canon</h3><p class="tx">記憶體成本若續高，2027 年相機將漲價：Canon 向投資人表示已囤積 2026 年所需記憶體，若成本延續到 2027 年，將以調漲價格因應，影像事業受影響最大（2026/10/29）。</p><a class="src" href="https://www.digitalcameraworld.com/cameras/a-camera-price-increase-is-coming-in-2027-if-high-memory-costs-continue-canon-says" target="_blank" rel="noopener noreferrer">來源：Digital Camera World</a></div><div class="item"><h3><span class="n">2</span>Sony Rialto 65 公布首批樣片與價格</h3><p class="tx">Venice 2 用的 Rialto 65 感光模組，面積約全片幅 2.2 倍、支援 65mm 鏡頭，預估售價 8 萬美元，預計 2027 上半年推出（2026/10/29）。</p><a class="src" href="https://www.digitalcameraworld.com/cameras/cinema-cameras/this-is-what-footage-from-a-2-2x-larger-9-6k-open-gate-sensor-looks-like-sony-shares-the-first-footage-and-price-for-the-upcoming-rialto-65" target="_blank" rel="noopener noreferrer">來源：Digital Camera World</a></div><div class="item"><h3><span class="n">3</span>Nikon Z5IIC 發表後，8 年前的 Z6 重新受關注</h3><p class="tx">Z5IIC 上市帶動二手 Z6 再度成為熱門話題（2026/10/31）。</p><a class="src" href="https://www.digitalcameraworld.com/cameras/mirrorless-cameras/why-8-year-old-nikon-z6-is-trending-after-the-z5iic-camera-launch-it-makes-total-sense" target="_blank" rel="noopener noreferrer">來源：Digital Camera World</a></div></div></section><section class="section" id="sec-6"><div class="sh"><span class="step">薩克斯風</span><span class="t">薩克斯風</span></div><div class="body"><div class="item"><h3><span class="n">1</span>Juan David Toro Martín 奪 Andorra Sax Fest 獨奏賽冠軍</h3><p class="tx">25 歲的他在第 13 屆 Andorra Sax Fest 勝出，獎項含 8,000 歐元與 Selmer Paris Supreme 薩克斯風（2026/4/5，近期無更新，沿用最新可得內容）。</p><a class="src" href="https://www.alto.ad/culture/2026/04/juan-david-toro-wins-solo-sax-andorra-fest" target="_blank" rel="noopener noreferrer">來源：Alto.ad</a></div><div class="item"><h3><span class="n">2</span>Yamaha 第 37 屆青年演奏家公布，薩克斯風兩位得主</h3><p class="tx">13 位得主中，薩克斯風為密西根大學 Jason Xu 與德州大學奧斯汀分校 Eli Wyatt（2026/3/10）。</p><a class="src" href="https://usa.yamaha.com/news_events/2026/37th-annual-yypa-announced.html" target="_blank" rel="noopener noreferrer">來源：Yamaha USA</a></div><div class="item"><h3><span class="n">3</span>音準技巧</h3><p class="tx">用母音與口型微調，少靠硬撐：第三間 C♯ 偏低、第四線與側鍵音偏高；較亮的「ee」口腔升高音高、「oh/aw」降低，放鬆口型比咬緊容易，並可用調音器掌握樂器音準地圖（2025/9/3）。</p><a class="src" href="https://www.dansr.com/resources/saxophone-intonation-tendencies-voicing-embouchure-and-alternate-fingerings" target="_blank" rel="noopener noreferrer">來源：Dansr</a></div></div></section><section class="section" id="sec-7"><div class="sh"><span class="step">網球</span><span class="t">網球</span></div><div class="body"><div class="item"><h3><span class="n">1</span>Nitto ATP 年終賽 11/15–22 於杜林開打</h3><p class="tx">2026 年 ATP 年終賽預定 11 月 15–22 日在義大利杜林硬地舉行，由年度前八名單打球員參賽；2025 冠軍為 Sinner。</p><a class="src" href="https://tennis-db.com/tournaments/529/atp-finals" target="_blank" rel="noopener noreferrer">來源：Tennis-DB</a></div><div class="item"><h3><span class="n">2</span>Sinner 去年擊敗 Alcaraz 衛冕年終賽，Alcaraz 鎖定年終No.1</h3><p class="tx">報導指 Sinner 於杜林直落兩盤勝 Alcaraz 完成二連霸，Alcaraz 則以年終世界第一收官（2025 賽季回顧，供年終賽前參考）。</p><a class="src" href="https://www.flashscore.com/news/tennis-finals-turin-atp-singles-the-base-line-sinner-goes-back-to-back-in-turin-alcaraz-seals-year-end-no-1-as-consolation/lWXMebx1/" target="_blank" rel="noopener noreferrer">來源：Flashscore</a></div><div class="item"><h3><span class="n">3</span>Race to Turin</h3><p class="tx">Sinner 蒙地卡羅奪冠登上榜首：Sinner 以 7-6(5)、6-3 擊敗 Alcaraz 奪蒙地卡羅大師賽，領先 Alcaraz 300 分；Zverev 升至第 3（2026/4/13 報導）。</p><a class="src" href="https://www.tennis365.com/tennis-news/atp-rankings-race-to-turin-jannik-sinner-overtakes-carlos-alcaraz-monte-carlo" target="_blank" rel="noopener noreferrer">來源：Tennis365</a></div></div></section></div>
+    <section class="section" id="summaryPanel" hidden=""><div class="sh"><span class="step">SUMMARY</span><span class="t">本期摘要</span></div><div class="body"><p class="focus-text" id="summary-text"></p></div></section>
+    <div class="hashtags" id="hashtags"><span class="ht">#艾倫極光日報</span><span class="ht">#日報</span><span class="ht">#智慧農業</span><span class="ht">#智慧家庭</span><span class="ht">#無人機</span><span class="ht">#冰島旅行</span><span class="ht">#攝影</span><span class="ht">#薩克斯風</span><span class="ht">#網球</span><span class="ht">#艾倫報報</span><span class="ht">#AllenI3Aurora</span><span class="ht">#洞察世界</span><span class="ht">#累積智慧</span><span class="ht">#點亮未來</span></div>
+    <div class="actions">
+      <button class="btn primary" id="share">🔗 複製本期連結</button>
+      <button class="btn fb" id="fb">分享到 Facebook</button>
+    </div>
+    <a class="src orig" id="orig" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/document/d/1v0_VBoV5m3nrn6AZXXDkOTBfjKdXQKTk/edit?usp=drivesdk&amp;ouid=112608277029379603207&amp;rtpof=true&amp;sd=true">查看原始文件（Google 雲端硬碟）</a>
+  </div>
+
+  
+
+  <p class="note" id="note">每日日報彙整科技與生活動態，新聞來源連結附於各則之後。</p>
+<nav class="actions" aria-label="其他期別"><a class="btn" style="text-decoration: none;" href="/AllenI3Aurora/issues/daily/20261102.html">← 上一期</a><a class="btn" style="text-decoration: none;" href="/AllenI3Aurora/issues/daily/20261104.html">下一期 →</a><a class="btn" style="text-decoration: none;" href="/AllenI3Aurora/daily.html">最新一期與歷期清單</a></nav></div>
+<div class="toast" id="toast"></div>
+
+
+
+<script src="/AllenI3Aurora/support-link.js"></script>
+<script src="/AllenI3Aurora/web-analytics.js" defer=""></script>
+
+
+<script src="/AllenI3Aurora/issue-page.js" defer=""></script>
+</body></html>
