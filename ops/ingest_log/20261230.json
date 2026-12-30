@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261230",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261230_20261230",
       "topic": "pn-yutinghao-20261230",
       "queueState": "draft",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261230",
+      "topic": "noon",
+      "date": "20261230",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-30T11:51:00+08:00",
+      "title": "13 則午間必讀：為什麼 Gemini 程式碼外洩和 5% 美債殖利率，同時牽動你的科技持股？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261230_20261230",
       "topic": "pn-yutinghao-20261230",
       "date": "20261230",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-30T02:42:34.550Z"
+  "generatedAt": "2026-12-30T04:00:21.990Z"
 }
