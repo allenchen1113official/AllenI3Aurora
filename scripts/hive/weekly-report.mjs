@@ -58,7 +58,14 @@ const [search, posts, growth, subscribers, web] = await Promise.all([
 if (!search && !posts) { console.log("::error::搜尋與社群都讀不到，本週不寄報告"); process.exit(1); }
 
 const mail = buildMail(buildReport({ search, posts, growth, subscribers, web, now }), errors);
-if (env("HIVE_DRY_RUN") === "1") console.log("試跑：報告已組好，未寄出");
+if (env("HIVE_DRY_RUN") === "1") {
+  if (web) { // 只印有無，不印數字
+    const day = { start: new Date(now - DAY).toISOString(), end: new Date(now).toISOString() };
+    const r = await attempt("近 24 小時瀏覽", () => readPageviews({ ...cf, ranges: { current: day, previous: day } }));
+    if (r) console.log(`網站統計近 24 小時：${r.current.views ? "有資料" : "沒有資料"}`);
+  }
+  console.log("試跑：報告已組好，未寄出");
+}
 else {
   const to = env("PILOTONE_NOTIFY_EMAIL") || env("SMTP_USER");
   if (!to || !env("SMTP_HOST")) { console.log("::error::未設定 SMTP Secrets，無法寄送"); process.exit(1); }
