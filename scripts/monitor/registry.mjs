@@ -33,6 +33,9 @@ export const WORKFLOWS = {
   "day-archive.yml":            { label: "2026 年前日報彙整",     category: "資料同步", dispatch: true,  autoRetry: true, catchUp: true },
   "social-publish.yml":         { label: "PilotOne 社群發文",     category: "社群",     dispatch: true,  autoRetry: false, catchUp: true, inputs: DRY_RUN },
   "social-insights.yml":        { label: "社群成效同步",          category: "社群",     dispatch: true,  autoRetry: true, catchUp: true,  inputs: DRY_RUN },
+  // 每週一封成效信（只讀不寫）；每輪先查本週是否已寄，補跑與遲到的 cron 不會重寄
+  "hive-weekly.yml":            { label: "回饋蜂每週成效",        category: "維運",     dispatch: true,  autoRetry: true, catchUp: true },
+  "hive-check.yml":             { label: "回饋蜂檢查（不寄信）",  category: "維運",     dispatch: true,  autoRetry: false },
   "youtube-sync.yml":           { label: "YouTube 頻道同步",      category: "資料同步", dispatch: true,  autoRetry: true, catchUp: true,  inputs: DRY_RUN },
   "podnotes.yml":               { label: "常聽 Podcast 重點筆記", category: "社群",     dispatch: true,  autoRetry: false },   // 後台「手動新增」儲存後請代理立即觸發
   "ytnotes.yml":                { label: "常看 YouTube 重點筆記", category: "社群",     dispatch: true,  autoRetry: false },   // 2026-12-07 起取代 Claude 排程 trig_01FQDvHmuqhvUm1MbFNNq2D9
