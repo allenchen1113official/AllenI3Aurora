@@ -17,7 +17,7 @@
     monthly: ["month", "aurora", "艾倫極光月報", "每月 1 號"], revenue3up: ["month", "rev3", "營收三升選股", "每月 20 日"],
     products: ["week", "aurora", "艾倫極光週報", "每週日"],
   };
-  var INTERESTS = [["toolkit", "AI 內容自動化工具包"], ["ebook", "《先勝而後持盈保泰》實戰版"], ["talk", "講座與內訓"]];
+  var INTERESTS = [["toolkit", "AI 內容自動化工具包"], ["ebook", "《先勝而後持盈保泰》實戰版"]];
   var TOPICS = { day: ["daily", "DAILY_TOPICS"], week: ["weekly", "WEEKLY_TOPICS"], month: ["monthly", "MONTHLY_TOPICS"] };
 
   /** 由路徑判斷欄目與來源標記；不是欄目頁回傳 null。 */

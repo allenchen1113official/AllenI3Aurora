@@ -100,8 +100,8 @@ export function suggestAdjustment({ pages, cols }) {
 }
 
 const PAGE_LABEL = { daily: "艾倫極光日報", noon: "艾倫極光午報", prebrief: "台股盤前速報", heatmap: "台股熱力圖", stockradar: "台股選股雷達", industryflow: "產業資金動能",
-  mabreakout: "台股均線多頭突破", dailypick: "每日來一股", weekly: "艾倫極光週報", whale: "台股大戶籌碼週報", monthly: "艾倫極光月報", revenue3up: "營收三升選股", products: "產品與合作" };
-const INTEREST = { toolkit: "AI 內容自動化工具包", ebook: "電子書實戰版", talk: "講座與內訓" };
+  mabreakout: "台股均線多頭突破", dailypick: "每日來一股", weekly: "艾倫極光週報", whale: "台股大戶籌碼週報", monthly: "艾倫極光月報", revenue3up: "營收三升選股", products: "產品頁" };
+const INTEREST = { toolkit: "AI 內容自動化工具包", ebook: "電子書實戰版" };
 /** 產品候補名單累計（只算已確認、未退訂），多到少 */
 export function waitlist(rows) {
   const by = new Map();

@@ -102,8 +102,8 @@ test("Cloudflare：帶入區間與主機；GraphQL 錯誤與找不到帳戶都�
 });
 
 test("產品候補：只累計已確認的人，依項目分開", () => {
-  const w = waitlist([{ source: "page:products/toolkit", status: "confirmed" }, { source: "page:products/toolkit", status: "confirmed" }, { source: "page:products/talk", status: "confirmed" },
+  const w = waitlist([{ source: "page:products/toolkit", status: "confirmed" }, { source: "page:products/toolkit", status: "confirmed" }, { source: "page:products/ebook", status: "confirmed" },
     { source: "page:products/ebook", status: "pending" }, { source: "page:weekly", status: "confirmed" }]);
-  assert.deepEqual(w, [{ label: "AI 內容自動化工具包", count: 2 }, { label: "講座與內訓", count: 1 }]);
+  assert.deepEqual(w, [{ label: "AI 內容自動化工具包", count: 2 }, { label: "電子書實戰版", count: 1 }]);
   assert.match(buildMail(buildReport({ search: null, posts: [], growth: null, subscribers: { total: 4, new7: 0, waitlist: w }, now })).text, /產品候補名單（累計）\nAI 內容自動化工具包：2 人/);
 });
