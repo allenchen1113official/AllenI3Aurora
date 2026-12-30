@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "topic": "txf-flash",
+  "date": "2026-12-30",
+  "title": "加權漲 301.47 點、外資卻賣超 164.41 億，台指淨空單再增 2,558 口：給期貨交易人的 3 個籌碼訊號",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "TXFFlash_Chips_2026-12-30.png",
+        "TXFFlash_Flash_2026-12-30.png",
+        "TXFFlash_Retail_2026-12-30.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "TXFFlash_Chips_2026-12-30.png",
+        "TXFFlash_Flash_2026-12-30.png",
+        "TXFFlash_Retail_2026-12-30.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "TXFFlash_Chips_2026-12-30.png",
+        "TXFFlash_Flash_2026-12-30.png",
+        "TXFFlash_Retail_2026-12-30.png"
+      ]
+    }
+  },
+  "producedBy": "trig_01AX9chVhyFpy13mDpmyLYQJ",
+  "producedAt": "2026-12-30T16:56:46+08:00"
+}
