@@ -207,5 +207,6 @@ const upd=()=>{const c=[...document.querySelectorAll('#check input')],n=c.filter
 boxes.forEach(i=>{i.checked=!!st[keyOf(i)];i.addEventListener('change',()=>{const k=keyOf(i);if(i.checked)st[k]=1;else delete st[k];try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd()})});upd();
 }</script>
 <script src="/AllenI3Aurora/support-link.js"></script>
+<script src="/AllenI3Aurora/web-analytics.js" defer></script>
 </body>
 </html>
