@@ -1,5 +1,194 @@
 [
   {
+    "ymd": "20261230",
+    "date": "2026.12.30",
+    "dateLabel": "2026/12/30（三）",
+    "title": "艾倫極光午報",
+    "subtitle": "AI・ITS・水資源・科技・財經",
+    "summary": "【午報】艾倫極光午報｜2026.12.30 AI 模型本身成了攻擊目標：Google 證實 Gemini 4 兩款模型程式碼在耶誕節遭竊，模型安全從「資料外洩」升級為「模型外洩」。",
+    "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
+    "highlights": [
+      "AI 模型本身成了攻擊目標：Google 證實 Gemini 4 兩款模型程式碼在耶誕節遭竊，模型安全從「資料外洩」升級為「模型外洩」。",
+      "美股連兩日收黑，那斯達克（美東 12/29 收盤）跌 0.61%，美國 10 年期公債殖利率約 5.06%，限制 AI 晶片銷中法案預計本週五生效，半導體股承壓。",
+      "台股 12/29 大漲 904 點收 38,774 點，AI 與半導體資金回流；台灣在智慧號誌與 AI 水務的地方實作持續擴大。"
+    ],
+    "sections": [
+      {
+        "tag": "AI",
+        "tone": "intelligence",
+        "title": "AI",
+        "items": [
+          {
+            "title": "Google 證實 Gemini 4 Hydrogen／Carbon 程式碼遭複製",
+            "text": "Google 表示攻擊者於 12/24–25 利用一組員工憑證相關漏洞，入侵託管 Gemini 的獨立雲端測試環境，複製兩款已上市模型的程式碼；目前無模型遭竄改或客戶、訓練資料外洩跡象，並已與執法機關合作。這代表前沿模型本身已成竊取與蒸餾的目標，企業導入 AI 時的供應鏈與憑證管理需同步升級。",
+            "sources": [
+              {
+                "name": "Google Blog",
+                "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+              }
+            ]
+          },
+          {
+            "title": "Anthropic 移除 Claude Desktop 一項防詐騙測試",
+            "text": "官方說明該測試於 12/15–27 在不到 10% 的 Free／Pro／Max／Ultra 帳號執行，會收集機器 ID、硬體規格、作業系統、是否使用 VPN 等裝置資訊，不讀取對話內容；官方承認程式碼範圍超出測試所需，已移除並刪除收集資料，使用者更新桌面版即可。此事在 Hacker News 衝上千分、逾 700 則留言（社群熱議），凸顯 AI 桌面客戶端的透明度已成信任關鍵。",
+            "sources": [
+              {
+                "name": "Claude Help Center",
+                "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+              },
+              {
+                "name": "HN 討論",
+                "url": "https://news.ycombinator.com/item?id=51097445"
+              }
+            ]
+          },
+          {
+            "title": "黃仁勳：輝達將成為「前沿 AI 模型公司」",
+            "text": "輝達執行長表示公司將從晶片供應商延伸為前沿模型開發者。若成真，輝達與其大客戶（雲端與模型公司）之間將同時是夥伴與競爭者，AI 產業分工可能重新洗牌。",
+            "sources": [
+              {
+                "name": "TechSpot",
+                "url": "https://www.techspot.com/news/115117-nvidia-jensen-huang-company-frontier-ai-model-company.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "ITS",
+        "tone": "insight",
+        "title": "ITS 智慧型運輸",
+        "items": [
+          {
+            "title": "新北智慧運輸中心啟用，AI 預測壅塞與事故",
+            "text": "新北市於三重安芯中心啟用智慧運輸中心，整合號誌、公共運輸、停車與警消資訊，導入 AI 預測分析，目標從被動應變轉向主動預警；同場國際論壇也分享曼谷以 AI 調控號誌的經驗。這是地方政府把 ITS 從單點設備升級為「交通大腦」的指標案例（近期焦點）。",
+            "sources": [
+              {
+                "name": "中時新聞網",
+                "url": "https://www.chinatimes.com/realtimenews/20261208003985-260421"
+              }
+            ]
+          },
+          {
+            "title": "台南擴大 AI 動態號誌，已涵蓋 135 處路口",
+            "text": "台南今年完成永安—長和、裕農路兩大路廊共 29 處號誌路口建置，累計 8 條幹道路廊、39.2 公里道路、135 處路口，中華西路與健康路預計 2027 年底完成。AI 號誌已從試點走向路廊級規模化部署（近期焦點）。",
+            "sources": [
+              {
+                "name": "自由時報（Yahoo 新聞）",
+                "url": "https://tw.news.yahoo.com/%E7%B4%85%E7%B6%A0%E7%87%88%E6%9C%83%E7%9C%8B%E8%BB%8A%E6%B5%81%E8%AE%8A%E7%87%88-%E5%8F%B0%E5%8D%97ai%E8%99%9F%E8%AA%8C%E5%8A%A9%E6%94%BB%E9%80%9A%E5%8B%A4%E5%B0%91%E5%A1%9E%E8%BB%8A-012122418.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "水資源",
+        "tone": "illumination",
+        "title": "智慧水資源",
+        "items": [
+          {
+            "title": "台水導入 AI 管網調度與漏水聲音辨識",
+            "text": "中興大學「AI 永續水務論壇」中，台水分享正導入 AI 管網調度、漏水聲音辨識、數位孿生與智慧加藥，兼顧供水安全與節能減碳；台中市則以「水管家」展示地方水質管理。國內水務 AI 應用正從概念進入營運場景（近期焦點）。",
+            "sources": [
+              {
+                "name": "蕃新聞（yam）",
+                "url": "https://n.yam.com/Article/20261220248788"
+              }
+            ]
+          },
+          {
+            "title": "Xylem Vue 推出 AI 代理治理層 Vue Harness",
+            "text": "Xylem Vue 開發 AI 代理編排與治理層，搭配 Smart Water Engine，讓水務單位在採用 AI 輔助決策時保有資料與營運決策的掌控權。水務 AI 的重點正從「能不能用」轉向「可解釋、可治理」（近期焦點）。",
+            "sources": [
+              {
+                "name": "Water Online",
+                "url": "https://www.wateronline.com/doc/xylem-vue-is-developing-ai-agents-to-improve-decision-making-and-data-governance-for-water-operators-0001"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "科技",
+        "tone": "intelligence",
+        "title": "科技",
+        "items": [
+          {
+            "title": "Sony 更新 PlayStation 隱私政策，AI 訓練條款無法退出",
+            "text": "新政策允許 Sony 以個人資料訓練 AI，且使用者無法選擇退出，在 Hacker News 獲逾 500 分討論（社群熱議）。消費性平台的 AI 資料條款將是 2027 年隱私監管焦點。",
+            "sources": [
+              {
+                "name": "Notebookcheck",
+                "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
+              }
+            ]
+          },
+          {
+            "title": "Mistral AI 揭露資料外洩，要求 Vibe 沙箱用戶更換憑證",
+            "text": "Mistral 通知受影響的 Vibe sandbox 使用者輪替憑證。連同 Google 事件，本週 AI 公司資安事件密集，開發者應檢查 API 金鑰與第三方整合。",
+            "sources": [
+              {
+                "name": "BleepingComputer",
+                "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+              }
+            ]
+          },
+          {
+            "title": "Linux man-pages 因資金不足停止維護",
+            "text": "Linux 手冊頁專案維護者宣布因缺乏資金不再維護，再次凸顯開源基礎設施的永續問題，企業依賴開源時需思考回饋機制。",
+            "sources": [
+              {
+                "name": "LWN.net",
+                "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "財經",
+        "tone": "insight",
+        "title": "財經",
+        "items": [
+          {
+            "title": "美股連兩日收黑，美債 10 年期殖利率站上 5%",
+            "text": "道瓊收 50,455.94 點（-0.05%）、S&P 500 收 7,393.40 點（-0.34%）、那斯達克收 24,936.33 點（-0.61%）（美東 12/29 收盤）；美光跌 4.54%、輝達跌約 1.2%（美東 12/29 收盤），10 年期殖利率約 5.06%。限制 AI 晶片銷中的法案預計週五生效，高殖利率壓抑科技股估值。",
+            "sources": [
+              {
+                "name": "The Motley Fool",
+                "url": "https://fool.com/coverage/stock-market-today/2026/12/29/stock-market-today-dec-29-nasdaq-slides-as-micron-leads-tech-sell-off-and-treasury-yields-rise"
+              }
+            ]
+          },
+          {
+            "title": "台股 12/29 大漲 904 點，收 38,774 點",
+            "text": "加權指數終場大漲 904.10 點、收 38,774.44 點，漲幅 2.39%，成交 5,271.72 億元，盤中一度大漲 1,058 點，矽晶圓、先進封裝與 ABF 載板族群走強。美股與台股走勢分歧，留意晶片法案上路後的資金動向。",
+            "sources": [
+              {
+                "name": "三立新聞網",
+                "url": "https://inews.setn.com/news/1963438"
+              }
+            ]
+          },
+          {
+            "title": "社群熱議：PTT 股票板聚焦「AI 泡沫」與晶片法",
+            "text": "PTT 股票板今日熱門包括〈Re: 大賣空 Michael Burry：AI 泡沫已破〉（37 推）、〈Google 證實耶誕節遭駭 兩款 Gemini 模型程式碼〉（85 推）與〈美晶片法將上路 經長：影響中性〉，盤中閒聊串推文爆量。以上為社群討論，不代表事實或市場共識。",
+            "sources": [
+              {
+                "name": "PTT 股票板",
+                "url": "https://www.ptt.cc/bbs/Stock/M.1798569300.A.154.html"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 13,
+    "disclaimer": "本文僅供資訊參考，非投資建議。",
+    "source": "https://docs.google.com/document/d/1f5lxFIdxuJe9A5lRa4uTsHUlK3TqxuxJ/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+    "updatedAt": "2026-12-30T04:01:24.651Z"
+  },
+  {
     "ymd": "20261229",
     "date": "2026.12.29",
     "dateLabel": "2026/12/29（二）",
