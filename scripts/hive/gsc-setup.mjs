@@ -6,9 +6,14 @@ import { accessToken, createGoogle, SCOPES, SITE_URL } from "./google.mjs";
 const sa = JSON.parse(process.env.GDRIVE_SERVICE_ACCOUNT || "{}");
 if (!sa.private_key) throw new Error("未設定 GDRIVE_SERVICE_ACCOUNT");
 const g = createGoogle(await accessToken(sa, [SCOPES.verify, SCOPES.manage]));
-const file = await g.fileToken();
+console.log("服務帳戶所在專案：", sa.project_id);
+// 兩個 API 分開檢查，一次列出所有還沒啟用的
+const [f, p0] = await Promise.allSettled([g.fileToken(), g.permission()]);
+console.log("Site Verification API：", f.status === "fulfilled" ? "可用" : f.reason.message);
+console.log("Search Console API：", p0.status === "fulfilled" ? `可用（目前權限：${p0.value || "尚未加入"}）` : p0.reason.message);
+if (f.status === "rejected" || p0.status === "rejected") process.exit(1);
+const file = f.value;
 console.log("驗證檔：", file);
-console.log("Search Console API 目前權限：", (await g.permission()) || "尚未加入");
 const live = await fetch(SITE_URL + file);
 if (!live.ok) console.log(`::warning::驗證檔尚未上線（HTTP ${live.status}），請把 ${file} 放到網站根目錄後重跑`);
 else {
