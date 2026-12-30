@@ -84,20 +84,20 @@
     {
       "id": "cs_heatmap_20261230",
       "topic": "heatmap",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118739041524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dhk_u0nH04p/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/Dhk_xI-pHl9",
         "error": null
       }
     },
@@ -144,20 +144,20 @@
     {
       "id": "cs_industryflow_20261230",
       "topic": "industryflow",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118739953524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhlARwll88D/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhlAUg8JKev",
         "error": null
       }
     },
@@ -184,60 +184,60 @@
     {
       "id": "cs_pn-ailanren-20261230_20261230",
       "topic": "pn-ailanren-20261230",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118739275524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dhk_ybcm2bS/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/Dhk_0QbJH61",
         "error": null
       }
     },
     {
       "id": "cs_pn-caijing-20261230_20261230",
       "topic": "pn-caijing-20261230",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118740205524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhlAWdSntYp/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhlAXyJJLIq",
         "error": null
       }
     },
     {
       "id": "cs_pn-gooaye-20261230_20261230",
       "topic": "pn-gooaye-20261230",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118738369524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dhk_YTcGuJt/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/Dhk_ZfkJFya",
         "error": null
       }
     },
@@ -264,20 +264,20 @@
     {
       "id": "cs_pn-zhaohua-20261230_20261230",
       "topic": "pn-zhaohua-20261230",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118738513524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dhk_auLjFpJ/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/Dhk_b3QJOTZ",
         "error": null
       }
     }
@@ -441,9 +441,9 @@
       "id": "cs_stockradar_20261230",
       "topic": "stockradar",
       "date": "20261230",
-      "status": "created",
+      "status": "updated",
       "auto": false,
-      "producedAt": "2026-12-30T22:56:49+08:00",
+      "producedAt": "2026-12-30T23:55:42+08:00",
       "title": "今日關注動態｜台股選股雷達 2026/12/30（週三）",
       "channels": [
         "fb",
@@ -480,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-30T15:36:39.990Z"
+  "generatedAt": "2026-12-30T15:59:17.502Z"
 }
