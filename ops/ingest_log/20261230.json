@@ -182,6 +182,26 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261230_20261230",
+      "topic": "pn-caijing-20261230",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-gooaye-20261230_20261230",
       "topic": "pn-gooaye-20261230",
       "queueState": "draft",
@@ -342,6 +362,20 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261230_20261230",
+      "topic": "pn-caijing-20261230",
+      "date": "20261230",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-30T20:46:23+08:00",
+      "title": "台股2027怎麼看？前基金操盤手的5個觀察與黑馬名單",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-gooaye-20261230_20261230",
       "topic": "pn-gooaye-20261230",
       "date": "20261230",
@@ -412,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-30T12:10:08.353Z"
+  "generatedAt": "2026-12-30T12:53:07.822Z"
 }
