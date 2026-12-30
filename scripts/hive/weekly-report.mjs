@@ -1,9 +1,10 @@
 /* 回饋蜂每週成效（GitHub Actions：hive-weekly.yml）
-   只讀 Search Console 與 Firestore，組信寄給 Allen；不寫入任何資料。
+   只讀 Search Console、Cloudflare 網站統計與 Firestore，組信寄給 Allen；不寫入任何資料。
    repo 與 Actions 日誌都是公開的：日誌只印狀態，不印任何成效數字、關鍵字或收件人。
    HIVE_DRY_RUN=1 只組信、不寄。單一來源失敗仍寄出，信中註明；全部失敗或寄信失敗則 exit 1。 */
 import { accessToken, createGoogle, SCOPES } from "./google.mjs";
-import { searchRanges, signupFunnel, buildReport, buildMail } from "./report-core.mjs";
+import { readPageviews } from "./cloudflare.mjs";
+import { searchRanges, webRanges, signupFunnel, buildReport, buildMail } from "./report-core.mjs";
 import { createSmtpMailer } from "../mail/adapters.mjs";
 import { maskEmails } from "../mail/core.mjs";
 
@@ -34,7 +35,9 @@ const attempt = async (name, fn) => {
 };
 const db = openDb();
 db.catch(() => {}); // 錯誤由各來源的 attempt 回報
-const [search, posts, growth, subscribers] = await Promise.all([
+const cf = { token: env("CLOUDFLARE_API_TOKEN"), account: env("CLOUDFLARE_ACCOUNT_ID") };
+if (!cf.token || !cf.account) console.log("網站瀏覽：未設定 Cloudflare Secrets，略過");
+const [search, posts, growth, subscribers, web] = await Promise.all([
   attempt("Google 搜尋", readSearch),
   // 成效同步每天更新近 30 天貼文的 stats，用它篩選可避免整包讀取
   attempt("社群成效", async () => (await (await db).collection("aurora_social_posts").where("stats.updatedAt", ">=", new Date(now - 28 * DAY).toISOString()).get()).docs.map((d) => d.data())),
@@ -50,10 +53,11 @@ const [search, posts, growth, subscribers] = await Promise.all([
       col.where("createdAt", ">=", since).select("status", "source").get()]); // 不讀 Email
     return { total: a.data().count, new7: b.data().count, funnel: signupFunnel(c.docs.map((d) => d.data())) };
   }),
+  cf.token && cf.account ? attempt("網站瀏覽", () => readPageviews({ ...cf, ranges: webRanges(now) })) : null,
 ]);
 if (!search && !posts) { console.log("::error::搜尋與社群都讀不到，本週不寄報告"); process.exit(1); }
 
-const mail = buildMail(buildReport({ search, posts, growth, subscribers, now }), errors);
+const mail = buildMail(buildReport({ search, posts, growth, subscribers, web, now }), errors);
 if (env("HIVE_DRY_RUN") === "1") console.log("試跑：報告已組好，未寄出");
 else {
   const to = env("PILOTONE_NOTIFY_EMAIL") || env("SMTP_USER");
