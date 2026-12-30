@@ -8,6 +8,7 @@ paths:
   - "ui_kits/aurora/kit.jsx"
   - "scripts/seo/**"
   - "sitemap.xml"
+  - "web-analytics.js"
   - "feed.xml"
 ---
 
@@ -17,3 +18,4 @@ paths:
 - 前台連結檢查（2026-12-03）：`link-check.yml`（只有手動觸發，唯讀）→ `scripts/check-links.mjs` 掃前台頁面（根目錄 `*.html`／`*.js`、`ui_kits/aurora/`、`styles.css`、`podcast.xml`）、`data/**/*.json` 與後台維護的 Firestore 公開集合（`FS_COLLECTIONS`：常用連結、常聽 Podcast 等，會覆蓋 `kit.jsx` 預設）：站內連結比對 repo 檔案（含 `<base href>`、路徑大小寫），站外連結實際連線（YouTube 問 oEmbed；Drive 轉到登入頁＝「未公開」）；擋機器人的網站（Meta、PTT、Yahoo、Cloudflare 403 等）列「無法自動確認」不算失效。有「失效／未公開」時紅燈，清單在執行摘要。本機 `node scripts/check-links.mjs --internal-only` 只查站內（雲端環境連不到外站）。新增 Firestore 前台集合時補進 `FS_COLLECTIONS`。測試 `node --test scripts/check-links.test.mjs`。
 - 搜尋地基（2026-12-31）：`focus-update.yml` 在所有資料更新之後跑 `scripts/seo/build-seo.mjs`（純邏輯 `seo-core.mjs`），由 `data/*.json` 重產 `sitemap.xml`（首頁、欄目頁、各期網址）與 `feed.xml`（最近 40 期 RSS），隨同一筆提交上線，不要手改。新增欄目或歷期資料檔時，同步補進 `collectIssues` 與 `build-seo.mjs` 的 `data`；新增固定內容頁補進 `STATIC_PAGES`。期數驟減一半以上時不覆寫。帶 `?d=`／`?wk=`／`?m=`／`?id=` 的頁面不可在 HTML 寫死 canonical，否則各期會被當成同一頁。本站在子路徑，根網域的 `robots.txt` 屬於部落格 repo，網站地圖要在 Search Console 提交。測試 `node --test scripts/seo/seo.test.mjs`。
 - `google32bddc50d9ed276e.html` 是 Google Search Console 的擁有權驗證檔（2026-12-31），檔名與內容不可更動，刪除會使驗證失效。
+- 網站統計（2026-12-31）：`web-analytics.js` 載入 Cloudflare Web Analytics（Allen 選定，免費、不用 Cookie）。新增獨立頁時在 `</body>` 前引入；`confirm.html`、`manage.html` 與 `admin/` 不可引入（網址帶訂閱憑證）。Cloudflare 不記錄查詢字串，看不出單期成效。蒐集項目有變時先改 `privacy.html` 中英文。

@@ -75,5 +75,6 @@ const b=document.getElementById('cp'),m=document.getElementById('msg');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);m.textContent='網址已複製，可以貼到 IG 限時動態的連結貼紙。'}catch(e){m.textContent='請複製：'+location.href.split('#')[0]}});
 }</script>
 <script src="/AllenI3Aurora/support-link.js"></script>
+<script src="/AllenI3Aurora/web-analytics.js" defer></script>
 </body>
 </html>
