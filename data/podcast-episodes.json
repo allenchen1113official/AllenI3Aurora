@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T08:16:12.665Z",
+ "updatedAt": "2026-12-30T09:54:42.735Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP534 – 你對 Claude 的要求太小了！Anthropic 工程主管 Felix Rieseberg 教你 5 個做法",
-   "date": "2026.12.28",
-   "duration": "9m",
+   "title": "EP535 – 大型 AI 實驗室會吃掉機器人嗎？柏克萊機器人學者 Sergey Levine 專訪重點",
+   "date": "2026.12.30",
+   "duration": "10m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/1d415e0b-f132-4ebf-9679-e1dd333cd521",
-   "summary": "你在提示詞開頭寫的那句「你是專家」，可能正在讓答案變差。那現在用得最好的人，都在做什麼？\n這一集摘選整理自 Nate Herk 對 Anthropic 工程主管 Felix Rieseberg 的訪談。同樣是 Claude，有人拿它找新的行星，有人只拿它改信。Felix 說，差別在你敢要求多大的事。Claude 的網頁版、Cowork、Claude Code 桌面版，Felix 都帶過它們的工程團隊。\n我們挑出 5 個重點，都不用會寫程式：\n講真正的目標：別一件一件派工作，告訴 Claude 你最後要什麼",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/302724ed-87da-492e-a807-7e2b0271f96b",
+   "summary": "OpenAI 和 Anthropic 都在組機器人團隊。機器人這一塊，會不會也被大型 AI 實驗室吃掉？\n這支影片整理 Dwarkesh Patel 專訪 Sergey Levine 的內容。他是 UC Berkeley 副教授，也是機器人公司 Physical Intelligence 的共同創辦人。我們把一個多小時的訪談整理成五個問題：機器人為什麼卡住、為什麼一定要親自動手、大公司還是新創會贏、機器人什麼時候能用，還有以後的機器人會長什麼樣子。\n🎙 片中原聲",
    "status": "published",
    "source": "rss"
   },
