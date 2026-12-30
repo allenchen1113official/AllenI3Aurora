@@ -104,20 +104,20 @@
     {
       "id": "cs_stockradar_20261230",
       "topic": "stockradar",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118742119524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhlCMS3mEuB/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhlCNRdJBL-",
         "error": null
       }
     },
@@ -480,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-30T15:59:17.502Z"
+  "generatedAt": "2026-12-30T16:34:45.983Z"
 }
