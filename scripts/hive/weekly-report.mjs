@@ -4,7 +4,7 @@
    HIVE_DRY_RUN=1 只組信、不寄。單一來源失敗仍寄出，信中註明；全部失敗或寄信失敗則 exit 1。 */
 import { accessToken, createGoogle, SCOPES } from "./google.mjs";
 import { readPageviews } from "./cloudflare.mjs";
-import { searchRanges, webRanges, signupFunnel, buildReport, buildMail } from "./report-core.mjs";
+import { searchRanges, webRanges, signupFunnel, waitlist, buildReport, buildMail } from "./report-core.mjs";
 import { createSmtpMailer } from "../mail/adapters.mjs";
 import { maskEmails } from "../mail/core.mjs";
 
@@ -48,10 +48,11 @@ const [search, posts, growth, subscribers, web] = await Promise.all([
   attempt("電子報訂閱", async () => {
     const col = (await db).collection("aurora_subscribers");
     const since = new Date(now - 7 * DAY).toISOString();
-    const [a, b, c] = await Promise.all([
+    const [a, b, c, w] = await Promise.all([
       col.where("status", "==", "confirmed").count().get(), col.where("confirmedAt", ">=", since).count().get(),
-      col.where("createdAt", ">=", since).select("status", "source").get()]); // 不讀 Email
-    return { total: a.data().count, new7: b.data().count, funnel: signupFunnel(c.docs.map((d) => d.data())) };
+      col.where("createdAt", ">=", since).select("status", "source").get(),
+      col.where("source", ">=", "page:products/").where("source", "<", "page:products0").select("status", "source").get()]); // 不讀 Email
+    return { total: a.data().count, new7: b.data().count, funnel: signupFunnel(c.docs.map((d) => d.data())), waitlist: waitlist(w.docs.map((d) => d.data())) };
   }),
   cf.token && cf.account ? attempt("網站瀏覽", () => readPageviews({ ...cf, ranges: webRanges(now) })) : null,
 ]);

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>艾倫報報產品：AI 內容自動化工具包、電子書實戰版（籌備中）</title>
+<meta name="description" content="把艾倫報報每天運作的 AI 內容流程整理成工具包，也為《先勝而後持盈保泰》做實戰試算表。目前都在籌備，留下 Email 即可收到上架消息。">
+<link rel="icon" href="/AllenI3Aurora/assets/favicon-32x32.png">
+<link rel="stylesheet" href="/AllenI3Aurora/styles.css">
+<link rel="canonical" href="https://allenchen1113official.github.io/AllenI3Aurora/products.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="艾倫報報產品：AI 內容自動化工具包、電子書實戰版（籌備中）">
+<meta property="og:description" content="把艾倫報報每天運作的 AI 內容流程整理成工具包，也為《先勝而後持盈保泰》做實戰試算表。目前都在籌備，留下 Email 即可收到上架消息。">
+<meta property="og:url" content="https://allenchen1113official.github.io/AllenI3Aurora/products.html">
+<meta property="og:image" content="https://allenchen1113official.github.io/AllenI3Aurora/assets/rabbit-reading.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 產品頁（2026-12-31）：靜態文字，不讀資料、不用 innerHTML。
+     產品皆為籌備中，不放價格與購買連結；候補名單由 subscribe-box.js 產生，來源記為 page:products/<項目>。
+     台股相關內容只提供方法與試算工具，不提供個股或買賣建議（投信投顧法）。 -->
+<style>
+  html, body { height: auto; }
+  body { margin: 0; min-height: 100vh; color: var(--text-2); }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-8, 28px) var(--gutter, 20px) var(--space-24, 96px); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand .mark { width: 36px; height: 36px; border-radius: 11px; background: var(--aurora-gradient); display: grid; place-items: center; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 15px; color: var(--text-on-accent, #06131a); }
+  .brand .name { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 18px; color: var(--text-1); letter-spacing: .02em; }
+  .back { font-size: 14px; color: var(--text-3); text-decoration: none; border: 1px solid var(--border); border-radius: var(--radius-pill, 999px); padding: 7px 15px; transition: .18s; }
+  .back:hover { color: var(--text-1); border-color: var(--border-strong); }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .badge { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; padding: 5px 12px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border); color: var(--text-2); background: var(--night-800); }
+  .badge.tag { background: var(--illumination-soft); color: var(--illumination); border-color: transparent; }
+  h1 { font-family: var(--font-display, system-ui); font-weight: 900; font-size: clamp(1.7rem, 4.6vw, 2.5rem); line-height: 1.18; letter-spacing: -.01em; color: var(--text-1); margin: 0 0 14px; }
+  h1 .g { white-space: nowrap; background: var(--illumination-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .dek { color: var(--text-2); font-size: 1.02rem; line-height: 1.7; margin: 0 0 18px; max-width: 72ch; }
+  .section { border: 1px solid var(--border); border-radius: var(--radius-xl, 24px); background: var(--night-800); box-shadow: var(--shadow-card); overflow: hidden; margin: 0 0 20px; scroll-margin-top: 16px; }
+  .section > .sh { display: flex; align-items: center; gap: 10px; padding: 15px 20px; border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; }
+  .section > .sh .step { font-size: 12px; font-weight: 800; letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; background: var(--night-700); color: var(--text-3); border: 1px solid var(--border); }
+  .section > .sh .t { font-family: var(--font-display, system-ui); font-weight: 900; font-size: 1.12rem; color: var(--text-1); }
+  .body { padding: 8px 20px 18px; }
+  .body p { margin: 10px 0; font-size: 14.5px; line-height: 1.8; color: var(--text-2); }
+  .body p.lead { font-size: 15px; color: var(--text-1); }
+  .body ul, .body ol { margin: 6px 0 10px; padding-left: 22px; font-size: 14.5px; line-height: 1.8; color: var(--text-2); }
+  .body li b { color: var(--text-1); }
+  .body p a { text-decoration: underline; }
+  .chain { counter-reset: c; list-style: none; padding-left: 0 !important; }
+  .chain li { counter-increment: c; position: relative; padding-left: 36px; margin: 8px 0; }
+  .chain li::before { content: counter(c); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 8px; background: var(--illumination); color: #1b1408; font-size: 12.5px; font-weight: 900; display: grid; place-items: center; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border-strong); background: var(--night-800); color: var(--text-1); cursor: pointer; font-family: inherit; text-decoration: none; }
+  .body .btn { margin: 6px 0 4px; }
+  .btn:hover { border-color: var(--brand); box-shadow: var(--focus-ring); }
+  .btn.primary { background: var(--aurora-gradient); color: var(--text-on-accent); border-color: transparent; }
+  .note { margin-top: 22px; font-size: 12.5px; color: var(--text-4); line-height: 1.6; border-top: 1px solid var(--border-subtle); padding-top: 16px; }
+  @media (max-width: 640px) { .wrap { padding-left: 16px; padding-right: 16px; } .body { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body class="aurora-bg">
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/AllenI3Aurora/"><span class="mark">I³</span><span class="name">艾倫報報</span></a>
+    <a class="back" href="/AllenI3Aurora/">← 回儀表板</a>
+  </div>
+
+  <div class="badges"><span class="badge tag">籌備中</span></div>
+
+  <h1>一個人維持 <span class="g">8 個每日欄目</span>的做法，整理給你用</h1>
+  <p class="dek">艾倫報報的每日欄目由 AI 蒐集資料、排版、做圖卡，社群貼文由我核准後才發出。我正在把這套做法整理成工具包，也在準備電子書的實戰試算表。</p>
+  <div class="actions"><a class="btn primary" href="#subscribe-box">加入候補名單</a></div>
+
+  <section class="section" id="toolkit">
+    <div class="sh"><span class="t">AI 內容自動化工具包</span></div>
+    <div class="body">
+      <p class="lead">給想經營電子報或粉專、但下班後時間有限的人。備稿交給 AI，你負責選題和最後核准。</p>
+      <ol class="chain">
+        <li><b>選題與資料來源：</b>固定欄目，固定查哪些來源</li>
+        <li><b>AI 排程：</b>每天在指定時間產出同一種格式</li>
+        <li><b>圖卡：</b>用同一份資料產出各社群平台的尺寸</li>
+        <li><b>審稿後台：</b>社群貼文核准後才發出</li>
+        <li><b>電子報：</b>訂閱要先確認信箱，每封信都能退訂</li>
+        <li><b>控制用量：</b>讓網站和資料庫留在免費額度內</li>
+        <li><b>監控：</b>排程失敗時自動補跑並通知</li>
+      </ol>
+      <p>預計包含圖文教學、Claude 與 GitHub Actions 範本，以及上線前檢查清單。</p>
+      <a class="btn" href="#subscribe-box" data-interest="toolkit">工具包上架時通知我</a>
+    </div>
+  </section>
+
+  <section class="section" id="ebook-pro">
+    <div class="sh"><span class="t">《先勝而後持盈保泰》實戰版</span></div>
+    <div class="body">
+      <p class="lead">賠 50%，要賺 100% 才回本。實戰版把書裡「先不輸，再求贏」的原則做成下單前可以填的試算表。</p>
+      <ul>
+        <li><b>部位試算：</b>依總資金與可承受的虧損，算出單筆部位上限</li>
+        <li><b>停損與停利試算：</b>填入自己的規則，算出各階段價位</li>
+        <li><b>交易日誌：</b>每週統計勝率、盈虧比，以及有沒有照規則做</li>
+      </ul>
+      <p>只做試算與紀錄，不提供個股或進出場建議。原書可以<a href="https://allenchen1113-officials-organiza.gitbook.io/xian-sheng-er-hou-chi-ying-bao-tai/" target="_blank" rel="noopener noreferrer">免費線上閱讀</a>，也有<a href="/AllenI3Aurora/sunzi-cards.html">9 張重點圖卡</a>。</p>
+      <a class="btn" href="#subscribe-box" data-interest="ebook">實戰版上架時通知我</a>
+    </div>
+  </section>
+
+  <p class="note">以上項目都在籌備，內容與上架時間可能調整。本站台股內容僅供教育與資訊參考，不構成投資建議。</p>
+</div>
+<script src="/AllenI3Aurora/support-link.js"></script>
+<script src="/AllenI3Aurora/subscribe-box.js" defer></script>
+<script src="/AllenI3Aurora/web-analytics.js" defer></script>
+</body>
+</html>

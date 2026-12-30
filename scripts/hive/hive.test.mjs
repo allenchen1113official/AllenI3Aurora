@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { generateKeyPairSync } from "node:crypto";
 import { accessToken, createGoogle, SITE_URL } from "./google.mjs";
 import { readPageviews } from "./cloudflare.mjs";
-import { searchRanges, webRanges, pageGroups, socialWeek, columns, suggestTopics, suggestAdjustment, signupFunnel, buildReport, buildMail, change } from "./report-core.mjs";
+import { searchRanges, webRanges, pageGroups, socialWeek, columns, suggestTopics, suggestAdjustment, signupFunnel, waitlist, buildReport, buildMail, change } from "./report-core.mjs";
 
 const now = Date.parse("2027-01-04T01:37:00Z"); // 台北週一 09:37
 const ago = (d) => new Date(now - d * 86400e3).toISOString();
@@ -99,4 +99,11 @@ test("Cloudflare：帶入區間與主機；GraphQL 錯誤與找不到帳戶都�
   assert.equal(seen.variables.cur.requestHost, "allenchen1113official.github.io");
   await assert.rejects(call(reply({ data: null, errors: [{ message: "not authorized" }] })), /not authorized/);
   await assert.rejects(call(reply({ data: { viewer: { accounts: [] } } })), /找不到帳戶/);
+});
+
+test("產品候補：只累計已確認的人，依項目分開", () => {
+  const w = waitlist([{ source: "page:products/toolkit", status: "confirmed" }, { source: "page:products/toolkit", status: "confirmed" }, { source: "page:products/ebook", status: "confirmed" },
+    { source: "page:products/ebook", status: "pending" }, { source: "page:weekly", status: "confirmed" }]);
+  assert.deepEqual(w, [{ label: "AI 內容自動化工具包", count: 2 }, { label: "電子書實戰版", count: 1 }]);
+  assert.match(buildMail(buildReport({ search: null, posts: [], growth: null, subscribers: { total: 4, new7: 0, waitlist: w }, now })).text, /產品候補名單（累計）\nAI 內容自動化工具包：2 人/);
 });

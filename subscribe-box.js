@@ -2,6 +2,7 @@
    內容之後插入一個 Email 欄，預設只訂閱讀者正在看的那個欄目；頁首另放一個「免費訂閱」連結。
    寫入沿用 subscriber-data.js（Double Opt-in，規則不變）；Firebase 等讀者點進欄位才載入，不拖慢閱讀。
    source 記錄從哪一頁訂閱：page:<欄目> 或 issue:<欄目>/<期別>（≤40 字，firestore.rules 有上限）。
+   products.html 是產品候補名單：訂閱極光週報，source 為 page:products/<有興趣的項目>。
    一律 DOM API 建節點、不用 innerHTML。測試：node --test scripts/subscribe-box.test.mjs */
 (function () {
   "use strict";
@@ -14,7 +15,9 @@
     mabreakout: ["day", "breakout", "台股均線多頭突破", "每個交易日"], dailypick: ["day", "pick", "每日來一股", "每個交易日"],
     weekly: ["week", "aurora", "艾倫極光週報", "每週日"], whale: ["week", "whale", "台股大戶籌碼週報", "每週六"],
     monthly: ["month", "aurora", "艾倫極光月報", "每月 1 號"], revenue3up: ["month", "rev3", "營收三升選股", "每月 20 日"],
+    products: ["week", "aurora", "艾倫極光週報", "每週日"],
   };
+  var INTERESTS = [["toolkit", "AI 內容自動化工具包"], ["ebook", "《先勝而後持盈保泰》實戰版"]];
   var TOPICS = { day: ["daily", "DAILY_TOPICS"], week: ["weekly", "WEEKLY_TOPICS"], month: ["monthly", "MONTHLY_TOPICS"] };
 
   /** 由路徑判斷欄目與來源標記；不是欄目頁回傳 null。 */
@@ -39,7 +42,7 @@
     Object.keys(TOPICS).forEach(function (c) { if (!out.cadence[c]) out[TOPICS[c][0]] = undefined; });
     return out;
   }
-  window.AURORA_SUBBOX = { PLANS: PLANS, pageOf: pageOf, choice: choice };
+  window.AURORA_SUBBOX = { PLANS: PLANS, INTERESTS: INTERESTS, pageOf: pageOf, choice: choice };
 
   var page = pageOf(location.pathname);
   if (!page) return;
@@ -78,7 +81,7 @@
       "#subscribe-box h2{margin:0 0 6px;font-family:var(--font-display,system-ui);font-weight:900;font-size:1.3rem;line-height:1.35;color:var(--text-1,#f4f6fb)}" +
       "#subscribe-box p{margin:0;font-size:14px;line-height:1.7;color:var(--text-2,#c6d0e8)}" +
       "#subscribe-box .row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 12px}" +
-      "#subscribe-box input[type=email]{flex:1 1 220px;min-width:0;box-sizing:border-box;height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--text-1,#f4f6fb);background:var(--night-900,#0b1020);border:1px solid var(--border-strong,rgba(255,255,255,.28));border-radius:12px}" +
+      "#subscribe-box input[type=email],#subscribe-box select{flex:1 1 220px;min-width:0;box-sizing:border-box;height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--text-1,#f4f6fb);background:var(--night-900,#0b1020);border:1px solid var(--border-strong,rgba(255,255,255,.28));border-radius:12px}" +
       "#subscribe-box button{flex:0 0 auto;height:48px;padding:0 24px;font:inherit;font-weight:800;color:var(--text-on-accent,#06131a);background:var(--aurora-gradient,#2dd4bf);border:0;border-radius:12px;cursor:pointer}" +
       "#subscribe-box button:disabled{opacity:.6;cursor:default}" +
       "#subscribe-box :focus-visible,.sub-jump:focus-visible{outline:2px solid var(--insight,#7ed9a8);outline-offset:2px}" +
@@ -91,27 +94,34 @@
     var email = el("input", { type: "email", required: true, autocomplete: "email", placeholder: "你的 Email", maxLength: 254, "aria-label": "Email" });
     var trap = el("input", { type: "text", tabIndex: -1, autocomplete: "off", className: "trap", "aria-hidden": "true" });
     var weekly = el("input", { type: "checkbox" });
-    var btn = el("button", { type: "submit", textContent: "免費訂閱" });
+    var wait = page.key === "products";
+    var want = el("select", { "aria-label": "有興趣的項目" }, INTERESTS.map(function (x) { return el("option", { value: x[0], textContent: x[1] }); }));
+    var btn = el("button", { type: "submit", textContent: wait ? "加入候補" : "免費訂閱" });
     var msg = el("p", { className: "msg", role: "status", "aria-live": "polite" });
-    var form = el("form", { noValidate: true }, [el("div", { className: "row" }, [email, trap, btn])]);
+    var form = el("form", { noValidate: true }, [el("div", { className: "row" }, wait ? [want, email, trap, btn] : [email, trap, btn])]);
     if (!weeklyPage) form.append(el("label", { className: "opt" }, [weekly, "也收每週日的艾倫極光週報（一週精選）"]));
     form.append(el("p", { className: "fine" }, ["送出即同意接收這份電子報。會先寄確認信，點了才生效；每封信都能退訂。", el("a", { href: BASE + "privacy.html", textContent: "隱私權政策" })]));
     var box = el("section", { id: "subscribe-box", "aria-label": "訂閱電子報" }, [
-      el("h2", { textContent: "把「" + name + "」寄到你的信箱" }), el("p", { textContent: page.plan[3] + "出刊後寄出，免費。" }), form, msg]);
+      el("h2", { textContent: wait ? "加入候補名單" : "把「" + name + "」寄到你的信箱" }),
+      el("p", { textContent: wait ? "上架消息會寫在每週日的艾倫極光週報，所以加入候補也會免費訂閱週報。" : page.plan[3] + "出刊後寄出，免費。" }), form, msg]);
 
     // 放在內容之後、其他期別與歷期清單之前
-    var next = wrap.querySelector('#histPanel, #past-box, nav[aria-label="其他期別"], #support-footer');
+    var next = wrap.querySelector(wait ? ".note" : '#histPanel, #past-box, nav[aria-label="其他期別"], #support-footer');
     while (next && next.parentNode !== wrap) next = next.parentNode;
     wrap.insertBefore(box, next || null);
     var top = wrap.querySelector(".top");
     if (top) {
-      var jump = el("a", { className: "back sub-jump", href: "#subscribe-box", textContent: "免費訂閱" });
+      var jump = el("a", { className: "back sub-jump", href: "#subscribe-box", textContent: wait ? "加入候補" : "免費訂閱" });
       jump.addEventListener("click", function () { setTimeout(function () { email.focus({ preventScroll: true }); }, 0); });
       var back = top.querySelector(".back");
       if (back && back.parentNode === top) { var g = el("span", {}); g.style.cssText = "display:inline-flex;gap:8px;flex-wrap:wrap"; top.insertBefore(g, back); g.append(jump, back); }
       else top.append(jump);
     }
 
+    // 產品頁各項目的按鈕：帶入該項目後跳到表單
+    if (wait) document.querySelectorAll("[data-interest]").forEach(function (a) {
+      a.addEventListener("click", function () { want.value = a.getAttribute("data-interest"); setTimeout(function () { email.focus({ preventScroll: true }); }, 0); });
+    });
     email.addEventListener("focus", function () { load().catch(function () {}); }, { once: true });
     form.addEventListener("submit", async function (ev) {
       ev.preventDefault();
@@ -127,9 +137,9 @@
         try { prev = await SUB.get(SUB.savedToken()); } catch { /* 查不到就當新訂閱 */ }
         if (!prev || prev.email !== v || prev.status !== "pending") prev = null;
         var opts = choice(SUB, page.plan, weekly.checked, prev);
-        opts.email = v; opts.source = page.source;
+        opts.email = v; opts.source = wait ? page.source + "/" + want.value : page.source;
         var r = await SUB.subscribe(opts);
-        if (r.existing === "confirmed") done("這個 Email 已經訂閱了。想加收「" + name + "」，請到", el("a", { href: SUB.manageUrl(r.token), textContent: "管理訂閱" }));
+        if (r.existing === "confirmed") done(wait ? "這個 Email 已經是訂閱者。上架消息會寫在艾倫極光週報，還沒收週報的話請到" : "這個 Email 已經訂閱了。想加收「" + name + "」，請到", el("a", { href: SUB.manageUrl(r.token), textContent: "管理訂閱" }));
         else done(sent);
       } catch { msg.textContent = "訂閱沒有成功，請稍後再試一次。"; btn.disabled = false; }
     });

@@ -325,6 +325,7 @@ window.KIT = {
         { label: "免費線上閱讀", desc: "GitBook 線上版", url: "https://allenchen1113-officials-organiza.gitbook.io/xian-sheng-er-hou-chi-ying-bao-tai/", primary: true },
         { label: "友善大字版", desc: "大字體、易讀版網站", url: "https://claude.ai/artifact/4JLWMNGfNhoPSyYvu1gvjS" },
         { label: "9 張超級重點圖卡", desc: "先勝三策、持盈保泰三略、投資三雷", url: "https://allenchen1113official.github.io/AllenI3Aurora/sunzi-cards.html" },
+        { label: "實戰版試算表", desc: "籌備中，可加入候補名單", url: "https://allenchen1113official.github.io/AllenI3Aurora/products.html" },
       ],
     },
   ],

@@ -100,7 +100,18 @@ export function suggestAdjustment({ pages, cols }) {
 }
 
 const PAGE_LABEL = { daily: "艾倫極光日報", noon: "艾倫極光午報", prebrief: "台股盤前速報", heatmap: "台股熱力圖", stockradar: "台股選股雷達", industryflow: "產業資金動能",
-  mabreakout: "台股均線多頭突破", dailypick: "每日來一股", weekly: "艾倫極光週報", whale: "台股大戶籌碼週報", monthly: "艾倫極光月報", revenue3up: "營收三升選股" };
+  mabreakout: "台股均線多頭突破", dailypick: "每日來一股", weekly: "艾倫極光週報", whale: "台股大戶籌碼週報", monthly: "艾倫極光月報", revenue3up: "營收三升選股", products: "產品頁" };
+const INTEREST = { toolkit: "AI 內容自動化工具包", ebook: "電子書實戰版" };
+/** 產品候補名單累計（只算已確認、未退訂），多到少 */
+export function waitlist(rows) {
+  const by = new Map();
+  for (const r of rows) {
+    const m = /^page:products\/([a-z]+)$/.exec(r.source || "");
+    if (!m || r.status !== "confirmed") continue;
+    by.set(m[1], (by.get(m[1]) || 0) + 1);
+  }
+  return [...by].map(([k, count]) => ({ label: INTEREST[k] || k, count })).sort((a, b) => b.count - a.count);
+}
 /** 近 7 天送出訂閱的人從哪一頁來、有多少人點了確認信（重複訂閱不計） */
 export function signupFunnel(rows) {
   const by = new Map();
@@ -163,6 +174,7 @@ export function buildMail(r, errors = []) {
   ].filter(Boolean);
   const { startDate, endDate } = r.ranges.current;
   const note = `搜尋數字為 ${md(startDate)} 到 ${md(endDate)}（Google 晚兩三天才定案），社群為最近 7 天。本週貼文累積反應的時間較短，比較時請保留；社群觸及不含平台沒有提供數字的貼文。${r.web ? "網站瀏覽為到昨天為止的 7 天，是 Cloudflare 的推估值；使用廣告阻擋器的讀者不會計入。" : ""}`;
+  const waiting = (r.subscribers && r.subscribers.waitlist) || [];
   const groups = r.web ? r.web.groups : [], viewsOf = (label) => groups.find((g) => g.label === label)?.views;
   const funnel = (r.subscribers && r.subscribers.funnel) || [];
   const funnelText = (x) => `${viewsOf(x.label) ? `瀏覽 ${num(viewsOf(x.label))} 次，` : ""}送出 ${x.sent} 人，已確認 ${x.confirmed} 人`;
@@ -180,11 +192,13 @@ export function buildMail(r, errors = []) {
     (groups.length ? h("近 7 天瀏覽最多的欄目") + groups.slice(0, 5).map((g) => item(g.label, `瀏覽 ${num(g.views)} 次`)).join("") : "") +
     (r.pages.length ? h("搜尋帶來最多點擊的頁面") + r.pages.map((p) => item(`點擊 ${p.clicks}・曝光 ${p.impressions}`, "", p.keys[0])).join("") : "") +
     (funnel.length ? h("近 7 天的新訂閱從哪裡來") + funnel.map((x) => item(x.label, funnelText(x))).join("") : "") +
+    (waiting.length ? h("產品候補名單（累計）") + waiting.map((x) => item(x.label, `${x.count} 人`)).join("") : "") +
     (errors.length ? h("這次沒讀到的資料") + errors.map((e) => item(e, "")).join("") : "");
   const text = ["三個選題建議", ...topics.map((t, i) => `${i + 1}. ${t.title}\n   ${t.why}`), "", "一個調整", r.adjustment.title, r.adjustment.why, r.adjustment.url || "",
     "", "本週數字", ...stats.map(([a, b, c]) => `${a}：${b}${c ? `（${c}）` : ""}`), note,
     ...(groups.length ? ["", "近 7 天瀏覽最多的欄目", ...groups.slice(0, 5).map((g) => `${g.label}：瀏覽 ${num(g.views)} 次`)] : []),
     ...(funnel.length ? ["", "近 7 天的新訂閱從哪裡來", ...funnel.map((x) => `${x.label}：${funnelText(x)}`)] : []),
+    ...(waiting.length ? ["", "產品候補名單（累計）", ...waiting.map((x) => `${x.label}：${x.count} 人`)] : []),
     ...(errors.length ? ["", "這次沒讀到的資料", ...errors] : [])].join("\n");
   return {
     subject: `【回饋蜂】每週成效 ${md(startDate)}–${md(endDate)}：${topics[0].title}`.slice(0, 120),
