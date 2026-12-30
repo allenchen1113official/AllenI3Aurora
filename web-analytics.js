@@ -5,10 +5,10 @@
    改用其他統計工具或增加蒐集項目前，先改 privacy.html 中英文第三、十一節。 */
 (function () {
   "use strict";
-  var TOKEN = "";
+  var TOKEN = "03167c3837c846f6ab97e7faf2bcb3cb";
   if (!TOKEN || location.hostname !== "allenchen1113official.github.io") return;
   var s = document.createElement("script");
-  s.defer = true;
+  s.type = "module";
   s.src = "https://static.cloudflareinsights.com/beacon.min.js";
   s.setAttribute("data-cf-beacon", JSON.stringify({ token: TOKEN }));
   document.head.appendChild(s);
