@@ -1,5 +1,18 @@
 [
   {
+    "no": "heatmap-20261229",
+    "kind": "熱力圖",
+    "date": "2026.12.29",
+    "tone": "insight",
+    "title": "台股熱力圖 · 上市／上櫃｜2026.12.29",
+    "cover": "https://drive.google.com/thumbnail?id=1SpGGq8-JOUOB5Yiyhwuq-E7LmrN2czJJ&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=1SpGGq8-JOUOB5Yiyhwuq-E7LmrN2czJJ&sz=w1600",
+    "listed": "https://drive.google.com/thumbnail?id=1SpGGq8-JOUOB5Yiyhwuq-E7LmrN2czJJ&sz=w1600",
+    "otc": "https://drive.google.com/thumbnail?id=13lTuwR8aclNbtAP9-P27QGMO7qVZVuDp&sz=w1600",
+    "summary": "加權指數收38,774.44點，大漲904.10點（+2.39%）。電子零組件、半導體封測/材料族群領漲，航運、水泥營建相對落後。焦點個股（已查證收盤）：欣興 +9.95%、台光電 +8.79%、聯發科 +5.76%、台積電 +0.94%；廣達 -…",
+    "items": 2
+  },
+  {
     "no": "heatmap-20261228",
     "kind": "熱力圖",
     "date": "2026.12.28",

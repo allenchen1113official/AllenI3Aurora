@@ -1,12 +1,12 @@
 {
-  "date": "2026.12.29",
-  "dateLabel": "2026.12.29（最新）",
+  "date": "2026.12.30",
+  "dateLabel": "2026.12.30",
   "asOf": "2026.12.30",
   "taiex": {
     "name": "加權指數 TAIEX",
-    "index": "38,774.44",
-    "change": "+904.10",
-    "changePct": "+2.39%",
+    "index": "39,075.91",
+    "change": "+301.47",
+    "changePct": "+0.78%",
     "up": true
   },
   "tpex": {
@@ -16,25 +16,25 @@
     "changePct": "",
     "up": true
   },
-  "summary": "加權指數收38,774.44點，大漲904.10點（+2.39%）。電子零組件、半導體封測/材料族群領漲，航運、水泥營建相對落後。焦點個股（已查證收盤）：欣興 +9.95%、台光電 +8.79%、聯發科 +5.76%、台積電 +0.94%；廣達 -…",
+  "summary": "【台股上市熱力圖 2026-12-30】，加權指數收 39,075.91 點，上漲 301.47 點（+0.78%），權值股台積電領軍。航運股同步走強，長榮、陽明、萬海漲幅 2%以上；鴻海、廣達、電腦周邊與面板類股偏弱。焦點：台積電 +1.64%、…",
   "hashtags": "#台股 #台股熱力圖 #市值熱力圖 #上市 #上櫃 #台積電 #台光電 #群聯 #AI伺服器 #記憶體 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "listed": {
     "title": "上市 · TWSE",
     "subtitle": "市值前 100 大代表股",
     "local": "assets/heatmap/twse-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1SpGGq8-JOUOB5Yiyhwuq-E7LmrN2czJJ&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=16vcLzw2uKAxfzSO_5_DguRWQPdtaLxn1&sz=w1600"
   },
   "otc": {
     "title": "上櫃 · TPEx",
     "subtitle": "市值前 50 大代表股",
     "local": "assets/heatmap/tpex-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=13lTuwR8aclNbtAP9-P27QGMO7qVZVuDp&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1xYQMVjA89cbrpK7DaR9ew-D4GWdEU4mH&sz=w1600"
   },
-  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/29 收盤：加權指數收 38,774.44（+2.39%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261229）當日產出，資料僅供參考，不構成投資建議。",
-  "updatedAt": "2026-12-30T10:02:58.489Z",
+  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/30 收盤：加權指數收 39,075.91（+0.78%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261230）當日產出，資料僅供參考，不構成投資建議。",
+  "updatedAt": "2026-12-30T11:00:09.059Z",
   "notified": {
-    "date": "2026.12.29",
-    "at": "2026-12-29T12:02:45.092Z"
+    "date": "2026.12.30",
+    "at": "2026-12-30T11:00:14.163Z"
   },
-  "indexDate": "2026.12.29"
+  "indexDate": "2026.12.30"
 }

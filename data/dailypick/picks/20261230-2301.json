@@ -17,16 +17,158 @@
   "action": "觀察",
   "id": "20261230-2301",
   "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261230-2301",
-  "headline": "",
-  "close": null,
-  "chgPct": "",
-  "strongest": null,
-  "weakest": null,
-  "dims": [],
-  "sections": [],
-  "levels": null,
-  "indicators": "",
-  "cards": [],
-  "summary": "光寶科（2301）12 面向健檢：綜合 57.9 分、黃燈・中性，模型判讀「觀察」；品質 64.2／時機 57.6／安全 40.7；資料基準 12/30（週三）收盤，非投資建議。",
+  "headline": "光寶科2301健檢57.9分：技術面最強、資金與市場面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 226,
+  "chgPct": "-1.74%",
+  "strongest": {
+    "name": "技術面",
+    "score": 76.7
+  },
+  "weakest": {
+    "name": "資金與市場面",
+    "score": 38.4
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 61.9
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 50.7
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 76.7
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 66.2
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 56
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 54.4
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 38.4
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 41.3
+    },
+    {
+      "code": "D09",
+      "name": "公司治理面",
+      "score": 75
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 61.8
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 47.9
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 49.1
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 61.9,
+      "points": [
+        "11月營收 220.05 億元，年增 54.46%、月增 9.63%",
+        "單季 EPS 3.27 元（去年同季 2.05 元）、累計 8.08 元",
+        "單季毛利率 25.9%（上季 27.22%、去年同季 25.04%）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 50.7,
+      "points": [
+        "近 5 日外資 -25,134 張、投信 +29,086 張、自營商 +484 張",
+        "千張大戶 73.94% → 74.06%；"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 76.7,
+      "points": [
+        "月線 210.1、季線 229.34；均線糾結；RSI 55.77",
+        "個股 +5.1%／大盤 -5.9%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 54.4,
+      "points": [
+        "本益比 23.11 倍、淨值比 5.26 倍、殖利率 2.21%",
+        "合理價 248.7＝本益比法 262.4（近四季 EPS 9.78 × 一年本益比中位數 26.8）×70% ＋ 淨值比法 216.5（每股淨值 × 一年淨值比中位數 5.04）×30%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 38.4 分：加權指數 39,076；MA20 38,619、MA60 42,175；20 日 -5.9%",
+        "風險面 41.3 分（越高越安全）：近一年最大回撤 -44.72%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 248.5,
+    "entryLow": 189,
+    "entryHigh": 217,
+    "stop": 173.5,
+    "tp1": 304.5,
+    "target": 279.5
+  },
+  "indicators": "共 113 項指標：官方資料重算 60 項、AI 依公開資訊評估 38 項（圖卡標 ◇）、資料未取得 15 項（不當 0 分）。資料完整度 90%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261230/_publish/2301_FB_1200x630_20261230.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261230/_publish/2301_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261230.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261230/_publish/2301_IG_2_D01-D04_1080x1350_20261230.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261230/_publish/2301_IG_3_D05-D08_1080x1350_20261230.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261230/_publish/2301_IG_4_D09-D12_1080x1350_20261230.jpg"
+    }
+  ],
+  "summary": "光寶科（2301）12 面向健檢：綜合 57.9 分、黃燈・中性，模型判讀「觀察」；品質 64.2／時機 57.6／安全 40.7；最強 技術面 76.7 分、最弱 資金與市場面 38.4 分；資料基準 12/30（週三）收盤，非投資建議。",
   "hashtags": "#光寶科 #2301 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
 }
