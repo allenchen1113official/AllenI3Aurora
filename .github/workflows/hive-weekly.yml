@@ -1,0 +1,18 @@
+name: 回饋蜂每週成效
+on:
+  push:
+    branches: [feat/feedback-bee]
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - env:
+          GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
+        run: node scripts/hive/gsc-setup.mjs
