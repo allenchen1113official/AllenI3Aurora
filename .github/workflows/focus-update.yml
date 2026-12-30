@@ -155,7 +155,13 @@ jobs:
             # 這些都是整份重產的檔案：rebase 衝突時以本次產出為準（-X theirs＝正在重放的本次 commit）。
             ok=""
             for i in 1 2 3; do
-              if git pull --rebase --autostash -X theirs origin main && git push; then ok=1; break; fi
+              if git pull --rebase --autostash -X theirs origin main; then
+                # 期間若有日報先上線，網站地圖與 RSS 以合併後的資料重組一次，才不會漏掉當日日報。
+                if node scripts/seo/build-seo.mjs && [[ -n "$(git status --porcelain sitemap.xml feed.xml)" ]]; then
+                  git add sitemap.xml feed.xml && git commit -q --amend --no-edit
+                fi
+                if git push; then ok=1; break; fi
+              fi
               git rebase --abort 2>/dev/null || true
               echo "push 失敗，第 $i 次重試"; sleep 10
             done

@@ -75,18 +75,30 @@ export async function renderIssue(JSDOM, template, issue, { root = ROOT, older =
 }
 
 export async function buildIssues(JSDOM, issues, { root = ROOT } = {}) {
-  const tpl = {}, res = { written: 0, same: 0, failed: [] };
-  const list = issues.filter((x) => x.path);
-  for (const x of list) {
-    const peers = list.filter((y) => y.page === x.page), i = peers.indexOf(x); // 新到舊
-    try {
-      tpl[x.page] ??= fs.readFileSync(path.join(root, x.page), "utf8");
-      const html = await renderIssue(JSDOM, tpl[x.page], x, { root, newer: peers[i - 1], older: peers[i + 1] });
-      const file = path.join(root, x.path);
-      if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === html) { res.same++; continue; }
-      fs.mkdirSync(path.dirname(file), { recursive: true });
-      fs.writeFileSync(file, html); res.written++;
-    } catch (e) { res.failed.push(`${x.path}：${e.message}`); }
+  const tpl = {}, res = { written: 0, same: 0, failed: [] }, pages = new Map();
+  let list = issues.filter((x) => x.path);
+  // 有期別產生失敗（且沒有舊檔）時，拿掉它再接一次上一期／下一期，避免鄰期連到不存在的頁面。
+  for (let retry = true; retry;) {
+    retry = false; pages.clear();
+    const drop = new Set();
+    for (const x of list) {
+      const peers = list.filter((y) => y.page === x.page), i = peers.indexOf(x); // 新到舊
+      try {
+        tpl[x.page] ??= fs.readFileSync(path.join(root, x.page), "utf8");
+        pages.set(x.path, await renderIssue(JSDOM, tpl[x.page], x, { root, newer: peers[i - 1], older: peers[i + 1] }));
+      } catch (e) {
+        const msg = `${x.path}：${e.message}`;
+        if (!res.failed.includes(msg)) res.failed.push(msg);
+        if (!fs.existsSync(path.join(root, x.path))) drop.add(x);
+      }
+    }
+    if (drop.size) { list = list.filter((x) => !drop.has(x)); retry = true; }
+  }
+  for (const [p, html] of pages) {
+    const file = path.join(root, p);
+    if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === html) { res.same++; continue; }
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, html); res.written++;
   }
   return res;
 }

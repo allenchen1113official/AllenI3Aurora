@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { localFetch, renderIssue } from "./build-issues.mjs";
+import { buildIssues, localFetch, renderIssue } from "./build-issues.mjs";
 import { SITE, STATIC_PAGES, buildFeed, buildSitemap, collectIssues, isoDay, preferStatic, rssDate } from "./seo-core.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -100,4 +101,15 @@ test("renderIssue：換上該期標題與 canonical；退回別期內容時拒�
   assert.ok(h.includes('href="/AllenI3Aurora/weekly.html?wk=1"') && !h.includes("histPanel") && h.includes("2026.12.29 &lt;b&gt;"));
   JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(h, await renderIssue(JSDOM, tpl, ok, { newer: bad }));
+});
+
+test("buildIssues：某期失敗時，鄰期跳過它接到再前一期", async (t) => {
+  let JSDOM; try { ({ JSDOM } = await import("jsdom")); } catch { return t.skip("沒有 jsdom"); }
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "issues-"));
+  fs.writeFileSync(path.join(root, "daily.html"), `<!DOCTYPE html><html><head><title>x</title><meta name="description" content="d"><meta property="og:image" content="https://a/b.png"></head><body><div class="wrap">2026.12.30 2026.12.28</div><div id="toast"></div></body></html>`);
+  const r = await buildIssues(JSDOM, collectIssues({ daily: ["30", "29", "28"].map((d) => ({ date: "2026.12." + d, title: d })) }), { root });
+  assert.deepEqual([r.written, r.failed.length], [2, 1]);
+  const h = fs.readFileSync(path.join(root, "issues/daily/20261230.html"), "utf8");
+  assert.ok(h.includes("issues/daily/20261228.html") && !h.includes("20261229"));
+  fs.rmSync(root, { recursive: true });
 });
