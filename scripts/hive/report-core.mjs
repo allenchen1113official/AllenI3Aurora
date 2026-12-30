@@ -24,6 +24,13 @@ export function searchRanges(now = Date.now()) {
   };
 }
 
+const WEB_SINCE = Date.parse("2026-12-31T00:00:00+08:00"); // 網站統計開始蒐集
+/** 網站瀏覽比較區間（ISO UTC，不含尾）：台北今天 00:00 往前各 7 天 */
+export function webRanges(now = Date.now()) {
+  const end = Math.floor((now + 8 * 3600e3) / DAY) * DAY - 8 * 3600e3, t = (d) => new Date(end - d * DAY).toISOString();
+  return { current: { start: t(7), end: t(0) }, previous: { start: t(14), end: t(7) } };
+}
+
 export const totals = (rows) => ({
   clicks: rows.reduce((a, r) => a + (r.clicks || 0), 0),
   impressions: rows.reduce((a, r) => a + (r.impressions || 0), 0),
@@ -108,12 +115,27 @@ export function signupFunnel(rows) {
   return [...by.values()].sort((a, b) => b.sent - a.sent || b.confirmed - a.confirmed);
 }
 
-export function buildReport({ search, posts, growth, subscribers, now = Date.now() }) {
+const SITE_LABEL = { "": "首頁", index: "首頁", podcast: "Podcast", vlog: "Vlog", ytnotes: "常看 YouTube 重點筆記", privacy: "隱私權政策", terms: "服務條款" };
+/** 各欄目的瀏覽量（欄目頁與各期文章頁合計），多到少 */
+export function pageGroups(pages) {
+  const by = new Map();
+  for (const { path, views } of pages) {
+    const m = /^\/AllenI3Aurora\/(?:issues\/)?([^/.]*)/.exec(path);
+    if (!m) continue;
+    const label = PAGE_LABEL[m[1]] || SITE_LABEL[m[1]] || m[1];
+    by.set(label, (by.get(label) || 0) + views);
+  }
+  return [...by].map(([label, views]) => ({ label, views })).sort((a, b) => b.views - a.views);
+}
+
+export function buildReport({ search, posts, growth, subscribers, web = null, now = Date.now() }) {
   const cols = columns(posts || [], now);
   return {
     ranges: searchRanges(now), search: search && { current: totals(search.current), previous: totals(search.previous) },
     pages: search ? [...search.pages].sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions).slice(0, 5) : [],
     social: posts && socialWeek(posts, now), columns: cols, growth, subscribers,
+    web: web && { current: web.current, groups: pageGroups(web.pages), partial: Date.parse(webRanges(now).current.start) < WEB_SINCE,
+      previous: Date.parse(webRanges(now).previous.start) < WEB_SINCE ? null : web.previous }, // 開始蒐集前的週次不比較
     topics: suggestTopics({ queries: search ? search.queries : [], posts: posts || [], cols, now }),
     adjustment: suggestAdjustment({ pages: search ? search.pages : [], cols }),
   };
@@ -130,6 +152,8 @@ const md = (s) => s.slice(5).replace("-", "/");
 /** { subject, html, text }；errors＝讀取失敗的來源說明 */
 export function buildMail(r, errors = []) {
   const stats = [
+    r.web && ["網站瀏覽", num(r.web.current.views), r.web.partial ? "12/31 才開始統計，未滿一週" : change(r.web.current.views, r.web.previous && r.web.previous.views)],
+    r.web && ["網站造訪", num(r.web.current.visits), r.web.partial ? "" : change(r.web.current.visits, r.web.previous && r.web.previous.visits)],
     r.search && ["搜尋點擊", num(r.search.current.clicks), change(r.search.current.clicks, r.search.previous.clicks)],
     r.search && ["搜尋曝光", num(r.search.current.impressions), change(r.search.current.impressions, r.search.previous.impressions)],
     r.social && ["社群互動", num(r.social.current.engagement), change(r.social.current.engagement, r.social.previous.engagement)],
@@ -138,8 +162,10 @@ export function buildMail(r, errors = []) {
     r.growth && ["粉專追蹤者", num(r.growth.followers), r.growth.gain7 == null ? "" : `近 7 天淨增 ${num(r.growth.gain7)}`],
   ].filter(Boolean);
   const { startDate, endDate } = r.ranges.current;
-  const note = `搜尋數字為 ${md(startDate)} 到 ${md(endDate)}（Google 晚兩三天才定案），社群為最近 7 天。本週貼文累積反應的時間較短，比較時請保留；社群觸及不含平台沒有提供數字的貼文。`;
+  const note = `搜尋數字為 ${md(startDate)} 到 ${md(endDate)}（Google 晚兩三天才定案），社群為最近 7 天。本週貼文累積反應的時間較短，比較時請保留；社群觸及不含平台沒有提供數字的貼文。${r.web ? "網站瀏覽為到昨天為止的 7 天，是 Cloudflare 的推估值；使用廣告阻擋器的讀者不會計入。" : ""}`;
+  const groups = r.web ? r.web.groups : [], viewsOf = (label) => groups.find((g) => g.label === label)?.views;
   const funnel = (r.subscribers && r.subscribers.funnel) || [];
+  const funnelText = (x) => `${viewsOf(x.label) ? `瀏覽 ${num(viewsOf(x.label))} 次，` : ""}送出 ${x.sent} 人，已確認 ${x.confirmed} 人`;
   const topics = r.topics.length ? r.topics : [{ title: "本週資料不足，先照原定選題", why: "搜尋與社群都還沒有足夠的反應可以判斷" }];
   const h = (t) => `<div style="font-family:${FONT};font-size:17px;font-weight:900;color:${C.text1};margin:24px 0 10px;">${esc(t)}</div>`;
   const item = (t, w, url) => `<div style="padding:12px 14px;margin:0 0 8px;background-color:${C.wash};border:1px solid ${C.line};border-radius:12px;">` +
@@ -151,12 +177,14 @@ export function buildMail(r, errors = []) {
     h("一個調整") + item(r.adjustment.title, r.adjustment.why, r.adjustment.url) +
     h("本週數字") + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:${FONT_BODY};">${stats.map(row).join("")}</table>` +
     `<div style="font-size:12px;color:${C.text4};margin-top:8px;">${esc(note)}</div>` +
+    (groups.length ? h("近 7 天瀏覽最多的欄目") + groups.slice(0, 5).map((g) => item(g.label, `瀏覽 ${num(g.views)} 次`)).join("") : "") +
     (r.pages.length ? h("搜尋帶來最多點擊的頁面") + r.pages.map((p) => item(`點擊 ${p.clicks}・曝光 ${p.impressions}`, "", p.keys[0])).join("") : "") +
-    (funnel.length ? h("近 7 天的新訂閱從哪裡來") + funnel.map((x) => item(x.label, `送出 ${x.sent} 人，已確認 ${x.confirmed} 人`)).join("") : "") +
+    (funnel.length ? h("近 7 天的新訂閱從哪裡來") + funnel.map((x) => item(x.label, funnelText(x))).join("") : "") +
     (errors.length ? h("這次沒讀到的資料") + errors.map((e) => item(e, "")).join("") : "");
   const text = ["三個選題建議", ...topics.map((t, i) => `${i + 1}. ${t.title}\n   ${t.why}`), "", "一個調整", r.adjustment.title, r.adjustment.why, r.adjustment.url || "",
     "", "本週數字", ...stats.map(([a, b, c]) => `${a}：${b}${c ? `（${c}）` : ""}`), note,
-    ...(funnel.length ? ["", "近 7 天的新訂閱從哪裡來", ...funnel.map((x) => `${x.label}：送出 ${x.sent} 人，已確認 ${x.confirmed} 人`)] : []),
+    ...(groups.length ? ["", "近 7 天瀏覽最多的欄目", ...groups.slice(0, 5).map((g) => `${g.label}：瀏覽 ${num(g.views)} 次`)] : []),
+    ...(funnel.length ? ["", "近 7 天的新訂閱從哪裡來", ...funnel.map((x) => `${x.label}：${funnelText(x)}`)] : []),
     ...(errors.length ? ["", "這次沒讀到的資料", ...errors] : [])].join("\n");
   return {
     subject: `【回饋蜂】每週成效 ${md(startDate)}–${md(endDate)}：${topics[0].title}`.slice(0, 120),

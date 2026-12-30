@@ -3,7 +3,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { generateKeyPairSync } from "node:crypto";
 import { accessToken, createGoogle, SITE_URL } from "./google.mjs";
-import { searchRanges, socialWeek, columns, suggestTopics, suggestAdjustment, signupFunnel, buildReport, buildMail, change } from "./report-core.mjs";
+import { readPageviews } from "./cloudflare.mjs";
+import { searchRanges, webRanges, pageGroups, socialWeek, columns, suggestTopics, suggestAdjustment, signupFunnel, buildReport, buildMail, change } from "./report-core.mjs";
 
 const now = Date.parse("2027-01-04T01:37:00Z"); // 台北週一 09:37
 const ago = (d) => new Date(now - d * 86400e3).toISOString();
@@ -75,4 +76,27 @@ test("訂閱來源：依欄目彙整送出與確認人數，重複訂閱不計",
   assert.deepEqual(f.find((x) => x.label === "首頁訂閱管理"), { label: "首頁訂閱管理", sent: 1, confirmed: 1 });
   const m = buildMail(buildReport({ search: null, posts: [], growth: null, subscribers: { total: 4, new7: 1, funnel: f }, now }));
   assert.match(m.text, /艾倫極光週報：送出 2 人，已確認 1 人/);
+});
+
+test("網站瀏覽：以台北整日計算、開始蒐集前不比較、欄目合計文章頁", () => {
+  assert.deepEqual(webRanges(now), { current: { start: "2026-12-27T16:00:00.000Z", end: "2027-01-03T16:00:00.000Z" }, previous: { start: "2026-12-20T16:00:00.000Z", end: "2026-12-27T16:00:00.000Z" } });
+  const B = "/AllenI3Aurora/", pages = [{ path: B, views: 5 }, { path: B + "index.html", views: 2 }, { path: B + "weekly.html", views: 3 }, { path: B + "issues/weekly/20261227.html", views: 6 }, { path: "/blog/", views: 99 }];
+  assert.deepEqual(pageGroups(pages), [{ label: "艾倫極光週報", views: 9 }, { label: "首頁", views: 7 }]);
+  const web = { current: { views: 16, visits: 8 }, previous: { views: 10, visits: 8 }, pages };
+  const text = (n) => buildMail(buildReport({ search: null, posts: [], growth: null, subscribers: { total: 4, new7: 1, funnel: [{ label: "艾倫極光週報", sent: 1, confirmed: 1 }] }, web, now: n })).text;
+  assert.match(text(now), /網站瀏覽：16（12\/31 才開始統計/);
+  assert.match(text(now), /艾倫極光週報：瀏覽 9 次，送出 1 人/);
+  assert.match(text(now + 7 * 86400e3), /網站瀏覽：16\n/); // 前一週不完整，不比較
+  assert.match(text(now + 14 * 86400e3), /網站瀏覽：16（比前一週多 6）/);
+});
+
+test("Cloudflare：帶入區間與主機；GraphQL 錯誤與找不到帳戶都要丟出", async () => {
+  const reply = (body, seen = {}) => async (u, o) => { Object.assign(seen, JSON.parse(o.body)); return new Response(JSON.stringify(body)); };
+  const call = (f) => readPageviews({ token: "t", account: "a", ranges: webRanges(now), fetchImpl: f });
+  const seen = {};
+  const r = await call(reply({ data: { viewer: { accounts: [{ current: [{ count: 9, sum: { visits: 4 } }], previous: [], pages: [{ count: 9, dimensions: { requestPath: "/AllenI3Aurora/" } }] }] } }, errors: null }, seen));
+  assert.deepEqual(r, { current: { views: 9, visits: 4 }, previous: { views: 0, visits: 0 }, pages: [{ path: "/AllenI3Aurora/", views: 9 }] });
+  assert.equal(seen.variables.cur.requestHost, "allenchen1113official.github.io");
+  await assert.rejects(call(reply({ data: null, errors: [{ message: "not authorized" }] })), /not authorized/);
+  await assert.rejects(call(reply({ data: { viewer: { accounts: [] } } })), /找不到帳戶/);
 });
