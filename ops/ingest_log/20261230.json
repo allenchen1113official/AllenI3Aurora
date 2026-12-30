@@ -4,25 +4,59 @@
     {
       "id": "cs_tsm-prebrief_20261230",
       "topic": "tsm-prebrief",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118623037524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhjS-D6pWSj/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhjS_JBm0-I",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_daily_20261230",
+      "topic": "daily",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
         "url": null,
         "error": null
       },
       "ig": {
-        "state": "approved",
+        "state": "draft",
         "url": null,
         "error": null
       },
       "th": {
-        "state": "approved",
+        "state": "draft",
         "url": null,
         "error": null
       }
     }
   ],
   "lastIngest": [
+    {
+      "id": "cs_daily_20261230",
+      "topic": "daily",
+      "date": "20261230",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-30T08:08:26+08:00",
+      "title": "今日關注動態｜艾倫極光日報 2026/12/30（週三）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
     {
       "id": "cs_tsm-prebrief_20261230",
       "topic": "tsm-prebrief",
@@ -38,5 +72,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-29T23:49:25.892Z"
+  "generatedAt": "2026-12-30T00:11:12.478Z"
 }
