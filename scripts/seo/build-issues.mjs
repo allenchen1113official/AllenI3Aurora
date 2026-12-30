@@ -34,7 +34,7 @@ export async function renderIssue(JSDOM, template, issue, { root = ROOT, older =
     const text = d.querySelector(".wrap").textContent;
     if (!issue.marks.some((k) => text.includes(k))) throw new Error("內容不是 " + issue.date);
 
-    d.querySelectorAll("script").forEach((s) => { if (!/support-link|web-analytics/.test(s.src)) s.remove(); });
+    d.querySelectorAll("script").forEach((s) => { if (!/support-link|subscribe-box|web-analytics/.test(s.src)) s.remove(); });
     d.getElementById("toast").textContent = "";
     d.querySelectorAll("a[href]").forEach((a) => {
       const h = a.getAttribute("href");
