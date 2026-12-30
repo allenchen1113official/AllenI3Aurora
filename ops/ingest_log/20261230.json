@@ -2,6 +2,26 @@
   "date": "2026-12-30",
   "posts": [
     {
+      "id": "cs_txf-flash_20261230",
+      "topic": "txf-flash",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tsm-prebrief_20261230",
       "topic": "tsm-prebrief",
       "queueState": "done",
@@ -64,7 +84,7 @@
     {
       "id": "cs_ma-breakout_20261230",
       "topic": "ma-breakout",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
         "state": "published",
         "url": "https://www.facebook.com/1370390972829118_122118680385524851",
@@ -76,8 +96,8 @@
         "error": null
       },
       "th": {
-        "state": "processing",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhkQd4Jm1xZ",
         "error": null
       }
     },
@@ -172,7 +192,21 @@
         "ig",
         "th"
       ]
+    },
+    {
+      "id": "cs_txf-flash_20261230",
+      "topic": "txf-flash",
+      "date": "20261230",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-30T16:56:46+08:00",
+      "title": "加權漲 301.47 點、外資卻賣超 164.41 億，台指淨空單再增 2,558 口：給期貨交易人的 3 個籌碼訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
     }
   ],
-  "generatedAt": "2026-12-30T08:49:52.820Z"
+  "generatedAt": "2026-12-30T09:04:38.846Z"
 }
