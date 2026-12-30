@@ -7,7 +7,7 @@ const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const w = { crypto: globalThis.crypto };
 new Function("window", "location", "document", read("subscribe-box.js"))(w, { pathname: "/AllenI3Aurora/" }, {});
 new Function("window", "location", read("subscriber-data.js"))(w, { hostname: "x", pathname: "/", origin: "" });
-const { PLANS, pageOf, choice } = w.AURORA_SUBBOX, SUB = w.AURORA_SUB;
+const { PLANS, INTERESTS, pageOf, choice } = w.AURORA_SUBBOX, SUB = w.AURORA_SUB;
 const DEFS = { day: SUB.DAILY_TOPICS, week: SUB.WEEKLY_TOPICS, month: SUB.MONTHLY_TOPICS };
 
 test("每個欄目的主題 key 都存在，且頁面有載入一次", () => {
@@ -41,3 +41,9 @@ test("尚未確認的訂閱：合併先前的選擇，不覆蓋", () => {
 });
 
 test("不使用 innerHTML", () => assert.ok(!/innerHTML\s*=|insertAdjacentHTML/.test(read("subscribe-box.js"))));
+
+test("產品候補：頁面按鈕的項目都在選單裡，來源不超過 40 字", () => {
+  const keys = INTERESTS.map((x) => x[0]), used = [...read("products.html").matchAll(/data-interest="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual([...used].sort(), [...keys].sort());
+  for (const k of keys) assert.ok((pageOf("/AllenI3Aurora/products.html").source + "/" + k).length <= 40);
+});

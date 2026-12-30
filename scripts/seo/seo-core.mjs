@@ -4,7 +4,7 @@ export const SITE = "https://allenchen1113official.github.io/AllenI3Aurora/";
 
 // 不進 sitemap 的頁面：confirm／manage 帶讀者私密 token，本來就是 noindex。
 export const STATIC_PAGES = [
-  "atomic-habits.html", "naval-almanack.html", "sunzi-cards.html", "tennovaq.html",
+  "atomic-habits.html", "naval-almanack.html", "sunzi-cards.html", "tennovaq.html", "products.html",
   "podcast.html", "ytnotes.html", "vlog.html",
   "privacy.html", "terms.html", "data-deletion.html",
 ];
