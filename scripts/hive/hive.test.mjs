@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { generateKeyPairSync } from "node:crypto";
 import { accessToken, createGoogle, SITE_URL } from "./google.mjs";
-import { searchRanges, socialWeek, columns, suggestTopics, suggestAdjustment, buildReport, buildMail, change } from "./report-core.mjs";
+import { searchRanges, socialWeek, columns, suggestTopics, suggestAdjustment, signupFunnel, buildReport, buildMail, change } from "./report-core.mjs";
 
 const now = Date.parse("2027-01-04T01:37:00Z"); // 台北週一 09:37
 const ago = (d) => new Date(now - d * 86400e3).toISOString();
@@ -67,4 +67,12 @@ test("Google：簽章換 token、網址編碼、錯誤訊息", async () => {
   assert.ok(seen[2][0].includes("https%3A%2F%2Fallenchen1113official.github.io%2FAllenI3Aurora%2F/searchAnalytics"));
   const bad = createGoogle("T", { fetchImpl: async () => new Response('{"error":{"message":"nope"}}', { status: 403 }) });
   await assert.rejects(bad.query({}), /HTTP 403）：nope/);
+});
+
+test("訂閱來源：依欄目彙整送出與確認人數，重複訂閱不計", () => {
+  const f = signupFunnel([{ source: "issue:weekly/20261227", status: "confirmed" }, { source: "page:weekly", status: "pending" }, { source: "web", status: "unsubscribed" }, { source: "web", status: "duplicate" }, {}]);
+  assert.deepEqual(f[0], { label: "艾倫極光週報", sent: 2, confirmed: 1 });
+  assert.deepEqual(f.find((x) => x.label === "首頁訂閱管理"), { label: "首頁訂閱管理", sent: 1, confirmed: 1 });
+  const m = buildMail(buildReport({ search: null, posts: [], growth: null, subscribers: { total: 4, new7: 1, funnel: f }, now }));
+  assert.match(m.text, /艾倫極光週報：送出 2 人，已確認 1 人/);
 });

@@ -3,7 +3,7 @@
    repo 與 Actions 日誌都是公開的：日誌只印狀態，不印任何成效數字、關鍵字或收件人。
    HIVE_DRY_RUN=1 只組信、不寄。單一來源失敗仍寄出，信中註明；全部失敗或寄信失敗則 exit 1。 */
 import { accessToken, createGoogle, SCOPES } from "./google.mjs";
-import { searchRanges, buildReport, buildMail } from "./report-core.mjs";
+import { searchRanges, signupFunnel, buildReport, buildMail } from "./report-core.mjs";
 import { createSmtpMailer } from "../mail/adapters.mjs";
 import { maskEmails } from "../mail/core.mjs";
 
@@ -44,9 +44,11 @@ const [search, posts, growth, subscribers] = await Promise.all([
   }),
   attempt("電子報訂閱", async () => {
     const col = (await db).collection("aurora_subscribers");
-    const [a, b] = await Promise.all([
-      col.where("status", "==", "confirmed").count().get(), col.where("confirmedAt", ">=", new Date(now - 7 * DAY).toISOString()).count().get()]);
-    return { total: a.data().count, new7: b.data().count };
+    const since = new Date(now - 7 * DAY).toISOString();
+    const [a, b, c] = await Promise.all([
+      col.where("status", "==", "confirmed").count().get(), col.where("confirmedAt", ">=", since).count().get(),
+      col.where("createdAt", ">=", since).select("status", "source").get()]); // 不讀 Email
+    return { total: a.data().count, new7: b.data().count, funnel: signupFunnel(c.docs.map((d) => d.data())) };
   }),
 ]);
 if (!search && !posts) { console.log("::error::搜尋與社群都讀不到，本週不寄報告"); process.exit(1); }
