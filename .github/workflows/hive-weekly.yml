@@ -1,18 +1,74 @@
 name: 回饋蜂每週成效
+run-name: 回饋蜂每週成效${{ inputs.mode == '驗證網站' && '（驗證網站）' || (github.event_name == 'push' || inputs.mode == '試跑') && '（試跑）' || '' }}
+
+# 每週一彙整搜尋、社群、訂閱與粉專數字，寄給 Allen：三個選題建議＋一個調整。
+# 只讀不寫；公開日誌不印任何成效數字。邏輯見 scripts/hive/，規則見 .claude/rules/hive.md。
 on:
+  schedule:
+    - cron: "37 1 * * 1"   # 台北每週一 09:37（UTC 01:37；排在 08:47 社群成效同步之後）
   push:
     branches: [feat/feedback-bee]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "寄出報告／試跑（只組信不寄）／驗證網站（服務帳戶重新取得 Search Console 權限）"
+        type: choice
+        options: ["寄出報告", "試跑", "驗證網站"]
+        default: "寄出報告"
+
+concurrency:
+  group: hive-weekly
+  cancel-in-progress: false
+
 permissions:
   contents: read
+  actions: read
+
 jobs:
-  setup:
+  report:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # 監控代理補跑後，遲到的 cron 才觸發時不要再寄一次
+      - name: 本週是否已寄過
+        id: sent
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          monday=$(TZ=Asia/Taipei date -d "$(( $(TZ=Asia/Taipei date +%u) - 1 )) days ago" +%Y-%m-%dT00:00:00+08:00)
+          since=$(date -u -d "$monday" +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/hive-weekly.yml/runs?status=success&created=%3E%3D$since&per_page=50" \
+            --jq '[.workflow_runs[] | select(.display_title == "回饋蜂每週成效")] | length') || n=0
+          echo "本週已寄 ${n:-0} 次"
+          [[ "${n:-0}" == "0" ]] || echo "skip=1" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v6
+        if: steps.sent.outputs.skip != '1'
       - uses: actions/setup-node@v6
+        if: steps.sent.outputs.skip != '1'
         with:
           node-version: 24
-      - env:
+      - name: 行為測試
+        if: steps.sent.outputs.skip != '1'
+        run: node --test scripts/hive/hive.test.mjs
+      - name: 驗證網站
+        if: inputs.mode == '驗證網站'
+        env:
           GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
         run: node scripts/hive/gsc-setup.mjs
+      - name: 安裝套件
+        if: steps.sent.outputs.skip != '1' && inputs.mode != '驗證網站'
+        run: npm install --no-save --no-audit --no-fund firebase-admin@13 nodemailer@7
+      - name: 彙整並寄出
+        if: steps.sent.outputs.skip != '1' && inputs.mode != '驗證網站'
+        env:
+          GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          PILOTONE_NOTIFY_EMAIL: ${{ secrets.PILOTONE_NOTIFY_EMAIL }}
+          HIVE_DRY_RUN: ${{ (github.event_name == 'push' || inputs.mode == '試跑') && '1' || '0' }}
+        run: node scripts/hive/weekly-report.mjs
