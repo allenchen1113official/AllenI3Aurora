@@ -4,20 +4,20 @@
     {
       "id": "cs_txf-flash_20261230",
       "topic": "txf-flash",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118687267524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhkXXWyDikL/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhkXZLmm8sR",
         "error": null
       }
     },
@@ -102,6 +102,46 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261230_20261230",
+      "topic": "pn-ailanren-20261230",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-gooaye-20261230_20261230",
+      "topic": "pn-gooaye-20261230",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261230_20261230",
       "topic": "pn-yutinghao-20261230",
       "queueState": "done",
@@ -118,6 +158,26 @@
       "th": {
         "state": "published",
         "url": "https://www.threads.com/@allenchen1113.official/post/Dhjw-s-Fv8B",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-zhaohua-20261230_20261230",
+      "topic": "pn-zhaohua-20261230",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
         "error": null
       }
     }
@@ -166,6 +226,34 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261230_20261230",
+      "topic": "pn-ailanren-20261230",
+      "date": "20261230",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-30T17:46:55+08:00",
+      "title": "大型 AI 實驗室會吃掉機器人嗎？柏克萊學者 Levine 的 5 個關鍵答案",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-gooaye-20261230_20261230",
+      "topic": "pn-gooaye-20261230",
+      "date": "20261230",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-30T17:59:14+08:00",
+      "title": "股癌 EP727：AI 行情沒破底就是修正？EDA 殺盤與 5 個重點",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261230_20261230",
       "topic": "pn-yutinghao-20261230",
       "date": "20261230",
@@ -173,6 +261,20 @@
       "auto": false,
       "producedAt": "2026-12-30T10:39:09+08:00",
       "title": "標普死亡交叉、美債逼近5%：2027年AI資金大考驗的3個關鍵",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-zhaohua-20261230_20261230",
+      "topic": "pn-zhaohua-20261230",
+      "date": "20261230",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-30T17:41:16+08:00",
+      "title": "輝達會被Google超車嗎？套牢老AI股的3步減痛換股法",
       "channels": [
         "fb",
         "ig",
@@ -208,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-30T09:04:38.846Z"
+  "generatedAt": "2026-12-30T10:02:04.375Z"
 }
