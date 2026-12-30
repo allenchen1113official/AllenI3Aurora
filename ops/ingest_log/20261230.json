@@ -64,19 +64,19 @@
     {
       "id": "cs_ma-breakout_20261230",
       "topic": "ma-breakout",
-      "queueState": "draft",
+      "queueState": "pending",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118680385524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhkQcicDHe5/",
         "error": null
       },
       "th": {
-        "state": "draft",
+        "state": "processing",
         "url": null,
         "error": null
       }
@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-30T08:14:29.607Z"
+  "generatedAt": "2026-12-30T08:49:52.820Z"
 }
