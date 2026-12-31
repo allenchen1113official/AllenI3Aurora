@@ -33,5 +33,6 @@
  {"date": "2026-12-27", "code": "2059", "name": "川湖", "market": "TWSE", "industry": "電子零組件業", "score": 62.8, "light": "黃燈", "rating": "中性", "quality": 79.1, "timing": 50.5, "risk": 51.7, "coverage": 0.958, "action": "觀察", "folder": "daily_pick/20261227"},
  {"date": "2026-12-28", "code": "2880", "name": "華南金", "market": "TWSE", "industry": "金融保險業", "score": 57.7, "light": "黃燈", "rating": "中性", "quality": 63.5, "timing": 46.6, "risk": 61.7, "coverage": 0.894, "action": "觀察", "folder": "daily_pick/20261228"},
  {"date": "2026-12-29", "code": "3008", "name": "大立光", "market": "TWSE", "industry": "光電業", "score": 53.3, "light": "橘燈", "rating": "偏弱", "quality": 56.1, "timing": 53.5, "risk": 45.3, "coverage": 0.914, "action": "暫避", "folder": "daily_pick/20261229"},
- {"date": "2026-12-30", "code": "2301", "name": "光寶科", "market": "TWSE", "industry": "電腦及週邊設備業", "score": 57.9, "light": "黃燈", "rating": "中性", "quality": 64.2, "timing": 57.6, "risk": 40.7, "coverage": 0.902, "action": "觀察", "folder": "daily_pick/20261230"}
+ {"date": "2026-12-30", "code": "2301", "name": "光寶科", "market": "TWSE", "industry": "電腦及週邊設備業", "score": 57.9, "light": "黃燈", "rating": "中性", "quality": 64.2, "timing": 57.6, "risk": 40.7, "coverage": 0.902, "action": "觀察", "folder": "daily_pick/20261230"},
+ {"date": "2026-12-31", "code": "3231", "name": "緯創", "market": "TWSE", "industry": "電腦及週邊設備業", "score": 61.5, "light": "黃燈", "rating": "中性", "quality": 67.8, "timing": 56.3, "risk": 51.8, "coverage": 0.902, "action": "觀察", "folder": "daily_pick/20261231"}
 ]
