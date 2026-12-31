@@ -164,20 +164,20 @@
     {
       "id": "cs_pn-zhaohua-20261231_20261231",
       "topic": "pn-zhaohua-20261231",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118870639524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhnKZyUDbUX/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhnKayyoG1q",
         "error": null
       }
     }
@@ -310,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-31T11:23:05.018Z"
+  "generatedAt": "2026-12-31T11:59:26.030Z"
 }
