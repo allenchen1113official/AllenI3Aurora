@@ -179,7 +179,7 @@ export function buildMail(r, errors = []) {
     r.growth && ["粉專追蹤者", num(r.growth.followers), r.growth.gain7 == null ? "" : `近 7 天淨增 ${num(r.growth.gain7)}`],
   ].filter(Boolean);
   const { startDate, endDate } = r.ranges.current;
-  const note = `搜尋數字為 ${md(startDate)} 到 ${md(endDate)}（Google 晚兩三天才定案），社群為最近 7 天。本週貼文累積反應的時間較短，比較時請保留；社群觸及不含平台沒有提供數字的貼文。${r.web ? "網站瀏覽為到昨天為止的 7 天，是 Cloudflare 的推估值；包含你自己的瀏覽，不含使用廣告阻擋器的讀者。" : ""}`;
+  const note = `搜尋數字為 ${md(startDate)} 到 ${md(endDate)}（Google 晚兩三天才定案），社群為最近 7 天。本週貼文累積反應的時間較短，比較時請保留；社群觸及不含平台沒有提供數字的貼文。${r.web ? "網站瀏覽這次試產算到今天中午（正式信算到前一天為止），是 Cloudflare 的推估值；包含你自己的瀏覽，不含使用廣告阻擋器的讀者。" : ""}`;
   const waiting = (r.subscribers && r.subscribers.waitlist) || [];
   const groups = r.web ? r.web.groups : [], viewsOf = (label) => groups.find((g) => g.label === label)?.views;
   const funnel = (r.subscribers && r.subscribers.funnel) || [];

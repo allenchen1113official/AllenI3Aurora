@@ -54,11 +54,12 @@ const [search, posts, growth, subscribers, web] = await Promise.all([
       col.where("source", ">=", "page:products/").where("source", "<", "page:products0").select("status", "source").get()]); // 不讀 Email
     return { total: a.data().count, new7: b.data().count, funnel: signupFunnel(c.docs.map((d) => d.data())), waitlist: waitlist(w.docs.map((d) => d.data())) };
   }),
-  cf.token && cf.account ? attempt("網站瀏覽", () => readPageviews({ ...cf, ranges: webRanges(now) })) : null,
+  cf.token && cf.account ? attempt("網站瀏覽", () => readPageviews({ ...cf, ranges: webRanges(now + DAY) })) : null,
 ]);
 if (!search && !posts) { console.log("::error::搜尋與社群都讀不到，本週不寄報告"); process.exit(1); }
 
 const mail = buildMail(buildReport({ search, posts, growth, subscribers, web, now }), errors);
+mail.subject = `【試產 2】${mail.subject}`;
 if (env("HIVE_DRY_RUN") === "1") {
   if (web) { // 只印有無，不印數字
     const day = { start: new Date(now - DAY).toISOString(), end: new Date(now).toISOString() };
