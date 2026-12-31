@@ -356,7 +356,7 @@ function hubPerf(rows, channels) {
 function hubPerfNotes(missing) {
   const m = missing || {}, out = [];
   if (m.fb && m.fb.length) out.push(`FB 目前只計入 Reels 觀看、按讚、留言與貼文分享；一般貼文的${[m.fb.includes("read_insights") && "觸及", m.fb.includes("pages_read_user_content") && "心情與留言"].filter(Boolean).join("、")}讀不到，粉專 Token 缺 ${m.fb.join("、")}`);
-  if (m.ig && m.ig.length) out.push(`IG 觸及讀不到，IG_TOKEN 可能缺 ${m.ig.join("、")}`);
+  if (m.ig && m.ig.length) out.push(`IG 觸及讀不到，${m.ig.includes("instagram_manage_insights") ? "粉專 Token 缺" : "IG_TOKEN 可能缺"} ${m.ig.join("、")}`);
   return out;
 }
 /* hub-perf:end */

@@ -27,8 +27,8 @@ function metricValue(row) {
   return null;
 }
 
-/* 28 天瀏覽：Meta 2025 起汰換 page_impressions*，依序嘗試，記下實際用到的指標 */
-export const VIEW_METRICS = ["page_total_media_view_unique", "page_media_view", "page_impressions_unique"];
+/* 28 天瀏覽：依序嘗試，記下實際用到的指標（page_impressions* 已被 Meta 移除，查詢只會回 #100，不再嘗試） */
+export const VIEW_METRICS = ["page_total_media_view_unique", "page_media_view"];
 
 /*
  * 抓粉專成長快照。call＝粉專 Token 的 Graph 呼叫器（me＝該粉專）。
@@ -61,7 +61,8 @@ export async function fetchPageGrowth(call, now = Date.now()) {
       }
     } catch (e) { lastErr = e; }
   }
-  if (views28 == null && lastErr) errors.push(`views28:${lastErr.message || lastErr}`);
+  // 缺 read_insights 時 Meta 回空陣列而不是錯誤
+  if (views28 == null) errors.push(`views28:${lastErr ? lastErr.message || lastErr : "Meta 回傳空資料（粉專 Token 可能缺 read_insights）"}`);
 
   let reels90 = null;
   try {
