@@ -2265,6 +2265,8 @@ const SOC_FB_META = {
 };
 const socFbState = (r) => (r && r.fb && r.fb.state) || "draft";
 const socIsRejected = (r) => r && r.queueState === "rejected";
+/* 設為直接發布、但品質檢查沒過而改送審核的原因（ingest-content.mjs 寫入 autoHold）；核准後不再顯示 */
+const socHold = (r) => (r && r.queueState === "draft" && Array.isArray(r.autoHold) ? r.autoHold.join("；") : "");
 const SOC_EDITABLE = ["draft", "failed"]; // 只有尚未交給排程器的才可編修
 const SOC_FILTERS = [
   { id: "review",  label: "待審核", test: (r) => !socIsRejected(r) && socFbState(r) === "draft" },
@@ -2664,6 +2666,7 @@ function SocManualPublish({ p, busy, onCopy, onDownload, onMark, onUndo, autoOff
 function SocialPanel() {
   const [meta, setMeta] = useState(null);
   const [pubSet, setPubSet] = useState(null); // 各平台自動發布開關
+  const [directSet, setDirectSet] = useState(null); // 免審直發設定（admin/direct-publish.jsx）
   const [sel, setSel] = useState(null);
   const [filter, setFilter] = useState("review");
   const [when, setWhen] = useState(""); // datetime-local
@@ -2678,7 +2681,7 @@ function SocialPanel() {
   const posts = useSocPosts({ days: SOC_REVIEW_DAYS, all: loadAll });
   const list = posts.rows && posts.rows.sort((a, b) => String(b.scheduledAt || b.createdAt || "").localeCompare(String(a.scheduledAt || a.createdAt || "")));
   const loadMeta = useCallback(async () => {
-    await Promise.all([[SOC_META_DOC, setMeta], [SOC_SETTINGS_DOC, setPubSet]].map(async ([path, put]) => {
+    await Promise.all([[SOC_META_DOC, setMeta], [SOC_SETTINGS_DOC, setPubSet], ["aurora_social_meta/direct_publish", setDirectSet]].map(async ([path, put]) => {
       try { const d = await db.doc(path).get(); put(d.exists ? d.data() : {}); } catch (ex) { put({}); }
     }));
   }, []);
@@ -2693,6 +2696,7 @@ function SocialPanel() {
   const selOf = (r) => ({
     id: r.id, updatedAt: r.updatedAt || "", // 寫入前比對版本用（socStore.guardedUpdate）
     title: r.title || "", imageUrl: r.imageUrl || "", scheduledAt: r.scheduledAt || "",
+    autoHold: r.autoHold || null,
     queueState: r.queueState || "draft", note: r.note || "", source: r.source || { type: "manual" },
     fb: Object.assign({ enabled: true, caption: "", link: "", state: "draft", attempts: 0 }, r.fb || {}),
     ig: r.ig || null, th: r.th || null, // 內容中控台建立的 IG／Threads 頻道，核准與撤回時一併處理
@@ -2966,7 +2970,11 @@ function SocialPanel() {
         </div>
         {ownerBanner}
         {health}
-        {isOwnerUser ? <div style={box}><SocAutoSwitches settings={pubSet} busy={busy} canEdit={isOwnerUser} onToggle={toggleAuto} /></div> : null}
+        {isOwnerUser ? <div style={box}><SocAutoSwitches settings={pubSet} busy={busy} canEdit={isOwnerUser} onToggle={toggleAuto} />
+          <div style={{ borderTop: "1px solid var(--border)", marginTop: 12, paddingTop: 12, display: "flex", gap: 10, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+            <span style={{ fontSize: 13, color: "var(--text-2)" }}>排程貼文直接發布：{directSet == null || !window.dpActive ? "讀取中…" : window.dpActive(directSet).length ? <strong style={{ color: "var(--success)" }}>{window.dpActive(directSet).length} 類免核准</strong> : "未啟用，全部人工核准"}</span>
+            <a className="ad-btn ghost" href={PILOTONE.url + "#publish"} onClick={(e) => { if (IS_PILOTONE) { e.preventDefault(); location.hash = "#publish"; location.reload(); } }} style={{ padding: "6px 12px", fontSize: 12.5, textDecoration: "none" }}>選擇免審類別</a>
+          </div></div> : null}
         {(err || posts.syncErr) && <div style={{ color: "var(--danger)", fontSize: 13, marginBottom: 12 }}>{err || posts.syncErr}</div>}
         {toast && <div style={{ color: "var(--success)", fontSize: 13, marginBottom: 12 }}>{toast}</div>}
         <SocSyncNote syncing={posts.syncing} hasRows={!!list} />
@@ -2992,6 +3000,8 @@ function SocialPanel() {
                     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginBottom: 4 }}>
                       <SocBadge r={r} />
                       {r.scheduledAt ? <span style={{ color: "var(--text-3)", fontSize: 11.5, fontFamily: "var(--font-mono)" }}>⏰ {fmtLocal(r.scheduledAt)}</span> : null}
+                      {r.review && r.review.by === "auto:direct" && !["draft", "rejected"].includes(r.queueState) ? <span style={{ color: "var(--success)", fontSize: 11.5 }}>免審直接發布</span> : null}
+                      {socHold(r) ? <span style={{ color: "var(--warning)", fontSize: 11.5 }}>⚠ 檢查未過，改送審核：{socHold(r).slice(0, 60)}</span> : null}
                       {r.source && r.source.type === "issue" ? <span style={{ color: "var(--intelligence)", fontSize: 11.5 }}>◆ 來自電子報</span> : null}
                       {r.fb && r.fb.error ? <span style={{ color: "var(--danger)", fontSize: 11.5 }}>⚠ {String(r.fb.error).slice(0, 40)}</span> : null}
                     </div>
@@ -3030,6 +3040,7 @@ function SocialPanel() {
       {ownerBanner}
       {err && <div style={{ color: "var(--danger)", fontSize: 13, marginBottom: 12 }}>{err}</div>}
       {toast && <div style={{ color: "var(--success)", fontSize: 13, marginBottom: 12 }}>{toast}</div>}
+      {socHold(sel) ? <div style={{ ...box, borderColor: "var(--warning)", color: "var(--warning)", fontSize: 13, lineHeight: 1.7 }}>這一類已設為直接發布，但品質檢查沒過，所以改送審核：{socHold(sel)}</div> : null}
       {sel.fb.error ? <div style={{ ...box, borderColor: "var(--danger)", color: "var(--danger)", fontSize: 13 }}>上次錯誤（第 {sel.fb.attempts || 0} 次）：{sel.fb.error}</div> : null}
       {sel.fb.permalink ? <div style={{ ...box, fontSize: 13 }}><a href={sel.fb.permalink} target="_blank" rel="noopener" style={{ color: "var(--brand)" }}>在 Facebook 查看貼文 ↗</a></div> : null}
 
@@ -3173,7 +3184,7 @@ const PN_NAV = "__podnotes"; // Podcast 重點筆記（admin/podnotes.jsx）
 const DP_NAV = "__dailypick"; // 極光日報・每日來一股 分析順序（admin/dailypick.jsx）
 const SC_NAV = "__compose"; // 新增社群貼文（admin/social-composer.jsx）：FB／IG／Threads 三平台編輯器
 function Console({ user }) {
-  const [active, setActive] = useState(() => (location.hash === "#monitor" ? MON_NAV : location.hash === "#vlog" ? VLOG_NAV : location.hash === "#youtube" ? YT_NAV : location.hash === "#podnotes" ? PN_NAV : location.hash === "#dailypick" ? DP_NAV : location.hash === "#compose" ? SC_NAV : (SECTIONS.find((x) => "#" + x.id === location.hash) || {}).id || NL_NAV));
+  const [active, setActive] = useState(() => (location.hash === "#monitor" ? MON_NAV : location.hash === "#vlog" ? VLOG_NAV : location.hash === "#youtube" ? YT_NAV : location.hash === "#podnotes" ? PN_NAV : location.hash === "#dailypick" ? DP_NAV : location.hash === "#compose" ? SC_NAV : location.hash === "#publish" ? HUB_NAV : (SECTIONS.find((x) => "#" + x.id === location.hash) || {}).id || NL_NAV));
   const sec = SECTIONS.find((s) => s.id === active);
   const HubPanel = window.ContentHubPanel; // admin/content-hub.jsx 於本檔之後載入
   const MonPanel = window.ScheduleMonitorPanel; // admin/schedule-monitor.jsx 於本檔之後載入
@@ -3234,7 +3245,7 @@ function Console({ user }) {
    同一份後台元件，只露出與社群發文相關的兩個面板，並以 PilotOne 品牌包裝。 */
 const P1_VIEWS = [
   { id: SC_NAV, label: "新增貼文", hint: "FB · IG · Threads 一次發" },
-  { id: HUB_NAV, label: "中控台", hint: "儀表板 · 日曆 · 建立 · 內容庫 · 平台" },
+  { id: HUB_NAV, label: "中控台", hint: "儀表板 · 日曆 · 內容庫 · 發布設定" },
   { id: SOC_NAV, label: "發文審核", hint: "核准／排程／撤回" },
 ];
 function PilotOneConsole({ user }) {

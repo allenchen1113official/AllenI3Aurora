@@ -437,6 +437,11 @@ const IDLE = ["wait", "noop", "skip"];
 const NEEDS_GRAPH = ["create", "check", "recover"];
 const NATIVE_NEEDS_GRAPH = ["publish_now", "schedule_native", "reconcile"];
 
+/* 免審直發（review.by＝auto:direct，見 direct-core.mjs）：沒有人看過才發，所以比人工核准嚴格——
+   緩衝期滿前完全不送（不交原生排程、也不提前建容器），後台隨時能撤回；到期超過 6 小時仍沒送出（Token 失效、排程器停擺）就不再自動發。 */
+export const DIRECT_OVERDUE_MS = 6 * 60 * 60 * 1000;
+export const isDirectReview = (post) => !!(post && post.review && post.review.by === "auto:direct");
+
 /* 整筆貼文各頻道的動作；graphs（{ fb, ig, th, yt }）缺該頻道 → unconfigured，paused 內的頻道（Token 檢查失敗）→ wait */
 export function planPost(post, now, { graphs = {}, paused = [] } = {}) {
   const plan = {};
@@ -451,6 +456,12 @@ export function planPost(post, now, { graphs = {}, paused = [] } = {}) {
   }
   plan.pc = planPodcast(post, now);
   if (plan.pc === "publish_now" && !graphs.pc) plan.pc = "unconfigured";
+  const due = parseTime(post.scheduledAt);
+  if (isDirectReview(post) && isFinite(due)) for (const ch of CHANNELS) {
+    if (chOf(post, ch).state !== "approved" || plan[ch] === "skip") continue;
+    if (due > now) plan[ch] = "wait";
+    else if (now - due > DIRECT_OVERDUE_MS) plan[ch] = "overdue";
+  }
   for (const ch of paused) if (!IDLE.includes(plan[ch])) plan[ch] = "wait";
   // 「新增社群貼文」上傳的圖（p1up:<id>）尚未由 stage-uploads.mjs 託管成 https 網址 → 只擋「送出」類動作；
   // 取消、逾期、查詢／回復照常，避免託管失敗的貼文永遠取消不了
@@ -516,7 +527,7 @@ async function runFb(act, cur, { graph, save, now, log, tag }) {
     return {};
   }
   if (act === "overdue") {
-    await save("fb", { state: "failed", error: "預定時間已逾期超過 24 小時，為避免發出過時內容未自動發布。請確認後重設時間再核准。" });
+    await save("fb", { state: "failed", error: `預定時間已逾期超過 ${isDirectReview(cur) ? 6 : 24} 小時，為避免發出過時內容未自動發布。請確認後重設時間再核准。` });
     return {};
   }
   if (act === "uncertain") {
@@ -577,7 +588,7 @@ async function runYt(act, cur, { graphs, save, now, log, tag }) {
     return {};
   }
   if (act === "overdue") {
-    await save("yt", { state: "failed", error: "預定時間已逾期超過 24 小時，為避免發出過時內容未自動上傳。請確認後重設時間再核准。" });
+    await save("yt", { state: "failed", error: `預定時間已逾期超過 ${isDirectReview(cur) ? 6 : 24} 小時，為避免發出過時內容未自動上傳。請確認後重設時間再核准。` });
     return {};
   }
   if (act === "uncertain") {
@@ -612,7 +623,7 @@ async function runPc(act, cur, { graphs, save, now, log, tag }) {
     return {};
   }
   if (act === "overdue") {
-    await save("pc", { state: "failed", error: "預定時間已逾期超過 24 小時，為避免發出過時內容未自動上架。請確認後重設時間再核准。" });
+    await save("pc", { state: "failed", error: `預定時間已逾期超過 ${isDirectReview(cur) ? 6 : 24} 小時，為避免發出過時內容未自動上架。請確認後重設時間再核准。` });
     return {};
   }
   return {};
@@ -646,7 +657,7 @@ async function runContainer(ch, act, cur, { graphs, save, now, log, tag }) {
     return {};
   }
   if (act === "overdue") {
-    await save(ch, { state: "failed", error: "預定時間已逾期超過 24 小時，為避免發出過時內容未自動發布。請確認後重設時間再核准。" });
+    await save(ch, { state: "failed", error: `預定時間已逾期超過 ${isDirectReview(cur) ? 6 : 24} 小時，為避免發出過時內容未自動發布。請確認後重設時間再核准。` });
     return {};
   }
   if (act === "cancel") {

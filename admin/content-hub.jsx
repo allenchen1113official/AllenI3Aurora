@@ -2050,11 +2050,11 @@ function HubReels({ list, flash }) {
    ===================================================================== */
 const HUB_VIEWS = [
   { id: "dash", label: "儀表板" }, { id: "calendar", label: "排程日曆" }, { id: "compose", label: "建立內容" },
-  { id: "library", label: "內容庫" }, { id: "reels", label: "Reels" }, { id: "platforms", label: "平台連線" }, { id: "ytp", label: "YouTube 轉錄" },
+  { id: "library", label: "內容庫" }, { id: "publish", label: "發布設定" }, { id: "reels", label: "Reels" }, { id: "platforms", label: "平台連線" }, { id: "ytp", label: "YouTube 轉錄" },
 ];
 
 function ContentHubPanel() {
-  const [view, setView] = useState("dash");
+  const [view, setView] = useState(location.hash === "#publish" ? "publish" : "dash"); // #publish：審核頁與通知信直接連到發布設定
   const [meta, setMeta] = useState(null);
   const [ins, setIns] = useState(null); // aurora_social_meta/insights：成效同步摘要
   const [growth, setGrowth] = useState(null); // aurora_social_meta/growth：AI3A Agent 成長看板
@@ -2113,6 +2113,7 @@ function ContentHubPanel() {
         : view === "compose" ? <HubComposer init={draft} reload={load} flash={flash} go={go} />
         : view === "library" ? <HubLibrary list={list} openPost={openPost} query={query} setQuery={setQuery} reload={load} />
         : view === "ytp" ? <HubYtProgress list={list} />
+        : view === "publish" ? (window.DirectPublishPanel ? <window.DirectPublishPanel list={list} flash={flash} /> : <div style={muted}>請重新整理頁面以載入發布設定。</div>)
         : view === "reels" ? <HubReels list={live} flash={flash} />
         : <HubPlatforms list={live} meta={meta} reload={load} />}
     </div>
