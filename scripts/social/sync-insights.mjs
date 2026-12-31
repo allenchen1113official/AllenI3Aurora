@@ -15,7 +15,7 @@
      缺權限的指標會被略過；某平台權限不足只停用該平台並發警告，其他平台照常寫入。
      SOCIAL_DRY_RUN = '1' 時只印出結果，不寫入。
    ===================================================================== */
-import { createInsightsClients, syncInsights, missingFbScopes, missingIgScopes, fbReachGate, isPermissionError } from "./insights.mjs";
+import { createInsightsClients, syncInsights, missingFbScopes, missingIgScopes, isPermissionError } from "./insights.mjs";
 import { threadsToken, instagramToken } from "./threads-token.mjs";
 import { makeCaller, debugMetaToken } from "./core.mjs";
 import { fetchPageGrowth, mergeHistory, growthProgress, GROWTH_GOAL } from "./growth.mjs";
@@ -66,21 +66,14 @@ async function main() {
 
   const r = await syncInsights({ store, clients, dryRun });
   missing.ig = metaToken || igSeed ? missingIgScopes({ igToken: !!igSeed, scopes: fbScopes, denied: !!igErr }) : [];
-  let likes = null;
-  if (metaToken && r.fbPosts && !r.fbPostReach) {
-    try { const p = await makeCaller(`https://graph.facebook.com/${version}`, metaToken, fetch)("GET", "me", { fields: "fan_count" }); likes = p.fan_count ?? null; }
-    catch (e) { console.log(`::warning::查不到粉專讚數：${(e && e.message) || e}`); }
-  }
-  const gate = fbReachGate({ scopes: fbScopes, likes, fbPosts: r.fbPosts, fbPostReach: r.fbPostReach });
   if (metaToken) console.log(`粉專 Token 權限：${fbScopes ? fbScopes.join("、") : "（查不到）"}${fbDataUntil ? `｜${fbDataUntil}` : ""}`);
   if (missing.fb.length) console.log(`::warning::FB 一般貼文的觸及／心情／留言讀不到：粉專 Token 缺 ${missing.fb.join("、")}（SOCIAL_SOP 第九之一節）；Reels 與分享數照常同步。`);
   if (fbErr) console.log(`::warning::FB 一般貼文觸及被拒：${fbErr.message}`);
-  if (gate) console.log(`::warning::FB 一般貼文沒有觸及數字：Meta 只對 ${gate.need} 個讚以上的粉專提供洞察報告，目前 ${gate.likes} 個。`);
   if (missing.ig.length || igErr) console.log(`::warning::IG 觸及／分享／收藏讀不到：${igSeed ? "IG_TOKEN" : "粉專 Token"} 缺 ${missing.ig.join("、") || "（權限清單齊全，仍被拒）"}（SOCIAL_SOP 第九之一節）${igErr ? `：${igErr.message}` : ""}`);
   if (!dryRun) {
     await db.doc(META_DOC).set({
       lastRunAt: new Date().toISOString(),
-      scanned: r.scanned, updated: r.updated, denied: r.denied, missing, fbReachGate: gate,
+      scanned: r.scanned, updated: r.updated, denied: r.denied, missing,
       errors: r.errors.slice(0, 20).map((e) => `${e.id}:${e.ch}:${e.error}`),
     });
   }

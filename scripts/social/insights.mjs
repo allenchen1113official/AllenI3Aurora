@@ -179,13 +179,6 @@ export function missingIgScopes({ igToken, scopes, denied = false } = {}) {
   return denied ? [IG_PAGE_INSIGHT_SCOPE] : [];
 }
 
-/* Meta 只對 100 個讚以上的粉專提供 Page Insights：權限都有、一般貼文卻全部沒有觸及時，回傳目前讚數供後台說明；否則 null */
-export const FB_INSIGHTS_MIN_LIKES = 100;
-export function fbReachGate({ scopes, likes, fbPosts = 0, fbPostReach = 0 } = {}) {
-  const granted = !scopes || scopes.includes("read_insights");
-  return granted && fbPosts > 0 && fbPostReach === 0 && likes != null && likes < FB_INSIGHTS_MIN_LIKES ? { likes, need: FB_INSIGHTS_MIN_LIKES } : null;
-}
-
 /* 各頻道加總（只加有值的頻道；全部取不到時為 null） */
 export function totalStats(byCh) {
   const vals = Object.values(byCh).filter(Boolean);
@@ -203,7 +196,7 @@ export function totalStats(byCh) {
  */
 export async function syncInsights({ store, clients, now = Date.now(), dryRun = false, log = console.log }) {
   const posts = await store.listPublished();
-  let updated = 0, fbPosts = 0, fbPostReach = 0; // fbPosts：本輪讀到的 FB 一般貼文（不含 Reels），fbPostReach：其中有觸及的篇數
+  let updated = 0;
   const errors = [];
   const denied = {}; // 平台 → 權限錯誤訊息；同一輪不再對該平台發請求
   const blocked = new Set(); // FB 貼文與 Reels 走不同端點，一種被拒不連帶停掉另一種
@@ -217,7 +210,6 @@ export async function syncInsights({ store, clients, now = Date.now(), dryRun = 
       if (blocked.has(kindOf(post, ch))) continue;
       try {
         const s = await clients[ch](mediaIdOf(post, ch), post[ch]);
-        if (kindOf(post, ch) === "fb") { fbPosts++; if (s.reach != null) fbPostReach++; }
         if (s.reach == null && s.engagement == null && byCh[ch]) continue; // 這次全部讀不到：保留先前的數字
         byCh[ch] = { ...s, at: new Date(now).toISOString() };
         changed = true;
@@ -233,5 +225,5 @@ export async function syncInsights({ store, clients, now = Date.now(), dryRun = 
     else await store.update(post.id, { stats });
     updated++;
   }
-  return { scanned: posts.length, updated, errors, denied, fbPosts, fbPostReach };
+  return { scanned: posts.length, updated, errors, denied };
 }

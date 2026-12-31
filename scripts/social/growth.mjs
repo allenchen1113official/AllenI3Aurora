@@ -61,8 +61,8 @@ export async function fetchPageGrowth(call, now = Date.now()) {
       }
     } catch (e) { lastErr = e; }
   }
-  // 缺 read_insights 或粉專讚數不足時，Meta 回空陣列而不是錯誤
-  if (views28 == null) errors.push(`views28:${lastErr ? lastErr.message || lastErr : "Meta 回傳空資料（粉專 Token 缺 read_insights，或粉專未滿 100 個讚）"}`);
+  // 缺 read_insights 時 Meta 回空陣列而不是錯誤
+  if (views28 == null) errors.push(`views28:${lastErr ? lastErr.message || lastErr : "Meta 回傳空資料（粉專 Token 可能缺 read_insights）"}`);
 
   let reels90 = null;
   try {

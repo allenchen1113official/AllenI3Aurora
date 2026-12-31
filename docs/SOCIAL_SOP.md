@@ -257,8 +257,8 @@ YouTube（`yt.state`）與 FB 相同集合：`approved` → 上傳中 `publishin
 - 使用與發文排程器相同的 Secrets，不需另外設定；Threads 沿用排程器續期後的 Token。
 - 讀不到的數字記為 `null`，後台顯示「—」，不當成 0；FB 貼文與 Reels 分開處理，一般貼文被拒不影響 Reels。
 - 每輪先以 `debug_token` 查粉專 Token 的權限，缺少的寫入 `aurora_social_meta/insights.missing`，「近 30 天成效」卡下方會說明缺哪一項。缺 `read_insights` 時 Meta 只回空陣列、不會報錯。
-- **補權限**：現用粉專 Token 缺 `read_insights`、`pages_read_user_content`（FB）與 `instagram_manage_insights`（IG），三項加在同一把 Token，操作步驟見下方「補成效權限」。
-- **FB 觸及的 100 讚門檻**：Meta 文件註明 Page Insights 只提供給 100 個讚以上的粉專。權限補齊後若一般貼文仍全部沒有觸及，同步會把目前讚數寫入 `aurora_social_meta/insights.fbReachGate`，成效卡下方說明原因；心情與留言不受此限。
+- **成效權限**：`read_insights`、`pages_read_user_content`（FB）與 `instagram_manage_insights`（IG）都在同一把粉專 Token 上，已於 2027-01-01 補齊；日後重產 Token 時照下方「補成效權限」勾齊 11 項。
+- Meta 文件註明 Page Insights 只提供給 100 個讚以上的粉專，但 2027-01-01 補齊權限後實測（粉專約 30 讚）291 篇一般貼文都讀得到觸及，此門檻目前沒有擋下。
 - 某平台權限不足時，該平台本輪只試一次就停用、發 workflow 警告並寫入 `aurora_social_meta/insights.denied`，其他平台照常寫入；所有平台都讀不到才讓 workflow 失敗。
 - IG 已連結粉專、未設 `IG_TOKEN`（2026-12-28 由執行紀錄確認），所以 IG 發文與成效都用粉專 Token，缺的權限是 `instagram_manage_insights`，不是 `instagram_business_manage_insights`。
 - 手動執行：Actions →「社群成效同步」→ Run workflow（可勾 dry_run 只看數字不寫入）；log 的「粉專 Token 權限」一行列出現用 Token 的權限與到期資訊。

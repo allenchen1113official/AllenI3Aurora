@@ -64,7 +64,7 @@ test("快照：Meta 回空資料時說明原因，不查已移除的 page_impres
   const s = await fetchPageGrowth(call, NOW);
   assert.equal(s.views28, null);
   assert.equal(s.errors.length, 1);
-  assert.match(s.errors[0], /read_insights.*100 個讚/);
+  assert.match(s.errors[0], /read_insights/);
   assert.ok(!asked.includes("page_impressions_unique"));
 });
 
