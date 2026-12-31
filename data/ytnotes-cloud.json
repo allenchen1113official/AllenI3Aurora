@@ -1,6 +1,305 @@
 {
- "updatedAt": "2026-12-22T23:51:28+00:00",
+ "updatedAt": "2026-12-31T23:55:51+00:00",
  "items": [
+  {
+   "id": "wcggb08BiX4",
+   "title": "Anthropic 剛剛偷偷把什麼放進了你的電腦",
+   "author": "Two Minute Papers",
+   "channelUrl": "https://www.youtube.com/channel/UCbfYPyITQ-7l4upoX8nvctg",
+   "url": "https://www.youtube.com/watch?v=wcggb08BiX4",
+   "date": "2026-12-31",
+   "duration": "5 分 1 秒",
+   "category": "科技",
+   "headline": "Anthropic 被抓到暗中掃描電腦？3 大疑點與開源模型的啟示",
+   "thumbnail": "https://i.ytimg.com/vi/wcggb08BiX4/hqdefault.jpg",
+   "summary": [
+    "影片指出 Claude Desktop 內藏加密檔 Umber Finch，可檢查 136 項裝置欄位",
+    "Anthropic 稱只在不到 10% 的個人帳號執行，被獨立開發者發現後下架並承諾刪資料",
+    "三大疑點：另有三個未公開的 payload、回報大小固定、使用者無法關閉",
+    "作者主張要靠開源與開放權重模型，才能避免被暗中檢查"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "發生了什麼事",
+      "note": "桌面應用內藏加密檔 Umber Finch，12/15～12/27 伺服器可遠端解鎖，檢查 136 項電腦資訊。"
+     },
+     {
+      "cue": "怎麼被發現",
+      "note": "獨立開發者分析未列出的檔案、擷取網路流量並離線測試。Anthropic 隨後下架、移除程式碼並承諾刪資料。"
+     },
+     {
+      "cue": "是否首次",
+      "note": "影片稱 2026 年 6 月已有研究者發現 Claude Code 請求被依時區暗中標記，當時也說是測試。"
+     },
+     {
+      "cue": "三個主要疑點",
+      "note": "檔案含四個 payload，只知其一；回報固定 8291 bytes，無法推知外傳量；一般使用者無法關閉。"
+     },
+     {
+      "cue": "作者的解方",
+      "note": "支持開源與開放權重模型：可下載、離線執行、沒有暗中更新，也沒人偷看紀錄。"
+     }
+    ],
+    "summary": "影片主張：暗中檢查使用者裝置缺乏透明與同意，開放權重模型是更可控的方向。"
+   },
+   "added": "20270101",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/wcggb08BiX4-20270101_FB.png",
+    "ig": "assets/ytnotes/wcggb08BiX4-20270101_IG.png"
+   }
+  },
+  {
+   "id": "9uDEaB8XBdM",
+   "title": "Home Assistant 2027.1：整合方式的重大改變",
+   "author": "Smart Home Junkie",
+   "channelUrl": "https://www.youtube.com/channel/UCVtQ4AOSmCFUuvixddYiSxw",
+   "url": "https://www.youtube.com/watch?v=9uDEaB8XBdM",
+   "date": "2026-12-31",
+   "duration": "11 分 55 秒",
+   "category": "智慧家庭",
+   "headline": "HA 2027.1 beta 5 大變化：新整合改走 Marketplace，升級前必看",
+   "thumbnail": "https://i.ytimg.com/vi/9uDEaB8XBdM/hqdefault.jpg",
+   "summary": [
+    "新整合不再放進 core，改由 Marketplace 提供，且不會隨新版逐一測試",
+    "重啟提醒合併成單一通知，並新增「需要重啟」「主機需重開機」觸發器",
+    "新增卡片編輯器四分頁、MQTT 即時網路圖、官方 MCP 伺服器（預設關閉）",
+    "能源儀表板支援區域供熱與固定費用，排程 helper 有視覺化時間軸",
+    "更新前務必檢查「不向下相容的變更」清單，正式版預計 1 月 6 日發布"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "整合改走 Marketplace",
+      "note": "新整合不再進 core，發版時也不逐一測試（最重要的除外），已安裝的整合若沒更新，系統可能出問題。"
+     },
+     {
+      "cue": "重啟提醒與自動化",
+      "note": "多個重啟訊息合併成一則通知；新增「需要重啟」與「主機需重開機」觸發器，可搭配時間條件自動重啟。"
+     },
+     {
+      "cue": "介面與除錯工具",
+      "note": "卡片編輯器分四個分頁；MQTT 地圖可即時看主題訊息；States 工具重做，並顯示實體無法使用的原因。"
+     },
+     {
+      "cue": "AI 與自動化新功能",
+      "note": "官方 MCP 伺服器可讓 AI 建立自動化、做備份等，預設關閉；Wait for a trigger 新增完成與逾時兩條分支。"
+     },
+     {
+      "cue": "升級前檢查",
+      "note": "不向下相容清單很長，涵蓋 Hue、Matter、KNX、ESPHome 等，需逐項確認；卡片編輯器目前只支援三種卡片。"
+     }
+    ],
+    "summary": "2027.1 不炫但很實用，最大改變是新整合改走 Marketplace，升級前要先查相容性。"
+   },
+   "added": "20270101",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/9uDEaB8XBdM-20270101_FB.png",
+    "ig": "assets/ytnotes/9uDEaB8XBdM-20270101_IG.png"
+   }
+  },
+  {
+   "id": "oZAbub_XjZQ",
+   "title": "Claude 隱私風波解析（不會寫程式也看得懂）",
+   "author": "Duncan Rogoff | Learn Claude Code",
+   "channelUrl": "https://www.youtube.com/channel/UC37JpWP5PxLSma2lh79HU9A",
+   "url": "https://www.youtube.com/watch?v=oZAbub_XjZQ",
+   "date": "2026-12-31",
+   "duration": "7 分 52 秒",
+   "category": "AI 應用",
+   "headline": "Claude 隱私風波：3 項自我檢查，不會寫程式也能看懂",
+   "thumbnail": "https://i.ytimg.com/vi/oZAbub_XjZQ/hqdefault.jpg",
+   "summary": [
+    "Claude 桌面版 App 在 12/15～12/27 對不到 10% 的個人帳號跑了隱藏檢測，蒐集電腦硬體與環境資訊。",
+    "Anthropic 表示沒有讀取對話、文件或輸入內容，但承認程式碼的存取範圍比測試所需更廣。",
+    "官方說明目的是打擊大量註冊假帳號並轉賣；測試已關閉，但修正要等 App 更新才會到你的電腦。",
+    "作者建議檢查三件事：App 版本、聊天隱私設定、Claude 可存取的電腦權限。",
+    "作者自己仍會繼續用 Claude，但認為公司應事先告知並讓用戶選擇是否參與。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "事件經過",
+      "note": "12/15～12/27 在桌面版 App 對不到 10% 的個人帳號測試，蒐集處理器、記憶體、時區、VPN 與機器編號等資訊。"
+     },
+     {
+      "cue": "有讀對話嗎？",
+      "note": "官方稱沒有讀對話與文件，但也承認程式碼範圍過廣，可能能存取未蒐集的資料；作者無法驗證，只能採信官方。"
+     },
+     {
+      "cue": "為何要做",
+      "note": "為了抓大量註冊並轉賣給被停權者的假帳號。目的合理，但事前沒有告知，官方已道歉並關閉測試。"
+     },
+     {
+      "cue": "算間諜軟體嗎？",
+      "note": "意見不一。Mac 資安研究者拆解後認為不算傳統間諜軟體；「1,600 萬人被駭」的說法與官方不符。"
+     },
+     {
+      "cue": "三項自我檢查",
+      "note": "更新 App 版本、確認「協助改善模型」開關、關閉不需要的 computer use 與 Mac 的輔助使用／螢幕錄製權限。"
+     }
+    ],
+    "summary": "隱藏檢測不等於被駭，但缺乏事前告知；更新 App 並檢查三項設定最實際。"
+   },
+   "added": "20270101",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/oZAbub_XjZQ-20270101_FB.png",
+    "ig": "assets/ytnotes/oZAbub_XjZQ-20270101_IG.png"
+   }
+  },
+  {
+   "id": "7act2C9Vwm0",
+   "title": "Y Combinator 執行長解析：打造公司的新規則",
+   "author": "Nate Herk | AI Automation",
+   "channelUrl": "https://www.youtube.com/channel/UC2ojq-nuP8ceeHqiroeKhBA",
+   "url": "https://www.youtube.com/watch?v=7act2C9Vwm0",
+   "date": "2026-12-31",
+   "duration": "11 分 57 秒",
+   "category": "AI 應用",
+   "headline": "YC 執行長：3 步驟把工作變技能檔，小團隊也能做大",
+   "thumbnail": "https://i.ytimg.com/vi/7act2C9Vwm0/hqdefault.jpg",
+   "summary": [
+    "Garry Tan 稱，2～3 人加上幾百個文字技能檔，約 4 個月就能做到 1,500 萬美元年營收。",
+    "關鍵不在更強的模型，而在如何設計工作流程；有多年經驗的 30～40 多歲創辦人特別有優勢。",
+    "做法是挑最討厭的每週任務做一次，邊修正邊轉成技能檔，穩定後再排程自動執行。",
+    "搭配 GBrain 這類第二大腦提供客戶脈絡，AI 的產出才不會只是看起來對。",
+    "多數人在第 2 週放棄，但第 4 週開始見效，第 12 週效果明顯，堅持是關鍵。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "Markdown 檔＝員工",
+      "note": "把工作做法寫成純文字技能檔（類似 SOP），交給 Claude 照做，可重複執行。"
+     },
+     {
+      "cue": "優勢在哪",
+      "note": "大家用同一個模型，差別在工作流程設計；有行業經驗的人知道該做什麼。"
+     },
+     {
+      "cue": "如何做第一個技能",
+      "note": "選最討厭的每週任務，先做一次並反覆修正，滿意後請 AI 整理成技能檔。"
+     },
+     {
+      "cue": "補上脈絡與排程",
+      "note": "用資料夾或 GBrain 存客戶資訊；同一件事不需交代兩次，穩定後設定排程。"
+     },
+     {
+      "cue": "為什麼多數人失敗",
+      "note": "第 1 週像玩具、第 4 週見效，多數人在第 2 週放棄，錯過複利。"
+     }
+    ],
+    "summary": "把自己的專業寫成技能檔，邊修正邊排程，撐過前幾週就能取得槓桿。"
+   },
+   "added": "20270101",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/7act2C9Vwm0-20270101_FB.png",
+    "ig": "assets/ytnotes/7act2C9Vwm0-20270101_IG.png"
+   }
+  },
+  {
+   "id": "9Fh08Al6QiA",
+   "title": "Anthropic 剛剛按下了恐慌按鈕",
+   "author": "Nate Herk | AI Automation",
+   "channelUrl": "https://www.youtube.com/channel/UC2ojq-nuP8ceeHqiroeKhBA",
+   "url": "https://www.youtube.com/watch?v=9Fh08Al6QiA",
+   "date": "2026-12-31",
+   "duration": "9 分 12 秒",
+   "category": "AI 應用",
+   "headline": "Claude 桌面版被控監控？3 步檢查你的電腦，並避免被單一 AI 綁死",
+   "thumbnail": "https://i.ytimg.com/vi/9Fh08Al6QiA/hqdefault.jpg",
+   "summary": [
+    "Claude 桌面版被挖出名為 Umber Finch 的加密模組，會蒐集裝置資訊",
+    "Anthropic 稱是測試，用來抓大量註冊、轉賣帳號，並表示未讀取對話內容",
+    "只用瀏覽器或終端機版 Claude 的人不在測試範圍，桌面版個人方案才可能受影響",
+    "自查步驟：先關閉 App、執行唯讀檢查提示詞、更新或刪除桌面版",
+    "作者認為背後是防止模型被拿去仿製的壓力，建議不要只綁定單一 AI 供應商"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "DeClaude 運動起因",
+      "note": "Anthropic 限制 Claude 用於開發新模型，加上承認過暗中降低回答品質，引發用戶取消訂閱。"
+     },
+     {
+      "cue": "Umber Finch 是什麼",
+      "note": "桌面 App 內的加密模組，約 12/15 起運行，蒐集序號、防毒狀態、VPN、遠端存取等，可組成裝置指紋。"
+     },
+     {
+      "cue": "是駭客入侵嗎？",
+      "note": "Anthropic 說沒讀對話與文件；研究者不稱它為傳統間諜軟體，但公司處理方式被批不夠透明。"
+     },
+     {
+      "cue": "如何自查與處理",
+      "note": "先關閉 App，用唯讀提示詞檢查；之後更新、重啟或改用終端機、VS Code 等方式。"
+     },
+     {
+      "cue": "背後壓力與啟示",
+      "note": "AI 競爭下怕被仿製；建議自建 AI 作業系統，避免被單一供應商綁定。"
+     }
+    ],
+    "summary": "Umber Finch 事件反映 AI 競爭壓力，使用者應自查並分散對單一供應商的依賴。"
+   },
+   "added": "20270101",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/9Fh08Al6QiA-20270101_FB.png",
+    "ig": "assets/ytnotes/9Fh08Al6QiA-20270101_IG.png"
+   }
+  },
+  {
+   "id": "HXrD7kddf9A",
+   "title": "2027 年最值得做的 4 個 AI 創業點子，一天賺 $2,740 美元",
+   "author": "Greg Isenberg",
+   "channelUrl": "https://www.youtube.com/channel/UCPjNBjflYl0-HQtUvOx0Ibw",
+   "url": "https://www.youtube.com/watch?v=HXrD7kddf9A",
+   "date": "2026-12-30",
+   "duration": "56 分 11 秒",
+   "category": "AI 應用",
+   "headline": "2027 AI 創業 4 大方向：門檻越高，越有試錯空間",
+   "thumbnail": "https://i.ytimg.com/vi/HXrD7kddf9A/hqdefault.jpg",
+   "summary": [
+    "判斷創業機會的方法是看進入門檻：門檻低的生意要做到極致才贏，門檻高的生意容許先試錯。",
+    "第一個方向是幫中大型企業微調小模型，並可搭配一次性購買的本地機器，賣的是持續維護服務。",
+    "第二個方向是專有資料，先從自己的資料與藥局這類小眾利基切入，再整理、去識別化後授權出去。",
+    "第三個方向是行動 App，鎖定一般大眾（normies），靠行銷與使用體驗取勝，並用資料延伸出多條業務線。",
+    "第四個方向是硬體與實體產品，AI 降低了打樣與找供應商的門檻，再搭配 UGC 內容取得關注。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "進入門檻測試",
+      "note": "門檻低的生意，各環節都得做到極致才能勝出；門檻高的生意，可容許先實驗、先不完美。"
+     },
+     {
+      "cue": "微調小模型",
+      "note": "把開源模型用專業資料再訓練，讓它在單一任務勝過大模型，也能跑在客戶自有機器上；靠月費維護獲利。"
+     },
+     {
+      "cue": "專有資料生意",
+      "note": "先用自己的紀錄起步，再鎖定藥局等小眾利基，替企業整理、去識別化並授權；難度高但報酬大。"
+     },
+     {
+      "cue": "行動 App",
+      "note": "一般大眾仍習慣下載 App，Apple 生態讓 App 有價值，但 UI 與上手體驗的標準更高。"
+     },
+     {
+      "cue": "硬體與實體產品",
+      "note": "AI 讓打樣、找供應商變容易，實體產品也很適合做 UGC 內容吸引注意力，降低獲客成本。"
+     }
+    ],
+    "summary": "AI 時代挑門檻較高的利基切入，用 AI 補足不懂的部分，並保持彈性與快速行動。"
+   },
+   "added": "20270101",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/HXrD7kddf9A-20270101_FB.png",
+    "ig": "assets/ytnotes/HXrD7kddf9A-20270101_IG.png"
+   }
+  },
   {
    "id": "DUvM458rSL4",
    "title": "OpenAI 的百萬美元證明，比你想的更奇怪",
