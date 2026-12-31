@@ -4,26 +4,46 @@
     {
       "id": "cs_tsm-prebrief_20261231",
       "topic": "tsm-prebrief",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118801369524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhmHauDjKzV/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhmHbn3liFO",
         "error": null
       }
     },
     {
       "id": "cs_daily_20261231",
       "topic": "daily",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118801261524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhmHYLlCfur/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhmHZdnlrem",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-yutinghao-20261231_20261231",
+      "topic": "pn-yutinghao-20261231",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -58,6 +78,20 @@
       ]
     },
     {
+      "id": "cs_pn-yutinghao-20261231_20261231",
+      "topic": "pn-yutinghao-20261231",
+      "date": "20261231",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-31T10:37:46+08:00",
+      "title": "美股4年牛市收官！2027 AI盛宴要先過缺錢、缺電、缺水3關",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tsm-prebrief_20261231",
       "topic": "tsm-prebrief",
       "date": "20261231",
@@ -72,5 +106,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-31T00:15:29.853Z"
+  "generatedAt": "2026-12-31T02:40:29.926Z"
 }
