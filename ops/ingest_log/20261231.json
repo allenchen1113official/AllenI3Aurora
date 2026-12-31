@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_heatmap_20261231",
+      "topic": "heatmap",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_dailypick_20261231",
       "topic": "dailypick",
       "queueState": "done",
@@ -98,6 +118,26 @@
       "th": {
         "state": "published",
         "url": "https://www.threads.com/@allenchen1113.official/post/DhnFkCLEcot",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_industryflow_20261231",
+      "topic": "industryflow",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
         "error": null
       }
     },
@@ -212,6 +252,34 @@
       ]
     },
     {
+      "id": "cs_heatmap_20261231",
+      "topic": "heatmap",
+      "date": "20261231",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-31T19:57:33+08:00",
+      "title": "今日關注動態｜台股熱力圖．上市／上櫃 2026/12/31（週四）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_industryflow_20261231",
+      "topic": "industryflow",
+      "date": "20261231",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-31T20:00:52+08:00",
+      "title": "極光日報・產業資金動能｜電器電纜居冠 2026/12/31",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_ma-breakout_20261231",
       "topic": "ma-breakout",
       "date": "20261231",
@@ -310,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-31T11:59:26.030Z"
+  "generatedAt": "2026-12-31T12:07:02.175Z"
 }
