@@ -9,7 +9,7 @@ import { topicInfo } from "../social/ingest-core.mjs";
 
 const DAY = 86400e3;
 const LAG_DAYS = 3; // Search Console 最近兩三天的資料還不完整
-export const MIN_IMPRESSIONS = 10, MIN_PAGE_IMPRESSIONS = 50, MIN_POSTS = 3;
+export const MIN_IMPRESSIONS = 10, MIN_PAGE_IMPRESSIONS = 50, MIN_POSTS = 3, SMALL_SAMPLE = 5;
 const BRAND = /艾倫|allen|aurora|極光/i;
 const CH = ["fb", "ig", "th"];
 
@@ -49,7 +49,11 @@ export function socialWeek(posts, now = Date.now()) {
 }
 
 const kindOf = (p) => {
-  const t = p.source && p.source.topic, info = t && topicInfo(t);
+  let t = p.source && p.source.topic;
+  // 補發包 fin-<原欄目>-<原刊日>：算回原欄目，不當成理財專題
+  const re = /^fin-([a-z]+)-\d{8}$/.exec(t || ""), orig = re && (re[1] === "mabreakout" ? "ma-breakout" : re[1]);
+  if (orig && topicInfo(orig)) t = orig;
+  const info = t && topicInfo(t);
   if (!info) return null;
   const label = info.family ? { stock: "個股交易診斷", yt: "常看 YouTube 重點筆記", pc: "Podcast 單集", pn: "常聽 Podcast 重點筆記", fin: "理財專題", book: "讀書筆記" }[info.family] : info.label;
   return { key: info.family || t, label, category: info.category, family: info.family || "" };
@@ -81,7 +85,7 @@ export function suggestTopics({ queries, posts, cols, now = Date.now() }) {
   posts.map((p) => ({ p, k: kindOf(p), e: p.stats?.engagement || 0, t: publishedMs(p) }))
     .filter((x) => x.k && EVERGREEN.has(x.k.family) && x.p.source.type !== "reel" && x.e > 0 && now - x.t <= 28 * DAY)
     .sort((a, b) => b.e - a.e || b.t - a.t).slice(0, 2)
-    .forEach((x) => add("p:" + shortTitle(x.p.title), `延伸「${shortTitle(x.p.title)}」`, `${x.k.label}，近 28 天互動 ${x.e} 次`));
+    .forEach((x) => add("p:" + shortTitle(x.p.title), `延伸「${shortTitle(x.p.title)}」`, `${x.k.label}，近 28 天互動 ${x.e} 次${x.e < SMALL_SAMPLE ? "（樣本很小，僅供參考）" : ""}`));
   cols.filter((c) => c.family !== "stock" && c.key !== "dailypick" && c.posts >= MIN_POSTS && c.median > 0)
     .forEach((c) => add("c:" + c.key, `為「${c.label}」多做一篇重點解說`, `近 28 天 ${c.posts} 篇，每篇互動中位數 ${c.median}`));
   return out;
@@ -94,7 +98,8 @@ export function suggestAdjustment({ pages, cols }) {
   const enough = cols.filter((c) => c.posts >= 5);
   if (enough.length >= 3) {
     const mid = median(enough.map((c) => c.median)), low = enough[enough.length - 1];
-    if (mid > 0 && low.median <= mid / 2) return { title: `減少「${low.label}」的發文量，或換一種開頭`, why: `每篇互動中位數 ${low.median}，各欄目的中間值是 ${mid}` };
+    if (mid >= 2 && low.median <= mid / 2) // 互動普遍只有 0～1 次時，差距多半是雜訊
+      return { title: `減少「${low.label}」的發文量，或換一種開頭`, why: `每篇互動中位數 ${low.median}，各欄目的中間值是 ${mid}` };
   }
   return { title: "本週先不調整", why: "目前的數字不足以支持任何改變，先維持現況、累積資料" };
 }
@@ -126,13 +131,15 @@ export function signupFunnel(rows) {
   return [...by.values()].sort((a, b) => b.sent - a.sent || b.confirmed - a.confirmed);
 }
 
-const SITE_LABEL = { "": "首頁", index: "首頁", podcast: "Podcast", vlog: "Vlog", ytnotes: "常看 YouTube 重點筆記", privacy: "隱私權政策", terms: "服務條款" };
+const SITE_LABEL = { "": "首頁", index: "首頁", podcast: "Podcast", vlog: "Vlog", ytnotes: "常看 YouTube 重點筆記",
+  "sunzi-cards": "先勝而後持盈保泰圖卡", tennovaq: "TENNOVAQ", "atomic-habits": "原子習慣筆記", "naval-almanack": "納瓦爾寶典筆記" };
+const LEGAL = new Set(["privacy", "terms", "data-deletion"]);
 /** 各欄目的瀏覽量（欄目頁與各期文章頁合計），多到少 */
 export function pageGroups(pages) {
   const by = new Map();
   for (const { path, views } of pages) {
     const m = /^\/AllenI3Aurora\/(?:issues\/)?([^/.]*)/.exec(path);
-    if (!m) continue;
+    if (!m || LEGAL.has(m[1])) continue;
     const label = PAGE_LABEL[m[1]] || SITE_LABEL[m[1]] || m[1];
     by.set(label, (by.get(label) || 0) + views);
   }
@@ -173,7 +180,7 @@ export function buildMail(r, errors = []) {
     r.growth && ["粉專追蹤者", num(r.growth.followers), r.growth.gain7 == null ? "" : `近 7 天淨增 ${num(r.growth.gain7)}`],
   ].filter(Boolean);
   const { startDate, endDate } = r.ranges.current;
-  const note = `搜尋數字為 ${md(startDate)} 到 ${md(endDate)}（Google 晚兩三天才定案），社群為最近 7 天。本週貼文累積反應的時間較短，比較時請保留；社群觸及不含平台沒有提供數字的貼文。${r.web ? "網站瀏覽為到昨天為止的 7 天，是 Cloudflare 的推估值；使用廣告阻擋器的讀者不會計入。" : ""}`;
+  const note = `搜尋數字為 ${md(startDate)} 到 ${md(endDate)}（Google 晚兩三天才定案），社群為最近 7 天。本週貼文累積反應的時間較短，比較時請保留；社群觸及不含平台沒有提供數字的貼文。${r.web ? "網站瀏覽為到昨天為止的 7 天，是 Cloudflare 的推估值；包含你自己的瀏覽，不含使用廣告阻擋器的讀者。" : ""}`;
   const waiting = (r.subscribers && r.subscribers.waitlist) || [];
   const groups = r.web ? r.web.groups : [], viewsOf = (label) => groups.find((g) => g.label === label)?.views;
   const funnel = (r.subscribers && r.subscribers.funnel) || [];

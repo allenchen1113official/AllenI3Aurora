@@ -107,3 +107,14 @@ test("產品候補：只累計已確認的人，依項目分開", () => {
   assert.deepEqual(w, [{ label: "AI 內容自動化工具包", count: 2 }, { label: "電子書實戰版", count: 1 }]);
   assert.match(buildMail(buildReport({ search: null, posts: [], growth: null, subscribers: { total: 4, new7: 0, waitlist: w }, now })).text, /產品候補名單（累計）\nAI 內容自動化工具包：2 人/);
 });
+
+test("試產發現的問題：補發包算回原欄目、互動太低不建議減量、小樣本註明、不列法務頁", () => {
+  const re = post("fin-noon-20261225", 3, 9), p = post("pn-gooaye-20261228", 3, 2);
+  const c = columns([re, post("fin-mabreakout-20261209", 3, 1)], now);
+  assert.deepEqual(c.map((x) => [x.key, x.family]), [["noon", ""], ["ma-breakout", ""]]);
+  const t = suggestTopics({ queries: [], posts: [re, p], cols: [], now });
+  assert.equal(t.length, 1); assert.match(t[0].why, /樣本很小/);
+  const cols = [1, 0.25, 0].map((median, i) => ({ label: "x" + i, posts: 6, median }));
+  assert.match(suggestAdjustment({ pages: [], cols }).title, /先不調整/);
+  assert.deepEqual(pageGroups([{ path: "/AllenI3Aurora/privacy.html", views: 9 }]), []);
+});
