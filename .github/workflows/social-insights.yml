@@ -31,7 +31,7 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 20   # 逐篇請求，2026-12-25 約 288 篇實測 6 分鐘；FB 補齊權限後每篇會再多 2～3 次請求
+    timeout-minutes: 40   # 逐篇請求；2027-01-01 補齊權限後 369 筆實測 7.5～12.5 分鐘，逾時會讓整輪摘要寫不進去，預留餘裕
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
