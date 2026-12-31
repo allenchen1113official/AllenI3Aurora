@@ -1,0 +1,212 @@
+{
+  "date": "2027-01-01",
+  "posts": [
+    {
+      "id": "cs_yt-7act2C9Vwm0_20270101",
+      "topic": "yt-7act2C9Vwm0",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-9Fh08Al6QiA_20270101",
+      "topic": "yt-9Fh08Al6QiA",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-9uDEaB8XBdM_20270101",
+      "topic": "yt-9uDEaB8XBdM",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-HXrD7kddf9A_20270101",
+      "topic": "yt-HXrD7kddf9A",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-oZAbub_XjZQ_20270101",
+      "topic": "yt-oZAbub_XjZQ",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-wcggb08BiX4_20270101",
+      "topic": "yt-wcggb08BiX4",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_yt-7act2C9Vwm0_20270101",
+      "topic": "yt-7act2C9Vwm0",
+      "date": "20270101",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2027-01-01T07:55:18+08:00",
+      "title": "YC 執行長：3 步驟把工作變技能檔，小團隊也能做大",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_yt-9Fh08Al6QiA_20270101",
+      "topic": "yt-9Fh08Al6QiA",
+      "date": "20270101",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2027-01-01T07:55:47+08:00",
+      "title": "Claude 桌面版被控監控？3 步檢查你的電腦，並避免被單一 AI 綁死",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_yt-9uDEaB8XBdM_20270101",
+      "topic": "yt-9uDEaB8XBdM",
+      "date": "20270101",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2027-01-01T07:53:57+08:00",
+      "title": "HA 2027.1 beta 5 大變化：新整合改走 Marketplace，升級前必看",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_yt-HXrD7kddf9A_20270101",
+      "topic": "yt-HXrD7kddf9A",
+      "date": "20270101",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2027-01-01T07:54:59+08:00",
+      "title": "2027 AI 創業 4 大方向：門檻越高，越有試錯空間",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_yt-oZAbub_XjZQ_20270101",
+      "topic": "yt-oZAbub_XjZQ",
+      "date": "20270101",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2027-01-01T07:54:21+08:00",
+      "title": "Claude 隱私風波：3 項自我檢查，不會寫程式也能看懂",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_yt-wcggb08BiX4_20270101",
+      "topic": "yt-wcggb08BiX4",
+      "date": "20270101",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2027-01-01T07:53:36+08:00",
+      "title": "Anthropic 被抓到暗中掃描電腦？3 大疑點與開源模型的啟示",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-31T23:56:35.669Z"
+}
