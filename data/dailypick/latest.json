@@ -18,17 +18,159 @@
     "action": "觀察",
     "id": "20261231-3231",
     "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261231-3231",
-    "headline": "",
-    "close": null,
-    "chgPct": "",
-    "strongest": null,
-    "weakest": null,
-    "dims": [],
-    "sections": [],
-    "levels": null,
-    "indicators": "",
-    "cards": [],
-    "summary": "緯創（3231）12 面向健檢：綜合 61.5 分、黃燈・中性，模型判讀「觀察」；品質 67.8／時機 56.3／安全 51.8；資料基準 12/31（週四）收盤，非投資建議。",
+    "headline": "緯創3231健檢61.5分：交易策略與投資適配面最強、資金與市場面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+    "close": 150.5,
+    "chgPct": "+0.67%",
+    "strongest": {
+      "name": "交易策略與投資適配面",
+      "score": 88.3
+    },
+    "weakest": {
+      "name": "資金與市場面",
+      "score": 39.9
+    },
+    "dims": [
+      {
+        "code": "D01",
+        "name": "基本面",
+        "score": 52.4
+      },
+      {
+        "code": "D02",
+        "name": "籌碼面",
+        "score": 42.8
+      },
+      {
+        "code": "D03",
+        "name": "技術面",
+        "score": 59.4
+      },
+      {
+        "code": "D04",
+        "name": "產業面",
+        "score": 80.1
+      },
+      {
+        "code": "D05",
+        "name": "消息面",
+        "score": 53.8
+      },
+      {
+        "code": "D06",
+        "name": "估值面",
+        "score": 79.6
+      },
+      {
+        "code": "D07",
+        "name": "資金與市場面",
+        "score": 39.9
+      },
+      {
+        "code": "D08",
+        "name": "風險面",
+        "score": 54.8
+      },
+      {
+        "code": "D09",
+        "name": "公司治理面",
+        "score": 73
+      },
+      {
+        "code": "D10",
+        "name": "成長動能面",
+        "score": 74.9
+      },
+      {
+        "code": "D11",
+        "name": "總體經濟與政策面",
+        "score": 47.9
+      },
+      {
+        "code": "D12",
+        "name": "交易策略與投資適配面",
+        "score": 88.3
+      }
+    ],
+    "sections": [
+      {
+        "title": "基本面",
+        "score": 52.4,
+        "points": [
+          "11月營收 5608.67 億元，年增 99.86%、月增 39.31%",
+          "單季 EPS 5.74 元（去年同季 2.36 元）、累計 13.54 元",
+          "單季毛利率 5.9%（上季 5.66%、去年同季 7.39%）"
+        ]
+      },
+      {
+        "title": "籌碼面",
+        "score": 42.8,
+        "points": [
+          "近 5 日外資 +8,307 張、投信 -6,646 張、自營商 -3,288 張",
+          "千張大戶 65.21% → 64.15%；"
+        ]
+      },
+      {
+        "title": "技術面",
+        "score": 59.4,
+        "points": [
+          "月線 150.97、季線 166.58；空頭排列；RSI 46.71",
+          "個股 -8.8%／大盤 -5.9%"
+        ]
+      },
+      {
+        "title": "估值面",
+        "score": 79.6,
+        "points": [
+          "本益比 10.11 倍、淨值比 1.94 倍、殖利率 3.65%",
+          "合理價 234.1＝本益比法 246.3（近四季 EPS 16.15 × 一年本益比中位數 15.2）×70% ＋ 淨值比法 205.6（每股淨值 × 一年淨值比中位數 2.65）×30%"
+        ]
+      },
+      {
+        "title": "市場與風險",
+        "score": null,
+        "points": [
+          "資金與市場面 39.9 分：加權指數 38,835；MA20 38,498、MA60 42,014；20 日 -5.9%",
+          "風險面 54.8 分（越高越安全）：近一年最大回撤 -28.79%"
+        ]
+      }
+    ],
+    "levels": {
+      "fair": 234,
+      "entryLow": 141,
+      "entryHigh": 150.5,
+      "stop": 130.5,
+      "tp1": 190.5,
+      "target": 234
+    },
+    "indicators": "共 113 項指標：官方資料重算 60 項、AI 依公開資訊評估 38 項（圖卡標 ◇）、資料未取得 15 項（不當 0 分）。資料完整度 90%。",
+    "cards": [
+      {
+        "kind": "fb",
+        "label": "總覽（FB 版）",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261231/_publish/3231_FB_1200x630_20261231.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "總覽",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261231/_publish/3231_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261231.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D01～D04 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261231/_publish/3231_IG_2_D01-D04_1080x1350_20261231.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D05～D08 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261231/_publish/3231_IG_3_D05-D08_1080x1350_20261231.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D09～D12 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261231/_publish/3231_IG_4_D09-D12_1080x1350_20261231.jpg"
+      }
+    ],
+    "summary": "緯創（3231）12 面向健檢：綜合 61.5 分、黃燈・中性，模型判讀「觀察」；最強 交易策略與投資適配面 88.3 分、最弱 資金與市場面 39.9 分；資料基準 12/31（週四）收盤，非投資建議。",
     "hashtags": "#緯創 #3231 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
   },
   "history": [
@@ -51,7 +193,7 @@
       "action": "觀察",
       "id": "20261231-3231",
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261231-3231",
-      "cover": ""
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20261231/_publish/3231_FB_1200x630_20261231.jpg"
     },
     {
       "date": "2026-12-30",
@@ -791,5 +933,5 @@
   ],
   "count": 36,
   "page": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html",
-  "updatedAt": "2026-12-31T09:55:46.799Z"
+  "updatedAt": "2026-12-31T10:54:47.726Z"
 }

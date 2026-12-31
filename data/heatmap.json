@@ -1,13 +1,13 @@
 {
-  "date": "2026.12.30",
-  "dateLabel": "2026.12.30（最新）",
+  "date": "2026.12.31",
+  "dateLabel": "2026.12.31",
   "asOf": "2026.12.31",
   "taiex": {
     "name": "加權指數 TAIEX",
-    "index": "39,075.91",
-    "change": "+301.47",
-    "changePct": "+0.78%",
-    "up": true
+    "index": "38,835.27",
+    "change": "-240.64",
+    "changePct": "-0.62%",
+    "up": false
   },
   "tpex": {
     "name": "櫃買指數 TPEx",
@@ -16,25 +16,25 @@
     "changePct": "",
     "up": true
   },
-  "summary": "【台股上市熱力圖 2026-12-30】，加權指數收 39,075.91 點，上漲 301.47 點（+0.78%），權值股台積電領軍。航運股同步走強，長榮、陽明、萬海漲幅 2%以上；鴻海、廣達、電腦周邊與面板類股偏弱。焦點：台積電 +1.64%、…",
+  "summary": "加權指數封關收 38,835.27 點，下跌 240.64 點（-0.62%），2026 年最後一個交易日回吐。上市前100大中，台積電 -1.15%、鴻海 -0.44%；台達電 +2.29%、智邦 +9.97% 逆勢強漲，電子代工與IC設計相對抗…",
   "hashtags": "#台股 #台股熱力圖 #市值熱力圖 #上市 #上櫃 #台積電 #台光電 #群聯 #AI伺服器 #記憶體 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
   "listed": {
     "title": "上市 · TWSE",
     "subtitle": "市值前 100 大代表股",
     "local": "assets/heatmap/twse-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=16vcLzw2uKAxfzSO_5_DguRWQPdtaLxn1&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1laPX2BytSnPprz3gI1zYbO-Rd2btpI6S&sz=w1600"
   },
   "otc": {
     "title": "上櫃 · TPEx",
     "subtitle": "市值前 50 大代表股",
     "local": "assets/heatmap/tpex-heatmap-fb.png",
-    "drive": "https://drive.google.com/thumbnail?id=1xYQMVjA89cbrpK7DaR9ew-D4GWdEU4mH&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1s2Ze0s7VEfj9enXd80ZTjTougHZ3a9UQ&sz=w1600"
   },
-  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/30 收盤：加權指數收 39,075.91（+0.78%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261230）當日產出，資料僅供參考，不構成投資建議。",
-  "updatedAt": "2026-12-31T10:06:14.737Z",
+  "note": "上市／上櫃市值熱力圖，方塊大小約略反映市值比例（經壓縮處理以利閱讀）。2026/12/31 收盤：加權指數收 38,835.27（-0.62%）。熱力圖與個股漲跌幅由艾倫報報雲端流程（finance/heatmap/20261231）當日產出，資料僅供參考，不構成投資建議。",
+  "updatedAt": "2026-12-31T10:54:59.559Z",
   "notified": {
-    "date": "2026.12.30",
-    "at": "2026-12-30T11:00:14.163Z"
+    "date": "2026.12.31",
+    "at": "2026-12-31T10:55:04.372Z"
   },
-  "indexDate": "2026.12.30"
+  "indexDate": "2026.12.31"
 }
