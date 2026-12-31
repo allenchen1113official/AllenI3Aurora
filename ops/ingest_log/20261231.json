@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_noon_20261231",
+      "topic": "noon",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261231_20261231",
       "topic": "pn-yutinghao-20261231",
       "queueState": "draft",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_noon_20261231",
+      "topic": "noon",
+      "date": "20261231",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-31T11:51:00+08:00",
+      "title": "13 則跨年午間必讀：Fed 為什麼還要升息？AI 晶片禁令元旦上路，給科技投資人的 3 個關鍵訊號",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261231_20261231",
       "topic": "pn-yutinghao-20261231",
       "date": "20261231",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-31T02:40:29.926Z"
+  "generatedAt": "2026-12-31T03:57:57.036Z"
 }
