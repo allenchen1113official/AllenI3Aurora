@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/daily.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/noon.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/prebrief.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/heatmap.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/industryflow.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/mabreakout.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/noon.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/stockradar.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/weekly.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/whale.html</loc><lastmod>2026-12-26</lastmod></url>
@@ -25,6 +25,7 @@
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/terms.html</loc></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/data-deletion.html</loc></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261231.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/noon/20261231.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/prebrief/20261231.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261230.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/dailypick/20261230-2301.html</loc><lastmod>2026-12-30</lastmod></url>
@@ -173,7 +174,6 @@
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/prebrief/20261202.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261201.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/dailypick/20261201-1303.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/noon/20261201.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/prebrief/20261201.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261130.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/prebrief/20261130.html</loc><lastmod>2026-11-30</lastmod></url>
@@ -265,4 +265,5 @@
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261006.html</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261004.html</loc><lastmod>2026-10-04</lastmod></url>
   <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261003.html</loc><lastmod>2026-10-03</lastmod></url>
+  <url><loc>https://allenchen1113official.github.io/AllenI3Aurora/issues/noon/20261201.html</loc></url>
 </urlset>

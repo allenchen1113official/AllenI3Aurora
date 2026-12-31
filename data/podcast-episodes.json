@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T01:09:52.224Z",
+ "updatedAt": "2026-12-31T03:59:28.556Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP535 – 大型 AI 實驗室會吃掉機器人嗎？柏克萊機器人學者 Sergey Levine 專訪重點",
-   "date": "2026.12.30",
-   "duration": "10m",
+   "title": "EP536 – Claude Code 背後在跑什麼迴圈？SWE-agent、SWE-bench 作者親自講｜Stanford 史丹佛 CS329Z 第十五堂精華",
+   "date": "2026.12.31",
+   "duration": "22m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/302724ed-87da-492e-a807-7e2b0271f96b",
-   "summary": "OpenAI 和 Anthropic 都在組機器人團隊。機器人這一塊，會不會也被大型 AI 實驗室吃掉？\n這支影片整理 Dwarkesh Patel 專訪 Sergey Levine 的內容。他是 UC Berkeley 副教授，也是機器人公司 Physical Intelligence 的共同創辦人。我們把一個多小時的訪談整理成五個問題：機器人為什麼卡住、為什麼一定要親自動手、大公司還是新創會贏、機器人什麼時候能用，還有以後的機器人會長什麼樣子。\n🎙 片中原聲",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/c3034b2a-11a6-47dd-8672-97b505a0a42d",
+   "summary": "模型下了 rm utils.py，終端機什麼都沒印，它以為檔案沒刪掉、以為你在生氣，同一個指令刪了十次。史丹佛 CS329Z〈Engineering AI Agents〉第十五堂，由 SWE-bench、SWE-agent 作者之一、史丹佛電腦科學博士生 John Yang 主講，講的就是 coding agent：Claude Code 背後到底在跑什麼迴圈。這一集整理這堂課的重點。",
    "status": "published",
    "source": "rss"
   },
