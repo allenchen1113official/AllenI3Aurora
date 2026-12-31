@@ -182,6 +182,46 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20261231_20261231",
+      "topic": "pn-caijing-20261231",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-dcf-20261231_20261231",
+      "topic": "pn-dcf-20261231",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261231_20261231",
       "topic": "pn-yutinghao-20261231",
       "queueState": "done",
@@ -322,6 +362,34 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20261231_20261231",
+      "topic": "pn-caijing-20261231",
+      "date": "20261231",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-31T20:43:32+08:00",
+      "title": "2026台股漲34%卻6成個股下跌？投資人必學的3個教訓與5個做法",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_pn-dcf-20261231_20261231",
+      "topic": "pn-dcf-20261231",
+      "date": "20261231",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-31T20:49:10+08:00",
+      "title": "台光電套牢怎麼辦？用3種EPS情境，看懂3000、5000、8400怎麼來",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261231_20261231",
       "topic": "pn-yutinghao-20261231",
       "date": "20261231",
@@ -378,5 +446,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-31T12:07:02.175Z"
+  "generatedAt": "2026-12-31T12:50:09.036Z"
 }
