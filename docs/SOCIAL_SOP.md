@@ -269,8 +269,9 @@ YouTube（`yt.state`）與 FB 相同集合：`approved` → 上傳中 `publishin
 
 1. developers.facebook.com → 我的應用程式 →「AI3A艾倫極光報報」→ 使用案例（畫面若是英文為 Use cases）：
    - 「管理粉絲專頁的所有內容」（Manage everything on your Page）→ 自訂 → 新增 `read_insights`、`pages_read_user_content`。
-   - 「管理 Instagram 的訊息和內容」（Manage messaging & content on Instagram）→ 自訂 →「權限和功能」→ 新增 `instagram_manage_insights`。
-2. 開 https://developers.facebook.com/tools/explorer/ ，Meta App 選「AI3A艾倫極光報報」，「User or Page」選取得使用者權杖。權限勾齊下列 **11 項**再按產生（少勾任何一項舊權限，發文就可能失敗）：
+   - Instagram API 卡片 → 自訂 → 左欄「含有 Facebook 登入的 API 設定」（不是「含有 Instagram 登入」那項）→ 若有「Add required content permissions」先按，變成「Go to permissions and features」即已加入 → 左欄「權限和功能」→ 找 `instagram_manage_insights` 按「新增」，狀態變「可供測試」。
+   - 跳出「發生錯誤」時重新整理頁面再看狀態。沒先做這一步，圖形 API 測試工具的權限選單就選不到它。清單裡名稱相近的 `instagram_business_manage_insights` 是 Instagram 登入用的，加了也沒有用。
+2. 開 https://developers.facebook.com/tools/explorer/ ，Meta App 選「AI3A艾倫極光報報」，「用戶或粉絲專頁」（User or Page）要切回用戶權杖，不可停在「艾倫報報」；App 剛加過權限時先重新整理頁面。權限勾齊下列 **11 項**再按產生（少勾任何一項舊權限，發文就可能失敗）：
    - 原有：`pages_show_list`、`business_management`、`pages_read_engagement`、`pages_manage_posts`、`instagram_basic`、`instagram_content_publish`、`instagram_manage_comments`、`instagram_manage_messages`
    - 新增：`read_insights`、`pages_read_user_content`、`instagram_manage_insights`
    - 授權視窗要同時勾選「艾倫報報」粉專與 @allenchen1113.official。
