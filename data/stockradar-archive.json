@@ -1,5 +1,17 @@
 [
   {
+    "no": "stockradar-20261230",
+    "kind": "選股",
+    "date": "2026.12.30",
+    "tone": "intelligence",
+    "title": "台股選股雷達 · TOP 10 訊號排行｜2026.12.30",
+    "desc": "TOP 10 有 9 檔上漲、1 檔下跌",
+    "cover": "https://drive.google.com/thumbnail?id=14Z1k_hTUgywBwjznAp1nuhHi5TMw_pcK&sz=w1600",
+    "link": "https://drive.google.com/thumbnail?id=14Z1k_hTUgywBwjznAp1nuhHi5TMw_pcK&sz=w1600",
+    "summary": "TOP 10 有 9 檔上漲、1 檔下跌。漲幅最大為 7765 中華資安 +9.90%，其次為 2603 長榮 +3.26%；下跌的是 3532 台勝科 -1.49%。KD 黃金交叉有 1 檔，均線多頭排列有 3 檔；6672 騰輝電子-KY 的營…",
+    "items": 10
+  },
+  {
     "no": "stockradar-20261229",
     "kind": "選股",
     "date": "2026.12.29",

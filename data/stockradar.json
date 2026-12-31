@@ -1,9 +1,9 @@
 {
-  "date": "2026.12.30",
-  "dateLabel": "2026.12.30（最新）",
+  "date": "2026.12.31",
+  "dateLabel": "2026.12.31",
   "asOf": "2026.12.31",
-  "desc": "TOP 10 有 9 檔上漲、1 檔下跌",
-  "summary": "TOP 10 有 9 檔上漲、1 檔下跌。漲幅最大為 7765 中華資安 +9.90%，其次為 2603 長榮 +3.26%；下跌的是 3532 台勝科 -1.49%。KD 黃金交叉有 1 檔，均線多頭排列有 3 檔；6672 騰輝電子-KY 的營…",
+  "desc": "TOP 10 今日 10 檔全數上漲",
+  "summary": "TOP 10 今日 10 檔全數上漲。漲幅最大為 7765 中華資安 +9.91%，其次為 3715 定穎投控 +3.81%；漲幅最小的是 2609 陽明 +0.32%。KD 黃金交叉有 3 檔，均線多頭排列有 3 檔；營益率、營收、EPS 三項基…",
   "hashtags": "#台股 #台股分析 #技術分析 #基本面分析 #投資理財 #KD指標 #均線 #籌碼分析 #選股雷達 #艾倫報報 #AllenI3Aurora",
   "signals": [
     {
@@ -34,97 +34,98 @@
   ],
   "top10": [
     {
-      "code": "7765",
-      "name": "中華資安",
-      "changePct": "+9.90%",
+      "code": "2609",
+      "name": "陽明",
+      "changePct": "+0.32%",
+      "up": true,
+      "signals": []
+    },
+    {
+      "code": "3715",
+      "name": "定穎投控",
+      "changePct": "+3.81%",
       "up": true,
       "signals": [
         "gc",
-        "ma",
-        "om"
+        "rev"
       ]
     },
     {
-      "code": "2609",
-      "name": "陽明",
-      "changePct": "+2.46%",
+      "code": "7765",
+      "name": "中華資安",
+      "changePct": "+9.91%",
       "up": true,
-      "signals": []
+      "signals": [
+        "ma",
+        "om"
+      ]
     },
     {
       "code": "2464",
       "name": "盟立",
-      "changePct": "+1.24%",
+      "changePct": "+1.97%",
       "up": true,
       "signals": [
         "eps"
-      ]
-    },
-    {
-      "code": "2603",
-      "name": "長榮",
-      "changePct": "+3.26%",
-      "up": true,
-      "signals": [
-        "ma",
-        "om"
-      ]
-    },
-    {
-      "code": "3653",
-      "name": "健策",
-      "changePct": "+1.00%",
-      "up": true,
-      "signals": [
-        "om",
-        "eps"
-      ]
-    },
-    {
-      "code": "3532",
-      "name": "台勝科",
-      "changePct": "-1.49%",
-      "up": false,
-      "signals": []
-    },
-    {
-      "code": "4105",
-      "name": "東洋",
-      "changePct": "+0.44%",
-      "up": true,
-      "signals": [
-        "ma",
-        "om"
       ]
     },
     {
       "code": "2355",
       "name": "敬鵬",
-      "changePct": "+0.70%",
+      "changePct": "+2.43%",
       "up": true,
       "signals": [
+        "gc",
         "eps"
       ]
     },
     {
-      "code": "6672",
-      "name": "騰輝電子-KY",
-      "changePct": "+0.31%",
+      "code": "1476",
+      "name": "儒鴻",
+      "changePct": "+3.60%",
       "up": true,
       "signals": [
+        "om"
+      ]
+    },
+    {
+      "code": "3004",
+      "name": "豐達科",
+      "changePct": "+3.11%",
+      "up": true,
+      "signals": [
+        "gc",
         "om",
-        "rev",
-        "eps"
+        "rev"
       ]
     },
     {
-      "code": "3028",
-      "name": "增你強",
-      "changePct": "+0.37%",
+      "code": "4105",
+      "name": "東洋",
+      "changePct": "+1.20%",
       "up": true,
       "signals": [
-        "rev",
-        "eps"
+        "ma",
+        "om"
+      ]
+    },
+    {
+      "code": "4770",
+      "name": "上品",
+      "changePct": "+1.55%",
+      "up": true,
+      "signals": [
+        "om"
+      ]
+    },
+    {
+      "code": "2603",
+      "name": "長榮",
+      "changePct": "+0.56%",
+      "up": true,
+      "signals": [
+        "ma",
+        "om"
       ]
     }
   ],
@@ -132,9 +133,9 @@
     "title": "TOP 10 訊號雷達",
     "subtitle": "技術面轉強名單 · 依綜合訊號強度排序",
     "local": "assets/stockradar/stockradar-ig.png",
-    "drive": "https://drive.google.com/thumbnail?id=14Z1k_hTUgywBwjznAp1nuhHi5TMw_pcK&sz=w1600"
+    "drive": "https://drive.google.com/thumbnail?id=1MGKOE-wX-swU535JL_x2qzxbkkRfgybw&sz=w1600"
   },
-  "source": "https://drive.google.com/file/d/1_49ivnFfqeZg9RqXE8vphaGS-H4kmTqR/view?usp=drivesdk",
-  "note": "本報表所有數據皆為技術面與公開財務資訊之客觀整理，僅供研究參考，不構成任何投資建議或買賣邀約。過去表現不代表未來績效，投資人應自行判斷產業前景、公司體質與市場風險，並自負盈虧。資料日期為 2026.12.30。",
-  "updatedAt": "2026-12-31T13:51:38.278Z"
+  "source": "https://drive.google.com/file/d/1PRc4fMKvEsRxnejZJQnf0Dol8rDT7GfN/view?usp=drivesdk",
+  "note": "本報表所有數據皆為技術面與公開財務資訊之客觀整理，僅供研究參考，不構成任何投資建議或買賣邀約。過去表現不代表未來績效，投資人應自行判斷產業前景、公司體質與市場風險，並自負盈虧。資料日期為 2026.12.31。",
+  "updatedAt": "2026-12-31T15:02:37.534Z"
 }
