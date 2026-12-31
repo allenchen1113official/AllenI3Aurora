@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_pn-ailanren-20261231_20261231",
+      "topic": "pn-ailanren-20261231",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-yutinghao-20261231_20261231",
       "topic": "pn-yutinghao-20261231",
       "queueState": "done",
@@ -112,6 +132,20 @@
       ]
     },
     {
+      "id": "cs_pn-ailanren-20261231_20261231",
+      "topic": "pn-ailanren-20261231",
+      "date": "20261231",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-31T14:12:09+08:00",
+      "title": "工程師必看：Claude Code 背後的簡單迴圈，SWE-agent 作者講的 5 個重點",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_pn-yutinghao-20261231_20261231",
       "topic": "pn-yutinghao-20261231",
       "date": "20261231",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-31T04:34:20.351Z"
+  "generatedAt": "2026-12-31T06:19:04.602Z"
 }
