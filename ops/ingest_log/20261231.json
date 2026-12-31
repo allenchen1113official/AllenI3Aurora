@@ -104,20 +104,20 @@
     {
       "id": "cs_stockradar_20261231",
       "topic": "stockradar",
-      "queueState": "draft",
+      "queueState": "done",
       "fb": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118893019524851",
         "error": null
       },
       "ig": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhnhLz6jSEL/",
         "error": null
       },
       "th": {
-        "state": "draft",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhnhMbxINB1",
         "error": null
       }
     },
@@ -480,5 +480,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-31T15:01:20.969Z"
+  "generatedAt": "2026-12-31T15:37:55.575Z"
 }
