@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-30T08:15:34.393Z",
-  "count": 15,
+  "updatedAt": "2026-12-31T08:19:37.326Z",
+  "count": 16,
   "latest": {
-    "ymd": "20261230",
-    "date": "2026.12.30",
-    "dateLabel": "2026/12/30（三）",
-    "title": "9 檔多頭排列，當日 0 檔符合突破條件",
+    "ymd": "20261231",
+    "date": "2026.12.31",
+    "dateLabel": "2026/12/31（四）",
+    "title": "8 檔多頭排列，當日 0 檔符合突破條件",
     "bull": {
       "twse": 7,
-      "tpex": 2
+      "tpex": 1
     },
     "hits": [],
     "watch": [
@@ -16,32 +16,32 @@
         "market": "上市",
         "code": "2412",
         "name": "中華電",
-        "close": "175.00",
-        "chg": 1.74,
+        "close": "174.50",
+        "chg": -0.29,
         "note": "當日無新突破"
       },
       {
         "market": "上市",
         "code": "2395",
         "name": "研華",
-        "close": "805.00",
-        "chg": -3.94,
+        "close": "801.00",
+        "chg": -0.5,
         "note": "當日無新突破"
       },
       {
         "market": "上市",
         "code": "2603",
         "name": "長榮",
-        "close": "269.50",
-        "chg": 3.26,
+        "close": "271.00",
+        "chg": 0.56,
         "note": "當日無新突破"
       },
       {
         "market": "上市",
         "code": "2379",
         "name": "瑞昱",
-        "close": "917.00",
-        "chg": 0.77,
+        "close": "959.00",
+        "chg": 4.58,
         "note": "當日無新突破"
       },
       {
@@ -49,48 +49,121 @@
         "code": "2207",
         "name": "和泰車",
         "close": "570.00",
-        "chg": -0.18,
+        "chg": 0,
         "note": "20 日均量未達 1,000 張"
       },
       {
         "market": "上市",
         "code": "2618",
         "name": "長榮航",
-        "close": "47.50",
-        "chg": 3.26,
+        "close": "48.80",
+        "chg": 2.74,
         "note": "當日無新突破"
       },
       {
         "market": "上市",
         "code": "6526",
         "name": "達發",
-        "close": "897.00",
-        "chg": -2.07,
-        "note": "當日無新突破"
-      },
-      {
-        "market": "上櫃",
-        "code": "8415",
-        "name": "大國鋼",
-        "close": "50.90",
-        "chg": -0.2,
+        "close": "896.00",
+        "chg": -0.11,
         "note": "當日無新突破"
       },
       {
         "market": "上櫃",
         "code": "6245",
         "name": "立端",
-        "close": "165.50",
-        "chg": 0,
+        "close": "166.00",
+        "chg": 0.3,
         "note": "當日無新突破"
       }
     ],
     "cards": [
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/ma-breakout/20261230/_publish/MABreakout_FB_2026-12-30.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/ma-breakout/20261230/_publish/MABreakout_Summary_2026-12-30.jpg"
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/ma-breakout/20261231/_publish/MABreakout_FB_2026-12-31.jpg",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/ma-breakout/20261231/_publish/MABreakout_Summary_2026-12-31.jpg"
     ]
   },
   "history": [
+    {
+      "ymd": "20261231",
+      "date": "2026.12.31",
+      "dateLabel": "2026/12/31（四）",
+      "title": "8 檔多頭排列，當日 0 檔符合突破條件",
+      "bull": {
+        "twse": 7,
+        "tpex": 1
+      },
+      "hits": [],
+      "watch": [
+        {
+          "market": "上市",
+          "code": "2412",
+          "name": "中華電",
+          "close": "174.50",
+          "chg": -0.29,
+          "note": "當日無新突破"
+        },
+        {
+          "market": "上市",
+          "code": "2395",
+          "name": "研華",
+          "close": "801.00",
+          "chg": -0.5,
+          "note": "當日無新突破"
+        },
+        {
+          "market": "上市",
+          "code": "2603",
+          "name": "長榮",
+          "close": "271.00",
+          "chg": 0.56,
+          "note": "當日無新突破"
+        },
+        {
+          "market": "上市",
+          "code": "2379",
+          "name": "瑞昱",
+          "close": "959.00",
+          "chg": 4.58,
+          "note": "當日無新突破"
+        },
+        {
+          "market": "上市",
+          "code": "2207",
+          "name": "和泰車",
+          "close": "570.00",
+          "chg": 0,
+          "note": "20 日均量未達 1,000 張"
+        },
+        {
+          "market": "上市",
+          "code": "2618",
+          "name": "長榮航",
+          "close": "48.80",
+          "chg": 2.74,
+          "note": "當日無新突破"
+        },
+        {
+          "market": "上市",
+          "code": "6526",
+          "name": "達發",
+          "close": "896.00",
+          "chg": -0.11,
+          "note": "當日無新突破"
+        },
+        {
+          "market": "上櫃",
+          "code": "6245",
+          "name": "立端",
+          "close": "166.00",
+          "chg": 0.3,
+          "note": "當日無新突破"
+        }
+      ],
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/ma-breakout/20261231/_publish/MABreakout_FB_2026-12-31.jpg",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/ma-breakout/20261231/_publish/MABreakout_Summary_2026-12-31.jpg"
+      ]
+    },
     {
       "ymd": "20261230",
       "date": "2026.12.30",
