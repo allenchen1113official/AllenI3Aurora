@@ -62,8 +62,8 @@
       }
     },
     {
-      "id": "cs_pn-ailanren-20261231_20261231",
-      "topic": "pn-ailanren-20261231",
+      "id": "cs_ma-breakout_20261231",
+      "topic": "ma-breakout",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -78,6 +78,26 @@
       "th": {
         "state": "draft",
         "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_pn-ailanren-20261231_20261231",
+      "topic": "pn-ailanren-20261231",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118844011524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhmxHmfDbzw/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhmxIqYkTR0",
         "error": null
       }
     },
@@ -111,6 +131,20 @@
       "auto": false,
       "producedAt": "2026-12-31T08:09:57+08:00",
       "title": "今日關注動態｜艾倫極光日報 2026/12/31（週四）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_ma-breakout_20261231",
+      "topic": "ma-breakout",
+      "date": "20261231",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2026-12-31T16:08:39+08:00",
+      "title": "今天 0 檔過關：市值前 150 大裡，五條均線多頭排列的只有 8 檔",
       "channels": [
         "fb",
         "ig",
@@ -174,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-31T06:19:04.602Z"
+  "generatedAt": "2026-12-31T08:18:32.501Z"
 }
