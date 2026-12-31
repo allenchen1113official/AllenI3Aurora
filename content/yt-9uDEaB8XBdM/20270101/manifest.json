@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-9uDEaB8XBdM",
+  "date": "2027-01-01",
+  "title": "HA 2027.1 beta 5 大變化：新整合改走 Marketplace，升級前必看",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=9uDEaB8XBdM#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_9uDEaB8XBdM_20270101_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_9uDEaB8XBdM_20270101_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_9uDEaB8XBdM_20270101_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2027-01-01T07:53:57+08:00"
+}

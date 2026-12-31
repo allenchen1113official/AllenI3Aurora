@@ -1,0 +1,12 @@
+HA 2027.1 beta 5 大變化：新整合改走 Marketplace，升級前必看
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2027/01/01
+📺 影片來源：Smart Home Junkie〈Home Assistant 2027.1：整合方式的重大改變〉（YouTube・2026-12-31・11 分 55 秒｜原標題：Home Assistant 2027.1: a Big Integration Change）
+
+① 新整合不再放進 core，改由 Marketplace 提供，且不會隨新版逐一測試
+② 重啟提醒合併成單一通知，並新增「需要重啟」「主機需重開機」觸發器
+③ 新增卡片編輯器四分頁、MQTT 即時網路圖、官方 MCP 伺服器（預設關閉）
+
+💡 一句話總結：2027.1 不炫但很實用，最大改變是新整合改走 Marketplace，升級前要先查相容性。
+
+原片：https://www.youtube.com/watch?v=9uDEaB8XBdM
+#YouTube重點筆記

@@ -1,0 +1,25 @@
+Claude 桌面版被控監控？3 步檢查你的電腦，並避免被單一 AI 綁死
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2027/01/01（週五）
+
+📺 影片來源：Nate Herk | AI Automation〈Anthropic 剛剛按下了恐慌按鈕〉（YouTube・2026-12-31・9 分 12 秒｜原標題：Anthropic Just Hit the Panic Button）
+
+📌 重點摘要
+• Claude 桌面版被挖出名為 Umber Finch 的加密模組，會蒐集裝置資訊
+• Anthropic 稱是測試，用來抓大量註冊、轉賣帳號，並表示未讀取對話內容
+• 只用瀏覽器或終端機版 Claude 的人不在測試範圍，桌面版個人方案才可能受影響
+• 自查步驟：先關閉 App、執行唯讀檢查提示詞、更新或刪除桌面版
+• 作者認為背後是防止模型被拿去仿製的壓力，建議不要只綁定單一 AI 供應商
+
+📝 康乃爾筆記
+🔹 DeClaude 運動起因：Anthropic 限制 Claude 用於開發新模型，加上承認過暗中降低回答品質，引發用戶取消訂閱。
+🔹 Umber Finch 是什麼：桌面 App 內的加密模組，約 12/15 起運行，蒐集序號、防毒狀態、VPN、遠端存取等，可組成裝置指紋。
+🔹 是駭客入侵嗎？：Anthropic 說沒讀對話與文件；研究者不稱它為傳統間諜軟體，但公司處理方式被批不夠透明。
+🔹 如何自查與處理：先關閉 App，用唯讀提示詞檢查；之後更新、重啟或改用終端機、VS Code 等方式。
+🔹 背後壓力與啟示：AI 競爭下怕被仿製；建議自建 AI 作業系統，避免被單一供應商綁定。
+
+💡 一句話總結：Umber Finch 事件反映 AI 競爭壓力，使用者應自查並分散對單一供應商的依賴。
+
+🎬 原片搜尋：Nate Herk | AI Automation〈Anthropic Just Hit the Panic Button〉（連結見 FB／Threads）
+以上為個人觀看後整理的重點筆記，非原片逐字轉載；完整內容請看原片並支持創作者。
+
+#Claude #Anthropic #AI隱私 #DeClaude #AI工具 #艾倫極光報報 #YouTube重點筆記

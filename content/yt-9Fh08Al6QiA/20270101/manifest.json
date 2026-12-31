@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-9Fh08Al6QiA",
+  "date": "2027-01-01",
+  "title": "Claude 桌面版被控監控？3 步檢查你的電腦，並避免被單一 AI 綁死",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=9Fh08Al6QiA#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_9Fh08Al6QiA_20270101_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_9Fh08Al6QiA_20270101_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_9Fh08Al6QiA_20270101_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2027-01-01T07:55:47+08:00"
+}

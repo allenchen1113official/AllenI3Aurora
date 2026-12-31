@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-7act2C9Vwm0",
+  "date": "2027-01-01",
+  "title": "YC 執行長：3 步驟把工作變技能檔，小團隊也能做大",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=7act2C9Vwm0#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_7act2C9Vwm0_20270101_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_7act2C9Vwm0_20270101_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_7act2C9Vwm0_20270101_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2027-01-01T07:55:18+08:00"
+}

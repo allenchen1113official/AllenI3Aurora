@@ -1,0 +1,12 @@
+Claude 桌面版被控監控？3 步檢查你的電腦，並避免被單一 AI 綁死
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2027/01/01
+📺 影片來源：Nate Herk | AI Automation〈Anthropic 剛剛按下了恐慌按鈕〉（YouTube・2026-12-31・9 分 12 秒｜原標題：Anthropic Just Hit the Panic Button）
+
+① Claude 桌面版被挖出名為 Umber Finch 的加密模組，會蒐集裝置資訊
+② Anthropic 稱是測試，用來抓大量註冊、轉賣帳號，並表示未讀取對話內容
+③ 只用瀏覽器或終端機版 Claude 的人不在測試範圍，桌面版個人方案才可能受影響
+
+💡 一句話總結：Umber Finch 事件反映 AI 競爭壓力，使用者應自查並分散對單一供應商的依賴。
+
+原片：https://www.youtube.com/watch?v=9Fh08Al6QiA
+#YouTube重點筆記

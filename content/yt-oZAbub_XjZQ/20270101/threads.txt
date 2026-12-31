@@ -1,0 +1,12 @@
+Claude 隱私風波：3 項自我檢查，不會寫程式也能看懂
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2027/01/01
+📺 影片來源：Duncan Rogoff | Learn Claude Code〈Claude 隱私風波解析（不會寫程式也看得懂）〉
+
+① Claude 桌面版 App 在 12/15～12/27 對不到 10% 的個人帳號跑了隱藏檢測，蒐集電腦硬體與環境資訊。
+② Anthropic 表示沒有讀取對話、文件或輸入內容，但承認程式碼的存取範圍比測試所需更廣。
+③ 官方說明目的是打擊大量註冊假帳號並轉賣；測試已關閉，但修正要等 App 更新才會到你的電腦。
+
+💡 一句話總結：隱藏檢測不等於被駭，但缺乏事前告知；更新 App 並檢查三項設定最實際。
+
+原片：https://www.youtube.com/watch?v=oZAbub_XjZQ
+#YouTube重點筆記

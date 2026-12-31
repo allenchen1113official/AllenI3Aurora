@@ -1,0 +1,25 @@
+HA 2027.1 beta 5 大變化：新整合改走 Marketplace，升級前必看
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2027/01/01（週五）
+
+📺 影片來源：Smart Home Junkie〈Home Assistant 2027.1：整合方式的重大改變〉（YouTube・2026-12-31・11 分 55 秒｜原標題：Home Assistant 2027.1: a Big Integration Change）
+
+📌 重點摘要
+• 新整合不再放進 core，改由 Marketplace 提供，且不會隨新版逐一測試
+• 重啟提醒合併成單一通知，並新增「需要重啟」「主機需重開機」觸發器
+• 新增卡片編輯器四分頁、MQTT 即時網路圖、官方 MCP 伺服器（預設關閉）
+• 能源儀表板支援區域供熱與固定費用，排程 helper 有視覺化時間軸
+• 更新前務必檢查「不向下相容的變更」清單，正式版預計 1 月 6 日發布
+
+📝 康乃爾筆記
+🔹 整合改走 Marketplace：新整合不再進 core，發版時也不逐一測試（最重要的除外），已安裝的整合若沒更新，系統可能出問題。
+🔹 重啟提醒與自動化：多個重啟訊息合併成一則通知；新增「需要重啟」與「主機需重開機」觸發器，可搭配時間條件自動重啟。
+🔹 介面與除錯工具：卡片編輯器分四個分頁；MQTT 地圖可即時看主題訊息；States 工具重做，並顯示實體無法使用的原因。
+🔹 AI 與自動化新功能：官方 MCP 伺服器可讓 AI 建立自動化、做備份等，預設關閉；Wait for a trigger 新增完成與逾時兩條分支。
+🔹 升級前檢查：不向下相容清單很長，涵蓋 Hue、Matter、KNX、ESPHome 等，需逐項確認；卡片編輯器目前只支援三種卡片。
+
+💡 一句話總結：2027.1 不炫但很實用，最大改變是新整合改走 Marketplace，升級前要先查相容性。
+
+🎬 原片搜尋：Smart Home Junkie〈Home Assistant 2027.1: a Big Integration Change〉（連結見 FB／Threads）
+以上為個人觀看後整理的重點筆記，非原片逐字轉載；完整內容請看原片並支持創作者。
+
+#HomeAssistant #智慧家庭 #HA2027 #MCP #MQTT #艾倫極光報報 #YouTube重點筆記

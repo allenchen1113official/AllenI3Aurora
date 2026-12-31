@@ -1,0 +1,25 @@
+YC 執行長：3 步驟把工作變技能檔，小團隊也能做大
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2027/01/01（週五）
+
+📺 影片來源：Nate Herk | AI Automation〈Y Combinator 執行長解析：打造公司的新規則〉（YouTube・2026-12-31・11 分 57 秒｜原標題：Y Combinator CEO Explains: The New Rules of Building a Company）
+
+📌 重點摘要
+• Garry Tan 稱，2～3 人加上幾百個文字技能檔，約 4 個月就能做到 1,500 萬美元年營收。
+• 關鍵不在更強的模型，而在如何設計工作流程；有多年經驗的 30～40 多歲創辦人特別有優勢。
+• 做法是挑最討厭的每週任務做一次，邊修正邊轉成技能檔，穩定後再排程自動執行。
+• 搭配 GBrain 這類第二大腦提供客戶脈絡，AI 的產出才不會只是看起來對。
+• 多數人在第 2 週放棄，但第 4 週開始見效，第 12 週效果明顯，堅持是關鍵。
+
+📝 康乃爾筆記
+🔹 Markdown 檔＝員工：把工作做法寫成純文字技能檔（類似 SOP），交給 Claude 照做，可重複執行。
+🔹 優勢在哪：大家用同一個模型，差別在工作流程設計；有行業經驗的人知道該做什麼。
+🔹 如何做第一個技能：選最討厭的每週任務，先做一次並反覆修正，滿意後請 AI 整理成技能檔。
+🔹 補上脈絡與排程：用資料夾或 GBrain 存客戶資訊；同一件事不需交代兩次，穩定後設定排程。
+🔹 為什麼多數人失敗：第 1 週像玩具、第 4 週見效，多數人在第 2 週放棄，錯過複利。
+
+💡 一句話總結：把自己的專業寫成技能檔，邊修正邊排程，撐過前幾週就能取得槓桿。
+
+🎬 原片搜尋：Nate Herk | AI Automation〈Y Combinator CEO Explains: The New Rules of Building a Company〉（連結見 FB／Threads）
+以上為個人觀看後整理的重點筆記，非原片逐字轉載；完整內容請看原片並支持創作者。
+
+#AI #AIAgent #ClaudeCode #YCombinator #技能檔 #AI創業 #艾倫極光報報 #YouTube重點筆記

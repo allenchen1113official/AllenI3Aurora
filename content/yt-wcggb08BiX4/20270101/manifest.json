@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-wcggb08BiX4",
+  "date": "2027-01-01",
+  "title": "Anthropic 被抓到暗中掃描電腦？3 大疑點與開源模型的啟示",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=wcggb08BiX4#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_wcggb08BiX4_20270101_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_wcggb08BiX4_20270101_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_wcggb08BiX4_20270101_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2027-01-01T07:53:36+08:00"
+}

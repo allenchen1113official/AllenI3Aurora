@@ -1,0 +1,12 @@
+Anthropic 被抓到暗中掃描電腦？3 大疑點與開源模型的啟示
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2027/01/01
+📺 影片來源：Two Minute Papers〈Anthropic 剛剛偷偷把什麼放進了你的電腦〉（YouTube・2026-12-31・5 分 1 秒｜原標題：What Anthropic Just Slipped Onto Your Computer）
+
+① 影片指出 Claude Desktop 內藏加密檔 Umber Finch，可檢查 136 項裝置欄位
+② Anthropic 稱只在不到 10% 的個人帳號執行，被獨立開發者發現後下架並承諾刪資料
+③ 三大疑點：另有三個未公開的 payload、回報大小固定、使用者無法關閉
+
+💡 一句話總結：影片主張：暗中檢查使用者裝置缺乏透明與同意，開放權重模型是更可控的方向。
+
+原片：https://www.youtube.com/watch?v=wcggb08BiX4
+#YouTube重點筆記

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-oZAbub_XjZQ",
+  "date": "2027-01-01",
+  "title": "Claude 隱私風波：3 項自我檢查，不會寫程式也能看懂",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=oZAbub_XjZQ#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_oZAbub_XjZQ_20270101_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_oZAbub_XjZQ_20270101_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_oZAbub_XjZQ_20270101_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2027-01-01T07:54:21+08:00"
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "yt-HXrD7kddf9A",
+  "date": "2027-01-01",
+  "title": "2027 AI 創業 4 大方向：門檻越高，越有試錯空間",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/?yt=HXrD7kddf9A#ytnotes",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "YTNotes_HXrD7kddf9A_20270101_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "YTNotes_HXrD7kddf9A_20270101_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "YTNotes_HXrD7kddf9A_20270101_IG.png"
+      ]
+    }
+  },
+  "producedBy": "ytnotes.yml（GitHub Actions）",
+  "producedAt": "2027-01-01T07:54:59+08:00"
+}
