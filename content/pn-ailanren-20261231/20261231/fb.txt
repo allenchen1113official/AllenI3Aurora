@@ -1,0 +1,28 @@
+工程師必看：Claude Code 背後的簡單迴圈，SWE-agent 作者講的 5 個重點
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜今日關注動態｜常聽 Podcast 重點筆記 2026/12/31（週四）
+
+🎧 節目來源：AI懶人報〈EP536 – Claude Code 背後在跑什麼迴圈？SWE-agent、SWE-bench 作者親自講｜Stanford 史丹佛 CS329Z 第十五堂精華〉（2026-12-31・21 分）
+
+模型下了 rm 指令，終端機一片空白，結果它把同一個檔案刪了十次？😮
+問題不在模型笨，而是 harness 把「空白」原封不動丟給它，它還以為使用者在生氣。
+
+這集 AI懶人報 EP536，整理史丹佛 CS329Z 第十五堂。主講的 John Yang 是 SWE-bench、SWE-agent 作者之一，專門講 coding agent（像 Claude Code）背後到底在跑什麼。我抓出 5 個重點：
+
+1️⃣ Coding agent 就是放進終端機的 ReAct：下指令、看輸出、再決定下一步。
+2️⃣ 評估從「程式碼長得像不像」進化到「跑測試有沒有過」，再到真實 repo 的 SWE-bench。
+3️⃣ Harness 的小設計影響很大：空白輸出要明講、改檔先跑 Linter、搜尋一次列完、看檔一次 100 行。
+4️⃣ 要比較哪個零件有用，一次只換一個、重複跑幾次，還要回頭看軌跡。
+5️⃣ 模型後訓練夠多，就會把 harness 吃進去，所以 Claude Code 的核心迴圈其實很簡單。
+
+最後還提到新的評估方向：Terminal-Bench、AI 研究、從零寫整個 codebase、資安。
+
+你平常用 Claude Code 或 Cursor，有遇過「agent 說改好了，其實沒驗證」的情況嗎？留言分享你的經驗👇
+
+💡 一句話總結：Coding agent 的關鍵是簡單迴圈加上模型看得懂的介面，評估要看執行結果與真實任務。
+
+📝 康乃爾筆記全文：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261231#pn-ailanren-20261231
+🎧 收聽原節目：https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/c3034b2a-11a6-47dd-8672-97b505a0a42d
+
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AI #CodingAgent #ClaudeCode #SWEbench #SWEagent #史丹佛 #AIAgent #工程師

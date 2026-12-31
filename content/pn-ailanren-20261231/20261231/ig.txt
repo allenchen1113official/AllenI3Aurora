@@ -1,0 +1,39 @@
+工程師必看：Claude Code 背後的簡單迴圈，SWE-agent 作者講的 5 個重點
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/31（週四）
+
+🎧 節目來源：AI懶人報〈EP536 – Claude Code 背後在跑什麼迴圈？SWE-agent、SWE-bench 作者親自講｜Stanford 史丹佛 CS329Z 第十五堂精華〉（2026-12-31・21 分）
+
+AI 刪了同一個檔案 10 次，只因為終端機「什麼都沒印」？🤯
+
+史丹佛 CS329Z 第十五堂，SWE-agent 作者拆解 coding agent 👇
+
+📌 Coding agent = 放進終端機的 ReAct
+✔️ 下指令
+✔️ 看輸出
+✔️ 再決定下一步
+
+📌 評估怎麼進化
+✔️ 比對文字 → 跑測試
+✔️ 一問一答 → 迴圈裡修改
+✔️ LeetCode 題 → 真實 repo
+
+📌 Harness 小細節
+✔️ 空白輸出要明講「成功但沒輸出」
+✔️ 改檔先過 Linter
+✔️ 搜尋一次列完
+✔️ 看檔一次 100 行
+
+📌 最反直覺的一點
+模型練得夠多，就把 harness 吃進去了，所以 Claude Code 的核心迴圈其實很簡單。
+
+每天在用 Claude Code、Cursor 的朋友，先收藏這篇 🔖
+也分享給需要的工程師朋友 🙌
+
+你覺得 agent 最常卡在哪一步？留言告訴我 👇
+
+💡 一句話總結：Coding agent 的關鍵是簡單迴圈加上模型看得懂的介面，評估要看執行結果與真實任務。
+
+📝 康乃爾筆記全文：個人檔案連結 → 艾倫報報「常聽 Podcast 重點筆記」
+以上為個人收聽後整理的重點筆記，非節目逐字轉載；完整內容請收聽原節目並支持創作者。
+
+#AI #CodingAgent #ClaudeCode #SWEbench #SWEagent #史丹佛 #AIAgent #工程師 #艾倫極光報報 #Podcast重點筆記

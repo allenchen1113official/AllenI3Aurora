@@ -1,0 +1,8 @@
+工程師必看：Claude Code 背後的簡單迴圈，SWE-agent 作者講的 5 個重點
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常聽 Podcast 重點筆記 2026/12/31
+🎧 節目來源：AI懶人報〈EP536 – Claude Code 背後在跑什麼迴圈？…〉
+
+最有感的一點：AI 把同一個檔案刪了十次，不是模型笨，是終端機沒輸出，harness 就原封不動給它一片空白，它還腦補「使用者生氣了」。😅 史丹佛 CS329Z 這堂課的結論很反直覺：Claude Code 的核心迴圈其實很簡單，複雜的多半是外掛、rewind 這類給人用的功能。模型後訓練夠多，就把 harness 的設計內化成自己的習慣了。你用 coding agent 時，更在意模型本身，還是它外面那層 harness？
+
+📝 筆記：https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=ailanren-20261231#pn-ailanren-20261231
+#Podcast重點筆記
