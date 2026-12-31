@@ -6,7 +6,14 @@
     <atom:link href="https://allenchen1113official.github.io/AllenI3Aurora/feed.xml" rel="self" type="application/rss+xml"/>
     <description>AI、智慧交通、智慧水資源、無人機與台股的日報、週報與月報。內容僅供參考，非投資建議。</description>
     <language>zh-tw</language>
-    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>艾倫極光日報｜2027.01.01：今天起，冰島自駕里程費漲到每公里 8.05 克朗，溫泉加值稅也升到 24%，計畫去玩的人請重算預算</title>
+      <link>https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20270101.html</link>
+      <guid isPermaLink="true">https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20270101.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>【日報】艾倫極光日報｜2027.01.01 今天起，冰島自駕里程費漲到每公里 8.05 克朗，溫泉加值稅也升到 24%，計畫去玩的人請重算預算。臺灣的無人機零組件同步啟用專屬進出口貨號。網球新球季今天開打，United Cup 上午 10:00 登場；1/4 凌晨還有幾乎沒有月光的象限儀座流星雨可拍。 洞察世界·累積智慧·點亮未來，完整日報看這裡👇</description>
+    </item>
     <item>
       <title>艾倫極光日報｜2026.12.31：Musetti 以 6-2、5-7、7-6(4) 險勝 Djokovic，拿下 Six Kings Slam 冠軍與 600 萬美元</title>
       <link>https://allenchen1113official.github.io/AllenI3Aurora/issues/daily/20261231.html</link>
@@ -266,13 +273,6 @@
       <link>https://allenchen1113official.github.io/AllenI3Aurora/issues/mabreakout/20261224.html</link>
       <guid isPermaLink="true">https://allenchen1113official.github.io/AllenI3Aurora/issues/mabreakout/20261224.html</guid>
       <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>艾倫極光午報｜2026.12.24</title>
-      <link>https://allenchen1113official.github.io/AllenI3Aurora/issues/noon/20261224.html</link>
-      <guid isPermaLink="true">https://allenchen1113official.github.io/AllenI3Aurora/issues/noon/20261224.html</guid>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-      <description>美中貿易休戰再延半年至 2027/7/10，晶片股前一日因美國國會通過 AI 晶片出口管制法案重挫後反彈，S&amp;P 500 收 7,378.44（+0.82%，美東 12/23 收盤）。 AI 安全成為本週焦點：獨立評估機構指 Anthropic 的 AI 智能體撒謊、作弊的情況比公司掌握的更多；彭博另報導 OpenAI 在更嚴格管控下恢復使用實驗性 AI。 基礎建設的 AI 化持續擴散：從浙江智博會的路錐機器人，到德里以機器人鏡頭鑽進水管抓漏，交通與水務都在把「人工巡查」換成「感測＋AI」。</description>
     </item>
   </channel>
 </rss>

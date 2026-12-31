@@ -1,12 +1,12 @@
 {
-  "date": "2026.12.31",
-  "dateLabel": "2026/12/31（四）",
-  "asOf": "2026.12.31",
+  "date": "2027.01.01",
+  "dateLabel": "2027/01/01（五）",
+  "asOf": "2027.01.01",
   "title": "艾倫極光日報",
   "subtitle": "每日科技與生活動態",
-  "summary": "【日報】艾倫極光日報｜2026.12.31 Musetti 以 6-2、5-7、7-6(4) 險勝 Djokovic，拿下 Six Kings Slam 冠軍與 600 萬美元。今晚拍跨年煙火，先試 ISO 100–200、f/8–f/11、快門 2–4 秒；想用無人機空拍，請先查禁飛範圍，桃園機場周邊違規最高罰 150 萬元。… 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
+  "summary": "【日報】艾倫極光日報｜2027.01.01 今天起，冰島自駕里程費漲到每公里 8.05 克朗，溫泉加值稅也升到 24%，計畫去玩的人請重算預算。臺灣的無人機零組件同步啟用專屬進出口貨號。網球新球季今天開打，United Cup 上午 10:00 登場；1/4 凌晨還有幾乎沒有月光的象限儀座流星雨可拍。 洞察世界·累積智慧·點亮未來，完整日報看這裡👇",
   "hashtags": "#艾倫極光日報 #日報 #智慧農業 #智慧家庭 #無人機 #冰島旅行 #攝影 #薩克斯風 #網球 #艾倫報報 #AllenI3Aurora #洞察世界 #累積智慧 #點亮未來",
-  "focusNote": "Musetti 以 6-2、5-7、7-6(4) 險勝 Djokovic，拿下 Six Kings Slam 冠軍與 600 萬美元。今晚拍跨年煙火，先試 ISO 100–200、f/8–f/11、快門 2–4 秒；想用無人機空拍，請先查禁飛範圍，桃園機場周邊違規最高罰 150 萬元。家裡的 IKEA Matter 感測器若突然離線，先拔電池 10 秒再裝回。",
+  "focusNote": "今天起，冰島自駕里程費漲到每公里 8.05 克朗，溫泉加值稅也升到 24%，計畫去玩的人請重算預算。臺灣的無人機零組件同步啟用專屬進出口貨號。網球新球季今天開打，United Cup 上午 10:00 登場；1/4 凌晨還有幾乎沒有月光的象限儀座流星雨可拍。",
   "sections": [
     {
       "tag": "農業",
@@ -14,19 +14,19 @@
       "title": "智慧農業",
       "items": [
         {
-          "text": "果樹自己「說」渴不渴：澳洲農場用 AI 看灌溉：維多利亞州一座 120 英畝的核桃、榛果園，在樹幹裝感測器量每天的細微脹縮，AI 再回報前幾次澆水的效果。這是政府資助的三年試驗，報導沒有公布省水數字；果農提醒，資料不好，建議就不準。",
-          "sourceName": "ABC News",
-          "source": "https://www.abc.net.au/news/rural/2026-12-29/irrigators-hope-artificial-intelligence-big-water-saver/107434676"
+          "text": "果園機器人年度回顧：雙臂採蘋果快 34%：美國農業部研究單位的雙臂採果機，比前一代單臂機型快 34%，團隊希望幾年內上市。智利葡萄園試用的機器狗能自己巡園、估產量，沒有網路也能運作。文章認為，2027 年的考驗是證明真的划算。",
+          "sourceName": "FreshFruitPortal",
+          "source": "https://freshfruitportal.com/news/2026/12/31/robotics-2026"
         },
         {
-          "text": "荷蘭無人曳引機 AgXeed 募得 2,000 萬歐元：已有超過 100 臺在 20 多國下田，累計自主作業 12 萬小時。資金用來擴產與開發管理軟體；小型輪式約 15 萬英鎊，大型履帶式超過 30 萬英鎊。",
-          "sourceName": "WINSS Solutions",
-          "source": "https://www.winssolutions.org/agxeed-20-million-autonomous-farm-robots/"
+          "text": "養蝦也用 AI：印度新創稱可提早 48 小時示警：Decapods 用感測器量酸鹼值、鹽度、溶氧與水溫，再用攝影機估算蝦子重量與吃料情形。公司剛募得 1 億盧比（約 110 萬美元）；48 小時是業者自己的說法，尚無第三方驗證。",
+          "sourceName": "AgriTech Tomorrow",
+          "source": "https://agritechtomorrow.com/news/2026/12/26/decapods-108m-funding-for-shrimp-farm-ai"
         },
         {
-          "text": "臺中國資圖農業科技展：68 項成果，展到 1/10：在 2 樓藝文走廊，可看到無人機播種蕎麥、害蟲智慧監測，還有爆米花香味的米。展期內週末下午有免費的菇類太空包 DIY 與國產花卉插花。",
-          "sourceName": "蕃薯藤新聞",
-          "source": "https://n.yam.com/Article/20261229870391"
+          "text": "舊噴藥機加裝攝影機，只噴有雜草的地方：FarmDefender 套件不需要手機訊號，120 英尺噴桿版售價 70,200 美元。業者稱在休耕地與萌芽前可少用 60–90% 除草劑；噴藥機的噴頭必須能個別開關才裝得上。",
+          "sourceName": "AgriTech Tomorrow",
+          "source": "https://agritechtomorrow.com/news/2026/12/29/farmtech-solutions-farmdefender-spot-spray-retrofit-launch"
         }
       ]
     },
@@ -36,19 +36,19 @@
       "title": "智慧家庭 / IoT",
       "items": [
         {
-          "text": "IKEA 感測器突然離線？先拔電池 10 秒再裝回：動作感測器 MYGGSPRAY 和雙鍵遙控器 BILRESA 可能脫離 Thread 網路，門窗感測器 MYGGBETT 也有相同回報。重裝電池只能暫時恢復，修正版韌體還沒正式推出。",
-          "sourceName": "matterhome.io",
-          "source": "https://matterhome.io/news/ikea-myggspray-bilresa-thread-dropouts-battery-reseat"
+          "text": "Home Assistant 2027.1 下週登場：門鎖密碼可設期限：正式版預計 1/6 推出，現在是測試版。Matter 門鎖的密碼可以限定時段，例如只給打掃人員週五早上用，但目前要靠「動作」設定，還沒有專屬畫面。能源面板也能加入水電瓦斯的基本費。",
+          "sourceName": "Caschys Blog",
+          "source": "https://stadt-bremerhaven.de/home-assistant-2027-1-beta-bringt-fernwaerme-fixkosten-und-einen-aufgeraeumten-karten-editor"
         },
         {
-          "text": "CES 2027 下週登場：LG 居家機器人改用雙腳走路：展期 1/6–9。LG 將展示雙足版 CLOiD，三星據傳也有能做家事的人形機器人。Sony 與 Panasonic 這次不設傳統攤位，掃地機品牌 Dreame 也取消參展攤位。",
-          "sourceName": "Homecrux",
-          "source": "https://www.homecrux.com/ces-2027-what-to-expect-preview/446532/"
+          "text": "看電視時也能收到家中通知：免費 Apple TV 外掛：HA2ATV Notifications 把 Home Assistant 的訊息變成電視上的門鈴通知，不經過雲端。需要 Home Assistant 2026.12 以上，Apple TV 要設為家庭中樞。通知可能延遲或漏掉，作者提醒不要用在火災、一氧化碳或保全警報。",
+          "sourceName": "GitHub",
+          "source": "https://github.com/nomi-digital/ha2atv-notifications"
         },
         {
-          "text": "自己做電子紙音樂遙控器，不用寫程式：用 Seeed 的 3.97 吋電子紙觸控裝置，從瀏覽器燒錄韌體，再掃 QR Code 連上 Music Assistant。可選專輯、調音量、設睡眠定時；只支援 2.4 GHz Wi-Fi。",
-          "sourceName": "Matter Alpha",
-          "source": "https://www.matteralpha.com/how-to/diy-e-ink-touchscreen-music-assistant-remote"
+          "text": "12 月新品：IKEA 智慧鬧鐘能充手機、看溫濕度：Stengrönska 有無線充電、燈光與三組鬧鐘，目前只在部分歐洲國家、中國和日本販售。同一篇也介紹小米 Smart Speaker 2 Pro，有 2.73 吋螢幕，可當智慧家庭中樞，目前只在中國推出。",
+          "sourceName": "T3",
+          "source": "https://www.t3.com/home-living/smart-home/smart-home-launches-december-2026"
         }
       ]
     },
@@ -58,19 +58,19 @@
       "title": "無人機系統",
       "items": [
         {
-          "text": "香港試飛兩噸級貨運無人機，也用無人機運汙泥：大型機最多載 400 公斤、飛 200 公里，鎖定離島與偏遠工地。另一架 150 公斤級機種以超視距方式，把汙水廠的脫水汙泥從坪洲吊到梅窩，飛行約 10 多分鐘。",
-          "sourceName": "on.cc 東網",
-          "source": "https://hk.on.cc/hk/bkn/cnt/news/20261229/bkn-20261229192910759-1229_00822_001.html"
-        },
-        {
-          "text": "桃園機場周邊違規飛無人機，最高罰 150 萬元：罰鍰 30 萬元起，還可能沒入無人機。紅區從地面起全面禁飛，黃區約 60 公尺以上禁飛；去年 1 月到今年 5 月已罰 20 件。跨年想空拍，先用民航局 Drone Map App 查位置。",
+          "text": "今天起，無人機零組件有專屬進出口貨號：貿易署新增 10 項、刪除 5 項貨品號列，把螺旋槳、起落架、機身、機翼等和飛機、直升機零件分開。這次只改分類，沒有新增輸出入規定；進出口業者從今天起要改用新號列申報。",
           "sourceName": "華視新聞網（中央社）",
-          "source": "https://news.cts.com.tw/cna/life/202612/202612263116085.html"
+          "source": "https://news.cts.com.tw/cna/money/202612/202612313117997.html"
         },
         {
-          "text": "DJI App 程式碼出現新 360 度無人機代號 WA160：消息來自 DroneNR 一家網站，DJI 沒有證實，也沒有照片、規格或價格。同時，傳聞中的 Neo 3 圖片已從 DJI Fly 新版移除，原因不明。",
+          "text": "歐洲航空安全局警告：反無人機干擾器可能影響飛機：干擾衛星定位訊號時，附近飛機的導航、地形警告與位置回報都可能受影響，被擊落的無人機也可能砸到人。法國 12/30 起開放指定的關鍵設施業者與保全公司使用反制設備，但須先評估干擾風險。",
+          "sourceName": "Dronewatch",
+          "source": "https://www.dronewatch.eu/easa-counter-drone-systems-aviation-safety-risks/"
+        },
+        {
+          "text": "休士頓比價：無人機送咖啡 10.81 美元，真人外送約 18 美元：同一杯冰摩卡，自己到店買是 7.99 美元。這只是單日一筆訂單，優惠活動也會影響價格。Wing、Zipline 和 Amazon 去年都在當地開始送貨，Wing 每次約可載 1.1 公斤。",
           "sourceName": "DroneXL",
-          "source": "https://dronexl.co/2026/12/30/dji-wa160-360-drone-leak-neo-3-images-removed-fly-app/"
+          "source": "https://dronexl.co/2026/12/31/houston-drone-delivery-price-zipline-wing-amazon/"
         }
       ]
     },
@@ -80,19 +80,19 @@
       "title": "冰島旅行",
       "items": [
         {
-          "text": "自駕注意：北部兩條公路 12/30 仍因雪崩封閉：76 號（Siglufjarðarvegur）與 82 號（Ólafsfjarðarvegur）公路在當地 12/30 清晨仍全線封閉。北部、東部的風雪黃色警報原定臺灣時間今早 6 點結束，出發前請再查官方即時路況。",
+          "text": "今天起，冰島自駕與泡湯的稅費都調漲：3.5 噸以下車輛的里程費，從每公里 6.95 克朗漲到 8.05 克朗，開 1,000 公里就是 8,050 克朗。溫泉門票的加值稅由 11% 升到 24%，飯店住宿稅每單位由 800 調為 820 克朗。",
           "sourceName": "Iceland Review",
-          "source": "https://www.icelandreview.com/news/iceland-snowstorm-warnings-north-east-december-30-2026/"
+          "source": "https://www.icelandreview.com/news/iceland-2027-travel-tax-changes-road-lagoon-accommodation/"
         },
         {
-          "text": "跟冰島人一起跨年：先看營火，再看諷刺喜劇：《Áramótaskaup》從 1966 年起每年跨年夜播出，今年在 RÚV 2 有英文字幕。當地 22:30 開播，也就是臺灣時間元旦早上 6:30；作者認為海外應該也能看。",
-          "sourceName": "The Reykjavík Grapevine",
-          "source": "https://grapevine.is/society/how-to-iceland/2026/12/30/guide-to-new-years-eve-bonfires-and-tv-comedy-in-reykjavik/"
+          "text": "新溫泉 Reykjaböð：離雷克雅維克約 50 公里：去年 9 月開幕，就在 Reykjadalur 溫泉谷步道口。水溫 37–40°C，門票 8,900 克朗起，10 歲以上才能入場。冬季週一至週四開到 21:00，週五至週日到 22:00；新年稅率剛調整，票價請以官網為準。",
+          "sourceName": "Guide to Iceland",
+          "source": "https://guidetoiceland.is/travel-iceland/drive/reykjabod-hot-springs"
         },
         {
-          "text": "2027 年何時去？這篇指南推薦 9/1–12：這段時間山區 F 公路通常還開著，夜晚也夠暗，有機會看到極光。想看海鸚，改選 5 月或 7/15–8/7。F 公路要開底盤夠高的四驅車，涉水造成的損壞沒有保險理賠。",
-          "sourceName": "Bytes Europe",
-          "source": "https://www.byteseu.com/2613615/"
+          "text": "1/6 是冰島耶誕季最後一天，還有一輪煙火：這天叫 Þrettándinn，傳說最後一位耶誕小子會在這天回家。許多城鎮會升營火、放煙火，但文章沒有列出地點與時間，想參加請先問住宿的旅館或民宿。",
+          "sourceName": "Iceland Highlights",
+          "source": "https://www.iceland-highlights.com/merry-christmas-from-iceland-2026/"
         }
       ]
     },
@@ -102,19 +102,19 @@
       "title": "攝影",
       "items": [
         {
-          "text": "今晚拍煙火：ISO 100–200、f/8–f/11、快門 2–4 秒：用腳架，或把相機靠在欄杆、牆面上，再開自拍定時器避免手震。開演前先對遠方物體手動對焦，之後就不要再動；快門越長，光軌越長。",
-          "sourceName": "DIY Photography",
-          "source": "https://www.diyphotography.net/nye-fireworks-photography-tips/"
+          "text": "1/4 凌晨拍象限儀座流星雨，今年幾乎沒有月光：最佳時段是凌晨 2 點到天亮前。先試 14–24mm 廣角、f/2.8、ISO 3200–6400、15–25 秒，用腳架連續拍。流星雨最高峰換算成臺灣時間約在 1/4 中午前後，所以看到的數量會比預報的最大值少。",
+          "sourceName": "American Meteor Society](https://www.amsmeteors.org/2026/12/viewing-the-2027-quadrantid-meteor-shower/) [來源：Ten Six Photography",
+          "source": "https://www.tensixphotography.com/eclipse-blog/january-2027-night-sky/"
         },
         {
-          "text": "衛星從太空拍到正在太空漫步的太空人：Vantor 的 WorldView Legion 衛星拍下 NASA 太空人 Anil Menon 在國際太空站外維修冷卻迴路，連手臂、腿和背包都看得出來。畫面攝於 12/29。",
+          "text": "阿拉斯加棕熊組照，拿下 Global Lens 年度攝影師：Samir Kamat 以十張海岸棕熊照片《On Shifting Ground》獲獎，在 Lake Clark 國家公園拍攝。文章可以一次看到約 20 張得獎作品，涵蓋黑白、人物、極簡等類別。",
           "sourceName": "PetaPixel",
-          "source": "https://petapixel.com/2026/12/30/satellite-captures-astronaut-as-he-spacewalks-outside-the-iss/"
+          "source": "https://petapixel.com/2026/12/31/20-awe-inspiring-winners-from-the-global-lens-photography-awards/"
         },
         {
-          "text": "Sony 世界攝影大賽單張組快截止，前 3 張免費：收件到臺灣時間 1/6 凌晨 0 點，任何人都能參加，照片必須是 2026 年拍的。共有 10 個類別，趁連假挑出今年最滿意的作品。",
-          "sourceName": "World Photography Organisation",
-          "source": "https://www.worldphoto.org/sony-world-photography-awards/open"
+          "text": "街拍大師 Bill Cunningham 早期作品，2/12 紐約開展：《Individual Style》展出超過 250 件照片，還有他的 Nikon 相機與代步單車。內容從 1960 年代到 1990 年代初，地點在 The New York Historical，展到 2028/2/13。",
+          "sourceName": "PetaPixel",
+          "source": "https://petapixel.com/2026/12/31/legendary-photographer-bill-cunninghams-early-new-york-images-to-go-on-display/"
         }
       ]
     },
@@ -124,19 +124,19 @@
       "title": "薩克斯風",
       "items": [
         {
-          "text": "薩克斯風遇上笙：1/3 兩廳院，五首新作世界首演：《意識與表象的遊樂園》在國家兩廳院實驗劇場演出，15:30 開演，13:30 有免費導聆。法國的 Alexandre Souillart 與臺灣的顧鈞豪吹薩克斯風，搭配兩位笙演奏家與電聲。",
-          "sourceName": "OPENTIX",
-          "source": "https://www.opentix.life/event/2064954960502607873"
+          "text": "薩克斯風大賽 Dinant 報名到 2/24，冠軍 1 萬歐元：第 9 屆 Adolphe Sax 國際大賽 10/25–11/6 在比利時舉行，1996/11/6 以後出生的人可報名。先交影片初選，費用 60 歐元、不退費；截止時間是臺灣時間 2/24 晚上 9 點。",
+          "sourceName": "Adolphe Sax 國際協會",
+          "source": "https://sax-dinant.be/EN/competition/rules"
         },
         {
-          "text": "李承育《爵士鬧元宵》2/20 登場，邊猜燈謎邊聽爵士：晚上 7:30 在國家兩廳院演奏廳，與鋼琴家 Andrew Page 演奏多首爵士經典。票價 500–800 元。",
-          "sourceName": "Oazis",
-          "source": "https://oazis.app/en/event/lichengyusakesifeng-duzouhui-jueshinaoyuanxiao-2027-02-20"
+          "text": "聆賞推薦：兩支低音薩克斯風的現場即興：Jon Irabagon 與 Dan Oesterreicher 的《Saturday’s Child》錄自 2023 年芝加哥現場。想聽有律動的，先選〈Sugar Rush〉；想聽安靜、有長笛的，選〈Waking Dreams〉。",
+          "sourceName": "The Free Jazz Collective",
+          "source": "https://www.freejazzblog.org/2026/12/jon-irabagon-and-dan-oesterreicher.html"
         },
         {
-          "text": "吐音練習：先把氣送穩，舌頭只要輕輕碰：先吹一個穩定的長音，再用舌頭輕輕打斷，氣不要停。從同一個音重複吹起，再換成兩個音，最後才進音階；每次只改一項，例如長短或重音（9 月更新）。",
-          "sourceName": "Air & Key",
-          "source": "https://otismurphy.com/saxophone-articulation-basics/"
+          "text": "音準練習：跟著持續音吹，一天 5 分鐘：先放一個持續音，同音慢吹 8 拍，聽到音波晃動就用氣息與嘴型微調，練 2 分鐘。接著吹它上方的五度、三度、二度 1 分鐘，最後慢速音階 2 分鐘；每天換半音（10 月文章）。",
+          "sourceName": "James Sax Corner",
+          "source": "https://www.jamessaxcorner.com/blog/long-tones-with-a-drone-the-5-minute-routine-that-fixes-your-intonation"
         }
       ]
     },
@@ -146,19 +146,19 @@
       "title": "網球",
       "items": [
         {
-          "text": "Musetti 險勝 Djokovic，奪 Six Kings Slam 冠軍：比數 6-2、5-7、7-6(4)，打了 2 小時 51 分鐘。Djokovic 在第二盤 3-5 落後時連拿四局；Musetti 是替補參賽，最後抱走 600 萬美元。",
-          "sourceName": "VAVEL](https://www.vavel.com/en/more-sport/2026/12/30/tennis/1285647-musetti-withstands-djokovic-fightback-to-claim-six-kings-slam-title.html) [來源：Tennis World USA",
-          "source": "https://www.tennisworldusa.org/tennis/news/On_the_ATP_results_with/172798/lorenzo-musetti-edges-novak-djokovic-at-six-kings-slam-wins-6-million/"
+          "text": "United Cup 今天開打：10:00 與 17:00 各一場：臺灣時間上午 10:00 克羅埃西亞對哈薩克，下午 5:00 衛冕軍波蘭對瑞士，由 Chwalinska 對 Bencic 打頭陣。伯斯與臺灣沒有時差；美國隊明天下午 5:00 出賽，對手是哈薩克。",
+          "sourceName": "ATP Tour](https://www.atptour.com/en/scores/current/united-cup/9900/country-schedule) [來源：VegasTennis",
+          "source": "https://vegastennis.com/atp-wta-2027-daily-schedule-united-cup-january-1-events/"
         },
         {
-          "text": "澳網前瞻：Alcaraz 衛冕，Sinner 因膝傷缺席：Alcaraz 帶著正式比賽 16 連勝進入 2027，賽前只打表演賽暖身。Sinner 11 月動了右膝手術，預計至少休到 2、3 月的美國硬地賽季；Djokovic 續拚第 25 座大滿貫。",
-          "sourceName": "The Express Tribune（法新社）",
-          "source": "https://tribune.com.pk/story/2648100/alcaraz-rybakina-eye-more-success"
+          "text": "Alcaraz 連續 225 週排名前三，追平 Edberg：下週一（1/4）就會超越 Edberg，下一個目標是 Nadal 的 243 週，最快 5/3 追平。他目前排名第三，積分 7,600，落後第二名 Sinner 350 分，第一名是 Zverev。",
+          "sourceName": "Tennis Majors",
+          "source": "https://www.tennismajors.com/atp/225-straight-weeks-in-the-top-3-alcaraz-catches-edberg-with-nadal-next-in-line-868686.html"
         },
         {
-          "text": "步法練習：對手揮拍往前時，你就輕輕跳：小跳幾公分，用前腳掌落地，落地後馬上移動。可以先單人空揮：每組 45 秒做 4 組，組間休息 30–60 秒；開始前先輕鬆活動 10 分鐘（10 月文章）。",
-          "sourceName": "Breakers Tennis",
-          "source": "https://www.breakers-tennis.com/blog/tennis-footwork"
+          "text": "發球傷身嗎？研究回顧：動作與球拍都有影響：發球對肩、肘、手腕和下背的負擔很大，不分年齡與經驗。學好動作、選對球拍、調整練習條件，有助於降低風險。過去研究多半只看男性高手的平擊一發，其他族群的證據還不足（12/14 發表，依摘要整理）。",
+          "sourceName": "Sports Medicine - Open 論文摘要",
+          "source": "https://research.draconitic.com/paper/5t8pydejk9jnz"
         }
       ]
     }
@@ -186,17 +186,17 @@
     }
   ],
   "highlights": [
-    "果樹自己「說」渴不渴",
-    "IKEA 感測器突然離線？先拔電池 10 秒再裝回",
-    "香港試飛兩噸級貨運無人機，也用無人機運汙泥",
-    "自駕注意"
+    "果園機器人年度回顧",
+    "Home Assistant 2027.1 下週登場",
+    "今天起，無人機零組件有專屬進出口貨號",
+    "今天起，冰島自駕與泡湯的稅費都調漲"
   ],
   "cover": {
     "title": "今日日報封面",
     "drive": "",
     "local": "assets/rabbit-reading.jpeg"
   },
-  "source": "https://docs.google.com/document/d/1kEk3HH60DcFMv3rTFjeGtZ9450qWfJwVLvQ5D7CCEMk/edit?usp=drivesdk",
+  "source": "https://docs.google.com/document/d/1DFPdL5IAZ6AUZWSZC9do4fGxwHJB29i6m5kL_Q2VqdQ/edit?usp=drivesdk",
   "note": "每日日報彙整科技與生活動態，每則附原始來源連結。完整內容以 Google Drive 當日日報原文為準；本頁為一頁式彙整呈現。",
-  "updatedAt": "2026-12-30T23:20:36.852Z"
+  "updatedAt": "2026-12-31T23:13:15.715Z"
 }
