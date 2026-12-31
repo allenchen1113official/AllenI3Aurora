@@ -6,6 +6,7 @@
    ingest-content.mjs（social-publish.yml 每 10 分鐘先執行）讀這些素材，
    轉成 PilotOne 佇列 aurora_social_posts 的一筆貼文：
      - 一般主題 → 草稿（queueState=draft），等 Allen 在「PilotOne 審核」核准
+     - 管理者在中控台「發布設定」設為直接發布的類別 → 品質檢查全過就直接核准（direct-core.mjs，2026-12-31）
      - 允許自動發布的主題（SOCIAL_AUTO_TOPICS，預設無＝全部人工審核）且
        manifest.autoPublish && manifest.verified → 直接核准、立即發布
    文件 id 固定 cs_<topic>_<YYYYMMDD>：同一天同主題只會有一筆，重跑不重複。
@@ -149,8 +150,10 @@ export function isAutoPublish(m, autoTopics = DEFAULT_AUTO_TOPICS) {
 /*
  * 組出 aurora_social_posts 文件（欄位與後台「建立內容」相同，另加頻道 imageUrls）。
  *   urlOf(file) → 該圖片已轉 JPEG 的公開 https 網址
+ *   auto        → 免審直接核准；scheduledAt（預設立即）、by（review.by）、notify（發布後寄結果通知）
+ *   hold        → 原本設定直接發布、但品質檢查沒過而改送人工審核的原因（direct-core.mjs）
  */
-export function buildPost(m, folder, channels, { urlOf, rawOf = () => "", auto, nowIso }) {
+export function buildPost(m, folder, channels, { urlOf, rawOf = () => "", auto, nowIso, scheduledAt, by = "auto:claude-schedule", notify = false, hold = [] }) {
   const t = topicInfo(folder.topic) || { category: "生活" };
   const ch = (id) => {
     const c = channels[id];
@@ -170,14 +173,15 @@ export function buildPost(m, folder, channels, { urlOf, rawOf = () => "", auto, 
     title: String(m.title).trim(),
     imageUrl: first,
     note: `Claude 排程素材匯入：${t.label || folder.topic} ${m.date}`,
-    scheduledAt: auto ? nowIso : "",
+    scheduledAt: auto ? scheduledAt || nowIso : "",
     queueState: auto ? "pending" : "draft",
     source: { type: "claude-schedule", topic: folder.topic, date: m.date, producedBy: m.producedBy || null, producedAt: m.producedAt || null,
-      manifestPath: `content/${folder.topic}/${folder.ymd}/manifest.json`, autoPublish: !!auto },
+      manifestPath: `content/${folder.topic}/${folder.ymd}/manifest.json`, autoPublish: !!auto, notify: !!(auto && notify) },
+    autoHold: auto ? [] : hold,
     fb, ig, th, pc,
     yt: { enabled: false, caption: "", state: "draft", attempts: 0, error: null, videoId: null },
     lock: { by: null, at: null },
-    review: auto ? { approvedAt: nowIso, by: "auto:claude-schedule" } : { approvedAt: null, by: null },
+    review: auto ? { approvedAt: nowIso, by } : { approvedAt: null, by: null },
     // 後台「建立內容」編輯器讀 hub：主稿＝FB 文案，IG／Threads 以逐平台覆寫保留原文，避免編修時被主稿蓋掉
     hub: { stage: "review", body: fb.caption, hashtags: "", category: t.category,
       platforms: { fb: !!channels.fb, ig: !!channels.ig, th: !!channels.th, yt: false, pc: !!p },

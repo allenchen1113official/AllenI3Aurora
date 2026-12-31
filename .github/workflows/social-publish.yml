@@ -45,7 +45,8 @@ name: 社群自動發文（Facebook／Instagram／Threads／YouTube／Podcast）
 # 發文前先執行「Claude 排程素材匯入」（scripts/social/ingest-content.mjs）：
 #   讀 content 分支今天／昨天的 content/<topic>/<YYYYMMDD>/manifest.json，
 #   圖卡轉 JPEG 推回 content 分支，建立／更新 aurora_social_posts/cs_<topic>_<YYYYMMDD>。
-#   全部主題預設為草稿（後台 PilotOne 審核核准；未核准不發、不過期）；只有 Repo Variable SOCIAL_AUTO_TOPICS
+#   全部主題預設為草稿（後台 PilotOne 審核核准；未核准不發、不過期）；中控台「發布設定」選為直接發布的類別，
+#   品質檢查全過就免審直接發布（scripts/social/direct-core.mjs，2026-12-31）；另外只有 Repo Variable SOCIAL_AUTO_TOPICS
 #   明確列出、且 manifest 標記 autoPublish＋verified 者才直接發布。見 docs/SOCIAL_SOP.md 第九節。
 # 匯入後執行審核通知（scripts/social/notify-review.mjs）：所有來源新的待審貼文（排程素材、中控台送審、電子報送審、Vlog、手動新增）以 Email＋LINE 通知 Allen。
 #
@@ -115,7 +116,7 @@ jobs:
           node-version: 24
       - name: 行為測試
         run: |
-          node --test scripts/mail/mail.test.mjs scripts/social/publish.test.mjs scripts/social/youtube.test.mjs scripts/social/podcast.test.mjs scripts/social/ingest.test.mjs scripts/social/bridge.test.mjs scripts/social/uploads.test.mjs scripts/social/reels.test.mjs scripts/podcast/show-feed.test.mjs scripts/ytnotes/progress.test.mjs scripts/podnotes/slot.test.mjs scripts/ytnotes/slot.test.mjs
+          node --test scripts/mail/mail.test.mjs scripts/social/publish.test.mjs scripts/social/youtube.test.mjs scripts/social/podcast.test.mjs scripts/social/ingest.test.mjs scripts/social/direct.test.mjs scripts/social/bridge.test.mjs scripts/social/uploads.test.mjs scripts/social/reels.test.mjs scripts/podcast/show-feed.test.mjs scripts/ytnotes/progress.test.mjs scripts/podnotes/slot.test.mjs scripts/ytnotes/slot.test.mjs
           python3 -m unittest scripts/ytnotes/test_progress.py scripts/ytnotes/test_channels.py scripts/ytnotes/test_podcast.py
       - name: 安裝 firebase-admin、sharp、googleapis、nodemailer
         run: npm install --no-save --no-audit --no-fund firebase-admin@13 sharp@0.34 googleapis@144 nodemailer@6

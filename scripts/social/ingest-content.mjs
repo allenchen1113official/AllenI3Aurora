@@ -9,6 +9,7 @@
       推回 content 分支，以 commit SHA 組成不會變動的 raw.githubusercontent.com 網址
    4. 建立／更新 aurora_social_posts/cs_<topic>_<YYYYMMDD>：
         一般主題 → 草稿，等後台「PilotOne 審核」核准
+        中控台「發布設定」設為直接發布的類別、且品質檢查全過（direct-core.mjs）→ 直接核准；沒過 → 草稿並記原因 autoHold
         SOCIAL_AUTO_TOPICS 內且 autoPublish＋verified → 直接核准、立即發布（2026-11-18 起預設全部人工審核）
    5. 把今天／昨天各主題的貼文狀態寫到 ops/ingest_log/<YYYYMMDD>.json（給巡檢 Agent 讀）
 
@@ -25,6 +26,7 @@ import { join, basename, extname } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { taipeiDays, validateManifest, isAutoPublish, buildPost, planIngest, DELETED_REASON, postSummary, docIdOf, KNOWN_TOPICS, DEFAULT_AUTO_TOPICS, topicInfo } from "./ingest-core.mjs";
+import { DIRECT_DOC, DIRECT_BY, normalizeDirect, isDirect, directIssues, directScheduledAt, aiMarksIn } from "./direct-core.mjs";
 
 const COLL = "aurora_social_posts";
 const env = (n) => (process.env[n] || "").trim();
@@ -38,6 +40,15 @@ async function toJpeg(src, dst) {
     const buf = await sharp(src).flatten({ background: "#ffffff" }).jpeg({ quality, mozjpeg: true }).toBuffer();
     if (buf.length <= MAX_JPEG || quality === 66) { writeFileSync(dst, buf); return; }
   }
+}
+
+/* 直接發布的品質檢查用：讀轉檔後成品的尺寸與殘留標記；讀不到回傳 null（檢查會判定沒過） */
+async function inspectJpeg(path) {
+  try {
+    const sharp = (await import("sharp")).default;
+    const { width, height } = await sharp(path).metadata();
+    return { width, height, marks: aiMarksIn(readFileSync(path)) };
+  } catch { return null; }
 }
 
 const git = (dir, ...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8" }).trim();
@@ -54,13 +65,14 @@ async function main() {
   }
 
   /* Firestore（dry-run 且沒有服務帳戶時只做驗證） */
-  let col = null;
+  let col = null, db = null;
   const sa = env("FIREBASE_SERVICE_ACCOUNT");
   if (sa) {
     const { initializeApp, cert, getApps } = await import("firebase-admin/app");
     const { getFirestore } = await import("firebase-admin/firestore");
     if (!getApps().length) initializeApp({ credential: cert(JSON.parse(sa)) });
-    col = getFirestore().collection(COLL);
+    db = getFirestore();
+    col = db.collection(COLL);
   } else if (!dryRun) {
     console.log("::warning::未設定 FIREBASE_SERVICE_ACCOUNT，素材匯入略過。");
     return;
@@ -121,7 +133,23 @@ async function main() {
       results.push({ id, topic: f.topic, date: f.ymd, status: "invalid", errors: ["圖卡轉檔失敗：" + e.message] });
       continue;
     }
-    toWrite.push({ f, m, v, id, plan, jpgName, autoOk: isAutoPublish(m, auto) });
+    toWrite.push({ f, m, v, id, plan, jpgName, pub, existing, autoOk: isAutoPublish(m, auto), direct: false, hold: [] });
+  }
+
+  /* 免審直發：管理者在中控台「發布設定」選為直接發布的類別（有新素材才讀設定；讀不到＝全部人工審核） */
+  let directSet = null;
+  if (db && toWrite.length) {
+    try { const s = await db.doc(DIRECT_DOC).get(); directSet = s.exists ? s.data() : null; }
+    catch (e) { console.log(`::warning::讀取直接發布設定失敗，本輪全部改送人工審核：${e.message}`); }
+  }
+  for (const w of toWrite) {
+    if (!isDirect(directSet, w.f.topic)) continue;
+    const images = {};
+    for (const img of new Set(Object.values(w.v.channels).flatMap((c) => c.images))) images[img] = await inspectJpeg(join(w.pub, w.jpgName(img)));
+    w.hold = directIssues({ m: w.m, channels: w.v.channels, images, existing: w.existing });
+    w.direct = !w.hold.length;
+    w.autoOk = w.direct;
+    if (w.hold.length) console.log(`::warning::[${w.f.topic}/${w.f.ymd}] 設定為直接發布，但品質檢查未過，改送人工審核：${w.hold.join("；")}`);
   }
 
   /* 推送 JPEG 到 content 分支，取得 commit SHA（網址固定不變，平台快取不會拿到舊圖） */
@@ -141,9 +169,10 @@ async function main() {
     const urlOf = (img) => `https://raw.githubusercontent.com/${repo}/${sha}/content/${w.f.topic}/${w.f.ymd}/_publish/${encodeURIComponent(w.jpgName(img))}`;
     // Podcast 音檔直接放在 content 分支時（非 Drive 指標）：排程器從 raw 網址下載
     const rawOf = (name) => `https://raw.githubusercontent.com/${repo}/${sha}/content/${w.f.topic}/${w.f.ymd}/${encodeURIComponent(name)}`;
-    const doc = buildPost(w.m, w.f, w.v.channels, { urlOf, rawOf, auto: w.autoOk, nowIso });
+    const doc = buildPost(w.m, w.f, w.v.channels, { urlOf, rawOf, auto: w.autoOk, nowIso, hold: w.hold,
+      ...(w.direct ? { by: DIRECT_BY, scheduledAt: directScheduledAt(directSet), notify: normalizeDirect(directSet).notify } : {}) });
     if (w.plan.action === "update") delete doc.createdAt;
-    const how = w.autoOk ? "自動發布（已核准）" : "草稿，待後台審核";
+    const how = w.direct ? "直接發布（免人工核准）" : w.autoOk ? "自動發布（已核准）" : "草稿，待後台審核";
     if (dryRun) {
       console.log(`${tag} DRY-RUN 將${w.plan.action === "create" ? "建立" : "更新"} ${w.id}：${how}；` +
         Object.entries(w.v.channels).map(([c, x]) => c === "pc" ? `pc 音檔 ${x.audio}${x.stub ? "（Drive）" : ""}／${[...x.caption].length} 字` : `${c} ${x.images.length} 張圖／${[...x.caption].length} 字`).join("，"));
@@ -152,7 +181,7 @@ async function main() {
       snapCache.delete(w.id); // 剛寫入，紀錄要讀新版
       console.log(`${tag} 已${w.plan.action === "create" ? "建立" : "更新"} ${w.id}：${how}`);
     }
-    results.push({ id: w.id, topic: w.f.topic, date: w.f.ymd, status: w.plan.action === "create" ? "created" : "updated", auto: w.autoOk, producedAt: w.m.producedAt || null,
+    results.push({ id: w.id, topic: w.f.topic, date: w.f.ymd, status: w.plan.action === "create" ? "created" : "updated", auto: w.autoOk, ...(w.hold.length ? { hold: w.hold } : {}), producedAt: w.m.producedAt || null,
       title: String(w.m.title || "").trim(), channels: Object.keys(w.v.channels) });
   }
 

@@ -59,6 +59,8 @@ export function skipReason(id, post, now = Date.now()) {
   if (!post.queueState || post.queueState === "draft") return "來源貼文尚未核准";
   if (!["pending", "done"].includes(post.queueState)) return "非排程中／已發布";
   if (!["approved", "publishing", "scheduled", "published"].includes(fb.state)) return "FB 未核准或已結案";
+  // 免審直發的貼文緩衝期內可能被撤回：等 FB 真的發出去才產片，避免來源撤回了 Reels 還照發
+  if (post.review && post.review.by === "auto:direct" && fb.state !== "published") return "免審直發貼文尚未發布";
   if (fb.state === "published" && !(now - ms(fb.publishedAt) <= REEL_LATE_MS)) return "發布超過 24 小時";
   const approved = ms(post.review && post.review.approvedAt);
   const from = Number.isFinite(approved) ? approved : ms(post.createdAt);

@@ -303,7 +303,7 @@ social-publish.yml（常駐輪詢：每 2 分鐘發文、每 6 分鐘匯入）
 | 驗證 | 資料夾日期＝`date`；每份文案含當日 `YYYY/MM/DD`；IG ≤ 2,200 字元、hashtag ≤ 30、必須有圖；Threads ≤ 500 字元；圖片 PNG／JPEG 且存在；IG／FB ≤ 10 張、Threads ≤ 20 張。不合格不建立貼文，原因寫進 workflow log 與 `ops/ingest_log` |
 | 文件 id | `cs_<topic>_<YYYYMMDD>`，同一天同主題只有一筆 |
 | 重產 | `producedAt` 變更且三平台都還是草稿／失敗 → 更新內容；已核准、發布中或已發布 → 不覆蓋 |
-| 自動發布 | 主題在 Repo Variable `SOCIAL_AUTO_TOPICS`（2026-11-18 起預設不設＝全部人工審核）且 manifest `autoPublish`、`verified` 都是 `true` |
+| 自動發布 | 主題在 Repo Variable `SOCIAL_AUTO_TOPICS`（2026-11-18 起預設不設＝全部人工審核）且 manifest `autoPublish`、`verified` 都是 `true`；或在中控台「發布設定」設為直接發布（第九之七節） |
 | 圖卡網址 | 轉 JPEG 後存 `content/<topic>/<YYYYMMDD>/_publish/`，網址為 `https://raw.githubusercontent.com/<repo>/<commit SHA>/…`（以 SHA 固定，平台不會抓到舊圖）|
 | 多圖 | 頻道欄位 `imageUrls`（陣列）優先於貼文 `imageUrl`；FB 以 `attached_media` 組多圖貼文，IG／Threads 為輪播容器 |
 | 編修 | 後台「PilotOne 審核」可改文字與核准；各平台圖卡列在圖片欄下方，圖片網址欄只作縮圖 |
@@ -451,7 +451,29 @@ PilotOne 審核（admin/pilotone/#review）── 核准 ──→ aurora_ops_re
 - 手動新增的 Reels（中控台表單、`content/_manual_reels/`）沒有來源文章可審，仍需在 PilotOne 核准。
 - 想暫停：PilotOne 中控台「Reels」分頁關閉自動產生。
 
+## 九之七、排程貼文直接發布（免人工核准，2026-12-31 起）
+
+位置：PilotOne 中控台 →「發布設定」（`admin/pilotone/#publish`）。上線時總開關是關閉的，全部類別維持人工核准。
+
+1. 開啟「排程貼文直接發布」總開關，逐類別（或整組）選「直接發布」，按「儲存設定」。
+2. 發布時機：立即，或緩衝 10／30 分鐘。緩衝期內三個平台都不會送出，可到「發文審核 → 排程中」撤回。
+3. 之後匯入的新素材先過品質檢查，全過就直接發布；沒過會改送人工審核，原因寫在審核列表、審核頁與通知信。已在待審核的貼文不受影響。
+
+| 品質檢查 | 沒過的情況 |
+|---|---|
+| 來源 | manifest `verified` 不是 `true`；沒有 `producedAt`，或產出超過 6 小時；同一則先前被退回或封存 |
+| 文案 | 含 `NaN`、`undefined`、`{{ }}`、TODO 等未完成字樣或隱形字元；股市類任一平台缺投資免責聲明 |
+| 圖卡 | 讀不到、短邊小於 320、IG 比例超出 4:5～1.91:1、發布用 JPEG 殘留 C2PA 等 AI 標記 |
+
+- 檢查的是格式與完整性，不查證數字與觀點。
+- 平台層級的「自動發布設定」（審核頁）優先：關閉的平台不會送，仍需手動發布。
+- 到期後 6 小時內送不出去（例如 Token 失效）就標為失敗，不再自動補發。
+- 艾倫極光週報、月報、台股大戶籌碼週報、營收三升選股發布後，會照既有機制寄信給訂閱讀者。
+- 臨時全部停用：關閉總開關並儲存；已核准、還沒送出的貼文請另外撤回。
+
 ## 十、測試
+
+直接發布（類別、品質檢查、緩衝、通知）：`node --test scripts/social/direct.test.mjs`。
 
 YouTube 客戶端（token 換發、可續傳上傳、錯誤分類）：`node --test scripts/social/youtube.test.mjs`。
 

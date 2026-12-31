@@ -9,11 +9,13 @@
               收件人 PILOTONE_NOTIFY_EMAIL（預設 allenchen1113.official@gmail.com）
      - LINE：LINE Messaging API push（LINE_CHANNEL_TOKEN＋LINE_USER_ID）
    已通知的記在 aurora_social_meta/review_notify（各管道分開記）；某管道寄送失敗不記帳，下一輪自動重試。
+   免審直發的貼文（direct-core.mjs，2026-12-31）全部平台有結果後，另寄一封「已直接發布」結果通知，共用同一份帳本。
    未設定的管道自動略過；失敗只發警告，不影響發文。SOCIAL_DRY_RUN=1 時只印出內容、不寄不記。
    （Claude 推播由 Mac mini 上的發文排程在送審後發出，不在這裡。）
    ===================================================================== */
-import { pendingNotices, markSent, seedLedger, buildReviewMessage, lineText, scanSince, shouldAdvanceScan } from "./notify-core.mjs";
+import { pendingNotices, markSent, seedLedger, buildReviewMessage, buildDirectMessage, directResultOf, isDirectPost, lineText, scanSince, shouldAdvanceScan } from "./notify-core.mjs";
 import { createSmtpMailer } from "../mail/adapters.mjs";
+import { autoOffChannels } from "./core.mjs";
 
 const env = (n) => (process.env[n] || "").trim();
 const COLL = "aurora_social_posts";
@@ -66,23 +68,30 @@ async function main() {
   }
   let sent = ledSnap.data().sent || {};
   const todo = pendingNotices(posts, sent, { channels, now });
-  if (!channels.some((c) => todo[c].length)) { await advance(false); console.log(`審核通知：沒有新的待審貼文（掃描 ${posts.length} 筆異動）。`); return; }
+  // 免審直發的發布結果；有這種貼文才讀平台開關（關閉自動發布的平台不必等）
+  let autoOff = [];
+  if (posts.some((p) => isDirectPost(p.data))) {
+    try { const s = await db.doc("aurora_social_meta/publish_settings").get(); autoOff = autoOffChannels(s.exists ? s.data() : null); } catch { /* 當成全部開啟 */ }
+  }
+  const direct = pendingNotices(posts, sent, { channels, now, pick: (id, d) => directResultOf(id, d, autoOff) });
+  if (!channels.some((c) => todo[c].length || direct[c].length)) { await advance(false); console.log(`審核通知：沒有新的待審貼文（掃描 ${posts.length} 筆異動）。`); return; }
 
   const done = [];
-  for (const c of channels) {
-    const items = todo[c];
+  let tried = 0;
+  for (const c of channels) for (const [items, build, what] of [[todo[c], buildReviewMessage, "審核通知"], [direct[c], buildDirectMessage, "直接發布結果"]]) {
     if (!items.length) continue;
-    const msg = buildReviewMessage(items);
-    if (dryRun) { console.log(`審核通知 DRY-RUN（${c}）：\n主旨：${msg.subject}\n${msg.text}`); continue; }
+    const msg = build(items);
+    if (dryRun) { console.log(`${what} DRY-RUN（${c}）：\n主旨：${msg.subject}\n${msg.text}`); continue; }
+    tried++;
     try {
       await senders[c](msg);
       sent = markSent(sent, items, c, now);
       // 寄出後立刻記帳：萬一後續步驟失敗也不會重寄
       await ledRef.update({ sent, updatedAt: new Date().toISOString() });   // update：整個 sent 換新（清掉過期紀錄），保留 scanAt
-      done.push(`${c === "email" ? "Email" : "LINE"} ${items.length} 則`);
-    } catch (e) { console.log(`::warning::審核通知 ${c === "email" ? "Email" : "LINE"} 寄送失敗（下一輪重試）：${e.message}`); }
+      done.push(`${what} ${c === "email" ? "Email" : "LINE"} ${items.length} 則`);
+    } catch (e) { console.log(`::warning::${what} ${c === "email" ? "Email" : "LINE"} 寄送失敗（下一輪重試）：${e.message}`); }
   }
-  await advance(done.length < channels.filter((c) => todo[c].length).length);   // 有管道失敗就不推進，下一輪仍掃得到
+  await advance(done.length < tried);   // 有管道失敗就不推進，下一輪仍掃得到
   if (!dryRun) console.log(`審核通知：已送出 ${done.length ? done.join("、") : "（無，全部失敗）"}`);
 }
 
