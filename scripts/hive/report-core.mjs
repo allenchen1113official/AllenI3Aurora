@@ -131,7 +131,8 @@ export function signupFunnel(rows) {
   return [...by.values()].sort((a, b) => b.sent - a.sent || b.confirmed - a.confirmed);
 }
 
-const SITE_LABEL = { "": "首頁", index: "首頁", podcast: "Podcast", vlog: "Vlog", ytnotes: "常看 YouTube 重點筆記" };
+const SITE_LABEL = { "": "首頁", index: "首頁", podcast: "Podcast", vlog: "Vlog", ytnotes: "常看 YouTube 重點筆記",
+  "sunzi-cards": "先勝而後持盈保泰圖卡", tennovaq: "TENNOVAQ", "atomic-habits": "原子習慣筆記", "naval-almanack": "納瓦爾寶典筆記" };
 const LEGAL = new Set(["privacy", "terms", "data-deletion"]);
 /** 各欄目的瀏覽量（欄目頁與各期文章頁合計），多到少 */
 export function pageGroups(pages) {
