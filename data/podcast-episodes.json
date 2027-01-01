@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T16:40:35.435Z",
+ "updatedAt": "2027-01-01T01:11:20.133Z",
  "items": [
   {
    "show": "財經一路發",
@@ -47,12 +47,12 @@
   },
   {
    "show": "Lex Fridman Podcast",
-   "title": "#507 – Anthropic, Claude, Claude Code, AI Agents & the Future of Programming",
-   "date": "2026.12.21",
-   "duration": "2h 40m",
+   "title": "#508 – AI Breaking Cryptography, Encryption, Security, Hacking, Spying & Privacy",
+   "date": "2027.01.01",
+   "duration": "2h 48m",
    "tone": "illumination",
-   "url": "https://lexfridman.com/boris-cherny-katelyn-lesse/?utm_source=rss&utm_medium=rss&utm_campaign=boris-cherny-katelyn-lesse",
-   "summary": "Boris Cherny is the creator & lead of Claude Code at Anthropic. Katelyn Lesse leads Claude platform engineering at Anthropic.\nBoris’s X:\nKatelyn’s X:\nBoris’s Website:\nKatelyn’s Website:\nClaude:\nClaude Code:\nAnthropic:",
+   "url": "https://lexfridman.com/bruce-schneier/?utm_source=rss&utm_medium=rss&utm_campaign=bruce-schneier",
+   "summary": "Bruce Schneier is a legendary cryptographer and security expert, and author of many books, including A Hacker’s Mind and his classic book, Applied Cryptography. For more than 30 years, he has been studying how systems get broken and how to make them more secu…",
    "status": "published",
    "source": "rss"
   },
