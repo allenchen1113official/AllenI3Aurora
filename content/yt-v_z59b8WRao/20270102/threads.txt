@@ -1,0 +1,12 @@
+只要 1 句話，Claude 用免費 Bloodshot 生成 3D 影片：4 大能力與 1 個限制
+艾倫極光報報 ALLEN I³ AURORA BRIEF｜常看 YouTube 重點筆記 2027/01/02
+📺 影片來源：Duncan Rogoff | Learn Claude Code〈這個免費 Repo 把 Claude 變成電影工作室（B〉
+
+① Bloodshot 是免費 GitHub 專案，由 Claude 寫程式，再由它把程式轉成 3D 影片，不用攝影機也不用 AI 影片生成器。
+② 安裝只要在 Claude Code 貼上一句話加連結，並要求 Claude 先讀它的 skill file。
+③ 建議第一支先做 5 秒單一物件鏡頭，並要求 Claude 先出一張靜態圖，確認後再渲染。
+
+💡 一句話總結：Bloodshot 讓人用對話指揮 Claude 寫程式做出穩定可控的 3D 影片，但仍慢且在早期階段。
+
+原片：https://www.youtube.com/watch?v=v_z59b8WRao
+#YouTube重點筆記
