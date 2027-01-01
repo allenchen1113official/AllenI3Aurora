@@ -22,8 +22,8 @@
       }
     },
     {
-      "id": "cs_yt-7act2C9Vwm0_20270101",
-      "topic": "yt-7act2C9Vwm0",
+      "id": "cs_noon_20270101",
+      "topic": "noon",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -38,6 +38,26 @@
       "th": {
         "state": "draft",
         "url": null,
+        "error": null
+      }
+    },
+    {
+      "id": "cs_yt-7act2C9Vwm0_20270101",
+      "topic": "yt-7act2C9Vwm0",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118968289524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dho0AaEjXQg/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/Dho0A7kESyv",
         "error": null
       }
     },
@@ -158,6 +178,20 @@
       ]
     },
     {
+      "id": "cs_noon_20270101",
+      "topic": "noon",
+      "date": "20270101",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2027-01-01T11:34:35+08:00",
+      "title": "13 則新年首日必讀：Grok 5 登場、美股封關連 4 跌，2027 開局該盯哪 3 個訊號？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-7act2C9Vwm0_20270101",
       "topic": "yt-7act2C9Vwm0",
       "date": "20270101",
@@ -242,5 +276,5 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T02:37:01.570Z"
+  "generatedAt": "2027-01-01T03:47:44.931Z"
 }
