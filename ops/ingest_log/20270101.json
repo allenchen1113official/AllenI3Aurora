@@ -24,6 +24,26 @@
     {
       "id": "cs_noon_20270101",
       "topic": "noon",
+      "queueState": "done",
+      "fb": {
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122118973659524851",
+        "error": null
+      },
+      "ig": {
+        "state": "published",
+        "url": "https://www.instagram.com/p/Dho6LV1CezU/",
+        "error": null
+      },
+      "th": {
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/Dho6OLfF8lg",
+        "error": null
+      }
+    },
+    {
+      "id": "cs_fin-prebrief-1231_20270101",
+      "topic": "fin-prebrief-1231",
       "queueState": "draft",
       "fb": {
         "state": "draft",
@@ -178,6 +198,20 @@
       ]
     },
     {
+      "id": "cs_fin-prebrief-1231_20270101",
+      "topic": "fin-prebrief-1231",
+      "date": "20270101",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2027-01-01T12:19:08+08:00",
+      "title": "12/31 盤前速報補上 3 組數字：台指期夜盤跌 720 點，早上的版本沒寫到",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_noon_20270101",
       "topic": "noon",
       "date": "20270101",
@@ -276,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T03:47:44.931Z"
+  "generatedAt": "2027-01-01T04:21:17.648Z"
 }
