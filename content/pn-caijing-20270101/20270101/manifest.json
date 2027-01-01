@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-caijing-20270101",
+  "date": "2027-01-01",
+  "title": "2027台股高點看5.2～5.7萬？3大關鍵＋AI族群一次看懂",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=caijing-20270101#pn-caijing-20270101",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_caijing-20270101_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_caijing-20270101_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_caijing-20270101_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2027-01-01T20:39:53+08:00"
+}
