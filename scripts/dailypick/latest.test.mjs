@@ -239,3 +239,18 @@ test("appendHistoryText：接在尾端、既有內容原樣保留", () => {
   assert.equal(JSON.parse(appendHistoryText("[]\n", [{ code: "1" }])).length, 1);
   assert.equal(appendHistoryText(HIST_TXT, []), HIST_TXT);
 });
+
+test("補發送審包（content/fin-dailypick-<原日期>/<補發日>/）：當日資料夾沒有圖卡時採用，當日有圖卡時不採用", () => {
+  const r = { date: "2026-12-26", code: "2603", name: "長榮", score: 73.7, light: "綠燈", rating: "偏多", folder: "daily_pick/20261226" };
+  const re = (day) => `content/fin-dailypick-20261226/${day}/`;
+  const tree = [re("20261228") + "2603_FB_1200x630_20261226.png", re("20261228") + "fb.txt", re("20261230") + "2603_FB_1200x630_20261226.png", re("20261230") + "fb.txt"];
+  const readText = (p) => (p === re("20261230") + "fb.txt" ? "長榮（2603）收 256.0 元（-0.19%），綜合評分 73.7／100" : "");
+  const p = buildPick(r, { tree, readText, repo: "o/r" });
+  assert.equal(p.cards.length, 1);
+  assert.match(p.cards[0].url, /fin-dailypick-20261226\/20261230\/2603_FB/);   // 多次補發取最新
+  assert.equal(p.close, 256);
+  assert.match(buildLatest({ history: [r], tree, readText, repo: "o/r" }).history[0].cover, /fin-dailypick-20261226/);
+  const both = [...tree, "content/dailypick/20261226/2603_FB_1200x630_20261226.png"];
+  assert.match(buildPick(r, { tree: both, readText, repo: "o/r" }).cards[0].url, /content\/dailypick\/20261226\//);
+  assert.equal(buildPick({ ...r, code: "2609" }, { tree, readText, repo: "o/r" }).cards.length, 0);   // 不帶別檔的圖卡
+});

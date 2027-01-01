@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { buildLatest, buildPick, pickId, PICK_ID_RE, focusItem, insertFocus, CONTENT_ROOT, missingRecords, appendHistoryText } from "./latest-core.mjs";
+import { buildLatest, buildPick, pickId, PICK_ID_RE, focusItem, insertFocus, CONTENT_ROOT, REISSUE_PREFIX, missingRecords, appendHistoryText } from "./latest-core.mjs";
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -41,7 +41,11 @@ try { historyText = readFileSync(HISTORY, "utf8"); history = JSON.parse(historyT
 catch (e) { console.error(`讀不到 ${HISTORY}（${e.message}）→ 不更新。`); process.exit(0); }
 
 let tree = [];
-try { tree = git("ls-tree", "-r", "--name-only", REF, CONTENT_ROOT + "/").split("\n").filter(Boolean); }
+try {
+  // 含補發送審包 content/fin-dailypick-<原日期>/（pickPkg 在當日資料夾沒有圖卡時退回這裡）。
+  const reissue = git("ls-tree", "-d", "--name-only", REF, "content/").split("\n").filter((d) => d.startsWith(REISSUE_PREFIX)).map((d) => d + "/");
+  tree = git("ls-tree", "-r", "--name-only", REF, CONTENT_ROOT + "/", ...reissue).split("\n").filter(Boolean);
+}
 catch { console.error(`讀不到 ${REF} 的 ${CONTENT_ROOT}/（尚未 fetch content 分支？）→ 只用分析紀錄摘要。`); }
 const readText = (path) => { try { return tree.includes(path) ? git("show", `${REF}:${path}`) : ""; } catch { return ""; } };
 

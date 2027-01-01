@@ -94,8 +94,7 @@ export function lightTone(light) {
 
 /* 由 content 分支檔案清單挑出某日送審包的圖卡網址（優先 ingest 轉好的 _publish/*.jpg，
    沒有才用原始 PNG）。順序依 manifest 的 fb.images；無 manifest 時依檔名排序（FB 總覽在前）。 */
-export function pickCards({ ymd, tree, manifest, repo, ref = "content" }) {
-  const dir = `${CONTENT_ROOT}/${ymd}/`;
+export function pickCards({ ymd, tree, manifest, repo, ref = "content", dir = `${CONTENT_ROOT}/${ymd}/` }) {
   const have = new Set((tree || []).filter((p) => p.startsWith(dir)).map((p) => p.slice(dir.length)));
   let names = [];
   try { names = (manifest && manifest.platforms && manifest.platforms.fb && manifest.platforms.fb.images) || []; } catch { names = []; }
@@ -195,13 +194,26 @@ export const pickId = (r) => `${pkgYmd(r)}-${String((r && r.code) || "")}`;
 export const pickUrl = (id) => `${PAGE_URL}?id=${encodeURIComponent(id)}`;
 export const PICK_ID_RE = /^\d{8}-[0-9A-Z]{4,6}$/;
 
-/* 某檔的送審包（圖卡）；送審包必須是同一檔（避免補產出時日期資料夾與分析紀錄對不上）。 */
+/* 補發送審包的資料夾：事後補發走理財專題管線，放在 content/fin-dailypick-<原日期>/<補發日>/，
+   不在 content/dailypick/<原日期>/（2026-12-28 補發欣興、華碩、長榮，前台因此缺圖卡）。多次補發取最新一次。 */
+export const REISSUE_PREFIX = "content/fin-dailypick-";
+export function reissueDirs(ymd, tree = []) {
+  const re = new RegExp(`^${REISSUE_PREFIX}${ymd}/\\d{8}/`);
+  return [...new Set((tree || []).map((p) => (p.match(re) || [])[0]).filter(Boolean))].sort().reverse();
+}
+
+/* 某檔的送審包（圖卡）；送審包必須是同一檔（避免補產出時日期資料夾與分析紀錄對不上）。
+   先找當日送審包，沒有該檔圖卡才退回補發送審包。dir＝實際採用的資料夾。 */
 export function pickPkg(r, { tree = [], readText = () => "", repo = "allenchen1113official/AllenI3Aurora", ref = "content" } = {}) {
   const ymd = pkgYmd(r);
-  let manifest = null;
-  try { const t = readText(`${CONTENT_ROOT}/${ymd}/manifest.json`); manifest = t ? JSON.parse(t) : null; } catch { manifest = null; }
-  const cards = pickCards({ ymd, tree, manifest, repo, ref }).filter((c) => decodeURIComponent(c.url).includes(`/${r.code}_`));
-  return { ymd, cards };
+  const main = `${CONTENT_ROOT}/${ymd}/`;
+  for (const dir of [main, ...reissueDirs(ymd, tree)]) {
+    let manifest = null;
+    try { const t = readText(`${dir}manifest.json`); manifest = t ? JSON.parse(t) : null; } catch { manifest = null; }
+    const cards = pickCards({ ymd, tree, manifest, repo, ref, dir }).filter((c) => decodeURIComponent(c.url).includes(`/${r.code}_`));
+    if (cards.length) return { ymd, dir, cards };
+  }
+  return { ymd, dir: main, cards: [] };
 }
 
 /* 分析紀錄的摘要欄位。 */
@@ -220,7 +232,7 @@ export function pickBase(r) {
 export function buildPick(r, { tree = [], readText = () => "", repo = "allenchen1113official/AllenI3Aurora", ref = "content" } = {}) {
   const p = pickPkg(r, { tree, readText, repo, ref });
   let cap = parseFbCaption("");
-  if (p.cards.length) { try { cap = parseFbCaption(readText(`${CONTENT_ROOT}/${p.ymd}/fb.txt`)); } catch { /* 留空 */ } }
+  if (p.cards.length) { try { cap = parseFbCaption(readText(`${p.dir}fb.txt`)); } catch { /* 留空 */ } }
   const id = pickId(r);
   const l = Object.assign(pickBase(r), {
     id, link: pickUrl(id),
