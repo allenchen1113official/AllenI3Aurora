@@ -44,7 +44,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node scripts/dailypick/update-queue.mjs --today "$(TZ=Asia/Taipei date +%Y-%m-%d)"
           if [[ -n "$(git status --porcelain data/dailypick)" ]]; then
-            git add data/dailypick/queue.json data/dailypick/queue.csv
+            git add data/dailypick/queue.json data/dailypick/queue.csv data/dailypick/cache
             git commit -q -m "chore(dailypick): 更新個股分析順序清單 [skip ci]"
             # 清單是整份重產的檔案：rebase 衝突時以本次產出為準（-X theirs＝正在重放的本次 commit）。
             ok=""

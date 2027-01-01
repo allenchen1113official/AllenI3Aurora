@@ -25,18 +25,49 @@ const API = {
 };
 const OVERRIDES_URL = "https://firestore.googleapis.com/v1/projects/alleni3aurora/databases/(default)/documents/aurora_dailypick/overrides";
 
-async function getJson(url, tries = 3) {
+// 櫃買中心 OpenAPI 偶爾回 HTTP 525／連線中斷（12/22、12/23 兩次失敗皆此因），故加逾時並拉長重試間隔。
+async function getJson(url, tries = 5) {
   for (let i = 1; i <= tries; i++) {
     try {
-      const r = await fetch(url, { headers: { accept: "application/json", "user-agent": "AllenI3Aurora-dailypick/1.0" } });
+      const r = await fetch(url, {
+        headers: { accept: "application/json", "user-agent": "AllenI3Aurora-dailypick/1.0" },
+        signal: AbortSignal.timeout(60_000),
+      });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return await r.json();
     } catch (e) {
       console.warn(`[${i}/${tries}] ${url} 失敗：${e.message}`);
-      if (i < tries) await new Promise((r) => setTimeout(r, 5000 * i));
+      if (i < tries) await new Promise((r) => setTimeout(r, 10_000 * i));
     }
   }
   throw new Error("無法取得 " + url);
+}
+
+// 公司基本資料（上市：股數／簡稱／產業；上櫃：簡稱／產業）變動很慢：取得成功就存一份精簡快取，
+// 下次 API 失敗時改用快取，不讓整個排程因一支基本資料 API 失敗而中斷。行情（收盤價）不快取，失敗仍視為失敗。
+const CACHE = join(OUT, "cache");
+const SLIM = {
+  twseCompanies: ["公司代號", "公司簡稱", "產業別", "上市日期", "已發行普通股數或TDR原股發行股數"],
+  tpexCompanies: ["SecuritiesCompanyCode", "CompanyAbbreviation", "SecuritiesIndustryCode", "DateOfListing"],
+};
+async function getCompanies(key, url) {
+  const file = join(CACHE, key + ".json");
+  try {
+    const data = await getJson(url);
+    if (Array.isArray(data) && data.length > 100) {
+      mkdirSync(CACHE, { recursive: true });
+      const slim = data.map((c) => Object.fromEntries(SLIM[key].map((f) => [f, c[f]])));
+      writeFileSync(file, JSON.stringify(slim) + "\n");
+    }
+    return data;
+  } catch (e) {
+    const cached = readJson(file, null);
+    if (Array.isArray(cached) && cached.length) {
+      console.warn(`${key} 改用快取（${cached.length} 筆）：${e.message}`);
+      return cached;
+    }
+    throw e;
+  }
 }
 const readJson = (p, d) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return d; } };
 
@@ -58,7 +89,7 @@ async function loadOverrides() {
 async function main() {
   const src = offline
     ? Object.fromEntries(Object.keys(API).map((k) => [k, readJson(join(offline, k + ".json"), [])]))
-    : Object.fromEntries(await Promise.all(Object.entries(API).map(async ([k, u]) => [k, await getJson(u)])));
+    : Object.fromEntries(await Promise.all(Object.entries(API).map(async ([k, u]) => [k, k in SLIM ? await getCompanies(k, u) : await getJson(u)])));
   const tw = parseTwse(src.twseQuotes, src.twseCompanies);
   const tp = parseTpex(src.tpexQuotes, src.tpexCompanies);
   const universe = [...tw.rows, ...tp.rows];
