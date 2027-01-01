@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_monthly_20270101",
+      "topic": "monthly",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_fin-prebrief-1231_20270101",
       "topic": "fin-prebrief-1231",
       "queueState": "done",
@@ -212,6 +232,20 @@
       ]
     },
     {
+      "id": "cs_monthly_20270101",
+      "topic": "monthly",
+      "date": "20270101",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2027-01-01T14:40:24+08:00",
+      "title": "艾倫極光月報 2026 年 12 月號｜為什麼 12 月 397 則新聞，我只問一句「誰能喊停」？給用 AI 的你",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_noon_20270101",
       "topic": "noon",
       "date": "20270101",
@@ -310,5 +344,5 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T05:31:44.765Z"
+  "generatedAt": "2027-01-01T06:49:13.535Z"
 }
