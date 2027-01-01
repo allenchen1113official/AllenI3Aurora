@@ -18,17 +18,159 @@
     "action": "觀察",
     "id": "20270101-2890",
     "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20270101-2890",
-    "headline": "",
-    "close": null,
-    "chgPct": "",
-    "strongest": null,
-    "weakest": null,
-    "dims": [],
-    "sections": [],
-    "levels": null,
-    "indicators": "",
-    "cards": [],
-    "summary": "永豐金（2890）12 面向健檢：綜合 63.7 分、黃燈・中性，模型判讀「觀察」；品質 72.4／時機 52.6／安全 61.8；資料基準 1/1（週五）收盤，非投資建議。",
+    "headline": "永豐金2890健檢63.7分：基本面 78 分、技術面僅 36 分｜該等什麼訊號？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+    "close": 32.6,
+    "chgPct": "+0.46%",
+    "strongest": {
+      "name": "交易策略與投資適配面",
+      "score": 87.9
+    },
+    "weakest": {
+      "name": "技術面",
+      "score": 36.3
+    },
+    "dims": [
+      {
+        "code": "D01",
+        "name": "基本面",
+        "score": 78.3
+      },
+      {
+        "code": "D02",
+        "name": "籌碼面",
+        "score": 42.8
+      },
+      {
+        "code": "D03",
+        "name": "技術面",
+        "score": 36.3
+      },
+      {
+        "code": "D04",
+        "name": "產業面",
+        "score": 52.2
+      },
+      {
+        "code": "D05",
+        "name": "消息面",
+        "score": 56.8
+      },
+      {
+        "code": "D06",
+        "name": "估值面",
+        "score": 78.1
+      },
+      {
+        "code": "D07",
+        "name": "資金與市場面",
+        "score": 44.8
+      },
+      {
+        "code": "D08",
+        "name": "風險面",
+        "score": 66.1
+      },
+      {
+        "code": "D09",
+        "name": "公司治理面",
+        "score": 87.5
+      },
+      {
+        "code": "D10",
+        "name": "成長動能面",
+        "score": 68
+      },
+      {
+        "code": "D11",
+        "name": "總體經濟與政策面",
+        "score": 47.8
+      },
+      {
+        "code": "D12",
+        "name": "交易策略與投資適配面",
+        "score": 87.9
+      }
+    ],
+    "sections": [
+      {
+        "title": "基本面",
+        "score": 78.3,
+        "points": [
+          "11月營收 57.99 億元，年增 -7.03%、月增 -21.47%",
+          "單季 EPS 0.84 元（去年同季 0.59 元）、累計 2.49 元",
+          "年化 ROE 18.26%、ROA 1.25%（金融業不計毛利率）"
+        ]
+      },
+      {
+        "title": "籌碼面",
+        "score": 42.8,
+        "points": [
+          "近 5 日外資 +30,575 張、投信 -79,880 張、自營商 +8,079 張",
+          "千張大戶 78.27% → 77.74%；融資 3,704 → 4,527 張（20 日 +22.2%）"
+        ]
+      },
+      {
+        "title": "技術面",
+        "score": 36.3,
+        "points": [
+          "月線 35.1、季線 39.97；空頭排列；RSI 36.11",
+          "個股 -14.2%／大盤 -5.9%"
+        ]
+      },
+      {
+        "title": "估值面",
+        "score": 78.1,
+        "points": [
+          "本益比 11.24 倍、淨值比 1.72 倍、殖利率 3.99%",
+          "合理價 39.7＝本益比法 48.9（近四季 EPS 2.92 × 一年本益比中位數 16.8）×30% ＋ 淨值比法 35.7（每股淨值 × 一年淨值比中位數 1.88）×70%"
+        ]
+      },
+      {
+        "title": "市場與風險",
+        "score": null,
+        "points": [
+          "資金與市場面 44.8 分：加權指數 38,835；MA20 38,498、MA60 42,014；20 日 -5.9%",
+          "風險面 66.1 分（越高越安全）：近一年最大回撤 -31.29%"
+        ]
+      }
+    ],
+    "levels": {
+      "fair": 39.65,
+      "entryLow": 31.1,
+      "entryHigh": 32.6,
+      "stop": 29.55,
+      "tp1": 38.7,
+      "target": 44.6
+    },
+    "indicators": "共 117 項指標：官方資料重算 73 項、AI 依公開資訊評估 41 項（圖卡標 ◇）、資料未取得 3 項（不當 0 分）。資料完整度 98%。",
+    "cards": [
+      {
+        "kind": "fb",
+        "label": "總覽（FB 版）",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270101/_publish/2890_FB_1200x630_20270101.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "總覽",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270101/_publish/2890_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20270101.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D01～D04 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270101/_publish/2890_IG_2_D01-D04_1080x1350_20270101.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D05～D08 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270101/_publish/2890_IG_3_D05-D08_1080x1350_20270101.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D09～D12 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270101/_publish/2890_IG_4_D09-D12_1080x1350_20270101.jpg"
+      }
+    ],
+    "summary": "永豐金（2890）12 面向健檢：綜合 63.7 分、黃燈・中性，模型判讀「觀察」；品質 72.4／時機 52.6／安全 61.8；最強 交易策略與投資適配面 87.9 分、最弱 技術面 36.3 分；資料基準 1/1（週五）收盤，非投資建議。",
     "hashtags": "#永豐金 #2890 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
   },
   "history": [
@@ -51,7 +193,7 @@
       "action": "觀察",
       "id": "20270101-2890",
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20270101-2890",
-      "cover": ""
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270101/_publish/2890_FB_1200x630_20270101.jpg"
     },
     {
       "date": "2026-12-31",
@@ -812,5 +954,5 @@
   ],
   "count": 37,
   "page": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html",
-  "updatedAt": "2027-01-01T09:56:23.036Z"
+  "updatedAt": "2027-01-01T10:59:10.306Z"
 }
