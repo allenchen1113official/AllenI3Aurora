@@ -102,6 +102,26 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20270101_20270101",
+      "topic": "pn-caijing-20270101",
+      "queueState": "pending",
+      "fb": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-7act2C9Vwm0_20270101",
       "topic": "yt-7act2C9Vwm0",
       "queueState": "done",
@@ -294,6 +314,20 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20270101_20270101",
+      "topic": "pn-caijing-20270101",
+      "date": "20270101",
+      "status": "created",
+      "auto": true,
+      "producedAt": "2027-01-01T20:39:53+08:00",
+      "title": "2027台股高點看5.2～5.7萬？3大關鍵＋AI族群一次看懂",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-7act2C9Vwm0_20270101",
       "topic": "yt-7act2C9Vwm0",
       "date": "20270101",
@@ -378,5 +412,5 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T11:35:07.206Z"
+  "generatedAt": "2027-01-01T12:46:23.311Z"
 }
