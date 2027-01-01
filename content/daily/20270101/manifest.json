@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "topic": "daily",
+  "date": "2027-01-01",
+  "title": "今日關注動態｜艾倫極光日報 2027/01/01（週五）",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "DailyBrief_Canvas_FB_2027-01-01.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "Threads_Card_2027-01-01.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "Threads_Card_2027-01-01.png"
+      ]
+    }
+  },
+  "producedBy": "trig_01AhPQ5phpLMW8vyKVMnVhuj",
+  "producedAt": "2027-01-01T08:09:46+08:00"
+}
