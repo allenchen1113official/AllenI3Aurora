@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "topic": "fin-prebrief-1231",
+  "date": "2027-01-01",
+  "title": "12/31 盤前速報補上 3 組數字：台指期夜盤跌 720 點，早上的版本沒寫到",
+  "autoPublish": false,
+  "verified": false,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PreBriefFix_FB_2027-01-01.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PreBriefFix_IG_2027-01-01.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PreBriefFix_Threads_2027-01-01.png"
+      ]
+    }
+  },
+  "producedBy": "claude-thread-prebrief-1231-correction",
+  "producedAt": "2027-01-01T12:19:08+08:00"
+}
