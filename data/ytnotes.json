@@ -1,6 +1,56 @@
 {
- "updatedAt": "2026-12-04T10:19:36+08:00",
+ "updatedAt": "2027-01-01T23:57:23+00:00",
  "items": [
+  {
+   "id": "v_z59b8WRao",
+   "title": "這個免費 Repo 把 Claude 變成電影工作室（Bloodshot）",
+   "author": "Duncan Rogoff | Learn Claude Code",
+   "channelUrl": "https://www.youtube.com/channel/UC37JpWP5PxLSma2lh79HU9A",
+   "url": "https://www.youtube.com/watch?v=v_z59b8WRao",
+   "date": "2027-01-01",
+   "duration": "8 分 9 秒",
+   "category": "AI 應用",
+   "headline": "只要 1 句話，Claude 用免費 Bloodshot 生成 3D 影片：4 大能力與 1 個限制",
+   "thumbnail": "https://i.ytimg.com/vi/v_z59b8WRao/hqdefault.jpg",
+   "summary": [
+    "Bloodshot 是免費 GitHub 專案，由 Claude 寫程式，再由它把程式轉成 3D 影片，不用攝影機也不用 AI 影片生成器。",
+    "安裝只要在 Claude Code 貼上一句話加連結，並要求 Claude 先讀它的 skill file。",
+    "建議第一支先做 5 秒單一物件鏡頭，並要求 Claude 先出一張靜態圖，確認後再渲染。",
+    "四大強項是 3D 場景、特效、動態圖形與配樂音效，輸出穩定，同一份程式會得到同樣畫面。",
+    "限制是渲染很慢、專案還很早期，更新後舊作品可能壞掉，速度勝過 Blender 的說法也尚無定論。"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "Bloodshot 是什麼",
+      "note": "免費 GitHub 專案，以程式碼寫電影。Claude 擅長寫程式與看圖修正，所以特別適合搭配。"
+     },
+     {
+      "cue": "怎麼安裝",
+      "note": "在 Claude Code 貼上一句話與連結，要求安裝、檢查並先讀 skill file，Claude 就會自己學會用法。"
+     },
+     {
+      "cue": "第一個鏡頭",
+      "note": "先做 5 秒的單一物件鏡頭，先看一張靜態圖再渲染；不滿意就像導演一樣口頭指示修改。"
+     },
+     {
+      "cue": "四大能力",
+      "note": "擬真 3D 場景、水火煙布料等特效、動態圖形，以及自動對齊畫面的音樂與音效。"
+     },
+     {
+      "cue": "限制與適用",
+      "note": "渲染慢、專案早期、可能因更新壞掉；適合要求一致性的產品與 Logo，不適合單純人物片段。"
+     }
+    ],
+    "summary": "Bloodshot 讓人用對話指揮 Claude 寫程式做出穩定可控的 3D 影片，但仍慢且在早期階段。"
+   },
+   "added": "20270102",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/v_z59b8WRao-20270102_FB.png",
+    "ig": "assets/ytnotes/v_z59b8WRao-20270102_IG.png"
+   }
+  },
   {
    "id": "wcggb08BiX4",
    "title": "Anthropic 剛剛偷偷把什麼放進了你的電腦",
