@@ -1,15 +1,15 @@
 {
-  "ymd": "20261231",
-  "date": "2026.12.31",
-  "dateLabel": "2026/12/31（四）",
+  "ymd": "20270101",
+  "date": "2027.01.01",
+  "dateLabel": "2027/01/01（五）",
   "title": "艾倫極光午報",
   "subtitle": "AI・ITS・水資源・科技・財經",
-  "summary": "【午報】艾倫極光午報｜2026.12.31 聯準會 12 月會議紀要偏鷹，官員全數支持 12 月升息，部分人不排除 2027 年更大幅度升息；美股連三跌，道瓊單日跌約 500 點（美東 12/30 收盤）。",
+  "summary": "【午報】艾倫極光午報｜2027.01.01 AI 模型戰在跨年夜升溫：SpaceX 推出 Grok 5 beta，4 人團隊的 River-1-Base 以 2.66 兆參數開放權重登上 Hacker News 榜首，輝達也宣示要成為「前沿 AI 模型公司」。",
   "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "聯準會 12 月會議紀要偏鷹，官員全數支持 12 月升息，部分人不排除 2027 年更大幅度升息；美股連三跌，道瓊單日跌約 500 點（美東 12/30 收盤）。",
-    "美國《出口管制現代化法案》（ECMA）元旦生效，先進 AI 晶片對中國出口許可全面禁止，美中科技脫鉤再進一步。",
-    "AI 伺服器持續吃掉記憶體產能：蘋果傳已同意三星行動 DRAM 約 30% 漲價，2027 年第一季記憶體價格「DRAM 漲、NAND 跌」兩極化。"
+    "AI 模型戰在跨年夜升溫：SpaceX 推出 Grok 5 beta，4 人團隊的 River-1-Base 以 2.66 兆參數開放權重登上 Hacker News 榜首，輝達也宣示要成為「前沿 AI 模型公司」。",
+    "美股 2026 封關日三大指數齊跌、連 4 黑，S&P 500 全年仍漲 6.1%；聯準會會議紀要暗示 2027 年可能續升息，是新年首要風險。",
+    "基礎設施的「水與電」成為 AI 時代新瓶頸：維吉尼亞郡政府為 Google 資料中心設下每日 200 萬加侖用水上限，加州則因聖嬰風暴面臨洪災。"
   ],
   "sections": [
     {
@@ -18,32 +18,32 @@
       "title": "AI",
       "items": [
         {
-          "title": "SpaceX 被爆曾用 Anthropic 的 AI 訓練 Grok",
-          "text": "《紐約時報》報導，SpaceX 在旗下 Grok 模型的開發過程中曾使用 Anthropic 的模型協助訓練，牽動 AI 業界對模型使用條款與資料來源的爭議。Hacker News 該討論獲約 346 分、258 則留言，屬社群熱議焦點（留言觀點不代表事實）。",
+          "title": "Grok 5 beta 上線：1.8 兆參數 looped transformer，主攻工程與程式",
+          "text": "SpaceX 旗下 xAI 於 12/31 發布 Grok 5 beta，官方稱在自家工程基準領先，但 Artificial Analysis 智慧指數 60 仍低於頁面列出的 Claude Opus 5.6（65）。beta 期間 API 打五折（每百萬 token 輸入 2 美元、輸出 6 美元），前沿模型價格戰持續。",
           "sources": [
             {
-              "name": "The New York Times",
-              "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+              "name": "SpaceX SI",
+              "url": "https://spacexsi.com/news/grok-5"
             }
           ]
         },
         {
-          "title": "美國 ECMA 元旦生效：先進 AI 晶片禁售中國",
-          "text": "《出口管制現代化法案》即使總統不簽署也將於 1 月 1 日成為法律，要求商務部禁止對中國及俄羅斯、伊朗、北韓等「受關注國家」核發先進 AI 晶片出口許可，罰款提高至約 120 萬美元、追訴期延長至 10 年。報導指 H200 等較低階晶片仍可出售，對輝達財報影響有限，但中國可能以稀土出口反制。",
+          "title": "River-1-Base：4 人團隊、60 天訓練出 2.66 兆參數開放權重模型",
+          "text": "River AI 發布稀疏 MoE 模型，每 token 啟用 52.8B 參數、原生 1M 上下文，使用 2,304 張 GB300、訓練成本約 750 萬美元，授權允許商用與蒸餾。基準數字為官方自報、尚未經第三方驗證，但「小團隊做大模型」的成本曲線值得關注；在 HN 獲 378 分。",
           "sources": [
             {
-              "name": "CBS News",
-              "url": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"
+              "name": "River AI",
+              "url": "https://river.ai/river-1-base"
             }
           ]
         },
         {
-          "title": "NSA 點名脆弱加密演算法，AI 被視為加密標準新威脅",
-          "text": "經過數週猜測，美國國安局確認 ECC、DSA 與 Diffie-Hellman 等企業廣泛使用的加密算法存在弱點，並警告 AI 正加速威脅既有加密標準。企業資訊部門後量子密碼（PQC）遷移時程勢必提前，資安股近日也因此走強。",
+          "title": "黃仁勳：輝達要成為「前沿 AI 模型公司」",
+          "text": "黃仁勳在 No Priors 播客表示，輝達除語言模型外已在物理 AI、機器人、自駕、生物模型居前沿，將以開放模型讓夥伴再訓練。這讓輝達與其大客戶 SpaceX／xAI 形成競合關係，PTT 股板元旦也有討論（社群熱議）。",
           "sources": [
             {
-              "name": "Reuters",
-              "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/"
+              "name": "TechSpot",
+              "url": "https://www.techspot.com/news/115117-nvidia-jensen-huang-company-frontier-ai-model-company.html"
             }
           ]
         }
@@ -55,26 +55,22 @@
       "title": "ITS 智慧型運輸",
       "items": [
         {
-          "title": "斯里蘭卡拚成首個用空中計程車載觀光客的國家",
-          "text": "中國億航 EH216-S 無人駕駛 eVTOL 已於 11 月 11 日在可倫坡完成斯里蘭卡首次載人飛行，斯國是億航「全球快速通道計畫」首個加入國，規劃機場至可倫坡市區接駁與觀光航線。先進空中交通（AAM）正從展示飛行走向觀光商轉，空域管理與起降場將成 ITS 新課題。",
+          "title": "斯里蘭卡可望成為首個以空中計程車載運觀光客的國家",
+          "text": "斯里蘭卡與中國億航（EHang）合作推動電動垂直起降（eVTOL）觀光航線，若落地將是空中計程車首度商業化載客的國家級案例，對城市空中交通（UAM）的法規與營運模式具示範意義。",
           "sources": [
             {
               "name": "CNBC",
               "url": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html"
-            },
-            {
-              "name": "DroneXL",
-              "url": "https://dronexl.co/2026/11/13/ehang-eh216-s-sri-lanka-first-human-carrying-flights/"
             }
           ]
         },
         {
-          "title": "香港啟德導入自動調整燈號的智慧交通管理系統",
-          "text": "東九龍總區將在啟德體育園一帶推行智慧交通管理系統，預計 2027 年第二季完成，新系統可依實時數據自動調整交通燈號、不需人手輸入，並把行人過路人流納入計算。周邊將增設 3 組固定鏡頭及逾 20 組可移動鏡頭，是大型活動散場疏運的典型 ITS 應用。",
+          "title": "延續關注：Kodiak AI 為 IKEA 啟動無人駕駛長途貨運",
+          "text": "Kodiak AI 於 12/22 宣布為 IKEA 提供無人駕駛長途卡車貨運服務，自駕貨運從測試走向商業合約，物流幹線是自駕最早規模化的場景之一。",
           "sources": [
             {
-              "name": "星島日報",
-              "url": "https://www.singtaousa.com/2026/12/20/news/china/smart-traffic-management-kai-tak/"
+              "name": "ITS International",
+              "url": "https://www.itsinternational.com/news/"
             }
           ]
         }
@@ -86,18 +82,18 @@
       "title": "智慧水資源",
       "items": [
         {
-          "title": "重慶數字水利技術創新中心揭牌，從「建工程」轉向「育能力」",
-          "text": "12 月 30 日，由水網智科重慶公司聯合重慶市水利局、北碚區共建的數字水利技術創新中心揭牌，以可信智聯水網整合感知、傳輸、算力與調度能力。技術涵蓋低軌衛星與北斗短報文保障山區通信、無人機與四足機器人巡檢堤壩，以及完成全國首個省域部署的「天河」水利大模型。",
+          "title": "維吉尼亞郡政府為 Google 資料中心設下每日 200 萬加侖用水上限",
+          "text": "Botetourt 郡重新核准先前遭法院撤銷的 Google 資料中心案，用水上限訂為每日 200 萬加侖（約 7,600 立方公尺），並以水表實測計量。AI 資料中心用水正從環評議題變成可量測、可稽核的合約條款。",
           "sources": [
             {
-              "name": "科技日報",
-              "url": "https://www.stdaily.com/web/gdxw/2026-12/30/content_638742.html"
+              "name": "Smart Water Magazine",
+              "url": "https://smartwatermagazine.com/"
             }
           ]
         },
         {
-          "title": "聖嬰現象風暴襲加州，洛杉磯疏散數百人",
-          "text": "加州面臨聖嬰（El Niño）驅動的強降雨，洛杉磯疏散數百人並面臨嚴重淹水風險。極端降雨考驗都市排水與即時水情監測，凸顯智慧防汛、雨水下水道感測與預警系統的必要性。",
+          "title": "聖嬰風暴襲加州，洛杉磯疏散數百人",
+          "text": "強烈聖嬰現象帶來豪雨，加州面臨嚴重內陸洪水風險，帕薩迪納玫瑰花車遊行更首度因天氣延期。極端降雨考驗都市排水與即時水情監測系統的預警能力。",
           "sources": [
             {
               "name": "Bloomberg",
@@ -113,32 +109,32 @@
       "title": "科技",
       "items": [
         {
-          "title": "Ladybird 獨立瀏覽器推出 Windows 版",
-          "text": "從零打造、不依賴 Chromium 或 WebKit 的開源瀏覽器 Ladybird 釋出 Windows Alpha 版。Hacker News 熱度第一（約 710 分、343 則留言），瀏覽器引擎多元化再獲關注。",
+          "title": "中國對美國 AI 晶片管制採取「有限反制」",
+          "text": "美國新法自 1 月 1 日起禁止先進 AI 晶片出口中國，彭博報導中國將先以有限度措施回應。晶片供應鏈與台廠訂單能見度在 2027 開年即面臨政策變數。",
           "sources": [
             {
-              "name": "Ladybird",
-              "url": "https://ladybird.org/posts/windows-alpha/"
+              "name": "Bloomberg",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-start-with-measured-retaliation-over-us-chip-curbs"
             }
           ]
         },
         {
-          "title": "加州將賦予消費者「要求真人客服」的權利",
-          "text": "《華盛頓郵報》報導，加州即將讓消費者在客服流程中有權要求轉接真人，回應 AI 客服泛濫的反彈。導入 AI 客服的企業與公部門需重新設計轉接機制與服務水準。",
+          "title": "美國政府發布後量子密碼學聯合聲明",
+          "text": "NSA 發布後量子密碼學（PQC）後續聯合聲明，NIST 同步推動密碼演算法轉換專案；NBC 與 BleepingComputer 報導 NSA 指出 ECC、DSA 與 Diffie-Hellman 存在弱點。政府與企業的加密遷移時程恐加速。",
           "sources": [
             {
-              "name": "The Washington Post",
-              "url": "https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/"
+              "name": "NSA",
+              "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/"
             }
           ]
         },
         {
-          "title": "Snap 同意最高 5 億美元和解青少年成癮訴訟並改革平台",
-          "text": "Snapchat 母公司 Snap 與美國多州就青少年成癮索賠達成和解，將支付最高 5 億美元並全面調整平台設計；Meta 亦列入同類和解。社群平台兒少保護正從自律轉為法律強制。",
+          "title": "ChatGPT Desktop 被指在關閉訓練與分析時仍上傳本機程式碼",
+          "text": "一篇技術文章指稱 ChatGPT 桌面版在使用者關閉相關開關後仍上傳本機程式碼，在 Hacker News 獲 1,224 分、430 則留言，是當日最熱話題（社群熱議，官方尚未回應）。AI 桌面代理的隱私邊界成為開發者關注焦點。",
           "sources": [
             {
-              "name": "Yahoo Finance",
-              "url": "https://finance.yahoo.com/news/snapchat-parent-settles-states-over-140831028.html"
+              "name": "mooth.ai",
+              "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
             }
           ]
         }
@@ -150,13 +146,19 @@
       "title": "財經",
       "items": [
         {
-          "title": "Fed 紀要偏鷹：2027 年恐續升息，美股連三跌",
-          "text": "紀要顯示 12 月升息 1 碼（25 個基點）獲官員全數支持，另有兩位官員主張升 2 碼；多數官員認為通膨降溫停滯，2027 年可能持續升息。消息拖累美股連三跌，道瓊單日跌約 500 點（美東 12/30 收盤）。",
+          "title": "美股封關日三大指數齊跌、連 4 黑，全年 S&P 500 漲 6.1%",
+          "text": "道瓊收 49,520.78 點、跌 0.88%；S&P 500 收 7,265.61 點、跌 0.90%；那斯達克收 24,493.17 點、跌 0.96%（美東 12/31 收盤）。全年 S&P 500 漲 6.1%、那斯達克漲 5.4%、道瓊漲 3%，為 2022 年以來最弱年度漲幅；元旦美股休市。",
           "sources": [
             {
-              "name": "Yahoo Finance",
-              "url": "https://finance.yahoo.com/economy/policy/articles/fed-minutes-signal-more-rate-195000910.html"
-            },
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html"
+            }
+          ]
+        },
+        {
+          "title": "聯準會會議紀要：官員全數支持 12 月升息，2027 年恐續升",
+          "text": "紀要顯示所有官員支持 12 月升息，部分官員不排除更大幅度調整，多數認為通膨風險偏上行；美國 10 年期公債殖利率料以 25 年高點作收，銅價則因美國宣布銅進口關稅飆升。",
+          "sources": [
             {
               "name": "Bloomberg",
               "url": "https://www.bloomberg.com/news/articles/2026-12-30/fed-minutes-show-all-officials-supported-december-rate-hike"
@@ -164,30 +166,12 @@
           ]
         },
         {
-          "title": "美國宣布銅進口關稅，銅價急漲；美債殖利率料以 25 年高點收官",
-          "text": "美國宣布對銅進口課徵關稅後銅價飆升；同時美國基準公債殖利率預料以 25 年來高點收年，黃金則可能迎來 2013 年以來最差一年。高利率與關稅成為 2027 年資產配置的兩大變數。",
-          "sources": [
-            {
-              "name": "Bloomberg（銅）",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-31/copper-spikes-after-us-announces-tariffs-on-imports-of-the-metal"
-            },
-            {
-              "name": "Bloomberg（美債）",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-31/the-us-benchmark-yield-is-set-to-end-the-year-at-25-year-peak"
-            }
-          ]
-        },
-        {
-          "title": "社群熱議：蘋果傳吞下三星行動 DRAM 漲價 30%",
-          "text": "PTT 股票板 42 推熱文轉載鉅亨網報導，引述 Sigmaintell 指蘋果已同意三星約 30% 行動 DRAM 漲價，預估 2027 年第一季 LPDDR4X 合約價季漲 21%、NAND 類產品則季跌最多 16%。鄉民多認為成本將轉嫁消費者、記憶體族群題材再起（社群熱議，不代表事實）；蘋果下跌 1.00%、收 339.98 美元（美東 12/30 收盤）。",
+          "title": "社群熱議：台股 2026 年漲 34%，PTT 網友熱議「肉還很多」還是「2027 天崩開局」",
+          "text": "PTT 股板轉貼 investing.com 數據，台灣加權指數 2026 年漲 34.08%，居文中主要股市之首，費半年漲 31.86%。推文兩極：有人看好續漲，也有人擔心漲多回檔，另有網友指出櫃買表現落後（社群熱議，非事實陳述）。",
           "sources": [
             {
               "name": "PTT 股票板",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1798679683.A.49C.html"
-            },
-            {
-              "name": "鉅亨網",
-              "url": "https://news.cnyes.com/news/id/6709749"
+              "url": "https://www.ptt.cc/bbs/Stock/M.1798764935.A.22A.html"
             }
           ]
         }
@@ -196,6 +180,6 @@
   ],
   "count": 13,
   "disclaimer": "本文僅供資訊參考，非投資建議。",
-  "source": "https://docs.google.com/document/d/1aN46GW7cu5OlhN8hhY_9IvAeJxO8lm9F/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
-  "updatedAt": "2026-12-31T03:59:00.637Z"
+  "source": "https://docs.google.com/document/d/1ihKlb90jOMoQuvFJppx5971G9lcUgCVy/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+  "updatedAt": "2027-01-01T03:49:00.131Z"
 }
