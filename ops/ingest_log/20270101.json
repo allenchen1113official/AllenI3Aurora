@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_dailypick_20270101",
+      "topic": "dailypick",
+      "queueState": "pending",
+      "fb": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_monthly_20270101",
       "topic": "monthly",
       "queueState": "done",
@@ -218,6 +238,20 @@
       ]
     },
     {
+      "id": "cs_dailypick_20270101",
+      "topic": "dailypick",
+      "date": "20270101",
+      "status": "created",
+      "auto": true,
+      "producedAt": "2027-01-01T18:50:04+08:00",
+      "title": "極光日報・每日來一股｜永豐金 2890 12 面向健檢 2027/01/01",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_fin-prebrief-1231_20270101",
       "topic": "fin-prebrief-1231",
       "date": "20270101",
@@ -344,5 +378,5 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T07:25:42.046Z"
+  "generatedAt": "2027-01-01T10:58:06.371Z"
 }
