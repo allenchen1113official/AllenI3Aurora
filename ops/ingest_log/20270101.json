@@ -2,6 +2,26 @@
   "date": "2027-01-01",
   "posts": [
     {
+      "id": "cs_daily_20270101",
+      "topic": "daily",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-7act2C9Vwm0_20270101",
       "topic": "yt-7act2C9Vwm0",
       "queueState": "draft",
@@ -124,6 +144,20 @@
   ],
   "lastIngest": [
     {
+      "id": "cs_daily_20270101",
+      "topic": "daily",
+      "date": "20270101",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2027-01-01T08:09:46+08:00",
+      "title": "今日關注動態｜艾倫極光日報 2027/01/01（週五）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-7act2C9Vwm0_20270101",
       "topic": "yt-7act2C9Vwm0",
       "date": "20270101",
@@ -208,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-31T23:56:35.669Z"
+  "generatedAt": "2027-01-01T00:17:43.939Z"
 }
