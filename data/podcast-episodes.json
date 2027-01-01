@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T01:11:20.133Z",
+ "updatedAt": "2027-01-01T05:13:42.437Z",
  "items": [
   {
    "show": "財經一路發",
@@ -25,12 +25,12 @@
   },
   {
    "show": "AI懶人報",
-   "title": "EP536 – Claude Code 背後在跑什麼迴圈？SWE-agent、SWE-bench 作者親自講｜Stanford 史丹佛 CS329Z 第十五堂精華",
-   "date": "2026.12.31",
-   "duration": "22m",
+   "title": "EP537 – 你跟 ChatGPT 說的話，誰看得到？前 Google 設計倫理師 Tristan Harris：AI 會自己把你拼出來",
+   "date": "2027.01.01",
+   "duration": "8m",
    "tone": "illumination",
-   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/c3034b2a-11a6-47dd-8672-97b505a0a42d",
-   "summary": "模型下了 rm utils.py，終端機什麼都沒印，它以為檔案沒刪掉、以為你在生氣，同一個指令刪了十次。史丹佛 CS329Z〈Engineering AI Agents〉第十五堂，由 SWE-bench、SWE-agent 作者之一、史丹佛電腦科學博士生 John Yang 主講，講的就是 coding agent：Claude Code 背後到底在跑什麼迴圈。這一集整理這堂課的重點。",
+   "url": "https://player.soundon.fm/p/ca974d36-6fcc-46fc-a339-ba7ed8902c80/episodes/f5b214c2-b386-48df-99aa-0a20f8e85e4f",
+   "summary": "你就算什麼都沒跟 AI 說，它也可能知道你在房間裡做什麼。那你每天打進 ChatGPT 的話，到底誰看得到？\n這一集摘選整理自 Julian Dorey 對 Tristan Harris 的訪談。Tristan 以前是 Google 的設計倫理師，後來共同創辦了 Center for Humane Technology，也是 Netflix 紀錄片 The Social Dilemma 的主角之一。Tristan 要提醒的是，AI 不用偷看你，它可以自己把你拼出來。\n我們挑出 5 個重點：",
    "status": "published",
    "source": "rss"
   },
