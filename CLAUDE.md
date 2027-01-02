@@ -49,5 +49,5 @@
 | `dailypick.md` | 極光日報・每日來一股 |
 | `weekly-monthly.md` | 艾倫極光週報、月報 |
 | `monitor.md` | 排程監控 |
-| `hive.md` | 蜂巢系統：回饋蜂每週成效、Search Console 存取 |
+| `hive.md` | 蜂巢系統：回饋蜂每週成效、Search Console 存取、偵察蜂每日熱門議題 |
 | `market-data.md` | 台股全市場日 K 資料橋（盤前速報選股） |
