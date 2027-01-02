@@ -216,10 +216,18 @@ export function pickPkg(r, { tree = [], readText = () => "", repo = "allenchen11
   return { ymd, dir: main, cards: [] };
 }
 
-/* 分析紀錄的摘要欄位。 */
-export function pickBase(r) {
+/* 送審包文案的資料基準日 →「M/D（週X）」。文案寫法不一（「（週五，最近交易日）收盤」等），只取日期、星期自行換算；
+   沒有完整年月日時回傳空字串。 */
+export function captionBasis(text) {
+  const m = String(text || "").match(/資料基準[:：]\s*(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+  return m ? mdWeek(`${m[1]}${m[2].padStart(2, "0")}${m[3].padStart(2, "0")}`) : "";
+}
+
+/* 分析紀錄的摘要欄位。date 在休市日是發布日、不是交易日，所以資料基準日依序取：
+   紀錄手動填的 basis → 送審包文案（caption）的基準日 → date（送審包還沒到時）。 */
+export function pickBase(r, caption = "") {
   return {
-    date: String(r.date), dateLabel: dotDate(r.date), basis: String(r.basis || "") || mdWeek(r.date),   // 休市日發布時 date 不是交易日，以手動填的 basis（後接「收盤」）為準
+    date: String(r.date), dateLabel: dotDate(r.date), basis: String(r.basis || "") || captionBasis(caption) || mdWeek(r.date),
     code: String(r.code), name: String(r.name || ""), market: String(r.market || ""), industry: String(r.industry || ""),
     score: num(r.score), light: String(r.light || ""), rating: String(r.rating || ""), tone: lightTone(r.light),
     quality: num(r.quality), timing: num(r.timing), risk: num(r.risk),
@@ -227,14 +235,20 @@ export function pickBase(r) {
   };
 }
 
+/* 送審包的 fb.txt；沒有該檔圖卡（送審包未到或不是同一檔）或讀不到時回傳空字串。 */
+function pkgCaption(p, readText) {
+  if (!p.cards.length) return "";
+  try { return String(readText(`${p.dir}fb.txt`) || ""); } catch { return ""; }
+}
+
 /* 某檔的完整成果（摘要＋送審包 fb.txt 解析的面向分數、分段重點、參考價位＋圖卡）。
    送審包未到時面向／重點／圖卡留空。 */
 export function buildPick(r, { tree = [], readText = () => "", repo = "allenchen1113official/AllenI3Aurora", ref = "content" } = {}) {
   const p = pickPkg(r, { tree, readText, repo, ref });
-  let cap = parseFbCaption("");
-  if (p.cards.length) { try { cap = parseFbCaption(readText(`${p.dir}fb.txt`)); } catch { /* 留空 */ } }
+  const text = pkgCaption(p, readText);
+  const cap = parseFbCaption(text);
   const id = pickId(r);
-  const l = Object.assign(pickBase(r), {
+  const l = Object.assign(pickBase(r, text), {
     id, link: pickUrl(id),
     headline: cap.headline, close: cap.close, chgPct: cap.chgPct,
     strongest: cap.strongest, weakest: cap.weakest,
@@ -261,7 +275,8 @@ export function buildLatest({ history, tree = [], readText = () => "", repo = "a
   const latest = buildPick(rows[0], { tree, readText, repo, ref });
 
   const hist = rows.map((r) => {
-    const b = pickBase(r); const c = pickPkg(r, { tree, readText, repo, ref }).cards; const id = pickId(r);
+    const p = pickPkg(r, { tree, readText, repo, ref }); const c = p.cards; const id = pickId(r);
+    const b = pickBase(r, pkgCaption(p, readText));
     return Object.assign(b, { id, link: pickUrl(id), cover: (c.find((x) => x.kind === "fb") || c[0] || {}).url || "" });
   });
   return { latest, history: hist, count: hist.length, page: PAGE_URL, updatedAt: now.toISOString() };
@@ -274,7 +289,7 @@ export function summaryOf(l) {
   const edge = (l.strongest && l.weakest) ? `最強 ${l.strongest.name} ${f1(l.strongest.score)} 分、最弱 ${l.weakest.name} ${f1(l.weakest.score)} 分` : "";
   const tail = `資料基準 ${l.basis}收盤，非投資建議`;
   // 超過 125 字元時依序捨去次要段落（三項子分數 → 最強最弱），不截斷數字。
-  // 手動填的 basis 比 M/D（週X）長的部分不計入上限，避免更正基準日時擠掉子分數。
+  // basis 比 date 的 M/D（週X）長的部分不計入上限，避免更正基準日時擠掉子分數。
   const max = SUMMARY_MAX + Math.max(0, String(l.basis || "").length - mdWeek(l.date).length);
   for (const parts of [[head, trio, edge, tail], [head, edge, tail], [head, tail]]) {
     const out = parts.filter(Boolean).join("；") + "。";

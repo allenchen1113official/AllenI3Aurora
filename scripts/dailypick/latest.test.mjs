@@ -229,6 +229,20 @@ test("missingRecords：送審包有、紀錄沒有才補；已有、太新、同
   assert.equal(missingRecords({ history: hist, tree: bfTree("20261128"), readText: (p) => p.endsWith("manifest.json") ? '{"topic":"weekly"}' : FB, now: NOW }).length, 0);
 });
 
+test("資料基準日：自動採用送審包文案的基準日（休市日發布），單檔與歷期一致", () => {
+  const r = { date: "2026-12-27", code: "2059", name: "川湖", score: 62.8, light: "黃燈", rating: "中性", action: "觀察", folder: "daily_pick/20261227" };
+  const dir = "content/dailypick/20261227/", tree = [dir + "2059_FB_1200x630_20261227.png", dir + "fb.txt"];
+  const io = (basis) => ({ tree, repo: "o/r", readText: (p) => (p === dir + "fb.txt" ? `極光日報｜2026/12/27（週日）發布｜資料基準：${basis}` : "") });
+  for (const t of ["2026/12/24（週四）收盤", "2026/12/24（週四，最近交易日）收盤", "2026/12/24（週四）收盤（最近交易日）"]) {
+    const p = buildPick(r, io(t));
+    assert.equal(p.basis, "12/24（週四）"); assert.match(p.summary, /資料基準 12\/24（週四）收盤/);
+    assert.equal(p.date, "2026-12-27");   // 發布日不變：排序與日報信去重靠它
+    assert.equal(buildLatest({ history: [r], ...io(t) }).history[0].basis, "12/24（週四）");
+  }
+  assert.equal(buildPick({ ...r, basis: "12/24（週四）封關" }, io("2026/12/24（週四）收盤")).basis, "12/24（週四）封關");   // 手動優先
+  assert.equal(buildPick({ ...r, code: "9999" }, io("2026/12/24（週四）收盤")).basis, "12/27（週日）");   // 別檔的文案不採用
+});
+
 test("資料基準日：紀錄有填 basis（休市日發布）時以 basis 為準，沒填用 date", () => {
   const r = { date: "2027-01-01", code: "2890", name: "永豐金", score: 63.7, light: "黃燈", rating: "中性", action: "觀察", folder: "daily_pick/20270101" };
   const p = buildPick({ ...r, basis: "12/31（週四）封關" });
