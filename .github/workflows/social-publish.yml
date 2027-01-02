@@ -16,6 +16,7 @@ name: 社群自動發文（Facebook／Instagram／Threads／YouTube／Podcast）
 #     podnotes.yml 的 cron 延後時由這裡觸發（scripts/podnotes/slot.mjs）
 #   - 約每 10 分鐘檢查一次常看 YouTube 重點筆記的排程時點是否已執行（ytnotes_sync，2026-12-07）：
 #     ytnotes.yml 的 cron 延後時由這裡觸發（scripts/ytnotes/slot.mjs）
+#   - 約每 4 分鐘檢查一次偵察蜂是否該執行（scout_sync，2027-01-03）：台北 05:00 的熱門議題信由這裡準時觸發 scout.yml
 #   - 約每 10 分鐘檢查一次艾倫極光日報是否已上網站（daily_sync，2026-12-02）：台北 07:10 起，main 的
 #     data/daily-archive.json 沒有當日日報就觸發 daily-update.yml（cron 00:00 UTC 實測延後 6～15 小時）。
 #   - 每 2 分鐘檢查一次「週報 · 艾倫極光週報」自動寄送（scripts/mail/weekly-auto.mjs，2026-12-02）：最新一期出刊 3 天內、
@@ -355,6 +356,21 @@ jobs:
             else echo "::warning::觸發 ytnotes.yml 失敗（$(tpe)），下一輪再試"; fi
           }
 
+          # 偵察蜂準時觸發（2027-01-03）：約每 4 分鐘查一次 scout.yml 最近的執行，台北 04:40 起當天還沒跑過、
+          # 或距上次 110 分鐘以上就觸發（判斷在 scripts/hive/scout-slot.mjs）；每天 05:00 的熱門議題信靠這裡準時。
+          scout_skip=0
+          scout_sync() {
+            [[ "$SOCIAL_DRY_RUN" == "1" ]] && return 0
+            if (( scout_skip > 0 )); then scout_skip=$((scout_skip-1)); return 0; fi
+            scout_skip=1
+            local runs; runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/scout.yml/runs?branch=main&per_page=5" --jq '.workflow_runs[]|"\(.created_at),\(.conclusion // "")"' 2>/dev/null) || { echo "::warning::查詢偵察蜂執行紀錄失敗（$(tpe)），下一輪再試"; return 0; }
+            local due; due=$(node scripts/hive/scout-slot.mjs $runs 2>/dev/null) || { echo "::warning::偵察蜂時點判斷失敗（$(tpe)）"; return 0; }
+            [[ "$due" == due* ]] || return 0
+            if gh workflow run scout.yml --ref main -R "$GITHUB_REPOSITORY"; then
+              echo "偵察蜂：${due#due }（$(tpe)）→ 已觸發"; scout_skip=2
+            else echo "::warning::觸發 scout.yml 失敗（$(tpe)），下一輪再試"; fi
+          }
+
           # 排程監控代理心跳（2026-12-15）：schedule-monitor.yml 的 */5 cron 被 GitHub 嚴重節流（一天約 2 次），
           # 補跑與告警全部停擺；改由常駐輪詢每 15 分鐘以 workflow_dispatch 喚醒（不受節流）。cron 仍保留當保險。
           last_kick=0
@@ -406,6 +422,7 @@ jobs:
             dailypick_sync
             digest_once
             weekly_mail_once
+            scout_sync
             monitor_kick
             (( $(date +%s) - start >= LOOP_SECONDS )) && break
             sleep "$PUBLISH_EVERY"

@@ -20,7 +20,8 @@ paths:
 
 ## 偵察蜂（2027-01-03）
 
-- `scout.yml` 每兩小時累積 Google 搜尋趨勢（RSS 只有最新 10 筆），台北 07:00 後第一輪寄「每日熱門議題」給 Allen（`scripts/hive/scout.mjs`，純邏輯 `scout-core.mjs`）。寄送日期與累積資料放 Actions 快取，不進 repo、不寫 Firestore。
+- `scout.yml` 每兩小時累積 Google 搜尋趨勢（RSS 只有最新 10 筆），每天台北 05:00 寄「每日熱門議題」給 Allen（`scripts/hive/scout.mjs`，純邏輯 `scout-core.mjs`）。寄送日期與累積資料放 Actions 快取，不進 repo、不寫 Firestore。
+- 準時靠 `social-publish.yml` 的 `scout_sync`（`scout-slot.mjs`）：04:40 起觸發，`scout.mjs` 等到 05:00 才寄；cron 實測延後 2～7 小時，只當保險。改寄送時間要同步改 `SEND_HOUR`、`scout.yml` 的 cron 與註解。
 - **只用官方來源**：Google 趨勢 RSS、Threads `trending_topics`（`THREADS_APP_ID`／`THREADS_APP_SECRET`）、X `trends/by/woeid`（`X_BEARER_TOKEN`，按次付費）。沒有官方熱門榜的平台列出權重並註明沒有資料，不爬網頁、不以猜測填補。Threads 條款禁止轉存與轉載，熱門話題只進寄給 Allen 的信，不可公開或寫進快取。
 - 市佔在 `SOURCES`，每年更新一次，連同 `SHARE_NOTE` 的年份一起改。計分：名次 3:2:1 × 市佔，在有資料的平台間重新分配；搜尋與社群各半。
 - 議題只供參考，不自動產文；傷亡、隱私、報明牌類標示不建議跟。

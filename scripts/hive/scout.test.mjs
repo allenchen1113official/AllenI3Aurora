@@ -1,7 +1,8 @@
 /* 偵察蜂測試：node --test scripts/hive/scout.test.mjs（不連外部服務） */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shares, SOURCES, parseTrendsRss, accumulate, readable, topTags, rank, fit, buildScoutMail, dueToday } from "./scout-core.mjs";
+import { shares, SOURCES, parseTrendsRss, accumulate, readable, topTags, rank, fit, buildScoutMail, dueToday, waitMs } from "./scout-core.mjs";
+import { decide } from "./scout-slot.mjs";
 
 const now = Date.parse("2027-01-02T23:29:00Z"); // 台北 1/3 07:29
 const g = (name, volume, h = 1, extra = {}) => ({ name, volume, at: now - h * 3600e3, news: "", url: "", ...extra });
@@ -46,9 +47,19 @@ test("信件：沒有官方榜的平台寫明原因、內容跳脫、顯示涵�
   assert.match(m.text, /搜尋市場 80%、社群 0%/);
 });
 
-test("寄送時間：台北 07:00 後每天一次", () => {
-  assert.ok(dueToday({}, now)); assert.ok(!dueToday({ sent: "2027-01-03" }, now)); assert.ok(dueToday({ sent: "2027-01-02" }, now));
-  assert.ok(!dueToday({}, Date.parse("2027-01-02T22:29:00Z")));
+test("寄送時間：台北 05:00 後每天一次；04:40 起啟動則等到 05:00", () => {
+  const t = (h) => Date.parse(`2027-01-03T${h}:00+08:00`);
+  assert.ok(dueToday({}, t("05:00"))); assert.ok(!dueToday({}, t("04:59"))); assert.ok(!dueToday({ sent: "2027-01-03" }, t("05:00"))); assert.ok(dueToday({ sent: "2027-01-02" }, t("23:00")));
+  assert.equal(waitMs(t("04:39")), 0); assert.equal(waitMs(t("04:40")), 20 * 60e3); assert.equal(waitMs(t("04:59")), 60e3); assert.equal(waitMs(t("05:00")), 0);
+});
+
+test("補位：04:40 起當天沒跑過就觸發，其餘每 110 分鐘累積一次", () => {
+  const t = (h) => `2027-01-03T${h}:00+08:00`, d = (h, ...runs) => decide(Date.parse(t(h)), runs.map(t));
+  assert.equal(d("04:38", "03:30"), ""); assert.equal(d("04:41", "03:30", "04:39"), "今天寄信"); assert.equal(d("04:45", "04:41"), "");
+  assert.equal(d("06:40", "04:41"), "累積熱搜"); assert.equal(decide(Date.parse(t("12:00")), []), "今天寄信");
+  const f = (h) => `${t(h)},failure`, e = (h, ...runs) => decide(Date.parse(t(h)), runs);
+  assert.equal(e("04:50", f("04:45")), ""); assert.equal(e("04:56", f("04:45")), "今天寄信失敗，重試"); assert.equal(e("05:20", f("04:45"), `${t("04:56")},success`), "");
+  assert.equal(e("05:30", f("04:45"), f("04:56"), f("05:08")), "");
 });
 
 test("略過越南文、泰文關鍵字；前三名以外挑出與欄目相關的", () => {
