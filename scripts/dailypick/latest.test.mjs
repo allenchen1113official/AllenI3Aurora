@@ -229,6 +229,16 @@ test("missingRecords：送審包有、紀錄沒有才補；已有、太新、同
   assert.equal(missingRecords({ history: hist, tree: bfTree("20261128"), readText: (p) => p.endsWith("manifest.json") ? '{"topic":"weekly"}' : FB, now: NOW }).length, 0);
 });
 
+test("資料基準日：紀錄有填 basis（休市日發布）時以 basis 為準，沒填用 date", () => {
+  const r = { date: "2027-01-01", code: "2890", name: "永豐金", score: 63.7, light: "黃燈", rating: "中性", action: "觀察", folder: "daily_pick/20270101" };
+  const p = buildPick({ ...r, basis: "12/31（週四）封關" });
+  assert.match(p.summary, /資料基準 12\/31（週四）封關收盤，非投資建議。$/);
+  const full = { ...p, quality: 72.4, timing: 52.6, risk: 61.8, strongest: { name: "交易策略與投資適配面", score: 87.9 }, weakest: { name: "技術面", score: 36.3 } };
+  assert.equal(summaryOf(full), summaryOf({ ...full, basis: "1/1（週五）" }).replace("1/1（週五）", "12/31（週四）封關"));   // 只換基準日，其餘不變
+  assert.equal(p.date, "2027-01-01"); assert.equal(p.id, "20270101-2890");
+  assert.equal(buildPick(r).basis, "1/1（週五）");
+});
+
 test("appendHistoryText：接在尾端、既有內容原樣保留", () => {
   const out = appendHistoryText(HIST_TXT, [{ date: "2026-11-28", code: "2881", score: 61.5 }]);
   assert.ok(out.startsWith(HIST_TXT.replace(/\n\]\n$/, "")));

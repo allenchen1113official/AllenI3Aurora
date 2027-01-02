@@ -29,6 +29,7 @@
 {"date":"2026-11-23","code":"2609","name":"陽明","market":"TWSE","industry":"航運業","score":69.8,"light":"黃燈","rating":"中性","folder":"daily_pick/20261123"}
 ```
 `folder` 為 StockAdvisor repo（私人）內的產出資料夾，後台「報告 ↗」連到 GitHub。
+`basis`（選填）：休市日發布、`date` 不是交易日時，手動填資料基準日文字（例 `"12/31（週四）封關"`），前台與日報信顯示為「資料基準 12/31（週四）封關收盤」；沒填就用 `date`。
 
 ## 前台分析成果（首頁「今日關注動態」＋ `dailypick.html`）
 | 元件 | 位置 | 說明 |
