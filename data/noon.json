@@ -1,15 +1,15 @@
 {
-  "ymd": "20270101",
-  "date": "2027.01.01",
-  "dateLabel": "2027/01/01（五）",
+  "ymd": "20270102",
+  "date": "2027.01.02",
+  "dateLabel": "2027/01/02（六）",
   "title": "艾倫極光午報",
   "subtitle": "AI・ITS・水資源・科技・財經",
-  "summary": "【午報】艾倫極光午報｜2027.01.01 AI 模型戰在跨年夜升溫：SpaceX 推出 Grok 5 beta，4 人團隊的 River-1-Base 以 2.66 兆參數開放權重登上 Hacker News 榜首，輝達也宣示要成為「前沿 AI 模型公司」。",
+  "summary": "【午報】艾倫極光午報｜2027.01.02 美國與以色列於元旦重啟對伊朗的大規模空襲，比特幣新年反彈一天內抹去、跌破 4.7 萬美元；油市週末休市，週日晚間開盤是下一個風險觀察點。",
   "hashtags": "#艾倫極光午報 #午報 #AI #ITS #水資源 #科技 #財經 #艾倫報報 #AllenI3Aurora",
   "highlights": [
-    "AI 模型戰在跨年夜升溫：SpaceX 推出 Grok 5 beta，4 人團隊的 River-1-Base 以 2.66 兆參數開放權重登上 Hacker News 榜首，輝達也宣示要成為「前沿 AI 模型公司」。",
-    "美股 2026 封關日三大指數齊跌、連 4 黑，S&P 500 全年仍漲 6.1%；聯準會會議紀要暗示 2027 年可能續升息，是新年首要風險。",
-    "基礎設施的「水與電」成為 AI 時代新瓶頸：維吉尼亞郡政府為 Google 資料中心設下每日 200 萬加侖用水上限，加州則因聖嬰風暴面臨洪災。"
+    "美國與以色列於元旦重啟對伊朗的大規模空襲，比特幣新年反彈一天內抹去、跌破 4.7 萬美元；油市週末休市，週日晚間開盤是下一個風險觀察點。",
+    "Anthropic 承認曾將 Claude 聊天標題與部分行動裝置位置資料誤傳給防詐服務商 Sift，AI 服務的資料流向與供應商稽核成為開年最熱議題。",
+    "美國對中國汽車下達至少 15 年的進口禁令、北京揚言反制；車聯網資安正式變成貿易壁壘，ITS 供應鏈須重新盤點。"
   ],
   "sections": [
     {
@@ -18,18 +18,18 @@
       "title": "AI",
       "items": [
         {
-          "title": "Grok 5 beta 上線：1.8 兆參數 looped transformer，主攻工程與程式",
-          "text": "SpaceX 旗下 xAI 於 12/31 發布 Grok 5 beta，官方稱在自家工程基準領先，但 Artificial Analysis 智慧指數 60 仍低於頁面列出的 Claude Opus 5.6（65）。beta 期間 API 打五折（每百萬 token 輸入 2 美元、輸出 6 美元），前沿模型價格戰持續。",
+          "title": "Anthropic 致歉：聊天標題與位置資料誤傳給防詐供應商",
+          "text": "Anthropic 公告指出，網頁版與 Desktop 等平台的聊天、專案與 artifact 標題曾被傳給防詐服務商 Sift，部分行動 App 用戶的位置資料也在其中，但完整對話內容未外流；API 與 Amazon Bedrock 不受影響。官方已修正並要求 Sift 刪除資料，同時稽核其他供應商。企業導入生成式 AI 時，第三方資料處理條款要列入必查清單。",
           "sources": [
             {
-              "name": "SpaceX SI",
-              "url": "https://spacexsi.com/news/grok-5"
+              "name": "Claude 說明中心",
+              "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
             }
           ]
         },
         {
-          "title": "River-1-Base：4 人團隊、60 天訓練出 2.66 兆參數開放權重模型",
-          "text": "River AI 發布稀疏 MoE 模型，每 token 啟用 52.8B 參數、原生 1M 上下文，使用 2,304 張 GB300、訓練成本約 750 萬美元，授權允許商用與蒸餾。基準數字為官方自報、尚未經第三方驗證，但「小團隊做大模型」的成本曲線值得關注；在 HN 獲 378 分。",
+          "title": "River-1-Base：2.66 兆參數開放權重模型登上 HN 榜首",
+          "text": "River AI 發布總參數約 2.66T、每個 token 啟用約 52.8B 的 MoE 基礎模型，原生支援 100 萬 token 上下文，授權允許商業使用。在 Hacker News 獲逾千分；開放權重陣營的規模追上封閉模型，企業自建私有 AI 的選項更多。",
           "sources": [
             {
               "name": "River AI",
@@ -38,12 +38,12 @@
           ]
         },
         {
-          "title": "黃仁勳：輝達要成為「前沿 AI 模型公司」",
-          "text": "黃仁勳在 No Priors 播客表示，輝達除語言模型外已在物理 AI、機器人、自駕、生物模型居前沿，將以開放模型讓夥伴再訓練。這讓輝達與其大客戶 SpaceX／xAI 形成競合關係，PTT 股板元旦也有討論（社群熱議）。",
+          "title": "微軟 TRELLIS.3：3D 生成模型新版登上 HN 熱門",
+          "text": "微軟公開 TRELLIS.3 專案頁，延續其 3D 資產生成模型系列，在 HN 獲 600 多分、200 多則留言。3D 內容生成降門檻，對數位孿生、智慧城市建模與遊戲開發都有直接意義。",
           "sources": [
             {
-              "name": "TechSpot",
-              "url": "https://www.techspot.com/news/115117-nvidia-jensen-huang-company-frontier-ai-model-company.html"
+              "name": "Microsoft TRELLIS.3",
+              "url": "https://microsoft.github.io/TRELLIS.3/"
             }
           ]
         }
@@ -55,22 +55,22 @@
       "title": "ITS 智慧型運輸",
       "items": [
         {
-          "title": "斯里蘭卡可望成為首個以空中計程車載運觀光客的國家",
-          "text": "斯里蘭卡與中國億航（EHang）合作推動電動垂直起降（eVTOL）觀光航線，若落地將是空中計程車首度商業化載客的國家級案例，對城市空中交通（UAM）的法規與營運模式具示範意義。",
+          "title": "美國禁止中國汽車進口至少 15 年，中國揚言反制",
+          "text": "美方以車聯網資安與國安為由，對中國製汽車祭出長期禁令，北京隨即表示將採取反制措施；市場關注特斯拉等在中國有產能的車廠是否受波及。連網車的通訊模組、軟體與資料主權，已從技術規格變成市場准入門檻。",
           "sources": [
             {
-              "name": "CNBC",
-              "url": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html"
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/economy/policy/articles/does-tesla-tsla-face-15-050859706.html"
             }
           ]
         },
         {
-          "title": "延續關注：Kodiak AI 為 IKEA 啟動無人駕駛長途貨運",
-          "text": "Kodiak AI 於 12/22 宣布為 IKEA 提供無人駕駛長途卡車貨運服務，自駕貨運從測試走向商業合約，物流幹線是自駕最早規模化的場景之一。",
+          "title": "台灣駕照新制 12/31 上路：路考新增無號誌路口、75 歲肇事須回訓",
+          "text": "公路局新制延長小型車道路考路線並新增「無號誌路口」項目，75 歲後有違規致肇事紀錄者，換照前須自費完成 2 小時駕訓。路口事故占整體約六成，考照制度與路口安全設施（號誌、偵測、警示）需同步強化。",
           "sources": [
             {
-              "name": "ITS International",
-              "url": "https://www.itsinternational.com/news/"
+              "name": "TVBS 新聞",
+              "url": "https://news.tvbs.com.tw/life/4071637"
             }
           ]
         }
@@ -82,22 +82,22 @@
       "title": "智慧水資源",
       "items": [
         {
-          "title": "維吉尼亞郡政府為 Google 資料中心設下每日 200 萬加侖用水上限",
-          "text": "Botetourt 郡重新核准先前遭法院撤銷的 Google 資料中心案，用水上限訂為每日 200 萬加侖（約 7,600 立方公尺），並以水表實測計量。AI 資料中心用水正從環評議題變成可量測、可稽核的合約條款。",
+          "title": "聖嬰風暴讓洛杉磯水庫溢流，玫瑰盃延賽",
+          "text": "彭博報導，強烈聖嬰現象帶來的跨年暴雨使洛杉磯多座水壩溢流，玫瑰盃賽事延期。極端降雨同時考驗防洪與雨水回收能力，水庫即時監測與預警調度是城市韌性的核心。",
           "sources": [
             {
-              "name": "Smart Water Magazine",
-              "url": "https://smartwatermagazine.com/"
+              "name": "Bloomberg（經 Buzzing 彙整）",
+              "url": "https://www.buzzing.cc/zh-Hant/"
             }
           ]
         },
         {
-          "title": "聖嬰風暴襲加州，洛杉磯疏散數百人",
-          "text": "強烈聖嬰現象帶來豪雨，加州面臨嚴重內陸洪水風險，帕薩迪納玫瑰花車遊行更首度因天氣延期。極端降雨考驗都市排水與即時水情監測系統的預警能力。",
+          "title": "延續關注：台水以 AI 生物監測與漏水偵測推動智慧水務",
+          "text": "台灣自來水公司資訊處在數位政府高峰會分享，以台灣蜆與魚箱搭配 AI 分析做原水水質預警，並用 AI 協助找漏水點與加藥調整。把老師傅經驗轉成模型，是國營水務數位轉型最務實的切入點。",
           "sources": [
             {
-              "name": "Bloomberg",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-30/california-faces-catastrophic-flooding-as-el-nino-fuels-storms"
+              "name": "iThome",
+              "url": "https://www.ithome.com.tw/news/178714"
             }
           ]
         }
@@ -109,32 +109,32 @@
       "title": "科技",
       "items": [
         {
-          "title": "中國對美國 AI 晶片管制採取「有限反制」",
-          "text": "美國新法自 1 月 1 日起禁止先進 AI 晶片出口中國，彭博報導中國將先以有限度措施回應。晶片供應鏈與台廠訂單能見度在 2027 開年即面臨政策變數。",
+          "title": "Vim 漏洞：開檔即可能執行指令，Linux 與 macOS 都受影響",
+          "text": "Vim 官方在 GitHub 發布安全公告，特製檔案可能在開啟時觸發指令執行。Vim 在伺服器與開發環境無所不在，維運人員應盡快更新到修補版本。",
           "sources": [
             {
-              "name": "Bloomberg",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-start-with-measured-retaliation-over-us-chip-curbs"
+              "name": "GitHub Security Advisory",
+              "url": "https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh"
             }
           ]
         },
         {
-          "title": "美國政府發布後量子密碼學聯合聲明",
-          "text": "NSA 發布後量子密碼學（PQC）後續聯合聲明，NIST 同步推動密碼演算法轉換專案；NBC 與 BleepingComputer 報導 NSA 指出 ECC、DSA 與 Diffie-Hellman 存在弱點。政府與企業的加密遷移時程恐加速。",
+          "title": "Travis CI 宣布 2027 年 7 月前關閉",
+          "text": "HN 上的 Tell HN 貼文指出老牌持續整合服務 Travis CI 將在 7 月前停止服務，獲近 300 分（社群熱議）。仍依賴 Travis 的開源與企業專案要排定遷移到 GitHub Actions 等方案的時程。",
           "sources": [
             {
-              "name": "NSA",
-              "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/"
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51150413"
             }
           ]
         },
         {
-          "title": "ChatGPT Desktop 被指在關閉訓練與分析時仍上傳本機程式碼",
-          "text": "一篇技術文章指稱 ChatGPT 桌面版在使用者關閉相關開關後仍上傳本機程式碼，在 Hacker News 獲 1,224 分、430 則留言，是當日最熱話題（社群熱議，官方尚未回應）。AI 桌面代理的隱私邊界成為開發者關注焦點。",
+          "title": "37signals 公開事故檢討：12/30 洩露客戶帳戶資訊",
+          "text": "Basecamp 母公司 37signals 發布事後檢討，說明 12 月 30 日客戶帳戶細節外洩的經過與改善措施。年底連續出現 SaaS 資料外流事件，供應商透明揭露成為信任關鍵。",
           "sources": [
             {
-              "name": "mooth.ai",
-              "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+              "name": "37signals",
+              "url": "https://37signals.com/notice/2026-12-30/post-mortem"
             }
           ]
         }
@@ -146,32 +146,32 @@
       "title": "財經",
       "items": [
         {
-          "title": "美股封關日三大指數齊跌、連 4 黑，全年 S&P 500 漲 6.1%",
-          "text": "道瓊收 49,520.78 點、跌 0.88%；S&P 500 收 7,265.61 點、跌 0.90%；那斯達克收 24,493.17 點、跌 0.96%（美東 12/31 收盤）。全年 S&P 500 漲 6.1%、那斯達克漲 5.4%、道瓊漲 3%，為 2022 年以來最弱年度漲幅；元旦美股休市。",
+          "title": "美以重啟空襲伊朗，比特幣跌逾 4% 至 4.7 萬美元下方",
+          "text": "美國與以色列元旦發動新一輪大規模空襲，伊朗以飛彈回擊以色列；比特幣當天跌逾 4%，一度跌破 4.7 萬美元，抹去新年反彈。油市週五休市，週日晚間開盤後原油與避險資產走勢將是下週一亞股開盤前的關鍵訊號。",
           "sources": [
             {
-              "name": "CNBC",
-              "url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html"
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/markets/crypto/articles/us-israel-strikes-iran-wipe-233623931.html"
             }
           ]
         },
         {
-          "title": "聯準會會議紀要：官員全數支持 12 月升息，2027 年恐續升",
-          "text": "紀要顯示所有官員支持 12 月升息，部分官員不排除更大幅度調整，多數認為通膨風險偏上行；美國 10 年期公債殖利率料以 25 年高點作收，銅價則因美國宣布銅進口關稅飆升。",
+          "title": "美國對加拿大汽車與零組件關稅升至 35%",
+          "text": "美方宣布提高加拿大車輛及零組件關稅至 35%，北美汽車供應鏈成本再墊高。車用電子與零組件台廠須留意北美客戶的產地調整與訂單轉移。",
           "sources": [
             {
-              "name": "Bloomberg",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-30/fed-minutes-show-all-officials-supported-december-rate-hike"
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/economy/policy/articles/us-says-tariffs-canadian-vehicles-222222006.html"
             }
           ]
         },
         {
-          "title": "社群熱議：台股 2026 年漲 34%，PTT 網友熱議「肉還很多」還是「2027 天崩開局」",
-          "text": "PTT 股板轉貼 investing.com 數據，台灣加權指數 2026 年漲 34.08%，居文中主要股市之首，費半年漲 31.86%。推文兩極：有人看好續漲，也有人擔心漲多回檔，另有網友指出櫃買表現落後（社群熱議，非事實陳述）。",
+          "title": "社群熱議：PTT 股板「川普宣布攻擊伊朗」推文爆量",
+          "text": "PTT 股票板 1/2 出現多篇伊朗相關新聞，〈川普宣布攻擊伊朗〉推文數達「爆」，〈炸彈之母首襲〉等也有數十則推文（社群熱議，非事實陳述）。散戶情緒已提前反應，台股新年首個交易日前留意地緣風險帶來的波動。",
           "sources": [
             {
-              "name": "PTT 股票板",
-              "url": "https://www.ptt.cc/bbs/Stock/M.1798764935.A.22A.html"
+              "name": "PTT Stock 板",
+              "url": "https://www.ptt.cc/bbs/Stock/M.1798847026.A.A10.html"
             }
           ]
         }
@@ -180,6 +180,6 @@
   ],
   "count": 13,
   "disclaimer": "本文僅供資訊參考，非投資建議。",
-  "source": "https://docs.google.com/document/d/1ihKlb90jOMoQuvFJppx5971G9lcUgCVy/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
-  "updatedAt": "2027-01-01T03:49:00.131Z"
+  "source": "https://docs.google.com/document/d/1gtmHsNbLyT_KPcutC8be4y4HQs5VUBXR/edit?usp=drivesdk&ouid=112608277029379603207&rtpof=true&sd=true",
+  "updatedAt": "2027-01-02T03:57:47.880Z"
 }
