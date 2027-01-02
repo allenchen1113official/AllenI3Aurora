@@ -61,6 +61,9 @@ export const readable = (i) => !/[ăđơưĂĐƠƯ\u1ea0-\u1ef9\u0400-\u04ff\u06
 export const norm = (s) => String(s).normalize("NFKC").toLowerCase().replace(/[\s#＃_\-–—・·.,，。!！?？:：'"「」『』()（）]/g, "");
 const same = (a, b) => { const [p, q] = a.length <= b.length ? [a, b] : [b, a]; return p === q || (p.length >= (/^[\u4e00-\u9fff]+$/.test(p) ? 2 : 4) && q.includes(p)); };
 
+/** Threads trending_topics 回應：官方文件為頂層 trends 陣列；也接受包在 data 內的寫法 */
+export const parseThreads = (j) => [].concat(j?.trends || (j?.data || []).flatMap((d) => d.trends || d)).map((t) => ({ name: String(t.title || ""), news: String(t.description || "") })).filter((t) => t.name);
+
 /** 社群前三：有 # 的優先，不足三個再用話題補 */
 export const topTags = (items) => [...items].map((i, n) => ({ ...i, n })).sort((a, b) => b.name.startsWith("#") - a.name.startsWith("#") || a.n - b.n).slice(0, 3).map(({ n, ...i }) => i);
 
@@ -126,11 +129,11 @@ export function buildScoutMail({ results, errors = {}, now = Date.now() }) {
   return {
     subject: `【偵察蜂】${day} 熱門議題：${topics.slice(0, 3).map((t) => t.name).join("、")}`.slice(0, 120),
     html: shell({ preheader: pick, heading: `${day} 熱門議題`, lead: esc(pick), footerNote: "這封信只寄給艾倫，由每日排程產生。",
-      body: h("今天的熱門議題") + topics.slice(0, 5).map(card).join("") + (more.length ? h("前三名以外，適合你寫的") + more.map((i) => `<div style="margin:0 0 8px;"><strong style="color:${C.text1};">${esc(i.name)}</strong><div style="font-size:13px;">Google ${i.volume.toLocaleString("en-US")}+ 次搜尋・${esc(i.label)}${i.news ? `<br>${i.url ? `<a href="${esc(i.url)}" style="color:${C.link};">${esc(i.news)}</a>` : esc(i.news)}` : ""}</div></div>`).join("") : "") + h("搜尋引擎前三名") + table("search") + h("社群平台前三名標籤") + table("social") +
+      body: h("今天的熱門議題") + topics.slice(0, 5).map(card).join("") + (more.length ? h("前三名以外，適合你寫的") + more.map((i) => `<div style="margin:0 0 8px;"><strong style="color:${C.text1};">${esc(i.name)}</strong><div style="font-size:13px;">Google ${i.volume.toLocaleString("en-US")}+ 次搜尋・${esc(i.label)}${i.news ? `<br>${i.url ? `<a href="${esc(i.url)}" style="color:${C.link};">${esc(i.news)}</a>` : esc(i.news)}` : ""}</div></div>`).join("") : "") + h("搜尋引擎前三名") + table("search") + h("社群平台前三名（話題／標籤）") + table("social") +
         `<div style="font-size:12px;color:${C.text4};margin-top:12px;">${esc(cover)}${esc(SHARE_NOTE)}</div>` }),
     text: [pick, "", "今天的熱門議題", ...topics.slice(0, 5).map((t, i) => `${i + 1}. ${t.name}（熱門度 ${Math.round(t.score)}；${t.from.join("、")}）\n   ${t.label}${t.news ? `\n   ${t.news}${t.url ? " " + t.url : ""}` : ""}`),
       ...(more.length ? ["", "前三名以外，適合你寫的", ...more.map((i) => `・${i.name}（Google ${i.volume.toLocaleString("en-US")}+；${i.label}）${i.news ? `\n   ${i.news} ${i.url}` : ""}`)] : []),
-      "", "搜尋引擎前三名", ...list("search"), "", "社群平台前三名標籤", ...list("social"), "", cover, SHARE_NOTE].join("\n"),
+      "", "搜尋引擎前三名", ...list("search"), "", "社群平台前三名（話題／標籤）", ...list("social"), "", cover, SHARE_NOTE].join("\n"),
   };
 }
 

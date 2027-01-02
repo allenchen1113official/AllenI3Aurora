@@ -3,7 +3,7 @@
    只用官方來源，不爬平台網頁。狀態檔（SCOUT_STATE）放在 Actions 快取，只存公開的 Google 趨勢與寄送日期；
    Threads 資料依其條款不轉存、不公開。日誌只印狀態。SCOUT_FORCE=1 立刻寄。 */
 import { readFileSync, writeFileSync } from "node:fs";
-import { parseTrendsRss, accumulate, readable, topTags, buildScoutMail, dueToday, waitMs, taipei } from "./scout-core.mjs";
+import { parseTrendsRss, accumulate, parseThreads, readable, topTags, buildScoutMail, dueToday, waitMs, taipei } from "./scout-core.mjs";
 import { createSmtpMailer } from "../mail/adapters.mjs";
 import { maskEmails } from "../mail/core.mjs";
 
@@ -47,8 +47,10 @@ await Promise.all([
     const q = (o) => new URLSearchParams(o).toString();
     const { access_token } = JSON.parse(await get("https://graph.threads.com/oauth/access_token?" + q({ client_id: th[0], client_secret: th[1], grant_type: "client_credentials" })));
     console.log(`::add-mask::${access_token}`); // 換來的權杖不在 Secrets 內，要自行遮罩
-    const j = JSON.parse(await get("https://graph.threads.com/trending_topics?" + q({ country_code: "TW", fields: "title,description", access_token })));
-    return topTags((j.data || []).map((t) => ({ name: String(t.title || ""), news: String(t.description || "") })).filter((t) => t.name));
+    const j = JSON.parse(await get("https://graph.threads.com/trending_topics?" + q({ country_code: "TW", access_token })));
+    const list = parseThreads(j);
+    if (!list.length) console.log(`Threads 回應欄位：${Object.keys(j).join("、")}`); // 只印欄位名稱，不印內容
+    return topTags(list);
   }) : null,
   x ? attempt("x", "X 趨勢", async () => { // WOEID 23424971＝台灣
     const j = JSON.parse(await get("https://api.x.com/2/trends/by/woeid/23424971?max_trends=20&trend.fields=trend_name,tweet_count", { authorization: `Bearer ${x}` }));
