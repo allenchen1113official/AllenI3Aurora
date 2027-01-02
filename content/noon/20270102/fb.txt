@@ -1,0 +1,23 @@
+7 個午間訊號：美以重啟空襲伊朗，比特幣為什麼一天跌掉 4%？｜給科技人的艾倫極光午報
+今日關注動態｜艾倫極光午報 2027/01/02
+
+新年第二天，市場就被地緣風險叫醒了 ☕
+美國與以色列元旦重啟對伊朗大規模空襲，比特幣新年反彈一天抹去、跌破 4.7 萬美元；油市週末休市，週日晚間開盤是下一個觀察點。
+AI 圈也不平靜：Anthropic 承認 Claude 聊天標題與部分位置資料曾誤傳給防詐供應商，企業導入 AI 的資料稽核變成必修課。
+
+🤖 AI：Anthropic 致歉，聊天標題與位置資料誤傳防詐供應商
+🔗 https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
+🚦 智慧交通：美國禁中國車至少 15 年，車聯網資安變成市場門檻
+🔗 https://finance.yahoo.com/economy/policy/articles/does-tesla-tsla-face-15-050859706.html
+💧 智慧水務：聖嬰暴雨讓洛杉磯水庫溢流，即時水情預警再受考驗
+🔗 https://www.buzzing.cc/zh-Hant/
+💻 科技：Vim 開檔即可能執行指令，Linux／macOS 請盡快更新
+🔗 https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh
+📈 財經：美以空襲伊朗，比特幣跌逾 4%、下探 4.7 萬美元
+🔗 https://finance.yahoo.com/markets/crypto/articles/us-israel-strikes-iran-wipe-233623931.html
+
+你覺得這波地緣風險會延燒到台股、美股的新年首個交易日嗎？留言聊聊，覺得有用就分享給身邊的科技人 👇
+
+本文僅供資訊參考，非投資建議。
+艾倫極光報報 ALLEN I³ AURORA
+#艾倫極光午報 #AI
