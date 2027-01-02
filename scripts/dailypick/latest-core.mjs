@@ -207,7 +207,7 @@ export function pickPkg(r, { tree = [], readText = () => "", repo = "allenchen11
 /* 分析紀錄的摘要欄位。 */
 export function pickBase(r) {
   return {
-    date: String(r.date), dateLabel: dotDate(r.date), basis: mdWeek(r.date),
+    date: String(r.date), dateLabel: dotDate(r.date), basis: String(r.basis || "") || mdWeek(r.date),   // 休市日發布時 date 不是交易日，以手動填的 basis（後接「收盤」）為準
     code: String(r.code), name: String(r.name || ""), market: String(r.market || ""), industry: String(r.industry || ""),
     score: num(r.score), light: String(r.light || ""), rating: String(r.rating || ""), tone: lightTone(r.light),
     quality: num(r.quality), timing: num(r.timing), risk: num(r.risk),
@@ -262,9 +262,11 @@ export function summaryOf(l) {
   const edge = (l.strongest && l.weakest) ? `最強 ${l.strongest.name} ${f1(l.strongest.score)} 分、最弱 ${l.weakest.name} ${f1(l.weakest.score)} 分` : "";
   const tail = `資料基準 ${l.basis}收盤，非投資建議`;
   // 超過 125 字元時依序捨去次要段落（三項子分數 → 最強最弱），不截斷數字。
+  // 手動填的 basis 比 M/D（週X）長的部分不計入上限，避免更正基準日時擠掉子分數。
+  const max = SUMMARY_MAX + Math.max(0, String(l.basis || "").length - mdWeek(l.date).length);
   for (const parts of [[head, trio, edge, tail], [head, edge, tail], [head, tail]]) {
     const out = parts.filter(Boolean).join("；") + "。";
-    if (out.length <= SUMMARY_MAX) return out;
+    if (out.length <= max) return out;
   }
   return [head, tail].join("；") + "。";
 }

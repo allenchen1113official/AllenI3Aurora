@@ -2,7 +2,7 @@
   "latest": {
     "date": "2027-01-01",
     "dateLabel": "2027.01.01",
-    "basis": "1/1（週五）",
+    "basis": "12/31（週四）封關",
     "code": "2890",
     "name": "永豐金",
     "market": "TWSE",
@@ -170,14 +170,14 @@
         "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270101/_publish/2890_IG_4_D09-D12_1080x1350_20270101.jpg"
       }
     ],
-    "summary": "永豐金（2890）12 面向健檢：綜合 63.7 分、黃燈・中性，模型判讀「觀察」；品質 72.4／時機 52.6／安全 61.8；最強 交易策略與投資適配面 87.9 分、最弱 技術面 36.3 分；資料基準 1/1（週五）收盤，非投資建議。",
+    "summary": "永豐金（2890）12 面向健檢：綜合 63.7 分、黃燈・中性，模型判讀「觀察」；品質 72.4／時機 52.6／安全 61.8；最強 交易策略與投資適配面 87.9 分、最弱 技術面 36.3 分；資料基準 12/31（週四）封關收盤，非投資建議。",
     "hashtags": "#永豐金 #2890 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
   },
   "history": [
     {
       "date": "2027-01-01",
       "dateLabel": "2027.01.01",
-      "basis": "1/1（週五）",
+      "basis": "12/31（週四）封關",
       "code": "2890",
       "name": "永豐金",
       "market": "TWSE",
@@ -954,5 +954,5 @@
   ],
   "count": 37,
   "page": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html",
-  "updatedAt": "2027-01-01T17:36:47.276Z"
+  "updatedAt": "2027-01-02T04:07:55.420Z"
 }
