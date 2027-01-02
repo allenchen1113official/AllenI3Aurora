@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-caijing-20270102",
+  "date": "2027-01-02",
+  "title": "AI詐騙3步驟全拆解：為什麼檢舉沒用？投資人守住荷包的3個做法",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=caijing-20270102#pn-caijing-20270102",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_caijing-20270102_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_caijing-20270102_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_caijing-20270102_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2027-01-02T10:40:01+08:00"
+}
