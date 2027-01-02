@@ -1,0 +1,71 @@
+name: 偵察蜂每日熱門議題
+
+# 每兩小時累積一次 Google 搜尋趨勢（RSS 只有最新 10 筆），台北 07:00 後的第一輪寄出當天的熱門議題給 Allen。
+# 一天只寄一封：寄送日期記在 Actions 快取；寄失敗時下一輪再試。規則見 .claude/rules/hive.md。
+# 選用 Secrets：THREADS_APP_ID／THREADS_APP_SECRET（Threads 官方熱門話題）、X_BEARER_TOKEN（X 官方趨勢，每次約 0.01 美元）
+on:
+  schedule:
+    - cron: "29 1-23/2 * * *"   # 台北每兩小時的 :29（01:29、03:29…23:29；UTC 為奇數小時，07:29 那輪寄信）
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "不論時間與是否寄過，立刻寄一封"
+        type: boolean
+        default: false
+
+concurrency:
+  group: scout
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SCOUT_STATE: .scout/state.json
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: 取回累積資料
+        uses: actions/cache/restore@v5
+        with:
+          path: .scout
+          key: scout-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: scout-
+      - name: 行為測試
+        run: node --test scripts/hive/scout.test.mjs
+      - name: 累積並視時間寄出
+        env:
+          SCOUT_FORCE: ${{ inputs.force && '1' || '' }}
+          THREADS_APP_ID: ${{ secrets.THREADS_APP_ID }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          PILOTONE_NOTIFY_EMAIL: ${{ secrets.PILOTONE_NOTIFY_EMAIL }}
+        run: |
+          mkdir -p .scout
+          i="npm install --no-save --no-audit --no-fund nodemailer@6"
+          $i || { sleep 15; $i; }
+          node scripts/hive/scout.mjs
+      - name: 存回累積資料
+        if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: .scout
+          key: scout-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: 確認累積資料已存好
+        uses: actions/cache/restore@v5
+        with:
+          path: .scout
+          key: scout-${{ github.run_id }}-${{ github.run_attempt }}
+          lookup-only: true
+          fail-on-cache-miss: true
