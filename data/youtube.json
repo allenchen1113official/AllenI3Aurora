@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T18:21:04.151Z",
-  "date": "2027.01.02",
+  "updatedAt": "2027-01-02T16:58:11.353Z",
+  "date": "2027.01.03",
   "channel": {
     "id": "UCLQxI5QCojPHFPYpIzr41tQ",
     "title": "allenchen1113.official",
@@ -20,12 +20,6 @@
   "latest": [],
   "top": [],
   "history": [
-    {
-      "date": "2026-12-03",
-      "subscribers": 0,
-      "views": 0,
-      "videos": 0
-    },
     {
       "date": "2026-12-04",
       "subscribers": 0,
@@ -196,6 +190,12 @@
     },
     {
       "date": "2027-01-02",
+      "subscribers": 0,
+      "views": 0,
+      "videos": 0
+    },
+    {
+      "date": "2027-01-03",
       "subscribers": 0,
       "views": 0,
       "videos": 0
