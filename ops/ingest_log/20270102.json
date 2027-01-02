@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_pn-gooaye-20270102_20270102",
+      "topic": "pn-gooaye-20270102",
+      "queueState": "pending",
+      "fb": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-NljjYWP_4g0_20270102",
       "topic": "yt-NljjYWP_4g0",
       "queueState": "done",
@@ -166,6 +186,20 @@
       ]
     },
     {
+      "id": "cs_pn-gooaye-20270102_20270102",
+      "topic": "pn-gooaye-20270102",
+      "date": "20270102",
+      "status": "created",
+      "auto": true,
+      "producedAt": "2027-01-02T17:27:48+08:00",
+      "title": "AI 讓智慧變廉價後，3 件事才值錢：吸收、表達、人味",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tw-whale-weekly_20270102",
       "topic": "tw-whale-weekly",
       "date": "20270102",
@@ -208,5 +242,5 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T04:26:39.451Z"
+  "generatedAt": "2027-01-02T09:28:31.250Z"
 }
