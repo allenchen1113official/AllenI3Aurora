@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "topic": "pn-gooaye-20270102",
+  "date": "2027-01-02",
+  "title": "AI 讓智慧變廉價後，3 件事才值錢：吸收、表達、人味",
+  "link": "https://allenchen1113official.github.io/AllenI3Aurora/podcast.html?pn=gooaye-20270102#pn-gooaye-20270102",
+  "autoPublish": false,
+  "verified": true,
+  "platforms": {
+    "fb": {
+      "caption": "fb.txt",
+      "images": [
+        "PodNotes_gooaye-20270102_FB.png"
+      ]
+    },
+    "ig": {
+      "caption": "ig.txt",
+      "images": [
+        "PodNotes_gooaye-20270102_IG.png"
+      ]
+    },
+    "threads": {
+      "caption": "threads.txt",
+      "images": [
+        "PodNotes_gooaye-20270102_IG.png"
+      ]
+    }
+  },
+  "producedBy": "podnotes.yml（GitHub Actions）",
+  "producedAt": "2027-01-02T17:27:48+08:00"
+}
