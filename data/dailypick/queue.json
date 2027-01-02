@@ -1,27 +1,19 @@
 {
  "date": "2027-01-02",
  "asof": "2026-12-31",
- "updatedAt": "2027-01-02T04:09:25.768Z",
+ "updatedAt": "2027-01-02T09:53:34.063Z",
  "rule": "指定下一檔 → 優先組（上市市值前 100＋上櫃市值前 50，依市值）→ 其餘上市櫃普通股（依市值）；已分析不重複、略過者排除",
  "counts": {
   "total": 2001,
   "tier1": 150,
-  "done": 37,
-  "pending": 1962,
-  "tier1Pending": 113,
+  "done": 38,
+  "pending": 1961,
+  "tier1Pending": 112,
   "skipped": 0,
   "delisted": 2,
   "newToday": 0
  },
  "next": [
-  {
-   "code": "2379",
-   "name": "瑞昱",
-   "market": "TWSE",
-   "tier": 1,
-   "rank": 37,
-   "pinned": 0
-  },
   {
    "code": "3045",
    "name": "台灣大",
@@ -93,6 +85,14 @@
    "tier": 1,
    "rank": 46,
    "pinned": 0
+  },
+  {
+   "code": "5880",
+   "name": "合庫金",
+   "market": "TWSE",
+   "tier": 1,
+   "rank": 47,
+   "pinned": 0
   }
  ],
  "newToday": [],
@@ -133,7 +133,7 @@
 {"code":"3231","name":"緯創","market":"TWSE","industry":"電腦及週邊設備業","mcap":5162,"close":150.5,"tier":1,"marketRank":34,"status":"done","pinned":0,"analyzedAt":"2026-12-31","score":61.5,"light":"黃燈","rating":"中性","folder":"daily_pick/20261231","addedAt":"2026-11-24","isNew":false,"listed":"2003-08-19","rank":34},
 {"code":"2890","name":"永豐金","market":"TWSE","industry":"金融保險","mcap":5028,"close":32.6,"tier":1,"marketRank":35,"status":"done","pinned":0,"analyzedAt":"2027-01-01","score":63.7,"light":"黃燈","rating":"中性","folder":"daily_pick/20270101","addedAt":"2026-11-24","isNew":false,"listed":"2002-05-09","rank":35},
 {"code":"2880","name":"華南金","market":"TWSE","industry":"金融保險","mcap":4983,"close":35.45,"tier":1,"marketRank":36,"status":"done","pinned":0,"analyzedAt":"2026-12-28","score":57.7,"light":"黃燈","rating":"中性","folder":"daily_pick/20261228","addedAt":"2026-11-24","isNew":false,"listed":"2001-12-19","rank":36},
-{"code":"2379","name":"瑞昱","market":"TWSE","industry":"半導體業","mcap":4944,"close":959,"tier":1,"marketRank":37,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"1998-10-26","rank":37},
+{"code":"2379","name":"瑞昱","market":"TWSE","industry":"半導體業","mcap":4944,"close":959,"tier":1,"marketRank":37,"status":"done","pinned":0,"analyzedAt":"2027-01-02","score":57.4,"light":"黃燈","rating":"中性","folder":"daily_pick/20270102","addedAt":"2026-11-24","isNew":false,"listed":"1998-10-26","rank":37},
 {"code":"3045","name":"台灣大","market":"TWSE","industry":"通信網路業","mcap":4805,"close":129,"tier":1,"marketRank":38,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2002-08-26","rank":38},
 {"code":"2883","name":"凱基金","market":"TWSE","industry":"金融保險","mcap":4727,"close":27.85,"tier":1,"marketRank":39,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2001-12-28","rank":39},
 {"code":"2892","name":"第一金","market":"TWSE","industry":"金融保險","mcap":4659,"close":32.4,"tier":1,"marketRank":40,"status":"pending","pinned":0,"analyzedAt":"","score":null,"light":"","rating":"","folder":"","addedAt":"2026-11-24","isNew":false,"listed":"2003-01-02","rank":40},
