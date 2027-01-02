@@ -5,6 +5,8 @@ name: 社群自動發文（Facebook／Instagram／Threads／YouTube／Podcast）
 # PilotOne 核准觸發／手動）都在同一個 job 內常駐：
 #   - 每 2 分鐘跑一次發文排程（publish-social-posts.mjs）→ 核准後或排程到期後 ≤ 2～3 分鐘發出
 #   - 每 6 分鐘跑一次 Drive 橋接＋素材匯入＋審核通知（送審包進 PilotOne 草稿）
+#   - 快速收件（2027-01-03）：兩輪之間每 20 秒以 git ls-remote 看 content 分支，有新送審包立刻匯入＋通知；
+#     Drive 橋接改每輪（約 2 分鐘）跑一次。兩者都不讀 Firestore，沒有新素材就不增加讀取量
 #   - 每 2 分鐘同步一次常看 YouTube 轉錄進度（Drive notes/youtube/_engine/progress.json → Firestore aurora_ops/ytnotes_progress，
 #     PilotOne 中控台「YouTube 轉錄」面板；scripts/ytnotes/sync-progress.mjs，失敗不影響發文）
 #   - 每 2 分鐘檢查一次「日報 · 今日關注動態」自動寄送（scripts/mail/digest-auto.mjs，2026-12-01）：台北 08:20
@@ -180,6 +182,7 @@ jobs:
           LOOP_SECONDS: "19800"       # 常駐 5.5 小時
           PUBLISH_EVERY: "120"        # 發文每 2 分鐘
           INGEST_EVERY: "360"         # Drive 橋接＋匯入每 6 分鐘
+          FAST_CHECK_EVERY: "20"      # 快速收件：兩輪之間每 20 秒看一次 content 分支有沒有新送審包（git ls-remote，不讀 Firestore）
           INGEST_FULL_EVERY: "1800"   # content 分支沒新提交時，素材匯入最多 30 分鐘跑一次（省 Firestore 讀取）
           MONITOR_EVERY: "900"        # 喚醒排程監控代理每 15 分鐘
         run: |
@@ -215,6 +218,44 @@ jobs:
             notify_once
             weekly_sync
           }
+          # 快速收件（2027-01-03）：content 分支有新提交就立刻匯入＋通知，不等 6 分鐘一輪；Drive 橋接與 Reels 仍走各自的節奏。
+          # fast_seen 記「快速收件試過的提交」：匯入失敗時不會每 20 秒重試，交給下一次完整匯入。
+          fast_seen=""
+          fast_ingest() {
+            [[ "$HAS_CONTENT" == "1" ]] || return 0
+            local remote; remote=$(timeout 15 git -C .content ls-remote origin refs/heads/content 2>/dev/null | cut -f1) || return 0
+            [[ -n "$remote" && "$remote" != "$ingest_head" && "$remote" != "$fast_seen" ]] || return 0
+            fast_seen="$remote"
+            echo "::group::快速收件 $(tpe)（${remote:0:7}）"
+            if git -C .content fetch -q origin content && git -C .content reset -q --hard origin/content; then
+              # 只有送審包（manifest.json）有增修才匯入；圖卡託管、Reels、匯入紀錄等自己推的提交略過，不多讀 Firestore
+              if [[ "$ingest_head" != "" ]] && git -C .content cat-file -e "$ingest_head^{commit}" 2>/dev/null \
+                && ! git -C .content diff --name-only "$ingest_head" HEAD -- content | grep -q '/manifest\.json$'; then
+                echo "沒有新的送審包，略過"
+              else
+                rm -f "$INGEST_RESULT"
+                if node scripts/social/ingest-content.mjs .content; then
+                  ingest_head=$(git -C .content rev-parse -q HEAD 2>/dev/null || echo none); ingest_full_at=$(date +%s); fast_seen="$ingest_head"
+                  notify_once
+                  weekly_sync
+                else echo "::warning::快速收件匯入失敗（$(tpe)），等下一次完整匯入再試"; fi
+              fi
+            else echo "::warning::content 分支同步失敗（$(tpe)），等下一次完整匯入再試"; fi
+            echo "::endgroup::"
+          }
+          # 兩輪之間的等待：切成 20 秒一段，每段看一次有沒有新送審包
+          wait_next() {
+            local until=$(( $(date +%s) + PUBLISH_EVERY ))
+            while fast_ingest; (( $(date +%s) < until )); do sleep "$FAST_CHECK_EVERY"; done
+          }
+          # Drive 送審包每輪都橋接（只呼叫 Drive API）；有新包會推上 content 分支，由快速收件接手
+          bridge_once() {
+            [[ "$HAS_CONTENT" == "1" ]] || return 0
+            git -C .content fetch -q origin content && git -C .content reset -q --hard origin/content \
+              || { echo "::warning::content 分支同步失敗（$(tpe)），略過本輪 Drive 橋接"; return 0; }
+            timeout 120 node scripts/social/drive-bridge.mjs .content || echo "::warning::Drive 橋接失敗或逾時（$(tpe)），下一輪再試"
+          }
+
           # PilotOne Reels（2026-12-20）：替每則已核准要發 FB 的貼文產生直式 24 秒 Reels（原創配樂），做好直接發布、不送審（2026-12-29）。
           # 增量掃描＋每輪最多 3 支；後台 PilotOne 中控台「Reels」分頁可關閉自動產生。
           reels_once() {
@@ -412,6 +453,8 @@ jobs:
             now=$(date +%s)
             if (( now - last_ingest >= INGEST_EVERY )); then
               echo "::group::匯入 $(tpe)"; ingest_once; echo "::endgroup::"; last_ingest=$(date +%s)
+            else
+              echo "::group::Drive 橋接 $(tpe)"; bridge_once; echo "::endgroup::"
             fi
             echo "::group::發文 $(tpe)"; publish_once; echo "::endgroup::"
             echo "::group::轉錄進度 $(tpe)"; progress_once; echo "::endgroup::"
@@ -425,7 +468,7 @@ jobs:
             scout_sync
             monitor_kick
             (( $(date +%s) - start >= LOOP_SECONDS )) && break
-            sleep "$PUBLISH_EVERY"
+            wait_next
           done
 
           # 自我接力：新的一輪會在本輪結束後立即開始（concurrency 排隊）
