@@ -18,17 +18,159 @@
     "action": "觀察",
     "id": "20270102-2379",
     "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20270102-2379",
-    "headline": "",
-    "close": null,
-    "chgPct": "",
-    "strongest": null,
-    "weakest": null,
-    "dims": [],
-    "sections": [],
-    "levels": null,
-    "indicators": "",
-    "cards": [],
-    "summary": "瑞昱（2379）12 面向健檢：綜合 57.4 分、黃燈・中性，模型判讀「觀察」；品質 65.2／時機 52.8／安全 55.5；資料基準 1/2（週六）收盤，非投資建議。",
+    "headline": "瑞昱2379健檢57.4分：消息面最強、交易策略與投資適配面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+    "close": 959,
+    "chgPct": "+4.58%",
+    "strongest": {
+      "name": "消息面",
+      "score": 71.5
+    },
+    "weakest": {
+      "name": "交易策略與投資適配面",
+      "score": 16
+    },
+    "dims": [
+      {
+        "code": "D01",
+        "name": "基本面",
+        "score": 65.1
+      },
+      {
+        "code": "D02",
+        "name": "籌碼面",
+        "score": 50.5
+      },
+      {
+        "code": "D03",
+        "name": "技術面",
+        "score": 65.8
+      },
+      {
+        "code": "D04",
+        "name": "產業面",
+        "score": 68.6
+      },
+      {
+        "code": "D05",
+        "name": "消息面",
+        "score": 71.5
+      },
+      {
+        "code": "D06",
+        "name": "估值面",
+        "score": 32.6
+      },
+      {
+        "code": "D07",
+        "name": "資金與市場面",
+        "score": 44.8
+      },
+      {
+        "code": "D08",
+        "name": "風險面",
+        "score": 58.2
+      },
+      {
+        "code": "D09",
+        "name": "公司治理面",
+        "score": 70.6
+      },
+      {
+        "code": "D10",
+        "name": "成長動能面",
+        "score": 61.1
+      },
+      {
+        "code": "D11",
+        "name": "總體經濟與政策面",
+        "score": 47.8
+      },
+      {
+        "code": "D12",
+        "name": "交易策略與投資適配面",
+        "score": 16
+      }
+    ],
+    "sections": [
+      {
+        "title": "基本面",
+        "score": 65.1,
+        "points": [
+          "11月營收 137.81 億元，年增 55.14%、月增 15.09%",
+          "單季 EPS 8.05 元（去年同季 6.69 元）、累計 23.91 元",
+          "單季毛利率 47.45%（上季 47.0%、去年同季 49.68%）"
+        ]
+      },
+      {
+        "title": "籌碼面",
+        "score": 50.5,
+        "points": [
+          "近 5 日外資 +5,148 張、投信 -2,907 張、自營商 +376 張",
+          "千張大戶 59.51% → 57.97%；融資 2,047 → 3,056 張（20 日 +49.3%）"
+        ]
+      },
+      {
+        "title": "技術面",
+        "score": 65.8,
+        "points": [
+          "月線 759.6、季線 751.32；多頭排列；RSI 74.68",
+          "個股 +31.6%／大盤 -5.9%"
+        ]
+      },
+      {
+        "title": "估值面",
+        "score": 32.6,
+        "points": [
+          "本益比 33.15 倍、淨值比 9.04 倍、殖利率 2.61%",
+          "合理價 689.6＝本益比法 677.8（近四季 EPS 29.09 × 一年本益比中位數 23.3）×70% ＋ 淨值比法 717.1（每股淨值 × 一年淨值比中位數 6.76）×30%"
+        ]
+      },
+      {
+        "title": "市場與風險",
+        "score": null,
+        "points": [
+          "資金與市場面 44.8 分：加權指數 38,835；MA20 38,498、MA60 42,014；20 日 -5.9%",
+          "風險面 58.2 分（越高越安全）：近一年最大回撤 -30.11%"
+        ]
+      }
+    ],
+    "levels": {
+      "fair": 689,
+      "entryLow": 752,
+      "entryHigh": 785,
+      "stop": 676,
+      "tp1": 1000,
+      "target": 694
+    },
+    "indicators": "共 113 項指標：官方資料重算 70 項、AI 依公開資訊評估 37 項（圖卡標 ◇）、資料未取得 6 項（不當 0 分）。資料完整度 96%。",
+    "cards": [
+      {
+        "kind": "fb",
+        "label": "總覽（FB 版）",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270102/_publish/2379_FB_1200x630_20270102.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "總覽",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270102/_publish/2379_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20270102.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D01～D04 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270102/_publish/2379_IG_2_D01-D04_1080x1350_20270102.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D05～D08 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270102/_publish/2379_IG_3_D05-D08_1080x1350_20270102.jpg"
+      },
+      {
+        "kind": "ig",
+        "label": "D09～D12 逐項指標",
+        "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270102/_publish/2379_IG_4_D09-D12_1080x1350_20270102.jpg"
+      }
+    ],
+    "summary": "瑞昱（2379）12 面向健檢：綜合 57.4 分、黃燈・中性，模型判讀「觀察」；品質 65.2／時機 52.8／安全 55.5；最強 消息面 71.5 分、最弱 交易策略與投資適配面 16.0 分；資料基準 1/2（週六）收盤，非投資建議。",
     "hashtags": "#瑞昱 #2379 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
   },
   "history": [
@@ -51,7 +193,7 @@
       "action": "觀察",
       "id": "20270102-2379",
       "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20270102-2379",
-      "cover": ""
+      "cover": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/dailypick/20270102/_publish/2379_FB_1200x630_20270102.jpg"
     },
     {
       "date": "2027-01-01",
@@ -833,5 +975,5 @@
   ],
   "count": 38,
   "page": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html",
-  "updatedAt": "2027-01-02T09:54:04.649Z"
+  "updatedAt": "2027-01-02T10:54:41.580Z"
 }
