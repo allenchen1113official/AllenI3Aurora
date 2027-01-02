@@ -57,6 +57,9 @@ test("補位：04:40 起當天沒跑過就觸發，其餘每 110 分鐘累積一
   const t = (h) => `2027-01-03T${h}:00+08:00`, d = (h, ...runs) => decide(Date.parse(t(h)), runs.map(t));
   assert.equal(d("04:38", "03:30"), ""); assert.equal(d("04:41", "03:30", "04:39"), "今天寄信"); assert.equal(d("04:45", "04:41"), "");
   assert.equal(d("06:40", "04:41"), "累積熱搜"); assert.equal(decide(Date.parse(t("12:00")), []), "今天寄信");
+  const f = (h) => `${t(h)},failure`, e = (h, ...runs) => decide(Date.parse(t(h)), runs);
+  assert.equal(e("04:50", f("04:45")), ""); assert.equal(e("04:56", f("04:45")), "今天寄信失敗，重試"); assert.equal(e("05:20", f("04:45"), `${t("04:56")},success`), "");
+  assert.equal(e("05:30", f("04:45"), f("04:56"), f("05:08")), "");
 });
 
 test("略過越南文、泰文關鍵字；前三名以外挑出與欄目相關的", () => {
