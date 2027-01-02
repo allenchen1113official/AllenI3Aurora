@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T10:19:36+08:00",
+ "updatedAt": "2027-01-02T03:42:12+00:00",
  "items": [
   {
    "id": "v_z59b8WRao",
@@ -49,6 +49,56 @@
    "cards": {
     "fb": "assets/ytnotes/v_z59b8WRao-20270102_FB.png",
     "ig": "assets/ytnotes/v_z59b8WRao-20270102_IG.png"
+   }
+  },
+  {
+   "id": "NljjYWP_4g0",
+   "title": "AI 正在突破密碼學、加密、資安、駭客、間諜與隱私｜Lex Fridman Podcast #508",
+   "author": "Lex Fridman",
+   "channelUrl": "https://www.youtube.com/channel/UCSHZKyawb77ixDdsGog4iWA",
+   "url": "https://www.youtube.com/watch?v=NljjYWP_4g0",
+   "date": "2026-12-31",
+   "duration": "2 小時 39 分",
+   "category": "科技",
+   "headline": "AI 會攻破加密嗎？資安大師 Schneier 談 3 大攻防變局",
+   "thumbnail": "https://i.ytimg.com/vi/NljjYWP_4g0/hqdefault.jpg",
+   "summary": [
+    "AI 讓漏洞被發現與利用的速度暴增，「先出貨、再修補」的模式可能失效",
+    "密碼學有金鑰長度不對稱與大量「混亂」保護，對稱加密比公開金鑰更難被攻破",
+    "最大風險是各系統升級太慢；Schneier 短期悲觀、長期樂觀，認為終局防守佔優",
+    "大規模監控已從「蒐集資料」進到 AI「聽懂對話」，隱私攸關社會進步",
+    "AI 是增強人類力量的技術，真正要擔心的是被賦能的惡意少數人"
+   ],
+   "cornell": {
+    "rows": [
+     {
+      "cue": "AI 如何改變攻防",
+      "note": "速度、規模、範圍、精細度都變了；修補式安全失效，需在開發階段就用 AI 找漏洞。"
+     },
+     {
+      "cue": "密碼學會被攻破嗎",
+      "note": "密碼學本就是攻防科學，有安全餘裕；公開金鑰較脆弱，對稱加密靠「混亂」較穩；後量子演算法因研究少更值得擔心。"
+     },
+     {
+      "cue": "升級敏捷度",
+      "note": "真正的難題是企業與政府更換演算法太慢，P-256 等標準仍被大量使用。"
+     },
+     {
+      "cue": "NSA 與監控",
+      "note": "漏洞公平性流程、NOBUS 迷思、Shadow Brokers 與 EternalBlue 顯示，留著攻擊用的漏洞風險很高。"
+     },
+     {
+      "cue": "AI 與社會風險",
+      "note": "不是末日論；擔心被賦能的少數人造成巨大破壞，防守需更快，同時不能犧牲自由。"
+     }
+    ],
+    "summary": "AI 加速攻防兩端，短期混亂、長期防守有利，關鍵在各系統能否快速升級。"
+   },
+   "added": "20270102",
+   "source": "cloud",
+   "cards": {
+    "fb": "assets/ytnotes/NljjYWP_4g0-20270102_FB.png",
+    "ig": "assets/ytnotes/NljjYWP_4g0-20270102_IG.png"
    }
   },
   {
