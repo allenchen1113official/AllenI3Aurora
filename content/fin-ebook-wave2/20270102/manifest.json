@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "topic": "fin-ebook-wave2",
+ "date": "2027-01-02",
+ "title": "為什麼有人只看一條線？季線大賺 3 戰法（免費電子書・第二波宣傳・重發）2027/01/02",
+ "autoPublish": false,
+ "verified": false,
+ "platforms": {
+  "fb": { "caption": "fb.txt", "images": ["先勝而後持盈保泰_第二波_FB_1200x630_20270102.png"] },
+  "ig": { "caption": "ig.txt", "images": ["先勝而後持盈保泰_第二波_IG_1080x1350_20270102.png"] },
+  "threads": { "caption": "threads.txt", "images": ["先勝而後持盈保泰_第二波_Threads_1080x1080_20270102.png"] }
+ },
+ "producedBy": "claude-thread-ebook-promo-wave2",
+ "producedAt": "2027-01-02T21:05:00+08:00"
+}
