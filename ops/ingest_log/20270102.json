@@ -62,6 +62,26 @@
       }
     },
     {
+      "id": "cs_yt-NljjYWP_4g0_20270102",
+      "topic": "yt-NljjYWP_4g0",
+      "queueState": "pending",
+      "fb": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-v_z59b8WRao_20270102",
       "topic": "yt-v_z59b8WRao",
       "queueState": "done",
@@ -126,6 +146,20 @@
       ]
     },
     {
+      "id": "cs_yt-NljjYWP_4g0_20270102",
+      "topic": "yt-NljjYWP_4g0",
+      "date": "20270102",
+      "status": "created",
+      "auto": true,
+      "producedAt": "2027-01-02T11:42:08+08:00",
+      "title": "AI 會攻破加密嗎？資安大師 Schneier 談 3 大攻防變局",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_yt-v_z59b8WRao_20270102",
       "topic": "yt-v_z59b8WRao",
       "date": "20270102",
@@ -140,5 +174,5 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T03:20:57.600Z"
+  "generatedAt": "2027-01-02T03:48:44.916Z"
 }
