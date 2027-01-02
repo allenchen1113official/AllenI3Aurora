@@ -54,6 +54,9 @@ export function accumulate(old, fresh, now = Date.now()) {
   return [...by.values()].sort((a, b) => b.volume - a.volume || b.at - a.at);
 }
 
+/** 台灣的熱搜夾有移工族群的越南文、泰文等關鍵字，與讀者無關，不列入（中文、英文、日文保留） */
+export const readable = (i) => !/[ăđơưĂĐƠƯ\u1ea0-\u1ef9\u0400-\u04ff\u0600-\u06ff\u0e00-\u0e7f]/.test(String(i.name).normalize("NFC"));
+
 /* ---------- 合併與計分 ---------- */
 export const norm = (s) => String(s).normalize("NFKC").toLowerCase().replace(/[\s#＃_\-–—・·.,，。!！?？:：'"「」『』()（）]/g, "");
 const same = (a, b) => { const [p, q] = a.length <= b.length ? [a, b] : [b, a]; return p === q || (p.length >= (/^[\u4e00-\u9fff]+$/.test(p) ? 2 : 4) && q.includes(p)); };
@@ -102,10 +105,12 @@ const pct = (v) => `${Math.round(v * 100)}%`;
 /** { subject, html, text }；results＝{來源: [{name, volume?, news?, url?}]}；errors＝{來源: 說明} */
 export function buildScoutMail({ results, errors = {}, now = Date.now() }) {
   const topics = rank(results), good = topics.filter((t) => t.fit === "good"), share = shares();
+  // 前三名常是球賽與影劇，所以從第 4 名以後再挑最多三個和欄目有關的
+  const more = (results.google || []).slice(3).map((i) => ({ ...i, ...fit(i.name + " " + i.news) })).filter((i) => i.fit === "good" && !topics.some((t) => same(norm(t.name), norm(i.name)))).slice(0, 3);
   const d = taipei(now), day = `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
   const covered = (g) => SOURCES.filter((s) => s.group === g && results[s.key]?.length).reduce((a, s) => a + share[s.key], 0);
-  const cover = `今天取得資料的平台，占搜尋市場 ${pct(covered("search"))}、社群 ${pct(covered("social"))}。熱門度在有資料的平台之間重新分配權重，滿分 100。`;
-  const pick = good.length ? `今天最適合寫的是「${good[0].name}」。` : "今天的熱門議題和你的欄目關聯都不高，不必硬跟。";
+  const cover = `今天取得資料的平台，占搜尋市場 ${pct(covered("search"))}、社群 ${pct(covered("social"))}。熱門度在有資料的平台之間重新分配權重，滿分 100；Google 已略過越南文、泰文等關鍵字。`;
+  const pick = good.length ? `今天最適合寫的是「${good[0].name}」。` : more.length ? `前三名和你的欄目關聯不高，可以考慮「${more[0].name}」。` : "今天的熱門議題和你的欄目關聯都不高，不必硬跟。";
   const h = (t) => `<div style="font-family:${FONT};font-size:17px;font-weight:900;color:${C.text1};margin:24px 0 10px;">${esc(t)}</div>`;
   const color = { good: C.insight, care: C.illumination, avoid: C.text4, none: C.text4 };
   const card = (t, i) => `<div style="padding:12px 14px;margin:0 0 8px;background-color:${C.wash};border:1px solid ${C.line};border-radius:12px;">` +
@@ -121,9 +126,10 @@ export function buildScoutMail({ results, errors = {}, now = Date.now() }) {
   return {
     subject: `【偵察蜂】${day} 熱門議題：${topics.slice(0, 3).map((t) => t.name).join("、")}`.slice(0, 120),
     html: shell({ preheader: pick, heading: `${day} 熱門議題`, lead: esc(pick), footerNote: "這封信只寄給艾倫，由每日排程產生。",
-      body: h("今天的熱門議題") + topics.slice(0, 5).map(card).join("") + h("搜尋引擎前三名") + table("search") + h("社群平台前三名標籤") + table("social") +
+      body: h("今天的熱門議題") + topics.slice(0, 5).map(card).join("") + (more.length ? h("前三名以外，適合你寫的") + more.map((i) => `<div style="margin:0 0 8px;"><strong style="color:${C.text1};">${esc(i.name)}</strong><div style="font-size:13px;">Google ${i.volume.toLocaleString("en-US")}+ 次搜尋・${esc(i.label)}${i.news ? `<br>${i.url ? `<a href="${esc(i.url)}" style="color:${C.link};">${esc(i.news)}</a>` : esc(i.news)}` : ""}</div></div>`).join("") : "") + h("搜尋引擎前三名") + table("search") + h("社群平台前三名標籤") + table("social") +
         `<div style="font-size:12px;color:${C.text4};margin-top:12px;">${esc(cover)}${esc(SHARE_NOTE)}</div>` }),
     text: [pick, "", "今天的熱門議題", ...topics.slice(0, 5).map((t, i) => `${i + 1}. ${t.name}（熱門度 ${Math.round(t.score)}；${t.from.join("、")}）\n   ${t.label}${t.news ? `\n   ${t.news}${t.url ? " " + t.url : ""}` : ""}`),
+      ...(more.length ? ["", "前三名以外，適合你寫的", ...more.map((i) => `・${i.name}（Google ${i.volume.toLocaleString("en-US")}+；${i.label}）${i.news ? `\n   ${i.news} ${i.url}` : ""}`)] : []),
       "", "搜尋引擎前三名", ...list("search"), "", "社群平台前三名標籤", ...list("social"), "", cover, SHARE_NOTE].join("\n"),
   };
 }

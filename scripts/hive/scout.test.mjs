@@ -1,7 +1,7 @@
 /* 偵察蜂測試：node --test scripts/hive/scout.test.mjs（不連外部服務） */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shares, SOURCES, parseTrendsRss, accumulate, topTags, rank, fit, buildScoutMail, dueToday } from "./scout-core.mjs";
+import { shares, SOURCES, parseTrendsRss, accumulate, readable, topTags, rank, fit, buildScoutMail, dueToday } from "./scout-core.mjs";
 
 const now = Date.parse("2027-01-02T23:29:00Z"); // 台北 1/3 07:29
 const g = (name, volume, h = 1, extra = {}) => ({ name, volume, at: now - h * 3600e3, news: "", url: "", ...extra });
@@ -49,4 +49,10 @@ test("信件：沒有官方榜的平台寫明原因、內容跳脫、顯示涵�
 test("寄送時間：台北 07:00 後每天一次", () => {
   assert.ok(dueToday({}, now)); assert.ok(!dueToday({ sent: "2027-01-03" }, now)); assert.ok(dueToday({ sent: "2027-01-02" }, now));
   assert.ok(!dueToday({}, Date.parse("2027-01-02T22:29:00Z")));
+});
+
+test("略過越南文、泰文關鍵字；前三名以外挑出與欄目相關的", () => {
+  assert.deepEqual(["thứ hạng của brighton", "ผลบอล", "gracie abrams", "寒流", "こたつ"].map((name) => readable({ name })), [false, false, true, true, true]);
+  const m = buildScoutMail({ results: { google: [g("甲隊", 9), g("乙隊", 8), g("丙隊", 7), g("丁隊", 6), g("台積電股價", 5), g("高鐵延誤", 4)] }, now });
+  assert.match(m.text, /可以考慮「高鐵延誤」/); assert.match(m.text, /前三名以外，適合你寫的\n・高鐵延誤/); assert.doesNotMatch(m.text, /丁隊|台積電/);
 });

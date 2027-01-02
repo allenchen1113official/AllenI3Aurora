@@ -62,3 +62,10 @@ jobs:
         with:
           path: .scout
           key: scout-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: 確認累積資料已存好
+        uses: actions/cache/restore@v5
+        with:
+          path: .scout
+          key: scout-${{ github.run_id }}-${{ github.run_attempt }}
+          lookup-only: true
+          fail-on-cache-miss: true

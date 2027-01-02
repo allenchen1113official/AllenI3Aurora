@@ -3,14 +3,14 @@
    只用官方來源，不爬平台網頁。狀態檔（SCOUT_STATE）放在 Actions 快取，只存公開的 Google 趨勢與寄送日期；
    Threads 資料依其條款不轉存、不公開。日誌只印狀態。SCOUT_FORCE=1 立刻寄。 */
 import { readFileSync, writeFileSync } from "node:fs";
-import { parseTrendsRss, accumulate, topTags, buildScoutMail, dueToday, taipei } from "./scout-core.mjs";
+import { parseTrendsRss, accumulate, readable, topTags, buildScoutMail, dueToday, taipei } from "./scout-core.mjs";
 import { createSmtpMailer } from "../mail/adapters.mjs";
 import { maskEmails } from "../mail/core.mjs";
 
 const env = (n) => (process.env[n] || "").trim();
 const now = Date.now(), FILE = env("SCOUT_STATE") || "scout-state.json";
-let state = {};
-try { state = JSON.parse(readFileSync(FILE, "utf8")); } catch { console.log("沒有先前的累積，從這一輪開始"); }
+let state = {}, known = true;
+try { state = JSON.parse(readFileSync(FILE, "utf8")); } catch { known = false; console.log("沒有先前的累積，從這一輪開始"); }
 const save = () => writeFileSync(FILE, JSON.stringify(state));
 
 async function get(url, headers = {}) {
@@ -30,17 +30,20 @@ await attempt("google", "Google 搜尋趨勢", async () => {
   const items = parseTrendsRss(await get("https://trends.google.com/trending/rss?geo=TW"));
   if (!items.length) throw new Error("RSS 沒有可讀的項目，格式可能改了");
   state.google = accumulate(state.google, items, now); fresh = true;
-  return state.google;
+  return state.google.filter(readable);
 });
-if (!fresh && state.google) { results.google = accumulate(state.google, [], now); }
+if (!fresh && state.google) { results.google = accumulate(state.google, [], now).filter(readable); }
 save();
-if (env("SCOUT_FORCE") !== "1" && !dueToday(state, now)) { console.log("還不到寄送時間或今天已寄過，只累積"); process.exit(fresh ? 0 : 1); }
+// 讀不到狀態就不知道今天寄過沒，這一輪只累積，下一輪再寄，避免快取異常時重寄
+const force = env("SCOUT_FORCE") === "1", due = dueToday(state, now);
+if (!force && !(known && due)) { console.log(known ? "還不到寄送時間或今天已寄過，只累積" : "這一輪只累積，下一輪再寄"); process.exit(fresh ? 0 : 1); }
 
 const th = [env("THREADS_APP_ID"), env("THREADS_APP_SECRET")], x = env("X_BEARER_TOKEN");
 await Promise.all([
   th[0] && th[1] ? attempt("threads", "Threads 熱門話題", async () => {
     const q = (o) => new URLSearchParams(o).toString();
     const { access_token } = JSON.parse(await get("https://graph.threads.com/oauth/access_token?" + q({ client_id: th[0], client_secret: th[1], grant_type: "client_credentials" })));
+    console.log(`::add-mask::${access_token}`); // 換來的權杖不在 Secrets 內，要自行遮罩
     const j = JSON.parse(await get("https://graph.threads.com/trending_topics?" + q({ country_code: "TW", fields: "title,description", access_token })));
     return topTags((j.data || []).map((t) => ({ name: String(t.title || ""), news: String(t.description || "") })).filter((t) => t.name));
   }) : null,
@@ -55,5 +58,5 @@ const mail = buildScoutMail({ results, errors, now }), to = env("PILOTONE_NOTIFY
 if (!to || !env("SMTP_HOST")) { console.log("::error::未設定 SMTP Secrets，無法寄送"); process.exit(1); }
 try { await createSmtpMailer().send({ to, ...mail }); }
 catch (e) { console.log(`::error::寄送失敗：${maskEmails((e && e.message) || e)}`); process.exit(1); }
-state.sent = taipei(now).slice(0, 10); save();
+if (due) { state.sent = taipei(now).slice(0, 10); save(); } // 07:00 前手動寄的不算當天那封
 console.log("已寄出今天的熱門議題");
