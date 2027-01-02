@@ -22,6 +22,26 @@
       }
     },
     {
+      "id": "cs_noon_20270102",
+      "topic": "noon",
+      "queueState": "pending",
+      "fb": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_tw-whale-weekly_20270102",
       "topic": "tw-whale-weekly",
       "queueState": "draft",
@@ -64,20 +84,20 @@
     {
       "id": "cs_yt-NljjYWP_4g0_20270102",
       "topic": "yt-NljjYWP_4g0",
-      "queueState": "pending",
+      "queueState": "done",
       "fb": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.facebook.com/1370390972829118_122119135887524851",
         "error": null
       },
       "ig": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.instagram.com/p/DhrcusZlwWp/",
         "error": null
       },
       "th": {
-        "state": "approved",
-        "url": null,
+        "state": "published",
+        "url": "https://www.threads.com/@allenchen1113.official/post/DhrcvPJFr1W",
         "error": null
       }
     },
@@ -111,6 +131,20 @@
       "auto": true,
       "producedAt": "2027-01-02T08:09:36+08:00",
       "title": "今日關注動態｜艾倫極光日報 2027/01/02（週六）",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
+      "id": "cs_noon_20270102",
+      "topic": "noon",
+      "date": "20270102",
+      "status": "created",
+      "auto": true,
+      "producedAt": "2027-01-02T11:51:04+08:00",
+      "title": "7 個午間訊號：美以重啟空襲伊朗，比特幣為什麼一天跌掉 4%？｜給科技人的艾倫極光午報",
       "channels": [
         "fb",
         "ig",
@@ -174,5 +208,5 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T03:48:44.916Z"
+  "generatedAt": "2027-01-02T03:56:25.905Z"
 }
