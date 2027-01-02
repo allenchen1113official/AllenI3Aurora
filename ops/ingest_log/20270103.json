@@ -1,0 +1,42 @@
+{
+  "date": "2027-01-03",
+  "posts": [
+    {
+      "id": "cs_fin-iran-taiex_20270103",
+      "topic": "fin-iran-taiex",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_fin-iran-taiex_20270103",
+      "topic": "fin-iran-taiex",
+      "date": "20270103",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2027-01-03T02:26:51+08:00",
+      "title": "美伊再開戰、油價衝百，台股開紅盤會殺到 37,000 嗎？",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2027-01-02T18:31:24.534Z"
+}
