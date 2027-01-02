@@ -17,16 +17,158 @@
   "action": "觀察",
   "id": "20261204-3037",
   "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261204-3037",
-  "headline": "",
-  "close": null,
-  "chgPct": "",
-  "strongest": null,
-  "weakest": null,
-  "dims": [],
-  "sections": [],
-  "levels": null,
-  "indicators": "",
-  "cards": [],
-  "summary": "欣興（3037）12 面向健檢：綜合 63.0 分、黃燈・中性，模型判讀「觀察」；品質 78.7／時機 52.6／安全 46.4；資料基準 12/4（週五）收盤，非投資建議。",
+  "headline": "欣興3037健檢63.0分：成長動能面最強、籌碼面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 788,
+  "chgPct": "-4.60%",
+  "strongest": {
+    "name": "成長動能面",
+    "score": 90.2
+  },
+  "weakest": {
+    "name": "籌碼面",
+    "score": 42.6
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 74.1
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 42.6
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 57
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 82.4
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 63.2
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 51.9
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 55.4
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 44.1
+    },
+    {
+      "code": "D09",
+      "name": "公司治理面",
+      "score": 52.5
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 90.2
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 60.6
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 62.8
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 74.1,
+      "points": [
+        "10月營收 189.86 億元，年增 67.61%、月增 1.8%",
+        "單季 EPS 6.36 元（去年同季 1.44 元）、累計 17.85 元",
+        "單季毛利率 28.85%（上季 24.8%、去年同季 13.38%）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 42.6,
+      "points": [
+        "近 5 日外資 +3,669 張、投信 -1,502 張、自營商 -245 張",
+        "千張大戶 69.82% → 67.77%；融資 34,040 → 34,439 張（20 日 +1.2%）"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 57,
+      "points": [
+        "月線 703.7、季線 949.12；均線糾結；RSI 50.83",
+        "個股 +8.4%／大盤 +3.2%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 51.9,
+      "points": [
+        "本益比 40.79 倍、淨值比 7.28 倍、殖利率 0.25%",
+        "合理價 1,891.0＝本益比法 2,202.8（近四季 EPS 20.17 × 一年本益比中位數 109.2）×70% ＋ 淨值比法 1,163.6（每股淨值 × 一年淨值比中位數 10.75）×30%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 55.4 分：加權指數 40,963；MA20 40,585、MA60 44,724；20 日 +3.2%",
+        "風險面 44.1 分（越高越安全）：近一年最大回撤 -59.47%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 1890,
+    "entryLow": 595,
+    "entryHigh": 740,
+    "stop": 485.5,
+    "tp1": 1250,
+    "target": 1890
+  },
+  "indicators": "共 113 項指標：官方資料重算 65 項、AI 依公開資訊評估 39 項（圖卡標 ◇）、資料未取得 9 項（不當 0 分）。資料完整度 95%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/fin-dailypick-20261204/20261228/_publish/3037_FB_1200x630_20261204.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/fin-dailypick-20261204/20261228/_publish/3037_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261204.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/fin-dailypick-20261204/20261228/_publish/3037_IG_2_D01-D04_1080x1350_20261204.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/fin-dailypick-20261204/20261228/_publish/3037_IG_3_D05-D08_1080x1350_20261204.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/fin-dailypick-20261204/20261228/_publish/3037_IG_4_D09-D12_1080x1350_20261204.jpg"
+    }
+  ],
+  "summary": "欣興（3037）12 面向健檢：綜合 63.0 分、黃燈・中性，模型判讀「觀察」；品質 78.7／時機 52.6／安全 46.4；最強 成長動能面 90.2 分、最弱 籌碼面 42.6 分；資料基準 12/4（週五）收盤，非投資建議。",
   "hashtags": "#欣興 #3037 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
 }

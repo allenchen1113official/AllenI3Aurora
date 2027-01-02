@@ -17,16 +17,158 @@
   "action": "觀察",
   "id": "20261225-2357",
   "link": "https://allenchen1113official.github.io/AllenI3Aurora/dailypick.html?id=20261225-2357",
-  "headline": "",
-  "close": null,
-  "chgPct": "",
-  "strongest": null,
-  "weakest": null,
-  "dims": [],
-  "sections": [],
-  "levels": null,
-  "indicators": "",
-  "cards": [],
-  "summary": "華碩（2357）12 面向健檢：綜合 62.1 分、黃燈・中性，模型判讀「觀察」；品質 59.6／時機 65.9／安全 53.9；資料基準 12/25（週五）收盤，非投資建議。",
+  "headline": "華碩2357健檢62.1分：交易策略與投資適配面最強、基本面最弱｜下一步怎麼看？｜想挑好公司、又怕買在錯的時間的你，3 分鐘看完 12 面向",
+  "close": 785,
+  "chgPct": "+0.51%",
+  "strongest": {
+    "name": "交易策略與投資適配面",
+    "score": 89.8
+  },
+  "weakest": {
+    "name": "基本面",
+    "score": 47.7
+  },
+  "dims": [
+    {
+      "code": "D01",
+      "name": "基本面",
+      "score": 47.7
+    },
+    {
+      "code": "D02",
+      "name": "籌碼面",
+      "score": 65.1
+    },
+    {
+      "code": "D03",
+      "name": "技術面",
+      "score": 67.8
+    },
+    {
+      "code": "D04",
+      "name": "產業面",
+      "score": 62.1
+    },
+    {
+      "code": "D05",
+      "name": "消息面",
+      "score": 62.2
+    },
+    {
+      "code": "D06",
+      "name": "估值面",
+      "score": 76.4
+    },
+    {
+      "code": "D07",
+      "name": "資金與市場面",
+      "score": 48.1
+    },
+    {
+      "code": "D08",
+      "name": "風險面",
+      "score": 55.4
+    },
+    {
+      "code": "D09",
+      "name": "公司治理面",
+      "score": 75
+    },
+    {
+      "code": "D10",
+      "name": "成長動能面",
+      "score": 67.2
+    },
+    {
+      "code": "D11",
+      "name": "總體經濟與政策面",
+      "score": 47.9
+    },
+    {
+      "code": "D12",
+      "name": "交易策略與投資適配面",
+      "score": 89.8
+    }
+  ],
+  "sections": [
+    {
+      "title": "基本面",
+      "score": 47.7,
+      "points": [
+        "11月營收 960.63 億元，年增 43.62%、月增 -10.74%",
+        "單季 EPS 29.13 元（去年同季 14.21 元）、累計 67.96 元",
+        "單季毛利率 16.46%（上季 17.17%、去年同季 14.33%）"
+      ]
+    },
+    {
+      "title": "籌碼面",
+      "score": 65.1,
+      "points": [
+        "近 5 日外資 +3,459 張、投信 -2,738 張、自營商 +324 張",
+        "千張大戶 64.51% → 64.91%；融資 1,300 → 1,201 張（20 日 -7.6%）"
+      ]
+    },
+    {
+      "title": "技術面",
+      "score": 67.8,
+      "points": [
+        "月線 775.7、季線 866.08；均線糾結；RSI 48.26",
+        "個股 -1.8%／大盤 -2.8%"
+      ]
+    },
+    {
+      "title": "估值面",
+      "score": 76.4,
+      "points": [
+        "本益比 9.42 倍、淨值比 1.66 倍、殖利率 5.35%",
+        "合理價 950.2＝本益比法 1,004.8（近四季 EPS 83.32 × 一年本益比中位數 12.1）×70% ＋ 淨值比法 822.8（每股淨值 × 一年淨值比中位數 1.74）×30%"
+      ]
+    },
+    {
+      "title": "市場與風險",
+      "score": null,
+      "points": [
+        "資金與市場面 48.1 分：加權指數 38,040；MA20 38,931、MA60 42,645；20 日 -2.8%",
+        "風險面 55.4 分（越高越安全）：近一年最大回撤 -30.44%"
+      ]
+    }
+  ],
+  "levels": {
+    "fair": 950,
+    "entryLow": 723,
+    "entryHigh": 785,
+    "stop": 693,
+    "tp1": 969,
+    "target": 1065
+  },
+  "indicators": "共 113 項指標：官方資料重算 65 項、AI 依公開資訊評估 40 項（圖卡標 ◇）、資料未取得 8 項（不當 0 分）。資料完整度 96%。",
+  "cards": [
+    {
+      "kind": "fb",
+      "label": "總覽（FB 版）",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/fin-dailypick-20261225/20261228/_publish/2357_FB_1200x630_20261225.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "總覽",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/fin-dailypick-20261225/20261228/_publish/2357_IG_1_%E7%B8%BD%E8%A6%BD_1080x1350_20261225.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D01～D04 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/fin-dailypick-20261225/20261228/_publish/2357_IG_2_D01-D04_1080x1350_20261225.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D05～D08 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/fin-dailypick-20261225/20261228/_publish/2357_IG_3_D05-D08_1080x1350_20261225.jpg"
+    },
+    {
+      "kind": "ig",
+      "label": "D09～D12 逐項指標",
+      "url": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/fin-dailypick-20261225/20261228/_publish/2357_IG_4_D09-D12_1080x1350_20261225.jpg"
+    }
+  ],
+  "summary": "華碩（2357）12 面向健檢：綜合 62.1 分、黃燈・中性，模型判讀「觀察」；品質 59.6／時機 65.9／安全 53.9；最強 交易策略與投資適配面 89.8 分、最弱 基本面 47.7 分；資料基準 12/25（週五）收盤，非投資建議。",
   "hashtags": "#華碩 #2357 #台股 #個股分析 #極光日報 #每日來一股 #艾倫極光報報"
 }
