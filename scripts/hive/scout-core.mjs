@@ -134,5 +134,9 @@ export function buildScoutMail({ results, errors = {}, now = Date.now() }) {
   };
 }
 
-/** 台北 07:00 之後、今天還沒寄過才寄 */
-export const dueToday = (state, now = Date.now()) => { const d = taipei(now); return Number(d.slice(11, 13)) >= 7 && state?.sent !== d.slice(0, 10); };
+/* 每天台北 05:00 寄；04:40 起就先啟動，讀好資料等到整點 */
+export const SEND_HOUR = 5, READY_MIN = 20;
+/** 台北 05:00 之後、今天還沒寄過才寄 */
+export const dueToday = (state, now = Date.now()) => { const d = taipei(now); return Number(d.slice(11, 13)) >= SEND_HOUR && state?.sent !== d.slice(0, 10); };
+/** 04:40–05:00 之間啟動時，距離 05:00 還要等多久（毫秒）；其他時間為 0 */
+export const waitMs = (now = Date.now()) => { const left = SEND_HOUR * HOUR - ((now + TW) % (24 * HOUR)); return left > 0 && left <= READY_MIN * 60e3 ? left : 0; };

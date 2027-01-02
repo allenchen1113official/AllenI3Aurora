@@ -1,11 +1,12 @@
 name: 偵察蜂每日熱門議題
 
-# 每兩小時累積一次 Google 搜尋趨勢（RSS 只有最新 10 筆），台北 07:00 後的第一輪寄出當天的熱門議題給 Allen。
+# 每兩小時累積一次 Google 搜尋趨勢（RSS 只有最新 10 筆），每天台北 05:00 寄出熱門議題給 Allen。
+# GitHub cron 常延後數小時，實際由 social-publish.yml 常駐輪詢的 scout_sync 準時觸發（scripts/hive/scout-slot.mjs），cron 只是保險。
 # 一天只寄一封：寄送日期記在 Actions 快取；寄失敗時下一輪再試。規則見 .claude/rules/hive.md。
 # 選用 Secrets：THREADS_APP_ID／THREADS_APP_SECRET（Threads 官方熱門話題）、X_BEARER_TOKEN（X 官方趨勢，每次約 0.01 美元）
 on:
   schedule:
-    - cron: "29 1-23/2 * * *"   # 台北每兩小時的 :29（01:29、03:29…23:29；UTC 為奇數小時，07:29 那輪寄信）
+    - cron: "41 */2 * * *"   # 台北每兩小時的 :41（00:41、02:41、04:41…22:41；04:41 那輪等到 05:00 寄信）
   workflow_dispatch:
     inputs:
       force:
@@ -23,7 +24,7 @@ permissions:
 jobs:
   scout:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30   # 04:40 啟動時會等到 05:00
     env:
       SCOUT_STATE: .scout/state.json
     steps:

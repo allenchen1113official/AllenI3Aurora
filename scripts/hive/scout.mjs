@@ -1,14 +1,15 @@
-/* 偵察蜂（GitHub Actions：scout.yml，每兩小時一輪）
-   每輪累積 Google 搜尋趨勢；台北 07:00 後的第一輪再查 Threads、X 的官方熱門榜，寄一封給 Allen。
+/* 偵察蜂（GitHub Actions：scout.yml，約每兩小時一輪，由 social-publish.yml 常駐輪詢準時觸發）
+   每輪累積 Google 搜尋趨勢；台北 05:00再查 Threads、X 的官方熱門榜，寄一封給 Allen。
    只用官方來源，不爬平台網頁。狀態檔（SCOUT_STATE）放在 Actions 快取，只存公開的 Google 趨勢與寄送日期；
    Threads 資料依其條款不轉存、不公開。日誌只印狀態。SCOUT_FORCE=1 立刻寄。 */
 import { readFileSync, writeFileSync } from "node:fs";
-import { parseTrendsRss, accumulate, readable, topTags, buildScoutMail, dueToday, taipei } from "./scout-core.mjs";
+import { parseTrendsRss, accumulate, readable, topTags, buildScoutMail, dueToday, waitMs, taipei } from "./scout-core.mjs";
 import { createSmtpMailer } from "../mail/adapters.mjs";
 import { maskEmails } from "../mail/core.mjs";
 
 const env = (n) => (process.env[n] || "").trim();
-const now = Date.now(), FILE = env("SCOUT_STATE") || "scout-state.json";
+let now = Date.now();
+const FILE = env("SCOUT_STATE") || "scout-state.json";
 let state = {}, known = true;
 try { state = JSON.parse(readFileSync(FILE, "utf8")); } catch { known = false; console.log("沒有先前的累積，從這一輪開始"); }
 const save = () => writeFileSync(FILE, JSON.stringify(state));
@@ -35,7 +36,9 @@ await attempt("google", "Google 搜尋趨勢", async () => {
 if (!fresh && state.google) { results.google = accumulate(state.google, [], now).filter(readable); }
 save();
 // 讀不到狀態就不知道今天寄過沒，這一輪只累積，下一輪再寄，避免快取異常時重寄
-const force = env("SCOUT_FORCE") === "1", due = dueToday(state, now);
+const force = env("SCOUT_FORCE") === "1", wait = waitMs(now);
+if (!force && known && wait && dueToday(state, now + wait)) { console.log(`等到台北 05:00 再寄（約 ${Math.ceil(wait / 60e3)} 分鐘）`); await new Promise((r) => setTimeout(r, wait)); now += wait; }
+const due = dueToday(state, now);
 if (!force && !(known && due)) { console.log(known ? "還不到寄送時間或今天已寄過，只累積" : "這一輪只累積，下一輪再寄"); process.exit(fresh ? 0 : 1); }
 
 const th = [env("THREADS_APP_ID"), env("THREADS_APP_SECRET")], x = env("X_BEARER_TOKEN");
@@ -58,5 +61,5 @@ const mail = buildScoutMail({ results, errors, now }), to = env("PILOTONE_NOTIFY
 if (!to || !env("SMTP_HOST")) { console.log("::error::未設定 SMTP Secrets，無法寄送"); process.exit(1); }
 try { await createSmtpMailer().send({ to, ...mail }); }
 catch (e) { console.log(`::error::寄送失敗：${maskEmails((e && e.message) || e)}`); process.exit(1); }
-if (due) { state.sent = taipei(now).slice(0, 10); save(); } // 07:00 前手動寄的不算當天那封
+if (due) { state.sent = taipei(now).slice(0, 10); save(); } // 05:00 前手動寄的不算當天那封
 console.log("已寄出今天的熱門議題");
