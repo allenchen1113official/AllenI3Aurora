@@ -42,6 +42,26 @@
       }
     },
     {
+      "id": "cs_pn-caijing-20270102_20270102",
+      "topic": "pn-caijing-20270102",
+      "queueState": "pending",
+      "fb": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_yt-v_z59b8WRao_20270102",
       "topic": "yt-v_z59b8WRao",
       "queueState": "done",
@@ -78,6 +98,20 @@
       ]
     },
     {
+      "id": "cs_pn-caijing-20270102_20270102",
+      "topic": "pn-caijing-20270102",
+      "date": "20270102",
+      "status": "created",
+      "auto": true,
+      "producedAt": "2027-01-02T10:40:01+08:00",
+      "title": "AI詐騙3步驟全拆解：為什麼檢舉沒用？投資人守住荷包的3個做法",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_tw-whale-weekly_20270102",
       "topic": "tw-whale-weekly",
       "date": "20270102",
@@ -106,5 +140,5 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T01:11:36.513Z"
+  "generatedAt": "2027-01-02T02:45:22.747Z"
 }
