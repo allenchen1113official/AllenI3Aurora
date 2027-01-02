@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "fin-iran-taiex",
+  "date": "2027-01-03",
+  "title": "美伊再開戰、油價衝百，台股開紅盤會殺到 37,000 嗎？",
+  "autoPublish": false,
+  "verified": false,
+  "platforms": {
+    "fb": {"caption": "fb.txt", "images": ["FB_1200x630.png"]},
+    "ig": {"caption": "ig.txt", "images": ["IG_1080x1350.png"]},
+    "threads": {"caption": "threads.txt", "images": ["IG_1080x1350.png"]}
+  },
+  "producedBy": "claude-project-thread",
+  "producedAt": "2027-01-03T02:26:51+08:00"
+}
