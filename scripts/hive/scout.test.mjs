@@ -36,7 +36,7 @@ test("標籤優先，不足再用話題補", () => assert.deepEqual(topTags([{ n
 test("適合度：傷亡與報明牌不跟、政治保持中立、欄目相關才推薦", () => {
   assert.equal(fit("河口湖命案 日本").fit, "avoid"); assert.equal(fit("某公司 漲停").fit, "avoid");
   assert.equal(fit("台北市長候選人").fit, "care"); assert.match(fit("油價急漲對台股的影響").label, /理財/);
-  assert.equal(fit("ios 27.2").fit, "good"); assert.equal(fit("Brentford captain").fit, "none");
+  assert.equal(fit("ios 27.2").fit, "good"); assert.equal(fit("山本由伸 躍居日本一哥").fit, "none"); assert.equal(fit("Brentford captain").fit, "none");
 });
 
 test("信件：沒有官方榜的平台寫明原因、內容跳脫、顯示涵蓋率", () => {
