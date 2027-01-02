@@ -6,6 +6,8 @@ name: 偵察蜂每日熱門議題
 on:
   schedule:
     - cron: "29 1-23/2 * * *"   # 台北每兩小時的 :29（01:29、03:29…23:29；UTC 為奇數小時，07:29 那輪寄信）
+  push:
+    branches: [trial/scout]
   workflow_dispatch:
     inputs:
       force:
@@ -41,7 +43,7 @@ jobs:
         run: node --test scripts/hive/scout.test.mjs
       - name: 累積並視時間寄出
         env:
-          SCOUT_FORCE: ${{ inputs.force && '1' || '' }}
+          SCOUT_FORCE: "1"
           THREADS_APP_ID: ${{ secrets.THREADS_APP_ID }}
           THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}

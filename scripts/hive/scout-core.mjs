@@ -124,7 +124,7 @@ export function buildScoutMail({ results, errors = {}, now = Date.now() }) {
     `<td style="padding:8px 0;border-bottom:1px solid ${C.line};font-size:14px;color:${results[s.key]?.length ? C.text1 : C.text4};">${cell(s).map(esc).join("<br>")}</td></tr>`).join("") + `</table>`;
   const list = (g) => SOURCES.filter((s) => s.group === g).map((s) => `${s.label}（市佔 ${pct(share[s.key])}）：${cell(s).join("、")}`);
   return {
-    subject: `【偵察蜂】${day} 熱門議題：${topics.slice(0, 3).map((t) => t.name).join("、")}`.slice(0, 120),
+    subject: `【試產】【偵察蜂】${day} 熱門議題：${topics.slice(0, 3).map((t) => t.name).join("、")}`.slice(0, 120),
     html: shell({ preheader: pick, heading: `${day} 熱門議題`, lead: esc(pick), footerNote: "這封信只寄給艾倫，由每日排程產生。",
       body: h("今天的熱門議題") + topics.slice(0, 5).map(card).join("") + (more.length ? h("前三名以外，適合你寫的") + more.map((i) => `<div style="margin:0 0 8px;"><strong style="color:${C.text1};">${esc(i.name)}</strong><div style="font-size:13px;">Google ${i.volume.toLocaleString("en-US")}+ 次搜尋・${esc(i.label)}${i.news ? `<br>${i.url ? `<a href="${esc(i.url)}" style="color:${C.link};">${esc(i.news)}</a>` : esc(i.news)}` : ""}</div></div>`).join("") : "") + h("搜尋引擎前三名") + table("search") + h("社群平台前三名標籤") + table("social") +
         `<div style="font-size:12px;color:${C.text4};margin-top:12px;">${esc(cover)}${esc(SHARE_NOTE)}</div>` }),
