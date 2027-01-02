@@ -82,6 +82,26 @@
       }
     },
     {
+      "id": "cs_fin-ebook-wave2_20270102",
+      "topic": "fin-ebook-wave2",
+      "queueState": "draft",
+      "fb": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "draft",
+        "url": null,
+        "error": null
+      }
+    },
+    {
       "id": "cs_pn-caijing-20270102_20270102",
       "topic": "pn-caijing-20270102",
       "queueState": "done",
@@ -192,6 +212,20 @@
       ]
     },
     {
+      "id": "cs_fin-ebook-wave2_20270102",
+      "topic": "fin-ebook-wave2",
+      "date": "20270102",
+      "status": "created",
+      "auto": false,
+      "producedAt": "2027-01-02T21:05:00+08:00",
+      "title": "為什麼有人只看一條線？季線大賺 3 戰法（免費電子書・第二波宣傳・重發）2027/01/02",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    },
+    {
       "id": "cs_noon_20270102",
       "topic": "noon",
       "date": "20270102",
@@ -276,5 +310,5 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T11:24:16.102Z"
+  "generatedAt": "2027-01-02T13:09:59.247Z"
 }
