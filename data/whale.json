@@ -1,137 +1,287 @@
 {
-  "updatedAt": "2026-12-26T18:30:43.105Z",
-  "count": 7,
+  "updatedAt": "2027-01-02T01:10:42.168Z",
+  "count": 8,
   "latest": {
-    "folder": "20261226",
-    "runDate": "20261226",
-    "date": "2026.12.26",
-    "dateLabel": "2026/12/26（六）",
-    "title": "9 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
-    "summary": "集保 12/18（週五） vs 12/24（週四），≥400 張大戶持股比率：上市 6 檔、上櫃 3 檔一週增加超過 3 個百分點。",
-    "tdccPrev": "12/18",
-    "tdccNow": "12/24",
+    "folder": "20270102",
+    "runDate": "20270102",
+    "date": "2027.01.02",
+    "dateLabel": "2027/01/02（六）",
+    "title": "2 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
+    "summary": "集保 12/24（週四） vs 12/31（週四），≥400 張大戶持股比率：上市 2 檔、上櫃 0 檔一週增加超過 3 個百分點。",
+    "tdccPrev": "12/24",
+    "tdccNow": "12/31",
     "twse": {
-      "qualified": 6,
+      "qualified": 2,
       "top": [
+        {
+          "code": "2471",
+          "name": "資通",
+          "prev": 22.3,
+          "now": 31.79,
+          "delta": 9.49,
+          "qualified": true
+        },
         {
           "code": "5388",
           "name": "中磊",
-          "prev": 45.5,
-          "now": 57.26,
-          "delta": 11.76,
+          "prev": 57.26,
+          "now": 60.48,
+          "delta": 3.22,
           "qualified": true
         },
         {
           "code": "4540",
           "name": "全球傳動",
-          "prev": 34.98,
-          "now": 41.49,
-          "delta": 6.51,
-          "qualified": true
-        },
-        {
-          "code": "6285",
-          "name": "啟碁",
-          "prev": 62.9,
-          "now": 68.34,
-          "delta": 5.44,
-          "qualified": true
-        },
-        {
-          "code": "3596",
-          "name": "智易",
-          "prev": 68.6,
-          "now": 73.79,
-          "delta": 5.19,
-          "qualified": true
-        },
-        {
-          "code": "5269",
-          "name": "祥碩",
-          "prev": 61.42,
-          "now": 64.93,
-          "delta": 3.51,
-          "qualified": true
-        }
-      ],
-      "others": [
-        {
-          "code": "2049",
-          "name": "上銀",
-          "delta": 3.09
-        }
-      ],
-      "note": ""
-    },
-    "tpex": {
-      "qualified": 3,
-      "top": [
-        {
-          "code": "6231",
-          "name": "系微",
-          "prev": 32.86,
-          "now": 37.43,
-          "delta": 4.57,
-          "qualified": true
-        },
-        {
-          "code": "8050",
-          "name": "廣積",
-          "prev": 44.64,
-          "now": 48.33,
-          "delta": 3.69,
-          "qualified": true
-        },
-        {
-          "code": "3558",
-          "name": "神準",
-          "prev": 51.04,
-          "now": 54.31,
-          "delta": 3.27,
-          "qualified": true
-        },
-        {
-          "code": "3260",
-          "name": "威剛",
-          "prev": 34.26,
-          "now": 37.12,
-          "delta": 2.86,
+          "prev": 41.49,
+          "now": 44.13,
+          "delta": 2.64,
           "qualified": false
         },
         {
-          "code": "6140",
-          "name": "訊達",
-          "prev": 41.76,
-          "now": 44.56,
-          "delta": 2.8,
+          "code": "6416",
+          "name": "瑞祺電通",
+          "prev": 55.7,
+          "now": 57.92,
+          "delta": 2.22,
+          "qualified": false
+        },
+        {
+          "code": "3022",
+          "name": "威強電",
+          "prev": 65.51,
+          "now": 67.61,
+          "delta": 2.1,
           "qualified": false
         }
       ],
       "others": [],
       "note": ""
     },
+    "tpex": {
+      "qualified": 0,
+      "top": [
+        {
+          "code": "5490",
+          "name": "同亨",
+          "prev": 38.15,
+          "now": 41.12,
+          "delta": 2.97,
+          "qualified": false
+        },
+        {
+          "code": "3147",
+          "name": "大綜",
+          "prev": 58.26,
+          "now": 61.02,
+          "delta": 2.76,
+          "qualified": false
+        },
+        {
+          "code": "6510",
+          "name": "精測",
+          "prev": 57.2,
+          "now": 59.84,
+          "delta": 2.64,
+          "qualified": false
+        },
+        {
+          "code": "6150",
+          "name": "撼訊",
+          "prev": 23.04,
+          "now": 25.3,
+          "delta": 2.26,
+          "qualified": false
+        },
+        {
+          "code": "8272",
+          "name": "全景軟體",
+          "prev": 44.55,
+          "now": 46.72,
+          "delta": 2.17,
+          "qualified": false
+        }
+      ],
+      "others": [],
+      "note": "本期上櫃無大戶增幅超過 3 個百分點個股，以下為增幅前 5 名"
+    },
     "excluded": [
       {
-        "code": "7874",
-        "name": "禾碩康-KY"
+        "code": "1527",
+        "name": "鑽全"
       },
       {
-        "code": "6870",
-        "name": "騰雲*"
+        "code": "2072",
+        "name": "世紀能源"
+      },
+      {
+        "code": "2465",
+        "name": "麗臺"
+      },
+      {
+        "code": "6599",
+        "name": "普達系統"
+      },
+      {
+        "code": "7762",
+        "name": "吉晟生"
+      },
+      {
+        "code": "8277",
+        "name": "商丞"
       }
     ],
-    "total": 9,
+    "total": 2,
     "cards": [
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20261226/_publish/WhaleWeekly_FB_2026-12-26.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20261226/_publish/WhaleWeekly_TWSE_2026-12-26.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20261226/_publish/WhaleWeekly_TPEx_2026-12-26.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20261226/_publish/WhaleWeekly_Cover_2026-12-26.jpg",
-      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20261226/_publish/WhaleWeekly_Method_2026-12-26.jpg"
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20270102/WhaleWeekly_FB_2027-01-02.png",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20270102/WhaleWeekly_TWSE_2027-01-02.png",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20270102/WhaleWeekly_TPEx_2027-01-02.png",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20270102/WhaleWeekly_Cover_2027-01-02.png",
+      "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20270102/WhaleWeekly_Method_2027-01-02.png"
     ],
-    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20261226/_publish/WhaleWeekly_FB_2026-12-26.jpg",
-    "link": "https://allenchen1113official.github.io/AllenI3Aurora/whale.html?wk=20261226"
+    "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20270102/WhaleWeekly_FB_2027-01-02.png",
+    "link": "https://allenchen1113official.github.io/AllenI3Aurora/whale.html?wk=20270102"
   },
   "history": [
+    {
+      "folder": "20270102",
+      "runDate": "20270102",
+      "date": "2027.01.02",
+      "dateLabel": "2027/01/02（六）",
+      "title": "2 檔大戶一週加碼超過 3 個百分點！想跟著籌碼選股的你，這份集保週報先收藏",
+      "summary": "集保 12/24（週四） vs 12/31（週四），≥400 張大戶持股比率：上市 2 檔、上櫃 0 檔一週增加超過 3 個百分點。",
+      "tdccPrev": "12/24",
+      "tdccNow": "12/31",
+      "twse": {
+        "qualified": 2,
+        "top": [
+          {
+            "code": "2471",
+            "name": "資通",
+            "prev": 22.3,
+            "now": 31.79,
+            "delta": 9.49,
+            "qualified": true
+          },
+          {
+            "code": "5388",
+            "name": "中磊",
+            "prev": 57.26,
+            "now": 60.48,
+            "delta": 3.22,
+            "qualified": true
+          },
+          {
+            "code": "4540",
+            "name": "全球傳動",
+            "prev": 41.49,
+            "now": 44.13,
+            "delta": 2.64,
+            "qualified": false
+          },
+          {
+            "code": "6416",
+            "name": "瑞祺電通",
+            "prev": 55.7,
+            "now": 57.92,
+            "delta": 2.22,
+            "qualified": false
+          },
+          {
+            "code": "3022",
+            "name": "威強電",
+            "prev": 65.51,
+            "now": 67.61,
+            "delta": 2.1,
+            "qualified": false
+          }
+        ],
+        "others": [],
+        "note": ""
+      },
+      "tpex": {
+        "qualified": 0,
+        "top": [
+          {
+            "code": "5490",
+            "name": "同亨",
+            "prev": 38.15,
+            "now": 41.12,
+            "delta": 2.97,
+            "qualified": false
+          },
+          {
+            "code": "3147",
+            "name": "大綜",
+            "prev": 58.26,
+            "now": 61.02,
+            "delta": 2.76,
+            "qualified": false
+          },
+          {
+            "code": "6510",
+            "name": "精測",
+            "prev": 57.2,
+            "now": 59.84,
+            "delta": 2.64,
+            "qualified": false
+          },
+          {
+            "code": "6150",
+            "name": "撼訊",
+            "prev": 23.04,
+            "now": 25.3,
+            "delta": 2.26,
+            "qualified": false
+          },
+          {
+            "code": "8272",
+            "name": "全景軟體",
+            "prev": 44.55,
+            "now": 46.72,
+            "delta": 2.17,
+            "qualified": false
+          }
+        ],
+        "others": [],
+        "note": "本期上櫃無大戶增幅超過 3 個百分點個股，以下為增幅前 5 名"
+      },
+      "excluded": [
+        {
+          "code": "1527",
+          "name": "鑽全"
+        },
+        {
+          "code": "2072",
+          "name": "世紀能源"
+        },
+        {
+          "code": "2465",
+          "name": "麗臺"
+        },
+        {
+          "code": "6599",
+          "name": "普達系統"
+        },
+        {
+          "code": "7762",
+          "name": "吉晟生"
+        },
+        {
+          "code": "8277",
+          "name": "商丞"
+        }
+      ],
+      "total": 2,
+      "cards": [
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20270102/WhaleWeekly_FB_2027-01-02.png",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20270102/WhaleWeekly_TWSE_2027-01-02.png",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20270102/WhaleWeekly_TPEx_2027-01-02.png",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20270102/WhaleWeekly_Cover_2027-01-02.png",
+        "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20270102/WhaleWeekly_Method_2027-01-02.png"
+      ],
+      "fbCard": "https://raw.githubusercontent.com/allenchen1113official/AllenI3Aurora/content/content/tw-whale-weekly/20270102/WhaleWeekly_FB_2027-01-02.png",
+      "link": "https://allenchen1113official.github.io/AllenI3Aurora/whale.html?wk=20270102"
+    },
     {
       "folder": "20261226",
       "runDate": "20261226",
