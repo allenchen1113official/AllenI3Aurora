@@ -1,0 +1,42 @@
+{
+  "date": "2027-01-02",
+  "posts": [
+    {
+      "id": "cs_yt-v_z59b8WRao_20270102",
+      "topic": "yt-v_z59b8WRao",
+      "queueState": "pending",
+      "fb": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "ig": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      },
+      "th": {
+        "state": "approved",
+        "url": null,
+        "error": null
+      }
+    }
+  ],
+  "lastIngest": [
+    {
+      "id": "cs_yt-v_z59b8WRao_20270102",
+      "topic": "yt-v_z59b8WRao",
+      "date": "20270102",
+      "status": "created",
+      "auto": true,
+      "producedAt": "2027-01-02T07:57:20+08:00",
+      "title": "只要 1 句話，Claude 用免費 Bloodshot 生成 3D 影片：4 大能力與 1 個限制",
+      "channels": [
+        "fb",
+        "ig",
+        "th"
+      ]
+    }
+  ],
+  "generatedAt": "2027-01-02T00:00:10.480Z"
+}
